@@ -82,12 +82,9 @@ export function StudyMapTab({ ui, locale, targetLanguage }: { ui: UICopy; locale
     <div className="tb-panel flex h-full min-h-0 flex-col overflow-hidden rounded-2xl">
       <header className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
         <TabTitle tab="map" label={ui.homeTabProfile} />
+        <AccountCard ui={ui} locale={locale} compact />
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
-        {/* 프로필 = 계정 카드, 그 아래 오늘의 학습(오늘 타임라인 — NotebookSection 맨 위). */}
-        <div className="mx-auto mb-3 flex max-w-2xl flex-col gap-3">
-          <AccountCard ui={ui} locale={locale} />
-        </div>
         {loading ? (
           <p className="text-sm text-slate-400">{ui.loading}</p>
         ) : started ? (

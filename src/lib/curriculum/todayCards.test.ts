@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { checkStates, stateOf } from "./checkState.ts";
-import { answeredToday, reviewKeys, stuckKeys, TODAY_GOAL } from "./todayCards.ts";
+import { answeredToday, nextTodayLine, reviewKeys, stuckKeys, TODAY_GOAL, todayLines } from "./todayCards.ts";
 import { ledgerFillEvents } from "./fillInputs.ts";
 import type { LogEvent } from "./logLedger.ts";
 
@@ -95,4 +95,14 @@ test("개편 띠 재료 = 장부: 쓰기는 활용·고르기는 이해·통화�
     [["w|กิน", true, true, "quiz", false], ["w|casa", false, false, "quiz", true], ["e|grazie mille", true, true, "free", false]],
   );
   assert.equal(out[0]!.at, T0 * 1000);
+});
+
+test("문제 아래 할 일: 남아 있는 숙제 → 글자 → 통화, 첫 칸은 그 순서", () => {
+  assert.deepEqual(todayLines({ homework: true, letters: true, call: true }), ["homework", "letters", "call"]);
+  assert.deepEqual(todayLines({ homework: false, letters: true }), ["letters"]);
+  assert.deepEqual(todayLines({}), []);
+  assert.equal(nextTodayLine({ homework: true, letters: true, call: true }), "homework");
+  assert.equal(nextTodayLine({ homework: false, letters: true, call: true }), "letters");
+  assert.equal(nextTodayLine({ letters: false, call: true }), "call");
+  assert.equal(nextTodayLine({ homework: false, letters: false, call: false }), null);
 });

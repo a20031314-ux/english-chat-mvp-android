@@ -9,7 +9,7 @@
  *   스스로 누른 알아요는 체크 셋에 넣지 않는다(사용자 2026-11-08 결정 — 써서 맞힌 기록과 섞지 않음). 연 카드는 장부에 찾아봄.
  * 끝: n장 중 m장 알아요 + 헷갈린 것이 남으면 ▶ Quizbank(그 열쇠부터, curriculum/quizFocus.ts).
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BodyLayer } from "@/components/FullScreenLayer";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { maybeShowInterstitial } from "@/lib/ads";
@@ -33,7 +33,31 @@ function readHide(): FlipHide {
   return "meaning";
 }
 
-export function BankFlip({ ui, language, locale, words, onClose }: { ui: UICopy; language: string; locale: string; words: readonly string[]; onClose: () => void }) {
+/**
+ * 넘겨 보기 한 판. 묶음 창(BankFlip)과 Languagebank 홈 카드가 같이 쓴다.
+ * headerEnd = 창의 ✕. inline = 페이지 안이라 카드만 스크롤한다.
+ */
+export function FlipDeck({
+  ui,
+  language,
+  locale,
+  words,
+  headerEnd,
+  inline = false,
+  onFinished,
+  onQuiz,
+}: {
+  ui: UICopy;
+  language: string;
+  locale: string;
+  words: readonly string[];
+  headerEnd?: ReactNode;
+  inline?: boolean;
+  /** 끝까지 넘긴 뒤 한 번(창을 닫을 때 전면 광고를 내기 위해). */
+  onFinished?: () => void;
+  /** 끝에서 ▶ Quizbank. 없으면 창을 닫지 않는다. */
+  onQuiz?: () => void;
+}) {
   const [hide, setHide] = useState<FlipHide>(readHide);
   const [round, setRound] = useState<FlipRound>(() => {
     const states = checkStates(readLedger(language));
@@ -41,6 +65,12 @@ export function BankFlip({ ui, language, locale, words, onClose }: { ui: UICopy;
   });
   const [shown, setShown] = useState(false);
   const current = round.queue[0] ?? null;
+  const finished = !current && round.total > 0;
+  const finishedNotice = useRef(onFinished);
+  finishedNotice.current = onFinished;
+  useEffect(() => {
+    if (finished) finishedNotice.current?.();
+  }, [finished]);
   const mask: CardMask = useMemo(() => ({ hide, shown, onShow: () => setShown(true) }), [hide, shown]);
   const pickHide = (one: FlipHide) => {
     setHide(one);
@@ -57,9 +87,79 @@ export function BankFlip({ ui, language, locale, words, onClose }: { ui: UICopy;
   };
   const hideName: Record<FlipHide, string> = { meaning: ui.flipHideMeaning, word: ui.flipHideWord, example: ui.flipHideExample };
   const leftover = round.unsure.filter((word) => !round.known.includes(word));
-  // 묶음을 끝까지 넘기고 끝 화면을 ✕·바깥으로 닫을 때 전면 한 번(flipEnd — 한 묶음 끝, 논리적 쉼). ▶ Quizbank로 이어 갈 때·도중에 닫을 때는 없음.
+  return (
+    <div data-bank-flip className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <span className="text-meta tabular-nums text-slate-400">{current ? `${round.seen + 1} / ${round.total}` : ""}</span>
+        <span className="flex-1" />
+        {headerEnd}
+      </div>
+      {current ? (
+        <>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label={ui.flipStart}>
+            {FLIP_HIDES.map((one) => (
+              <button
+                key={one}
+                type="button"
+                data-flip-hide={one}
+                aria-pressed={hide === one}
+                onClick={() => pickHide(one)}
+                className={`rounded-lg border px-2.5 py-1 text-caption ${hide === one ? "border-status-learned/50 bg-status-learned/10 font-semibold text-status-learned" : "border-line text-slate-400"}`}
+              >
+                {hideName[one]}
+              </button>
+            ))}
+          </div>
+          <div data-flip-card className={`-mt-3 flex min-h-0 flex-col overflow-y-auto ${inline ? "max-h-[50vh]" : ""}`}>
+            <DictionaryBody key={current} ui={ui} language={language} locale={locale} word={current} search={false} mask={mask} />
+          </div>
+          {shown ? (
+            <div className="flex gap-2">
+              <button type="button" data-flip-answer="unsure" onClick={() => answer(false)} className="flex-1 rounded-xl border border-line py-2.5 text-note text-slate-200 hover:bg-white/5">
+                {ui.flipAgainBtn}
+              </button>
+              {/* 넘기기 아이콘만(사용자 2026-11-28) — 이름은 aria-label·title. */}
+              <button type="button" data-flip-answer="known" aria-label={ui.flipGotBtn} title={ui.flipGotBtn} onClick={() => answer(true)} className="flex-1 rounded-xl bg-white/90 py-2.5 text-title font-semibold leading-none text-slate-900">
+                <span aria-hidden className="inline-block rtl:rotate-180">→</span>
+              </button>
+            </div>
+          ) : (
+            <button type="button" data-flip-reveal onClick={() => setShown(true)} className="rounded-xl bg-white/90 py-2.5 text-note font-semibold text-slate-900">
+              {ui.flipReveal}
+            </button>
+          )}
+        </>
+      ) : finished ? (
+        <div data-flip-done className="flex flex-col items-center gap-3 py-6">
+          <p className="text-title font-semibold text-ink">{ui.flipDone.replace("{n}", String(round.total)).replace("{m}", String(round.known.length))}</p>
+          {leftover.length ? (
+            <button
+              type="button"
+              data-flip-quiz
+              onClick={() => {
+                focusQuiz(language, leftover.map(wordKey));
+                onQuiz?.();
+              }}
+              className="rounded-full bg-white/90 px-4 py-2 text-note font-semibold text-slate-900"
+            >
+              ▶ {ui.keepTitle}
+            </button>
+          ) : null}
+          {/* 끝 화면 아래 네이티브 하나(버튼과 한 줄 넘게 띄움). */}
+          <div className="w-full pt-2">
+            <NativeAdSlot feedId="results" slotKey="flip-end" spaced />
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** 묶음 ▶ 넘겨 보기 창. 끝까지 넘기고 ✕·바깥으로 닫을 때만 전면 한 번(flipEnd). ▶ Quizbank·도중에 닫을 때는 없음. */
+export function BankFlip({ ui, language, locale, words, onClose }: { ui: UICopy; language: string; locale: string; words: readonly string[]; onClose: () => void }) {
+  const [finished, setFinished] = useState(false);
   const close = () => {
-    if (!current && round.total) void maybeShowInterstitial("flipEnd");
+    if (finished) void maybeShowInterstitial("flipEnd");
     onClose();
   };
   return (
@@ -69,74 +169,22 @@ export function BankFlip({ ui, language, locale, words, onClose }: { ui: UICopy;
           role="dialog"
           aria-modal="true"
           aria-label={ui.flipStart}
-          data-bank-flip
           onClick={(event) => event.stopPropagation()}
-          className="flex max-h-[88vh] w-full max-w-md flex-col gap-3 rounded-t-2xl border border-line bg-surface p-4 sm:rounded-2xl"
+          className="flex max-h-[88vh] w-full max-w-md flex-col rounded-t-2xl border border-line bg-surface p-4 sm:rounded-2xl"
         >
-          <div className="flex items-center gap-2">
-            <span className="text-meta tabular-nums text-slate-400">{current ? `${round.seen + 1} / ${round.total}` : ""}</span>
-            <span className="flex-1" />
-            <button type="button" aria-label={ui.billingClose} onClick={close} className="rounded-lg px-2 py-1 text-note text-slate-400 hover:bg-white/10">
-              ✕
-            </button>
-          </div>
-          {current ? (
-            <>
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label={ui.flipStart}>
-                {FLIP_HIDES.map((one) => (
-                  <button
-                    key={one}
-                    type="button"
-                    data-flip-hide={one}
-                    aria-pressed={hide === one}
-                    onClick={() => pickHide(one)}
-                    className={`rounded-lg border px-2.5 py-1 text-caption ${hide === one ? "border-status-learned/50 bg-status-learned/10 font-semibold text-status-learned" : "border-line text-slate-400"}`}
-                  >
-                    {hideName[one]}
-                  </button>
-                ))}
-              </div>
-              <div data-flip-card className="-mt-3 flex min-h-0 flex-col overflow-y-auto">
-                <DictionaryBody key={current} ui={ui} language={language} locale={locale} word={current} search={false} mask={mask} />
-              </div>
-              {shown ? (
-                <div className="flex gap-2">
-                  <button type="button" data-flip-answer="unsure" onClick={() => answer(false)} className="flex-1 rounded-xl border border-line py-2.5 text-note text-slate-200 hover:bg-white/5">
-                    {ui.flipAgainBtn}
-                  </button>
-                  {/* 넘기기 아이콘만(사용자 2026-11-28) — 이름은 aria-label·title. */}
-                  <button type="button" data-flip-answer="known" aria-label={ui.flipGotBtn} title={ui.flipGotBtn} onClick={() => answer(true)} className="flex-1 rounded-xl bg-white/90 py-2.5 text-title font-semibold leading-none text-slate-900">
-                    <span aria-hidden className="inline-block rtl:rotate-180">→</span>
-                  </button>
-                </div>
-              ) : (
-                <button type="button" data-flip-reveal onClick={() => setShown(true)} className="rounded-xl bg-white/90 py-2.5 text-note font-semibold text-slate-900">
-                  {ui.flipReveal}
-                </button>
-              )}
-            </>
-          ) : (
-            <div data-flip-done className="flex flex-col items-center gap-3 py-6">
-              <p className="text-title font-semibold text-ink">{ui.flipDone.replace("{n}", String(round.total)).replace("{m}", String(round.known.length))}</p>
-              {leftover.length ? (
-                <button
-                  type="button"
-                  data-flip-quiz
-                  onClick={() => {
-                    focusQuiz(language, leftover.map(wordKey));
-                    onClose();
-                  }}
-                  className="rounded-full bg-white/90 px-4 py-2 text-note font-semibold text-slate-900"
-                >
-                  ▶ {ui.keepTitle}
-                </button>
-              ) : null}
-              {/* 끝 화면 아래 네이티브 하나(버튼과 한 줄 넘게 띄움). */}
-              <div className="w-full pt-2">
-                <NativeAdSlot feedId="results" slotKey="flip-end" spaced />
-              </div>
-            </div>
-          )}
+          <FlipDeck
+            ui={ui}
+            language={language}
+            locale={locale}
+            words={words}
+            onFinished={() => setFinished(true)}
+            onQuiz={onClose}
+            headerEnd={
+              <button type="button" aria-label={ui.billingClose} onClick={close} className="rounded-lg px-2 py-1 text-note text-slate-400 hover:bg-white/10">
+                ✕
+              </button>
+            }
+          />
         </div>
       </div>
     </BodyLayer>

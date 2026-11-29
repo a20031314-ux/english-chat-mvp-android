@@ -12,6 +12,24 @@ const DAY = 24 * 60 * 60;
 /** 오늘 끝으로 보는 답한 열쇠 수(퀴즈 한 판). */
 export const TODAY_GOAL = 10;
 
+export type TodayLine = "homework" | "letters" | "call";
+
+/**
+ * 문제 아래 할 일(2026-11-29): 남아 있는 숙제 → 글자 → 통화.
+ * 각 값은 "아직 할 것이 있음". 학습 시간 줄과는 다른 층 — 퀴즈 n/10도 이 목록과 따로 이어진다.
+ */
+export function todayLines(open: { homework?: boolean; letters?: boolean; call?: boolean }): TodayLine[] {
+  const lines: TodayLine[] = [];
+  if (open.homework) lines.push("homework");
+  if (open.letters) lines.push("letters");
+  if (open.call) lines.push("call");
+  return lines;
+}
+
+export function nextTodayLine(open: { homework?: boolean; letters?: boolean; call?: boolean }): TodayLine | null {
+  return todayLines(open)[0] ?? null;
+}
+
 export function partOf(key: string): CardPart | null {
   if (key.startsWith("w|")) return "word";
   if (key.startsWith("e|")) return "expression";

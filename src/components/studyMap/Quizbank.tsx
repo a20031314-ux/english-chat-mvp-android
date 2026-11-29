@@ -8,8 +8,9 @@ import { gaugeField, noteStat, RANDOM_SHARE, statField } from "@/lib/curriculum/
 import { expressionAsk, grammarAsk, paragraphQuestion } from "@/lib/curriculum/ladderQuiz";
 import { loadParas, loadSpots, parasAt, spotsFor } from "@/lib/curriculum/spotLoad";
 import type { PreparedItem } from "@/lib/curriculum/preparedQuiz";
-import { reviewKeys as ledgerReview } from "@/lib/curriculum/todayCards";
-import { noteLedger, readLedger } from "@/lib/curriculum/logLedger";
+import { answeredToday, reviewKeys as ledgerReview, TODAY_GOAL } from "@/lib/curriculum/todayCards";
+import { LEDGER_EVENT, noteLedger, readLedger } from "@/lib/curriculum/logLedger";
+import { TodayCards } from "@/components/studyMap/TodayCards";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePremium } from "@/contexts/PremiumContext";
 import { apiUrl } from "@/lib/apiBase";
@@ -51,6 +52,24 @@ import { useVocabPreviewOptional } from "@/contexts/VocabPreviewContext";
  */
 
 const REVIEW_EVENT = "lb-review";
+
+/** 오늘 퀴즈로 답한 서로 다른 열쇠 수. 자정을 넘기면 그 시각의 오늘로 다시 센다. */
+function useAnsweredToday(language: string): number {
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const on = (event: Event) => {
+      const detail = (event as CustomEvent<{ language?: string }>).detail;
+      if (!detail?.language || detail.language === language) setTick((n) => n + 1);
+    };
+    window.addEventListener(LEDGER_EVENT, on);
+    return () => window.removeEventListener(LEDGER_EVENT, on);
+  }, [language]);
+  return useMemo(() => {
+    void tick;
+    const today = dayOfSeconds(Math.floor(Date.now() / 1000));
+    return answeredToday(readLedger(language), today, (t) => dayOfSeconds(t));
+  }, [language, tick]);
+}
 
 function localDay(now = new Date()): string {
   return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
@@ -577,6 +596,7 @@ export function Quizbank({
     reviewBatch.current = true;
     return takeBatch(due);
   };
+  const answered = useAnsweredToday(language);
   const moveGauge = (to: number) => {
     const next = Math.max(-2, Math.min(2, to)) as Gauge;
     if (next === gauge) return;
@@ -609,6 +629,7 @@ export function Quizbank({
         <button type="button" aria-label={ui.gaugeHarder} title={ui.gaugeHarder} onClick={() => moveGauge(gauge + 1)} disabled={gauge >= 2} className="h-6 w-6 rounded-full border border-line text-caption text-slate-300 disabled:opacity-30">
           +
         </button>
+        <span data-today-goal aria-label={ui.notebookToday} className={`ms-1 shrink-0 text-note tabular-nums ${answered >= TODAY_GOAL ? "text-good" : "text-slate-300"}`}>{`${Math.min(answered, TODAY_GOAL)}/${TODAY_GOAL}`}</span>
       </div>
       {/* Today line above the question — the cell that grew lights up briefly (same numbers as the Logbank today line). */}
       <InlineQuiz
@@ -634,6 +655,7 @@ export function Quizbank({
           )
         }
       />
+      <TodayCards ui={ui} language={language} locale={locale} />
     </div>
   );
   return children({

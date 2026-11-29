@@ -236,7 +236,7 @@ function AvatarFace({ account, size }: { account: PublicAccount | null; size: nu
   );
 }
 
-export function AccountCard({ ui, locale }: { ui: UICopy; locale: string }) {
+export function AccountCard({ ui, locale, compact = false }: { ui: UICopy; locale: string; compact?: boolean }) {
   const account = useAccount();
   const [open, setOpen] = useState(false);
   const [config, setConfig] = useState<AuthConfig | null>(null);
@@ -270,14 +270,25 @@ export function AccountCard({ ui, locale }: { ui: UICopy; locale: string }) {
   // 로그인 방식이 하나도 켜지지 않았으면(서버 설정 전) 카드를 숨긴다.
   if (!account && !canSignIn) return null;
 
+  const openSheet = () => {
+    setOpenedSignedOut(!account);
+    setOpen(true);
+  };
   return (
     <>
+      {compact ? (
+        <button
+          type="button"
+          onClick={openSheet}
+          aria-label={account ? account.profile.nickname || ui.accountEdit : ui.accountSignIn}
+          className="flex shrink-0 items-center justify-center rounded-full hover:bg-white/10"
+        >
+          <Avatar account={account} size={32} locale={locale} />
+        </button>
+      ) : (
       <button
         type="button"
-        onClick={() => {
-          setOpenedSignedOut(!account);
-          setOpen(true);
-        }}
+        onClick={openSheet}
         className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-3 text-start hover:bg-white/[0.06]"
       >
         <Avatar account={account} size={44} locale={locale} />
@@ -304,6 +315,7 @@ export function AccountCard({ ui, locale }: { ui: UICopy; locale: string }) {
           {account ? ui.accountEdit : ui.accountSignIn}
         </span>
       </button>
+      )}
       {open ? (
         <BodyLayer>
           <div

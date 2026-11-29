@@ -14082,70 +14082,241 @@
       ],
       "head": "c8b0c605",
       "status": "open"
+    },
+    {
+      "id": "a261129-2-1",
+      "at": "2026-11-29 09:07",
+      "kind": "apply",
+      "from": "2",
+      "to": "1",
+      "what": "My는 Quizbank 문제가 먼저 열림. 계정은 My 머리 사진으로만 열고, 사람·Room·메시지 계정 카드는 그대로.",
+      "files": [
+        "src/components/account/AccountCard.tsx",
+        "src/components/FindInMy.tsx",
+        "src/components/EnglishAnalysisViewer.tsx",
+        "src/components/EnglishAnalysisProvider.tsx"
+      ],
+      "features": [
+        "AI 채팅",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "이렇게도 말할 수 있었어요",
+        "1:1 메시지",
+        "단체방",
+        "사람",
+        "Room",
+        "첫 측정",
+        "Logbank",
+        "오늘의 학습",
+        "Quizbank",
+        "Languagebank",
+        "넘겨 보기",
+        "소재 수업",
+        "같이 배우기",
+        "사전 주석",
+        "칸 설명",
+        "문장분석",
+        "My에서 찾기",
+        "계정 카드·로그인",
+        "랜덤 연결"
+      ],
+      "base": "HEAD",
+      "head": "3a890a1c",
+      "status": "open"
+    },
+    {
+      "id": "a261129-2-2",
+      "at": "2026-11-29 09:07",
+      "kind": "apply",
+      "from": "2",
+      "to": "3",
+      "what": "My는 Quizbank 문제가 먼저 열림. 계정은 My 머리 사진으로만 열고, 사람·Room·메시지 계정 카드는 그대로.",
+      "files": [
+        "src/components/ChatWindow.tsx",
+        "src/components/roleplay/CallParts.tsx",
+        "src/components/roleplay/CallReplay.tsx",
+        "src/components/roleplay/callHooks.ts",
+        "src/components/RoleplayPast.tsx",
+        "src/components/ExpressionPeek.tsx",
+        "src/components/roleplay/CallRecap.tsx",
+        "src/components/RoleplayScreen.tsx",
+        "src/components/CallHost.tsx",
+        "src/components/conversation/LineTools.tsx",
+        "src/components/videoLearning/CurrentSubtitleCard.tsx",
+        "src/lib/pack/pack.ts"
+      ],
+      "features": [
+        "AI 채팅",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "이렇게도 말할 수 있었어요",
+        "1:1 메시지",
+        "단체방",
+        "사람",
+        "Room",
+        "첫 측정",
+        "Logbank",
+        "오늘의 학습",
+        "Quizbank",
+        "Languagebank",
+        "넘겨 보기",
+        "소재 수업",
+        "같이 배우기",
+        "사전 주석",
+        "칸 설명",
+        "문장분석",
+        "My에서 찾기",
+        "계정 카드·로그인",
+        "랜덤 연결"
+      ],
+      "base": "HEAD",
+      "head": "3a890a1c",
+      "status": "open"
+    },
+    {
+      "id": "a261129-2-3",
+      "at": "2026-11-29 09:07",
+      "kind": "apply",
+      "from": "2",
+      "to": "4",
+      "what": "My는 Quizbank 문제가 먼저 열림. 계정은 My 머리 사진으로만 열고, 사람·Room·메시지 계정 카드는 그대로.",
+      "files": [
+        "src/components/invite/InviteWelcome.tsx",
+        "src/components/rooms/MessagesTab.tsx",
+        "src/components/rooms/PeopleTab.tsx",
+        "src/components/rooms/RandomScreen.tsx",
+        "src/components/rooms/RoomCall.tsx",
+        "src/components/rooms/RoomDm.tsx",
+        "src/components/rooms/RoomGroups.tsx",
+        "src/components/rooms/RoomsScreen.tsx"
+      ],
+      "features": [
+        "AI 채팅",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "이렇게도 말할 수 있었어요",
+        "1:1 메시지",
+        "단체방",
+        "사람",
+        "Room",
+        "첫 측정",
+        "Logbank",
+        "오늘의 학습",
+        "Quizbank",
+        "Languagebank",
+        "넘겨 보기",
+        "소재 수업",
+        "같이 배우기",
+        "사전 주석",
+        "칸 설명",
+        "문장분석",
+        "My에서 찾기",
+        "계정 카드·로그인",
+        "랜덤 연결"
+      ],
+      "base": "HEAD",
+      "head": "3a890a1c",
+      "status": "open"
+    },
+    {
+      "id": "a261129-2-4",
+      "at": "2026-11-29 09:42",
+      "kind": "apply",
+      "from": "2",
+      "to": "3",
+      "what": "틀린 곳 찾기에서 seeing을 누르면 앞의 to로 잡혀 바로 틀리던 것을, 누른 자리의 낱말로 고침",
+      "files": [
+        "src/components/roleplay/CallReplay.tsx",
+        "src/lib/roleplay/talkMemory.ts"
+      ],
+      "features": [
+        "이렇게도 말할 수 있었어요",
+        "Logbank",
+        "오늘의 학습",
+        "Quizbank",
+        "소재 수업",
+        "칸 설명"
+      ],
+      "base": null,
+      "head": "3a890a1c",
+      "status": "open"
+    },
+    {
+      "id": "a261129-2-5",
+      "at": "2026-11-29 09:56",
+      "kind": "apply",
+      "from": "2",
+      "to": "3",
+      "what": "쓰는 문제(빈칸·대화 채우기·틀린 곳 고치기·복합 빈칸)는 답한 뒤 그 답이 맞는 이유와 다른 정답을 보여 준다. 숙제 퀴즈의 빈칸 쓰기에서도 같은지 봐 주세요.",
+      "files": [
+        "src/components/roleplay/CallReplay.tsx"
+      ],
+      "features": [
+        "이렇게도 말할 수 있었어요",
+        "Logbank",
+        "오늘의 학습",
+        "Quizbank",
+        "소재 수업",
+        "칸 설명"
+      ],
+      "base": null,
+      "head": "3a890a1c",
+      "status": "open"
+    },
+    {
+      "id": "a261129-2-6",
+      "at": "2026-11-29 10:06",
+      "kind": "apply",
+      "from": "2",
+      "to": "1",
+      "what": "대화 채우기 해석이 영어 원문이면 버리고, 학습 언어 구간만 앱 언어로 다시 옮김",
+      "files": [
+        "src/components/EnglishAnalysisProvider.tsx"
+      ],
+      "features": [
+        "통화",
+        "이렇게도 말할 수 있었어요",
+        "Logbank",
+        "오늘의 학습",
+        "Quizbank",
+        "소재 수업",
+        "칸 설명"
+      ],
+      "base": null,
+      "head": "3a890a1c",
+      "status": "open"
+    },
+    {
+      "id": "a261129-2-7",
+      "at": "2026-11-29 10:06",
+      "kind": "apply",
+      "from": "2",
+      "to": "3",
+      "what": "대화 채우기 해석이 영어 원문이면 버리고, 학습 언어 구간만 앱 언어로 다시 옮김",
+      "files": [
+        "src/components/RoleplayScreen.tsx",
+        "src/components/roleplay/CallReplay.tsx",
+        "src/components/RoleplayPast.tsx",
+        "src/components/CallHost.tsx"
+      ],
+      "features": [
+        "통화",
+        "이렇게도 말할 수 있었어요",
+        "Logbank",
+        "오늘의 학습",
+        "Quizbank",
+        "소재 수업",
+        "칸 설명"
+      ],
+      "base": null,
+      "head": "3a890a1c",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-11-23 00:51",
-      "from": "3",
-      "base": "e3929f58997afd60aa69ff2b46e61c38d24d5a6b",
-      "head": "8e69d48",
-      "what": "글자부터: Quizbank 늘 보임, 오늘의 학습에 글자 줄 추가",
-      "tabs": [
-        "2"
-      ],
-      "asks": [
-        "a261123-3-2"
-      ]
-    },
-    {
-      "at": "2026-11-23 14:56",
-      "from": "3",
-      "base": "beb01e3faba90a74265600810de6c484fa27163b",
-      "head": "9664a94",
-      "what": "옛 앱 서버 지움(최소 지원 2.76)",
-      "tabs": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "asks": [
-        "a261123-3-3",
-        "a261123-3-4",
-        "a261123-3-5"
-      ]
-    },
-    {
-      "at": "2026-11-23 18:35",
-      "from": "3",
-      "base": "945bf496854f942b7a498f60db997a2f6f0d3e41",
-      "head": "7950b2c",
-      "what": "기능어 뜻 고르기 같은 품사만",
-      "tabs": [
-        "1",
-        "2",
-        "3"
-      ],
-      "asks": [
-        "a261123-3-6",
-        "a261123-3-7"
-      ]
-    },
-    {
-      "at": "2026-11-23 19:06",
-      "from": "2",
-      "base": "b56f8ed5655c7ae27b351f996963269830268c25",
-      "head": "b56f8ed",
-      "what": "통화 차례 끝 쉼 900ms → 1.8초(CALL_SILENCE_MS, 머뭇거림에 튜터가 끼어들지 않게) — 튜터 답이 그만큼 늦게 시작",
-      "tabs": [
-        "2",
-        "3"
-      ],
-      "asks": [
-        "a261123-2-1"
-      ]
-    },
     {
       "at": "2026-11-23 19:20",
       "from": "3",
@@ -14715,12 +14886,71 @@
         "a261128-2-13",
         "a261128-2-14"
       ]
+    },
+    {
+      "at": "2026-11-29 09:07",
+      "from": "2",
+      "base": "HEAD",
+      "head": "3a890a1c",
+      "what": "My는 Quizbank 문제가 먼저 열림. 계정은 My 머리 사진으로만 열고, 사람·Room·메시지 계정 카드는 그대로.",
+      "tabs": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a261129-2-1",
+        "a261129-2-2",
+        "a261129-2-3"
+      ]
+    },
+    {
+      "at": "2026-11-29 09:42",
+      "from": "2",
+      "base": null,
+      "head": "3a890a1c",
+      "what": "틀린 곳 찾기에서 seeing을 누르면 앞의 to로 잡혀 바로 틀리던 것을, 누른 자리의 낱말로 고침",
+      "tabs": [
+        "2",
+        "3"
+      ],
+      "asks": [
+        "a261129-2-4"
+      ]
+    },
+    {
+      "at": "2026-11-29 09:56",
+      "from": "2",
+      "base": null,
+      "head": "3a890a1c",
+      "what": "쓰는 문제(빈칸·대화 채우기·틀린 곳 고치기·복합 빈칸)는 답한 뒤 그 답이 맞는 이유와 다른 정답을 보여 준다. 숙제 퀴즈의 빈칸 쓰기에서도 같은지 봐 주세요.",
+      "tabs": [
+        "2",
+        "3"
+      ],
+      "asks": [
+        "a261129-2-5"
+      ]
+    },
+    {
+      "at": "2026-11-29 10:06",
+      "from": "2",
+      "base": null,
+      "head": "3a890a1c",
+      "what": "대화 채우기 해석이 영어 원문이면 버리고, 학습 언어 구간만 앱 언어로 다시 옮김",
+      "tabs": [
+        "1",
+        "2",
+        "3"
+      ],
+      "asks": [
+        "a261129-2-6",
+        "a261129-2-7"
+      ]
     }
   ],
   "seq": {
-    "261128-3": 10,
-    "261128-watch": 11,
-    "261128-4": 3,
-    "261128-2": 14
+    "261129-2": 7
   }
 }

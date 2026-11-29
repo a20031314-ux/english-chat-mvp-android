@@ -107,7 +107,7 @@ function useDayResults(language: string): DayResult[] {
 /** notes = 그날 통화 카드(callNotes — 튜터 메모, 원문이 밀려난 통화도). */
 type Day = { day: string; items: LogItem[]; quiz: QuizDays[string] | null; results: DayResult[]; calls: SavedConversation[]; notes: CallNote[] };
 
-/** 날마다 묶은 기록 — Logbank와 My 맨 위 오늘의 학습(TodayTimeline)이 같은 재료. */
+/** 날마다 묶은 기록 — Logbank 그날과 오늘의 학습 시간 줄(TodayTimeline)이 같은 재료. 숙제·통화는 이 줄 밖. */
 function useLogDays(language: string, items: readonly LogItem[]) {
   const quiz = useQuizDays(language);
   const results = useDayResults(language);
@@ -866,22 +866,20 @@ function DayTimeline({
   );
 }
 
-/** 학습 시간 덩어리 줄들(시각 · 어디서 · 분 · 요소별 수 · ✓✗) — 그날 세부와 My 맨 위 오늘의 학습이 같이 씀. children = 뒤에 이어 붙는 칸(오늘 할 것). */
+/** 학습 시간 덩어리 줄들(시각 · 어디서 · 분) — 그날 세부와 오늘의 학습 시간 줄이 같이 씀. 숙제·통화는 이 줄에 잇지 않는다. */
 function SessionRows({
   ui,
   sessions,
   clock,
   onOpen,
   fold = false,
-  children,
 }: {
   ui: UICopy;
   sessions: readonly Session[];
   clock: Intl.DateTimeFormat;
   onOpen: (start: number) => void;
-  /** 오늘의 학습: 마지막 학습 덩어리만, 앞의 것은 이전 학습 n을 눌러 펼침(사용자 2026-11-28). */
+  /** 학습 시간: 마지막 덩어리만, 앞의 것은 이전 학습 n을 눌러 펼침(사용자 2026-11-28). */
   fold?: boolean;
-  children?: ReactNode;
 }) {
   const box = "rounded-xl border border-line bg-white/[0.02]";
   const range = (one: Session) => {
@@ -924,7 +922,7 @@ function SessionRows({
                 </span>
               </button>
             </div>
-            {next || children ? (
+            {next ? (
               <div className="flex gap-3">
                 <div className="flex w-16 shrink-0 justify-center">
                   <span aria-hidden className="min-h-3 w-0.5 bg-line" />
@@ -934,46 +932,36 @@ function SessionRows({
           </li>
         );
       })}
-    {children}
     </ol>
   );
 }
 
 /**
- * 오늘 칸 하나(오늘의 학습 아래쪽 할 것 — 사용자 2026-11-14 "타임라인 중심으로 합치기"): 학습 시간 줄과 같은 선 위,
- * 왼쪽 빈 동그라미(끝나면 ✓) · 아이콘 · 이름 · 오른쪽 기준(퀴즈 4/10) · ›.
+ * 오늘의 학습 칸(숙제·글자·통화). 학습 시간 줄의 시각 칸·이어지는 선 위에 올리지 않는다(사용자 2026-11-29).
  */
-export function TodaySlot({ kind, done, icon, name, goal, sub, last, onClick }: { kind: string; done: boolean; icon: ReactNode; name: string; goal?: string; sub?: string; last?: boolean; onClick: () => void }) {
+export function TodaySlot({ kind, done, icon, name, goal, sub, onClick }: { kind: string; done: boolean; icon: ReactNode; name: string; goal?: string; sub?: string; onClick: () => void }) {
   return (
-    <li className="flex gap-3">
-      <div className="flex w-16 shrink-0 flex-col items-center">
-        <span aria-hidden className={`mt-2.5 flex h-5 w-5 items-center justify-center rounded-full border text-caption ${done ? "border-good text-good" : "border-line text-transparent"}`}>✓</span>
-        {last ? null : <span className="w-0.5 flex-1 bg-line" />}
-      </div>
-      <div className="flex min-w-0 flex-1 pb-2">
-        <button
-          type="button"
-          data-today-card={kind}
-          data-done={done ? "1" : undefined}
-          onClick={onClick}
-          className={`flex min-h-11 w-full items-center gap-2 rounded-xl border border-dashed px-3 py-2 text-start hover:bg-white/5 ${done ? "border-line opacity-60" : "border-line"}`}
-        >
-          <span aria-hidden className="flex w-6 shrink-0 items-center justify-center text-title">{icon}</span>
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate text-chat font-semibold text-ink">{name}</span>
-            {sub ? <span dir="auto" className="truncate text-caption text-slate-400">{sub}</span> : null}
-          </span>
-          {goal ? <span data-today-goal className={`shrink-0 text-note tabular-nums ${done ? "text-good" : "text-slate-300"}`}>{goal}</span> : null}
-          <span aria-hidden className="shrink-0 text-caption text-slate-300 rtl:rotate-180">›</span>
-        </button>
-      </div>
-    </li>
+    <button
+      type="button"
+      data-today-card={kind}
+      data-done={done ? "1" : undefined}
+      onClick={onClick}
+      className={`flex min-h-11 w-full items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-start hover:bg-white/10 ${done ? "opacity-60" : ""}`}
+    >
+      <span aria-hidden className="flex w-6 shrink-0 items-center justify-center text-title">{icon}</span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="truncate text-chat font-semibold text-ink">{name}</span>
+        {sub ? <span dir="auto" className="truncate text-caption text-slate-400">{sub}</span> : null}
+      </span>
+      {goal ? <span className={`shrink-0 text-note tabular-nums ${done ? "text-good" : "text-slate-300"}`}>{goal}</span> : null}
+      <span aria-hidden className="shrink-0 text-caption text-slate-300 rtl:rotate-180">›</span>
+    </button>
   );
 }
 
 /**
- * My 맨 위 오늘의 학습 = 오늘 타임라인(사용자 2026-11-14): 오늘 한 학습 시간 줄(그날 세부와 같은 줄, 누르면 그 덩어리 세부)
- * 뒤에 오늘 할 것 칸(children = TodaySlot). 머리 = title · ⏱ 오늘 학습 분.
+ * 오늘 한 학습만(사용자 2026-11-29). 시각 막대 줄 — 숙제·통화는 여기 잇지 않는다.
+ * 학습이 없으면 아무것도 안 그린다. 머리 = title · ⏱ 오늘 학습 분.
  */
 export function TodayTimeline({
   ui,
@@ -981,14 +969,12 @@ export function TodayTimeline({
   locale,
   title,
   grammarName = () => "",
-  children,
 }: {
   ui: UICopy;
   language: string;
   locale: string;
   title: ReactNode;
   grammarName?: (stage: number, index: number) => string;
-  children?: ReactNode;
 }) {
   const { allDays } = useLogDays(language, NO_ITEMS);
   const ledger = useLedger(language);
@@ -1004,15 +990,14 @@ export function TodayTimeline({
     const [stage, index] = key.slice(2).split(":").map(Number);
     return grammarName?.(stage ?? 0, index ?? 0) || ladderName(language, locale, key);
   };
+  if (!sessions.length) return null;
   return (
-    <div data-today-timeline className="flex flex-col gap-2">
+    <div data-today-timeline className="mt-4 flex flex-col gap-2 border-t border-white/10 pt-3">
       <div className="flex items-center gap-2">
-        <div className="flex min-w-0 flex-1 items-center gap-2">{title}</div>
+        <div className="flex min-w-0 flex-1 items-center gap-2 text-caption font-semibold text-slate-400">{title}</div>
         {minutes ? <span data-today-minutes title={ui.logStudyTime} className="shrink-0 text-note tabular-nums text-slate-300">{`⏱ ${minutes}′`}</span> : null}
       </div>
-      <SessionRows ui={ui} sessions={sessions} clock={clock} onOpen={setOpenAt} fold>
-        {children}
-      </SessionRows>
+      <SessionRows ui={ui} sessions={sessions} clock={clock} onOpen={setOpenAt} fold />
       {openAt !== null ? (
         <LogSheet title={dayFormat(locale, today)} ui={ui} onClose={() => setOpenAt(null)}>
           <DayTimeline ui={ui} language={language} locale={locale} day={day} ledger={ledger} grammarName={grammarName} keyLabel={keyLabel} startOpen={openAt} fallback={null} />

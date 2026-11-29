@@ -25,7 +25,7 @@ import { Logbank } from "@/components/studyMap/Logbank";
 
 /**
  * My 칸 셋 [Logbank · Quizbank · Languagebank] — 위 칸 이름 줄이 탭, 누른 칸 하나만 제자리에, 칸을 누르면 전체 화면.
- * Logbank = 오늘 카드·배운 것·학습 타임라인, Quizbank = 한 흐름 퀴즈(TodayPlan), Languagebank = 사전(+ 글자가 다른 언어면 글자·소리 칸).
+ * 열면 Quizbank 문제. Logbank = 기록, Languagebank = 사전(+ 글자가 다른 언어면 글자·소리 칸, 찾기 아래 넘겨 보기 카드).
  * 재료는 /api/notebook(단계·문법 칸 이름·고친 줄·Logbank 기록). 칸 이름·흐름은 hub/app/STRUCTURE.md "My".
  */
 
@@ -73,8 +73,8 @@ export function NotebookSection({
   useScriptPack(language);
   useItemStats(language);
   const [book, setBook] = useState<Book | null>(null);
-  // 첫 칸은 Logbank — 통화 끝 숙제 "글자·소리"로 들어왔으면 Languagebank(그 칸이 글자 칸을 연다, lettersOpen.ts).
-  const [tab, setTab] = useState<MyLayer>(() => (peekLettersOpen(language) ? "lang" : "log"));
+  // 첫 칸은 Quizbank 문제. 통화 끝 숙제 "글자·소리"로 들어왔으면 Languagebank(lettersOpen.ts). 1시간 안 다시 켜면 하던 칸(resumeSpot).
+  const [tab, setTab] = useState<MyLayer>(() => (peekLettersOpen(language) ? "lang" : "keep"));
   const openLayer = (next: MyLayer) => {
     setTab(next);
     scrollToTabs();
@@ -115,11 +115,14 @@ export function NotebookSection({
     const node = book.nodes.find((one) => one.chapter === "grammar" && one.stage === stage && one.index === index);
     return node ? nameOf(node.id) : "";
   };
+  const quiz = book.parts?.some((row) => row.scripts);
   return (
     <>
-    <div className="mb-4">
-      <TodayCards ui={ui} language={language} locale={locale} grammarName={grammarName} />
-    </div>
+    {quiz ? null : (
+      <div className="mb-3">
+        <TodayCards ui={ui} language={language} locale={locale} />
+      </div>
+    )}
     <MyLayers
       ui={ui}
       tab={tab}
@@ -141,7 +144,7 @@ export function NotebookSection({
         />
       }
       plan={
-        book.parts?.some((row) => row.scripts)
+        quiz
           ? (render) => (
               <Quizbank
                 ui={ui}
