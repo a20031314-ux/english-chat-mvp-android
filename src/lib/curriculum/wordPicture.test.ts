@@ -37,7 +37,8 @@ test("그림 문제: 물음·문장 없이 그림과 뜻 넷, 한 번 내면 다
   assert.equal(made.mark, "apple");
   assert.equal(made.card, undefined);
   assert.equal(made.options.length, 4);
-  assert.equal(made.options[made.answer]!.raw, "사과");
+  assert.equal(made.options[made.answer]!.raw, "apple");
+  assert.ok(made.options.every((option) => option.raw && !/\p{Script=Hangul}/u.test(option.raw)));
   noteAsked("en", "w|apple", PICTURE_MARK);
   assert.equal(pictureQuiz("en", "w|apple", "s"), null);
   assert.equal(pictureQuiz("en", "w|notaword", "s"), null);

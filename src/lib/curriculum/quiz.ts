@@ -86,7 +86,7 @@ export type QuizQuestion =
   /** 낱말 스스로 체크(그럴듯한 보기가 셋 안 모일 때): 밑줄 낱말 → [알아요 | 모르겠어요] → 뜻 → [맞았어요 | 틀렸어요]. */
   /** 틀린 문장 고르기(ladderQuiz.ts choiceQuestion): 넷 중 틀린 문장. why = 답한 뒤 까닭(앱 언어). */
   | { kind: "pick"; text: string; lines: string[]; answer: number; why: string; from: string; /** 고친 문장 — 답한 뒤 틀린 자리만 지우고 바꿔 보임. */ fixed?: string }
-  | { kind: "meaning"; text: string; options: ScriptGloss[]; answer: number; gloss: ScriptGloss; from: string; /** 단어 퀴즈: 문장 안 밑줄 낱말 — 보기는 그 낱말의 뜻. */ mark?: string; /** 카드 모양(개편, cardQuiz) — 낱말·예문은 보이고 뜻 칸만 가림. */ card?: QuizCardFace; /** 그림 문제 — 문장·단어 없이 이 그림과 뜻 보기만. 맞혀도 앎으로 치지 않는다. */ picture?: string };
+  | { kind: "meaning"; text: string; options: ScriptGloss[]; answer: number; gloss: ScriptGloss; from: string; /** 단어 퀴즈: 문장 안 밑줄 낱말 — 보기는 그 낱말의 뜻. */ mark?: string; /** 카드 모양(개편, cardQuiz) — 낱말·예문은 보이고 뜻 칸만 가림. */ card?: QuizCardFace; /** 그림 문제 — 문장 없이 이 그림과 학습 언어 낱말 보기. 맞혀도 앎으로 치지 않는다. */ picture?: string };
 
 /**
  * 학습 조합(2026-10-29 사용자 "방식에 이름을 붙이기보다 나눠서 고르거나 학습 조합을 짜 주는 식"):
@@ -1418,8 +1418,34 @@ export function cardQuiz(language: string, key: string, mode: "hide" | "show", s
 }
 
 /**
- * 그림 문제 — 물음 줄 없이 그림과 뜻 보기 넷. 보기 고르는 법은 뜻 문제(cardQuiz)와 같다.
- * 그림이 없거나, 이 표제어를 이미 그림으로 냈거나, 보기가 넷이 안 되면 null(그때는 예문 뜻 문제).
+ * 그림 문제의 보기 넷 — 학습 언어 낱말. 앱 언어 뜻은 쓰지 않는다(영어를 배우는데 보기가 한국어로 나오면 그 말을 고르는 문제가 아님).
+ * 정답은 이 표제어, 오답은 다른 그림의 표제어. 셋이 안 모이면 null.
+ */
+function pictureWordOptions(language: string, lemma: string, seed: string): { options: ScriptGloss[]; answer: number } | null {
+  const concepts = pictureConcepts(language);
+  const norm = (word: string) => word.normalize("NFC").toLocaleLowerCase();
+  const mine = concepts.find((concept) => concept.lemmas.some((word) => norm(word) === norm(lemma)));
+  if (!mine) return null;
+  const answer = mine.lemmas.find((word) => norm(word) === norm(lemma)) ?? lemma;
+  const seen = new Set(mine.lemmas.map(norm));
+  const random = rng(`${seed}|picture|${lemma}`);
+  const wrong: string[] = [];
+  for (const concept of shuffled(concepts.filter((concept) => concept.id !== mine.id), random)) {
+    const word = concept.lemmas.find((one) => one && !seen.has(norm(one)));
+    if (!word) continue;
+    seen.add(norm(word));
+    wrong.push(word);
+    if (wrong.length >= 3) break;
+  }
+  if (wrong.length < 3) return null;
+  const right: ScriptGloss = { en: "", raw: answer };
+  const options = shuffled([right, ...wrong.map((raw): ScriptGloss => ({ en: "", raw }))], random);
+  return { options, answer: options.indexOf(right) };
+}
+
+/**
+ * 그림 문제 — 물음 줄 없이 그림과 학습 언어 낱말 보기 넷.
+ * 그림이 없거나, 이 표제어를 이미 그림으로 냈거나, 카드·보기가 없으면 null(그때는 예문 뜻 문제).
  * 문장·단어는 답하기 전에 안 보인다. mark 는 답한 뒤에 보여줄 표제어.
  */
 export function pictureQuiz(language: string, key: string, seed: string): QuizQuestion | null {
@@ -1429,11 +1455,13 @@ export function pictureQuiz(language: string, key: string, seed: string): QuizQu
   if (!file || askedTexts(language, key).includes(PICTURE_MARK)) return null;
   const made = cardQuiz(language, key, "hide", seed);
   if (!made || made.kind !== "meaning") return null;
+  const words = pictureWordOptions(language, lemma, seed);
+  if (!words) return null;
   return {
     kind: "meaning",
     text: "",
-    options: made.options,
-    answer: made.answer,
+    options: words.options,
+    answer: words.answer,
     gloss: made.gloss,
     from: key,
     mark: lemma,
