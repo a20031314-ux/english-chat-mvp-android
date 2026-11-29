@@ -17,7 +17,7 @@ import { apiUrl } from "@/lib/apiBase";
 import { entitlementHeaders } from "@/lib/billing/billingService";
 import type { UICopy } from "@/lib/copy";
 import type { ReviewMap } from "@/lib/curriculum/dailyPlan";
-import { askedTexts, bundleQuiz, cardQuiz, noteAsked, registerQuizSources, type QuizCard, type QuizQuestion } from "@/lib/curriculum/quiz";
+import { askedTexts, bundleQuiz, cardQuiz, nextPictureQuiz, noteAsked, registerQuizSources, upcomingPictureKeys, type QuizCard, type QuizQuestion } from "@/lib/curriculum/quiz";
 import { announceKnown, useCheckups } from "@/lib/curriculum/useCheckups";
 import { confirmDue, knownState } from "@/lib/curriculum/known";
 import { useWordBank } from "@/lib/curriculum/useWordBank";
@@ -208,8 +208,8 @@ export function Quizbank({
     const rest = pickLevelWords(circleRef.current, { ...lv, b: lv.b * gaugeWordScale(gauge) }, { n: n - mine.length, ranked, cuts, usable, known: knownWord, skip: new Set([...(options.skip ?? []), ...mine]), want: options.want });
     return [...mine, ...rest];
   };
-  // 수준 근처인데 아직 카드가 없는 낱말(열둘까지) — 그 묶음을 받아 오게.
-  const needKey = bank ? levelPick(16, { want: true }).filter((key) => !bank.ready.has(key)).slice(0, 12).join("\n") : "";
+  // 수준 근처인데 아직 카드가 없는 낱말(열둘까지)과, 곧 낼 그림의 낱말 — 그 묶음을 받아 오게.
+  const needKey = bank ? [...levelPick(16, { want: true }).filter((key) => !bank.ready.has(key)).slice(0, 12), ...upcomingPictureKeys(language, 8).filter((key) => !bank.ready.has(key))].join("\n") : "";
   useEffect(() => {
     // 열쇠 안에 "|"가 있어(w|낱말) 줄바꿈으로 잇고 나눈다.
     setCircleNeed(needKey ? needKey.split("\n") : []);
