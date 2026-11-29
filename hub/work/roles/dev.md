@@ -17,6 +17,7 @@
 
 ## 끝낼 때
 - 커밋에 이 파일(열린 일 갱신)과 `hub/chat/log/YYYY-MM.md` 한 항목을 같이 넣는다. 끝난 일은 열린 일에서 지운다(세부는 log에만).
+- 화면·서버를 고쳤으면 그 커밋을 main에 push한다(STATE "시험 앱은 고친 뒤 바로 main에 push"). "사이트에 올려줘"를 기다리지 않는다.
 - 기능이 생기거나 빠지면 `scripts/features.json` → `node scripts/features.mjs`, 바꾼 기능의 옛 화면·문구·문서 줄은 같은 커밋에서 지운다(`npm run check:features`).
 - 화면·기능·한도가 바뀌었으면 `PRODUCT.md`·`hub/app/STRUCTURE.md` 위쪽의 그 줄을 새로 쓴다.
 - 출시가 필요한 변경이면 `inbox.md`에 `dev → store` 한 줄, 화면이 바뀌었으면 `dev → qa` 한 줄(무엇을 어떤 언어 조합으로 볼지).

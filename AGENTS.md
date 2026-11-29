@@ -38,6 +38,21 @@ Never treat the pass as "keep going until it looks right", never hold a commit
 open while repairing everything it found, and never fold coding, tests and a
 long browser pass into one turn that does not end.
 
+# Test app, straight to the site
+
+The test app loads https://www.languagebank.net (user 2026-11-29). When a
+change to a screen or the server is finished, commit it and push to main in
+that same turn. Do not wait for "사이트에 올려줘". The public site gets the
+same deploy; that is intended. Do not rebuild or reinstall the APK. The Play
+app keeps its bundled files and does not pick this up.
+
+Do not attach the browser wrap-up above to this push. That pass runs only when
+the user asks to save or push as a wrap-up.
+
+Do not push secrets, anything under `tmp/`, signing files, or a tree while
+`npm run build:capacitor` has moved `src/app/api` aside. Do not push a commit
+that fails the type check. Do not include another chat's unfinished files.
+
 # Language combinations
 
 The app teaches fourteen languages through fourteen interface languages, and
