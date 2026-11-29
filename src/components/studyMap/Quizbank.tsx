@@ -275,6 +275,9 @@ export function Quizbank({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gaps, redo.map((item) => `${item.frame}:${item.card.wrong}`).join("|")]);
 
+  // 시각 전에 돌아가도 훅 수는 같아야 한다. 아래에서 부르면 다시 그릴 때 훅이 늘어 화면이 멈춘다.
+  const answered = useAnsweredToday(language);
+
   if (!now) return null;
 
   // 결과를 열쇠마다(묶음 퀴즈는 여럿을 한 번에 — 상태를 한 번에 고쳐 덮어쓰지 않게).
@@ -605,7 +608,6 @@ export function Quizbank({
     reviewBatch.current = true;
     return takeBatch(due);
   };
-  const answered = useAnsweredToday(language);
   const moveGauge = (to: number) => {
     const next = Math.max(-2, Math.min(2, to)) as Gauge;
     if (next === gauge) return;
