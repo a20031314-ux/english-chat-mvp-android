@@ -18,7 +18,8 @@ import { useScript } from "@/components/studyMap/ScriptPractice";
 import { TodaySlot, TodayTimeline } from "@/components/studyMap/Logbank";
 
 /**
- * 문제 아래 두 층(2026-11-29). 오늘의 학습 = 남아 있는 숙제·글자·통화 카드(시간 줄 없음).
+ * My의 오늘(2026-11-29). 칸(Quizbank·Logbank·Languagebank) 밖, 위.
+ * 오늘의 학습 = 남아 있는 숙제·글자·통화 카드(시간 줄 없음).
  * 학습 시간 = 오늘 한 학습만, 그 아래 시각 막대. 퀴즈 n/10은 Quizbank 게이지 줄.
  */
 export function TodayCards({ ui, language, locale }: { ui: UICopy; language: string; locale: string }) {

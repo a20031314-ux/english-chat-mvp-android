@@ -18,11 +18,15 @@ const iosPlugins = (() => {
 })();
 
 /**
- * Production Play Store builds should load bundled assets from `www/` inside the
- * Capacitor WebView (no remote server.url).
+ * 두 가지 빌드가 이 값으로 갈린다. 저장소에는 주소를 적지 않는다.
  *
- * For local live reload only, set CAPACITOR_DEV_SERVER_URL, e.g.:
- *   CAPACITOR_DEV_SERVER_URL=http://192.168.0.10:3000
+ * - 시험 앱(디버그 APK): 만들 때 CAPACITOR_DEV_SERVER_URL=https://www.languagebank.net
+ *   앱은 안에 넣은 화면 대신 운영 사이트를 연다. main에 올린 화면은 배포 뒤 그 앱에 바로 보인다.
+ *   네이티브 플러그인이 바뀔 때만 APK를 다시 깐다.
+ * - Play 출시(npm run pc:build, npm run build:android): 이 값을 넣지 않는다.
+ *   앱은 www/ 안 파일을 연다. 사이트 배포와 따로다.
+ *
+ * 로컬 미리보기만 할 때는 http://192.168.0.10:3000 처럼 넣는다.
  */
 const devServerUrl = process.env.CAPACITOR_DEV_SERVER_URL?.trim();
 

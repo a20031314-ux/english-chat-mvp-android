@@ -10,7 +10,6 @@ import { loadParas, loadSpots, parasAt, spotsFor } from "@/lib/curriculum/spotLo
 import type { PreparedItem } from "@/lib/curriculum/preparedQuiz";
 import { answeredToday, reviewKeys as ledgerReview, TODAY_GOAL } from "@/lib/curriculum/todayCards";
 import { LEDGER_EVENT, noteLedger, readLedger } from "@/lib/curriculum/logLedger";
-import { TodayCards } from "@/components/studyMap/TodayCards";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePremium } from "@/contexts/PremiumContext";
 import { apiUrl } from "@/lib/apiBase";
@@ -666,7 +665,6 @@ export function Quizbank({
           )
         }
       />
-      <TodayCards ui={ui} language={language} locale={locale} />
     </div>
   );
   return children({

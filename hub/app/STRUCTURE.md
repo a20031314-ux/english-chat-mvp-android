@@ -21,7 +21,7 @@
 ├ My map ─ 머리 사진 = 계정(AccountCard compact. 사람·Room·메시지에는 계정 카드) · 🎁 초대 보상 · 🤝 메이트·팀
 │          열면 Quizbank 문제(칸 이름 줄의 기본은 keep. 1시간 안이면 하던 칸 resumeSpot, 글자 숙제로 들어오면 Languagebank)
 │          오늘의 학습 = 게이지 줄 n/10(todayCards.ts answeredToday, 10이 되어도 문제는 이어짐)
-│              문제 아래 두 층(studyMap/TodayCards todayLines). 할 일 카드(시간 줄 없음):
+│              칸 위 두 층(studyMap/TodayCards — Quizbank 안이 아님). 할 일 카드(시간 줄 없음):
 │              숙제(있을 때 → openCall replay) · 글자부터(lettersFirst.ts)면 오늘의 글자 묶음 → Languagebank 글자 칸 lettersOpen.ts
 │              · 고른 튜터와 통화(→ 튜터 프로필 AiTutorSheet — 📞 통화, 오늘 이 언어 통화 callStore면 칸이 빠짐)
 │              그 아래 학습 시간(Logbank TodayTimeline) — 오늘 한 학습만, 시각 막대. 숙제·통화는 이 줄에 잇지 않음
@@ -29,7 +29,7 @@
 │          칸 셋 = 위 칸 이름 줄이 탭(notes/NotebookSection MyLayers — 누른 칸 하나만 제자리에, 칸을 누르면 전체 화면 FullScreenLayer, ✕로 제자리)
 │          [Logbank 하늘] studyMap/Logbank — 기록만
 │              [주 | 월] ‹기간› → 배운 것 표(Learned — 단어 · 문법 · 표현 · 문장구조 요소 색 bankTone PartMark × 학습 · 활용, curriculum/growthView.ts)
-│                → 쌓기 기둥(DayStacks — 날마다 요소 자리 순서로 블록, curriculum/learnedView.ts stacksOf) → 블록 누르면 Languagebank 그 카드 작은 창(낱말 DictionarySheet · 그 밖 openLesson peek → PeekLayer, 문제 풀기면 전체 화면, 다시 맞힌 블록은 흰 점, progressIn recovered) · 누른 날 비율 막대(PartSplit — 학습 시간 줄과 같이 씀, 요소 칩 → 그날 그 요소 카드들 LearnedCards) · ↺ 다시 맞힘 칩 → 그날 카드 · ✎✓ 고쳐 씀 칩 → 그날 짝(PairList, curriculum/growthLines.ts)
+│                → 쌓기 기둥(DayStacks — 날마다 요소 자리 순서로 블록, curriculum/learnedView.ts stacksOf) → 블록 누르면 Languagebank 그 카드 작은 창(낱말 DictionarySheet · 그 밖 openLesson peek → PeekLayer, 문제 풀기면 전체 화면, 다시 맞힌 블록은 흰 점, 흐린 블록은 누른 날 앞날에 답함 칩, progressIn recovered) · 누른 날 비율 막대(PartSplit — 학습 시간 줄과 같이 씀, 요소 칩 → 그날 그 요소 카드들 LearnedCards) · ↺ 다시 맞힘 칩 → 그날 카드 · ✎✓ 고쳐 씀 칩 → 그날 짝(PairList, curriculum/growthLines.ts)
 │                · 학습 곡선(활용 누적 선, curriculum/learnedView.ts — 점 › → 그날 새로 활용 UsedCards: 카드 + 📞/💬/👤 시각 + 내 문장 curriculum/growthView.ts usedFirstOn·growthLines) · 대화 비교(TalkCompare — 되풀이되는 질문 종류(SAME_QUESTION_KINDS)에 한 처음·최근 대답 말풍선 두 장면, 처음 쓴 조각 밑줄·칩, 없으면 없음 roleplay/talkMemory.ts answerGain) · 대화에서 처음 맞게 쓴 것(기간에 셋 넘게 쌓이면, talkFirstsIn)
 │              쌓기 아래 "학습 n ›" → 그날 = 학습 타임라인(DayTimeline → 학습 시간 → 카드 CardTimeline, curriculum/studyTimeline.ts) · ⏱ 학습 시간 막대
 │              재료: 이 폰 사건 장부 logbank.v1.<언어>(curriculum/logLedger.ts) + 수업 결과 + 통화 카드 + 서버 /api/notebook logItems

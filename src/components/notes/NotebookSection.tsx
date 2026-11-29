@@ -118,11 +118,9 @@ export function NotebookSection({
   const quiz = book.parts?.some((row) => row.scripts);
   return (
     <>
-    {quiz ? null : (
-      <div className="mb-3">
-        <TodayCards ui={ui} language={language} locale={locale} />
-      </div>
-    )}
+    <div className="mb-3">
+      <TodayCards ui={ui} language={language} locale={locale} />
+    </div>
     <MyLayers
       ui={ui}
       tab={tab}

@@ -1594,6 +1594,8 @@ function DayStacks({
   const split = unit >= 7;
   const every = stacks.length > 10 ? 5 : 1;
   const calls = callsOf(shown.day);
+  const earlier = LEARN_PARTS.flatMap((part) => shown.keys[part].slice(shown.parts[part] - shown.again[part]));
+  const earlierPart = LEARN_PARTS.find((part) => shown.again[part]) ?? "word";
   return (
     // 기둥·블록을 누르면 그날·그 카드 — 작은 칸이 전체 화면으로 커지지 않게(data-no-enlarge).
     <div data-day-stacks data-no-enlarge className="flex flex-col gap-2 rounded-xl border border-line p-3">
@@ -1668,8 +1670,14 @@ function DayStacks({
           {shown.n || calls ? <span aria-hidden className="shrink-0 text-slate-500 rtl:rotate-180">›</span> : null}
         </button>
         {shown.n ? <PartSplit ui={ui} parts={shown.parts} onPart={(part) => onCards(`${dayFormat(locale, shown.day)} · ${learnPartName(ui, part)} ${shown.parts[part]}`, shown.keys[part])} /> : null}
-        {backOf(shown.day).length || fixedOf(shown.day) ? (
+        {earlier.length || backOf(shown.day).length || fixedOf(shown.day) ? (
           <span data-day-growth className="flex flex-wrap gap-x-3 gap-y-1 text-meta tabular-nums text-slate-300">
+            {earlier.length ? (
+              <button type="button" data-day-earlier onClick={() => onCards(`${dayFormat(locale, shown.day)} · ${ui.stackEarlier} ${earlier.length}`, earlier)} className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-line px-2.5 hover:bg-white/5">
+                <span aria-hidden className={`inline-block h-2.5 w-2.5 ${PART_BG_DIM[earlierPart]}`} />
+                {`${ui.stackEarlier} ${earlier.length}`}
+              </button>
+            ) : null}
             {backOf(shown.day).length ? (
               <button type="button" data-day-back onClick={() => onCards(`${dayFormat(locale, shown.day)} · ↺ ${ui.growRecovered} ${backOf(shown.day).length}`, backOf(shown.day))} className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-line px-2.5 hover:bg-white/5">
                 <span aria-hidden className="inline-flex h-2.5 w-2.5 items-center justify-center bg-slate-500"><span className="h-1 w-1 rounded-full bg-white" /></span>
