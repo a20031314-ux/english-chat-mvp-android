@@ -127,6 +127,7 @@
 | roleplayTurn | 0.2원 | 1 | gpt-6-luna 951/50 토큰 (기능 roleplayTutor) | 잰 값 |
 | weakRead | 0.1원 | 1 | claude-haiku-5-5 600/80 토큰 (기능 learnerRead) | 가정 |
 | wordAdd | 0.1원 | 1 | claude-haiku-5-5 300/120 토큰 (기능 translate) | 가정 |
+| quizBlankNote | 0.1원 | 1 | claude-haiku-5-5 300/80 토큰 (기능 vocab) | 가정 |
 | qbankOffer | 0.1원 | 1 | claude-haiku-5-5 300/60 토큰 (기능 translate) | 가정 |
 | iconUpload | 0.1원 | 3 | 한 번 고정값 | 가정 |
 | mediaUpload | 0.1원 | 1 | 한 번 고정값 | 가정 |
@@ -192,7 +193,7 @@ Vercel에 `MODEL_ROUTES`·`OPENAI_*_MODEL` 값을 넣었다면 운영은 그 모
 
 ## 기록 확인
 
-모델을 쓰는 서버 경로 41개 중 40개가 사용량을 기록합니다 (`scripts/cost-coverage.mjs`).
+모델을 쓰는 서버 경로 42개 중 41개가 사용량을 기록합니다 (`scripts/cost-coverage.mjs`).
 - 일부러 뺌: `src/app/api/curriculum/fixed-lesson/route.ts` — 고정 수업 읽기 전용 — 모델 호출 없음
 
 ## 가정 (믿기 어려운 숫자부터 확인)
@@ -200,7 +201,7 @@ Vercel에 `MODEL_ROUTES`·`OPENAI_*_MODEL` 값을 넣었다면 운영은 그 모
 - 모델 단가: https://developers.openai.com/api/docs/pricing (2026-09-04 확인). 1달러 1400원(2026-09-04).
 - 음성 합성 분당 $0.0131 — 통화 비용의 대부분, `cost.ts`에서 가장 약한 숫자.
 - 잰 적 없는 모델 호출 한 번 = 2000/300 토큰. 실측 보고서는 서버가 잰 토큰(`usage:tok:*`)이 20번 넘게 쌓인 기능부터 그 값을 씁니다.
-- 가정으로 값을 매기는 기능 60개: chat, chatReread, chatReply, howToSay, howToSayCard, mediaUpload, iconUpload, randomFrame, chatStart, learnerAsk, expressionInsight, chatVerify, expressionAsk, expressionAskRetry, expressionAskQuick, stageCopy, wordCards, recallPrompts, frameLesson, fixedLesson, wordSenses, preparedCopy, qbankGrow, qbankSeed, qbankJudge, spotMake, qbankOffer, wordAdd, stageReadings, learnerObserve, notebookFix, notebookPhrases, notebookLocate, weakRead, weakMission, vocabGloss, learningSpans, translate, tts, videoPrepare, roleplayListen, roomListen, roomFix, roomFixListen, roomGameWord, roomGameJudge, roomGameStory, roleplayCorrect, roleplayContext, callReplay, roleplayReview, roleplayHint, roleplayPractice, scriptJudge, scriptRecheck, quizTypedCheck, quizOptionNotes, expressionUnits, vocabSearch, contentDiscovery.
+- 가정으로 값을 매기는 기능 61개: chat, chatReread, chatReply, howToSay, howToSayCard, mediaUpload, iconUpload, randomFrame, chatStart, learnerAsk, expressionInsight, chatVerify, expressionAsk, expressionAskRetry, expressionAskQuick, stageCopy, wordCards, recallPrompts, frameLesson, fixedLesson, wordSenses, preparedCopy, qbankGrow, qbankSeed, qbankJudge, spotMake, qbankOffer, wordAdd, stageReadings, learnerObserve, notebookFix, notebookPhrases, notebookLocate, weakRead, weakMission, vocabGloss, learningSpans, translate, tts, videoPrepare, roleplayListen, roomListen, roomFix, roomFixListen, roomGameWord, roomGameJudge, roomGameStory, roleplayCorrect, roleplayContext, callReplay, roleplayReview, roleplayHint, roleplayPractice, scriptJudge, scriptRecheck, quizTypedCheck, quizOptionNotes, quizBlankNote, expressionUnits, vocabSearch, contentDiscovery.
 
 ## 새 기능을 넣을 때
 
