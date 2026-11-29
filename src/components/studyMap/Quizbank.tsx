@@ -433,7 +433,9 @@ export function Quizbank({
     setRound((n) => n + 1);
     return made;
   };
-  const recordOne = (one: { key: string; correct: boolean; skipped: boolean; shape?: "c" | "t"; miss?: string }) => {
+  const recordOne = (one: { key: string; correct: boolean; skipped: boolean; shape?: "c" | "t"; miss?: string; seen?: boolean }) => {
+    // 그림 문제는 봤음만 — 맞혀도 경계를 안 옮기고, 틀려도 복습·장부에 안 넣는다.
+    if (one.seen) return;
     const fromReview = reviewBatch.current;
     // "모르겠어요"·답 보기는 원에서는 틀림으로(다시 나오게), 장부에도 틀림(miss).
     if (one.skipped && one.key && !fromReview && bank && isDeckKey(one.key)) saveCircle(trimCircle(growCircle(noteAnswer(circleRef.current, one.key, false, Date.now()), circleOrder, knownWord)));
@@ -546,6 +548,13 @@ export function Quizbank({
     const talk = talkTake(1);
     questions.unshift(...talk.questions);
     used.unshift(...talk.keys);
+    // 만들어 둔 그림은 단어 문제와 따로, 아직 안 낸 것부터 하나에 하나씩. 이 묶음의 단어 칸은 그대로 예문 뜻.
+    const picture = nextPictureQuiz(language, `${day}-${round}`, new Set([...keys, ...used]));
+    if (picture) {
+      questions.splice(talk.questions.length, 0, picture.question);
+      used.splice(talk.keys.length, 0, picture.key);
+      lastCircle.current.add(picture.key);
+    }
     // 낱말·표현은 카드 한 장에서 한 칸 가림(카드가 없을 때만 넣어 둔 영어 단어 문제·묶음 퀴즈).
     for (const key of keys) {
       const question = askCard(key, asked, ladderNow, `${day}-${round}`) ?? (key.startsWith("w|") ? undefined : bundleQuiz(language, [key], { seed: `${day}-${round}-${key}`, stage, style: "choose", fallback: "type", strict: true }).questions[0]);

@@ -541,7 +541,8 @@
     "whatsNewLogBody": "週・月ごとに学んだことと会話で使ったことを見て、日をタップするとその日の学習が出ます。",
     "turnWait": "待ってもらう時間（秒）",
     "loading": "読み込み中…",
-    "roleplayWhyStuck": "言えたこと"
+    "roleplayWhyStuck": "言えたこと",
+    "quizOtherAnswers": "別の答え:"
   },
   "zh": {
     "paywallNativeOnly": "请在应用内订阅。用同一账号登录，网页版也能照常使用。",
@@ -1085,7 +1086,8 @@
     "whatsNewLogBody": "按周、按月查看学过的和在对话中用过的，点一天就能看到那天的学习。",
     "turnWait": "等我说完（秒）",
     "loading": "加载中…",
-    "roleplayWhyStuck": "可以说的话"
+    "roleplayWhyStuck": "可以说的话",
+    "quizOtherAnswers": "其他答案："
   },
   "vi": {
     "paywallNativeOnly": "Đăng ký trong ứng dụng. Đăng nhập cùng tài khoản là gói của bạn dùng được cả trên web.",
@@ -1632,7 +1634,8 @@
     "whatsNewLogBody": "Xem những gì đã học và đã dùng theo tuần hoặc tháng; chạm vào một ngày để xem buổi học hôm đó.",
     "turnWait": "Chờ tôi nói (giây)",
     "loading": "Đang tải…",
-    "roleplayWhyStuck": "Câu bạn có thể nói"
+    "roleplayWhyStuck": "Câu bạn có thể nói",
+    "quizOtherAnswers": "Đáp án khác:"
   },
   "fr": {
     "paywallNativeOnly": "Abonnez-vous dans l’app. Connectez-vous avec le même compte et votre formule marche aussi ici, sur le web.",
@@ -2181,7 +2184,8 @@
     "whatsNewLogBody": "Vois ce que tu as appris et utilisé par semaine ou par mois ; touche un jour pour voir ce que tu as étudié.",
     "turnWait": "M’attendre (s)",
     "loading": "Chargement…",
-    "roleplayWhyStuck": "Ce que vous auriez pu dire"
+    "roleplayWhyStuck": "Ce que vous auriez pu dire",
+    "quizOtherAnswers": "Autres réponses :"
   },
   "it": {
     "billingClose": "Chiudi",
@@ -2862,7 +2866,8 @@
     "reviewMySentence": "Quello che hai scritto",
     "turnWait": "Aspettami (s)",
     "loading": "Caricamento…",
-    "roleplayWhyStuck": "Cosa avresti potuto dire"
+    "roleplayWhyStuck": "Cosa avresti potuto dire",
+    "quizOtherAnswers": "Altre risposte:"
   },
   "pt": {
     "paywallNativeOnly": "Subscreva na app. Inicie sessão com a mesma conta e o seu plano funciona também aqui na web.",
@@ -3410,7 +3415,8 @@
     "whatsNewLogBody": "Veja o que aprendeu e usou por semana ou mês; toque num dia para ver o estudo daquele dia.",
     "turnWait": "Esperar por mim (s)",
     "loading": "Carregando…",
-    "roleplayWhyStuck": "O que você poderia ter dito"
+    "roleplayWhyStuck": "O que você poderia ter dito",
+    "quizOtherAnswers": "Outras respostas:"
   },
   "ru": {
     "billingClose": "Закрыть",
@@ -4089,7 +4095,8 @@
     "reviewMySentence": "Что вы написали",
     "turnWait": "Ждать меня (с)",
     "loading": "Загрузка…",
-    "roleplayWhyStuck": "Что можно было сказать"
+    "roleplayWhyStuck": "Что можно было сказать",
+    "quizOtherAnswers": "Другие ответы:"
   },
   "id": {
     "paywallNativeOnly": "Berlangganan di aplikasi. Masuk dengan akun yang sama, paketmu juga berlaku di web.",
@@ -4638,7 +4645,8 @@
     "whatsNewLogBody": "Lihat yang dipelajari dan dipakai per minggu atau bulan; ketuk satu hari untuk melihat belajarmu hari itu.",
     "turnWait": "Tunggu saya (dtk)",
     "loading": "Memuat…",
-    "roleplayWhyStuck": "Yang bisa kamu katakan"
+    "roleplayWhyStuck": "Yang bisa kamu katakan",
+    "quizOtherAnswers": "Jawaban lain:"
   },
   "ar": {
     "paywallNativeOnly": "اشترك من التطبيق. سجّل الدخول بالحساب نفسه وستعمل خطتك هنا على الويب أيضًا.",
@@ -5182,7 +5190,8 @@
     "whatsNewLogBody": "شاهد ما تعلّمته وما استخدمته حسب الأسبوع أو الشهر، واضغط على يوم لترى دراسة ذلك اليوم.",
     "turnWait": "انتظرني (ث)",
     "loading": "جارٍ التحميل…",
-    "roleplayWhyStuck": "ما كان يمكنك قوله"
+    "roleplayWhyStuck": "ما كان يمكنك قوله",
+    "quizOtherAnswers": "إجابات أخرى:"
   },
   "th": {
     "paywallNativeOnly": "สมัครสมาชิกในแอป เข้าสู่ระบบด้วยบัญชีเดียวกันแล้วใช้แพ็กเกจบนเว็บได้เลย",
@@ -5726,7 +5735,8 @@
     "whatsNewLogBody": "ดูสิ่งที่เรียนและได้ใช้รายสัปดาห์หรือรายเดือน แตะวันใดก็ได้เพื่อดูการเรียนของวันนั้น",
     "turnWait": "รอฉันพูด (วินาที)",
     "loading": "กำลังโหลด…",
-    "roleplayWhyStuck": "สิ่งที่พูดได้"
+    "roleplayWhyStuck": "สิ่งที่พูดได้",
+    "quizOtherAnswers": "คำตอบอื่น:"
   },
   "hi": {
     "paywallNativeOnly": "सदस्यता ऐप में लें। उसी खाते से साइन इन करें, तो आपका प्लान यहाँ वेब पर भी चलेगा।",
@@ -6270,6 +6280,7 @@
     "whatsNewLogBody": "हफ़्ते या महीने के हिसाब से सीखा और इस्तेमाल किया हुआ देखें; किसी दिन पर टैप करें तो उस दिन की पढ़ाई दिखेगी।",
     "turnWait": "मेरा इंतज़ार (सेकंड)",
     "loading": "लोड हो रहा है…",
-    "roleplayWhyStuck": "जो आप कह सकते थे"
+    "roleplayWhyStuck": "जो आप कह सकते थे",
+    "quizOtherAnswers": "दूसरे उत्तर:"
   }
 }

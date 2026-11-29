@@ -675,7 +675,10 @@ export function RoleplayScreen({
         sourceType: "conversation",
       })
         .then((translated) => {
-          if (!translated) return;
+          if (!translated) {
+            translating.current.delete(text);
+            return;
+          }
           setSaid((current) => withTranslation(current, text, translated));
         })
         .catch(() => {

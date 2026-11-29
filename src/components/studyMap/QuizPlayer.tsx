@@ -12,7 +12,7 @@ import { TTSButton } from "@/components/TTSButton";
 import { HearingButtons, LineGrade, PauseChips, useHearing } from "@/components/studyMap/LineParts";
 import { usePremium } from "@/contexts/PremiumContext";
 import { isLocale, type UICopy } from "@/lib/copy";
-import { blankShape, buildQuiz, firstCue, fixedRight, formChoice, joinWords, moreExamples, noteAsked, orderCorrect, quizPassed, typedRight, unitPassed, type QuizCard, type QuizMix, type QuizQuestion, type QuizStyle, type SpotQuestion } from "@/lib/curriculum/quiz";
+import { PICTURE_MARK, blankShape, buildQuiz, firstCue, fixedRight, formChoice, joinWords, moreExamples, noteAsked, orderCorrect, quizPassed, typedRight, unitPassed, type QuizCard, type QuizMix, type QuizQuestion, type QuizStyle, type SpotQuestion } from "@/lib/curriculum/quiz";
 import { recheckTyped } from "@/lib/curriculum/typedCheck";
 import { entitlementHeaders } from "@/lib/billing/billingService";
 import { isSpaceless } from "@/lib/wordSegments";
@@ -30,7 +30,11 @@ import { playTts, stopTts } from "@/lib/ttsPlayer";
 import { openLesson } from "@/lib/appIntents";
 import { DictionarySheet } from "@/components/studyMap/Dictionary";
 import { useOptionNotes } from "@/lib/curriculum/optionNotes";
+import { useBlankNote } from "@/lib/curriculum/blankAsk";
+import type { BlankNoteAsk } from "@/lib/curriculum/blankNote";
 import { askWithName, grammarAskName } from "@/lib/curriculum/grammarAsk";
+import { spotWordAt, type SpotBox } from "@/lib/curriculum/ladderQuiz";
+import { glossUsable } from "@/lib/utteranceGloss";
 
 /**
  * 약한 곳 퀴즈(lib/curriculum/quiz.ts, 2026-10-28 사용자 "틀린 부분을 퀴즈로"): 오늘 할 것의 "퀴즈" 칸을 누르면 열린다.
@@ -296,12 +300,15 @@ export function QuestionView({
   // 낸 문장을 그 열쇠에 남긴다 — 다음에 같은 열쇠는 다른 문장부터(quiz.ts noteAsked, 가상 사용자 2026-11-01 "단어 시험이 1일째와 같은 문장").
   useEffect(() => {
     if (bankKey && "text" in given && given.text) noteAsked(language, bankKey, given.text);
+    // 그림으로 낸 표제어는 다음에 예문 뜻 문제로(한 단어에 그림은 한 번).
+    if (bankKey && given.kind === "meaning" && given.picture) noteAsked(language, bankKey, PICTURE_MARK);
   }, [bankKey, given, language]);
   useEffect(() => {
     if (!autoNext) return;
     const timer = window.setTimeout(() => nextRef.current(), 900);
     return () => window.clearTimeout(timer);
   }, [autoNext, question]);
+  const ask = askLine(question, ui, grammarAskName(language, locale, bankKey), locale);
   return (
     <section
       data-kind={question.kind}
@@ -310,10 +317,12 @@ export function QuestionView({
       data-quiz-meta={quizMeta(question)}
       className="flex flex-col gap-3"
     >
-      {/* One short question line per shape (user 2026-11-11: options alone did not say what to pick) — a question, not an explanation. Checks read data-kind. */}
-      <p dir="auto" data-quiz-ask className="text-note font-semibold text-slate-300">
-        {askLine(question, ui, grammarAskName(language, locale, bankKey), locale)}
-      </p>
+      {/* One short question line per shape (user 2026-11-11: options alone did not say what to pick) — a question, not an explanation. Checks read data-kind. 그림 문제는 물음 줄이 없다. */}
+      {ask ? (
+        <p dir="auto" data-quiz-ask className="text-note font-semibold text-slate-300">
+          {ask}
+        </p>
+      ) : null}
       {question.kind === "fix" ? <FixView question={question} answered={answered} onAnswer={onAnswer} tag={tag} /> : null}
       {question.kind === "type" ? <TypeView ui={ui} locale={locale} language={language} question={question} answered={answered} onAnswer={onAnswer} tag={tag} strict={Boolean(bankKey?.startsWith("w|"))} /> : null}
       {question.kind === "spot" ? <SpotView ui={ui} locale={locale} language={language} question={question} answered={answered} onAnswer={onAnswer} tag={tag} /> : null}
@@ -516,6 +525,33 @@ function whyText(why: ScriptGloss, locale: string): string {
 type Graded = "exact" | "loose" | "also" | false;
 
 /** 원래 정답과 다른데 맞음으로 본 답 아래 한 줄: "이 답도 맞아요. 원래 정답: X". */
+/** 답한 뒤: 정해 둔 답이 맞는 이유, 그 자리에 같이 맞는 다른 답. */
+function AnswerNote({ ui, ask }: { ui: UICopy; ask: BlankNoteAsk }) {
+  const tone = useBankTone();
+  const note = useBlankNote(ask);
+  if (!note.why && !note.alts.length) return null;
+  return (
+    <>
+      {note.why ? (
+        <p dir="auto" data-quiz-why className="text-caption text-slate-300">
+          {note.why}
+        </p>
+      ) : null}
+      {note.alts.length ? (
+        <p dir="auto" data-quiz-alts className="text-caption text-slate-300">
+          {ui.quizOtherAnswers}{" "}
+          {note.alts.map((one, i) => (
+            <span key={one}>
+              {i ? " · " : null}
+              <bdi className={`font-semibold ${tone.accent}`}>{one}</bdi>
+            </span>
+          ))}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
 function AlsoRight({ ui, answer }: { ui: UICopy; answer: string }) {
   const tone = useBankTone();
   return (
@@ -555,6 +591,7 @@ function TypeBox({
   onGiveUp,
   autoFocus = true,
   cueMode,
+  noteAsk = null,
 }: {
   ui: UICopy;
   tag: string;
@@ -567,6 +604,8 @@ function TypeBox({
   autoFocus?: boolean;
   /** 게이지 쓰기 도움(quiz.ts firstCue). */
   cueMode?: "len" | "none";
+  /** 답한 뒤에만 묻는다. */
+  noteAsk?: BlankNoteAsk | null;
 }) {
   const tone = useBankTone();
   const [typed, setTyped] = useState("");
@@ -621,6 +660,7 @@ function TypeBox({
           </button>
         </div>
       )}
+      {done && noteAsk ? <AnswerNote ui={ui} ask={noteAsk} /> : null}
     </div>
   );
 }
@@ -659,6 +699,15 @@ function TypeView({
   // 빈칸 쓰기는 늘 뜻 먼저(사용자 2026-11-28 "문제를 푸는 문장에는 해석이 붙어 있어야" — 뜻 없이는 내용 낱말까지 덮인 빈칸을 맞힐 길이 없음).
   // 앱 언어 = 학습 언어면 quizGloss가 null(뜻 줄이 곧 답).
   const card = question.card;
+  const noteAsk: BlankNoteAsk = {
+    language,
+    ui: locale,
+    kind: "blank",
+    sentence: `${question.before}___${question.after}`,
+    answer: question.answer,
+    ...(gloss ? { meaning: gloss } : {}),
+    ...(question.from === "homework" || question.from.startsWith("t|") ? { mine: true } : {}),
+  };
   const submit = async (typed: string) => {
     if (card) {
       // 카드 낱말 가림: 예문 속 꼴 또는 사전형 — 기기에서만(모델 없음).
@@ -704,6 +753,7 @@ function TypeView({
           done={Boolean(answered)}
           result={answered ? result : null}
           busy={false}
+          noteAsk={noteAsk}
           onSubmit={(typed) => void submit(typed)}
           onGiveUp={() => {
             setResult(false);
@@ -738,6 +788,7 @@ function TypeView({
         done={Boolean(answered)}
         result={answered ? result : null}
         busy={checking}
+        noteAsk={noteAsk}
         onSubmit={(typed) => {
           setOtherWord(false);
           void submit(typed);
@@ -784,6 +835,7 @@ function SpotView({
   const [tapped, setTapped] = useState<number | null>(null);
   const [said, setSaid] = useState<"none" | null>(null);
   const [result, setResult] = useState<Graded | null>(null);
+  const point = useRef<{ x: number; y: number } | null>(null);
   const { checking, grade } = useTypedGrade(language);
   const clean = question.bad.length === 0;
   const found = tapped !== null && question.bad.includes(tapped);
@@ -814,8 +866,40 @@ function SpotView({
         </p>
       ) : null}
       {/* 2026-11-02 사용자 — 순서 문제와 틀린 곳 찾기가 섞여 보임: 낱말 칸(테두리) 대신 한 줄 문장처럼 — 낱말마다 점선 밑줄만, 누르면 칠함.
-          순서 문제(OrderView)는 빈칸 자리 + 테두리 없는 낱말 조각이라 모양이 다르다. 앞의 🔍는 찾기 표시(이름 글 없이). */}
-      <p dir="auto" className="text-chat leading-loose text-slate-100" data-spot-words>
+          순서 문제(OrderView)는 빈칸 자리 + 테두리 없는 낱말 조각이라 모양이 다르다. 앞의 🔍는 찾기 표시(이름 글 없이).
+          2026-11-29 — inline 칸은 누른 자리가 짧은 앞 낱말로 잡힘(seeing을 눌렀는데 to가 지워지고 바로 틀림). 칸은 inline-block이고, 어느 낱말인지는 누른 좌표로 정한다. */}
+      <p
+        dir="auto"
+        className="text-chat leading-loose text-slate-100"
+        data-spot-words
+        onPointerDown={(event) => {
+          if (event.button !== 0) return;
+          point.current = { x: event.clientX, y: event.clientY };
+        }}
+        onPointerCancel={() => {
+          point.current = null;
+        }}
+        onClick={(event) => {
+          if (answered || found) return;
+          const at = point.current;
+          point.current = null;
+          const boxes: SpotBox[] = [...event.currentTarget.querySelectorAll<HTMLElement>("[data-spot-word]")].flatMap((el) => {
+            const i = Number(el.dataset.spotWord);
+            if (!Number.isInteger(i)) return [];
+            const r = el.getBoundingClientRect();
+            return [{ i, left: r.left, top: r.top, right: r.right, bottom: r.bottom }];
+          });
+          const raw = event.target instanceof Element ? event.target : (event.target as Node | null)?.parentElement ?? null;
+          const fromKey = at ? null : raw?.closest("[data-spot-word]");
+          const i = at ? spotWordAt(boxes, at.x, at.y) : fromKey ? Number((fromKey as HTMLElement).dataset.spotWord) : null;
+          if (i === null || !Number.isInteger(i) || (question.picks && !question.picks.includes(i))) return;
+          setTapped(i);
+          if (!question.bad.includes(i)) {
+            setResult(false);
+            onAnswer({ correct: false });
+          }
+        }}
+      >
         {!bare ? (
           <span aria-hidden className="me-1.5 select-none text-caption opacity-70">
             🔍
@@ -849,15 +933,9 @@ function SpotView({
               {i > 0 && glue ? glue : null}
               <button
                 type="button"
+                data-spot-word={i}
                 disabled={Boolean(answered) || found}
-                onClick={() => {
-                  setTapped(i);
-                  if (!question.bad.includes(i)) {
-                    setResult(false);
-                    onAnswer({ correct: false });
-                  }
-                }}
-                className={`inline rounded-lg px-0.5 ${style}`}
+                className={`inline-block align-baseline leading-none rounded-lg px-0.5 py-1 ${style}`}
               >
                 {word}
               </button>
@@ -887,6 +965,15 @@ function SpotView({
           done={Boolean(answered)}
           result={answered ? result : null}
           busy={checking}
+          noteAsk={{
+            language,
+            ui: locale,
+            kind: "fix",
+            sentence: `${question.words.slice(0, question.bad[0]).join(glue)}${question.bad[0] ? glue : ""}___${(question.bad[question.bad.length - 1] ?? 0) + 1 < question.words.length ? glue : ""}${question.words.slice((question.bad[question.bad.length - 1] ?? 0) + 1).join(glue)}`,
+            answer: question.want,
+            ...(gloss ? { meaning: gloss } : {}),
+            ...(question.mine ? { mine: true } : {}),
+          }}
           onSubmit={(typed) => void submit(typed)}
           onGiveUp={() => {
             setResult(false);
@@ -1132,18 +1219,20 @@ function LinePickView({ language, question, answered, onAnswer, tag }: { languag
  * 채점은 빈칸 쓰기와 같음(그 소재를 썼는지 — 다른 말을 넣는 open 다시 보기는 안 함). 칠 수 없는 조각은 고르기.
  * 빈칸 줄의 뜻은 처음부터 그 줄 아래(사용자 2026-11-28 "해석이 있어야 문제풀이가 의미가 있지") — 문맥 짐작이 아니라 뜻을 보고 꼴을 떠올리게.
  * 통화 튜터 줄은 저장된 번역, 없으면(채팅 줄·고침받은 내 줄) 처음 낼 때 /api/translate로 한 번 옮겨 이 폰에만(talkGloss.v1, 서버엔 안 남김).
+ * 저장된 번역이 원문이면(앱 언어가 앞에 붙은 학습 언어 줄) 해석으로 쓰지 않고 다시 옮긴다.
  * 앱 언어 = 학습 언어면 뜻 줄이 곧 답이라 안 보임.
  */
 const TALK_GLOSS = "talkGloss.v1";
 
-/** 대화 채우기 빈칸 줄의 뜻 — 저장된 번역이 없을 때만 한 번 옮기고 이 폰에 남김(최근 200줄). */
+/** 대화 채우기 빈칸 줄의 뜻 — 쓸 수 있는 번역이 없을 때만 한 번 옮기고 이 폰에 남김(최근 200줄). */
 function useTalkGloss(question: Extract<QuizQuestion, { kind: "talk" }>, locale: string, language: string): string | null {
-  const stored = question.lines[question.at]?.gloss;
+  const stored = glossUsable(question.text, question.lines[question.at]?.gloss ?? "", language, locale);
   const id = `${locale}|${language}|${question.text}`;
   const [text, setText] = useState<string | null>(() => {
     if (stored || locale === language) return null;
     try {
-      return (JSON.parse(localStorage.getItem(TALK_GLOSS) ?? "{}") as Record<string, string>)[id] ?? null;
+      const cached = (JSON.parse(localStorage.getItem(TALK_GLOSS) ?? "{}") as Record<string, string>)[id] ?? "";
+      return glossUsable(question.text, cached, language, locale) || null;
     } catch {
       return null;
     }
@@ -1154,11 +1243,12 @@ function useTalkGloss(question: Extract<QuizQuestion, { kind: "talk" }>, locale:
     const context = question.lines.slice(0, question.at).map((line) => line.text);
     translateUtterance({ text: question.text, locale, interfaceLanguage: locale, targetLanguage: language, sourceType: "conversation", context })
       .then((got) => {
-        if (!live || !got) return;
-        setText(got);
+        const usable = glossUsable(question.text, got ?? "", language, locale);
+        if (!live || !usable) return;
+        setText(usable);
         try {
           const memo = JSON.parse(localStorage.getItem(TALK_GLOSS) ?? "{}") as Record<string, string>;
-          memo[id] = got;
+          memo[id] = usable;
           const kept = Object.entries(memo).slice(-200);
           localStorage.setItem(TALK_GLOSS, JSON.stringify(Object.fromEntries(kept)));
         } catch {
@@ -1179,18 +1269,19 @@ function TalkView({ ui, locale, language, question, answered, onAnswer, tag }: {
   const [picked, setPicked] = useState<string | null>(null);
   const { checking, grade } = useTypedGrade(language);
   const sentence = `${question.before}___${question.after}`;
+  const prior = question.lines.slice(0, question.at).map((line) => line.text).join("\n").slice(-300);
   const submit = async (typed: string) => {
     const local = typedRight(question.answer, typed, { language, near: question.near });
     const plainWrong = Boolean(question.near?.some((one) => typedRight(one, typed, { language }) === "exact"));
     // 대화 안 빈칸은 대화에 맞으면 맞음 — 앞 줄을 같이 보내 채점(사용자 2026-11-28 "What are도 맞는 답인데 틀렸다고 떠").
-    const context = question.lines.slice(0, question.at).map((line) => line.text).join("\n").slice(-300);
+    const context = prior;
     const final = await grade(local, { kind: "blank", sentence, answer: question.answer, typed: typed.trim(), open: true, ...(context ? { context } : {}) }, plainWrong);
     setResult(final);
     onAnswer({ correct: Boolean(final) });
   };
   const target = question.lines[question.at];
   const fetched = useTalkGloss(question, locale, language);
-  const meaning = target?.gloss ? quizGloss({ en: "", raw: target.gloss }, locale, language) : fetched;
+  const meaning = glossUsable(question.text, target?.gloss ?? "", language, locale) || fetched;
   return (
     <div className="flex flex-col gap-3" data-talk>
       <ul className="flex flex-col gap-1.5">
@@ -1261,6 +1352,16 @@ function TalkView({ ui, locale, language, question, answered, onAnswer, tag }: {
           done={Boolean(answered)}
           result={answered ? result : null}
           busy={checking}
+          noteAsk={{
+            language,
+            ui: locale,
+            kind: "blank",
+            sentence,
+            answer: question.answer,
+            ...(meaning ? { meaning } : {}),
+            ...(prior ? { context: prior } : {}),
+            mine: true,
+          }}
           onSubmit={(typed) => void submit(typed)}
           onGiveUp={() => {
             setResult(false);
@@ -1291,7 +1392,7 @@ function askLine(question: QuizQuestion, ui: UICopy, grammar = "", locale = ""):
       // 문단의 틀린 곳 수는 ✎ 0/n 칸에 있어 물음엔 안 씀(같은 값 두 번 안 냄).
       return ui.quizAskSpot;
     case "meaning":
-      return ui.quizAskMeaning;
+      return question.picture ? "" : ui.quizAskMeaning;
     case "pick":
       return ui.quizAskPickOdd;
     case "order":
@@ -1402,15 +1503,26 @@ function MultiView({ ui, locale, language, question, answered, onAnswer, tag }: 
                 )}
               </div>
               {answered && !blank.options ? (
-                result === "also" ? (
-                  <div className="ps-7">
+                <div className="flex flex-col gap-1 ps-7">
+                  {result === "also" ? (
                     <AlsoRight ui={ui} answer={blank.answer} />
-                  </div>
-                ) : result === "loose" || !result ? (
-                  <p dir="auto" className="ps-7 text-caption text-slate-300">
-                    → <bdi className={`font-semibold ${tone.accent}`}>{blank.answer}</bdi>
-                  </p>
-                ) : null
+                  ) : result === "loose" || !result ? (
+                    <p dir="auto" className="text-caption text-slate-300">
+                      → <bdi className={`font-semibold ${tone.accent}`}>{blank.answer}</bdi>
+                    </p>
+                  ) : null}
+                  <AnswerNote
+                    ui={ui}
+                    ask={{
+                      language,
+                      ui: locale,
+                      kind: "blank",
+                      sentence: question.chunks.map((chunk, k) => chunk + (k < question.blanks.length ? (k === i ? "___" : question.blanks[k]!.answer) : "")).join(""),
+                      answer: blank.answer,
+                      ...(quizGloss(question.gloss, locale, language) ? { meaning: quizGloss(question.gloss, locale, language)! } : {}),
+                    }}
+                  />
+                </div>
               ) : null}
             </div>
           );
@@ -1666,9 +1778,15 @@ function PickView({
   const [picked, setPicked] = useState<number | null>(null);
   const label = (i: number) => quizGloss(question.options[i]!, locale, language) ?? "…";
   const card = question.card;
+  const picture = question.picture;
   return (
     <div className="flex flex-col gap-3">
-      {card ? (
+      {picture ? (
+        <div className="flex flex-col items-center gap-2">
+          <img src={picture} alt="" className="aspect-square w-full max-w-56 rounded-2xl object-contain" />
+          {answered && question.mark ? <p dir="auto" className="text-center text-xl font-semibold text-slate-100">{question.mark}</p> : null}
+        </div>
+      ) : card ? (
         <CardFace
           word={card.word}
           meaning={answered ? card.meaning : null}

@@ -74,8 +74,10 @@ Conversation ${interfaceName}:
   const lead = keepEnKoCraft
     ? `Translate the English into natural spoken ${interfaceName}.`
     : `Interpret the ${targetName} content naturally in ${interfaceName}.`;
+  const mixed = `If the line already mixes ${interfaceName} with ${targetName}, translate every ${targetName} stretch into ${interfaceName} and keep the ${interfaceName} words. Never return the source line unchanged.`;
 
   return `${lead}
+${mixed}
 
 ${naturalTranslationPrinciples({
   locale: interfaceLanguage,

@@ -150,6 +150,8 @@ export const OP_COST: Record<string, OpCost> = {
   quizTypedCheck: estimated("scriptJudge", { input: 250, output: 10 }),
   // 보기마다 뜻·틀린 까닭: 지시 약 200 + 문장·보기 약 100토큰, 답은 보기 셋·넷의 뜻 + 한 줄씩 약 250토큰(앱 언어).
   quizOptionNotes: estimated("vocab", { input: 350, output: 250 }),
+  // 쓰는 문제의 이유·다른 정답: 지시 약 220 + 문장·답 약 80토큰, 이유 한 줄과 다른 답 둘 약 80토큰.
+  quizBlankNote: estimated("vocab", { input: 300, output: 80 }),
   // 장면 통화 가지 고르기: 장면 설명·앞 튜터 줄·가지 2~3개(뜻 + 예시 3) 약 450토큰, 답 {"pick":n}.
   roleplayBankLine: counter,
   roleplayInventedLine: counter,

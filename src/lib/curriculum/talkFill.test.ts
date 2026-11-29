@@ -1,6 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fixSpan, talkFills, lineId } from "./talkFill.ts";
+import { glossUsable, targetSpans } from "../utteranceGloss.ts";
+
+test("대화 해석: 원문·영어가 남은 줄은 버리고, 앱 언어로 된 뜻은 쓴다", () => {
+  const line = "제 말 들렸어요? Are you going to the gym?";
+  assert.deepEqual(targetSpans(line, "en", "ko").map((span) => line.slice(span.start, span.end)), ["Are you going to the gym?"]);
+  assert.equal(glossUsable(line, line, "en", "ko"), "");
+  assert.equal(glossUsable(line, "제 말 들렸어요? Are you going to the gym?", "en", "ko"), "");
+  assert.equal(glossUsable(line, "제 말 들렸어요? 헬스장에 갈 거야?", "en", "ko"), "제 말 들렸어요? 헬스장에 갈 거야?");
+  assert.equal(glossUsable("I'm going to make some dinner later.", "나 이따 저녁 해 먹으려고.", "en", "ko"), "나 이따 저녁 해 먹으려고.");
+});
 
 test("fixSpan: 고친 곳만 — 영어·스페인어·일본어, 통째로 고친 줄과 지우기만 한 줄은 없음", () => {
   assert.deepEqual(fixSpan("I go to school yesterday.", "I went to school yesterday.", "en"), { start: 2, end: 6, answer: "went", wrong: "go" });

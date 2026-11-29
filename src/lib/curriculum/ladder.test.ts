@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { askRung, DONE, kindCounts, kindShares, missRates, rungOf, stepLadder, recentRuns, stepReach, REACH_BATCH, gaugeWordScale, axisOf, type Reach } from "./ladder.ts";
-import { grammarAsk, pickCells, preparedLessonQuiz, spotQuestion } from "./ladderQuiz.ts";
+import { grammarAsk, pickCells, preparedLessonQuiz, spotQuestion, spotWordAt } from "./ladderQuiz.ts";
 import { formChoice } from "./quiz.ts";
 import { meaningFirst, type PreparedItem } from "./preparedQuiz.ts";
 import type { SpotItem } from "./spotErrors.ts";
@@ -116,6 +116,16 @@ test("문단: 단계별 빈도·하루 둘, 다 맞히면 위·둘 놓치면 아
   const ja: SpotItem = { id: "ja-p-1", stage: 4, shape: "P4", src: "new", lines: ["今日は雨です。", "傘を持って行きました。", "でも、駅で傘を忘れた。", "家に帰ると、母が笑いました。", "私も笑いました。", "楽しい一日でした。"], errors: [{ line: 0, at: 0, wrong: "今日", right: "昨日", type: "meaning", kind: "word", why: { en: "x", ko: "x" } }], gloss: { en: "x", ko: "x" } };
   const p4 = paragraphQuestion(ja, "ja");
   assert.ok(p4?.kind === "spots" && p4.hideCount && !p4.picks);
+});
+
+test("틀린 곳 누르기: seeing 자리는 seeing이고, 바로 앞 to가 가져가지 않는다", () => {
+  const to = { i: 2, left: 40, top: 10, right: 58, bottom: 28 };
+  const seeing = { i: 3, left: 64, top: 10, right: 120, bottom: 28 };
+  const midY = 19;
+  assert.equal(spotWordAt([to, seeing], (seeing.left + seeing.right) / 2, midY), 3);
+  assert.equal(spotWordAt([to, seeing], seeing.left + 1, midY), 3);
+  assert.equal(spotWordAt([to, seeing], (to.left + to.right) / 2, midY), 2);
+  assert.equal(spotWordAt([to, seeing], 0, 0), null);
 });
 
 test("선지(밑줄): 틀린 곳이 선지 가운데 늘 같은 자리에 오지 않는다", () => {

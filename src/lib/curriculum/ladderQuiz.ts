@@ -25,6 +25,22 @@ export function fixedLine(line: string, cells: readonly string[], at: number, wr
   return line;
 }
 
+export type SpotBox = { i: number; left: number; top: number; right: number; bottom: number };
+
+/**
+ * 손가락 좌표가 어느 밑줄 낱말인지.
+ * 칸 안이면 그 낱말(겹치면 중심에 더 가까운 쪽). 칸을 살짝 벗어난 곳만 여유를 둔다.
+ * 화면의 클릭 대상은 짧은 앞 낱말(to)이 다음 낱말(seeing)을 가져갈 수 있어, 좌표로 다시 정한다.
+ */
+export function spotWordAt(boxes: readonly SpotBox[], x: number, y: number): number | null {
+  const hit = (box: SpotBox, slopX: number, slopY: number) => x >= box.left - slopX && x <= box.right + slopX && y >= box.top - slopY && y <= box.bottom + slopY;
+  const score = (box: SpotBox) => Math.hypot(x - (box.left + box.right) / 2, y - (box.top + box.bottom) / 2);
+  const strict = boxes.filter((box) => hit(box, 0, 8));
+  const pool = strict.length ? strict : boxes.filter((box) => hit(box, 4, 12));
+  if (!pool.length) return null;
+  return pool.reduce((best, box) => (score(box) < score(best) ? box : best)).i;
+}
+
 /** 선지(밑줄) 칸: 틀린 칸들 + 다른 칸(단서 칸·글자 없는 칸 빼고)으로 다섯, 글 차례로. seed로 고정. */
 export function pickCells(cells: readonly string[], errors: readonly number[], clue: readonly number[], seed: string, n = 5): number[] {
   const letters = (cell: string) => [...cell.replace(/[\p{P}\p{S}\s]/gu, "")].length;

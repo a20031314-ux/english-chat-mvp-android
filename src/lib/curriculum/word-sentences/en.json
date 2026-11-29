@@ -1015,10 +1015,11 @@
    "blank": "act"
   },
   {
-   "text": "She can act very well on stage.",
-   "en": "She can act very well on stage.",
-   "ko": "그녀는 무대에서 정말 연기를 잘해.",
-   "blank": "act"
+   "text": "Act kind to them.",
+   "en": "Act kind to them.",
+   "ko": "그들에게 친절하게 대해.",
+   "blank": "Act",
+   "src": "made"
   }
  ],
  "w|action": [
@@ -2969,10 +2970,11 @@
  ],
  "w|along": [
   {
-   "text": "Come along with me.",
-   "en": "Come along with me.",
-   "ko": "나랑 같이 가자.",
-   "blank": "along"
+   "text": "Trees grow along the road.",
+   "en": "Trees grow along the road.",
+   "ko": "나무들이 길을 따라 자라.",
+   "blank": "along",
+   "src": "made"
   },
   {
    "text": "We walked along the river.",
@@ -4991,10 +4993,11 @@
    "blank": "around"
   },
   {
-   "text": "There are many shops around here.",
-   "en": "There are many shops around here.",
-   "ko": "이 근처에 가게가 많아요.",
-   "blank": "around"
+   "text": "The kids ran around the yard.",
+   "en": "The kids ran around the yard.",
+   "ko": "아이들이 마당을 빙글 돌았어.",
+   "blank": "around",
+   "src": "made"
   }
  ],
  "w|arrange": [
@@ -5761,10 +5764,11 @@
    "blank": "at"
   },
   {
-   "text": "Look at this picture.",
-   "en": "Look at this picture.",
-   "ko": "이 사진을 봐.",
-   "blank": "at"
+   "text": "She works at a school.",
+   "en": "She works at a school.",
+   "ko": "그녀는 학교에서 일해.",
+   "blank": "at",
+   "src": "made"
   }
  ],
  "w|atheist": [
@@ -7259,10 +7263,11 @@
    "blank": "bar"
   },
   {
-   "text": "The chocolate bar melted in the sun.",
-   "en": "The chocolate bar melted in the sun.",
-   "ko": "초콜릿 바가 햇볕에 녹았어.",
-   "blank": "bar"
+   "text": "We had a drink at the bar.",
+   "en": "We had a drink at the bar.",
+   "ko": "우리는 바에서 한잔했어.",
+   "blank": "bar",
+   "src": "made"
   }
  ],
  "w|barbecue": [
@@ -7567,10 +7572,11 @@
    "blank": "bat"
   },
   {
-   "text": "He swung the bat and hit the ball.",
-   "en": "He swung the bat and hit the ball.",
-   "ko": "그는 방망이를 휘둘러 공을 쳤어요.",
-   "blank": "bat"
+   "text": "A bat hangs in the cave.",
+   "en": "A bat hangs in the cave.",
+   "ko": "박쥐가 동굴에 매달려 있어요.",
+   "blank": "bat",
+   "src": "made"
   }
  ],
  "w|batch": [
@@ -7827,10 +7833,11 @@
  ],
  "w|beat": [
   {
-   "text": "Try to beat your best score.",
-   "en": "Try to beat your best score.",
-   "ko": "최고 점수를 넘어서 보세요.",
-   "blank": "beat"
+   "text": "The drums beat slowly.",
+   "en": "The drums beat slowly.",
+   "ko": "북이 천천히 울려요.",
+   "blank": "beat",
+   "src": "made"
   },
   {
    "text": "Her heart began to beat faster.",
@@ -8183,10 +8190,11 @@
    "blank": "behind"
   },
   {
-   "text": "Don’t leave your bag behind when you go.",
-   "en": "Don’t leave your bag behind when you go.",
-   "ko": "갈 때 가방을 두고 가지 마.",
-   "blank": "behind"
+   "text": "He sat behind me.",
+   "en": "He sat behind me.",
+   "ko": "그가 내 뒤에 앉았어.",
+   "blank": "behind",
+   "src": "made"
   }
  ],
  "w|being": [
@@ -8491,10 +8499,11 @@
    "blank": "bet"
   },
   {
-   "text": "Do you want to bet on the game?",
-   "en": "Do you want to bet on the game?",
-   "ko": "경기에 내기할래?",
-   "blank": "bet"
+   "text": "I bet she knows.",
+   "en": "I bet she knows.",
+   "ko": "그녀가 알 거라고 장담해.",
+   "blank": "bet",
+   "src": "made"
   }
  ],
  "w|betray": [
@@ -9303,10 +9312,11 @@
    "blank": "block"
   },
   {
-   "text": "A big block of ice melted in the sun.",
-   "en": "A big block of ice melted in the sun.",
-   "ko": "커다란 얼음 덩어리가 햇볕에 녹았어.",
-   "blank": "block"
+   "text": "Walk one block and turn.",
+   "en": "Walk one block and turn.",
+   "ko": "한 블록 가서 돌아.",
+   "blank": "block",
+   "src": "made"
   }
  ],
  "w|blond": [
@@ -9513,10 +9523,11 @@
    "blank": "board"
   },
   {
-   "text": "We played a board game last night.",
-   "en": "We played a board game last night.",
-   "ko": "우리는 어젯밤에 보드게임을 했어.",
-   "blank": "board"
+   "text": "Clean the board after class.",
+   "en": "Clean the board after class.",
+   "ko": "수업 후에 칠판을 지워 주세요.",
+   "blank": "board",
+   "src": "made"
   }
  ],
  "w|boast": [
@@ -10165,16 +10176,18 @@
  ],
  "w|bow": [
   {
-   "text": "He tied a ribbon in a bow.",
-   "en": "He tied a ribbon in a bow.",
-   "ko": "그는 리본을 활 모양으로 묶었어요.",
-   "blank": "bow"
+   "text": "He ended with a bow.",
+   "en": "He ended with a bow.",
+   "ko": "그는 허리를 숙여 인사하며 끝냈어요.",
+   "blank": "bow",
+   "src": "made"
   },
   {
-   "text": "The violinist forgot her bow.",
-   "en": "The violinist forgot her bow.",
-   "ko": "바이올린 연주자가 활을 잊고 왔어요.",
-   "blank": "bow"
+   "text": "They gave a bow to the crowd.",
+   "en": "They gave a bow to the crowd.",
+   "ko": "그들은 사람들에게 허리를 숙여 인사했어요.",
+   "blank": "bow",
+   "src": "made"
   }
  ],
  "w|bowel": [
@@ -10479,10 +10492,11 @@
    "blank": "break"
   },
   {
-   "text": "Let’s take a short break.",
-   "en": "Let’s take a short break.",
-   "ko": "잠깐 쉬자.",
-   "blank": "break"
+   "text": "I might break this cup.",
+   "en": "I might break this cup.",
+   "ko": "이 컵을 깨뜨릴지도 몰라.",
+   "blank": "break",
+   "src": "made"
   }
  ],
  "w|breakdown": [
@@ -11971,16 +11985,18 @@
  ],
  "w|by": [
   {
-   "text": "Can you come by my place later?",
-   "en": "Can you come by my place later?",
-   "ko": "나중에 우리 집에 들를래?",
-   "blank": "by"
+   "text": "Send it by Monday.",
+   "en": "Send it by Monday.",
+   "ko": "월요일까지 보내.",
+   "blank": "by",
+   "src": "made"
   },
   {
-   "text": "I walked by the river yesterday.",
-   "en": "I walked by the river yesterday.",
-   "ko": "어제 강가를 걸었어.",
-   "blank": "by"
+   "text": "Be home by nine.",
+   "en": "Be home by nine.",
+   "ko": "아홉 시까지 집에 와.",
+   "blank": "by",
+   "src": "made"
   }
  ],
  "w|bye": [
@@ -12783,16 +12799,18 @@
  ],
  "w|card": [
   {
-   "text": "Can I pay with my card?",
-   "en": "Can I pay with my card?",
-   "ko": "카드로 결제할 수 있어?",
-   "blank": "card"
+   "text": "Here is my business card.",
+   "en": "Here is my business card.",
+   "ko": "여기 내 명함이야.",
+   "blank": "card",
+   "src": "made"
   },
   {
-   "text": "She gave me a birthday card.",
-   "en": "She gave me a birthday card.",
-   "ko": "그녀가 나에게 생일카드를 줬어.",
-   "blank": "card"
+   "text": "He forgot his business card.",
+   "en": "He forgot his business card.",
+   "ko": "그는 명함을 깜빡했어.",
+   "blank": "card",
+   "src": "made"
   }
  ],
  "w|cardboard": [
@@ -13063,16 +13081,18 @@
  ],
  "w|case": [
   {
-   "text": "I bought a new case for my phone.",
-   "en": "I bought a new case for my phone.",
-   "ko": "핸드폰 케이스를 새로 샀어.",
-   "blank": "case"
+   "text": "In that case, call me.",
+   "en": "In that case, call me.",
+   "ko": "그러면 전화해.",
+   "blank": "case",
+   "src": "made"
   },
   {
-   "text": "Just in case, bring an umbrella.",
-   "en": "Just in case, bring an umbrella.",
-   "ko": "만약을 위해 우산을 가져와.",
-   "blank": "case"
+   "text": "This case is different.",
+   "en": "This case is different.",
+   "ko": "이 경우는 달라.",
+   "blank": "case",
+   "src": "made"
   }
  ],
  "w|cash": [
@@ -13279,10 +13299,11 @@
    "blank": "catch"
   },
   {
-   "text": "Let’s catch up soon over coffee.",
-   "en": "Let’s catch up soon over coffee.",
-   "ko": "곧 커피 마시면서 얘기하자.",
-   "blank": "catch"
+   "text": "Catch the keys!",
+   "en": "Catch the keys!",
+   "ko": "열쇠 잡아!",
+   "blank": "Catch",
+   "src": "made"
   }
  ],
  "w|category": [
@@ -13581,10 +13602,11 @@
  ],
  "w|cell": [
   {
-   "text": "Every cell in your body is important.",
-   "en": "Every cell in your body is important.",
-   "ko": "네 몸의 모든 세포는 중요해.",
-   "blank": "cell"
+   "text": "Call me on my cell.",
+   "en": "Call me on my cell.",
+   "ko": "내 휴대폰으로 전화해.",
+   "blank": "cell",
+   "src": "made"
   },
   {
    "text": "He made a call from his cell.",
@@ -13993,10 +14015,11 @@
    "blank": "change"
   },
   {
-   "text": "Do you have any change for the bus?",
-   "en": "Do you have any change for the bus?",
-   "ko": "버스 요금을 거슬러줄 잔돈 있어?",
-   "blank": "change"
+   "text": "A small change can help.",
+   "en": "A small change can help.",
+   "ko": "작은 변화도 도움이 될 수 있어.",
+   "blank": "change",
+   "src": "made"
   }
  ],
  "w|channel": [
@@ -14547,10 +14570,11 @@
  ],
  "w|chest": [
   {
-   "text": "He kept his letters in a wooden chest.",
-   "en": "He kept his letters in a wooden chest.",
-   "ko": "그는 나무 궤짝에 편지를 보관했어.",
-   "blank": "chest"
+   "text": "My chest feels tight.",
+   "en": "My chest feels tight.",
+   "ko": "가슴이 답답해.",
+   "blank": "chest",
+   "src": "made"
   },
   {
    "text": "She felt a pain in her chest.",
@@ -14819,10 +14843,11 @@
    "blank": "chip"
   },
   {
-   "text": "There's a chip in my coffee mug.",
-   "en": "There's a chip in my coffee mug.",
-   "ko": "내 커피잔에 이가 나갔어.",
-   "blank": "chip"
+   "text": "Pass me a chip.",
+   "en": "Pass me a chip.",
+   "ko": "감자칩 하나 줘.",
+   "blank": "chip",
+   "src": "made"
   }
  ],
  "w|chocolate": [
@@ -15631,10 +15656,11 @@
    "blank": "clear"
   },
   {
-   "text": "Make your desk clear before you start working.",
-   "en": "Make your desk clear before you start working.",
-   "ko": "일하기 전에 책상을 깨끗이 정리해.",
-   "blank": "clear"
+   "text": "The night is clear.",
+   "en": "The night is clear.",
+   "ko": "밤하늘이 맑아.",
+   "blank": "clear",
+   "src": "made"
   }
  ],
  "w|clearance": [
@@ -16359,10 +16385,11 @@
    "blank": "cold"
   },
   {
-   "text": "I caught a cold last week.",
-   "en": "I caught a cold last week.",
-   "ko": "지난주에 감기에 걸렸어.",
-   "blank": "cold"
+   "text": "The room is cold.",
+   "en": "The room is cold.",
+   "ko": "방이 추워.",
+   "blank": "cold",
+   "src": "made"
   }
  ],
  "w|collaborate": [
@@ -19355,10 +19382,11 @@
    "blank": "control"
   },
   {
-   "text": "The remote control is missing.",
-   "en": "The remote control is missing.",
-   "ko": "리모컨이 없어졌어요.",
-   "blank": "control"
+   "text": "He is in control of the team.",
+   "en": "He is in control of the team.",
+   "ko": "그가 팀을 맡고 있어.",
+   "blank": "control",
+   "src": "made"
   }
  ],
  "w|controversial": [
@@ -19615,10 +19643,11 @@
  ],
  "w|cool": [
   {
-   "text": "That new song is so cool.",
-   "en": "That new song is so cool.",
-   "ko": "그 새 노래 진짜 멋있다.",
-   "blank": "cool"
+   "text": "The drink is cool.",
+   "en": "The drink is cool.",
+   "ko": "음료가 시원해.",
+   "blank": "cool",
+   "src": "made"
   },
   {
    "text": "The weather is cool today.",
@@ -20223,10 +20252,11 @@
    "blank": "Could"
   },
   {
-   "text": "I wish I could sing well.",
-   "en": "I wish I could sing well.",
-   "ko": "노래를 잘할 수 있으면 좋겠어.",
-   "blank": "could"
+   "text": "Could you pass the salt?",
+   "en": "Could you pass the salt?",
+   "ko": "소금 좀 건네주시겠어요?",
+   "blank": "Could",
+   "src": "made"
   }
  ],
  "w|council": [
@@ -20441,16 +20471,18 @@
  ],
  "w|couple": [
   {
-   "text": "A couple just moved in next door.",
-   "en": "A couple just moved in next door.",
-   "ko": "부부가 옆집에 이사 왔어.",
-   "blank": "couple"
+   "text": "I need a couple of chairs.",
+   "en": "I need a couple of chairs.",
+   "ko": "의자가 두어 개 필요해.",
+   "blank": "couple",
+   "src": "made"
   },
   {
-   "text": "We saw a happy couple at the park.",
-   "en": "We saw a happy couple at the park.",
-   "ko": "우리는 공원에서 행복한 커플을 봤어.",
-   "blank": "couple"
+   "text": "Wait a couple of minutes.",
+   "en": "Wait a couple of minutes.",
+   "ko": "이삼 분만 기다려.",
+   "blank": "couple",
+   "src": "made"
   }
  ],
  "w|coupon": [
@@ -20517,18 +20549,20 @@
    "blank": "course"
   },
   {
-   "text": "Of course, you can come with us.",
-   "en": "Of course, you can come with us.",
-   "ko": "물론, 너도 우리와 함께 갈 수 있어.",
-   "blank": "course"
+   "text": "The language course starts soon.",
+   "en": "The language course starts soon.",
+   "ko": "어학 수업이 곧 시작해.",
+   "blank": "course",
+   "src": "made"
   }
  ],
  "w|court": [
   {
-   "text": "We played basketball at the court.",
-   "en": "We played basketball at the court.",
-   "ko": "우리는 농구장을 코트에서 했어.",
-   "blank": "court"
+   "text": "She spoke in court today.",
+   "en": "She spoke in court today.",
+   "ko": "그녀는 오늘 법정에서 말했어.",
+   "blank": "court",
+   "src": "made"
   },
   {
    "text": "The judge walked into the court.",
@@ -22429,10 +22463,11 @@
  ],
  "w|date": [
   {
-   "text": "Let's go on a date.",
-   "en": "Let's go on a date.",
-   "ko": "우리 데이트하자.",
-   "blank": "date"
+   "text": "Put the date at the top.",
+   "en": "Put the date at the top.",
+   "ko": "위에 날짜를 적어.",
+   "blank": "date",
+   "src": "made"
   },
   {
    "text": "What is today's date?",
@@ -26349,10 +26384,11 @@
  ],
  "w|do": [
   {
-   "text": "What do you want for lunch?",
-   "en": "What do you want for lunch?",
-   "ko": "점심으로 뭐 먹고 싶어?",
-   "blank": "do"
+   "text": "She can do this job.",
+   "en": "She can do this job.",
+   "ko": "그녀는 이 일을 할 수 있어.",
+   "blank": "do",
+   "src": "made"
   },
   {
    "text": "I will do my homework later.",
@@ -26873,10 +26909,11 @@
    "blank": "down"
   },
   {
-   "text": "He walked down the street.",
-   "en": "He walked down the street.",
-   "ko": "그는 거리를 따라 걸었어.",
-   "blank": "down"
+   "text": "The ball rolled down the hill.",
+   "en": "The ball rolled down the hill.",
+   "ko": "공이 언덕 아래로 굴러갔어.",
+   "blank": "down",
+   "src": "made"
   }
  ],
  "w|download": [
@@ -27321,10 +27358,11 @@
    "blank": "drop"
   },
   {
-   "text": "Can you drop me off here?",
-   "en": "Can you drop me off here?",
-   "ko": "여기서 내려줄 수 있어?",
-   "blank": "drop"
+   "text": "I often drop my pen.",
+   "en": "I often drop my pen.",
+   "ko": "나는 펜을 자주 떨어뜨려.",
+   "blank": "drop",
+   "src": "made"
   }
  ],
  "w|drought": [
@@ -29387,10 +29425,11 @@
  ],
  "w|end": [
   {
-   "text": "The movie will end in ten minutes.",
-   "en": "The movie will end in ten minutes.",
-   "ko": "영화가 십 분 후에 끝나.",
-   "blank": "end"
+   "text": "The end of the story is sad.",
+   "en": "The end of the story is sad.",
+   "ko": "이야기 끝이 슬퍼.",
+   "blank": "end",
+   "src": "made"
   },
   {
    "text": "At the end of the day, I feel tired.",
@@ -32677,10 +32716,11 @@
  ],
  "w|fan": [
   {
-   "text": "I use a fan to keep cool in the summer.",
-   "en": "I use a fan to keep cool in the summer.",
-   "ko": "나는 여름에 시원하게 하려고 선풍기를 써.",
-   "blank": "fan"
+   "text": "My dad is a fan of jazz.",
+   "en": "My dad is a fan of jazz.",
+   "ko": "우리 아빠는 재즈 팬이야.",
+   "blank": "fan",
+   "src": "made"
   },
   {
    "text": "He is a big fan of that soccer team.",
@@ -32915,10 +32955,11 @@
  ],
  "w|fat": [
   {
-   "text": "The cat is getting fat from eating too much.",
-   "en": "The cat is getting fat from eating too much.",
-   "ko": "고양이가 너무 많이 먹어서 살이 쪘어.",
-   "blank": "fat"
+   "text": "Trim the fat from the meat.",
+   "en": "Trim the fat from the meat.",
+   "ko": "고기에서 기름을 잘라 내.",
+   "blank": "fat",
+   "src": "made"
   },
   {
    "text": "I try to avoid foods with too much fat.",
@@ -33257,10 +33298,11 @@
    "blank": "feel"
   },
   {
-   "text": "Do you feel cold in this room?",
-   "en": "Do you feel cold in this room?",
-   "ko": "이 방에서 추워요?",
-   "blank": "feel"
+   "text": "I feel proud of you.",
+   "en": "I feel proud of you.",
+   "ko": "나는 네가 자랑스러워.",
+   "blank": "feel",
+   "src": "made"
   }
  ],
  "w|feeling": [
@@ -34231,16 +34273,18 @@
  ],
  "w|fit": [
   {
-   "text": "These shoes don't fit me well.",
-   "en": "These shoes don't fit me well.",
-   "ko": "이 신발은 저한테 잘 맞지 않아요.",
-   "blank": "fit"
+   "text": "Daily walks keep me fit.",
+   "en": "Daily walks keep me fit.",
+   "ko": "매일 걸어서 건강을 유지해요.",
+   "blank": "fit",
+   "src": "made"
   },
   {
-   "text": "That dress looks very fit on you.",
-   "en": "That dress looks very fit on you.",
-   "ko": "그 옷은 당신에게 정말 잘 어울려요.",
-   "blank": "fit"
+   "text": "You look fit after the trip.",
+   "en": "You look fit after the trip.",
+   "ko": "여행 다녀오니 건강해 보여요.",
+   "blank": "fit",
+   "src": "made"
   }
  ],
  "w|fitness": [
@@ -34881,10 +34925,11 @@
    "blank": "follow"
   },
   {
-   "text": "Do you follow the rules?",
-   "en": "Do you follow the rules?",
-   "ko": "규칙을 지키고 있니?",
-   "blank": "follow"
+   "text": "Follow that car.",
+   "en": "Follow that car.",
+   "ko": "저 차를 따라가.",
+   "blank": "Follow",
+   "src": "made"
   }
  ],
  "w|follower": [
@@ -35077,10 +35122,11 @@
    "blank": "for"
   },
   {
-   "text": "Thank you for your help.",
-   "en": "Thank you for your help.",
-   "ko": "도와줘서 고마워.",
-   "blank": "for"
+   "text": "I made this for my mom.",
+   "en": "I made this for my mom.",
+   "ko": "이건 엄마를 위해 만들었어.",
+   "blank": "for",
+   "src": "made"
   }
  ],
  "w|forbid": [
@@ -35897,10 +35943,11 @@
  ],
  "w|free": [
   {
-   "text": "Are you free this evening?",
-   "en": "Are you free this evening?",
-   "ko": "오늘 저녁에 시간 돼?",
-   "blank": "free"
+   "text": "The coffee is free today.",
+   "en": "The coffee is free today.",
+   "ko": "오늘 커피는 공짜야.",
+   "blank": "free",
+   "src": "made"
   },
   {
    "text": "The tickets are free for students.",
@@ -37745,16 +37792,18 @@
  ],
  "w|give": [
   {
-   "text": "Can you give me a hand?",
-   "en": "Can you give me a hand?",
-   "ko": "나 좀 도와줄 수 있어?",
-   "blank": "give"
+   "text": "Give this note to her.",
+   "en": "Give this note to her.",
+   "ko": "이 쪽지를 그녀에게 줘.",
+   "blank": "Give",
+   "src": "made"
   },
   {
-   "text": "I'll give you a call later.",
-   "en": "I'll give you a call later.",
-   "ko": "나중에 전화할게.",
-   "blank": "give"
+   "text": "He gave me a pen.",
+   "en": "He gave me a pen.",
+   "ko": "그가 나에게 펜을 줬어.",
+   "blank": "gave",
+   "src": "made"
   }
  ],
  "w|glacier": [
@@ -38563,10 +38612,11 @@
    "blank": "grade"
   },
   {
-   "text": "What grade are you in now?",
-   "en": "What grade are you in now?",
-   "ko": "너 지금 몇 학년이야?",
-   "blank": "grade"
+   "text": "His grade on the test was good.",
+   "en": "His grade on the test was good.",
+   "ko": "시험에서 그의 성적은 좋았어.",
+   "blank": "grade",
+   "src": "made"
   }
  ],
  "w|gradual": [
@@ -39291,10 +39341,11 @@
    "blank": "grow"
   },
   {
-   "text": "I want to grow my own vegetables.",
-   "en": "I want to grow my own vegetables.",
-   "ko": "나는 직접 채소를 키우고 싶어.",
-   "blank": "grow"
+   "text": "Puppies grow very fast.",
+   "en": "Puppies grow very fast.",
+   "ko": "강아지는 정말 빨리 자라.",
+   "blank": "grow",
+   "src": "made"
   }
  ],
  "w|growth": [
@@ -40061,10 +40112,11 @@
    "blank": "hard"
   },
   {
-   "text": "She works hard every day.",
-   "en": "She works hard every day.",
-   "ko": "그녀는 매일 열심히 일해.",
-   "blank": "hard"
+   "text": "It is hard to wait.",
+   "en": "It is hard to wait.",
+   "ko": "기다리는 건 어려워.",
+   "blank": "hard",
+   "src": "made"
   }
  ],
  "w|hardcore": [
@@ -40873,10 +40925,11 @@
    "blank": "hell"
   },
   {
-   "text": "He screamed, 'What the hell is going on?'",
-   "en": "He screamed, 'What the hell is going on?'",
-   "ko": "그는 '대체 무슨 일이야?'라고 소리쳤어.",
-   "blank": "hell"
+   "text": "Yesterday was hell at work.",
+   "en": "Yesterday was hell at work.",
+   "ko": "어제 일이 지옥이었어.",
+   "blank": "hell",
+   "src": "made"
   }
  ],
  "w|hello": [
@@ -41013,10 +41066,11 @@
    "blank": "her"
   },
   {
-   "text": "Her car is very fast.",
-   "en": "Her car is very fast.",
-   "ko": "그녀의 차는 아주 빨라.",
-   "blank": "Her"
+   "text": "I met her at school.",
+   "en": "I met her at school.",
+   "ko": "나는 학교에서 그녀를 만났어.",
+   "blank": "her",
+   "src": "made"
   }
  ],
  "w|herb": [
@@ -41889,10 +41943,11 @@
  ],
  "w|honey": [
   {
-   "text": "Honey, can you help me?",
-   "en": "Honey, can you help me?",
-   "ko": "자기야, 도와줄 수 있어?",
-   "blank": "Honey"
+   "text": "Honey is sweet.",
+   "en": "Honey is sweet.",
+   "ko": "꿀은 달아.",
+   "blank": "Honey",
+   "src": "made"
   },
   {
    "text": "I like honey in my tea.",
@@ -47103,10 +47158,11 @@
    "blank": "iron"
   },
   {
-   "text": "The bridge is made of iron.",
-   "en": "The bridge is made of iron.",
-   "ko": "그 다리는 철로 만들어졌다.",
-   "blank": "iron"
+   "text": "Use the iron on this shirt.",
+   "en": "Use the iron on this shirt.",
+   "ko": "이 셔츠를 다리미로 다려.",
+   "blank": "iron",
+   "src": "made"
   }
  ],
  "w|ironic": [
@@ -47531,10 +47587,11 @@
  ],
  "w|jam": [
   {
-   "text": "The traffic jam lasted for an hour.",
-   "en": "The traffic jam lasted for an hour.",
-   "ko": "교통 체증이 한 시간이나 이어졌다.",
-   "blank": "jam"
+   "text": "I bought a jar of jam.",
+   "en": "I bought a jar of jam.",
+   "ko": "잼 한 병을 샀어.",
+   "blank": "jam",
+   "src": "made"
   },
   {
    "text": "I spread strawberry jam on my toast.",
@@ -47831,10 +47888,11 @@
    "blank": "joint"
   },
   {
-   "text": "We went to a new burger joint downtown.",
-   "en": "We went to a new burger joint downtown.",
-   "ko": "우리는 시내에 새로 생긴 햄버거 가게에 갔어.",
-   "blank": "joint"
+   "text": "This joint in my finger hurts.",
+   "en": "This joint in my finger hurts.",
+   "ko": "손가락 관절이 아파.",
+   "blank": "joint",
+   "src": "made"
   }
  ],
  "w|jointly": [
@@ -48223,10 +48281,11 @@
    "blank": "just"
   },
   {
-   "text": "Just wait a minute, please.",
-   "en": "Just wait a minute, please.",
-   "ko": "잠깐만 기다려 주세요.",
-   "blank": "Just"
+   "text": "He just called me.",
+   "en": "He just called me.",
+   "ko": "그가 방금 전화했어.",
+   "blank": "just",
+   "src": "made"
   }
  ],
  "w|justice": [
@@ -49001,10 +49060,11 @@
  ],
  "w|land": [
   {
-   "text": "The plane will land soon.",
-   "en": "The plane will land soon.",
-   "ko": "비행기가 곧 착륙할 거예요.",
-   "blank": "land"
+   "text": "They bought land near a lake.",
+   "en": "They bought land near a lake.",
+   "ko": "그들은 호수 근처의 땅을 샀어요.",
+   "blank": "land",
+   "src": "made"
   },
   {
    "text": "He bought a piece of land in the countryside.",
@@ -49623,10 +49683,11 @@
    "blank": "leave"
   },
   {
-   "text": "Please leave your shoes at the door.",
-   "en": "Please leave your shoes at the door.",
-   "ko": "신발은 문 앞에 두세요.",
-   "blank": "leave"
+   "text": "Please leave now.",
+   "en": "Please leave now.",
+   "ko": "이제 떠나 주세요.",
+   "blank": "leave",
+   "src": "made"
   }
  ],
  "w|lecture": [
@@ -49679,10 +49740,11 @@
    "blank": "left"
   },
   {
-   "text": "There is only one apple left in the bowl.",
-   "en": "There is only one apple left in the bowl.",
-   "ko": "그릇에 사과가 하나만 남았어.",
-   "blank": "left"
+   "text": "My left hand hurts.",
+   "en": "My left hand hurts.",
+   "ko": "왼쪽 손이 아파.",
+   "blank": "left",
+   "src": "made"
   }
  ],
  "w|leg": [
@@ -50093,10 +50155,11 @@
  ],
  "w|level": [
   {
-   "text": "I finished the last level of the game.",
-   "en": "I finished the last level of the game.",
-   "ko": "나는 게임의 마지막 단계를 끝냈다.",
-   "blank": "level"
+   "text": "The snow level is high on the hill.",
+   "en": "The snow level is high on the hill.",
+   "ko": "언덕에 눈이 높이 쌓였어.",
+   "blank": "level",
+   "src": "made"
   },
   {
    "text": "The water level is rising.",
@@ -50569,10 +50632,11 @@
  ],
  "w|line": [
   {
-   "text": "Draw a line with this pencil.",
-   "en": "Draw a line with this pencil.",
-   "ko": "이 연필로 선을 그려.",
-   "blank": "line"
+   "text": "The line moved slowly.",
+   "en": "The line moved slowly.",
+   "ko": "줄이 천천히 움직였어.",
+   "blank": "line",
+   "src": "made"
   },
   {
    "text": "Please stand in line at the counter.",
@@ -50821,10 +50885,11 @@
  ],
  "w|little": [
   {
-   "text": "She has a little dog.",
-   "en": "She has a little dog.",
-   "ko": "그녀는 작은 강아지가 있어요.",
-   "blank": "little"
+   "text": "There is little milk left.",
+   "en": "There is little milk left.",
+   "ko": "우유가 거의 안 남았어.",
+   "blank": "little",
+   "src": "made"
   },
   {
    "text": "Can I have a little more water?",
@@ -51233,10 +51298,11 @@
    "blank": "long"
   },
   {
-   "text": "Her hair is very long.",
-   "en": "Her hair is very long.",
-   "ko": "그녀의 머리카락은 매우 길다.",
-   "blank": "long"
+   "text": "We had a long wait.",
+   "en": "We had a long wait.",
+   "ko": "우리는 오래 기다렸어.",
+   "blank": "long",
+   "src": "made"
   }
  ],
  "w|longevity": [
@@ -51373,10 +51439,11 @@
    "blank": "lose"
   },
   {
-   "text": "I don’t want to lose this game.",
-   "en": "I don’t want to lose this game.",
-   "ko": "이 게임에서 지고 싶지 않아.",
-   "blank": "lose"
+   "text": "I might lose my hat.",
+   "en": "I might lose my hat.",
+   "ko": "모자를 잃어버릴지도 몰라.",
+   "blank": "lose",
+   "src": "made"
   }
  ],
  "w|loser": [
@@ -52179,10 +52246,11 @@
  ],
  "w|major": [
   {
-   "text": "He chose physics as his major.",
-   "en": "He chose physics as his major.",
-   "ko": "그는 전공으로 물리를 선택했어.",
-   "blank": "major"
+   "text": "Noise is a major problem here.",
+   "en": "Noise is a major problem here.",
+   "ko": "여기서 소음은 큰 문제야.",
+   "blank": "major",
+   "src": "made"
   },
   {
    "text": "This is a major problem for us.",
@@ -53151,10 +53219,11 @@
    "blank": "master"
   },
   {
-   "text": "I want to master this skill.",
-   "en": "I want to master this skill.",
-   "ko": "나는 이 기술을 완전히 익히고 싶어.",
-   "blank": "master"
+   "text": "A master taught the class.",
+   "en": "A master taught the class.",
+   "ko": "전문가가 그 수업을 했어.",
+   "blank": "master",
+   "src": "made"
   }
  ],
  "w|mat": [
@@ -53179,10 +53248,11 @@
    "blank": "match"
   },
   {
-   "text": "This shirt is a perfect match for your pants.",
-   "en": "This shirt is a perfect match for your pants.",
-   "ko": "이 셔츠는 네 바지와 정말 잘 어울려.",
-   "blank": "match"
+   "text": "We won the match.",
+   "en": "We won the match.",
+   "ko": "우리가 경기에서 이겼어요.",
+   "blank": "match",
+   "src": "made"
   }
  ],
  "w|mate": [
@@ -54747,10 +54817,11 @@
    "blank": "mind"
   },
   {
-   "text": "Do you mind if I open the window?",
-   "en": "Do you mind if I open the window?",
-   "ko": "창문을 열어도 괜찮아?",
-   "blank": "mind"
+   "text": "A quiet mind helps you rest.",
+   "en": "A quiet mind helps you rest.",
+   "ko": "마음이 조용하면 쉬기 좋아.",
+   "blank": "mind",
+   "src": "made"
   }
  ],
  "w|mindset": [
@@ -55083,10 +55154,11 @@
    "blank": "miss"
   },
   {
-   "text": "Did you miss the bus again?",
-   "en": "Did you miss the bus again?",
-   "ko": "또 버스를 놓쳤니?",
-   "blank": "miss"
+   "text": "I miss my hometown.",
+   "en": "I miss my hometown.",
+   "ko": "고향이 그리워.",
+   "blank": "miss",
+   "src": "made"
   }
  ],
  "w|missile": [
@@ -55307,10 +55379,11 @@
    "blank": "model"
   },
   {
-   "text": "We built a model of the solar system.",
-   "en": "We built a model of the solar system.",
-   "ko": "우리는 태양계의 모형을 만들었어.",
-   "blank": "model"
+   "text": "A model walked into the room.",
+   "en": "A model walked into the room.",
+   "ko": "모델이 방으로 들어왔어.",
+   "blank": "model",
+   "src": "made"
   }
  ],
  "w|moderate": [
@@ -56813,10 +56886,11 @@
  ],
  "w|nail": [
   {
-   "text": "I hammered a nail into the wall to hang the picture.",
-   "en": "I hammered a nail into the wall to hang the picture.",
-   "ko": "그림을 걸려고 벽에 못을 박았어요.",
-   "blank": "nail"
+   "text": "My nail is too long.",
+   "en": "My nail is too long.",
+   "ko": "내 손톱이 너무 길어요.",
+   "blank": "nail",
+   "src": "made"
   },
   {
    "text": "She broke a nail while opening the box.",
@@ -58345,10 +58419,11 @@
    "blank": "note"
   },
   {
-   "text": "Please take note of this important point.",
-   "en": "Please take note of this important point.",
-   "ko": "이 중요한 점을 유의하세요.",
-   "blank": "note"
+   "text": "She left a note on the fridge.",
+   "en": "She left a note on the fridge.",
+   "ko": "그녀가 냉장고에 쪽지를 남겼어요.",
+   "blank": "note",
+   "src": "made"
   }
  ],
  "w|notebook": [
@@ -59193,10 +59268,11 @@
  ],
  "w|of": [
   {
-   "text": "Take care of yourself.",
-   "en": "Take care of yourself.",
-   "ko": "자기 자신을 잘 챙겨.",
-   "blank": "of"
+   "text": "I bought a bag of rice.",
+   "en": "I bought a bag of rice.",
+   "ko": "나는 쌀 한 봉지를 샀어.",
+   "blank": "of",
+   "src": "made"
   },
   {
    "text": "This is a cup of tea.",
@@ -59207,16 +59283,18 @@
  ],
  "w|off": [
   {
-   "text": "Please turn off the light.",
-   "en": "Please turn off the light.",
-   "ko": "불을 꺼 주세요.",
-   "blank": "off"
+   "text": "The button fell off my coat.",
+   "en": "The button fell off my coat.",
+   "ko": "단추가 코트에서 떨어졌어.",
+   "blank": "off",
+   "src": "made"
   },
   {
-   "text": "The meeting is off today.",
-   "en": "The meeting is off today.",
-   "ko": "오늘 회의가 취소됐어요.",
-   "blank": "off"
+   "text": "He took the lid off.",
+   "en": "He took the lid off.",
+   "ko": "그가 뚜껑을 열었어.",
+   "blank": "off",
+   "src": "made"
   }
  ],
  "w|offend": [
@@ -59437,10 +59515,11 @@
    "blank": "Okay"
   },
   {
-   "text": "Are you okay with this plan?",
-   "en": "Are you okay with this plan?",
-   "ko": "이 계획 괜찮아?",
-   "blank": "okay"
+   "text": "Okay, I understand.",
+   "en": "Okay, I understand.",
+   "ko": "알겠어, 이해했어.",
+   "blank": "Okay",
+   "src": "made"
   }
  ],
  "w|old": [
@@ -59507,10 +59586,11 @@
    "blank": "on"
   },
   {
-   "text": "She turned on the light.",
-   "en": "She turned on the light.",
-   "ko": "그녀가 불을 켰어.",
-   "blank": "on"
+   "text": "Your keys are on the table.",
+   "en": "Your keys are on the table.",
+   "ko": "열쇠가 탁자 위에 있어.",
+   "blank": "on",
+   "src": "made"
   }
  ],
  "w|onboard": [
@@ -59549,10 +59629,11 @@
    "blank": "one"
   },
   {
-   "text": "This is the one I like.",
-   "en": "This is the one I like.",
-   "ko": "이게 내가 좋아하는 거야.",
-   "blank": "one"
+   "text": "She has one bag.",
+   "en": "She has one bag.",
+   "ko": "그녀는 가방이 하나 있어.",
+   "blank": "one",
+   "src": "made"
   }
  ],
  "w|ongoing": [
@@ -60025,10 +60106,11 @@
    "blank": "order"
   },
   {
-   "text": "What is the order of the steps?",
-   "en": "What is the order of the steps?",
-   "ko": "단계의 순서는 뭐야?",
-   "blank": "order"
+   "text": "Your order will be ready soon.",
+   "en": "Your order will be ready soon.",
+   "ko": "주문하신 건 곧 나올 거야.",
+   "blank": "order",
+   "src": "made"
   }
  ],
  "w|orderly": [
@@ -60061,10 +60143,11 @@
  ],
  "w|organ": [
   {
-   "text": "The heart is a vital organ.",
-   "en": "The heart is a vital organ.",
-   "ko": "심장은 중요한 organ이야.",
-   "blank": "organ"
+   "text": "The organ is loud in church.",
+   "en": "The organ is loud in church.",
+   "ko": "교회에서 오르간 소리가 커.",
+   "blank": "organ",
+   "src": "made"
   },
   {
    "text": "He played the organ at church.",
@@ -60719,16 +60802,18 @@
  ],
  "w|over": [
   {
-   "text": "Come over here, please.",
-   "en": "Come over here, please.",
-   "ko": "이쪽으로 오세요.",
-   "blank": "over"
+   "text": "She put a sheet over the bed.",
+   "en": "She put a sheet over the bed.",
+   "ko": "그녀는 침대 위에 시트를 덮었어.",
+   "blank": "over",
+   "src": "made"
   },
   {
-   "text": "The meeting is over now.",
-   "en": "The meeting is over now.",
-   "ko": "회의가 이제 끝났어요.",
-   "blank": "over"
+   "text": "A lamp hangs over the table.",
+   "en": "A lamp hangs over the table.",
+   "ko": "탁자 위에 등이 매달려 있어.",
+   "blank": "over",
+   "src": "made"
   }
  ],
  "w|overall": [
@@ -61019,10 +61104,11 @@
    "blank": "own"
   },
   {
-   "text": "She made this cake on her own.",
-   "en": "She made this cake on her own.",
-   "ko": "그녀는 이 케이크를 스스로 만들었어.",
-   "blank": "own"
+   "text": "He has his own car.",
+   "en": "He has his own car.",
+   "ko": "그는 자기 차가 있어.",
+   "blank": "own",
+   "src": "made"
   }
  ],
  "w|owner": [
@@ -62021,10 +62107,11 @@
  ],
  "w|pass": [
   {
-   "text": "Did you pass your driving test?",
-   "en": "Did you pass your driving test?",
-   "ko": "운전면허 시험에 합격했어?",
-   "blank": "pass"
+   "text": "Pass the cup to her.",
+   "en": "Pass the cup to her.",
+   "ko": "컵을 그녀에게 건네줘.",
+   "blank": "Pass",
+   "src": "made"
   },
   {
    "text": "Please pass me the salt.",
@@ -63175,10 +63262,11 @@
    "blank": "period"
   },
   {
-   "text": "You must put a period at the end of the sentence.",
-   "en": "You must put a period at the end of the sentence.",
-   "ko": "문장 끝에 마침표를 찍어야 해요.",
-   "blank": "period"
+   "text": "We rest for a short period.",
+   "en": "We rest for a short period.",
+   "ko": "우리는 잠깐 쉬어.",
+   "blank": "period",
+   "src": "made"
   }
  ],
  "w|periodic": [
@@ -63749,10 +63837,11 @@
    "blank": "pick"
   },
   {
-   "text": "I will pick you up at eight.",
-   "en": "I will pick you up at eight.",
-   "ko": "나는 여덟 시에 너를 데리러 갈게.",
-   "blank": "pick"
+   "text": "Pick one you like.",
+   "en": "Pick one you like.",
+   "ko": "좋아하는 걸 골라.",
+   "blank": "Pick",
+   "src": "made"
   }
  ],
  "w|pickle": [
@@ -64149,16 +64238,18 @@
  ],
  "w|pitch": [
   {
-   "text": "The singer hit the perfect pitch.",
-   "en": "The singer hit the perfect pitch.",
-   "ko": "가수가 완벽한 음정을 맞췄어.",
-   "blank": "pitch"
+   "text": "Her pitch for the plan was short.",
+   "en": "Her pitch for the plan was short.",
+   "ko": "계획에 대한 그녀의 설명은 짧았어.",
+   "blank": "pitch",
+   "src": "made"
   },
   {
-   "text": "He threw the fastest pitch of the game.",
-   "en": "He threw the fastest pitch of the game.",
-   "ko": "그는 경기에서 가장 빠른 공을 던졌어.",
-   "blank": "pitch"
+   "text": "I liked his pitch.",
+   "en": "I liked his pitch.",
+   "ko": "나는 그의 설명이 마음에 들었어.",
+   "blank": "pitch",
+   "src": "made"
   }
  ],
  "w|pity": [
@@ -64673,10 +64764,11 @@
    "blank": "plot"
   },
   {
-   "text": "They bought a plot of land to build a house.",
-   "en": "They bought a plot of land to build a house.",
-   "ko": "그들은 집을 짓기 위해 토지를 샀어.",
-   "blank": "plot"
+   "text": "The plot was easy to follow.",
+   "en": "The plot was easy to follow.",
+   "ko": "줄거리는 따라가기 쉬웠어.",
+   "blank": "plot",
+   "src": "made"
   }
  ],
  "w|plum": [
@@ -65185,16 +65277,18 @@
  ],
  "w|poor": [
   {
-   "text": "The poor dog was left outside all night.",
-   "en": "The poor dog was left outside all night.",
-   "ko": "불쌍한 강아지가 밤새 밖에 있었어.",
-   "blank": "poor"
+   "text": "A poor family lives next door.",
+   "en": "A poor family lives next door.",
+   "ko": "옆집에 가난한 가족이 살아.",
+   "blank": "poor",
+   "src": "made"
   },
   {
-   "text": "His handwriting is very poor and hard to read.",
-   "en": "His handwriting is very poor and hard to read.",
-   "ko": "그의 글씨는 아주 형편없어서 읽기 힘들어.",
-   "blank": "poor"
+   "text": "She was poor but happy.",
+   "en": "She was poor but happy.",
+   "ko": "그녀는 가난했지만 행복했어.",
+   "blank": "poor",
+   "src": "made"
   }
  ],
  "w|poorly": [
@@ -65219,10 +65313,11 @@
    "blank": "pop"
   },
   {
-   "text": "The sound of a balloon pop scared the baby.",
-   "en": "The sound of a balloon pop scared the baby.",
-   "ko": "풍선 터지는 소리에 아기가 놀랐다.",
-   "blank": "pop"
+   "text": "Do you want a pop?",
+   "en": "Do you want a pop?",
+   "ko": "탄산음료 마실래?",
+   "blank": "pop",
+   "src": "made"
   }
  ],
  "w|popcorn": [
@@ -65751,10 +65846,11 @@
    "blank": "power"
   },
   {
-   "text": "Knowledge is a kind of power.",
-   "en": "Knowledge is a kind of power.",
-   "ko": "지식은 일종의 힘이야.",
-   "blank": "power"
+   "text": "The power is out on our street.",
+   "en": "The power is out on our street.",
+   "ko": "우리 거리에 전기가 나갔어.",
+   "blank": "power",
+   "src": "made"
   }
  ],
  "w|powerful": [
@@ -67249,10 +67345,11 @@
    "blank": "produce"
   },
   {
-   "text": "Can you produce your passport, please?",
-   "en": "Can you produce your passport, please?",
-   "ko": "여권을 보여주실 수 있나요?",
-   "blank": "produce"
+   "text": "This farm can produce eggs.",
+   "en": "This farm can produce eggs.",
+   "ko": "이 농장은 달걀을 생산할 수 있어.",
+   "blank": "produce",
+   "src": "made"
   }
  ],
  "w|producer": [
@@ -69447,10 +69544,11 @@
    "blank": "rail"
   },
   {
-   "text": "He leaned against the rail on the balcony.",
-   "en": "He leaned against the rail on the balcony.",
-   "ko": "그는 발코니 난간에 기대었어.",
-   "blank": "rail"
+   "text": "We went by rail to the next town.",
+   "en": "We went by rail to the next town.",
+   "ko": "우리는 기차로 옆 마을에 갔어.",
+   "blank": "rail",
+   "src": "made"
   }
  ],
  "w|railroad": [
@@ -69839,10 +69937,11 @@
    "blank": "rather"
   },
   {
-   "text": "It's rather cold outside today.",
-   "en": "It's rather cold outside today.",
-   "ko": "오늘 밖이 꽤 추워.",
-   "blank": "rather"
+   "text": "I would rather eat at home.",
+   "en": "I would rather eat at home.",
+   "ko": "나는 차라리 집에서 먹고 싶어.",
+   "blank": "rather",
+   "src": "made"
   }
  ],
  "w|rating": [
@@ -70581,10 +70680,11 @@
    "blank": "record"
   },
   {
-   "text": "I have a record of your payment.",
-   "en": "I have a record of your payment.",
-   "ko": "나는 당신의 결제 기록을 가지고 있어요.",
-   "blank": "record"
+   "text": "That jump was a new record.",
+   "en": "That jump was a new record.",
+   "ko": "그 점프는 새 기록이었어요.",
+   "blank": "record",
+   "src": "made"
   }
  ],
  "w|recorder": [
@@ -71471,10 +71571,11 @@
  ],
  "w|release": [
   {
-   "text": "Please release the bird from its cage.",
-   "en": "Please release the bird from its cage.",
-   "ko": "새를 우리에서 풀어주세요.",
-   "blank": "release"
+   "text": "They release a new song soon.",
+   "en": "They release a new song soon.",
+   "ko": "그들은 곧 새 노래를 내요.",
+   "blank": "release",
+   "src": "made"
   },
   {
    "text": "They release a new movie every summer.",
@@ -73115,10 +73216,11 @@
    "blank": "return"
   },
   {
-   "text": "Will you return after lunch?",
-   "en": "Will you return after lunch?",
-   "ko": "점심 먹고 돌아올 거야?",
-   "blank": "return"
+   "text": "Return the cup, please.",
+   "en": "Return the cup, please.",
+   "ko": "컵 좀 돌려줘.",
+   "blank": "Return",
+   "src": "made"
   }
  ],
  "w|reunion": [
@@ -73557,10 +73659,11 @@
  ],
  "w|right": [
   {
-   "text": "Turn right at the corner.",
-   "en": "Turn right at the corner.",
-   "ko": "코너에서 오른쪽으로 돌아.",
-   "blank": "right"
+   "text": "You guessed right.",
+   "en": "You guessed right.",
+   "ko": "네가 맞혔어.",
+   "blank": "right",
+   "src": "made"
   },
   {
    "text": "You are right, that's the answer.",
@@ -73633,10 +73736,11 @@
    "blank": "ring"
   },
   {
-   "text": "Did you hear the ring of the doorbell?",
-   "en": "Did you hear the ring of the doorbell?",
-   "ko": "초인종 소리 들었어?",
-   "blank": "ring"
+   "text": "This ring is gold.",
+   "en": "This ring is gold.",
+   "ko": "이 반지는 금이야.",
+   "blank": "ring",
+   "src": "made"
   }
  ],
  "w|rinse": [
@@ -76161,16 +76265,18 @@
  ],
  "w|seal": [
   {
-   "text": "The seal at the zoo is swimming.",
-   "en": "The seal at the zoo is swimming.",
-   "ko": "동물원의 물개가 수영하고 있어요.",
-   "blank": "seal"
+   "text": "The seal on this jar broke.",
+   "en": "The seal on this jar broke.",
+   "ko": "이 병의 밀봉이 깨졌어요.",
+   "blank": "seal",
+   "src": "made"
   },
   {
-   "text": "I saw a seal lying on the rocks.",
-   "en": "I saw a seal lying on the rocks.",
-   "ko": "나는 바위 위에 누워 있는 물개를 봤어요.",
-   "blank": "seal"
+   "text": "This bag has a tight seal.",
+   "en": "This bag has a tight seal.",
+   "ko": "이 봉투는 밀봉이 튼튼해요.",
+   "blank": "seal",
+   "src": "made"
   }
  ],
  "w|seam": [
@@ -76273,10 +76379,11 @@
  ],
  "w|second": [
   {
-   "text": "Wait a second, please.",
-   "en": "Wait a second, please.",
-   "ko": "잠깐만 기다려 주세요.",
-   "blank": "second"
+   "text": "This is my second cup.",
+   "en": "This is my second cup.",
+   "ko": "이건 내 두 번째 잔이야.",
+   "blank": "second",
+   "src": "made"
   },
   {
    "text": "She finished in second place.",
@@ -76475,10 +76582,11 @@
    "blank": "see"
   },
   {
-   "text": "I'll see you tomorrow.",
-   "en": "I'll see you tomorrow.",
-   "ko": "내일 보자.",
-   "blank": "see"
+   "text": "I see a boat on the water.",
+   "en": "I see a boat on the water.",
+   "ko": "물 위에 배가 보여.",
+   "blank": "see",
+   "src": "made"
   }
  ],
  "w|seed": [
@@ -76819,10 +76927,11 @@
  ],
  "w|sense": [
   {
-   "text": "He has a good sense of humor.",
-   "en": "He has a good sense of humor.",
-   "ko": "그는 유머 감각이 좋아.",
-   "blank": "sense"
+   "text": "Your plan makes sense.",
+   "en": "Your plan makes sense.",
+   "ko": "네 계획은 말이 돼.",
+   "blank": "sense",
+   "src": "made"
   },
   {
    "text": "Do you have any sense of what happened?",
@@ -77155,16 +77264,18 @@
  ],
  "w|service": [
   {
-   "text": "The restaurant has great service.",
-   "en": "The restaurant has great service.",
-   "ko": "그 식당은 서비스가 정말 좋아.",
-   "blank": "service"
+   "text": "The night bus service is slow.",
+   "en": "The night bus service is slow.",
+   "ko": "밤 버스는 운행이 뜸해.",
+   "blank": "service",
+   "src": "made"
   },
   {
-   "text": "My phone’s service is bad here.",
-   "en": "My phone’s service is bad here.",
-   "ko": "여기서는 내 핸드폰 서비스가 안 좋아.",
-   "blank": "service"
+   "text": "Rail service starts at six.",
+   "en": "Rail service starts at six.",
+   "ko": "기차는 여섯 시부터 다녀.",
+   "blank": "service",
+   "src": "made"
   }
  ],
  "w|sesame": [
@@ -77203,10 +77314,11 @@
    "blank": "set"
   },
   {
-   "text": "I set my alarm for seven every morning.",
-   "en": "I set my alarm for seven every morning.",
-   "ko": "나는 매일 아침 일곱 시에 알람을 맞춰.",
-   "blank": "set"
+   "text": "Set the books in a row.",
+   "en": "Set the books in a row.",
+   "ko": "책들을 한 줄로 놓아.",
+   "blank": "Set",
+   "src": "made"
   }
  ],
  "w|setback": [
@@ -77245,10 +77357,11 @@
    "blank": "settle"
   },
   {
-   "text": "They decide to settle in the city.",
-   "en": "They decide to settle in the city.",
-   "ko": "그들은 도시에 정착하기로 했다.",
-   "blank": "settle"
+   "text": "We should settle the argument.",
+   "en": "We should settle the argument.",
+   "ko": "우리는 그 다툼을 끝내야 해.",
+   "blank": "settle",
+   "src": "made"
   }
  ],
  "w|settlement": [
@@ -77469,10 +77582,11 @@
    "blank": "shade"
   },
   {
-   "text": "She wore sunglasses to block the shade.",
-   "en": "She wore sunglasses to block the shade.",
-   "ko": "그녀는 그늘을 막으려고 선글라스를 썼어.",
-   "blank": "shade"
+   "text": "There is shade under the tree.",
+   "en": "There is shade under the tree.",
+   "ko": "나무 아래 그늘이 있어.",
+   "blank": "shade",
+   "src": "made"
   }
  ],
  "w|shadow": [
@@ -78029,10 +78143,11 @@
    "blank": "shoot"
   },
   {
-   "text": "Did you see him shoot the arrow?",
-   "en": "Did you see him shoot the arrow?",
-   "ko": "그가 화살을 쏘는 걸 봤어?",
-   "blank": "shoot"
+   "text": "Shoot at the basket.",
+   "en": "Shoot at the basket.",
+   "ko": "바구니를 향해 던져.",
+   "blank": "Shoot",
+   "src": "made"
   }
  ],
  "w|shooter": [
@@ -78135,16 +78250,18 @@
  ],
  "w|shot": [
   {
-   "text": "He took a shot at the target.",
-   "en": "He took a shot at the target.",
-   "ko": "그는 표적을 향해 한 발 쐈어.",
-   "blank": "shot"
+   "text": "Take a shot of the cake.",
+   "en": "Take a shot of the cake.",
+   "ko": "케이크 사진 한 장 찍어.",
+   "blank": "shot",
+   "src": "made"
   },
   {
-   "text": "The doctor gave me a shot.",
-   "en": "The doctor gave me a shot.",
-   "ko": "의사가 나에게 주사를 놓았어.",
-   "blank": "shot"
+   "text": "Give it a shot.",
+   "en": "Give it a shot.",
+   "ko": "한번 해 봐.",
+   "blank": "shot",
+   "src": "made"
   }
  ],
  "w|should": [
@@ -78919,10 +79036,11 @@
  ],
  "w|single": [
   {
-   "text": "She bought a single rose from the shop.",
-   "en": "She bought a single rose from the shop.",
-   "ko": "그녀는 가게에서 장미 한 송이를 샀어요.",
-   "blank": "single"
+   "text": "My sister is single.",
+   "en": "My sister is single.",
+   "ko": "내 언니는 미혼이에요.",
+   "blank": "single",
+   "src": "made"
   },
   {
    "text": "Are you married or single?",
@@ -80011,10 +80129,11 @@
  ],
  "w|so": [
   {
-   "text": "I'm so tired today.",
-   "en": "I'm so tired today.",
-   "ko": "오늘 너무 피곤해.",
-   "blank": "so"
+   "text": "It was late, so we left.",
+   "en": "It was late, so we left.",
+   "ko": "늦어서 우리는 떠났어.",
+   "blank": "so",
+   "src": "made"
   },
   {
    "text": "It was raining, so we stayed inside.",
@@ -80787,10 +80906,11 @@
    "blank": "sort"
   },
   {
-   "text": "I need to sort these papers.",
-   "en": "I need to sort these papers.",
-   "ko": "이 서류들을 정리해야 해.",
-   "blank": "sort"
+   "text": "What sort of tea is this?",
+   "en": "What sort of tea is this?",
+   "ko": "이건 어떤 종류의 차야?",
+   "blank": "sort",
+   "src": "made"
   }
  ],
  "w|soul": [
@@ -81011,10 +81131,11 @@
    "blank": "space"
   },
   {
-   "text": "He wants to travel to space someday.",
-   "en": "He wants to travel to space someday.",
-   "ko": "그는 언젠가 우주로 여행 가고 싶어 해.",
-   "blank": "space"
+   "text": "Save some space for my bag.",
+   "en": "Save some space for my bag.",
+   "ko": "내 가방 놓을 공간을 남겨 줘.",
+   "blank": "space",
+   "src": "made"
   }
  ],
  "w|spaceship": [
@@ -81411,10 +81532,11 @@
  ],
  "w|spend": [
   {
-   "text": "Let's spend the day together.",
-   "en": "Let's spend the day together.",
-   "ko": "오늘 하루 같이 보내자.",
-   "blank": "spend"
+   "text": "Don't spend all your money.",
+   "en": "Don't spend all your money.",
+   "ko": "돈을 다 쓰지 마.",
+   "blank": "spend",
+   "src": "made"
   },
   {
    "text": "I spend too much money on coffee.",
@@ -81963,10 +82085,11 @@
    "blank": "square"
   },
   {
-   "text": "Draw a square on the paper.",
-   "en": "Draw a square on the paper.",
-   "ko": "종이에 네모를 그리세요.",
-   "blank": "square"
+   "text": "Meet me in the square.",
+   "en": "Meet me in the square.",
+   "ko": "광장에서 만나자.",
+   "blank": "square",
+   "src": "made"
   }
  ],
  "w|squash": [
@@ -82145,10 +82268,11 @@
    "blank": "stage"
   },
   {
-   "text": "This is the first stage of the project.",
-   "en": "This is the first stage of the project.",
-   "ko": "이것은 프로젝트의 첫 번째 단계입니다.",
-   "blank": "stage"
+   "text": "The singer left the stage.",
+   "en": "The singer left the stage.",
+   "ko": "가수가 무대에서 내려갔다.",
+   "blank": "stage",
+   "src": "made"
   }
  ],
  "w|stain": [
@@ -82363,10 +82487,11 @@
  ],
  "w|star": [
   {
-   "text": "She wants to be a movie star.",
-   "en": "She wants to be a movie star.",
-   "ko": "그녀는 영화배우가 되고 싶어해.",
-   "blank": "star"
+   "text": "A star shone above us.",
+   "en": "A star shone above us.",
+   "ko": "우리 위로 별이 빛났어.",
+   "blank": "star",
+   "src": "made"
   },
   {
    "text": "Look at that bright star in the sky.",
@@ -82761,10 +82886,11 @@
    "blank": "step"
   },
   {
-   "text": "She missed a step on the stairs.",
-   "en": "She missed a step on the stairs.",
-   "ko": "그녀는 계단에서 한 단을 놓쳤어요.",
-   "blank": "step"
+   "text": "Take a step to the side.",
+   "en": "Take a step to the side.",
+   "ko": "옆으로 한 걸음 가 주세요.",
+   "blank": "step",
+   "src": "made"
   }
  ],
  "w|stepfather": [
@@ -83007,10 +83133,11 @@
  ],
  "w|stock": [
   {
-   "text": "I bought some stock in a new company.",
-   "en": "I bought some stock in a new company.",
-   "ko": "나는 새 회사의 주식을 샀어요.",
-   "blank": "stock"
+   "text": "We have more stock in the back.",
+   "en": "We have more stock in the back.",
+   "ko": "뒤에 재고가 더 있어요.",
+   "blank": "stock",
+   "src": "made"
   },
   {
    "text": "The store ran out of stock quickly.",
@@ -83433,10 +83560,11 @@
    "blank": "strike"
   },
   {
-   "text": "A lightning strike hit the old tree.",
-   "en": "A lightning strike hit the old tree.",
-   "ko": "번개가 그 오래된 나무를 쳤어요.",
-   "blank": "strike"
+   "text": "The strike lasted two days.",
+   "en": "The strike lasted two days.",
+   "ko": "파업이 이틀 동안 이어졌어요.",
+   "blank": "strike",
+   "src": "made"
   }
  ],
  "w|striker": [
@@ -85477,10 +85605,11 @@
    "blank": "sweet"
   },
   {
-   "text": "She said something sweet to me.",
-   "en": "She said something sweet to me.",
-   "ko": "그녀가 나에게 다정한 말을 했어.",
-   "blank": "sweet"
+   "text": "The fruit is sweet.",
+   "en": "The fruit is sweet.",
+   "ko": "과일이 달아.",
+   "blank": "sweet",
+   "src": "made"
   }
  ],
  "w|sweetheart": [
@@ -85961,16 +86090,18 @@
  ],
  "w|take": [
   {
-   "text": "Take your time.",
-   "en": "Take your time.",
-   "ko": "천천히 해.",
-   "blank": "Take"
+   "text": "Take your bag with you.",
+   "en": "Take your bag with you.",
+   "ko": "가방 가져가.",
+   "blank": "Take",
+   "src": "made"
   },
   {
-   "text": "Please take a seat.",
-   "en": "Please take a seat.",
-   "ko": "앉으세요.",
-   "blank": "take"
+   "text": "I can take this box.",
+   "en": "I can take this box.",
+   "ko": "내가 이 상자를 가져갈게.",
+   "blank": "take",
+   "src": "made"
   }
  ],
  "w|takeoff": [
@@ -87529,10 +87660,11 @@
  ],
  "w|there": [
   {
-   "text": "There is a cat on the roof.",
-   "en": "There is a cat on the roof.",
-   "ko": "지붕 위에 고양이가 있어.",
-   "blank": "There"
+   "text": "Put the box there.",
+   "en": "Put the box there.",
+   "ko": "상자를 거기에 둬.",
+   "blank": "there",
+   "src": "made"
   },
   {
    "text": "I left my book over there.",
@@ -88397,10 +88529,11 @@
  ],
  "w|time": [
   {
-   "text": "I don't have much time.",
-   "en": "I don't have much time.",
-   "ko": "시간이 별로 없어.",
-   "blank": "time"
+   "text": "Check the time, please.",
+   "en": "Check the time, please.",
+   "ko": "시간 좀 확인해.",
+   "blank": "time",
+   "src": "made"
   },
   {
    "text": "What time is it now?",
@@ -88509,10 +88642,11 @@
  ],
  "w|tip": [
   {
-   "text": "Here's a tip for saving money.",
-   "en": "Here's a tip for saving money.",
-   "ko": "돈을 아끼는 팁이 있어.",
-   "blank": "tip"
+   "text": "Leave a tip if you can.",
+   "en": "Leave a tip if you can.",
+   "ko": "가능하면 팁을 남겨.",
+   "blank": "tip",
+   "src": "made"
   },
   {
    "text": "Don't forget to leave a tip for the waiter.",
@@ -88557,18 +88691,20 @@
    "blank": "title"
   },
   {
-   "text": "She won the chess title last year.",
-   "en": "She won the chess title last year.",
-   "ko": "그녀는 작년에 체스 타이틀을 땄어.",
-   "blank": "title"
+   "text": "The title is on the cover.",
+   "en": "The title is on the cover.",
+   "ko": "제목이 표지에 있어.",
+   "blank": "title",
+   "src": "made"
   }
  ],
  "w|to": [
   {
-   "text": "I want to go home.",
-   "en": "I want to go home.",
-   "ko": "나 집에 가고 싶어.",
-   "blank": "to"
+   "text": "She ran to the door.",
+   "en": "She ran to the door.",
+   "ko": "그녀는 문 쪽으로 달려갔어.",
+   "blank": "to",
+   "src": "made"
   },
   {
    "text": "She went to the park.",
@@ -88873,10 +89009,11 @@
  ],
  "w|too": [
   {
-   "text": "I'm coming too.",
-   "en": "I'm coming too.",
-   "ko": "나도 갈 거야.",
-   "blank": "too"
+   "text": "This tea is too sweet.",
+   "en": "This tea is too sweet.",
+   "ko": "이 차는 너무 달아.",
+   "blank": "too",
+   "src": "made"
   },
   {
    "text": "This soup is too hot.",
@@ -89971,10 +90108,11 @@
    "blank": "treat"
   },
   {
-   "text": "Please treat her with respect.",
-   "en": "Please treat her with respect.",
-   "ko": "그녀를 존중해 주세요.",
-   "blank": "treat"
+   "text": "I will treat you to cake.",
+   "en": "I will treat you to cake.",
+   "ko": "케이크는 내가 살게.",
+   "blank": "treat",
+   "src": "made"
   }
  ],
  "w|treatment": [
@@ -90475,10 +90613,11 @@
    "blank": "trunk"
   },
   {
-   "text": "The elephant wrapped its trunk around the branch.",
-   "en": "The elephant wrapped its trunk around the branch.",
-   "ko": "코끼리가 나뭇가지를 코로 감았어.",
-   "blank": "trunk"
+   "text": "Open the trunk, please.",
+   "en": "Open the trunk, please.",
+   "ko": "트렁크 좀 열어 줘.",
+   "blank": "trunk",
+   "src": "made"
   }
  ],
  "w|trust": [
@@ -90777,16 +90916,18 @@
  ],
  "w|turn": [
   {
-   "text": "Turn the light off before you leave.",
-   "en": "Turn the light off before you leave.",
-   "ko": "나가기 전에 불을 꺼.",
-   "blank": "Turn"
+   "text": "Turn right here.",
+   "en": "Turn right here.",
+   "ko": "여기서 오른쪽으로 돌아.",
+   "blank": "Turn",
+   "src": "made"
   },
   {
-   "text": "It's your turn to speak now.",
-   "en": "It's your turn to speak now.",
-   "ko": "이제 네가 말할 차례야.",
-   "blank": "turn"
+   "text": "We turn at the next light.",
+   "en": "We turn at the next light.",
+   "ko": "다음 신호에서 돌아.",
+   "blank": "turn",
+   "src": "made"
   }
  ],
  "w|turtle": [
@@ -91413,10 +91554,11 @@
    "blank": "under"
   },
   {
-   "text": "Are you under a lot of stress?",
-   "en": "Are you under a lot of stress?",
-   "ko": "너 스트레스를 많이 받고 있어?",
-   "blank": "under"
+   "text": "The dog is under the chair.",
+   "en": "The dog is under the chair.",
+   "ko": "개가 의자 밑에 있어.",
+   "blank": "under",
+   "src": "made"
   }
  ],
  "w|underestimate": [
@@ -92443,10 +92585,11 @@
  ],
  "w|up": [
   {
-   "text": "Wake up, it's morning.",
-   "en": "Wake up, it's morning.",
-   "ko": "일어나, 아침이야.",
-   "blank": "up"
+   "text": "The bird flew up.",
+   "en": "The bird flew up.",
+   "ko": "새가 위로 날아갔어.",
+   "blank": "up",
+   "src": "made"
   },
   {
    "text": "Put your hand up.",
@@ -94465,10 +94608,11 @@
    "blank": "volume"
   },
   {
-   "text": "This book comes in a three-volume set.",
-   "en": "This book comes in a three-volume set.",
-   "ko": "이 책은 3권짜리 세트로 나와.",
-   "blank": "volume"
+   "text": "Turn the volume up.",
+   "en": "Turn the volume up.",
+   "ko": "소리를 높여 주세요.",
+   "blank": "volume",
+   "src": "made"
   }
  ],
  "w|voluntarily": [
@@ -95193,10 +95337,11 @@
    "blank": "wave"
   },
   {
-   "text": "The wave knocked over my sandcastle.",
-   "en": "The wave knocked over my sandcastle.",
-   "ko": "파도가 내 모래성을 무너뜨렸어.",
-   "blank": "wave"
+   "text": "Give me a wave when you leave.",
+   "en": "Give me a wave when you leave.",
+   "ko": "떠날 때 손 한번 흔들어 줘.",
+   "blank": "wave",
+   "src": "made"
   }
  ],
  "w|wax": [
@@ -95221,10 +95366,11 @@
    "blank": "way"
   },
   {
-   "text": "I like the way you think.",
-   "en": "I like the way you think.",
-   "ko": "네 생각하는 방식이 좋아.",
-   "blank": "way"
+   "text": "Which way is the station?",
+   "en": "Which way is the station?",
+   "ko": "역은 어느 쪽이야?",
+   "blank": "way",
+   "src": "made"
   }
  ],
  "w|we": [
@@ -97097,10 +97243,11 @@
    "blank": "Would"
   },
   {
-   "text": "I would go if I had time.",
-   "en": "I would go if I had time.",
-   "ko": "시간이 있으면 갈 텐데.",
-   "blank": "would"
+   "text": "Would you sit here?",
+   "en": "Would you sit here?",
+   "ko": "여기 앉으시겠어요?",
+   "blank": "Would",
+   "src": "made"
   }
  ],
  "w|wound": [

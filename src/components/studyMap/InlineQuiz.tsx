@@ -42,7 +42,7 @@ export function InlineQuiz({
   make: () => QuizBatch | null;
   /** Changes when the material behind make() arrives (e.g. word cards): an empty quiz tries make() again. */
   retryKey?: string;
-  onResult: (result: { key: string; correct: boolean; skipped: boolean; shape?: "c" | "t"; miss?: string }) => void;
+  onResult: (result: { key: string; correct: boolean; skipped: boolean; shape?: "c" | "t"; miss?: string; seen?: boolean }) => void;
   /** 복합 문제(소재 여럿)의 결과를 한 번에 — 없으면 소재마다 onResult. */
   onParts?: (parts: { key: string; correct: boolean; seen?: boolean; shape?: "c" | "t" }[]) => void;
   empty: React.ReactNode;
@@ -133,7 +133,7 @@ export function InlineQuiz({
             if (onParts) onParts(value.parts);
             else for (const part of value.parts) if (!part.seen) onResult({ key: part.key, correct: part.correct, skipped: false });
           }
-          else onResult({ key: batch.keys[index] ?? "", correct: value.correct, skipped: Boolean(value.skipped), ...quizShapeOf(question, value, (text) => segmentWords(text, language)) });
+          else onResult({ key: batch.keys[index] ?? "", correct: value.correct, skipped: Boolean(value.skipped), seen: question.kind === "meaning" && Boolean(question.picture), ...quizShapeOf(question, value, (text) => segmentWords(text, language)) });
         }}
         onNext={next}
         bankKey={batch.keys[index]}

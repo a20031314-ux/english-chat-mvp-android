@@ -24,6 +24,9 @@ import { allScriptsFor, type ScriptGloss } from "./stageScripts.ts";
 import { soundsAlike } from "./loanword.ts";
 import { segmentWords, isSpaceless } from "../wordSegments.ts";
 import { hasLatin, romajiToHiragana, sameKana } from "../romaji.ts";
+import { PICTURE_MARK, pictureConcepts, pictureFile } from "./wordPicture.ts";
+
+export { PICTURE_MARK };
 
 /** who: 상대 줄("them")은 고르기·맞추기에만, 말하기는 내 줄·예문만. */
 /** 단어·표현 카드 한 장(낱말 · 앱 언어 뜻) — 문제는 이 중 한 칸을 가린다(cardQuiz). */
@@ -83,7 +86,7 @@ export type QuizQuestion =
   /** 낱말 스스로 체크(그럴듯한 보기가 셋 안 모일 때): 밑줄 낱말 → [알아요 | 모르겠어요] → 뜻 → [맞았어요 | 틀렸어요]. */
   /** 틀린 문장 고르기(ladderQuiz.ts choiceQuestion): 넷 중 틀린 문장. why = 답한 뒤 까닭(앱 언어). */
   | { kind: "pick"; text: string; lines: string[]; answer: number; why: string; from: string; /** 고친 문장 — 답한 뒤 틀린 자리만 지우고 바꿔 보임. */ fixed?: string }
-  | { kind: "meaning"; text: string; options: ScriptGloss[]; answer: number; gloss: ScriptGloss; from: string; /** 단어 퀴즈: 문장 안 밑줄 낱말 — 보기는 그 낱말의 뜻. */ mark?: string; /** 카드 모양(개편, cardQuiz) — 낱말·예문은 보이고 뜻 칸만 가림. */ card?: QuizCardFace };
+  | { kind: "meaning"; text: string; options: ScriptGloss[]; answer: number; gloss: ScriptGloss; from: string; /** 단어 퀴즈: 문장 안 밑줄 낱말 — 보기는 그 낱말의 뜻. */ mark?: string; /** 카드 모양(개편, cardQuiz) — 낱말·예문은 보이고 뜻 칸만 가림. */ card?: QuizCardFace; /** 그림 문제 — 문장·단어 없이 이 그림과 뜻 보기만. 맞혀도 앎으로 치지 않는다. */ picture?: string };
 
 /**
  * 학습 조합(2026-10-29 사용자 "방식에 이름을 붙이기보다 나눠서 고르거나 학습 조합을 짜 주는 식"):
@@ -1412,6 +1415,58 @@ export function cardQuiz(language: string, key: string, mode: "hide" | "show", s
   const right: ScriptGloss = { en: "", raw: gloss };
   const options = shuffled([right, ...wrong.map((raw): ScriptGloss => ({ en: "", raw }))], random);
   return { kind: "meaning", text: source.text, options, answer: options.indexOf(right), gloss: source.gloss, from: key, mark: source.piece, card: face };
+}
+
+/**
+ * 그림 문제 — 물음 줄 없이 그림과 뜻 보기 넷. 보기 고르는 법은 뜻 문제(cardQuiz)와 같다.
+ * 그림이 없거나, 이 표제어를 이미 그림으로 냈거나, 보기가 넷이 안 되면 null(그때는 예문 뜻 문제).
+ * 문장·단어는 답하기 전에 안 보인다. mark 는 답한 뒤에 보여줄 표제어.
+ */
+export function pictureQuiz(language: string, key: string, seed: string): QuizQuestion | null {
+  if (!key.startsWith("w|")) return null;
+  const lemma = key.slice(2);
+  const file = pictureFile(language, lemma);
+  if (!file || askedTexts(language, key).includes(PICTURE_MARK)) return null;
+  const made = cardQuiz(language, key, "hide", seed);
+  if (!made || made.kind !== "meaning") return null;
+  return {
+    kind: "meaning",
+    text: "",
+    options: made.options,
+    answer: made.answer,
+    gloss: made.gloss,
+    from: key,
+    mark: lemma,
+    picture: `/word-pictures/${file}`,
+  };
+}
+
+/**
+ * 만들어 둔 그림 중 아직 안 낸 것 하나의 열쇠. 카드가 없는 개념은 건너뛰고, 다음 묶음에 다시 본다.
+ * 단어 문제를 그림으로 바꾸지 않는다 — 부르는 쪽이 묶음에 따로 넣는다.
+ */
+export function upcomingPictureKeys(language: string, limit: number): string[] {
+  const out: string[] = [];
+  for (const concept of pictureConcepts(language)) {
+    if (out.length >= limit) break;
+    const open = concept.lemmas.find((lemma) => !askedTexts(language, `w|${lemma}`).includes(PICTURE_MARK));
+    if (open) out.push(`w|${open}`);
+  }
+  return out;
+}
+
+/** 만들어 둔 그림 문제 하나(아직 안 낸 개념부터). 이 묶음에 이미 있는 열쇠(skip)는 뺀다. 없으면 null. */
+export function nextPictureQuiz(language: string, seed: string, skip: ReadonlySet<string> = new Set()): { key: string; question: QuizQuestion } | null {
+  for (const concept of pictureConcepts(language)) {
+    const open = concept.lemmas.filter((lemma) => !skip.has(`w|${lemma}`) && !askedTexts(language, `w|${lemma}`).includes(PICTURE_MARK));
+    if (!open.length) continue;
+    for (const lemma of open) {
+      const key = `w|${lemma}`;
+      const question = pictureQuiz(language, key, seed);
+      if (question) return { key, question };
+    }
+  }
+  return null;
 }
 
 /**

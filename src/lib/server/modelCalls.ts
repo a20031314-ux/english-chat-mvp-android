@@ -155,6 +155,8 @@ export const MODEL_CALLS_PER_REQUEST = {
   quizTypedCheck: 1,
   // 고르기 문제를 답한 뒤 보기마다 뜻·틀린 까닭(2026-11-03) — 문제마다 한 번 만들어 모두가 같이 씀(quiznotes:v2), 저장된 것이면 부르지 않음.
   quizOptionNotes: 1,
+  // 쓰는 문제를 답한 뒤 그 답이 맞는 이유와 다른 정답(2026-11-29) — 문제마다 한 번, 학습자 자신의 줄은 저장하지 않음.
+  quizBlankNote: 1,
   // 장면 통화에서 규칙 맞추기가 못 받은 말만 가지 고르기(2026-11-02) — 규칙으로 맞으면 부르지 않음.
   // 대본 고르기 오답 — 대본마다 한 번(공유 저장), 사용자 수와 상관없음. 만들기 + 확인 = 2.
   // Not model calls — both are zero — but counted here so the ledger can answer
