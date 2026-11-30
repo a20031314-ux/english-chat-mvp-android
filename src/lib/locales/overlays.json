@@ -1,5 +1,8 @@
 {
   "ja": {
+    "tutorDemoPlay": "AIチューターを体験",
+    "tutorDemoSample": "英語の会話例",
+    "tutorDemoExplanation": "主語が she のときは go ではなく goes を使います。",
     "paywallNativeOnly": "購読はアプリで行います。同じアカウントでログインすると、ウェブでもそのまま使えます。",
     "billingClose": "閉じる",
     "billingFreeLabel": "無料",
@@ -546,6 +549,9 @@
     "quizOtherAnswers": "別の答え:"
   },
   "zh": {
+    "tutorDemoPlay": "体验 AI 导师",
+    "tutorDemoSample": "英语对话示例",
+    "tutorDemoExplanation": "主语是 she 时，用 goes，不用 go。",
     "paywallNativeOnly": "请在应用内订阅。用同一账号登录，网页版也能照常使用。",
     "billingClose": "关闭",
     "billingFreeLabel": "免费",
@@ -1092,6 +1098,9 @@
     "quizOtherAnswers": "其他答案："
   },
   "vi": {
+    "tutorDemoPlay": "Thử gia sư AI",
+    "tutorDemoSample": "Hội thoại mẫu bằng tiếng Anh",
+    "tutorDemoExplanation": "Với chủ ngữ she, dùng goes thay cho go.",
     "paywallNativeOnly": "Đăng ký trong ứng dụng. Đăng nhập cùng tài khoản là gói của bạn dùng được cả trên web.",
     "billingClose": "Đóng",
     "billingFreeLabel": "Miễn phí",
@@ -1641,6 +1650,9 @@
     "quizOtherAnswers": "Đáp án khác:"
   },
   "fr": {
+    "tutorDemoPlay": "Essayer le tuteur IA",
+    "tutorDemoSample": "Exemple de dialogue en anglais",
+    "tutorDemoExplanation": "Avec she, on emploie goes à la place de go.",
     "paywallNativeOnly": "Abonnez-vous dans l’app. Connectez-vous avec le même compte et votre formule marche aussi ici, sur le web.",
     "billingClose": "Fermer",
     "billingFreeLabel": "Gratuit",
@@ -2192,6 +2204,9 @@
     "quizOtherAnswers": "Autres réponses :"
   },
   "it": {
+    "tutorDemoPlay": "Prova il tutor IA",
+    "tutorDemoSample": "Esempio di dialogo in inglese",
+    "tutorDemoExplanation": "Con she si usa goes al posto di go.",
     "billingClose": "Chiudi",
     "billingFreeLabel": "Gratis",
     "billingOpen": "Abbonamento",
@@ -2875,6 +2890,9 @@
     "quizOtherAnswers": "Altre risposte:"
   },
   "pt": {
+    "tutorDemoPlay": "Experimentar o tutor de IA",
+    "tutorDemoSample": "Exemplo de diálogo em inglês",
+    "tutorDemoExplanation": "Com she, use goes em vez de go.",
     "paywallNativeOnly": "Subscreva na app. Inicie sessão com a mesma conta e o seu plano funciona também aqui na web.",
     "billingClose": "Fechar",
     "billingFreeLabel": "Grátis",
@@ -3425,6 +3443,9 @@
     "quizOtherAnswers": "Outras respostas:"
   },
   "ru": {
+    "tutorDemoPlay": "Попробовать ИИ-репетитора",
+    "tutorDemoSample": "Пример диалога на английском",
+    "tutorDemoExplanation": "После she используется goes вместо go.",
     "billingClose": "Закрыть",
     "billingFreeLabel": "Бесплатно",
     "billingOpen": "Тариф",
@@ -4106,6 +4127,9 @@
     "quizOtherAnswers": "Другие ответы:"
   },
   "id": {
+    "tutorDemoPlay": "Coba tutor AI",
+    "tutorDemoSample": "Contoh percakapan bahasa Inggris",
+    "tutorDemoExplanation": "Dengan subjek she, gunakan goes sebagai ganti go.",
     "paywallNativeOnly": "Berlangganan di aplikasi. Masuk dengan akun yang sama, paketmu juga berlaku di web.",
     "billingClose": "Tutup",
     "billingFreeLabel": "Gratis",
@@ -4657,6 +4681,9 @@
     "quizOtherAnswers": "Jawaban lain:"
   },
   "ar": {
+    "tutorDemoPlay": "جرّب المعلّم الذكي",
+    "tutorDemoSample": "مثال لمحادثة بالإنجليزية",
+    "tutorDemoExplanation": "مع الفاعل she نستخدم goes بدلًا من go.",
     "paywallNativeOnly": "اشترك من التطبيق. سجّل الدخول بالحساب نفسه وستعمل خطتك هنا على الويب أيضًا.",
     "billingClose": "إغلاق",
     "billingFreeLabel": "مجاني",
@@ -5203,6 +5230,9 @@
     "quizOtherAnswers": "إجابات أخرى:"
   },
   "th": {
+    "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
+    "tutorDemoSample": "ตัวอย่างบทสนทนาภาษาอังกฤษ",
+    "tutorDemoExplanation": "เมื่อประธานคือ she ให้ใช้ goes แทน go",
     "paywallNativeOnly": "สมัครสมาชิกในแอป เข้าสู่ระบบด้วยบัญชีเดียวกันแล้วใช้แพ็กเกจบนเว็บได้เลย",
     "billingClose": "ปิด",
     "billingFreeLabel": "ฟรี",
@@ -5749,6 +5779,9 @@
     "quizOtherAnswers": "คำตอบอื่น:"
   },
   "hi": {
+    "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
+    "tutorDemoSample": "अंग्रेज़ी बातचीत का उदाहरण",
+    "tutorDemoExplanation": "कर्ता she हो तो go की जगह goes कहें।",
     "paywallNativeOnly": "सदस्यता ऐप में लें। उसी खाते से साइन इन करें, तो आपका प्लान यहाँ वेब पर भी चलेगा।",
     "billingClose": "बंद करें",
     "billingFreeLabel": "मुफ़्त",

@@ -141,6 +141,9 @@ const generatedBillingOverlay = {
 } as const;
 
 const generatedMapOverlay = {
+  tutorDemoPlay: "Try the AI tutor",
+  tutorDemoSample: "Sample English conversation",
+  tutorDemoExplanation: "Use goes instead of go after she.",
   chatShowExpression: "Show how to say it",
   chatExpressionTitle: "Say it like this",
   chatExpressionLoading: "Finding the expression…",
@@ -617,6 +620,9 @@ const generatedAskOverlay = {
 
 export const copy = {
   ko: {
+    tutorDemoPlay: "AI 튜터 체험하기",
+    tutorDemoSample: "영어 예시 대화",
+    tutorDemoExplanation: "주어가 she일 때는 go 대신 goes를 써요.",
     heardUnsure: "잘 안 들렸어요. 실제로 한 말과 다를 수 있어요.",
     send: "전송",
     chatStartCta: "먼저 말하기",
@@ -1419,6 +1425,9 @@ export const copy = {
       "동의하고 시작",
   },
   en: {
+    tutorDemoPlay: "Try the AI tutor",
+    tutorDemoSample: "Sample English conversation",
+    tutorDemoExplanation: "Use goes instead of go after she.",
     heardUnsure: "Hard to hear. This may differ from what was actually said.",
     send: "Send",
     chatStartCta: "AI starts",
@@ -2221,6 +2230,9 @@ export const copy = {
       "Agree and start",
   },
   es: {
+    tutorDemoPlay: "Prueba el tutor de IA",
+    tutorDemoSample: "Diálogo de ejemplo en inglés",
+    tutorDemoExplanation: "Con she se usa goes en lugar de go.",
     heardUnsure: "Se oyó mal. Puede ser distinto de lo que se dijo.",
     send: "Enviar",
     chatStartCta: "Empieza la IA",

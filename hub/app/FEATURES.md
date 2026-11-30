@@ -5,7 +5,7 @@
 > **쓰는 탭**은 코드에서 자동(`node scripts/scope.mjs <기능 id>`로 파일까지) — 둘 이상인 기능을 고치면 끝내기 훅이 그 탭들에 확인 요청을 만들게 한다(`hub/chat/ASKS.md`).
 > 기능을 빼면 줄을 지우고 코드·문구 14개 언어·사용법·문서를 같은 커밋에서 지운다. 옛 앱이 쓰는 서버만 "옛 앱 전용"으로 남기고 지울 조건을 적는다.
 
-## 지금 앱 (45)
+## 지금 앱 (46)
 
 ### 앱 틀 — 상단바·하단 탭·업데이트·새로워진 점·사용법
 
@@ -82,6 +82,7 @@
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
 | 첫 측정 | 학습 언어로 처음 My를 열면 — 글자(글자가 다른 언어) → 단계 문단 한 장씩 [어려워요 · 딱 맞아요 · 쉬워요] → 시작 단계(건너뛰기 = 1단계) | 2 My | `components/studyMap/FirstCheck.tsx` · `lib/curriculum/firstCheck.ts` | 단계 고르기(대화 예시) · 단계 오르내리기 시험(PlacementPlayer) · 초급·중급·고급 체크 · 낱말 예/아니오·뜻 고르기·표현·문법 오르기 |
+| AI 튜터 체험하기 `tutorDemoPlay` | 영어 첫 측정 위 — 예시 발화와 AI 튜터 교정을 미리 녹음한 음성으로 재생 | 2 My | `components/studyMap/StudyMapTab.tsx` |  |
 | Logbank `logbankTitle` | My 기록 칸 — 배운 것 표 · 쌓기 기둥(날마다 요소 자리 순서로 블록 — 누르면 그 카드, 흐린 블록은 누른 날 앞날에 답함, 다시 맞힌 블록은 흰 점, 누른 날 비율 막대·요소 칩·↺ 다시 맞힘·✎✓ 고쳐 씀 칩 → 카드들) · 학습 곡선(활용 누적 — 점 › → 그날 새로 활용한 카드·쓴 문장) · 그날 세부 = 학습 타임라인(%·띠·육각형 없음) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/studyMap/Logbank.tsx` · `lib/curriculum/logLedger.ts` | 복습 칸 · 📈 실력 기록 · 이번 주 확인 · 띠·육각형 %·부족한 점 · 날마다 한 줄 목록 · 학습 곡선 학습 막대 · ↺ 다시 맞힘·✎✓ 고쳐 씀·📞 통화 칩 줄(통화는 튜터 프로필 통화 기록) |
 | 오늘의 학습 `notebookToday` | Quizbank 게이지 n/10(오늘 답한 서로 다른 것, 10이 되어도 문제는 이어짐). 칸 위 두 층 — 오늘의 학습은 남아 있는 숙제·글자 묶음·튜터 통화 카드(시간 줄 없음, 오늘 통화 한 번이면 통화 칸이 빠짐). 그 아래 학습 시간은 오늘 한 학습만 있는 타임라인. Logbank·Languagebank로 바꿔도 그 자리 | 1 메인 · 2 My · 3 AI | `components/studyMap/TodayCards.tsx` · `lib/curriculum/todayCards.ts` · `components/studyMap/Logbank.tsx` | 오늘 할 것(Stagebank) · 다음 추천 · 오늘 카드 셋(막힌 것·다시 학습·새로 학습·써 보기) · 📏 실력 확인(2주마다 다시 측정·Logbank 기록 표) |
 | 학습 타임라인 | Logbank 그날 세부 — 학습 시간(10분 쉼으로 끊음) → 요소별 카드 → 카드 지난 기록 | 1 메인 · 2 My · 3 AI | `lib/curriculum/studyTimeline.ts` |  |
@@ -149,7 +150,7 @@
 | 통화 화면 `call-screen` | 얼굴 칸·자막·🙉·버튼 줄·끝내기 — AI 통화와 사람 통화(1:1·Room)가 같은 화면인지 | 통화 `components/roleplay/CallParts.tsx` / 1:1 메시지 `components/rooms/RoomCall.tsx` / Room `components/rooms/VideoStage.tsx`·`components/rooms/RoomView.tsx` / 공용 `components/speech/CallKit.tsx` |  |
 | 사전 열기 `dict-open` | 낱말·표현을 누르면 사전 시트·소재 수업 — 사전 주석·My에서 찾기·Languagebank가 같은 시트·같은 순서인지 | 사전 주석 `components/studyMap/DictNotes.tsx`·`lib/curriculum/dictNotes.ts` / My에서 찾기 `components/FindInMy.tsx` / Languagebank `components/studyMap/LanguageBank.tsx` / 공용 `components/studyMap/Dictionary.tsx` |  |
 
-## 부품 (50) — 기능 줄에 딸린 화면 코드
+## 부품 (49) — 기능 줄에 딸린 화면 코드
 
 > 화면 코드는 모두 기능 줄 code나 여기에 있다(`--check`). 기능을 지우면 그 부품도 같이 지운다.
 
@@ -170,6 +171,7 @@
 - Room — `rooms/RoomParts.tsx` · `rooms/VideoStage.tsx`
 - 영상 학습 — `contentDiscovery/ContentDiscoveryPanel.tsx` · `videoLearning/CatalogLibrary.tsx` · `videoLearning/CurrentSubtitleCard.tsx` · `videoLearning/SavedVideoSessions.tsx` · `videoLearning/SegmentPlayButton.tsx` · `videoLearning/StudyMaterialsList.tsx` · `videoLearning/SubtitleDebugPanel.tsx` · `videoLearning/SubtitleGenerationStatus.tsx` · `videoLearning/VideoPlayer.tsx` · `videoLearning/VideoUrlInput.tsx` · `videoLearning/VideoWatchFullscreenDock.tsx`
 - 공용: 🔊 듣기 — `TTSButton.tsx`
+- 공용: My 칸 색 — `studyMap/bankTone.tsx`
 - 공용: 대화 줄 할 일 한 줄 — `conversation/LineTools.tsx`
 - 공용: 앱 틀 — `Providers.tsx`
 - 공용: 앱 틀(상단바·하단 탭) — `AppHome.tsx`
@@ -179,8 +181,6 @@
 - 공용: 한 줄 말하기 조각(수업·퀴즈) — `studyMap/LineParts.tsx`
 - 공용: 한 줄 말해 보기 — `speech/Attempt.tsx`
 - 공용: 화면 덮는 층 — `FullScreenLayer.tsx`
-- 공용: My 칸 색 — `studyMap/bankTone.tsx`
-- 공용: My 탭 틀 — `studyMap/StudyMapTab.tsx`
 
 ## 이름 정리할 것 — 같은 말을 쓰는 다른 문구 키 (26)
 

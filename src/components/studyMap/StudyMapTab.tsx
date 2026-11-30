@@ -2,7 +2,7 @@
 
 import { TabTitle } from "@/components/TabIcons";
 import { saveLettersFirst } from "@/lib/curriculum/lettersFirst";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePremium } from "@/contexts/PremiumContext";
 import { apiUrl } from "@/lib/apiBase";
 import { entitlementHeaders } from "@/lib/billing/billingService";
@@ -13,6 +13,64 @@ import { FirstCheck } from "@/components/studyMap/FirstCheck";
 import { startStageOf } from "@/lib/curriculum/firstCheck";
 import { AccountCard } from "@/components/account/AccountCard";
 import { saveFillCheck } from "@/lib/curriculum/fillCheck";
+
+/** Scripted English sample. The correction starts at four seconds in the audio. */
+function TutorDemo({ ui }: { ui: UICopy }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [showSample, setShowSample] = useState(false);
+  const [showCorrection, setShowCorrection] = useState(false);
+
+  function play() {
+    const player = audio.current;
+    setShowSample(true);
+    setShowCorrection(false);
+    if (!player) {
+      setShowCorrection(true);
+      return;
+    }
+    player.currentTime = 0;
+    void player.play().catch(() => setShowCorrection(true));
+  }
+
+  return (
+    <section className="rounded-2xl border border-sky-300/25 bg-sky-950/40 p-4">
+      <p className="mb-2 text-sm text-sky-200">{ui.tutorDemoSample}</p>
+      <button
+        type="button"
+        onClick={play}
+        className="min-h-12 w-full rounded-xl bg-sky-200 px-4 py-3 font-semibold text-slate-950 hover:bg-sky-100"
+      >
+        ▶ {ui.tutorDemoPlay}
+      </button>
+      <audio
+        ref={audio}
+        src="/audio/tutor-demo-en.mp3"
+        preload="none"
+        controls={showSample}
+        className={showSample ? "mt-3 w-full" : "hidden"}
+        onError={() => setShowCorrection(true)}
+        onTimeUpdate={(event) => {
+          if (event.currentTarget.currentTime >= 4) setShowCorrection(true);
+        }}
+      />
+      {showSample ? (
+        <div className="mt-4 space-y-2" aria-live="polite">
+          <p lang="en" dir="ltr" className="rounded-xl bg-white/10 px-3 py-2 text-white">
+            She go to school every day.
+          </p>
+          {showCorrection ? (
+            <div className="rounded-xl border border-sky-300/25 px-3 py-2">
+              <p lang="en" dir="ltr" className="text-white">
+                She <strong className="text-sky-200">goes</strong> to school every day.
+              </p>
+              <p className="mt-1 text-sm text-slate-300">{ui.tutorDemoExplanation}</p>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </section>
+  );
+}
 
 type StageRef = { id: string; order: number };
 
@@ -93,6 +151,7 @@ export function StudyMapTab({ ui, locale, targetLanguage }: { ui: UICopy; locale
           </div>
         ) : (
           <div className="mx-auto flex max-w-md flex-col gap-4">
+            {targetLanguage === "en" ? <TutorDemo ui={ui} /> : null}
             <FirstCheck
               ui={ui}
               locale={locale}

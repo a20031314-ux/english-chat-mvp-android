@@ -26,6 +26,7 @@
 │              · 고른 튜터와 통화(→ 튜터 프로필 AiTutorSheet — 📞 통화, 오늘 이 언어 통화 callStore면 칸이 빠짐)
 │              그 아래 학습 시간(Logbank TodayTimeline) — 오늘 한 학습만, 시각 막대. 숙제·통화는 이 줄에 잇지 않음
 │          처음(서버에 단계 없음) → 첫 측정 studyMap/FirstCheck(글자 → 단계 문단 [어려워요 · 딱 맞아요 · 쉬워요] → 시작 단계, curriculum/firstCheck.ts·spotLoad loadParas — 다시 재지 않고 퀴즈로 고쳐 감)
+│              영어 첫 측정 위 AI 튜터 체험하기 → 예시 발화와 교정 음성(StudyMapTab)
 │          칸 셋 = 위 칸 이름 줄이 탭(notes/NotebookSection MyLayers — 누른 칸 하나만 제자리에, 칸을 누르면 전체 화면 FullScreenLayer, ✕로 제자리)
 │          [Logbank 하늘] studyMap/Logbank — 기록만
 │              [주 | 월] ‹기간› → 배운 것 표(Learned — 단어 · 문법 · 표현 · 문장구조 요소 색 bankTone PartMark × 학습 · 활용, curriculum/growthView.ts)
