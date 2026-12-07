@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (263)
+## 탭이 확인할 것 (268)
 
 ### 탭 1 메인
 
@@ -290,12 +290,20 @@
 
 ### 탭 2 My
 
+- **a261207-watch-1** 🔧 고칠 것 (major) (2026-12-07 11:28, 변경 감시) QuizPlayer.tsx:274 — 그림 문제가 앱 언어 = 학습 언어(en 학습·en 앱)면 say 문제로 바뀌어 그림 없이 빈 🔊 + 정답 낱말 칩이 보임(답이 샘·못 풂) (pictureQuiz·nextPictureQuiz가 locale === language면 null, 또는 274줄 변환에서 picture 제외)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261207-watch-1 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261207-watch-2** 🔧 고칠 것 (major) (2026-12-07 11:28, 변경 감시) QuizPlayer.tsx:709 — 내 줄 재료(gaps.ts own, e|·u| 열쇠)로 만든 빈칸 쓰기의 이유·다른 답 요청에 mine이 안 붙어 학습자 줄로 만든 why·alts가 공유 quizblank:v1에 180일 남음(typeOf가 source.own → mine 싣고 TypeView·MultiView가 넘김)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261207-watch-2 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261128-watch-8** 🔧 고칠 것 (major) (2026-11-28 15:29, 변경 감시) src/components/studyMap/Logbank.tsx:610 — 그날 세부 칩(610)·통화 고친 줄(1234)에서 작은 창으로 연 수업이 '문제 풀기'면 전체 화면 z 70으로 바뀌어 My 전체 화면 안 그날 세부 시트(z 71) 밑에 깔림 — 눌렀는데 안 뜸 (LearnedCards처럼 openLesson 전에 시트 닫기 onLeave, 또는 peek에서 넘어간 층을 z 90 이상으로)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261128-watch-8 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-1** 🔧 고칠 것 (major) (2026-11-24 00:00, 변경 감시) src/lib/curriculum/quiz.ts:200 — quizSources가 문제은행 v 항목(m 대답·c 문맥 고르기)을 안 걸러 소재 수업 뜻 고르기·순서에 섞임 — grownItems에서 v 있는 항목 빼기
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-1 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-105** 🔧 고칠 것 (major) (2026-11-24 00:00, 변경 감시) src/lib/curriculum/ladder.ts:281 — readReach가 저장된 hi를 버려 게이지 '위 단계를 맞히면 닿은 단계도 한 번에'가 여덟 번째 답일 때만 됨(Quizbank.tsx:268·431에서 답마다 다시 읽음) (hi도 돌려주기 + localStorage 왕복 테스트, Quizbank.tsx 묶음 시작 saveReach에서도 hi 유지)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-105 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261207-watch-4** 🔧 고칠 것 (2026-12-07 11:28, 변경 감시) LanguageBank.tsx:230 — 홈 넘겨 보기 카드(FlipDeck inline) 끝 flip-end 네이티브가 같은 화면 langbank-list와 광고 둘, 카드가 hidden이어도 자리가 살아 있음 (inline이면 끝 광고 안 그림)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261207-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261207-watch-5** 🔧 고칠 것 (2026-12-07 11:28, 변경 감시) quiz.ts:1455 — 그림 낸 표시를 askedTexts(열쇠마다 4개·전체 600개)에 넣어 밀려나면 같은 그림이 다시 나옴 (따로 오래 가는 표시로)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261207-watch-5 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261128-watch-10** 🔧 고칠 것 (2026-11-28 15:29, 변경 감시) src/components/studyMap/Growth.tsx:172 — 새 칸 '대화에서 처음 맞게 쓴 것'이 Logbank '활용'(학습 곡선·배운 것 표 활용 열)과 같은 일을 다른 이름·다른 재료로 한 번 더 보여 숫자가 엇갈릴 수 있음 (활용 칸으로 합치거나 같은 이름·장부 재료로, links 묶기)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261128-watch-10 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261128-watch-7** 🔧 고칠 것 (2026-11-28 11:25, 변경 감시) src/components/studyMap/Growth.tsx:187 — 아랍어(RTL) 화면에서 낱말 수 칩 '{a} → {b}' 숫자 순서가 뒤집혀 줄었다로 읽힘 (칩에 dir=ltr 또는 bdi)
@@ -655,6 +663,8 @@
 
 ### 탭 3 AI
 
+- **a261207-watch-3** 🔧 고칠 것 (2026-12-07 11:28, 변경 감시) utteranceGloss.ts:62 — 해석 안에 학습 언어 글자 4자 넘게 이어지면(Netflix·Wi-Fi 등 고유명사) 정상 해석도 버려 통화 자막·지난 통화·문장분석 해석이 사라지고 RoleplayScreen이 같은 줄을 되풀이 번역(비용) (고유명사·외래 표기 허용)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261207-watch-3 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261128-watch-9** 🔧 고칠 것 (2026-11-28 15:29, 변경 감시) src/lib/roleplay/talkMemory.ts:160 — 대화 비교 밑줄 markPieces가 wordSegments를 안 거치고 경계를 [a-zà-ÿ]로만 봐 키릴·아랍·ł·ı·ư 등은 낱말 안쪽에도 밑줄, 테스트 en·ja뿐 (경계 \p{L}\p{M} 또는 segmentWords 위치, es·ru/ar 테스트)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261128-watch-9 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261128-watch-6** 🔧 고칠 것 (2026-11-28 11:25, 변경 감시) src/lib/roleplay/talkMemory.ts:475 — answerGain 되묻는 문장 빼기(QUESTION_END)·문장 자르기에 아랍어 물음표 ؟가 없어 ar 학습자는 되물은 말까지 세어 나아지지 않은 대답도 대화 비교로 뜸 (؟ 넣기)

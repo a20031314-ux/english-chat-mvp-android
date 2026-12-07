@@ -6309,23 +6309,6 @@
       "status": "open"
     },
     {
-      "id": "a261120-1-1",
-      "at": "2026-11-20 18:52",
-      "kind": "delete",
-      "from": "1",
-      "to": "user",
-      "what": "채팅·영상 자막·통화 돌아보기 줄 아래 LedgerLinks — 표현 장부 상태 칩(알아요·배움·만남)과 다른 탭에서 만남 링크",
-      "why": "",
-      "files": [
-        "src/components/LedgerLinks.tsx"
-      ],
-      "status": "지움",
-      "by": "user",
-      "note": "",
-      "until": "",
-      "answeredAt": "2026-11-20 18:54"
-    },
-    {
       "id": "a261120-1-2",
       "at": "2026-11-20 19:07",
       "kind": "apply",
@@ -14314,6 +14297,76 @@
       "base": null,
       "head": "3a890a1c",
       "status": "open"
+    },
+    {
+      "id": "a261207-watch-1",
+      "at": "2026-12-07 11:28",
+      "kind": "fix",
+      "from": "watch",
+      "to": "2",
+      "severity": "major",
+      "what": "QuizPlayer.tsx:274 — 그림 문제가 앱 언어 = 학습 언어(en 학습·en 앱)면 say 문제로 바뀌어 그림 없이 빈 🔊 + 정답 낱말 칩이 보임(답이 샘·못 풂) (pictureQuiz·nextPictureQuiz가 locale === language면 null, 또는 274줄 변환에서 picture 제외)",
+      "files": [
+        "src/components/studyMap/QuizPlayer.tsx"
+      ],
+      "head": "cfd624db",
+      "status": "open"
+    },
+    {
+      "id": "a261207-watch-2",
+      "at": "2026-12-07 11:28",
+      "kind": "fix",
+      "from": "watch",
+      "to": "2",
+      "severity": "major",
+      "what": "QuizPlayer.tsx:709 — 내 줄 재료(gaps.ts own, e|·u| 열쇠)로 만든 빈칸 쓰기의 이유·다른 답 요청에 mine이 안 붙어 학습자 줄로 만든 why·alts가 공유 quizblank:v1에 180일 남음(typeOf가 source.own → mine 싣고 TypeView·MultiView가 넘김)",
+      "files": [
+        "src/components/studyMap/QuizPlayer.tsx"
+      ],
+      "head": "cfd624db",
+      "status": "open"
+    },
+    {
+      "id": "a261207-watch-3",
+      "at": "2026-12-07 11:28",
+      "kind": "fix",
+      "from": "watch",
+      "to": "3",
+      "severity": "minor",
+      "what": "utteranceGloss.ts:62 — 해석 안에 학습 언어 글자 4자 넘게 이어지면(Netflix·Wi-Fi 등 고유명사) 정상 해석도 버려 통화 자막·지난 통화·문장분석 해석이 사라지고 RoleplayScreen이 같은 줄을 되풀이 번역(비용) (고유명사·외래 표기 허용)",
+      "files": [
+        "src/lib/utteranceGloss.ts"
+      ],
+      "head": "cfd624db",
+      "status": "open"
+    },
+    {
+      "id": "a261207-watch-4",
+      "at": "2026-12-07 11:28",
+      "kind": "fix",
+      "from": "watch",
+      "to": "2",
+      "severity": "minor",
+      "what": "LanguageBank.tsx:230 — 홈 넘겨 보기 카드(FlipDeck inline) 끝 flip-end 네이티브가 같은 화면 langbank-list와 광고 둘, 카드가 hidden이어도 자리가 살아 있음 (inline이면 끝 광고 안 그림)",
+      "files": [
+        "src/components/studyMap/LanguageBank.tsx"
+      ],
+      "head": "cfd624db",
+      "status": "open"
+    },
+    {
+      "id": "a261207-watch-5",
+      "at": "2026-12-07 11:28",
+      "kind": "fix",
+      "from": "watch",
+      "to": "2",
+      "severity": "minor",
+      "what": "quiz.ts:1455 — 그림 낸 표시를 askedTexts(열쇠마다 4개·전체 600개)에 넣어 밀려나면 같은 그림이 다시 나옴 (따로 오래 가는 표시로)",
+      "files": [
+        "src/lib/curriculum/quiz.ts"
+      ],
+      "head": "cfd624db",
+      "status": "open"
     }
   ],
   "scopes": [
@@ -14951,6 +15004,6 @@
     }
   ],
   "seq": {
-    "261129-2": 7
+    "261207-watch": 5
   }
 }
