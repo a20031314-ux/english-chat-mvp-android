@@ -36,6 +36,20 @@
 
 ## 새 보고
 
+### 2026-12-09 · 연결 맞춤 점검 · 새로 한쪽만 다른 것 2(수업 고르기 뜻 줄이 답을 알려 줌·오늘의 학습 숙제 얼굴) · 새 복제 3 — 11-25 보고 15개 중 14개 그대로(결정 빈칸)
+- 무엇을: 연결 묶음 6개를 11-25 보고 뒤 커밋(7852640..e91fbd6, 묶음 파일 11개 바뀜)부터 비교. `links.mjs --diff`가 짚은 쪽(say-grade quizbank · tutor-door today-cards)과 바뀐 공용 QuizPlayer를 읽음. 찾은 것은 다른 에이전트가 파일:줄을 다시 확인했고(A 맞음 · B 일부 맞음), 11-25 보고 ①~⑮도 지금 코드로 다시 판정. `clones.mjs --new`, `features.mjs --check`(통과 — 장부 밖 기능 없음).
+- 결과 (새로 찾은 것):
+  - quiz-make ⓐ 소재 수업 고르기는 "보기가 서로 다른 낱말이면 뜻 줄을 답한 뒤에" 예외가 없음. Quizbank `ladderQuiz.ts:175-176`(leaks → `first && !leaks`) ↔ 수업 `preparedLessonQuiz` `ladderQuiz.ts:201-203`(`chooseFromPrepared(item, first)`). 주석 `:200`엔 "Quizbank와 같은 규칙"이라고 적혀 있음. 문법 칸(g|)·1~2단계(`preparedQuiz.ts:31-33` meaningFirst)·띄어쓰기 있는 언어에서 답 전에 뜻 줄이 보여(`QuizPlayer.tsx:1052`) 답이 샘(RULES 11①). 수업이 실제로 씀: `FrameLesson.tsx:184`.
+  - tutor-door ⓑ 오늘의 학습 숙제 칸 얼굴은 gender 없이 그려져(`TodayCards.tsx:51`) 지금 고른 튜터 얼굴(`AiTutorProfile.tsx:51-53`). 튜터 줄은 숙제를 낸 튜터로 가름(`tutorDesk.ts:12-22`, `AiTutorRow.tsx:90·124`), 통화 카드엔 gender가 남음(`callNotes.ts:26`). 통화 뒤 다른 튜터와 채팅해 고른 튜터가 바뀌면 숙제 안 낸 튜터 얼굴이 뜸.
+  - say-grade: 이번 변경(QuizPlayer 그림 문제·쓰는 답의 이유)은 말하기 채점과 상관없음 — 해당 없음.
+- 결과 (11-25 보고 다시 판정, 결정 빈칸이라 다시 적음): ①②④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮ 그대로(지금 줄: ① `ladderQuiz.ts:203`·`FrameLesson.tsx:184` ↔ `Quizbank.tsx:363·377` · ⑦ `ChatWindow.tsx:248-266`→`:1902-1909` · ⑬ `TodayCards.tsx:36·38` ↔ `AppHome.tsx:134` · ⑭ `FindInMy.tsx:67` → `Dictionary.tsx:323` · ⑮ `FindInMy.tsx:49`·`Dictionary.tsx:133`), ③ 모양이 바뀜 — 빈칸 쓰기 glossFirst가 지워져(e90d849) 둘 다 늘 해석 먼저, 남은 차이가 위 ⓐ. 복제 nearLine ↔ qbank near 그대로(`preparedQuiz.ts:156-165` ↔ `server/qbank.ts:146-155`).
+- 결과 (새 복제 3):
+  - `api/curriculum/blank-note/route.ts:24-32` ↔ `option-notes/route.ts:127-135` 앱 언어 글자 표 UI_SCRIPT — 같은 일·글자까지 같음. 한쪽만 고친 흔적: 검사 전 인용 빼기에서 option-notes만 [대괄호]도 뺌(`option-notes:84` ↔ `blank-note:91`) → blank-note는 영어 까닭에 [앱 언어]만 있어도 통과할 수 있음(확인 필요).
+  - `blank-note/route.ts:32-43` ↔ `option-notes/route.ts:22-33` 요청 읽기·캐시 열쇠 틀 — 같은 틀, 한쪽만 고친 흔적 없음.
+  - `utteranceGloss.ts:8-17` LETTER ↔ `vocabScript.ts:3-12` SCRIPT_LETTERS — 같은 표·글자까지 같음. vocabScript만 ja↔zh 한자를 가나로 가르는 검사가 있음(`vocabScript.ts:21·30-32`) — utteranceGloss는 ja 학습·zh 앱(또는 반대)에서 한자 구간을 못 잡음(확인 필요).
+- 제안: ⓐ는 수업에도 leaks 예외를 넣어 맞추기(앱 빌드 — 웹·시험 앱은 바로). ⓑ는 `TodayCards.tsx:51`에 숙제 통화의 gender를 넘기기(앱 빌드 — 웹·시험 앱은 바로). 11-25 ①~⑮는 맞출지 일부러 다름(differs)으로 둘지 정해 주세요. 복제는 서버만(바로 반영) — UI_SCRIPT·글자 표를 공용 하나로, 그 김에 blank-note 대괄호 빼기 맞춤.
+- 결정:
+
 ### 2026-12-07 · 변경 감시 · 숫자 그대로(비용표에 quizBlankNote 생김), 리뷰 major 2(그림 문제가 같은 언어 앱에서 답이 샘·내 줄 빈칸 이유가 공유 캐시에 남음)·minor 3, 새 광고 안 1(Languagebank 홈 넘겨 보기 끝 광고 둘) — 화면 점검 못 돌림(권한)
 - 무엇을: c8b0c60..cfd624d 커밋 15개(코드 36파일, +2,026·−904줄) — 오늘의 학습을 칸 위 두 층으로(10c6393·8f17058·3a890a1), Quizbank 그림 문제·쓰는 답의 이유(5cf20ec·5fdc3a4·8f6f4d6·228b52b), 흐린 블록 '앞날에 답함', 영어 첫 측정 위 AI 튜터 체험하기(a23f756).
 - 결과:
