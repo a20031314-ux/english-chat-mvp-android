@@ -1,0 +1,16 @@
+# 사전 예문 오류 — en · ja · id (2026-12-10 틀린 곳 재료 매주 보태기에서 쓰는 에이전트가 봄, 사전 데이터는 고치지 않음). 형식: ref<TAB>예문<TAB>고칠 방향
+## en
+w|trouble#1	If you need help, don’t be afraid to ask for trouble.	ask for help
+w|consist#1	My breakfast often consist of fruit and yogurt.	consists of (주어 3인칭 단수)
+w|principle#1	She refuses to cheat, because of her strong principle.	strong principles
+w|height#1	She is afraid of heights because of her height.	뜻이 이상함(높이를 무서워하는 까닭이 자기 키)
+w|christmas#0	We put up a tree for christmas every year.	Christmas (고유명사 대문자)
+w|america#0	I have always wanted to visit america someday.	America (고유명사 대문자)
+## ja
+w|だけど#0	行きたいだけど無理だ。	行きたいけど (い형용사 꼴 たい 뒤 だけど 안 됨)
+w|だけど#1	難しいだけど挑戦する。	難しいけど (い형용사 뒤 だけど 안 됨)
+w|他人#0	他人の ass は気にしない。	영어 낱말 ass가 섞인 깨진 예문
+w|了解#0	トムの了解も得ないで、そんなことをするのは良くないよ。	문장은 맞음 — en 뜻 "if is was OK" 오타
+## id
+w|kesana#0	Ayo kita pergi kesana bersama.	ke sana (띄어 씀)
+w|segenap#1	Ayu berterima kasih kepada dokter dan segenap staf klinik atas kesabaran mereka.	문장은 맞음 — 문장은 dokter, en 뜻은 dentist
