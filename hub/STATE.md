@@ -2,7 +2,7 @@
 
 > 모든 채팅이 시작할 때 자동으로 읽는 한 장 — **지금 것만**(RULES "기능·이름·옛 것" 4). 결정 경위·예전 것은 `hub/chat/log/`, 2026-11-09까지의 긴 판은 `hub/archive/STATE-2026-11-09.md`.
 > 새 채팅이면 탭 번호(`hub/chat/tabs.md` — 1 메인·2 My·3 AI·4 사람·5 점검·6 스토어): "N번 받기" → `hub/chat/handoff/N.md`, 길어지면 `/pass N`. 역할별은 `hub/work/roles/`, 넘긴 일은 `hub/work/inbox.md`, 자동 실행 보고·결정 대기는 `hub/work/reports.md`.
-> 기능 이름·코드는 `hub/app/FEATURES.md`, 화면 흐름은 `hub/app/STRUCTURE.md`, 제품은 `PRODUCT.md`. 서비스 지도: https://claude.ai/artifact/NBkDqLoixshhxKugCtuR8y. 마지막 갱신: 2026-11-09.
+> 기능 이름·코드는 `hub/app/FEATURES.md`, 화면 흐름은 `hub/app/STRUCTURE.md`, 제품은 `PRODUCT.md`. 서비스 지도: https://claude.ai/artifact/NBkDqLoixshhxKugCtuR8y. 마지막 갱신: 2026-12-14.
 
 ## 버전
 
@@ -58,7 +58,6 @@
 
 ## 결정 대기 (사용자)
 
-- **2.80 자르기 전:** Play·App Store 가격 변경(라이트 4,900·플러스 6,500·프리미엄 12,900)과 기존 구독자 가격 유지 여부, 대본 플랜 판매 중지 처리(inbox store).
 - **My(탭 2, `hub/chat/handoff/2.md`):** 말하기 숫자를 Logbank에 따로 보일지.
 - **AI(탭 3, `hub/chat/handoff/3.md`):** 튜터 목소리 늘리기 · 사용자가 튜터 만들기 · 통화 고친 말 "틀림/다듬기" 나누기.
 - 영상통화 무료/구독 구분·팀 영상 4명, 제휴 상품 카드(보류 — `hub/work/drafts/coupang-affiliate.md`의 꺼낼 조건이 보이면 먼저 알린다), 흑자 구조 ④ 유료 모듈형.
