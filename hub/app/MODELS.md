@@ -19,7 +19,7 @@
   - Claude 호출이 실패하면 그 기능의 OpenAI 모델로 한 번 더 시도합니다.
   - 사용자 결정(2026-10-21): **기본은 Haiku 5.5, 중요한 기능(high)만 고가 모델**. 2단계에 Vercel `ANTHROPIC_API_KEY`가 필요합니다.
   - **2026-10-22 전환:** 채팅·표현 카드가 Haiku 5.5(`llm.ts` `DEFAULT_ROUTES`). 되돌리기는 Vercel `MODEL_ROUTES`에 `{"chat":"openai: gpt-4o-mini","howToSay":"openai: gpt-4o-mini"}`.
-- 주의: Claude가 실패했을 때 다시 시도하는 OpenAI 모델도 종료일이 지나면 같이 꺼집니다. 통화 돌아보기(`roleplayReview`)의 대비 모델 gpt-5-mini는 **2026-12-11** 종료라, 그 전에 Claude로 옮기거나 `OPENAI_REVIEW_MODEL`을 바꿔야 합니다.
+- 주의: Claude가 실패했을 때 다시 시도하는 OpenAI 모델도 종료일이 지나면 같이 꺼집니다 — 대비 모델도 이 문서에서 같이 살핍니다.
 - **받아쓰기·목소리·통화 턴 스트리밍**은 OpenAI만 씁니다(`llm.ts` 밖). 대체할 모델은 아래 표에 있습니다.
 
 - **2026-10-27 확인(코드 기본값 `aiDefaults.ts`):** Claude로 안 옮긴 글 기능 셋 — 통화 튜터 `roleplayTutor`(gpt-4.1-mini, 스트리밍이 OpenAI만), 미션 쓰기·지도에 넣기·약점 미션 `curriculum`(gpt-4.1), 미션 확인 `mission`(gpt-4.1-mini). 셋 다 **2027-01-14** 종료. 미션·지도에 넣기는 같은 날 새 앱 화면에서 뺐다(2.74 이하 앱만 씀). 목소리·받아쓰기는 사용자 결정 대기 그대로.
@@ -60,24 +60,17 @@
 
 ## 1. OpenAI 모델 (글 기능은 Claude가 실패했을 때의 대비·`MODEL_ROUTES` 없을 때, 받아쓰기·목소리는 기본 — 키 `OPENAI_API_KEY`)
 
-| 쓰는 곳 | 환경변수 | 기본 모델 | OpenAI 종료일 | OpenAI가 권하는 대체 |
+| 쓰는 곳 | 환경변수 | 기본 모델(`aiDefaults.ts`) | OpenAI 종료일 | 메모 |
 |---|---|---|---|---|
-| 채팅 답·교정·표현 카드·해석·단어·문장분석·노트·영상 자막 대부분 | `OPENAI_MODEL` | gpt-4o-mini | **2027-01-14** | gpt-6-luna |
-| 영상 장면 보기(비전) | `OPENAI_VISION_MODEL` | gpt-4o-mini(`OPENAI_MODEL` 따라감) | **2027-01-14** | gpt-6-luna |
-| 표현 묻기 | `OPENAI_ASK_MODEL` | gpt-4.1-mini | **2027-01-14** | gpt-6-luna |
-| 미션 채점 | `OPENAI_MISSION_MODEL` | gpt-4.1-mini | **2027-01-14** | gpt-6-luna |
-| 문장 분류·실수 종류 읽기·학습자 프로필 | `OPENAI_LEARNER_MODEL` | gpt-4.1-mini | **2027-01-14** | gpt-6-luna |
-| 통화 튜터(디렉터) | `OPENAI_DIRECTOR_MODEL` | gpt-4.1-mini | **2027-01-14** | gpt-6-luna |
-| 통화 다시 말해보기 | `OPENAI_PRACTICE_MODEL` | gpt-4.1-mini | **2027-01-14** | gpt-6-luna |
-| 지도 만들기·미션 쓰기·지도에 넣기·약점 미션 | `OPENAI_CURRICULUM_MODEL` | gpt-4.1 | **2027-01-14** | gpt-6-luna |
-| 통화 돌아보기(기본은 Sonnet 5.5, 이건 실패 때 대비) | `OPENAI_REVIEW_MODEL` | gpt-5-mini | **2026-12-11 (가장 먼저, 2026-10-26 기준 46일)** | gpt-5.6-terra |
-| 통화·방 받아쓰기 | `OPENAI_TURN_TRANSCRIBE_MODEL` | gpt-4o-mini-transcribe | **2027-02-26** | gpt-transcribe 또는 gpt-live-transcribe |
-| 영상 받아쓰기 | `OPENAI_TRANSCRIBE_MODEL` | whisper-1 | **2027-02-26** | gpt-transcribe 또는 gpt-live-transcribe |
-| 튜터 목소리 대비(Voxtral 실패 때)·id·th 목소리 | `OPENAI_REALTIME_TTS_MODEL` | gpt-realtime-2.1-mini | 종료 공지 없음 | — (그 뒤 대비 없음) |
-| 사진·랜덤 화면 검사 | — | omni-moderation-latest(무료) | 종료 공지 없음 | — |
-| (비용 계산에만) 실시간 통화 | `OPENAI_REALTIME_MODEL` | gpt-realtime-2.1 | 종료 공지 없음 | — |
+| 글 기능 전부의 대비(Claude 실패 때)·통화 튜터(스트리밍)·미션 쓰기·미션 확인 | `OPENAI_*_MODEL` | gpt-6-luna | 공지 없음 | `OPENAI_TEXT_DEFAULTS` |
+| 통화 돌아보기 대비(기본은 Sonnet 5.5) | `OPENAI_REVIEW_MODEL` | gpt-5.6-terra | 공지 없음 | |
+| 통화·방 받아쓰기 · 방 두 번째 의견 · 영상 받아쓰기 | `OPENAI_TURN_TRANSCRIBE_MODEL`·`OPENAI_TRANSCRIBE_MODEL` | scribe_v2(ElevenLabs) | — | 실패하면 gpt-transcribe(공지 없음) |
+| 튜터 목소리 | — | voxtral-mini-tts-3-0(Mistral, id·th 제외) | — | 실패·id·th는 아래 realtime |
+| 튜터 목소리 대비·id·th 목소리 | `OPENAI_REALTIME_TTS_MODEL` | gpt-realtime-2.1-mini | 공지 없음 | 그 뒤 대비 없음 |
+| 사진·랜덤 화면 검사 | — | omni-moderation-latest(무료) | 공지 없음 | |
+| (비용 계산에만) 실시간 통화 | `OPENAI_REALTIME_MODEL` | gpt-realtime-2.1 | 공지 없음 | 2026-12-01 옛 gpt-realtime-2만 2027-06-01 종료(안 씀) |
 
-- 지금 쓰는 모델은 **전부 종료 일정이 잡혀 있습니다**(검사 모델 하나만 빼고). 가장 먼저 꺼지는 것은 통화 돌아보기(gpt-5-mini, 12-11)이고, 그다음이 목소리(01-06)와 채팅 전체(01-14)입니다.
+- 지금 쓰는 모델은 **모두 종료 공지가 없습니다**(2026-12-14 확인). Claude Haiku 5.5는 2027-10-07, Sonnet 5.5는 2027-09-28 전엔 끝나지 않습니다.
 - **폰의 기기 목소리**: `@capacitor-community/text-to-speech`가 폰에 들어 있는 목소리로 읽습니다(모델 비용 없음).
 - **점검용(앱 밖)**: 가상 사용자 평가에 gpt-4.1-mini와 Claude(이 작업 공간의 에이전트)를 씁니다.
 
@@ -122,6 +115,8 @@
 | Next.js | 웹·API 틀 | — | `next` |
 
 ## 3. 새 소식 (예약 작업이 위에 더함)
+
+- 2026-12-14 · 종료일·가격 바뀐 것 없음, 후보 3개 모두 지켜봄(시험 없음): 우리 모델 종료 공지 새로 없음 — OpenAI 11-18 이후 공지는 gpt-realtime-2·gpt-live-1(12-01, 2027-06-01 종료, 둘 다 안 씀), Claude는 11-23 Opus 4.5(2027-01-22, 안 씀), Haiku 5.5·Sonnet 5.5 Active. gpt-6.1-terra $1/$5·gpt-6-luna·Haiku 5.5 $0.10/$0.50 그대로(제3자). gpt-6.1-terra 후보에서 코드에 없는 지도 그리기 기능 이름을 빼고 다시 계산 +265원(500원 아래). 새 모델 GPT-6.2 Sol $2/$10·GPT-6.3 Astra $8/$40(12-11)·Mistral Small 4 $0.15/$0.60은 지금보다 비싸 후보 아님. 1절 표를 코드 기본값에 맞춰 다시 씀 — [OpenAI 종료](https://developers.openai.com/api/docs/deprecations) · [Claude 종료](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [12월 가격 지수(제3자)](https://kingy.ai/ai-price-index/2026-12/) · [GPT-6.1 Terra 가격(제3자)](https://www.getmaxim.ai/bifrost/llm-cost-calculator/model/gpt-6.1-terra)
 
 - 2026-11-23 · 종료일·가격 바뀐 것 없음, 후보 단계 그대로(지켜봄 3, 시험 없음): 후보 기능 묶음을 코드에 맞춤 — Sonnet 기능에서 scriptChoices 빼고 spotJudge 넣음, Haiku 기능에서 roleplayBranch 빼고 spotMake·roleplayHint 넣음(11-16 뒤 코드 변경). 다시 계산: gpt-6.1-terra +265원·Scribe v3 +56원(500원 기준 아래), gpt-6-luna 0원. 우리 모델 종료 공지 새로 없음 — Haiku 5.5(2027-10-07 전엔 안 끝남)·Sonnet 5.5(2027-09-28 전엔 안 끝남) Active, gpt-6-luna·gpt-5.6-terra·gpt-realtime-2.1(-mini)은 대체로 지정된 쪽. 2027-01-20 옛 realtime·gpt-realtime-mini·gpt-4o-mini-transcribe 스냅숏 종료(안 씀). 새 모델: GPT-6.2 Sol $2/$10(11-17, Sonnet과 같은 값 — 이득 없음), Claude Fable·Mythos 5.2 $8/$40(비쌈), Qwen4-Max·Hy4 flash 등은 운영 길 없음. OpenAI 종료 페이지는 이번에 직접 못 열어 제3자 정리로 확인 — [Claude 종료](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [OpenAI 종료 정리(제3자, 11-16)](https://brco.dev/insights/updates/openai-api-deprecations-2026/) · [11월 새 모델(제3자, 11-22)](https://capitalandcompute.net/blog/new-ai-models-november-2026/)
 
