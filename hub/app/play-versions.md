@@ -7,7 +7,7 @@
 |---|---|
 | 프로덕션 `production` | 2.80 · versionCode 94 |
 | 공개 테스트 `beta` | 2.60 · versionCode 74 |
-| 비공개 테스트 `alpha` | 읽지 못함 (Google Api Error: Invalid request - Daily edit creation quota exceeded.) |
-| 내부 테스트 `internal` | 읽지 못함 (Google Api Error: Invalid request - Daily edit creation quota exceeded.) |
+| 비공개 테스트 `alpha` | 없음 |
+| 내부 테스트 `internal` | 2.17 · versionCode 29 |
 
 저장소 versionCode 94와 프로덕션이 같음.
