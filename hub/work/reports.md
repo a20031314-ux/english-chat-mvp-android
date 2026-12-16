@@ -36,6 +36,22 @@
 
 ## 새 보고
 
+### 2026-12-16 · 연결 맞춤 점검 · 새로 찾은 한쪽만 다른 것 8(수업 대화 빈칸만 옛 채점·단체방 통화 교정 안 보임·Room 교정은 확인 전에 틀림 기록 등) · 새 복제 0 — 앞 보고는 모두 결정 빈칸 그대로
+- 무엇을: 12-09 점검(e91fbd6) 뒤 앱 코드는 안 바뀜(문서 커밋만). 그래서 바뀐 곳 대신 묶음 6개의 파일을 처음부터 다시 읽음(에이전트 셋) → 찾은 10개를 다른 에이전트가 코드·함수 실행으로 다시 확인(맞음 4·일부 맞음 5·이미 적힌 것 1, 아래는 고쳐 쓴 것). 8개 모두 **새로 생긴 게 아니라 앞 점검이 놓친 것**. 앱 화면·기기로는 안 봄. `features.mjs --check` 통과(장부 밖 기능 없음).
+- 결과 (묶음별):
+  - quiz-make ① 소재 수업 [대화] 빈칸만 낱말이 똑같아야 맞음(`FrameLesson.tsx:301-312` → `practice.ts:224` typedMatches). 같은 수업의 퀴즈·Quizbank 빈칸은 악센트·한 글자 오타·일본어 로마자를 봐주고 서버가 다시 봄(`quiz.ts:648` typedRight · `QuizPlayer.tsx:565-577`). 돌려 본 값: es "un cafe"·ja "korewa"·en "lookking for"가 수업 대화에서만 틀림. 이유 줄도 없고(`:307` practice: null), 대화를 다 맞혀야 수업 통과라 ✓가 막힘. 악센트는 일부러일 수 있음(`practice.test.ts:248`이 다른 글자로 못 박음).
+  - quiz-make ② 소재 수업 퀴즈 답이 Logbank 장부에 안 남음(`FrameLesson.tsx:571-584` noteQuizLog·`:263` noteDayResult만 ↔ `Quizbank.tsx:297` noteQuizDay). Quizbank는 장부만 보고 골라(`Quizbank.tsx:423-425·468-486`) 수업에서 방금 맞힌 칸이 다시 나오고(같은 문장은 피함), 틀린 것은 다시 볼 것에 안 들어감. `quizLogStore.ts:2-3` 주석의 "바로 다시 나오던 것을 막는다"는 이제 안 맞음. 일부러인지 확인 필요.
+  - say-grade ③ 이렇게도 말할 수 있었어요·숙제 대화(`CallReplay.tsx:499`)와 돌아보기 다시 말해보기(`RoleplayPast.tsx:70`·`RoleplayScreen.tsx:1127`)는 0.9초 멈추면 듣기가 끝남(`roleplay/hearFrame.ts:50`). 퀴즈 말하기는 5초(`QuizPlayer.tsx:2006` useHearing · `hearFrame.ts:55`), 통화는 기본 1.8초(`turnWait.ts`). 체감은 기기 확인 필요.
+  - correction-view ④ Room 교정은 받자마자 장부·고쳐 씀에 틀림으로 남고(`lib/rooms/client.ts:302·304`), 확인 모델이 "고칠 것 없음"이라 해도 안 지움(`RoomView.tsx:362-375`). 기본 설정은 칩을 눌러야 확인이 돎(`:407-415`). AI 채팅은 위험한 교정이면 확인 뒤에만 남김(`ChatWindow.tsx:1157-1162·1300`, 11-07 major로 고침). 얼마나 자주인지는 확인 필요.
+  - correction-view ⑤ AI 채팅만 다른 고침에 섞인 문장부호까지 빠진 말 칩으로 보임 — ko "+." · ja "+、" · zh "+。"(`textDiff.ts` tokenDiffMarks → `AnalyzableEnglish.tsx` gapNode, `MessageBubble.tsx:154-163`) ↔ 돌아보기는 뺌(`RoleplayReview.tsx:21-23·58`). en·es는 대개 안 생김, 문장부호만 다른 교정은 서버가 이미 비움.
+  - call-screen ⑥ 단체방·메이트 📞 통화는 내 말 교정을 요청하고(`RoomView.tsx:446`, 방 언어에 내 학습 언어가 있을 때) 화면엔 안 보임 — 통화 화면이 방 화면을 대신함(`:1070` ↔ 칩은 `:1387`에만). 통화 기록에도 없음(`RoomGroups.tsx:380-425`). 모델 비용과 장부의 틀림만 남음. AI 통화는 코치 띠(`CallParts.tsx:133-134`). 1:1 통화는 교정 요청 자체가 없음(`api/dm/route.ts:171`).
+  - tutor-door ⑦ 숙제를 끝내도 대화 탭 튜터 줄의 점·숙제 줄이 바로 안 바뀜 — 공용 useTutorDesk가 HOMEWORK_EVENT를 안 들음(`AiTutorProfile.tsx:184-186` ↔ `TodayCards.tsx:104-107`은 들음, 보내는 곳 `replay.ts:250-275`). 탭을 옮겼다 오거나 앱을 다시 열어야 ✓.
+  - tutor-door·dict-open ⑧ 아랍어 앱에서 ‹ › 방향이 화면마다 반대 — 저절로 뒤집히는 글자에 `rtl:rotate-180`을 또 붙임(dir=rtl HTML을 그려 확인). 틀림: `AiTutorProfile.tsx:211`·`Logbank.tsx:957`·`LanguageBank.tsx:238·288`, 묶음 밖에도 `AppHome.tsx:425`·`ChatWindow.tsx:1604`·`GuideSheet.tsx:109·117·229·504`·`CallParts.tsx:371`·`FrameLesson.tsx:419`·`ScriptPractice.tsx:303`·`Logbank.tsx:370·372·764·921·1670·1800`. 맞음: `AiTutorProfile.tsx:350`(회전 없음). →는 안 뒤집히는 글자라 회전이 맞음.
+- 결과 (이미 적힌 것에 붙임): 11-25 ⑮는 Languagebank·사전 시트 찾기칸도 같음 — studied·학교에·casas를 못 찾음(`Dictionary.tsx:169` → `dictionary.ts:29-43`). 사람 대화에서 맞게 쓴 말이 장부에 안 남는 것은 `roles/dev.md` 열린 일에 이미 있음.
+- 결과 (복제): 기준에 없던 것 4곳 — 모두 11-25·12-09에 보고한 것 그대로(nearLine ↔ near · blank-note ↔ option-notes 둘 · utteranceGloss ↔ vocabScript), 새것 0.
+- 제안: ⑦⑧⑤④는 맞추기(⑦ useTutorDesk가 HOMEWORK_EVENT도 듣기 · ⑧ ‹ ›에서만 회전 빼기 · ⑤ 문장부호만인 조각 빼기 · ④ 채팅처럼 확인 뒤 기록). ①은 typedRight로 맞추기(악센트를 봐줄지는 정해 주세요), ③은 useHearing 쓰기. ②는 수업 답도 장부에 남길지, ⑥은 통화 화면에 고친 말을 보일지 교정 요청을 끌지 정해 주세요. 모두 화면 코드 — Play 앱은 빌드 필요, 웹·시험 앱은 바로. 12-09 ⓐⓑ와 11-25 ①~⑮도 결정이 빈칸.
+- 결정:
+
 ### 2026-12-14 · AI 모델 살피기 · 바꿀 것 없음 — 종료·가격 그대로, 후보 3개 모두 지켜봄
 - 무엇을: OpenAI·Anthropic 종료 공지(공식 페이지), 11~12월 새 모델·가격(OpenAI·Claude·Gemini·Mistral·받아쓰기), 후보 기능 묶음을 지금 코드(aiDefaults.ts)에 맞춰 `whatif.mjs cost` 다시 계산
 - 결과: 우리 모델 종료 공지 새로 없음 — 새 공지는 gpt-realtime-2·gpt-live-1(2027-06-01)·Claude Opus 4.5(2027-01-22)로 모두 안 씀. 손익: Sonnet 기능 → gpt-6.1-terra +265원(코드에 없는 지도 그리기 기능 이름을 빼고 다시 계산), Scribe v2 → v3 +56원, Haiku → gpt-6-luna 0원(모두 500원 기준 아래 — 지켜봄). 새 모델 GPT-6.2 Sol $2/$10·GPT-6.3 Astra $8/$40·Mistral Small 4 $0.15/$0.60은 지금보다 비싸거나 같아 후보 아님. 품질 시험 안 함("시험 필요" 없음). MODELS.md 1절 표가 옛 OpenAI 기본값(gpt-4o-mini 등)으로 남아 있어 코드 기본값으로 고침
