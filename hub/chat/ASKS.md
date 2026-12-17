@@ -5,9 +5,10 @@
 > 리뷰 지적(변경 감시)은 그 탭에 🔧 **고칠 것**으로 온다(`fix`) — 탭 안에서 맨 먼저.
 > 시작 훅이 열린 요청을 채팅에 넣고, `/take N`은 그 탭 요청부터 처리한다. 끝내기 훅은 다른 탭에 닿는 변경에 요청이 없으면 막는다.
 
-## 사용자에게 물을 것 — 옛 코드 지우기 (0)
+## 사용자에게 물을 것 — 옛 코드 지우기 (1)
 
-없음
+- **a261210-2-1** (2026-12-10 15:07, 탭 2) nextTodayLine(todayCards.ts)이 10c63934(오늘의 학습 두 층) 뒤 테스트만 씀 — 지울지(퀴즈 재료 예약 작업이 찾음, 앱 코드는 안 고침)
+  - `src/lib/curriculum/todayCards.ts#nextTodayLine`
 
 ## 탭이 확인할 것 (268)
 
@@ -893,25 +894,6 @@
   - 볼 곳: `components/AiTutorProfile.tsx` · `components/rooms/RoomView.tsx` · `components/AiTutorRow.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/RoomsScreen.tsx`
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 
-## 최근 답 (20, 14일 뒤 저절로 빠짐 — 경위는 git 기록)
+## 최근 답 (0, 14일 뒤 저절로 빠짐 — 경위는 git 기록)
 
-- a261126-2-2 → 3 AI: **해당없음** — 통화 숙제 퀴즈는 고르기 보기 없는 spot·type만 — 보기 설명이 뜰 자리 없음 · Quizbank 고르기 답 뒤 보기 설명: 고른 틀린 보기만 열고 나머지는 눌러야 열림(QuizPlayer ChooseView) · 설명 말투 짧은 해요체 한 줄(option-notes quiznotes:v3) (2026-11-26 04:49)
-- a261125-watch-94 → 3 AI: **고침** — useCallTimeLine이 튜터 줄이 늘 때마다 /api/entitlement로 다시 맞추고 그 사이만 5초씩 뺌 · src/components/roleplay/callHooks.ts:49 — 통화 남은 시간을 도는 동안 5초씩 벽시계로 빼서 서버 셈(첫 차례부터·차례 사이 60초 상한)보다 빨리 줄어듦 — 차례 응답 뒤 /api/entitlement로 다시 맞추거나 서버와 같은 셈 (2026-11-26 03:51)
-- a261125-watch-92 → 3 AI: **고침** — 안 쓰는 import와 자막 창 번역 사슬(translateSegments·generateMeaningBasedSubtitle)과 그 사슬만 쓰던 파일 12개·테스트 정리 · src/lib/videoSubtitle/pipeline.ts:8 — 안 쓰는 import translateSubtitleWindowPipeline 하나로 자막 창 번역 사슬(translateSegments·generateMeaningBasedSubtitle)이 살아 있음 — import와 사슬 지우기 (2026-11-26 03:51)
-- a261125-watch-91 → 3 AI: **고침** — inbox qa 줄 괄호 지움 · hub/work/inbox.md:339 — CoachCardView 주석은 '짝 튜터가 화면에'로 됐지만 inbox qa 확인 줄에 아직 '(짝 튜터 얼굴·이름)' — 괄호 지우기 (2026-11-26 03:51)
-- a261125-watch-90 → 3 AI: **고침** — 코치 띠가 뜨면 위 반 gap·자막 칸 min-h를 줄임(위 반은 원래 스크롤됨) — 작은 기기 화면 확인은 못 함 · src/components/roleplay/CallParts.tsx:121 — [ai] src/components/roleplay/CallParts.tsx:121 — 코치 띠가 뜨면 아래 반 flex-[1.6]로 위 반이 약 38%로 줄어 작은 폰(높이 ~640)에서 긴 튜터 자막이 위 반에서 잘릴 수 있음 (띠가 뜰 때 위 반 gap·자막 칸 min-h도 줄이거나 긴 자막이면 비율 낮추기, 작은 화면 확인) (확인 못 함 — 맞는지부터) (2026-11-26 03:51)
-- a261125-watch-89 → 3 AI: **고침** — fresh에 direction.smoother를 넣어 💡 띠 문장을 따라 말하면 ✓ · src/components/RoleplayScreen.tsx:524 — 새 띠가 💡(smoother)면 fresh가 비어 nextShownRedo가 앞 ✎ 문장을 계속 기다림 → 💡 따라 말해도 ✓ 없음 — fresh에 direction.smoother를 넣거나 새 띠 차례에 기다리던 문장 비우기 (2026-11-26 03:51)
-- a261125-watch-88 → 3 AI: **고침** — RoleplayPast는 justEnded 없이 CallReplay — 옛 기록을 열기만 해서는 장면 호출·숙제 덮어쓰기 없음 · src/components/RoleplayPast.tsx:116 — 돌아보기가 homework={hadFix(saved.said)}를 넘겨 옛 자유대화 기록을 열기만 해도 /api/roleplay/replay 호출·giveHomework로 지금 숙제를 덮어씀 — 저절로 만들기·숙제 주기는 방금 끝난 통화 끝 화면에서만 (2026-11-26 03:51)
-- a261125-watch-87 → 3 AI: **고침** — triedRedo: 낱말 집합이 모자라면 compareToTarget 정렬로 그대로 맞은 낱말 + 앞 자모가 같은 꼴 바뀐 낱말을 시도로 + ko·es 테스트 · src/lib/roleplay/director.ts:813 — triedRedo가 segmentWords 낱말 그대로 절반 겹침만 봐서 형태가 바뀐 다시 말하기(ko '친구를 만났어요'→'친구 만나요', es 'fui al'→'voy a')를 다른 말로 봄 — compareToTarget 정렬로 형태 바뀐 낱말도 시도로 + ko·es 테스트 (2026-11-26 03:51)
-- a261125-watch-86 → 3 AI: **고침** — 💡 머리 ✎에 title·aria-label(roleplayReviewSay) · src/components/RoleplayReview.tsx:435 — 돌아보기 💡 힌트 머리 ✎(turn.live)에 title·aria-label 없음 — 다른 ✎ 자리(283행)처럼 붙이기 (2026-11-26 03:51)
-- a261125-watch-85 → 3 AI: **고침** — review 라우트가 x-app-version 2.80 밑이면 legacyHint — 💡 live 프롬프트가 say·meaning도 채움 · src/lib/roleplay/review.ts:145 — 💡 live 힌트가 pieces만 만들고 say·meaning이 비어 앱 버전을 안 가리는 review 라우트 때문에 2.79 등 옛 앱은 why 한 줄만 — 옛 앱엔 say·meaning도 채우거나 requestAppVersion으로 프롬프트 나누기 (2026-11-26 03:51)
-- a261125-watch-84 → 3 AI: **고침** — 고치기 답과 장면 조각을 낱말 단위(hasWords)로 비교 · src/lib/roleplay/homeworkQuiz.ts:61 — 장면 조각을 고치기 답과 글자 includes로 비교해 답이 'a'·'el'처럼 짧으면 장면 빈칸이 거의 다 빠짐 — 낱말 단위로 (2026-11-26 03:51)
-- a261125-watch-83 → 3 AI: **고침** — CallReplay justEnded 추가 — 저절로 만들기·giveHomework는 방금 끝난 통화 끝 화면에서만 · src/components/roleplay/CallReplay.tsx:131 — 돌아보기에서 옛 통화를 열기만 해도 장면을 만들고(모델 호출) giveHomework로 지금 숙제를 덮어씀 — 자동 만들기·숙제는 막 끝난 통화 끝 화면에서만 (2026-11-26 03:51)
-- a261125-watch-82 → 3 AI: **고침** — 앱 언어 들렸어요?는 튜터 줄 대신 그 줄 아래 note로 — 학습 언어 TTS가 앱 언어를 안 읽음, 테스트 고침 · src/lib/roleplay/director.ts:1650 — 앱 언어 '들렸어요?'를 학습 언어 줄과 한 텍스트로 합쳐 학습 언어 TTS가 다른 언어를 읽음 — 앱 언어 한 마디는 따로 내기(옛 앱 수업 통화) (2026-11-26 03:51)
-- a261125-watch-81 → 3 AI: **고침** — 들렸어요?를 튜터 줄에 합치지 않으니 say(번역 포함)를 새로 만들지 않음 · src/lib/roleplay/director.ts:1650 — '들렸어요?'를 붙일 때 say를 { text }로 새로 만들어 say.translation이 버려짐 — 기존 say를 펼쳐 text만 바꾸기(옛 앱 수업 통화) (2026-11-26 03:51)
-- a261125-watch-79 → 3 AI: **고침** — useCallRecap since(이번에 연 시각) — 장부·고쳐 씀에 이번 세션 줄만 · src/components/roleplay/callHooks.ts:81 — 통화 끝에 said 전체를 장부에 넣어 이어서 한 통화는 앞 세션 줄이 또 쌓임 — 이번 세션 줄만 또는 통화 id로 이미 넣은 줄 건너뛰기 (2026-11-26 03:51)
-- a261125-watch-78 → 3 AI: **고침** — 돌아보기에서 받은 해석을 keepGloss로 통화 기록에 저장(순서·시각 그대로) · src/components/RoleplayPast.tsx:58 — 돌아보기 열 때마다 해석 없는 튜터 줄을 다시 번역하고 저장 안 함 — 받은 번역 저장 (2026-11-26 03:51)
-- a261125-watch-77 → 3 AI: **고침** — roleplayShowTranslations 저장값을 읽지 않음 — 통화 중 줄마다 번역은 자막 해석만, 끝 화면은 그대로 · src/components/RoleplayScreen.tsx:159 — 해석 켬 버튼은 없는데 저장된 SHOW_TRANSLATIONS 값을 계속 읽어 통화 중 줄마다 번역 호출, 끌 방법 없음 — 옛 값 무시 (2026-11-26 03:51)
-- a261125-watch-76 → 3 AI: **고침** — state.finished 순간을 finishedAtRef로 고정해 updatedAt·activeSecs가 그 뒤 안 늘어남 · src/components/RoleplayScreen.tsx:341 — 끝난 뒤 저장될 때마다 activeSecs가 now 기준으로 늘어남 — finished면 끝난 순간 값 고정 (2026-11-26 03:51)
-- a261125-watch-75 → 3 AI: **고침** — say 효과 맨 앞에서 hungUpRef면 return · src/components/RoleplayScreen.tsx:366 — 통화 중단 뒤 늦게 온 튜터 차례가 said에 붙어 끝 화면 대본·저장에 들어감 — say 효과 맨 앞에서 hungUpRef면 return (2026-11-26 03:51)
-- a261125-watch-74 → 3 AI: **고침** — claimChatTrial로 보내기 전에 한 통을 원자적으로 잡고 넘으면 되돌림, 답 실패 시 refundChatTrial + 동시 12통 테스트 · src/app/api/chat/route.ts:1170 — 채팅 맛보기를 남았는지 본 뒤 답 뒤에 깎아 동시 전송이면 10통 초과 — 보내기 전에 kvIncrBy로 잡고 실패 시 돌려주기 (2026-11-26 03:51)
+없음
