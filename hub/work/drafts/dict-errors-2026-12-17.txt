@@ -1,0 +1,11 @@
+# 사전 예문 문장 오류 (2026-12-17 매주 보태기에서, 고칠 방향 포함 — 사전 데이터는 고치지 않음)
+
+## th
+w|พึมพำ#0	อนันต์พึมพำทวนชื่อเพื่อนร่วมงานในใจเพื่อจะได้จำได้	พึมพำ(소리 내어 중얼거림)와 ในใจ(마음속으로)가 서로 어긋나고 เพื่อจะได้จำได้도 어색함 → ในใจ를 เบาๆ로, 끝을 จะได้จำได้로
+
+## pt
+w|ensino#0	Eu não fiz isso desde o ensino médio.	'고등학교 이후로 안 했다'는 지금까지 이어지는 일 → 현재형 faço로(Eu não faço isso desde o ensino médio.)
+
+## vi
+w|mở ra#0	Mở ra cửa sổ để phòng thoáng hơn.	어순: 동사+cửa sổ+ra(Mở cửa sổ ra …)
+w|nghề nghiệp#0	Cô có thể có đủ thông minh để chọn một nghề nghiệp trong tương lai.	"có đủ thông minh"은 형용사 앞에 có가 군더더기: Cô có thể đủ thông minh …
