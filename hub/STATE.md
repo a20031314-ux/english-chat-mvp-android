@@ -2,7 +2,7 @@
 
 > 모든 채팅이 시작할 때 자동으로 읽는 한 장 — **지금 것만**(RULES "기능·이름·옛 것" 4). 결정 경위·예전 것은 `hub/chat/log/`, 2026-11-09까지의 긴 판은 `hub/archive/STATE-2026-11-09.md`.
 > 새 채팅이면 탭 번호(`hub/chat/tabs.md` — 1 메인·2 My·3 AI·4 사람·5 점검·6 스토어): "N번 받기" → `hub/chat/handoff/N.md`, 길어지면 `/pass N`. 역할별은 `hub/work/roles/`, 넘긴 일은 `hub/work/inbox.md`, 자동 실행 보고·결정 대기는 `hub/work/reports.md`.
-> 기능 이름·코드는 `hub/app/FEATURES.md`, 화면 흐름은 `hub/app/STRUCTURE.md`, 제품은 `PRODUCT.md`. 서비스 지도: https://claude.ai/artifact/NBkDqLoixshhxKugCtuR8y. 마지막 갱신: 2026-12-14.
+> 기능 이름·코드는 `hub/app/FEATURES.md`, 화면 흐름은 `hub/app/STRUCTURE.md`, 제품은 `PRODUCT.md`. 서비스 지도: https://claude.ai/artifact/NBkDqLoixshhxKugCtuR8y. 마지막 갱신: 2026-12-21.
 
 ## 버전
 
