@@ -70,7 +70,7 @@
 | 사진·랜덤 화면 검사 | — | omni-moderation-latest(무료) | 공지 없음 | |
 | (비용 계산에만) 실시간 통화 | `OPENAI_REALTIME_MODEL` | gpt-realtime-2.1 | 공지 없음 | 2026-12-01 옛 gpt-realtime-2만 2027-06-01 종료(안 씀) |
 
-- 지금 쓰는 모델은 **모두 종료 공지가 없습니다**(2026-12-14 확인). Claude Haiku 5.5는 2027-10-07, Sonnet 5.5는 2027-09-28 전엔 끝나지 않습니다.
+- 지금 쓰는 모델은 **모두 종료 공지가 없습니다**(2026-12-21 확인). Claude Haiku 5.5는 2027-10-07, Sonnet 5.5는 2027-09-28 전엔 끝나지 않습니다.
 - **폰의 기기 목소리**: `@capacitor-community/text-to-speech`가 폰에 들어 있는 목소리로 읽습니다(모델 비용 없음).
 - **점검용(앱 밖)**: 가상 사용자 평가에 gpt-4.1-mini와 Claude(이 작업 공간의 에이전트)를 씁니다.
 
@@ -81,12 +81,14 @@
 | gpt-4o-mini (지금) | $0.15 / $0.60 | 비교 기준 |
 | **gpt-6-luna** (2026-09-22 출시) | $0.10 / $0.50 | OpenAI 공식 대체이고 지금보다 쌉니다. 교정 품질은 아직 시험하지 않았습니다. |
 | gpt-5.6-luna | $0.20 / $1.20 | gpt-4.1-nano의 대체 |
-| **gpt-6.1-terra** (2026-10-26 출시) | $1 / $5 (제3자 기준) | Sonnet 5.5($2/$10) 자리 후보 — 2026-11-01 "권함" → 11-02 "지켜봄"(대본 원가가 줄어 +265원, `hub/app/model-swap.md`). gpt-5.6-terra($2/$12)보다도 쌈 |
+| **gpt-6.1-terra** (2026-10-26 출시) | $1 / $5 (공식, 2026-12-20) | Sonnet 5.5($2/$10) 자리 후보 — 2026-11-01 "권함" → 11-02 "지켜봄"(대본 원가가 줄어 +265원, `hub/app/model-swap.md`). gpt-5.6-terra($2/$12)보다도 쌈 |
 | Gemini 3.8 Flash (2026-09-02) | $0.75 / $3.75 → 2027-01-01부터 $1.50 / $7.50 | 운영 길 없음(키 없음) — 시험 불가 |
 | Claude Haiku 5.5 | 한 턴 약 0.49원(지금 0.67원) | 10-21 시험에서 교정 큰 문제 영어 1·한국어 2(지금은 2·6). **10-22 실제 API·196명 14개 언어: 큰 문제 9/630(1.4%) vs 지금 52/630(8.3%)**, 대신 섞은 낱말 안 바꿈·응답 2.8배 느림(`hub/work/drafts/haiku-live-2026-10-22.md`). |
 | Gemini 2.5 Flash-Lite / 3.1 Flash-Lite | $0.10/$0.40 · $0.25/$1.50 | 품질은 시험하지 않았습니다(키 없음). 3.6·3.7 Flash는 2027-01-01부터 가격이 두 배가 됩니다. 2026-10-08 3.7·3.5 Flash 종료 → 3.8 Flash로 자동 연결(가격 확인 못 함). |
 | gpt-live-transcribe | 분당 $0.017 | 받아쓰기 대체 후보. 지금(whisper 분당 약 $0.006, mini-transcribe 약 $0.003)보다 비쌀 수 있어 비용 표와 같이 봐야 합니다. |
 | Voxtral Mini Transcribe 3 (Mistral, 2026-10-20) | 분당 $0.0035(일괄)·$0.004(Small)·$0.008(실시간) | 받아쓰기 후보. 50개 언어 — 14개 중 th는 일괄만, 실시간은 zh·th·vi 빠짐. 학습자 발음 품질은 시험 안 함. TTS(Mini TTS 3)는 100만 글자 $13, id·th 목록에 없음. |
+| Meta Muse Ember 1.1 (2026-12-08) | $0.07 / $0.35 (제3자 기준) | Haiku 5.5보다 30% 쌈, +287원 — 14개 언어 교정 품질 자료 없음, 운영 길·키 없음 |
+| Microsoft MAI-Transcribe 2.5 (2026-12-03) | 분당 약 $0.0017(시간당 $0.10) — 2026-12-31까지 할인 값(제3자 기준), 그 뒤 값 공개 안 됨 | 받아쓰기 후보. 65개 언어·낱말 시간 있음. 운영 길 없음, 학습자 발음 시험 안 함 |
 | Speechmatics Melia (2026-06-17, 미리보기) | 분당 약 $0.0022(시간당 $0.129부터) | 55개 언어·섞어 말하기, 일괄만(실시간 예정). 시험 안 함. |
 | gpt-realtime-2.1-mini | 글 $0.60 / $2.40, 오디오 $10 / $20 (1M 토큰) | 목소리 대체. `/v1/audio/speech`로는 안 되고 Realtime으로 — `server/realtimeSpeech.ts`로 만들고 비교함(6초 약 3.7원, 지금 1.8배, `hub/work/drafts/speech-models-2026-10-21.md`). |
 
@@ -115,6 +117,8 @@
 | Next.js | 웹·API 틀 | — | `next` |
 
 ## 3. 새 소식 (예약 작업이 위에 더함)
+
+- 2026-12-21 · 우리 모델 종료·가격 인상 없음, 새 후보 2(둘 다 지켜봄, 시험 없음): **Meta Muse Ember 1.1**(12-08, $0.07/$0.35 — Haiku 자리, 많아야 +287원, 운영 길 없음) · **Microsoft MAI-Transcribe 2.5**(12-03, 시간당 $0.10 — 12-31까지 할인 값이라 계산 전, 1월 값 확인할 것). 바로잡음: ElevenLabs가 11-17부터 Scribe v2도 시간당 $0.20(분당 $0.00333)로 내려 v3와 같은 값 — v3 후보의 +56원은 코드 단가($0.0036)가 옛 값이라 생긴 차이, 실제 0원. gpt-6.1-terra $1/$5·gpt-6-luna $0.10/$0.50는 이번에 공식 페이지로 확인. OpenAI 종료 목록 마지막 공지 12-01, Claude 11-23(둘 다 안 쓰는 모델). 후보 아님: Mistral 5 Nano $0.105/$0.30·Flash $0.21/$0.60(12-17 미리보기, 길 없음), Gemini Transcribe 1 분당 약 $0.0032(12-10, Scribe와 거의 같은 값), Gemini Helium $1.50/$7.50, GPT-Live-1.2 — [OpenAI 종료](https://developers.openai.com/api/docs/deprecations) · [OpenAI 가격](https://developers.openai.com/api/docs/pricing) · [Claude 종료](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [Claude 가격](https://platform.claude.com/docs/en/about-claude/pricing) · [ElevenLabs 11-17](https://elevenlabs.io/docs/changelog/2026/11/17) · [ElevenLabs 가격](https://elevenlabs.io/pricing/api) · [Muse Ember 1.1(제3자)](https://vercel.com/ai-gateway/models/meta/muse-ember-1.1) · [MAI-Transcribe 2.5](https://microsoft.ai/news/mai-transcribe-2-5/) · [12월 가격 변화(제3자)](https://aitokencost.dev/ai-api-price-changes/)
 
 - 2026-12-14 · 종료일·가격 바뀐 것 없음, 후보 3개 모두 지켜봄(시험 없음): 우리 모델 종료 공지 새로 없음 — OpenAI 11-18 이후 공지는 gpt-realtime-2·gpt-live-1(12-01, 2027-06-01 종료, 둘 다 안 씀), Claude는 11-23 Opus 4.5(2027-01-22, 안 씀), Haiku 5.5·Sonnet 5.5 Active. gpt-6.1-terra $1/$5·gpt-6-luna·Haiku 5.5 $0.10/$0.50 그대로(제3자). gpt-6.1-terra 후보에서 코드에 없는 지도 그리기 기능 이름을 빼고 다시 계산 +265원(500원 아래). 새 모델 GPT-6.2 Sol $2/$10·GPT-6.3 Astra $8/$40(12-11)·Mistral Small 4 $0.15/$0.60은 지금보다 비싸 후보 아님. 1절 표를 코드 기본값에 맞춰 다시 씀 — [OpenAI 종료](https://developers.openai.com/api/docs/deprecations) · [Claude 종료](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [12월 가격 지수(제3자)](https://kingy.ai/ai-price-index/2026-12/) · [GPT-6.1 Terra 가격(제3자)](https://www.getmaxim.ai/bifrost/llm-cost-calculator/model/gpt-6.1-terra)
 

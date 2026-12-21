@@ -7,14 +7,33 @@
 
 | 단계 | 후보 | 바꿀 곳 | 지금 → 후보 | 손익(한 사람 한 달, 가장 크게 바뀐 요금) | 품질 시험 | 종료 | 왜 |
 |---|---|---|---|---|---|---|---|
+| **지켜봄** | muse-ember-1.1 (meta) | chat·howToSay·roomFix·roomGame·translate·vocab·analysis·expression·notes·learnerAsk·roleplayContext·video·vision·roleplayPractice·scriptJudge·learnerRead·ask·callReplay·spotMake·roleplayHint | claude-haiku-5-5 → muse-ember-1.1 | 프리미엄 옛 조건 9,900원 한 사람 +287원 | — | — | 손익 차이 작음 — 2026-12-08 출시, Haiku 5.5보다 30% 쌈 — 14개 언어 교정 품질 자료 없음, 운영 서버에 Meta 길·키 없음 |
 | **지켜봄** | gpt-6.1-terra (openai) | chatVerify·scriptRecheck·spotJudge·fixedLesson·wordSenses·roleplayReview | claude-sonnet-5-5 → gpt-6.1-terra | 라이트 4,900원 많이 쓰는 사람 +265원 | 큰 문제 4.5% (지금 12.4%) · 2613ms (지금 2307ms) · 178줄 | — | 손익 차이 작음 — 2026-10-26 출시, Sonnet 5.5($2/$10)의 절반 값 — 지금 Sonnet이 맡은 기능(교정 확인·대본 다시 보기·틀린 곳 판정·통화 돌아보기) 대신. 통화 돌아보기 대비 gpt-5.6-terra($2/$12)보다도 쌈 |
-| **지켜봄** | scribe_v3 (elevenlabs) | turnTranscribe·secondTranscribe·videoTranscribe | scribe_v2 → scribe_v3 | 라이트 4,900원 많이 쓰는 사람 +56원 | — | — | 손익 차이 작음 — 2026-11-10 출시, Scribe v2와 같은 값(시간당 $0.20)에 낱말 오류 27% 적다고 발표(102개 언어) — 모델 이름만 바꾸면 됨. 학습자 발음은 시험 안 함(받아쓰기라 사람이 샘플을 들어 볼 것). 실시간 v3 Live는 $0.22 |
+| **지켜봄** | scribe_v3 (elevenlabs) | turnTranscribe·secondTranscribe·videoTranscribe | scribe_v2 → scribe_v3 | 라이트 4,900원 많이 쓰는 사람 +56원 | — | — | 손익 차이 작음 — 2026-11-10 출시, 낱말 오류 27% 적다고 발표(102개 언어) — 모델 이름만 바꾸면 됨. 2026-11-17부터 v2도 같은 값(시간당 $0.20)이라 실제 손익 차이는 0원 — 표의 차이는 코드의 v2 단가($0.0036/분)가 옛 값이라 생긴 것. 학습자 발음은 시험 안 함(사람이 샘플을 들어 볼 것) |
 | **지켜봄** | gpt-6-luna (openai) | chat·howToSay·roomFix·roomGame·translate·vocab·analysis·expression·notes·learnerAsk·roleplayContext·video·vision·roleplayPractice·scriptJudge·learnerRead·ask·callReplay·spotMake·roleplayHint | claude-haiku-5-5 → gpt-6-luna | 변화 없음 | 아직 | — | 손익 차이 작음 — Haiku 5.5와 같은 값($0.10/$0.50)의 OpenAI 작은 모델 — 이미 대비 모델·통화 튜터로 씀. 값이 같아 손익 차이가 생길 때만 시험 |
+| **지켜봄** | mai-transcribe-2.5 (microsoft) | turnTranscribe·secondTranscribe·videoTranscribe | scribe_v2 → mai-transcribe-2.5 | 계산 전 | — | — | 단가 확인 못 함 — 계산 전 — 2026-12-03 출시, 시간당 $0.10(Scribe의 절반)이지만 2026-12-31까지 할인 값(제3자 기준)이고 그 뒤 값은 공개 안 됨 — 1월 값이 나오면 계산. 65개 언어·낱말 시간 있음, 14개 언어 전부 되는지·학습자 발음은 확인 못 함, 서버에 길 없음 |
+
+## muse-ember-1.1 — 지켜봄
+
+- 가격: {"input":0.07,"output":0.35} · 근거 https://vercel.com/ai-gateway/models/meta/muse-ember-1.1 (제3자 기준, $0.07/$0.35) · 확인 2026-12-21
+- 계산: 2026-12-21 · 커밋 9a4c8925 · 바뀐 칸 318
+  - 대본 플랜 2,900원 많이 쓰는 사람: 1,226원 → 1,280원 (+54원)
+  - 라이트 4,900원 많이 쓰는 사람: 974원 → 1,028원 (+54원)
+  - 플러스 6,500원 많이 쓰는 사람: 2,308원 → 2,362원 (+54원)
+  - 프리미엄 옛 조건 9,900원 (월 80포인트) 많이 쓰는 사람: 5,198원 → 5,252원 (+54원)
+  - 프리미엄 12,900원 (하루 30분) 많이 쓰는 사람: 7,748원 → 7,802원 (+54원)
+  - 대본 플랜 2,900원 한 사람: 427원 → 617원 (+190원)
+  - 라이트 4,900원 한 사람: 840원 → 1,077원 (+237원)
+  - 플러스 6,500원 한 사람: 1,753원 → 2,005원 (+252원)
+  - 프리미엄 옛 조건 9,900원 한 사람: 4,180원 → 4,467원 (+287원)
+  - 프리미엄 12,900원 한 사람: 6,224원 → 6,511원 (+287원)
+  - 가입자 1,000명당(광고 중간·전환 2%): 507,572원 → 534,880원 (+27,308원)
+- 바꾸는 법: Vercel `MODEL_ROUTES`에 {"chat":"anthropic: muse-ember-1.1","howToSay":"anthropic: muse-ember-1.1","roomFix":"anthropic: muse-ember-1.1","roomGame":"anthropic: muse-ember-1.1","translate":"anthropic: muse-ember-1.1","vocab":"anthropic: muse-ember-1.1","analysis":"anthropic: muse-ember-1.1","expression":"anthropic: muse-ember-1.1","notes":"anthropic: muse-ember-1.1","learnerAsk":"anthropic: muse-ember-1.1","roleplayContext":"anthropic: muse-ember-1.1","video":"anthropic: muse-ember-1.1","vision":"anthropic: muse-ember-1.1","roleplayPractice":"anthropic: muse-ember-1.1","scriptJudge":"anthropic: muse-ember-1.1","learnerRead":"anthropic: muse-ember-1.1","ask":"anthropic: muse-ember-1.1","callReplay":"anthropic: muse-ember-1.1","spotMake":"anthropic: muse-ember-1.1","roleplayHint":"anthropic: muse-ember-1.1"} (먼저 운영 확인) → 좋으면 `src/lib/aiDefaults.ts` DEFAULT_ROUTES — 이 제공자는 `server/llm.ts`에 길부터 필요
 
 ## gpt-6.1-terra — 지켜봄
 
-- 가격: {"input":1,"output":5} · 근거 https://www.getmaxim.ai/bifrost/llm-cost-calculator/model/gpt-6.1-terra (제3자 기준, 2026-12-13 $1/$5) · https://aiweekly.co/alerts/openai-ships-gpt-61-terra-at-15-per-million-half-of-sol (제3자 기준) · 확인 2026-12-14
-- 계산: 2026-12-14 · 커밋 d68f09be · 바뀐 칸 179
+- 가격: {"input":1,"output":5} · 근거 https://developers.openai.com/api/docs/pricing (공식, 2026-12-20) $1/$5 · 확인 2026-12-21
+- 계산: 2026-12-21 · 커밋 9a4c8925 · 바뀐 칸 179
   - 대본 플랜 2,900원 많이 쓰는 사람: 1,226원 → 1,490원 (+264원)
   - 라이트 4,900원 많이 쓰는 사람: 974원 → 1,239원 (+265원)
   - 플러스 6,500원 많이 쓰는 사람: 2,308원 → 2,573원 (+265원)
@@ -31,8 +50,8 @@
 
 ## scribe_v3 — 지켜봄
 
-- 가격: {"perMinute":0.00333} · 근거 https://elevenlabs.io/pricing/api (공식, 2026-11-16) · https://letsdatascience.com/news/elevenlabs-launches-scribe-v3-and-v3-live-speech-to-text-mod-82ce234a · 확인 2026-11-23
-- 계산: 2026-12-14 · 커밋 d68f09be · 바뀐 칸 188
+- 가격: {"perMinute":0.00333} · 근거 https://elevenlabs.io/pricing/api (공식, 2026-12-20 — v2·v3 모두 시간당 $0.20) · https://elevenlabs.io/docs/changelog/2026/11/17 · 확인 2026-12-21
+- 계산: 2026-12-21 · 커밋 9a4c8925 · 바뀐 칸 188
   - 대본 플랜 2,900원 많이 쓰는 사람: 1,226원 → 1,240원 (+14원)
   - 라이트 4,900원 많이 쓰는 사람: 974원 → 1,030원 (+56원)
   - 플러스 6,500원 많이 쓰는 사람: 2,308원 → 2,364원 (+56원)
