@@ -12134,6 +12134,19 @@
       ],
       "head": "31b13814",
       "status": "open"
+    },
+    {
+      "id": "a261224-2-1",
+      "at": "2026-12-24 15:03",
+      "kind": "delete",
+      "from": "2",
+      "to": "user",
+      "what": "todayCards.ts nextTodayLine은 10c63934 뒤 테스트만 씀(화면에서 안 부름) — 지울까요? (12-10 물음 a261210-2-1이 데이터만 합칠 때 빠져 다시 올림)",
+      "why": "",
+      "files": [
+        "src/lib/curriculum/todayCards.ts#nextTodayLine"
+      ],
+      "status": "open"
     }
   ],
   "scopes": [
@@ -12771,6 +12784,6 @@
     }
   ],
   "seq": {
-    "261221-watch": 2
+    "261224-2": 1
   }
 }
