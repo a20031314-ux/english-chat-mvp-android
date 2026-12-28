@@ -11,12 +11,13 @@
 | **지켜봄** | gpt-6.1-terra (openai) | chatVerify·scriptRecheck·spotJudge·fixedLesson·wordSenses·roleplayReview | claude-sonnet-5-5 → gpt-6.1-terra | 라이트 4,900원 많이 쓰는 사람 +265원 | 큰 문제 4.5% (지금 12.4%) · 2613ms (지금 2307ms) · 178줄 | — | 손익 차이 작음 — 2026-10-26 출시, Sonnet 5.5($2/$10)의 절반 값 — 지금 Sonnet이 맡은 기능(교정 확인·대본 다시 보기·틀린 곳 판정·통화 돌아보기) 대신. 통화 돌아보기 대비 gpt-5.6-terra($2/$12)보다도 쌈 |
 | **지켜봄** | scribe_v3 (elevenlabs) | turnTranscribe·secondTranscribe·videoTranscribe | scribe_v2 → scribe_v3 | 라이트 4,900원 많이 쓰는 사람 +56원 | — | — | 손익 차이 작음 — 2026-11-10 출시, 낱말 오류 27% 적다고 발표(102개 언어) — 모델 이름만 바꾸면 됨. 2026-11-17부터 v2도 같은 값(시간당 $0.20)이라 실제 손익 차이는 0원 — 표의 차이는 코드의 v2 단가($0.0036/분)가 옛 값이라 생긴 것. 학습자 발음은 시험 안 함(사람이 샘플을 들어 볼 것) |
 | **지켜봄** | gpt-6-luna (openai) | chat·howToSay·roomFix·roomGame·translate·vocab·analysis·expression·notes·learnerAsk·roleplayContext·video·vision·roleplayPractice·scriptJudge·learnerRead·ask·callReplay·spotMake·roleplayHint | claude-haiku-5-5 → gpt-6-luna | 변화 없음 | 아직 | — | 손익 차이 작음 — Haiku 5.5와 같은 값($0.10/$0.50)의 OpenAI 작은 모델 — 이미 대비 모델·통화 튜터로 씀. 값이 같아 손익 차이가 생길 때만 시험 |
-| **지켜봄** | mai-transcribe-2.5 (microsoft) | turnTranscribe·secondTranscribe·videoTranscribe | scribe_v2 → mai-transcribe-2.5 | 계산 전 | — | — | 단가 확인 못 함 — 계산 전 — 2026-12-03 출시, 시간당 $0.10(Scribe의 절반)이지만 2026-12-31까지 할인 값(제3자 기준)이고 그 뒤 값은 공개 안 됨 — 1월 값이 나오면 계산. 65개 언어·낱말 시간 있음, 14개 언어 전부 되는지·학습자 발음은 확인 못 함, 서버에 길 없음 |
+| **지켜봄** | mai-transcribe-2.5 (microsoft) | turnTranscribe·secondTranscribe·videoTranscribe | scribe_v2 → mai-transcribe-2.5 | 계산 전 | — | — | 단가 확인 못 함 — 계산 전 — 2026-12-03 출시, 시간당 $0.10(Scribe의 절반)이지만 2026-12-31까지 할인 값(제3자 기준)이고 그 뒤 값은 아직 공개 안 됨(2026-12-28) — Azure 값표엔 MAI-Transcribe 2가 시간당 $0.54(Scribe의 2.7배)라 할인이 끝나면 더 비쌀 수도. 1월 값이 나오면 계산. 65개 언어·낱말 시간 있음, 14개 언어 전부 되는지·학습자 발음은 확인 못 함, 서버에 길 없음 |
+| **지켜봄** | claude-sonnet-5-6 (anthropic) | chatVerify·scriptRecheck·spotJudge·fixedLesson·wordSenses·roleplayReview | claude-sonnet-5-5 → claude-sonnet-5-6 | 변화 없음 | 아직 | — | 손익 차이 작음 — 2026-12 출시, Sonnet 5.5와 같은 값($2/$10) — Anthropic 길·키가 이미 있어 바로 시험할 수 있음. 값이 같아 손익 차이 0원, 같은 값에 확실히 나은지는 시험해야 앎. Sonnet 5.5는 2027-09-28 전엔 안 끝나 급하지 않음 |
 
 ## muse-ember-1.1 — 지켜봄
 
-- 가격: {"input":0.07,"output":0.35} · 근거 https://vercel.com/ai-gateway/models/meta/muse-ember-1.1 (제3자 기준, $0.07/$0.35) · 확인 2026-12-21
-- 계산: 2026-12-21 · 커밋 9a4c8925 · 바뀐 칸 318
+- 가격: {"input":0.07,"output":0.35} · 근거 https://vercel.com/ai-gateway/models/meta/muse-ember-1.1 (제3자 기준, $0.07/$0.35) · 확인 2026-12-28
+- 계산: 2026-12-28 · 커밋 8c96c0bb · 바뀐 칸 318
   - 대본 플랜 2,900원 많이 쓰는 사람: 1,226원 → 1,280원 (+54원)
   - 라이트 4,900원 많이 쓰는 사람: 974원 → 1,028원 (+54원)
   - 플러스 6,500원 많이 쓰는 사람: 2,308원 → 2,362원 (+54원)
@@ -32,8 +33,8 @@
 
 ## gpt-6.1-terra — 지켜봄
 
-- 가격: {"input":1,"output":5} · 근거 https://developers.openai.com/api/docs/pricing (공식, 2026-12-20) $1/$5 · 확인 2026-12-21
-- 계산: 2026-12-21 · 커밋 9a4c8925 · 바뀐 칸 179
+- 가격: {"input":1,"output":5} · 근거 https://developers.openai.com/api/docs/pricing (공식, 2026-12-28) $1/$5 · 확인 2026-12-28
+- 계산: 2026-12-28 · 커밋 8c96c0bb · 바뀐 칸 179
   - 대본 플랜 2,900원 많이 쓰는 사람: 1,226원 → 1,490원 (+264원)
   - 라이트 4,900원 많이 쓰는 사람: 974원 → 1,239원 (+265원)
   - 플러스 6,500원 많이 쓰는 사람: 2,308원 → 2,573원 (+265원)
@@ -50,8 +51,8 @@
 
 ## scribe_v3 — 지켜봄
 
-- 가격: {"perMinute":0.00333} · 근거 https://elevenlabs.io/pricing/api (공식, 2026-12-20 — v2·v3 모두 시간당 $0.20) · https://elevenlabs.io/docs/changelog/2026/11/17 · 확인 2026-12-21
-- 계산: 2026-12-21 · 커밋 9a4c8925 · 바뀐 칸 188
+- 가격: {"perMinute":0.00333} · 근거 https://elevenlabs.io/pricing/api (공식, 2026-12-20 — v2·v3 모두 시간당 $0.20) · https://elevenlabs.io/docs/changelog/2026/11/17 · 확인 2026-12-28
+- 계산: 2026-12-28 · 커밋 8c96c0bb · 바뀐 칸 188
   - 대본 플랜 2,900원 많이 쓰는 사람: 1,226원 → 1,240원 (+14원)
   - 라이트 4,900원 많이 쓰는 사람: 974원 → 1,030원 (+56원)
   - 플러스 6,500원 많이 쓰는 사람: 2,308원 → 2,364원 (+56원)

@@ -19,11 +19,11 @@
   "replaces": "claude-sonnet-5-5",
   "deadline": null,
   "why": "2026-10-26 출시, Sonnet 5.5($2/$10)의 절반 값 — 지금 Sonnet이 맡은 기능(교정 확인·대본 다시 보기·틀린 곳 판정·통화 돌아보기) 대신. 통화 돌아보기 대비 gpt-5.6-terra($2/$12)보다도 쌈",
-  "source": "https://developers.openai.com/api/docs/pricing (공식, 2026-12-20) $1/$5",
-  "checked": "2026-12-21",
+  "source": "https://developers.openai.com/api/docs/pricing (공식, 2026-12-28) $1/$5",
+  "checked": "2026-12-28",
   "cost": {
-   "at": "2026-12-21",
-   "commit": "9a4c8925",
+   "at": "2026-12-28",
+   "commit": "8c96c0bb",
    "changed": 179,
    "head": [
     {
@@ -149,11 +149,11 @@
   "replaces": "claude-haiku-5-5",
   "deadline": null,
   "why": "Haiku 5.5와 같은 값($0.10/$0.50)의 OpenAI 작은 모델 — 이미 대비 모델·통화 튜터로 씀. 값이 같아 손익 차이가 생길 때만 시험",
-  "source": "https://developers.openai.com/api/docs/pricing (공식, 2026-12-20) $0.10/$0.50",
-  "checked": "2026-12-21",
+  "source": "https://developers.openai.com/api/docs/pricing (공식, 2026-12-28) $0.10/$0.50",
+  "checked": "2026-12-28",
   "cost": {
-   "at": "2026-12-21",
-   "commit": "9a4c8925",
+   "at": "2026-12-28",
+   "commit": "8c96c0bb",
    "changed": 88,
    "head": [],
    "best": 0,
@@ -177,10 +177,10 @@
   "deadline": null,
   "why": "2026-11-10 출시, 낱말 오류 27% 적다고 발표(102개 언어) — 모델 이름만 바꾸면 됨. 2026-11-17부터 v2도 같은 값(시간당 $0.20)이라 실제 손익 차이는 0원 — 표의 차이는 코드의 v2 단가($0.0036/분)가 옛 값이라 생긴 것. 학습자 발음은 시험 안 함(사람이 샘플을 들어 볼 것)",
   "source": "https://elevenlabs.io/pricing/api (공식, 2026-12-20 — v2·v3 모두 시간당 $0.20) · https://elevenlabs.io/docs/changelog/2026/11/17",
-  "checked": "2026-12-21",
+  "checked": "2026-12-28",
   "cost": {
-   "at": "2026-12-21",
-   "commit": "9a4c8925",
+   "at": "2026-12-28",
+   "commit": "8c96c0bb",
    "changed": 188,
    "head": [
     {
@@ -289,10 +289,10 @@
   "deadline": null,
   "why": "2026-12-08 출시, Haiku 5.5보다 30% 쌈 — 14개 언어 교정 품질 자료 없음, 운영 서버에 Meta 길·키 없음",
   "source": "https://vercel.com/ai-gateway/models/meta/muse-ember-1.1 (제3자 기준, $0.07/$0.35)",
-  "checked": "2026-12-21",
+  "checked": "2026-12-28",
   "cost": {
-   "at": "2026-12-21",
-   "commit": "9a4c8925",
+   "at": "2026-12-28",
+   "commit": "8c96c0bb",
    "changed": 318,
    "head": [
     {
@@ -378,9 +378,40 @@
   },
   "replaces": "scribe_v2",
   "deadline": null,
-  "why": "2026-12-03 출시, 시간당 $0.10(Scribe의 절반)이지만 2026-12-31까지 할인 값(제3자 기준)이고 그 뒤 값은 공개 안 됨 — 1월 값이 나오면 계산. 65개 언어·낱말 시간 있음, 14개 언어 전부 되는지·학습자 발음은 확인 못 함, 서버에 길 없음",
-  "source": "https://microsoft.ai/news/mai-transcribe-2-5/ (공식) · https://www.beri.net/article/microsoft-mai-transcribe-2-5-speech-to-text-0-10-per-hour-promo-fleurs-4-5-wer-65-languages-azure-speech-foundry-vs-scribe-gemini-gpt-transcribe (할인 기한, 제3자)",
-  "checked": "2026-12-21",
+  "why": "2026-12-03 출시, 시간당 $0.10(Scribe의 절반)이지만 2026-12-31까지 할인 값(제3자 기준)이고 그 뒤 값은 아직 공개 안 됨(2026-12-28) — Azure 값표엔 MAI-Transcribe 2가 시간당 $0.54(Scribe의 2.7배)라 할인이 끝나면 더 비쌀 수도. 1월 값이 나오면 계산. 65개 언어·낱말 시간 있음, 14개 언어 전부 되는지·학습자 발음은 확인 못 함, 서버에 길 없음",
+  "source": "https://microsoft.ai/news/mai-transcribe-2-5/ (공식) · https://www.eesel.ai/blog/mai-transcribe-2-5-pricing (할인 기한·Azure $0.54 값표, 제3자, 2026-12-07)",
+  "checked": "2026-12-28",
   "cost": null
+ },
+ {
+  "id": "sonnet56-sonnet",
+  "model": "claude-sonnet-5-6",
+  "provider": "anthropic",
+  "kind": "text",
+  "tasks": [
+   "chatVerify",
+   "scriptRecheck",
+   "spotJudge",
+   "fixedLesson",
+   "wordSenses",
+   "roleplayReview"
+  ],
+  "price": {
+   "input": 2,
+   "output": 10
+  },
+  "replaces": "claude-sonnet-5-5",
+  "deadline": null,
+  "why": "2026-12 출시, Sonnet 5.5와 같은 값($2/$10) — Anthropic 길·키가 이미 있어 바로 시험할 수 있음. 값이 같아 손익 차이 0원, 같은 값에 확실히 나은지는 시험해야 앎. Sonnet 5.5는 2027-09-28 전엔 안 끝나 급하지 않음",
+  "source": "https://getdeploying.com/llms/claude-sonnet-5-6 (제3자 기준, $2/$10)",
+  "checked": "2026-12-28",
+  "cost": {
+   "at": "2026-12-28",
+   "commit": "8c96c0bb",
+   "changed": 19,
+   "head": [],
+   "best": 0,
+   "worst": 0
+  }
  }
 ]
