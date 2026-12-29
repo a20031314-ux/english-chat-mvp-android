@@ -7,8 +7,8 @@
 ## 원칙 (손으로 씀)
 
 - **무료·안드로이드만(웹은 카드 광고만).** 구독자·iOS는 광고 없음. "광고 없이 쓰기"가 구독 이유의 하나.
-- **카드(네이티브) 여섯 곳**(사용자 2026-12-29 시안 승인): 홈 맨 아래 · 퀴즈(수업 퀴즈 포함) 문제 아래 · 끝 화면 · 영상 목록 세 번째 뒤 · 읽기 목록(읽기가 생기면) · 기록 끝. 이 밖에는 늘리지 않는다 — 새 화면은 끝 화면이나 목록일 때만 후보.
-- **전면은 끝 화면을 닫을 때만, 하루 한 번**(`interstitialDailyMax`, 이 폰 날짜). 퀴즈 10문제 끝 · 넘겨 보기 끝 · 통화 끝 · 숙제 끝. 들어서자마자·풀다가 닫을 때·이어서 하기처럼 다음 학습으로 가는 버튼에는 없음.
+- **카드(네이티브)**(사용자 2026-12-29 시안 승인): 시험 유형 구조도 맨 아래 · 시험 한 판 끝 화면 · 홈 맨 아래 · 퀴즈(수업 퀴즈 포함) 문제 아래 · 끝 화면 · 영상 목록 세 번째 뒤 · 읽기 목록(읽기가 생기면) · 기록 끝. 이 밖에는 늘리지 않는다 — 새 화면은 끝 화면이나 목록일 때만 후보.
+- **전면은 끝 화면을 닫을 때만, 하루 한 번**(`interstitialDailyMax`, 이 폰 날짜). 시험 문제 한 판 끝 · 퀴즈 10문제 끝 · 넘겨 보기 끝 · 통화 끝 · 숙제 끝. 들어서자마자·풀다가 닫을 때·이어서 하기처럼 다음 학습으로 가는 버튼에는 없음.
 - **배너와 앱을 열 때 광고는 없다.** 설정과 단위는 Play의 옛 앱(2.80 이하)이 읽어서 서버에만 남아 있다 — 최소 지원 버전이 2.81 이상이면 지운다.
 - **AdMob 전면 규칙**([AdMob 도움말](https://support.google.com/admob/answer/6201362), 2026-11-01 확인): 콘텐츠 사이 논리적 쉼에만 · 앱 켤 때·끌 때 금지 · 행동마다 금지 · 과제 중·페이지가 열린 직후 갑자기 금지 · 미리 받아 두기.
 - **웹(`src/lib/webAds.ts`·`WebAdSlot`):** `NativeAdSlot`과 같은 자리에 AdSense 반응형 광고 하나, 무료만(`/api/ads/config` native.enabled). Vercel `NEXT_PUBLIC_ADSENSE_CLIENT`·`NEXT_PUBLIC_ADSENSE_SLOT_FEED`를 넣어야 켜짐(지금 꺼짐), `/ads.txt`는 서버가 만듦.
@@ -21,7 +21,7 @@
 
 ## 넣지 않는 곳 (손으로 씀)
 
-- **시험 탭과 시험 화면**(설문·녹음·결과), AI 통화 **도중**(사용자 2026-11-26 "그 광고자리는 빼줘"), AI 채팅(잠김 화면 포함), 1:1·단체방·말하는 방 안.
+- **시험 탭 첫 화면·시험 문제를 푸는 화면·실전 모의고사**(설문·녹음·결과), AI 통화 **도중**(사용자 2026-11-26 "그 광고자리는 빼줘"), AI 채팅(잠김 화면 포함), 1:1·단체방·말하는 방 안.
 - 읽는 시트와 창: 사전·표현 카드·문장분석·그날 세부·숙제 화면·통화 기록·사용법.
 - **소재 수업을 닫을 때 전면:** 어디서나 열려 원래 흐름으로 돌아가는 도중이라 — 끝 화면 카드만.
 - **첫 측정:** 설치 직후 온보딩.
@@ -52,7 +52,7 @@
 | `callEnd` | 끝까지 간 AI 통화(내가 한마디라도 함)의 끝 화면을 ✕·닫기로 닫을 때 — 끝 화면에 들어설 때·중단한 통화·포인트 없음·마이크 거부로 첫 차례에 끝난 통화·통화 정리·글자 숙제로 이어 갈 때는 없음(2026-11-09) | AI 통화 (어디서나 뜨는 층 CallHost `call` · `RoleplayScreen.tsx` |
 | `flipEnd` | 단어 넘겨 보기를 끝까지 넘기고 끝 화면을 ✕·바깥으로 닫을 때 — ▶ 퀴즈로 이어 갈 때·도중에 닫을 때는 없음 | 홈·기록 탭 `my` · `studyMap/BankFlip.tsx` |
 | `homeworkEnd` | 수업 통화 숙제(퀴즈·대화)의 남은 반쪽을 끝까지 하고 닫을 때(숙제를 다 끝낸 자리) — 한쪽만 했을 때·통화 끝 화면 안 장면은 없음(2026-11-09) | AI 통화 (어디서나 뜨는 층 CallHost `call` · `roleplay/CallReplay.tsx` ／ 홈·기록 탭 `my` · `studyMap/QuizPlayer.tsx` |
-| `quizEnd` | 퀴즈 10문제를 다 풀고 나온 끝 화면을 닫을 때 — 이어서 하기를 누르거나 문제를 풀다 닫으면 없음 | 홈·기록 탭 `my` · `notes/NotebookSection.tsx` |
+| `quizEnd` | 퀴즈 10문제를 다 풀고 나온 끝 화면을 닫을 때 — 이어서 하기를 누르거나 문제를 풀다 닫으면 없음 | 시험 탭 `exam` · `exam/ItemPractice.tsx` ／ 홈·기록 탭 `my` · `notes/NotebookSection.tsx` |
 | `roomLeave` | 공개 말하는 방에 몇 분(설정 `roomLeaveMinutes`) 넘게 있다 나올 때 — 커뮤니티 숨김 동안 화면이 없어 안 뜸 | Room 탭 `room` · `rooms/RoomsScreen.tsx` |
 
 전면 광고는 모두 합쳐 하루 1번(설정 `interstitialDailyMax`)까지, 서로 3분(설정 `interstitialMinGapSeconds`) 안에 다시 뜨지 않고, 미리 받아 둔 광고가 있을 때만 뜬다.
@@ -61,6 +61,7 @@
 
 | 화면(피드) | 자리 | 설명 | 영역 · 파일 |
 |---|---|---|---|
+| `exam-types` | `exam-types-end` | 유형 구조도 맨 아래 네이티브 하나. | 시험 탭 `exam` · `exam/TypeMap.tsx` |
 | `home` | `home-end` | 홈 맨 아래 네이티브 하나. | 홈·기록 탭 `my` · `notes/NotebookSection.tsx` |
 | `log` | `log-end-${view}` | 기록 끝(배운 것·단어 사전 어느 쪽이든) 네이티브 하나. | 홈·기록 탭 `my` · `notes/NotebookSection.tsx` |
 | `people-tab` | `board-after-3` | 세 번째 글 뒤에 네이티브 광고 하나(무료·안드로이드만, lib/ads.ts). 글을 열면 시트가 덮어 멈춘다. | 사람 탭 `people` · `rooms/BoardView.tsx` |
@@ -69,6 +70,7 @@
 | `quiz-inline` | `${adKey}-${adRound}` | 퀴즈 문제 아래 빈 공간에 네이티브 하나 — 입력칸·버튼과 한 줄 넘게 띄우고, 키보드가 올라오면 숨김, 문제가 바뀔 때 60초 넘었으면 새 광고. | 홈·기록 탭 `my` · `studyMap/InlineQuiz.tsx` |
 | `quiz-inline` | `lesson-${itemId}-${adRound}` | 수업 퀴즈 아래 빈 공간에 네이티브 하나(사용자 2026-11-01 ‘수업 퀴즈 단계에도’) — 버튼과 띄우고, 키보드가 올라오면 숨김, 문제가 바뀔 때 60초 넘었으면 새 광고. | 홈·기록 탭 `my` · `studyMap/FrameLesson.tsx` |
 | `results` | `call-end` | — | AI 통화 (어디서나 뜨는 층 CallHost `call` · `RoleplayScreen.tsx` |
+| `results` | `exam-end` | 시험 문제를 한 판 푼 끝 화면, 버튼 아래 네이티브 하나. | 시험 탭 `exam` · `exam/ItemPractice.tsx` |
 | `results` | `flip-end` | — | 홈·기록 탭 `my` · `studyMap/BankFlip.tsx` |
 | `results` | `lesson-end-${itemId}` | 끝 화면 점수 아래 네이티브 하나(닫을 때 전면 없음 — 수업은 다른 흐름으로 돌아가는 도중) — 버튼과 한 줄 넘게 띄움. | 홈·기록 탭 `my` · `studyMap/FrameLesson.tsx` |
 | `results` | `letters-end` | 글자 퀴즈 끝 화면 아래 네이티브 하나(버튼과 한 줄 넘게 띄움). | 홈·기록 탭 `my` · `studyMap/ScriptPractice.tsx` |
@@ -82,7 +84,7 @@
 | `talk-list` | `talk-between-lists` | — | 회화 탭 `talk` · `rooms/MessagesTab.tsx` |
 | `video-library` | `video-library-after-3` | 세 번째 영상 뒤에 네이티브 광고 하나(무료·안드로이드만, lib/ads.ts). | 영상 학습 탭 `video` · `videoLearning/CatalogLibrary.tsx` |
 
-피드 8개, 자리 20개. 플러그인 한도: 한 피드에 광고 3개, 동시에 피드 2개 — 그래서 보이는 탭·맨 위 층에서만 붙이고 키보드가 올라오면 뗀다(`NativeAdSlot` `active`·층).
+피드 9개, 자리 22개. 플러그인 한도: 한 피드에 광고 3개, 동시에 피드 2개 — 그래서 보이는 탭·맨 위 층에서만 붙이고 키보드가 올라오면 뗀다(`NativeAdSlot` `active`·층).
 
 ### 배너 · 앱을 열 때 · 보상형
 

@@ -12,7 +12,7 @@ export type FixedLine = {
   naturalNote?: string;
 };
 
-export const KEPT_LINES = 5;
+export const KEPT_LINES = 50;
 export const fixedLinesKey = (language: string) => `fixedLines.v1.${language}`;
 
 function isLine(value: unknown): value is FixedLine {

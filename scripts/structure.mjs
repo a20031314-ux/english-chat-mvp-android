@@ -209,7 +209,7 @@ function koLabel(key) {
 function bottomTabRow(text) {
   const talk = text.match(/const talkLabel = .*?ui\.(\w+)(?=[^.]*$)/m)?.[1];
   const block = source.get(path.join(SRC, "lib", "features.ts"))?.match(/export function bottomTabs[\s\S]*?\n\}/)?.[0] ?? "";
-  return [...block.matchAll(/"(\w+)"(?=(?:,|\]))/g)].map((m) => ({ id: m[1], label: koLabel(text.match(new RegExp(`\\b${m[1]}: ui\\.(\\w+)`))?.[1] ?? (m[1] === "talk" && talk ? talk : m[1])) }));
+  return [...block.matchAll(/"(\w+)"(?=,|\]| :)/g)].map((m) => ({ id: m[1], label: koLabel(text.match(new RegExp(`\\b${m[1]}: ui\\.(\\w+)`))?.[1] ?? (m[1] === "talk" && talk ? talk : m[1])) }));
 }
 
 // ---- 글로 ----
@@ -227,7 +227,7 @@ lines.push("## 자동: 하단 탭 (`src/lib/features.ts` bottomTabs)", "");
 const tabs = bottomTabRow(source.get(path.join(SRC, "components", "AppHome.tsx")) || "");
 const fmtTabs = (list) => list.map((t) => `${t.label}\`${t.id}\``).join(" · ");
 const social = new Set(["people", "rooms"]);
-lines.push(`- 지금(커뮤니티 숨김 \`lib/community.ts\`): ${fmtTabs(tabs.filter((t) => !social.has(t.id)))} — 시험은 영어를 배울 때만(\`lib/exams.ts\` hasExams)`);
+lines.push(`- 지금(커뮤니티 숨김 \`lib/community.ts\`): 시험이 없는 언어 ${fmtTabs(tabs.filter((t) => !social.has(t.id) && t.id !== "exam"))} — 영어(\`lib/exams.ts\` hasExams) ${fmtTabs([{ id: "exam" }, { id: "talk" }, { id: "video" }].map((t) => tabs.find((x) => x.id === t.id) ?? t))}`);
 lines.push(`- 커뮤니티를 열면 더해짐: ${fmtTabs(tabs.filter((t) => social.has(t.id)))}`);
 lines.push("");
 

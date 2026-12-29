@@ -2,8 +2,8 @@
   "_comment": "iOS 권한 안내 문구(InfoPlist.strings). 14개 UI 언어. 고친 뒤 `node scripts/ios-permission-strings.mjs`로 ios/App/App/<언어>.lproj에 다시 씀.",
   "ko": {
     "NSMicrophoneUsageDescription": "말하기 연습 통화에서 내 말을 받아쓰고 고쳐 주려면 마이크가 필요해요.",
-    "NSCameraUsageDescription": "프로필 사진이나 의견 보내기에 사진을 찍으려면 카메라가 필요해요.",
-    "NSPhotoLibraryUsageDescription": "프로필 사진이나 의견 보내기에 넣을 사진을 고르려면 사진 접근이 필요해요."
+    "NSCameraUsageDescription": "프로필 사진이나 제보에 넣을 사진을 찍으려면 카메라가 필요해요.",
+    "NSPhotoLibraryUsageDescription": "프로필 사진이나 제보에 넣을 사진을 고르려면 사진 접근이 필요해요."
   },
   "en": {
     "NSMicrophoneUsageDescription": "The microphone lets the app transcribe and correct what you say in speaking-practice calls.",

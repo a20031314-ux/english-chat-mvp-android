@@ -61,10 +61,10 @@ test("탭 → 기능: 채팅·My는 숨길 수 없다", () => {
 test("하단 탭: 홈·시험·회화·영상·기록, 사람·Room은 커뮤니티가 열렸을 때만, 시험은 시험이 있는 언어만", async () => {
   const { bottomTabs } = await import("./features.ts");
   const social = { social: true, exam: true };
-  assert.deepEqual(bottomTabs([], { social: false, exam: true }), ["map", "exam", "talk", "video", "log"]);
+  assert.deepEqual(bottomTabs([], { social: false, exam: true }), ["exam", "talk", "video"]);
   assert.deepEqual(bottomTabs([], { social: false, exam: false }), ["map", "talk", "video", "log"]);
-  assert.deepEqual(bottomTabs(["video"], { social: false, exam: true }), ["map", "exam", "talk", "log"]);
-  assert.deepEqual(bottomTabs([], social), ["map", "exam", "talk", "people", "rooms", "video", "log"]);
-  assert.deepEqual(bottomTabs(presetOff("solo"), social), ["map", "exam", "talk", "log"]);
-  assert.deepEqual(bottomTabs(presetOff("people"), social), ["map", "exam", "talk", "people", "rooms", "log"]);
+  assert.deepEqual(bottomTabs(["video"], { social: false, exam: true }), ["exam", "talk"]);
+  assert.deepEqual(bottomTabs([], social), ["exam", "talk", "people", "rooms", "video"]);
+  assert.deepEqual(bottomTabs(presetOff("solo"), social), ["exam", "talk"]);
+  assert.deepEqual(bottomTabs(presetOff("people"), social), ["exam", "talk", "people", "rooms"]);
 });

@@ -5,6 +5,7 @@ import { SentenceFix } from "@/components/SentenceFix";
 import { AiTutorRows } from "@/components/AiTutorRow";
 import { callTutor } from "@/components/AiTutorProfile";
 import { CallRow } from "@/components/CallList";
+import { TutorDemo } from "@/components/TutorDemo";
 import { TabTitle } from "@/components/TabIcons";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { TutorGender } from "@/lib/chatPartner";
@@ -40,6 +41,7 @@ export function SoloTalkTab({
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
         <div className="mx-auto flex max-w-2xl flex-col gap-6">
           <AiTutorRows ui={ui} targetLanguage={targetLanguage} canCall={canCall} onChat={onChat} onCall={(gender) => callTutor(targetLanguage, gender)} />
+          {canCall && targetLanguage === "en" && !calls.length ? <TutorDemo ui={ui} /> : null}
           <SentenceFix ui={ui} locale={locale} targetLanguage={targetLanguage} />
           {canCall && calls.length ? (
             <section data-past-calls className="flex flex-col gap-2">
