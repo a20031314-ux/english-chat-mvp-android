@@ -234,7 +234,7 @@ const social = tabList("socialTabItems");
 const ai = tabList("aiTabItems");
 const fmtTabs = (tabs) => tabs.map((t) => `${t.label}\`${t.id}\`${t.optional ? "*" : ""}`).join(" · ");
 if (social) lines.push(`- 사람 기능 켜짐: ${fmtTabs(social)}`);
-if (ai) lines.push(`- 사람 기능 꺼짐(iOS 1차, \`socialFeaturesEnabled()\`): ${fmtTabs(ai)}`);
+if (ai) lines.push(`- 사람 기능 꺼짐(커뮤니티 숨김 \`lib/community.ts\`·iOS 1차, \`socialFeaturesEnabled()\`): ${fmtTabs(ai)}`);
 if (ai?.some((t) => t.optional)) lines.push("- \\* 그 학습 언어에 통화 대본이 있을 때만(`hasRoleplay`)");
 lines.push("");
 

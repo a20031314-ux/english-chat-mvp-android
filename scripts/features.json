@@ -8,7 +8,7 @@
 
     { "id": "feedback", "area": "feedback", "name": "의견 보내기", "copy": "feedbackOpen", "does": "상단 💬 — 글·사진, 반영되면 소식 시트와 포인트", "code": ["src/components/FeedbackButton.tsx", "src/components/FeedbackFixedSheet.tsx"], "status": "live" },
 
-    { "id": "tutor-row", "area": "talk", "name": "AI 튜터 줄", "copy": null, "does": "대화 탭 맨 위 — 고른·팔로우한 튜터마다 한 줄, 마지막 말, 📞 통화 문 하나, 숙제 줄·점", "code": ["src/components/AiTutorRow.tsx", "src/lib/tutorFollows.ts"], "status": "live" },
+    { "id": "tutor-row", "area": "talk", "name": "AI 튜터 줄", "copy": null, "does": "대화 탭과 같이 숨김(`lib/community.ts`) — 대화 탭 맨 위 — 고른·팔로우한 튜터마다 한 줄, 마지막 말, 📞 통화 문 하나, 숙제 줄·점", "code": ["src/components/AiTutorRow.tsx", "src/lib/tutorFollows.ts"], "status": "live" },
 
     { "id": "tutor-profile", "area": "people", "name": "튜터 프로필", "copy": null, "does": "사람 프로필과 같은 틀 — 소개 · 📞 통화 문 하나 · 숙제 · 마지막 메모(누르면 그 통화 돌아보기) · 팔로우·메시지·통화 기록", "code": ["src/components/AiTutorProfile.tsx", "src/lib/roleplay/tutorDesk.ts"], "status": "live" },
 
@@ -21,16 +21,16 @@
     { "id": "homework", "area": "call", "name": "숙제", "copy": "homeworkTag", "does": "코치가 하나라도 고친 통화 끝 — [퀴즈 | 대화](퀴즈는 고친 말·장면 조각), 숙제 줄은 튜터 줄·Logbank 오늘 카드", "code": ["src/lib/roleplay/homeworkQuiz.ts"], "status": "live" },
     { "id": "call-list", "area": "call", "name": "통화 기록", "copy": "callRecordsTitle", "does": "튜터 프로필 — 한 목록, 이어서 하기·돌아보기(이 폰)", "code": ["src/components/CallList.tsx", "src/lib/roleplay/callStore.ts"], "status": "live" },
 
-    { "id": "dm", "area": "talk", "name": "1:1 메시지", "copy": "homeTabMessages", "does": "요청 → 열림, 📞 둘만의 비공개 방", "code": ["src/components/rooms/RoomDm.tsx"], "status": "live" },
-    { "id": "groups", "area": "talk", "name": "단체방", "copy": null, "does": "단체 대화 · 팀 워크스페이스 · 📞 단체방 통화", "code": ["src/components/rooms/RoomGroups.tsx", "src/components/rooms/TeamSpace.tsx"], "status": "live" },
+    { "id": "dm", "area": "talk", "name": "1:1 메시지", "copy": "homeTabMessages", "does": "숨김(`lib/community.ts`) — 요청 → 열림, 📞 둘만의 비공개 방", "code": ["src/components/rooms/RoomDm.tsx"], "status": "live" },
+    { "id": "groups", "area": "talk", "name": "단체방", "copy": null, "does": "숨김(`lib/community.ts`) — 단체 대화 · 팀 워크스페이스 · 📞 단체방 통화", "code": ["src/components/rooms/RoomGroups.tsx", "src/components/rooms/TeamSpace.tsx"], "status": "live" },
 
-    { "id": "people", "area": "people", "name": "사람", "copy": "homeTabPeople", "does": "맨 위 AI 튜터 둘 + 사람 카드·프로필(팔로우·메시지·메이트·차단·신고)", "code": ["src/components/rooms/PeopleTab.tsx", "src/components/rooms/RoomPeople.tsx"], "status": "live" },
-    { "id": "board", "area": "people", "name": "게시판", "copy": null, "does": "학습 언어별, 주제 칩 자유·질문·메이트·단체방", "code": ["src/components/rooms/BoardView.tsx"], "status": "live" },
+    { "id": "people", "area": "people", "name": "사람", "copy": "homeTabPeople", "does": "숨김(`lib/community.ts`) — 맨 위 AI 튜터 둘 + 사람 카드·프로필(팔로우·메시지·메이트·차단·신고)", "code": ["src/components/rooms/PeopleTab.tsx", "src/components/rooms/RoomPeople.tsx"], "status": "live" },
+    { "id": "board", "area": "people", "name": "게시판", "copy": null, "does": "숨김(`lib/community.ts`) — 학습 언어별, 주제 칩 자유·질문·메이트·단체방", "code": ["src/components/rooms/BoardView.tsx"], "status": "live" },
 
-    { "id": "invite", "area": "invite", "name": "친구 초대", "copy": null, "does": "➕ → 초대 보상 카드 + 공유", "code": ["src/components/invite/InviteButton.tsx", "src/components/invite/InviteRewards.tsx"], "status": "live" },
+    { "id": "invite", "area": "invite", "name": "친구 초대", "copy": null, "does": "초대 버튼은 숨김(`lib/community.ts`), 이미 받은 링크 환영 시트와 보상·소식은 이어 감 — ➕ → 초대 보상 카드 + 공유", "code": ["src/components/invite/InviteButton.tsx", "src/components/invite/InviteRewards.tsx"], "status": "live" },
 
-    { "id": "rooms", "area": "room", "name": "Room", "copy": "homeTabRooms", "does": "로비 열린 방 → 방(자리 8칸·듣는 줄·자막·댓글), 👥 단체방으로", "code": ["src/components/rooms/RoomsScreen.tsx", "src/components/rooms/RoomView.tsx"], "status": "live" },
-    { "id": "room-game", "area": "room", "name": "방 게임", "copy": null, "does": "🎭 방장이 라이어 게임·마피아", "code": ["src/components/rooms/RoomGame.tsx"], "status": "live" },
+    { "id": "rooms", "area": "room", "name": "Room", "copy": "homeTabRooms", "does": "숨김(`lib/community.ts`) — 로비 열린 방 → 방(자리 8칸·듣는 줄·자막·댓글), 👥 단체방으로", "code": ["src/components/rooms/RoomsScreen.tsx", "src/components/rooms/RoomView.tsx"], "status": "live" },
+    { "id": "room-game", "area": "room", "name": "방 게임", "copy": null, "does": "숨김(`lib/community.ts`) — 🎭 방장이 라이어 게임·마피아", "code": ["src/components/rooms/RoomGame.tsx"], "status": "live" },
 
     { "id": "video", "area": "video", "name": "영상 학습", "copy": "homeTabVideo", "does": "이달의 영상·링크 넣기·학습 언어 자막·문장 바 → 문장분석", "code": ["src/components/videoLearning/VideoLearningTab.tsx"], "status": "live" },
 
@@ -60,9 +60,9 @@
     { "id": "update-notice", "area": "shell", "name": "업데이트 알림", "copy": null, "does": "새 빌드가 있으면 배너, 최소 지원 버전 밑이면 막는 화면 · 시험 앱 껍데기는 새 배포 줄", "code": ["src/components/UpdateNotice.tsx", "src/components/ShellUpdate.tsx"], "status": "live" },
     { "id": "ai-consent", "area": "shell", "name": "AI 데이터 동의", "copy": null, "does": "iOS 처음 열 때 한 번 — 무엇을 누구에게 보내는지·동의(이 기기)", "code": ["src/components/AiConsentGate.tsx"], "status": "live" },
 
-    { "id": "icons", "area": "people", "name": "아이콘·짤", "copy": null, "does": "1:1·단체방·게시판 🙂 — 마켓(받기·신고)·편집기", "code": ["src/components/rooms/IconPacks.tsx", "src/components/rooms/IconEditor.tsx"], "status": "live" },
+    { "id": "icons", "area": "people", "name": "아이콘·짤", "copy": null, "does": "숨김(`lib/community.ts`) — 1:1·단체방·게시판 🙂 — 마켓(받기·신고)·편집기", "code": ["src/components/rooms/IconPacks.tsx", "src/components/rooms/IconEditor.tsx"], "status": "live" },
 
-    { "id": "random", "area": "random", "name": "랜덤 연결", "copy": null, "does": "창구 Spin(웹만, 서버 스위치 꺼짐) — 성인인증·랜덤 채팅·영상", "code": ["src/components/rooms/RandomScreen.tsx"], "status": "live" },
+    { "id": "random", "area": "random", "name": "랜덤 연결", "copy": null, "does": "숨김(`lib/community.ts`) — 창구 Spin(웹만, 서버 스위치 꺼짐) — 성인인증·랜덤 채팅·영상", "code": ["src/components/rooms/RandomScreen.tsx"], "status": "live" },
 
     { "id": "insight", "area": "sheet", "name": "표현 시트", "copy": null, "does": "표현을 누르면 — 뜻·이 문장에서·쓰임", "code": ["src/components/ExpressionInsightSheet.tsx", "src/components/ExpressionInsightProvider.tsx"], "status": "live" },
 

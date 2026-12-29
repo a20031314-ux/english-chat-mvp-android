@@ -28,18 +28,18 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| AI 튜터 줄 | 대화 탭 맨 위 — 고른·팔로우한 튜터마다 한 줄, 마지막 말, 📞 통화 문 하나, 숙제 줄·점 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/AiTutorRow.tsx` · `lib/tutorFollows.ts` |  |
-| 1:1 메시지 `homeTabMessages` (화면: 메시지) | 요청 → 열림, 📞 둘만의 비공개 방 | 1 메인 · 4 사람 | `components/rooms/RoomDm.tsx` |  |
-| 단체방 | 단체 대화 · 팀 워크스페이스 · 📞 단체방 통화 | 1 메인 · 4 사람 | `components/rooms/RoomGroups.tsx` · `components/rooms/TeamSpace.tsx` |  |
+| AI 튜터 줄 | 대화 탭과 같이 숨김(`lib/community.ts`) — 대화 탭 맨 위 — 고른·팔로우한 튜터마다 한 줄, 마지막 말, 📞 통화 문 하나, 숙제 줄·점 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/AiTutorRow.tsx` · `lib/tutorFollows.ts` |  |
+| 1:1 메시지 `homeTabMessages` (화면: 메시지) | 숨김(`lib/community.ts`) — 요청 → 열림, 📞 둘만의 비공개 방 | 1 메인 · 4 사람 | `components/rooms/RoomDm.tsx` |  |
+| 단체방 | 숨김(`lib/community.ts`) — 단체 대화 · 팀 워크스페이스 · 📞 단체방 통화 | 1 메인 · 4 사람 | `components/rooms/RoomGroups.tsx` · `components/rooms/TeamSpace.tsx` |  |
 
 ### 사람 탭 — 프로필 목록·게시판·사진
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
 | 튜터 프로필 | 사람 프로필과 같은 틀 — 소개 · 📞 통화 문 하나 · 숙제 · 마지막 메모(누르면 그 통화 돌아보기) · 팔로우·메시지·통화 기록 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/AiTutorProfile.tsx` · `lib/roleplay/tutorDesk.ts` |  |
-| 사람 `homeTabPeople` | 맨 위 AI 튜터 둘 + 사람 카드·프로필(팔로우·메시지·메이트·차단·신고) | 1 메인 · 2 My · 4 사람 | `components/rooms/PeopleTab.tsx` · `components/rooms/RoomPeople.tsx` |  |
-| 게시판 | 학습 언어별, 주제 칩 자유·질문·메이트·단체방 | 4 사람 | `components/rooms/BoardView.tsx` |  |
-| 아이콘·짤 | 1:1·단체방·게시판 🙂 — 마켓(받기·신고)·편집기 | 4 사람 | `components/rooms/IconPacks.tsx` · `components/rooms/IconEditor.tsx` |  |
+| 사람 `homeTabPeople` | 숨김(`lib/community.ts`) — 맨 위 AI 튜터 둘 + 사람 카드·프로필(팔로우·메시지·메이트·차단·신고) | 1 메인 · 2 My · 4 사람 | `components/rooms/PeopleTab.tsx` · `components/rooms/RoomPeople.tsx` |  |
+| 게시판 | 숨김(`lib/community.ts`) — 학습 언어별, 주제 칩 자유·질문·메이트·단체방 | 4 사람 | `components/rooms/BoardView.tsx` |  |
+| 아이콘·짤 | 숨김(`lib/community.ts`) — 1:1·단체방·게시판 🙂 — 마켓(받기·신고)·편집기 | 4 사람 | `components/rooms/IconPacks.tsx` · `components/rooms/IconEditor.tsx` |  |
 
 ### AI 채팅 (대화 → AI 튜터 줄)
 
@@ -62,14 +62,14 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 친구 초대 | ➕ → 초대 보상 카드 + 공유 | 4 사람 | `components/invite/InviteButton.tsx` · `components/invite/InviteRewards.tsx` |  |
+| 친구 초대 | 초대 버튼은 숨김(`lib/community.ts`), 이미 받은 링크 환영 시트와 보상·소식은 이어 감 — ➕ → 초대 보상 카드 + 공유 | 4 사람 | `components/invite/InviteButton.tsx` · `components/invite/InviteRewards.tsx` |  |
 
 ### Room 탭 — 말하는 방
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| Room `homeTabRooms` | 로비 열린 방 → 방(자리 8칸·듣는 줄·자막·댓글), 👥 단체방으로 | 1 메인 · 4 사람 | `components/rooms/RoomsScreen.tsx` · `components/rooms/RoomView.tsx` |  |
-| 방 게임 | 🎭 방장이 라이어 게임·마피아 | 4 사람 | `components/rooms/RoomGame.tsx` |  |
+| Room `homeTabRooms` | 숨김(`lib/community.ts`) — 로비 열린 방 → 방(자리 8칸·듣는 줄·자막·댓글), 👥 단체방으로 | 1 메인 · 4 사람 | `components/rooms/RoomsScreen.tsx` · `components/rooms/RoomView.tsx` |  |
+| 방 게임 | 숨김(`lib/community.ts`) — 🎭 방장이 라이어 게임·마피아 | 4 사람 | `components/rooms/RoomGame.tsx` |  |
 
 ### 영상 학습 탭
 
@@ -121,7 +121,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 랜덤 연결 | 창구 Spin(웹만, 서버 스위치 꺼짐) — 성인인증·랜덤 채팅·영상 | 4 사람 | `components/rooms/RandomScreen.tsx` |  |
+| 랜덤 연결 | 숨김(`lib/community.ts`) — 창구 Spin(웹만, 서버 스위치 꺼짐) — 성인인증·랜덤 채팅·영상 | 4 사람 | `components/rooms/RandomScreen.tsx` |  |
 
 ## 옛 앱 전용 서버 (4) — 새 앱 화면엔 없음
 

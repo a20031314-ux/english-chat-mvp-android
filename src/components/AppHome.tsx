@@ -40,7 +40,7 @@ import { useInbox } from "@/components/rooms/RoomDm";
 import { useGroups } from "@/components/rooms/RoomGroups";
 import { readCachedAccount, subscribeSession } from "@/lib/account/session";
 import { readMiniRoom, subscribeMiniRoom } from "@/lib/rooms/miniRoom";
-import { isIosApp, socialFeaturesEnabled } from "@/lib/platform";
+import { inviteRewardsActive, isIosApp, socialFeaturesEnabled } from "@/lib/platform";
 import { bottomTabs, featureOfTab, isFeatureOn, readFeatures, readFeaturesOnServer, subscribeFeatures, type FeatureId } from "@/lib/features";
 import { LearningLanguageProvider, useLearningLanguage } from "@/contexts/LearningLanguageContext";
 import { useUiCopy } from "@/hooks/useUiCopy";
@@ -73,7 +73,7 @@ const NO_APP_OPEN_TABS: AppTab[] = ["roleplay", "rooms"];
  * 하단 탭(2026-10-20, `hub/work/drafts/one-list-tabs.md`): 대화 · 영상 · 사람 · 룸 · My. 묶음 스위치는 없다.
  * "대화"(talk)는 목록: 맨 위 AI 튜터(줄 → 채팅, 📞 → 통화), 그 아래 단체방·1:1(예전 메시지 탭).
  * 채팅·통화는 대화 안에서 열리는 화면이라 하단에서는 대화가 켜져 보이고, 위에 "‹ 대화"가 생긴다.
- * 사람 기능이 꺼지면(iOS 1차, socialFeaturesEnabled) 채팅 · 통화 · 영상 · My — 목록 없이 지금과 같다.
+ * 사람 기능이 꺼지면(커뮤니티 숨김 lib/community.ts · iOS 1차, socialFeaturesEnabled) 채팅 · 통화 · 영상 · My — 목록 없이 지금과 같다.
  */
 const PEOPLE_TABS: AppTab[] = ["people", "rooms", "messages", "talk", "random"];
 /** 대화 탭 안에서 열리는 화면들: 하단에서는 "대화"가 켜져 보인다. */
@@ -138,11 +138,12 @@ function AppHomeInner({
   // ?screen=roleplay on a language that has none — and correcting that in an
   // effect would render the empty tab once before replacing it.
   // 예전 메시지 탭은 대화 목록이 됐다(링크·초대·새로워진 점이 아직 "messages"로 연다).
-  // 말하는 방: 하단 탭(2.68부터 모두에게). iOS 1차 출시엔 방·메시지를 통째로 끈다
+  // 말하는 방: 하단 탭. 커뮤니티를 숨긴 동안(`lib/community.ts`)과 iOS 1차엔 방·메시지를 통째로 끈다
   // (`lib/platform.ts`) — 그때는 탭도 ?screen=rooms도 채팅으로.
   const socialOn = useSyncExternalStore(noSubscribe, socialFeaturesEnabled, () => false);
   // 하단을 대화·사람·Room 모양으로 둘지: 플랫폼에 사람 기능이 있고, 사용자가 사람을 숨기지 않았을 때.
   // 사람을 숨기면 iOS 1차처럼 채팅 · 통화 · 영상 · My(숨긴 것 빼고).
+  const inviteOn = useSyncExternalStore(noSubscribe, inviteRewardsActive, () => false);
   const socialLayout = socialOn && (Boolean(door) || featureOn("people"));
   const tabHidden = (value: AppTab): boolean => {
     if (value === "roleplay" && !roleplayAvailable) return true;
@@ -269,7 +270,9 @@ function AppHomeInner({
   // 숨긴 기능으로 가려 하면(지도의 "영상에서 보기" 등) 탭을 바꾸지 않고 사용법의 그 장을 연다 — 거기서 다시 켤 수 있다.
   const offList = door ? "" : features.off.join(",");
   const openTab = useCallback(
-    (requested: AppTab) => {
+    (asked: AppTab) => {
+      // 사람 기능이 없는 앱에서 옛 버튼·링크가 그 탭을 부르면 채팅으로(사용법에도 그 장이 없다).
+      const requested: AppTab = PEOPLE_TABS.includes(asked) && !socialFeaturesEnabled() ? "chat" : asked;
       const feature = featureOfTab(requested);
       const hidden = feature !== null && !isFeatureOn(offList ? (offList.split(",") as FeatureId[]) : [], feature) ? feature : null;
       if (hidden) {
@@ -543,9 +546,9 @@ function AppHomeInner({
               />
               {/* 초대 링크로 열었을 때 한 번(설치 직후 첫 실행 포함). */}
               {/* 처음 설치면 기능 고르기를 마친 뒤에. */}
-              {socialOn && (door || features.chosen) ? <InviteWelcome ui={ui} locale={locale} onOpenTab={openTab} /> : null}
+              {inviteOn && (door || features.chosen) ? <InviteWelcome ui={ui} locale={locale} social={socialOn} onOpenTab={openTab} /> : null}
               {/* 친구 초대 보상 소식(지급·단계 보상)을 앱을 열 때 한 번. 이때 서버가 사용한 날도 센다. */}
-              {socialOn && signedIn ? <InviteNewsSheet ui={ui} locale={locale} /> : null}
+              {inviteOn && signedIn ? <InviteNewsSheet ui={ui} locale={locale} /> : null}
             </div>
 
             {miniRoom ? (

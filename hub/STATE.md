@@ -2,7 +2,7 @@
 
 > 모든 채팅이 시작할 때 자동으로 읽는 한 장 — **지금 것만**(RULES "기능·이름·옛 것" 4). 결정 경위·예전 것은 `hub/chat/log/`, 2026-11-09까지의 긴 판은 `hub/archive/STATE-2026-11-09.md`.
 > 새 채팅이면 탭 번호(`hub/chat/tabs.md` — 1 메인·2 My·3 AI·4 사람·5 점검·6 스토어): "N번 받기" → `hub/chat/handoff/N.md`, 길어지면 `/pass N`. 역할별은 `hub/work/roles/`, 넘긴 일은 `hub/work/inbox.md`, 자동 실행 보고·결정 대기는 `hub/work/reports.md`.
-> 기능 이름·코드는 `hub/app/FEATURES.md`, 화면 흐름은 `hub/app/STRUCTURE.md`, 제품은 `PRODUCT.md`. 서비스 지도: https://claude.ai/artifact/NBkDqLoixshhxKugCtuR8y. 마지막 갱신: 2026-12-21.
+> 기능 이름·코드는 `hub/app/FEATURES.md`, 화면 흐름은 `hub/app/STRUCTURE.md`, 제품은 `PRODUCT.md`. 서비스 지도: https://claude.ai/artifact/NBkDqLoixshhxKugCtuR8y. 마지막 갱신: 2026-12-29.
 
 ## 버전
 
@@ -25,6 +25,7 @@
 
 ## 계속 지키는 결정
 
+- **커뮤니티는 숨김, 지우지 않음**(사용자 2026-12-29): 사람·게시판·메시지·단체방·Room·랜덤·친구 초대 버튼·웹 창구. 스위치 `src/lib/community.ts` `COMMUNITY_OPEN`. 코드·서버 API·저장된 것은 그대로 두고, 죽은 코드로 보고 지우지 않는다(오픽 연습이 Room 이어 적기를 다시 씀). 서버는 Play의 옛 앱이 계속 부른다.
 - **한 기능 = 한 이름, 옛 것은 같은 커밋에서 지움, 문서는 지금만**(사용자 2026-11-09): RULES 맨 위 절 · `hub/app/FEATURES.md` · CI `npm run check:features`.
 - **바꾸기 전 적용 범위, 다른 탭엔 확인 요청, 옛 코드는 지우거나 사용자에게**(사용자 2026-11-09): `scripts/scope.mjs` · `scripts/asks.mjs`(`hub/chat/ASKS.md`) · `scripts/leftovers.mjs` — 끝내기 훅·CI가 막는다.
 - **허브 = 채팅 운영 `hub/chat/` · 할 일 `hub/work/` · 앱 구조 `hub/app/`**(사용자 2026-11-09).
@@ -53,7 +54,7 @@
 ## 정해진 설정 (사람이 한 것)
 
 - Vercel Pro(지출 상한 Settings → Billing), Upstash 종량제, Vercel `OPS_KEY`, Moyeo·Pingo Google OAuth 원본·서치 콘솔, AdSense 값, Play 광고·데이터 보안 신고, iOS RevenueCat 설정, Cloudflare TURN 키, Anthropic 키.
-- 창구 Moyeo(`call.`)·Pingo(`talk.`) 열림. Spin(`spin.`)은 코드 끝·스위치 꺼짐 — 켜려면 사업자·포트원 본인인증 계약·법률 확인·`RANDOM_ENABLED=1`.
+- 창구 Moyeo(`call.`)·Pingo(`talk.`)는 커뮤니티 숨김 동안 본 앱으로 넘김. Spin(`spin.`)은 코드 끝·스위치 꺼짐 — 켜려면 사업자·포트원 본인인증 계약·법률 확인·`RANDOM_ENABLED=1`.
 - 운영자 신고함 https://www.languagebank.net/ops.
 
 ## 결정 대기 (사용자)

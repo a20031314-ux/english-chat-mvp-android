@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { communityOpen } from "@/lib/community";
 import { fillInvite, inviteCopy, INVITE_COPY_LOCALES } from "@/lib/invite/copy";
 import { androidIntentUrl, parseInviteParams, playStoreUrl, type InviteLookup, type PendingInvite } from "@/lib/invite/shared";
 import { isLearningLanguageCode, learningLanguageUiLabel } from "@/lib/learningLanguages";
@@ -80,7 +81,7 @@ export function InviteLanding() {
                 {info.inviter.bio}
               </p>
             ) : null}
-            {info.room ? (
+            {info.room && communityOpen() ? (
               <p className="mt-4 rounded-xl bg-surface-sunk px-3 py-2 text-note text-slate-200" dir="auto">
                 🎙 {fillInvite(t.pageRoom, { room: info.room.name, n: info.room.people })}
               </p>
@@ -93,7 +94,8 @@ export function InviteLanding() {
         )}
 
         {info?.reward ? <p className="mt-4 rounded-xl bg-good/10 px-3 py-2 text-note text-good">🎁 {fillInvite(t.welcomeReward, { p: info.reward })}</p> : null}
-        <p className="mt-5 text-sm text-slate-400">{t.pageLead}</p>
+        {/* 소개 글이 말하는 방을 말한다 — 커뮤니티를 숨긴 동안은 뺀다. */}
+        {communityOpen() ? <p className="mt-5 text-sm text-slate-400">{t.pageLead}</p> : null}
 
         <div className="mt-5 flex flex-col gap-2">
           {state.android && invite ? (

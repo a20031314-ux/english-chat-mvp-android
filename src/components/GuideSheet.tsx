@@ -129,11 +129,11 @@ const PRESET_LABEL: Record<FeaturePresetId, keyof UICopy> = {
   all: "featurePresetAll",
 };
 
-function PresetRow({ ui, off }: { ui: UICopy; off: FeatureId[] }) {
+function PresetRow({ ui, off, social }: { ui: UICopy; off: FeatureId[]; social: boolean }) {
   const active = matchingPreset(off);
   return (
     <div className="flex flex-wrap gap-2" role="group" aria-label={ui.featurePresets}>
-      {FEATURE_PRESETS.map((preset) => (
+      {FEATURE_PRESETS.filter((preset) => social || preset.id !== "people").map((preset) => (
         <button
           key={preset.id}
           type="button"
@@ -383,7 +383,7 @@ export function GuideButton({
   };
   const pickTop = choosing ? (
     <div className="flex flex-col gap-3">
-      <PresetRow ui={ui} off={off} />
+      <PresetRow ui={ui} off={off} social={availableGo.includes("people")} />
       <div role="radiogroup" aria-label={ui.featurePickTitle} className="flex gap-0.5 self-start rounded-xl border border-line p-0.5">
         {(["map", "list"] as const).map((view) => (
           <button

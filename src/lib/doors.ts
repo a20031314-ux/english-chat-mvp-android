@@ -11,6 +11,7 @@
  * 새 창구: DOORS에 한 묶음 + next.config.ts의 host 한 줄 + Vercel 도메인·가비아 CNAME + Google 로그인 원본(사람).
  */
 import type { AppTab } from "@/components/AppHome";
+import { communityOpen } from "./community.ts";
 
 export const DOOR_LANGS = ["ko", "en", "es", "ja", "zh", "vi", "fr", "it", "pt", "ru", "id", "ar", "th", "hi"] as const;
 export type DoorLang = (typeof DOOR_LANGS)[number];
@@ -845,9 +846,10 @@ export function doorForHost(hostname: string): Door | null {
 /**
  * 앱 쪽: 지금 창구 모드인지. 창구 주소(call.languagebank.net 등)로 열었거나, 확인용으로 `?door=<id>`를 붙였을 때.
  * 기기에 저장하지 않는다 — www로 다시 열면 원래 앱 그대로.
+ * 커뮤니티를 숨긴 동안(community.ts)은 창구가 없다 — 창구 주소로 열어도 보통 앱.
  */
 export function readEntryDoor(): Door | null {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined" || !communityOpen()) return null;
   try {
     return doorForHost(window.location.hostname) ?? doorById(new URLSearchParams(window.location.search).get("door"));
   } catch {

@@ -1,4 +1,5 @@
 import { Capacitor } from "@capacitor/core";
+import { communityOpen } from "./community.ts";
 
 /**
  * 어느 앱(플랫폼)에서 돌고 있는지와, 플랫폼마다 다르게 켜고 끄는 기능.
@@ -35,10 +36,19 @@ export function isIosApp(): boolean {
   return appPlatform() === "ios";
 }
 
-/** 말하는 방과 그 안의 프로필·팔로우·1:1 메시지. */
+/** 사람 사이 기능(말하는 방·프로필·팔로우·1:1·단체방·게시판). 전체 스위치는 `community.ts`, 열려 있어도 iOS는 따로 켠다. */
 export function socialFeaturesEnabled(): boolean {
+  if (!communityOpen()) return false;
   if (!isIosApp()) return true;
   return process.env.NEXT_PUBLIC_IOS_SOCIAL?.trim() === "1";
+}
+
+/**
+ * 이미 받은 초대 링크와 쌓인 초대 보상(포인트·기간제 요금)은 사람 기능을 숨겨도 이어 간다 — 약속한 보상이라서.
+ * 새로 초대하는 버튼은 사람 기능 안에만 있다. iOS는 사람 기능과 같이(1차에 없음).
+ */
+export function inviteRewardsActive(): boolean {
+  return !isIosApp() || socialFeaturesEnabled();
 }
 
 /**

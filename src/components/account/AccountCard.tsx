@@ -257,7 +257,7 @@ export function AccountCard({ ui, locale, compact = false }: { ui: UICopy; local
   const [openedSignedOut, setOpenedSignedOut] = useState(false);
   const [setupDone, setSetupDone] = useState<string | null>(null);
   const setup = Boolean(
-    open && openedSignedOut && account && setupDone !== account.id && isEmptyFacts(factsOf(account.profile.facts)),
+    socialFeaturesEnabled() && open && openedSignedOut && account && setupDone !== account.id && isEmptyFacts(factsOf(account.profile.facts)),
   );
   const setSetup = (value: false) => {
     if (!value && account) {

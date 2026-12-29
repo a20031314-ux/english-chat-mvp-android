@@ -15,9 +15,10 @@ import { requestDm, requestRoom } from "@/lib/rooms/openDm";
 /**
  * 초대 링크로 앱을 열었을 때(설치 직후 첫 실행 포함) 한 번 뜨는 시트.
  * "○○님이 초대했어요" → 로그인 안 했으면 계정 카드 → 이름이 없으면 이름 정하기 → 방 들어가기(방 초대) 또는 사람 보기 / 메시지 / 나중에.
+ * 사람 기능을 숨긴 동안(social=false)은 방·메시지 없이 "들어가기"만 — 데려온 사람 기록과 보상은 그대로.
  * 팔로우는 하지 않는다(링크를 여러 사람에게 뿌려도 되게, 사용자 결정 2026-10-19). 서버는 누가 데려왔는지만 센다. 내 링크면 안 뜸.
  */
-export function InviteWelcome({ ui, locale, onOpenTab }: { ui: UICopy; locale: string; onOpenTab: (tab: "people" | "messages") => void }) {
+export function InviteWelcome({ ui, locale, social, onOpenTab }: { ui: UICopy; locale: string; social: boolean; onOpenTab: (tab: "people" | "messages") => void }) {
   const t = inviteCopy(locale);
   const account = useSyncExternalStore(subscribeSession, readCachedAccount, () => null);
   const [invite, setInvite] = useState<PendingInvite | null>(null);
@@ -71,7 +72,7 @@ export function InviteWelcome({ ui, locale, onOpenTab }: { ui: UICopy; locale: s
     setInfo(null);
   };
 
-  const needsName = Boolean(account && !account.profile.nickname);
+  const needsName = Boolean(social && account && !account.profile.nickname);
   const nameOk = !needsName || cleanNickname(nameDraft).length > 0;
 
   /** 이름이 없으면 먼저 저장, 데려온 사람 기록(팔로우 없음), 그다음 방·사람·대화로. */
@@ -96,6 +97,7 @@ export function InviteWelcome({ ui, locale, onOpenTab }: { ui: UICopy; locale: s
   };
 
   const name = info.inviter.nickname;
+  const room = social ? info.room : null;
   return (
     <BodyLayer>
       <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/60 p-3 sm:items-center">
@@ -113,9 +115,9 @@ export function InviteWelcome({ ui, locale, onOpenTab }: { ui: UICopy; locale: s
               <p className="text-title font-semibold text-ink" dir="auto">
                 {fillInvite(t.welcomeTitle, { name })}
               </p>
-              {info.room ? (
+              {room ? (
                 <p className="text-note text-slate-400" dir="auto">
-                  {fillInvite(t.welcomeRoom, { room: info.room.name })}
+                  {fillInvite(t.welcomeRoom, { room: room.name })}
                 </p>
               ) : null}
             </div>
@@ -144,29 +146,34 @@ export function InviteWelcome({ ui, locale, onOpenTab }: { ui: UICopy; locale: s
                 </label>
               ) : null}
               {/* 방 초대가 아니고 이름도 정할 게 없으면 t.browse(사람 탭으로 옮기기만)는 그리지 않는다(사용자 2026-10-30). */}
-              {info.room || needsName ? (
+              {room || needsName || !social ? (
                 <button
                   type="button"
                   disabled={busy || !nameOk}
-                  onClick={() => void go(() => (info.room ? requestRoom(info.room.id) : onOpenTab("people")))}
+                  onClick={() => void go(() => {
+                    if (room) requestRoom(room.id);
+                    else if (social) onOpenTab("people");
+                  })}
                   className="tb-btn w-full rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
                 >
-                  {info.room ? t.joinRoom : t.enter}
+                  {room ? t.joinRoom : t.enter}
                 </button>
               ) : null}
-              <button
-                type="button"
-                disabled={busy || !nameOk}
-                onClick={() =>
-                  void go(() => {
-                    onOpenTab("messages");
-                    requestDm(info.inviter.id);
-                  })
-                }
-                className="w-full rounded-lg border border-line px-4 py-2.5 text-sm text-ink hover:bg-white/5 disabled:opacity-50"
-              >
-                {t.message}
-              </button>
+              {social ? (
+                <button
+                  type="button"
+                  disabled={busy || !nameOk}
+                  onClick={() =>
+                    void go(() => {
+                      onOpenTab("messages");
+                      requestDm(info.inviter.id);
+                    })
+                  }
+                  className="w-full rounded-lg border border-line px-4 py-2.5 text-sm text-ink hover:bg-white/5 disabled:opacity-50"
+                >
+                  {t.message}
+                </button>
+              ) : null}
               <button type="button" onClick={close} className="w-full rounded-lg px-4 py-2 text-sm text-slate-400 hover:bg-white/5">
                 {t.later}
               </button>
