@@ -47,7 +47,7 @@ const SCREEN_CHAPTER: Record<string, string> = {
   rooms: "rooms",
   map: "my",
   log: "my",
-  exam: "my",
+  exam: "ai-call",
 };
 
 /**

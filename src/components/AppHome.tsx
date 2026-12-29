@@ -7,7 +7,7 @@ import { aiChatOpen } from "@/lib/aiChat";
 import { warmUpAds } from "@/lib/ads";
 import { ChatWindow } from "@/components/ChatWindow";
 import { FirstLanguagePick, LanguageSettingsButton } from "@/components/LanguagePick";
-import { LearnsSync } from "@/components/account/AccountCard";
+import { AccountCard, LearnsSync } from "@/components/account/AccountCard";
 import { EnglishAnalysisProvider } from "@/components/EnglishAnalysisProvider";
 import { ExpressionInsightProvider } from "@/components/ExpressionInsightProvider";
 import { TAB_ICON_META } from "@/components/TabIcons";
@@ -26,7 +26,7 @@ import { VideoLearningTab } from "@/components/videoLearning/VideoLearningTab";
 import { BillingUiProvider, BillingOpenButton } from "@/components/BillingScreen";
 import { GuideButton } from "@/components/GuideSheet";
 import type { GuideGo } from "@/lib/guide/content";
-import { FeedbackButton } from "@/components/FeedbackButton";
+import { NoticeBoardButton } from "@/components/NoticeBoard";
 import { readEntryDoor } from "@/lib/doors";
 import { FeedbackFixedSheet } from "@/components/FeedbackFixedSheet";
 import { SuspendedNotice } from "@/components/SuspendedNotice";
@@ -67,7 +67,7 @@ export type AppTab = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" |
 
 const TABS: AppTab[] = ["map", "chat", "roleplay", "video", "vocab", "rooms", "people", "messages", "talk", "random", "exam", "log"];
 /**
- * 하단 탭(사용자 2026-12-29): 홈(map) · 시험(exam, 영어만) · 회화(talk) · 영상(video) · 기록(log) — lib/features.ts bottomTabs.
+ * 하단 탭(사용자 2026-12-29): 영어는 시험(exam) · 회화(talk) · 영상(video), 시험이 없는 언어는 홈(map) · 회화 · 영상 · 기록(log) — lib/features.ts bottomTabs.
  * 회화는 AI 튜터 카드·숙제·지난 통화(SoloTalkTab), 커뮤니티를 다시 열면 1:1·단체방까지 있는 대화 목록(MessagesTab).
  * AI 채팅은 회화 안에서 열리는 화면이라 하단에서는 회화가 켜져 보이고, 위에 "‹ 회화"가 생긴다.
  */
@@ -86,7 +86,7 @@ function resolveTab(raw: string | null | undefined): AppTab {
 }
 
 function tabOfLink(raw: string | null | undefined): AppTab {
-  // 첫 화면은 홈.
+  // 첫 화면은 홈(시험이 있는 언어면 시험 — shownTab이 바꾼다).
   if (!raw) return "map";
   if (raw === "home" || raw === "saved") return "chat";
   if (raw === "reports" || raw === "sessions" || raw === "monthly") return "chat";
@@ -147,14 +147,17 @@ function AppHomeInner({
   // 사람을 숨기면 iOS 1차처럼 채팅 · 통화 · 영상 · My(숨긴 것 빼고).
   const inviteOn = useSyncExternalStore(noSubscribe, inviteRewardsActive, () => false);
   const socialLayout = socialOn && (Boolean(door) || featureOn("people"));
+  const examOn = hasExams(targetLanguage);
   const tabHidden = (value: AppTab): boolean => {
     if (value === "roleplay" && !roleplayAvailable) return true;
     if (PEOPLE_TABS.includes(value) && !socialFeaturesEnabled()) return true;
-    if (value === "exam" && !hasExams(targetLanguage)) return true;
+    if (value === "exam" && !examOn) return true;
+    // 시험이 있는 언어에는 홈·기록이 없다(lib/exams.ts wordQuizOpen).
+    if ((value === "map" || value === "log") && examOn) return true;
     const feature = featureOfTab(value);
     return feature !== null && !featureOn(feature);
   };
-    const shownTab: AppTab = tabHidden(tab) ? (tab === "exam" ? "map" : "talk") : tab === "messages" ? "talk" : tab;
+  const shownTab: AppTab = tabHidden(tab) ? (tab === "exam" ? "map" : tab === "map" || tab === "log" ? "exam" : "talk") : tab === "messages" ? "talk" : tab;
 
   const miniRoom = useSyncExternalStore(subscribeMiniRoom, readMiniRoom, () => null);
   const signedIn = useSyncExternalStore(subscribeSession, () => readCachedAccount() !== null, () => false);
@@ -292,7 +295,7 @@ function AppHomeInner({
     random: ui.homeTabRandom,
   };
   // 창구 모드(lib/doors.ts, 웹의 창구 주소): 하단은 그 창구의 탭만, 그 순서로. 아니면 쓸 기능 고르기의 하단 탭(구조도 미리보기와 같은 계산).
-  const tabIds: AppTab[] = door ? door.tabs : bottomTabs(featureOff, { social: socialOn, exam: hasExams(targetLanguage) });
+  const tabIds: AppTab[] = door ? door.tabs : bottomTabs(featureOff, { social: socialOn, exam: examOn });
   const shownItems = tabIds.filter((id) => !tabHidden(id)).map((id) => ({ id, label: labelOf[id] ?? "" }));
   // 창구 모드면 브라우저 탭·홈 화면 이름도 그 창구. Next가 머리말 제목을 다시 쓰면 다시 맞춘다.
   useEffect(() => {
@@ -311,7 +314,7 @@ function AppHomeInner({
     ...(aiChatOpen() ? (["chat"] as const) : []),
     ...(roleplayAvailable ? (["roleplay"] as const) : []),
     "video",
-    "map",
+    ...(examOn ? [] : (["map"] as const)),
     ...(socialOn ? (["talk", "people", "rooms"] as const) : []),
   ];
   const goFromGuide = (go: GuideGo) => openTab(go === "notes" ? "log" : go);
@@ -364,7 +367,10 @@ function AppHomeInner({
                 features={door ? null : features}
                 onChosen={() => openTab("map")}
               />
-              <FeedbackButton ui={ui} locale={locale} tab={shownTab} />
+              <NoticeBoardButton ui={ui} locale={locale} tab={shownTab} />
+              <span className="ms-auto flex">
+                <AccountCard ui={ui} locale={locale} compact />
+              </span>
             </div>
             {/* Above everything, because it is about everything: this is the
                 only way anyone gets told their build has to be replaced. */}

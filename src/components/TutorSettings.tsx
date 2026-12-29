@@ -5,6 +5,7 @@ import { AiAvatar } from "@/components/AiTutorProfile";
 import { TurnWaitPicker } from "@/components/speech/CallKit";
 import { tutorChoices, type TutorGender } from "@/lib/chatPartner";
 import type { UICopy } from "@/lib/copy";
+import { wordQuizOpen } from "@/lib/exams";
 import { setTalkShare, talkShareOn } from "@/lib/curriculum/talkQuiz";
 import { getLearningLanguage } from "@/lib/learningLanguages";
 import { useTutorGender, writeTutorGender } from "@/lib/tutorGender";
@@ -96,22 +97,24 @@ export function TutorSettings({
         </div>
       </div>
       <TurnWaitPicker ui={ui} className="border-t border-line px-3 py-2" />
-      {/* 대화의 튜터 문장을 모두의 퀴즈 예문으로(걸러서, lib/curriculum/talkQuiz.ts — 기본 켬, 처리방침 2026-11-01). */}
-      <button
-        type="button"
-        data-talk-share
-        aria-pressed={talkShare}
-        onClick={() => {
-          setTalkShare(!talkShare);
-          setTalkShareState(!talkShare);
-        }}
-        className="flex w-full items-center gap-2 border-t border-line px-3 py-2 text-start text-meta text-slate-100 hover:bg-white/10"
-      >
-        <span aria-hidden className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${talkShare ? "border-good bg-good/20 text-good" : "border-line"}`}>
-          {talkShare ? "✓" : ""}
-        </span>
-        <span className="min-w-0 flex-1">{ui.talkShare}</span>
-      </button>
+      {/* 대화의 튜터 문장을 모두의 퀴즈 예문으로(걸러서, lib/curriculum/talkQuiz.ts — 기본 켬, 처리방침 2026-11-01). 단어 퀴즈가 있는 언어만(보내는 곳이 퀴즈라). */}
+      {wordQuizOpen(targetLanguage) ? (
+        <button
+          type="button"
+          data-talk-share
+          aria-pressed={talkShare}
+          onClick={() => {
+            setTalkShare(!talkShare);
+            setTalkShareState(!talkShare);
+          }}
+          className="flex w-full items-center gap-2 border-t border-line px-3 py-2 text-start text-meta text-slate-100 hover:bg-white/10"
+        >
+          <span aria-hidden className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${talkShare ? "border-good bg-good/20 text-good" : "border-line"}`}>
+            {talkShare ? "✓" : ""}
+          </span>
+          <span className="min-w-0 flex-1">{ui.talkShare}</span>
+        </button>
+      ) : null}
     </div>
   );
 }

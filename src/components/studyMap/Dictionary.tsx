@@ -9,6 +9,7 @@ import { BodyLayer } from "@/components/FullScreenLayer";
 import { TTSButton } from "@/components/TTSButton";
 import { useBankTone } from "@/components/studyMap/bankTone";
 import type { UICopy } from "@/lib/copy";
+import { wordQuizOpen } from "@/lib/exams";
 import { searchDictionary, type DictEntry } from "@/lib/curriculum/dictionary";
 import { fetchSenses, loadDictionary, type WordSense } from "@/lib/curriculum/dictionaryLoad";
 import { BANK_CHUNK, posGroup, wordKey } from "@/lib/curriculum/vocabBank";
@@ -211,13 +212,17 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                   <div className="flex flex-wrap items-center gap-2">
                     <p dir="auto" data-card-word className="text-xl font-semibold text-ink">{veiled("word") ? <button type="button" data-flip-veil onClick={mask?.onShow} aria-label={ui.flipReveal} className="text-slate-500">＿＿＿</button> : picked.word}</p>
                     {veiled("word") ? null : <TTSButton text={picked.word} ariaLabel={ui.listen} />}
-                    {status ? <StatusMark ui={ui} status={status} /> : null}
+                    {status && wordQuizOpen(language) ? <StatusMark ui={ui} status={status} /> : null}
                   </div>
                   {picked.reading && !veiled("word") ? <p dir="auto" className="mt-0.5 text-meta text-slate-400">{picked.reading}</p> : null}
                   <p className="mt-1 text-meta text-slate-400">
                     {posName[posGroup(picked.pos)] ?? picked.pos}
-                    <span className="mx-1.5">·</span>
-                    {ui.dictionaryStage.replace("{n}", String(picked.stage))}
+                    {wordQuizOpen(language) ? (
+                      <>
+                        <span className="mx-1.5">·</span>
+                        {ui.dictionaryStage.replace("{n}", String(picked.stage))}
+                      </>
+                    ) : null}
                   </p>
                   {(() => {
                     const many = senses[picked.word] ?? [];

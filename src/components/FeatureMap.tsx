@@ -124,8 +124,7 @@ export function FeatureMap({
 }) {
   const call: Node[] = callAvailable ? [{ key: "call", label: ui.talkAiCall, feature: "call", chapter: "ai-call" }] : [];
   const tree: Node[] = [
-    { key: "home", label: ui.homeTabProfile, feature: null, chapter: "my", icon: "map" },
-    ...(exam ? [{ key: "exam", label: ui.examTitle, feature: null, chapter: "my", icon: "exam" as const }] : []),
+    exam ? { key: "exam", label: ui.examTitle, feature: null, chapter: "ai-call", icon: "exam" } : { key: "home", label: ui.homeTabProfile, feature: null, chapter: "my", icon: "map" },
     {
       key: "talk",
       label: social ? ui.homeTabTalk : ui.homeTabSpeak,
@@ -145,7 +144,7 @@ export function FeatureMap({
         ]
       : []),
     { key: "video", label: ui.homeTabVideo, feature: "video", chapter: "video", icon: "video" },
-    { key: "log", label: ui.fillRecords, feature: null, chapter: "my", icon: "log" },
+    ...(exam ? [] : [{ key: "log", label: ui.fillRecords, feature: null, chapter: "my", icon: "log" as const }]),
   ];
 
   const labels: Record<BottomTabId, string> = {

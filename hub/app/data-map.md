@@ -11,6 +11,7 @@
 | 📕 단어 사전 낱말의 여러 뜻 | `wordsense:v2` | 모두 함께 | ?(코드에서 못 읽음) | 해당 없음 | 빈도 목록 낱말 × 앱 언어마다 모델이 한 번 만든 뜻 1~4개(뜻마다 품사·예문·예문 뜻) — 모두가 같이 쓰는 고정 값, 학습자 글 없음 | `wordSenses.ts` |
 | 게시판 | `board:v1` | 모두 함께 | 2시간 · 2일 · 3650일 · 영구 | 지움 | 글(주제·붙인 방/단체방 id)·언어×주제 목록·댓글·글쓴이별 하루/시간 횟수, 좋아요 수·누른 사람·내가 누른 글(계정 지우면 내 좋아요를 되돌림) | `boardStore.ts` |
 | 계정 | `account:v1` | 계정 | 10분 · 1시간 · 400일 · 영구 | 지움 | 계정 줄·아이디/이메일/Google 연결·사진·이메일 코드·로그인 실패 수, 읽음 표시 끔(rroff), 지울 학습 id 목록(purge) | `accountStore.ts` |
+| 공지·제보 게시판 | `nboard:v1` | 모두 함께 | 2일 · 3650일 · 영구 | 지움 | 공지(운영자)·제보 글과 운영자 답변(쓴 사람이나 운영자가 지울 때까지)·신고 수·글쓴이별 하루 횟수, 사람마다 차단한 계정과 신고한 글 | `noticeBoardStore.ts` |
 | 광고 | `ads:tx` | 운영 | 7일 | 해당 없음 | 보상형 광고 거래 번호(같은 보상 두 번 막기) | `entitlementStore.ts` |
 | 광고 | `usage:adreward` | 학습자 한 명 | 3일 | 지움(주 1회 정리) | 오늘 본 보상형 광고 수 | `entitlementStore.ts` |
 | 구독 | `rc:plan` | 학습자 한 명 | 5분 | 해당 없음 | RevenueCat 요금 확인 캐시(5분) | `revenueCat.ts` |
@@ -53,12 +54,12 @@
 | 오늘의 팩 | `pack:v1` | 학습자 한 명 | 4일 | 남음(4일 뒤 만료) | 오늘의 팩 진행 | `packStore.ts` |
 | 요금 한도 | `usage:aihelp` | 학습자 한 명 | 10분 · 2분 · 3일 | 해당 없음 | 오늘 쓴 AI 도움·방 자막 줄 수(사흘 뒤 저절로 사라짐), 방 내 줄 교정 표(글 지문·믿음 정도만, 10분) | `entitlementStore.ts` |
 | 운영자 신고함(정지) | `ops:v1` | 계정 | 90일 · 계산(ttl) | 지움(정지 표시), 처리 표시는 90일 뒤 저절로 | 운영자가 누른 사람 기능 정지(기한·메모)와 처리한 신고 표시 | `opsStore.ts` |
-| 의견 보내기 | `feedback:v1` | 운영 | 120일 · 2일 · 40일 · 90일 | 남음(90일) | 사용자가 보낸 의견·그림·반영 카드 | `api/feedback/news/route.ts` `feedbackFixStore.ts` `feedbackStore.ts` |
 | 자라는 중 | `growth:v1` | 학습자 한 명 | 400일 | 지움(주 1회 정리) | 표현별 자라는 기록(언어별) | `growthStore.ts` |
 | 자라는 중 | `selfcheck:v1` | 학습자 한 명 | 400일 | 지움(주 1회 정리) | 스스로 확인 기록(언어별) | `selfCheckStore.ts` |
 | 자유 통화 | `rp:daily` | 학습자 한 명 | 계산((terms.callWindowDays + 1) * 2) | 해당 없음 | 오늘 쓴 자유 통화 분 | `entitlementStore.ts` |
 | 자유 통화 | `usage:rptrial` | 학습자 한 명 | 영구 | 지움(주 1회 정리) | 처음 20포인트 체험 쓴 양 | `entitlementStore.ts` |
 | 점검 | `simforget:v1` | 점검 | 2일 | 해당 없음 | 점검 데이터 지우기 하루 횟수 | `simData.ts` |
+| 제보하기 | `feedback:v1` | 운영 | 120일 · 2일 · 40일 · 90일 | 남음(90일) | 사용자가 보낸 의견·그림·반영 카드 | `api/feedback/news/route.ts` `feedbackFixStore.ts` `feedbackStore.ts` |
 | 지도 단계 | `scriptprog:v1` | 학습자 한 명 | 400일 | 지움(주 1회 정리) | 글자·소리 기초에서 통과한 묶음(언어별) | `scriptProgressStore.ts` |
 | 지도 단계 | `stagecopy:v1` | 모두 함께 | 400일 | 해당 없음 | 단계 범위 화면 글·단계 대본과 틀의 뜻풀이를 앱 언어로 옮긴 것(학습 언어 × 앱 언어마다 하나, 대본·틀은 단계마다) | `stageCopy.ts` |
 | 지도·미션 | `curriculum:` | 학습자 한 명 | 400일 | 지움(주 1회 정리) | 학습 지도·이전 지도·미션·약점(언어별) | `curriculumStore.ts` `weakPointStore.ts` |

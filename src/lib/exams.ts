@@ -5,20 +5,46 @@ import type { UICopy } from "@/lib/copy";
  *
  * - ready: 화면이 있는 시험만 true. false면 "준비 중"으로만 보이고 눌리지 않는다.
  * - name: 메뉴 이름(copy.ts 키 — 앱 언어마다). TOEIC·TOEFL은 ETS 상표라 이름을 바꿔야 하면 그 문구 두 줄만 고친다.
- * - 화면은 `components/exam/<id>/`에, 탭은 `components/exam/ExamTab.tsx`가 그린다.
+ * - 내용은 `components/exam/ExamTab.tsx`의 KITS(lib/exam/kit.ts ExamKit)에 한 줄.
  */
 export type ExamId = "opic" | "toeic" | "toefl";
 export type Exam = { id: ExamId; name: keyof UICopy; ready: boolean };
 
 export const EXAMS: readonly Exam[] = [
-  { id: "opic", name: "examOpic", ready: true },
-  { id: "toeic", name: "examToeic", ready: false },
-  { id: "toefl", name: "examToefl", ready: false },
+  { id: "opic", name: "examOpic", ready: false },
+  { id: "toeic", name: "examToeic", ready: true },
+  { id: "toefl", name: "examToefl", ready: true },
 ];
 
 /** 시험 탭이 있는 학습 언어 — 지금 시험은 모두 영어 시험. */
 export function hasExams(language: string): boolean {
   return language === "en";
+}
+
+/**
+ * 단어·문법 퀴즈와 그 기록(홈·기록 탭, 첫 측정, 같이 배우기, 낱말 표시)이 보이는 학습 언어 — 시험이 없는 언어만.
+ * 시험이 있는 언어는 시험 탭이 그 자리를 대신하고, 쌓인 기록은 지우지 않고 화면에서만 뺀다(사용자 2026-12-29).
+ */
+export function wordQuizOpen(language: string): boolean {
+  return !hasExams(language);
+}
+
+const LAST_EXAM = "lastExam.v1";
+/** 마지막에 고른 시험(이 폰). */
+export function readExam(): ExamId | null {
+  try {
+    const id = globalThis.localStorage?.getItem(LAST_EXAM);
+    return EXAMS.find((exam) => exam.id === id)?.id ?? null;
+  } catch {
+    return null;
+  }
+}
+export function saveExam(id: ExamId): void {
+  try {
+    globalThis.localStorage?.setItem(LAST_EXAM, id);
+  } catch {
+    // 못 쓰면 이번 화면에만.
+  }
 }
 
 /**

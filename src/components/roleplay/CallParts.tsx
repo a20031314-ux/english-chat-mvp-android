@@ -14,6 +14,7 @@ import { CallButton, CallButtonRow, CallCaption, CHAT_FACE_SIZE, formatCallTime,
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { useTutorGender } from "@/lib/tutorGender";
 import type { UICopy } from "@/lib/copy";
+import { wordQuizOpen } from "@/lib/exams";
 import type { Instruction } from "@/lib/roleplay/session";
 import type { CoachCard } from "@/lib/roleplay/transcriptMarks";
 import { SaidWithMistakes } from "@/components/RoleplayReview";
@@ -304,12 +305,13 @@ export function CallSummary({
   const chosen = useTutorGender(language);
   const partner = chatPartnerForLanguage(language, gender ?? chosen);
   const time = formatCallTime(seconds);
+  // 시험이 있는 언어(시험·회화·영상 구성)의 통화 끝에는 시간만 — 횟수 표시는 두지 않는다(사용자 2026-12-29).
   const chips = [
     { icon: "✎", n: tally.fixed, label: ui.roleplayBetter },
     { icon: "💡", n: tally.hints, label: ui.missionHint },
     { icon: "🙉", n: tally.missed, label: ui.roleplayMissed },
     { icon: "🔁", n: tally.redone ?? 0, label: ui.roleplaySayAgain },
-  ].filter((chip) => chip.n > 0);
+  ].filter((chip) => chip.n > 0 && wordQuizOpen(language));
   return (
     <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3" data-call-summary>
       <AiAvatar size={40} language={language} gender={partner.gender} />
