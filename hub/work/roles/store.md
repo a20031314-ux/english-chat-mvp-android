@@ -58,10 +58,7 @@
 - **종합 쇼츠 한국어판(2026-11-23):** 하루 흐름 배우기 → 써 보기 → 기록, 22.8초, `store-shots/promo/slides-promo.py`(사용법 장면 그림만, 녹화·운영 API 없음). 열린 일: 사용자 확인 뒤 en 등 다른 언어판, 사람이 채널에 올림.
 - **홍보 쇼츠 (2026-10-24, `hub/work/drafts/marketing-videos.md`):** 오류교정 편(`record-fix.mjs` → `make.mjs fix`) 8개 판 모두 사용 가능(한·일 교정 표시 버그는 dev가 고침 2026-10-24, 앱은 다음 빌드 — 영상은 고친 웹 빌드로 찍음). **2판(2026-10-26, 지금 쓰는 것):** 목소리 없이 자막+배경음(`music.mjs`), 오류교정→My 오늘의 학습·노트, 문장 뜯어보기=고르기·직접 질문·My에서 찾기, 막히면 편한 말로 — en·es·ko 9편. **설명 목소리판(2026-10-25, `PROMO_VOICE=1`):** en·es × 오류교정·막히면 편한 말로(chat)·문장 뜯어보기(analyze, `record-analyze.mjs`) — `make.mjs <편> <언어>`가 NARR 있으면 자동으로 멈춤+설명. 다른 언어판은 COPY·NARR에 그 언어만 더하면 됨. 남은 편: 통화, 단체방. 다음: 분석·통화·단체방 편, 채팅 편을 새 조합·지금 화면으로 다시, 옛 room·people·talk 편은 💡 힌트(10-23 뺌)가 나와 쓰지 않음. 2.72 공개 뒤 다시 찍기. 채널(언어별)·올리기 버튼은 사람이 채널 만든 뒤.
 - **iOS 운영 방향(사용자 2026-10-22, `hub/work/drafts/ios-ops-2026-10-22.md`):** 기간 없이 — AI 학습은 안드로이드와 같게(AI 학습이 바뀐 안드로이드 버전은 같은 버전을 iOS에도), 사람 기능은 안드로이드에서 안정 기준(문서 1절 5가지)을 넘으면 iOS에. 랜덤 연결은 iOS에 안 넣음.
-- **iOS 1차 범위 (2026-11-09):** 다음 안드로이드 출시와 같은 커밋, 통화·포인트 켬, 사람 기능 끔. 열린 일: 진단 TestFlight — 2026-11-21 아카이브까지 됨, 올리기가 애플 약관 만료(403 REQUIRED_AGREEMENTS)로 막힘 → 사람이 developer.apple.com·App Store Connect 약관 동의 → main diag 다시 실행 → 아이폰 점검(`ios-launch.md` "다시 정함 3" 목록 — 통화 하나로 고침) → 결과로 제출 여부.
-- **iOS 1차 (2026-10-18, `hub/work/drafts/ios-launch.md`):** 코드 준비 끝(`ios/`, 방·메시지·Google 로그인 없음). 사용자: 아이폰·개발자 계정 있음, 빌드는 클라우드.
-  `.github/workflows/ios-testflight.yml`(사람이 누름, API 키 클라우드 서명 → TestFlight) 있음 — 사람이 "클라우드 빌드 설정" 8단계(번들 ID·App ID·앱·API 키·팀 ID·GitHub environment `ios`) 뒤 첫 실행.
-  **첫 실행은 아직 안 돌려 봄** — 실패하면 그 단계 로그로 고친다. 그 뒤 "출시까지 남은 사람 일"(유료 앱 계약·인앱 상품 같은 id·RevenueCat·심사 자료). iOS 등록정보·출시 노트도 이 역할.
+- **iOS 1차:** 순서·제출 글·기기 점검 `hub/work/ios-submit.md`. 막힌 것: 애플 약관 동의(사람) → 진단 TestFlight → 아이폰 점검. 앱 이름·요금 구성은 사용자 결정 대기.
 - 등록정보 초안(영어·한국어, 2.64 기준 + 2.65 추가 두 줄): `hub/work/drafts/store-listing-2026-10-10.md`.
   pull listing 뒤 `fastlane/metadata`로 옮기고 나머지 12개 언어 작성.
 - Play 자동화 처음 설정이 끝났는지 사용자 확인 필요: GitHub Secrets, `play`/`play-production`

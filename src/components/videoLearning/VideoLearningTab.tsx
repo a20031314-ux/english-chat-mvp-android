@@ -3,7 +3,7 @@
 import { TabTitle } from "@/components/TabIcons";
 import { enterScene } from "@/lib/notes/sceneShots";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { videoImportAvailable } from "@/lib/platform";
+import { upcomingShown, videoImportAvailable } from "@/lib/platform";
 
 const noSubscribe = () => () => {};
 import { CurrentSubtitleCard } from "@/components/videoLearning/CurrentSubtitleCard";
@@ -115,6 +115,7 @@ export function VideoLearningTab({
   const libraryOpen = tier === "premium";
   // iOS 1차는 링크 가져오기·영상 찾기 없이 이달의 라이브러리만(platform.ts videoImportAvailable).
   const importOn = useSyncExternalStore(noSubscribe, videoImportAvailable, () => true);
+  const upcoming = useSyncExternalStore(noSubscribe, upcomingShown, () => true);
   const { openBilling } = useBillingUi();
   const [quotaVersion, setQuotaVersion] = useState(0);
   const targetLanguage =
@@ -764,8 +765,8 @@ export function VideoLearningTab({
           ) : null}
           <TabTitle tab="video" label={ui.homeTabVideo} />
         </div>
-        {/* 영상 · 읽기 — 읽기는 아직 자료가 없어 눌리지 않는다. */}
-        {phase === "input" ? (
+        {/* 영상 · 읽기 — 읽기는 아직 자료가 없어 눌리지 않는다(iOS는 안 보임, platform.ts upcomingShown). */}
+        {phase === "input" && upcoming ? (
           <div role="group" className="flex gap-1.5 text-caption">
             <span aria-current="true" className="rounded-full bg-platinum px-3 py-1 font-semibold text-canvas">{ui.discoverTypeVideo}</span>
             <span data-reading-soon className="rounded-full border border-line px-3 py-1 text-slate-500">{`${ui.discoverTypeReading} · ${ui.examSoon}`}</span>

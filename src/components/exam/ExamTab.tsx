@@ -1,10 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { TabTitle } from "@/components/TabIcons";
 import { OpicExam } from "@/components/exam/opic/OpicExam";
 import type { UICopy } from "@/lib/copy";
 import { EXAMS, type ExamId } from "@/lib/exams";
+import { upcomingShown } from "@/lib/platform";
+
+const noSubscribe = () => () => {};
 
 /**
  * 시험 탭 — 시험마다 한 칸(목록·이름·열림은 lib/exams.ts). 열린 시험을 누르면 그 시험 화면이 전체 화면으로 뜬다.
@@ -18,6 +21,7 @@ const SCREENS: Partial<Record<ExamId, (props: { ui: UICopy; locale: string; onCl
 
 export function ExamTab({ ui, locale }: { ui: UICopy; locale: string }) {
   const [open, setOpen] = useState<ExamId | null>(null);
+  const upcoming = useSyncExternalStore(noSubscribe, upcomingShown, () => true);
   const Screen = open ? SCREENS[open] : undefined;
   return (
     <div className="tb-panel flex h-full min-h-0 flex-col overflow-hidden rounded-2xl">
@@ -26,7 +30,7 @@ export function ExamTab({ ui, locale }: { ui: UICopy; locale: string }) {
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
         <div className="mx-auto flex max-w-2xl flex-col gap-3">
-          {EXAMS.map((exam) => {
+          {EXAMS.filter((exam) => exam.ready || upcoming).map((exam) => {
             const ready = exam.ready && Boolean(SCREENS[exam.id]);
             return (
               <button

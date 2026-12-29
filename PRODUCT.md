@@ -125,7 +125,7 @@ Moyeo(`call.`, 단체통화) · Pingo(`talk.`, 1:1) · Spin(`spin.`, 성인인�
 ## 기술 구조
 
 - Next.js(정적 export) 화면을 Capacitor 안드로이드·iOS 앱에 넣는다. 앱 ID `com.yourname.englishchat`(바꿀 수 없음). 서버 API는 Vercel, main에 push하면 바로. 화면 변경은 앱을 새로 빌드해야 간다(시험 앱 껍데기는 운영 웹을 불러 바로).
-- 웹 `www.languagebank.net` = 같은 앱 화면. 플랫폼마다 다른 것은 `src/lib/platform.ts` 한곳(iOS 1차: 사람 기능·Google 로그인·영상 가져오기 없음, AI 데이터 동의 시트).
+- 웹 `www.languagebank.net` = 같은 앱 화면. 플랫폼마다 다른 것은 `src/lib/platform.ts` 한곳(iOS 1차: 사람 기능·Google 로그인·영상 가져오기·"준비 중" 칸 없음, AI 데이터 동의 시트, 업데이트 배너는 App Store에 올라간 버전 기준).
 - 모델은 기능(task)마다 `aiDefaults.ts`·`server/llm.ts` 표로(채팅·교정 Haiku 5.5, 판단·수업 쓰기 Sonnet 5.5, 통화 튜터 OpenAI 실시간, 목소리 Voxtral — 전체 `hub/app/MODELS.md`).
 - 버전: `package.json`과 `android/app/build.gradle`이 같아야 빌드된다.
 
