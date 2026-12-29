@@ -1,5 +1,6 @@
 "use client";
 
+import { aiChatOpen } from "@/lib/aiChat";
 import { PRIVACY_POLICY_URL, subscriptionStoreName, subscriptionTermsUrl, turnDiagnosticsEnabled } from "@/lib/platform";
 import {
   createContext,
@@ -78,7 +79,13 @@ function planLines(terms: PlanSummary, ui: UICopy): string[] {
     lines.push(ui.planLinePoints.replace("{points}", String(terms.monthlyGrantPoints)));
   }
   lines.push(
-    terms.dailyChat === null ? ui.planLineChatUnlimited : ui.planLineChat.replace("{n}", String(terms.dailyChat)),
+    aiChatOpen()
+      ? terms.dailyChat === null
+        ? ui.planLineChatUnlimited
+        : ui.planLineChat.replace("{n}", String(terms.dailyChat))
+      : terms.dailyChat === null
+        ? ui.planLineFixUnlimited
+        : ui.planLineFix.replace("{n}", String(terms.dailyChat)),
   );
   lines.push(
     terms.libraryOpen
@@ -294,7 +301,7 @@ export function BillingScreen({
       ? ui.billingFreeLabel
       : ui.planFree.replace("{used}", String(dailyUsed)).replace("{limit}", String(dailyLimit))
     : todayLeftSeconds !== null && current.dailyChat !== null
-      ? ui.planStatusDaily
+      ? (aiChatOpen() ? ui.planStatusDaily : ui.planStatusFix)
           .replace("{plan}", planName(tier, ui))
           .replace("{left}", String(Math.ceil(todayLeftSeconds / 60)))
           .replace("{used}", String(dailyUsed))

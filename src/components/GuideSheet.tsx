@@ -1,5 +1,6 @@
 "use client";
 
+import { aiChatOpen } from "@/lib/aiChat";
 import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
 import { hasExams } from "@/lib/exams";
 import { useEffect, useRef, useState } from "react";
@@ -37,7 +38,7 @@ import {
 
 /** 화면 → 처음 펼칠 묶음. */
 const SCREEN_CHAPTER: Record<string, string> = {
-  talk: "ai-chat",
+  talk: aiChatOpen() ? "ai-chat" : "ai-call",
   chat: "ai-chat",
   roleplay: "ai-call",
   messages: "messages",
@@ -296,7 +297,7 @@ export function GuideButton({
   const [data, setData] = useState<GuideData | null>(null);
   const [failed, setFailed] = useState(false);
   // 펼칠 곳: 묶음 id, 또는 칸 id(새로워진 점에서).
-  const [target, setTarget] = useState<{ chapter: string; section?: string; hidden?: boolean; manage?: boolean }>({ chapter: "ai-chat" });
+  const [target, setTarget] = useState<{ chapter: string; section?: string; hidden?: boolean; manage?: boolean }>({ chapter: "my" });
   // 쓸 기능 고르기의 보는 방식: 구조도(체크) | 설명(장마다 그림). 이 기기에 기억(보는 방식 고르기, DESIGN.md).
   const [pickView, setPickViewState] = useState<"map" | "list">(readPickView);
   const setPickView = (next: "map" | "list") => {
@@ -312,7 +313,7 @@ export function GuideButton({
   const pendingJump = useRef<string | null>(null);
 
   const openAt = (next: { chapter?: string; section?: string; hidden?: boolean; manage?: boolean }) => {
-    setTarget({ chapter: next.chapter ?? SCREEN_CHAPTER[tab] ?? "ai-chat", section: next.section, hidden: next.hidden, manage: next.manage });
+    setTarget({ chapter: next.chapter ?? SCREEN_CHAPTER[tab] ?? "my", section: next.section, hidden: next.hidden, manage: next.manage });
     setFailed(false);
     setOpen(true);
   };

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { TutorSettings } from "@/components/TutorSettings";
 import { ProfileFrame } from "@/components/ProfileFrame";
+import { aiChatOpen } from "@/lib/aiChat";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
@@ -143,7 +145,7 @@ export function AiTutorPerson({ ui, targetLanguage, canCall, gender }: { ui: UIC
             <p className="mt-1.5 line-clamp-2 text-note leading-relaxed text-slate-300">{about}</p>
           </button>
           <div className="mt-1.5 flex flex-wrap items-center justify-end gap-2">
-            <button
+            {aiChatOpen() ? <button
               type="button"
               onClick={() => chatWithTutor(targetLanguage, gender)}
               aria-label={ui.homeTabChat}
@@ -151,7 +153,7 @@ export function AiTutorPerson({ ui, targetLanguage, canCall, gender }: { ui: UIC
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-title hover:bg-white/10"
             >
               <span aria-hidden>💬</span>
-            </button>
+            </button> : null}
             {canCall ? <CallDoor ui={ui} look="icons" onPick={() => callTutor(targetLanguage, gender)} /> : null}
           </div>
         </div>
@@ -318,7 +320,7 @@ export function AiTutorSheet({
         <MemoCard memo={desk.memo} locale={locale} label={ui.packSeeRetro} onLeave={onClose} />
       ) : null}
       {/* 사람 프로필처럼: 팔로우(대화 탭에 그 튜터 줄) · 메시지(그 튜터와의 AI 대화) · 통화 기록 — 차단·신고는 기본 튜터라 없음. */}
-      <div className={`mt-4 grid gap-2 border-t border-white/10 pt-3 ${canFollow ? "grid-cols-3" : "grid-cols-2"}`}>
+      <div className={`mt-4 grid gap-2 border-t border-white/10 pt-3 ${["grid-cols-1", "grid-cols-2", "grid-cols-3"][Number(canFollow) + Number(aiChatOpen())]}`}>
         {canFollow ? (
         <button
           type="button"
@@ -329,15 +331,19 @@ export function AiTutorSheet({
           {following ? `✓ ${t.following}` : `+ ${t.follow}`}
         </button>
         ) : null}
-        <button type="button" onClick={go(() => chatWithTutor(targetLanguage, who))} className={small}>
-          💬 {ui.homeTabChat}
-        </button>
+        {aiChatOpen() ? (
+          <button type="button" onClick={go(() => chatWithTutor(targetLanguage, who))} className={small}>
+            💬 {ui.homeTabChat}
+          </button>
+        ) : null}
         {canCall ? (
           <button type="button" onClick={go(() => sendAppIntent("openCall", {}))} className={small}>
             {ui.callRecordsTitle}
           </button>
         ) : null}
       </div>
+      {/* 채팅 ⋮에 있는 것과 같은 튜터 설정 — 채팅을 숨긴 동안은 여기서만. */}
+      <TutorSettings ui={ui} locale={locale} targetLanguage={targetLanguage} className="mt-3 border-b border-line" />
     </ProfileFrame>
   );
 }
