@@ -621,7 +621,15 @@
     "opicCompare": "比較",
     "opicRoutine": "習慣",
     "opicSolve": "ロールプレイ",
-    "opicSurprise": "突発テーマ"
+    "opicSurprise": "突発テーマ",
+    "lineFixTitle": "文を直す",
+    "lineFixGo": "直す",
+    "lineFixClean": "直すところはありません",
+    "lineFixFreeUsed": "無料の文の添削を使い切りました",
+    "lineFixUsedUp": "今日の文の添削を使い切りました。明日また使えます。",
+    "planLineFix": "文の添削 1日{n}回",
+    "planLineFixUnlimited": "文の添削 回数制限なし",
+    "planStatusFix": "{plan} · 今日の通話は残り{left}分 · 文の添削 {used}/{limit}"
   },
   "zh": {
     "tutorDemoPlay": "体验 AI 导师",
@@ -1245,7 +1253,15 @@
     "opicCompare": "比较",
     "opicRoutine": "习惯",
     "opicSolve": "角色扮演",
-    "opicSurprise": "突发话题"
+    "opicSurprise": "突发话题",
+    "lineFixTitle": "修改句子",
+    "lineFixGo": "修改",
+    "lineFixClean": "没有需要修改的地方",
+    "lineFixFreeUsed": "免费的句子修改次数已用完",
+    "lineFixUsedUp": "今天的句子修改次数已用完，明天会恢复。",
+    "planLineFix": "每天修改句子{n}次",
+    "planLineFixUnlimited": "修改句子不限次数",
+    "planStatusFix": "{plan} · 今天通话还剩{left}分钟 · 修改句子 {used}/{limit}"
   },
   "vi": {
     "tutorDemoPlay": "Thử gia sư AI",
@@ -1872,7 +1888,15 @@
     "opicCompare": "So sánh",
     "opicRoutine": "Thói quen",
     "opicSolve": "Đóng vai",
-    "opicSurprise": "Chủ đề bất ngờ"
+    "opicSurprise": "Chủ đề bất ngờ",
+    "lineFixTitle": "Sửa câu",
+    "lineFixGo": "Sửa",
+    "lineFixClean": "Không có gì cần sửa",
+    "lineFixFreeUsed": "Bạn đã dùng hết lượt sửa câu miễn phí",
+    "lineFixUsedUp": "Bạn đã dùng hết lượt sửa câu hôm nay. Ngày mai sẽ có lại.",
+    "planLineFix": "{n} lượt sửa câu mỗi ngày",
+    "planLineFixUnlimited": "Sửa câu không giới hạn mỗi ngày",
+    "planStatusFix": "{plan} · hôm nay còn {left} phút gọi · sửa câu {used}/{limit}"
   },
   "fr": {
     "tutorDemoPlay": "Essayer le tuteur IA",
@@ -2501,7 +2525,15 @@
     "opicCompare": "Comparaison",
     "opicRoutine": "Habitudes",
     "opicSolve": "Jeu de rôle",
-    "opicSurprise": "Sujet surprise"
+    "opicSurprise": "Sujet surprise",
+    "lineFixTitle": "Corriger une phrase",
+    "lineFixGo": "Corriger",
+    "lineFixClean": "Rien à corriger",
+    "lineFixFreeUsed": "Vous avez utilisé vos corrections gratuites",
+    "lineFixUsedUp": "Vous avez utilisé les corrections du jour. Elles reviennent demain.",
+    "planLineFix": "{n} corrections de phrases par jour",
+    "planLineFixUnlimited": "Corrections de phrases sans limite quotidienne",
+    "planStatusFix": "{plan} · encore {left} min d'appel aujourd'hui · corrections {used}/{limit}"
   },
   "it": {
     "tutorDemoPlay": "Prova il tutor IA",
@@ -3262,7 +3294,15 @@
     "opicCompare": "Confronto",
     "opicRoutine": "Abitudini",
     "opicSolve": "Gioco di ruolo",
-    "opicSurprise": "Tema a sorpresa"
+    "opicSurprise": "Tema a sorpresa",
+    "lineFixTitle": "Correggi una frase",
+    "lineFixGo": "Correggi",
+    "lineFixClean": "Niente da correggere",
+    "lineFixFreeUsed": "Hai usato le correzioni gratuite",
+    "lineFixUsedUp": "Hai usato le correzioni di oggi. Tornano domani.",
+    "planLineFix": "{n} correzioni di frasi al giorno",
+    "planLineFixUnlimited": "Correzioni di frasi senza limite giornaliero",
+    "planStatusFix": "{plan} · ancora {left} min di chiamata oggi · correzioni {used}/{limit}"
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -3890,7 +3930,15 @@
     "opicCompare": "Comparação",
     "opicRoutine": "Rotina",
     "opicSolve": "Simulação",
-    "opicSurprise": "Tema surpresa"
+    "opicSurprise": "Tema surpresa",
+    "lineFixTitle": "Corrigir uma frase",
+    "lineFixGo": "Corrigir",
+    "lineFixClean": "Nada para corrigir",
+    "lineFixFreeUsed": "Você usou suas correções grátis",
+    "lineFixUsedUp": "Você usou as correções de hoje. Amanhã elas voltam.",
+    "planLineFix": "{n} correções de frases por dia",
+    "planLineFixUnlimited": "Correções de frases sem limite diário",
+    "planStatusFix": "{plan} · restam {left} min de ligação hoje · correções {used}/{limit}"
   },
   "ru": {
     "tutorDemoPlay": "Попробовать ИИ-репетитора",
@@ -4649,7 +4697,15 @@
     "opicCompare": "Сравнение",
     "opicRoutine": "Привычки",
     "opicSolve": "Ролевая игра",
-    "opicSurprise": "Неожиданная тема"
+    "opicSurprise": "Неожиданная тема",
+    "lineFixTitle": "Исправить предложение",
+    "lineFixGo": "Исправить",
+    "lineFixClean": "Исправлять нечего",
+    "lineFixFreeUsed": "Бесплатные исправления закончились",
+    "lineFixUsedUp": "Исправления на сегодня закончились. Завтра они появятся снова.",
+    "planLineFix": "Исправлений предложений в день: {n}",
+    "planLineFixUnlimited": "Исправления предложений без дневного лимита",
+    "planStatusFix": "{plan} · сегодня осталось {left} мин звонков · исправления {used}/{limit}"
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
@@ -5278,7 +5334,15 @@
     "opicCompare": "Perbandingan",
     "opicRoutine": "Kebiasaan",
     "opicSolve": "Bermain peran",
-    "opicSurprise": "Topik kejutan"
+    "opicSurprise": "Topik kejutan",
+    "lineFixTitle": "Perbaiki kalimat",
+    "lineFixGo": "Perbaiki",
+    "lineFixClean": "Tidak ada yang perlu diperbaiki",
+    "lineFixFreeUsed": "Perbaikan kalimat gratismu sudah habis",
+    "lineFixUsedUp": "Perbaikan kalimat hari ini sudah habis. Besok terisi lagi.",
+    "planLineFix": "{n} perbaikan kalimat per hari",
+    "planLineFixUnlimited": "Perbaikan kalimat tanpa batas harian",
+    "planStatusFix": "{plan} · sisa {left} menit panggilan hari ini · perbaikan {used}/{limit}"
   },
   "ar": {
     "tutorDemoPlay": "جرّب المعلّم الذكي",
@@ -5902,7 +5966,15 @@
     "opicCompare": "مقارنة",
     "opicRoutine": "عادات",
     "opicSolve": "لعب أدوار",
-    "opicSurprise": "موضوع مفاجئ"
+    "opicSurprise": "موضوع مفاجئ",
+    "lineFixTitle": "تصحيح جملة",
+    "lineFixGo": "تصحيح",
+    "lineFixClean": "لا يوجد ما يحتاج إلى تصحيح",
+    "lineFixFreeUsed": "استخدمت كل التصحيحات المجانية",
+    "lineFixUsedUp": "استخدمت تصحيحات اليوم. ستتجدد غدًا.",
+    "planLineFix": "{n} من تصحيحات الجمل يوميًا",
+    "planLineFixUnlimited": "تصحيح الجمل بلا حد يومي",
+    "planStatusFix": "{plan} · بقي {left} دقيقة من المكالمات اليوم · التصحيحات {used}/{limit}"
   },
   "th": {
     "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
@@ -6526,7 +6598,15 @@
     "opicCompare": "เปรียบเทียบ",
     "opicRoutine": "กิจวัตร",
     "opicSolve": "บทบาทสมมติ",
-    "opicSurprise": "หัวข้อไม่คาดคิด"
+    "opicSurprise": "หัวข้อไม่คาดคิด",
+    "lineFixTitle": "แก้ประโยค",
+    "lineFixGo": "แก้",
+    "lineFixClean": "ไม่มีอะไรต้องแก้",
+    "lineFixFreeUsed": "ใช้สิทธิ์แก้ประโยคฟรีครบแล้ว",
+    "lineFixUsedUp": "วันนี้ใช้สิทธิ์แก้ประโยคครบแล้ว พรุ่งนี้จะใช้ได้อีก",
+    "planLineFix": "แก้ประโยควันละ {n} ครั้ง",
+    "planLineFixUnlimited": "แก้ประโยคได้ไม่จำกัดต่อวัน",
+    "planStatusFix": "{plan} · วันนี้เหลือโทร {left} นาที · แก้ประโยค {used}/{limit}"
   },
   "hi": {
     "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
@@ -7150,6 +7230,14 @@
     "opicCompare": "तुलना",
     "opicRoutine": "दिनचर्या",
     "opicSolve": "रोल प्ले",
-    "opicSurprise": "अचानक विषय"
+    "opicSurprise": "अचानक विषय",
+    "lineFixTitle": "वाक्य सुधारें",
+    "lineFixGo": "सुधारें",
+    "lineFixClean": "सुधारने को कुछ नहीं है",
+    "lineFixFreeUsed": "आपके मुफ़्त वाक्य सुधार पूरे हो गए",
+    "lineFixUsedUp": "आज के वाक्य सुधार पूरे हो गए। कल फिर मिलेंगे।",
+    "planLineFix": "रोज़ {n} वाक्य सुधार",
+    "planLineFixUnlimited": "वाक्य सुधार की कोई रोज़ाना सीमा नहीं",
+    "planStatusFix": "{plan} · आज कॉल के {left} मिनट बाकी · वाक्य सुधार {used}/{limit}"
   }
 }

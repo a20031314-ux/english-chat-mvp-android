@@ -38,8 +38,10 @@
 │              → 분석(client.ts → /api/exam/opic/listen 글로 옮기기 · analyze 문항마다 answer → report) → 결과 opic/Result(예상 등급 범위 · 문항 → 교정·내 답안 다듬기·어디서 막혔나 · 다시 말하기 비교 again)
 │              기록은 이 폰 IndexedDB opicExam(store.ts — 20회, 녹음은 최근 3회), 서버에는 안 남김
 │
-├ 회화 talk ─ SoloTalkTab: AI 튜터 카드(AiTutorRow — 고른·팔로우한 튜터마다 [통화 | 채팅], 숙제 줄 TutorHomework·점) · 지난 통화 다섯(CallRow) → 통화 기록
-│           │   └ 채팅 → ChatWindow(튜터별 대화방 — ⋮ 튜터 목소리·말 빠르기·튜터가 쓰는 말·고친 문장 보기·채팅 기록 · 편한 말 줄 → 표현 보기 ExpressionPeek → 같이 배우기 studyMap/StudyChips), 위에 ‹ 회화
+├ 회화 talk ─ SoloTalkTab: AI 튜터 카드(AiTutorRow — 고른·팔로우한 튜터마다 [통화], 숙제 줄 TutorHomework·점, 줄을 누르면 튜터 프로필 AiTutorSheet) · 문장 고치기 · 지난 통화 다섯(CallRow) → 통화 기록
+│           │   ├ 문장 고치기 SentenceFix(lib/sentenceFix.ts) — 학습 언어 줄 → /api/chat fixOnly(교정만, 채팅 한 통으로 셈) → 위험한 교정은 /api/chat/verify · 편한 말 줄 → 표현 보기(how_to_say) → 카드 LineTools(듣기·분석·📕), 마지막 다섯 줄 fixedLines.v1 이 폰
+│           │   ├ 튜터 프로필 맨 아래 TutorSettings — 쓰는 말 · 목소리 · 말 빠르기 · 내 말 기다리기 · 퀴즈 예문 나누기(채팅 ⋮과 같은 부품)
+│           │   └ (숨김 `lib/aiChat.ts` AI_CHAT_OPEN, 점검용 빌드 `NEXT_PUBLIC_AI_CHAT=1` — 옛 링크 ?screen=chat·openTab chat은 회화로) 채팅 → ChatWindow(튜터별 대화방 — ⋮ 튜터 목소리·말 빠르기·튜터가 쓰는 말·고친 문장 보기·채팅 기록 · 편한 말 줄 → 표현 보기 ExpressionPeek → 같이 배우기 studyMap/StudyChips), 위에 ‹ 회화
 │           (숨김 — 커뮤니티를 열면 이 자리에 rooms/MessagesTab: 튜터 카드 + 단체방(팀이면 "대화 | 워크스페이스", 📞 비공개 Room) + 1:1 메시지(📞 rooms/RoomCall))
 ├ 영상 video ─ [영상 | 읽기(준비 중)] · 이달의 영상 · 링크 넣기 · 학습 언어 자막 · 문장 바 → 문장분석 시트
 ├ 기록 log ─ StudyMapTab view="log" → NotebookSection LogBody [배운 것 | 단어 사전] · ? 사용법 My 장의 그 칸(lib/guide/slides.ts covers)
@@ -112,14 +114,14 @@
 - 다른 영역이 씀: `AppHome` ← 사람 탭, 웹 전용 페이지 · `FullScreenLayer` ← 여러 영역 10곳 · `TabIcons` ← 여러 영역 7곳
 
 ### 회화 탭 — AI 튜터 카드·지난 통화 (숨긴 커뮤니티: 1:1 메시지·단체방·팀) `talk`
-- 화면: `AiTutorRow` · `SoloTalkTab` · `rooms/MateAsk` · `rooms/MessagesTab` · `rooms/RoomDm` · `rooms/RoomGroups` · `rooms/TeamSpace`
+- 화면: `AiTutorRow` · `SentenceFix` · `SoloTalkTab` · `rooms/MateAsk` · `rooms/MessagesTab` · `rooms/RoomDm` · `rooms/RoomGroups` · `rooms/TeamSpace`
 - API: `dm`(사람 탭, Room 탭, 계정·로그인) · `groups`(사람 탭, Room 탭, 계정·로그인)
 - 다른 영역이 씀: `AiTutorRow` ← 앱 틀 · `SoloTalkTab` ← 앱 틀 · `rooms/MateAsk` ← 사람 탭, Room 탭 · `rooms/MessagesTab` ← 앱 틀 · `rooms/RoomDm` ← 앱 틀, Room 탭 · `rooms/RoomGroups` ← 앱 틀, 사람 탭
 
 ### AI 채팅 (회화 → AI 튜터 카드) `chat`
 - 화면: `ChatHistoryPanel` · `ChatWindow` · `ExpressionPeek` · `MessageBubble` · `ReportContentDialog` · `conversation/LineTools`
 - API: `chat`(회화 탭, 사람 탭, Room 탭, 계정·로그인) · `chat/verify`(회화 탭, 사람 탭, Room 탭, 계정·로그인) · `report`
-- 다른 영역이 씀: `ChatWindow` ← 앱 틀 · `conversation/LineTools` ← AI 통화, Room 탭
+- 다른 영역이 씀: `ChatWindow` ← 앱 틀 · `conversation/LineTools` ← 회화 탭, AI 통화, Room 탭
 
 ### AI 통화 (어디서나 뜨는 층 CallHost — 회화 탭·튜터 프로필 📞) `call`
 - 화면: `CallHost` · `CallList` · `RoleplayPast` · `RoleplayReview` · `RoleplayScreen` · `roleplay/CallParts` · `roleplay/CallRecap` · `roleplay/CallReplay` · `roleplay/TurnDiagBox` · `roleplay/callHooks`
@@ -127,13 +129,13 @@
 - 다른 영역이 씀: `CallHost` ← 앱 틀 · `CallList` ← 회화 탭 · `RoleplayReview` ← 홈·기록 탭, 시험 탭 · `roleplay/CallParts` ← 홈·기록 탭
 
 ### 말하기·통화 공용 부품 — 한 줄 말해 보기, 통화 화면 조각·말풍선 얼굴 자리 (AI 통화·사람 통화·채팅·My가 같이 씀) `speech`
-- 화면: `speech/Attempt` · `speech/CallKit`
-- 다른 영역이 씀: `speech/Attempt` ← AI 통화, 홈·기록 탭 · `speech/CallKit` ← 회화 탭, AI 채팅, AI 통화, Room 탭
+- 화면: `TutorSettings` · `speech/Attempt` · `speech/CallKit`
+- 다른 영역이 씀: `TutorSettings` ← AI 채팅, 사람 탭 · `speech/Attempt` ← AI 통화, 홈·기록 탭 · `speech/CallKit` ← 회화 탭, AI 채팅, AI 통화, Room 탭
 
 ### 문장분석·표현 시트 (여러 화면에서 열림) `sheet`
 - 화면: `AnalyzableEnglish` · `EnglishAnalysisProvider` · `EnglishAnalysisViewer` · `ExpressionInsightProvider` · `ExpressionInsightSheet` · `FindInMy` · `SelectableEnglishText` · `SentenceAskPanel` · `TTSButton` · `VocabPreviewProvider` · `VocabSenseList` · `VocabWordPreview`
 - API: `expression-ask` · `expression-insight` · `expression-units` · `learning-spans` · `translate`(여러 영역 6곳) · `tts`(AI 통화, 홈·기록 탭, 시험 탭) · `vocab/gloss` · `vocab`
-- 다른 영역이 씀: `AnalyzableEnglish` ← AI 채팅, 영상 학습 탭 · `EnglishAnalysisProvider` ← 앱 틀 · `ExpressionInsightProvider` ← 앱 틀 · `FindInMy` ← AI 통화 · `SelectableEnglishText` ← AI 채팅 · `TTSButton` ← AI 채팅, AI 통화, 홈·기록 탭, 시험 탭
+- 다른 영역이 씀: `AnalyzableEnglish` ← 회화 탭, AI 채팅, 영상 학습 탭 · `EnglishAnalysisProvider` ← 앱 틀 · `ExpressionInsightProvider` ← 앱 틀 · `FindInMy` ← AI 통화 · `SelectableEnglishText` ← AI 채팅 · `TTSButton` ← AI 채팅, AI 통화, 홈·기록 탭, 시험 탭
 
 ### 학습 기록 공통 — 표현 장부·튜터 요약 (여러 화면이 같이 씀) `learner`
 - API: `learner/brief` · `learner/comprehension`(문장분석·표현 시트, 영상 학습 탭) · `learner/growth` · `learner/ledger`(회화 탭, AI 채팅, AI 통화) · `learner/next` · `learner/self-check`(홈·기록 탭)
@@ -146,7 +148,7 @@
 ### 사람 탭 — 프로필 목록·게시판·사진 `people`
 - 화면: `AiTutorProfile` · `ProfileFrame` · `SuspendedNotice` · `rooms/BoardView` · `rooms/IconEditor` · `rooms/IconPacks` · `rooms/MediaImage` · `rooms/PeopleTab` · `rooms/RoomPeople`
 - API: `board`(회화 탭, Room 탭, 계정·로그인) · `icons`(회화 탭, Room 탭, 계정·로그인) · `media`(Room 탭) · `social`(회화 탭, Room 탭, 계정·로그인)
-- 다른 영역이 씀: `AiTutorProfile` ← 앱 틀, 회화 탭, AI 채팅, AI 통화, 홈·기록 탭 · `ProfileFrame` ← Room 탭 · `SuspendedNotice` ← 앱 틀 · `rooms/IconPacks` ← 회화 탭, Room 탭 · `rooms/MediaImage` ← 회화 탭 · `rooms/PeopleTab` ← 앱 틀
+- 다른 영역이 씀: `AiTutorProfile` ← 여러 영역 6곳 · `ProfileFrame` ← Room 탭 · `SuspendedNotice` ← 앱 틀 · `rooms/IconPacks` ← 회화 탭, Room 탭 · `rooms/MediaImage` ← 회화 탭 · `rooms/PeopleTab` ← 앱 틀
 
 ### Room 탭 — 말하는 방 `room`
 - 화면: `rooms/RoomCall` · `rooms/RoomGame` · `rooms/RoomParts` · `rooms/RoomView` · `rooms/RoomsScreen` · `rooms/VideoStage`
@@ -177,11 +179,11 @@
 - 화면: `BillingScreen` · `NativeAdSlot` · `PointStore` · `PointsIcon` · `WebAdSlot`
 - API: `ads/config`(앱 틀, AI 채팅, AI 통화, Room 탭, 홈·기록 탭) · `ads/ssv` · `ads/txt` · `entitlement`(여러 영역 14곳) · `points/sync`(여러 영역 14곳)
 - 웹 페이지: `/subscribe`
-- 다른 영역이 씀: `BillingScreen` ← 앱 틀, AI 채팅, 영상 학습 탭, 사람 탭 · `NativeAdSlot` ← 여러 영역 6곳 · `PointsIcon` ← 영상 학습 탭, 의견 보내기·반영 소식
+- 다른 영역이 씀: `BillingScreen` ← 앱 틀, 회화 탭, AI 채팅, 영상 학습 탭, 사람 탭 · `NativeAdSlot` ← 여러 영역 6곳 · `PointsIcon` ← 영상 학습 탭, 의견 보내기·반영 소식
 
 ### 친구 초대·보상 `invite`
 - 화면: `invite/InviteButton` · `invite/InviteRewards` · `invite/InviteWelcome`
-- API: `invite`(여러 영역 8곳)
+- API: `invite`(여러 영역 9곳)
 - 웹 페이지: `/invite`
 - 다른 영역이 씀: `invite/InviteButton` ← 사람 탭, Room 탭 · `invite/InviteRewards` ← 앱 틀, 사람 탭 · `invite/InviteWelcome` ← 앱 틀
 

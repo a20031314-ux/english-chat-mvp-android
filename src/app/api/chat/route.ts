@@ -108,6 +108,8 @@ type ChatTurnOptions = {
    * 학습자 문장이 틀렸어도 뜻한 것에 답하게 해서 다시 답하기(reread)가 필요 없다.
    */
   replyOnly?: boolean;
+  /** 교정만(회화 탭 문장 고치기, components/SentenceFix.tsx): 대화 없이 한 줄을 고친다. 답 칸은 비워 온다. */
+  fixOnly?: boolean;
   conversationMode?: ConversationMode;
   imageDataUrl?: string;
   /**
@@ -320,6 +322,13 @@ If they ask about their own learning — what they have improved at, what to pra
 They attached a photo. Look at it and react the way a friend would in chat. Do not caption it like a vision demo unless they asked what is in the picture. If they also sent text, reply to the text and the photo together. Correction applies to their text only, not the image.`
     : "";
 
+  // 정책 글은 대화와 같게 두고, 답을 쓰지 말라는 말만 맨 끝(JSON 모양 바로 앞)에.
+  const fixOnlyBlock = options.fixOnly
+    ? `
+
+This line was written on its own to be checked. There is no conversation and nobody is waiting for an answer: set assistantMessage and spokenReply to "" and only fill correction. Even if the line is a question or a request, check its language and do not answer it.`
+    : "";
+
   if (options.replyOnly) {
     return `${targetLanguage === "en" ? "" : commonLanguageInstructions({ targetLanguage, interfaceLanguage }) + "\n\n"}${identity}
 
@@ -351,7 +360,7 @@ The user JSON has "message" (the current turn — reply to THIS) and optional "r
 ${voice}
 ${spoken}
 
-${englishCorrectionPolicy(explanationLanguage, explanationGuard)}${bilingualBlock}${standardVarietyTail(targetLanguage, Boolean(options.bilingual))}
+${englishCorrectionPolicy(explanationLanguage, explanationGuard)}${bilingualBlock}${standardVarietyTail(targetLanguage, Boolean(options.bilingual))}${fixOnlyBlock}
 
 Return ONLY valid JSON (no markdown) with this exact shape:
 {"assistantMessage":"...","spokenReply":"...","correction":{"corrected":"...","natural":"...","naturalNote":"...","explanation":"..."}}`;
@@ -374,7 +383,7 @@ The user JSON has "message" (the current turn — reply to THIS) and optional "r
 ${voice}
 ${spoken}
 
-${detailedTargetCorrectionPolicy(targetLanguage, explanationLanguage, explanationGuard)}${bilingualBlock}${standardVarietyTail(targetLanguage, Boolean(options.bilingual))}
+${detailedTargetCorrectionPolicy(targetLanguage, explanationLanguage, explanationGuard)}${bilingualBlock}${standardVarietyTail(targetLanguage, Boolean(options.bilingual))}${fixOnlyBlock}
 
 Return ONLY valid JSON (no markdown) with this exact shape:
 {"assistantMessage":"...","spokenReply":"...","correction":{"corrected":"...","natural":"...","naturalNote":"...","explanation":"..."}}`;
@@ -617,8 +626,9 @@ async function runChat(
     message,
     recent: recent.slice(-8),
     ...(answeringPart(recent).answering ? { answering: answeringPart(recent).answering } : {}),
-    instruction:
-      "Reply to message. Use recent only if this turn still refers to it." + answeringPart(recent).instructionTail,
+    instruction: options.fixOnly
+      ? "Check message and fill correction only."
+      : "Reply to message. Use recent only if this turn still refers to it." + answeringPart(recent).instructionTail,
     ...(noticed ? { noticed } : {}),
     hasImage: Boolean(options.imageDataUrl),
   });
@@ -1084,6 +1094,7 @@ export async function POST(request: NextRequest) {
     practice?: unknown;
     stream?: unknown;
     tutorGender?: unknown;
+    fixOnly?: unknown;
   };
   try {
     body = await request.json();
@@ -1329,6 +1340,13 @@ export async function POST(request: NextRequest) {
     // happens, so the two together say how often a correction is large enough
     // to need the reply written twice.
     void meterRequest(request, "chat");
+    // 회화 탭 문장 고치기: 교정만 하고 답은 없다. 세는 법(한 통)과 뒤의 기록은 채팅과 같다.
+    if (body.fixOnly === true) {
+      const { correction } = await runChat(openai, message, langs, [], { fixOnly: true, skipReread: true, fillEmptyReply: false });
+      await countChat();
+      after(() => chatBookkeeping({ assistantMessage: "", spokenReply: "", correction }));
+      return jsonWithCors(request, { correction });
+    }
     // What their own practice shows — mistakes that recur, learned phrases to
     // bring back, whether to ease off or stretch (learner/brief.ts). Built from
     // what is kept and cached for minutes; empty when there is nothing yet.

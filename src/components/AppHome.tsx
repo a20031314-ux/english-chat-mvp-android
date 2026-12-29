@@ -3,6 +3,7 @@
 import { noteSpot, takeSpotPart, touchSpot } from "@/lib/resumeSpot";
 import { AiConsentGate } from "@/components/AiConsentGate";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { aiChatOpen } from "@/lib/aiChat";
 import { warmUpAds } from "@/lib/ads";
 import { ChatWindow } from "@/components/ChatWindow";
 import { FirstLanguagePick, LanguageSettingsButton } from "@/components/LanguagePick";
@@ -38,6 +39,7 @@ import { requestGroup } from "@/lib/rooms/openDm";
 import { MessagesTab } from "@/components/rooms/MessagesTab";
 import { AiTutorRows } from "@/components/AiTutorRow";
 import { callTutor } from "@/components/AiTutorProfile";
+import type { TutorGender } from "@/lib/chatPartner";
 import { writeTutorGender } from "@/lib/tutorGender";
 import { useInbox } from "@/components/rooms/RoomDm";
 import { useGroups } from "@/components/rooms/RoomGroups";
@@ -77,7 +79,13 @@ function isAppTab(value: string | null): value is AppTab {
   return TABS.includes(value as AppTab);
 }
 
+/** 옛 링크·다시 켠 자리의 화면. AI 채팅을 숨긴 동안(lib/aiChat.ts) 채팅으로 가던 것은 모두 회화로. */
 function resolveTab(raw: string | null | undefined): AppTab {
+  const tab = tabOfLink(raw);
+  return tab === "chat" && !aiChatOpen() ? "talk" : tab;
+}
+
+function tabOfLink(raw: string | null | undefined): AppTab {
   // 첫 화면은 홈.
   if (!raw) return "map";
   if (raw === "home" || raw === "saved") return "chat";
@@ -237,7 +245,8 @@ function AppHomeInner({
   const openTab = useCallback(
     (asked: AppTab) => {
       // 사람 기능이 없는 앱에서 옛 버튼·링크가 그 탭을 부르면 회화로(사용법에도 그 장이 없다).
-      const requested: AppTab = PEOPLE_TABS.includes(asked) && !socialFeaturesEnabled() ? "talk" : asked;
+      const closed = (PEOPLE_TABS.includes(asked) && !socialFeaturesEnabled()) || (asked === "chat" && !aiChatOpen());
+      const requested: AppTab = closed ? "talk" : asked;
       const feature = featureOfTab(requested);
       const hidden = feature !== null && !isFeatureOn(offList ? (offList.split(",") as FeatureId[]) : [], feature) ? feature : null;
       if (hidden) {
@@ -299,13 +308,21 @@ function AppHomeInner({
   // 사용법(?): 대화 목록은 채팅 안내, 사람은 말하는 방 안내를 같이 쓴다.
   // 사용법 창: "?"는 지금 화면의 기능 칸으로 열고(GuideSheet SCREEN_CHAPTER), 묶음마다 "이 화면으로 가기".
   const guideGo: GuideGo[] = [
-    "chat",
+    ...(aiChatOpen() ? (["chat"] as const) : []),
     ...(roleplayAvailable ? (["roleplay"] as const) : []),
     "video",
     "map",
     ...(socialOn ? (["talk", "people", "rooms"] as const) : []),
   ];
   const goFromGuide = (go: GuideGo) => openTab(go === "notes" ? "log" : go);
+
+  // 튜터 줄 → 그 튜터와의 채팅. 숨긴 동안은 문이 없다.
+  const chatWith = aiChatOpen()
+    ? (gender: TutorGender) => {
+        writeTutorGender(targetLanguage, gender);
+        openTab("chat");
+      }
+    : null;
 
   if (pickPending) {
     return (
@@ -363,7 +380,7 @@ function AppHomeInner({
             <div
               className="relative z-0 min-h-0 flex-1 overflow-hidden p-2 pb-0 sm:p-4 sm:pb-0"
             >
-              <div
+              {aiChatOpen() ? <div
                 className={
                   shownTab === "chat"
                     ? "h-full"
@@ -378,7 +395,7 @@ function AppHomeInner({
                   onCall={callOn ? () => openTab("roleplay") : null}
                   callLabel={ui.talkAiCall}
                 />
-              </div>
+              </div> : null}
 
               <div
                 className={
@@ -419,10 +436,7 @@ function AppHomeInner({
                   locale={locale}
                   targetLanguage={targetLanguage}
                   canCall={callOn}
-                  onChat={(gender) => {
-                    writeTutorGender(targetLanguage, gender);
-                    openTab("chat");
-                  }}
+                  onChat={chatWith}
                 />
               ) : null}
 
@@ -441,10 +455,7 @@ function AppHomeInner({
                       <AiTutorRows
                         ui={ui}
                         canCall={callOn}
-                        onChat={(gender) => {
-                          writeTutorGender(targetLanguage, gender);
-                          openTab("chat");
-                        }}
+                        onChat={chatWith}
                         onCall={(gender) => callTutor(targetLanguage, gender)}
                         targetLanguage={targetLanguage}
                       />
