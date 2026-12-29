@@ -142,7 +142,7 @@ export function FlipDeck({
               }}
               className="rounded-full bg-white/90 px-4 py-2 text-note font-semibold text-slate-900"
             >
-              ▶ {ui.keepTitle}
+              ▶ {ui.quizTag}
             </button>
           ) : null}
           {/* 끝 화면 아래 네이티브 하나(버튼과 한 줄 넘게 띄움). */}

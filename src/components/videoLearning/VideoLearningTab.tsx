@@ -3,7 +3,6 @@
 import { TabTitle } from "@/components/TabIcons";
 import { enterScene } from "@/lib/notes/sceneShots";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { maybeShowInterstitial } from "@/lib/ads";
 import { videoImportAvailable } from "@/lib/platform";
 
 const noSubscribe = () => () => {};
@@ -18,6 +17,7 @@ import {
   type VideoPlayerHandle,
 } from "@/components/videoLearning/VideoPlayer";
 import { CatalogLibrary } from "@/components/videoLearning/CatalogLibrary";
+import { onAppIntent } from "@/lib/appIntents";
 import { VideoUrlInput } from "@/components/videoLearning/VideoUrlInput";
 import { ContentDiscoveryPanel } from "@/components/contentDiscovery/ContentDiscoveryPanel";
 import { useBillingUi } from "@/components/BillingScreen";
@@ -227,19 +227,6 @@ export function VideoLearningTab({
     setWatchFullscreen(false);
     setToast(null);
   }, [replaceBaseline]);
-
-  // 영상을 몇 분 넘게 보고 나오면 전면 광고(자연스러운 끝, lib/ads.ts "videoLeave"). 보는 중에는 없음.
-  const watchStartedAt = useRef(0);
-  useEffect(() => {
-    if (phase === "watching") {
-      watchStartedAt.current = Date.now();
-      return;
-    }
-    if (!watchStartedAt.current) return;
-    const watchedSeconds = (Date.now() - watchStartedAt.current) / 1000;
-    watchStartedAt.current = 0;
-    void maybeShowInterstitial("videoLeave", watchedSeconds);
-  }, [phase]);
 
   const languageRef = useRef(targetLanguage);
   useEffect(() => {
@@ -747,6 +734,13 @@ export function VideoLearningTab({
   };
 
 
+  // 홈 "이어 보기"에서 고른 저장 영상.
+  const loadRef = useRef(loadVideo);
+  useEffect(() => {
+    loadRef.current = loadVideo;
+  });
+  useEffect(() => onAppIntent("openVideo", ({ url }) => loadRef.current(url)), []);
+
   const durationHint = Math.max(
     durationSeconds,
     preparedRef.current?.durationSeconds ?? 0,
@@ -770,6 +764,13 @@ export function VideoLearningTab({
           ) : null}
           <TabTitle tab="video" label={ui.homeTabVideo} />
         </div>
+        {/* 영상 · 읽기 — 읽기는 아직 자료가 없어 눌리지 않는다. */}
+        {phase === "input" ? (
+          <div role="group" className="flex gap-1.5 text-caption">
+            <span aria-current="true" className="rounded-full bg-platinum px-3 py-1 font-semibold text-canvas">{ui.discoverTypeVideo}</span>
+            <span data-reading-soon className="rounded-full border border-line px-3 py-1 text-slate-500">{`${ui.discoverTypeReading} · ${ui.examSoon}`}</span>
+          </div>
+        ) : null}
       </header>
 
       {phase === "input" || phase === "extracting" ? (

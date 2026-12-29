@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { QuestionView, type Answer } from "@/components/studyMap/QuizPlayer";
 import { NativeAdSlot, useNativeRefresh } from "@/components/NativeAdSlot";
-import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
 import type { QuizQuestion } from "@/lib/curriculum/quiz";
 import { stopTts } from "@/lib/ttsPlayer";
+import { TODAY_GOAL } from "@/lib/curriculum/todayCards";
 import { quizShapeOf } from "@/lib/curriculum/missKind";
 import { segmentWords } from "@/lib/wordSegments";
 
@@ -17,8 +17,16 @@ import { segmentWords } from "@/lib/wordSegments";
  */
 export type QuizBatch = { questions: QuizQuestion[]; keys: string[] };
 
-/** 광고 한 묶음 = 문제 10개(2026-11-01): 넘긴 뒤 다음 묶음으로 갈 때 전면 한 번(quizBreak). 아래 네이티브는 문제가 바뀔 때 60초마다(useNativeRefresh). */
-const AD_ROUND = 10;
+/** 한 판 = 답한 문제 수(오늘의 목표와 같음). 넘기면 끝 화면(renderEnd), 이어서 하기를 누르면 다음 문제부터 새 판. */
+export type QuizRoundEnd = {
+  /** 이 판에서 답한 수·맞힌 수. */
+  total: number;
+  right: number;
+  /** 틀린 소재 열쇠(겹치면 한 번). */
+  missed: string[];
+  onContinue: () => void;
+};
+type RoundAnswer = { correct: boolean; missed: string[] };
 
 export function InlineQuiz({
   ui,
@@ -33,6 +41,7 @@ export function InlineQuiz({
   explainLink = false,
   dictDoor = false,
   adKey,
+  renderEnd,
 }: {
   ui: UICopy;
   locale: string;
@@ -50,19 +59,19 @@ export function InlineQuiz({
   explainLink?: boolean;
   /** 답한 뒤 사전 문(개편 Quizbank, QuestionView dictDoor). */
   dictDoor?: boolean;
-  /**
-   * Quizbank에서 이어 푸는 퀴즈(있으면): 문제 아래 네이티브(Quizbank 전체 화면에서만, 문제가 바뀔 때 60초 넘었으면 새 광고)와
-   * 10문제를 넘긴 뒤 묶음 경계의 전면(quizBreak). 오늘 할 것의 한 문제에는 없음(항목 사이 광고 없음).
-   */
+  /** 있으면 문제 아래 네이티브 광고 하나(문제가 바뀔 때 60초 넘었으면 새 광고). */
   adKey?: string;
+  /** 있으면 TODAY_GOAL 문제마다 끝 화면. */
+  renderEnd?: (end: QuizRoundEnd) => React.ReactNode;
 }) {
   const [batch, setBatch] = useState<QuizBatch | null>(null);
   const [index, setIndex] = useState(0);
   const [answered, setAnswered] = useState<Answer | null>(null);
   // 묶음마다 번호 — 다음 묶음 첫 문제가 같은 열쇠여도 고른 답이 남지 않게.
   const [serial, setSerial] = useState(0);
-  // 지난 쉼 뒤 답한 문제 수(전면 묶음 경계).
-  const sinceBreak = useRef(0);
+  // 이번 판에서 답한 것과 끝 화면.
+  const [answers, setAnswers] = useState<RoundAnswer[]>([]);
+  const [ended, setEnded] = useState(false);
   // 문제 아래 네이티브 교체 번호 — 문제가 바뀔 때 앞 광고가 60초 넘었으면 새것(문제 도중에는 안 바꿈).
   const adRound = useNativeRefresh(`${serial}-${index}`);
   const makeRef = useRef(make);
@@ -75,6 +84,8 @@ export function InlineQuiz({
     setIndex(0);
     setAnswered(null);
     setSerial((n) => n + 1);
+    setAnswers([]);
+    setEnded(false);
   }, [resetKey]);
   // 재료(낱말 카드 등)가 늦게 오면 첫 make()가 비어 "오늘 끝"에 머문다(2026-10-31) — 비어 있을 때만 다시.
   const emptyRef = useRef(true);
@@ -100,20 +111,35 @@ export function InlineQuiz({
 
   const question = batch?.questions[index];
   if (!batch || !question) return <>{empty}</>;
-  const next = () => {
+  const advance = () => {
     setAnswered(null);
     if (index + 1 < batch.questions.length) {
       setIndex(index + 1);
       return;
     }
-    // 묶음 경계: 10문제를 넘겼으면 쉼 — 전면은 다음 묶음을 받는 이 순간에만(문제 도중·답 보기 중에는 없음, 3분 간격은 lib/ads.ts).
-    if (adKey && sinceBreak.current >= AD_ROUND) {
-      sinceBreak.current = 0;
-      void maybeShowInterstitial("quizBreak");
-    }
     setBatch(makeRef.current());
     setIndex(0);
     setSerial((n) => n + 1);
+  };
+  if (ended && renderEnd)
+    return (
+      <>
+        {/* eslint-disable-next-line react-hooks/refs -- onContinue는 누를 때만 불린다(그때 다음 묶음을 만든다) */}
+        {renderEnd({
+          total: answers.length,
+          right: answers.filter((one) => one.correct).length,
+          missed: [...new Set(answers.flatMap((one) => one.missed))],
+          onContinue: () => {
+            setAnswers([]);
+            setEnded(false);
+            advance();
+          },
+        })}
+      </>
+    );
+  const next = () => {
+    if (renderEnd && answers.length >= TODAY_GOAL) setEnded(true);
+    else advance();
   };
   return (
     <div data-inline-quiz className="mt-1">
@@ -127,7 +153,9 @@ export function InlineQuiz({
         onAnswer={(value) => {
           if (answered) return;
           setAnswered(value);
-          sinceBreak.current += 1;
+          const key = batch.keys[index] ?? "";
+          const missed = value.parts?.length ? value.parts.filter((part) => !part.seen && !part.correct).map((part) => part.key) : value.correct || !key ? [] : [key];
+          setAnswers((now) => [...now, { correct: value.correct, missed }]);
           // 복합 문제는 소재(열쇠)마다 따로 기록(curriculum/multiQuiz.ts).
           if (value.parts?.length) {
             if (onParts) onParts(value.parts);
@@ -140,7 +168,7 @@ export function InlineQuiz({
         explainLink={explainLink}
         dictDoor={dictDoor}
       />
-      {/* Quizbank 문제 아래 빈 공간에 네이티브 하나(바닥 칸·전체 화면 모두 — My 탭은 배너가 없어 한 화면에 광고 하나) — 입력칸·버튼과 한 줄 넘게 띄우고, 키보드가 올라오면 숨김, 문제가 바뀔 때 60초 넘었으면 새 광고. */}
+      {/* 퀴즈 문제 아래 빈 공간에 네이티브 하나 — 입력칸·버튼과 한 줄 넘게 띄우고, 키보드가 올라오면 숨김, 문제가 바뀔 때 60초 넘었으면 새 광고. */}
       {adKey ? <NativeAdSlot feedId="quiz-inline" slotKey={`${adKey}-${adRound}`} spaced /> : null}
     </div>
   );

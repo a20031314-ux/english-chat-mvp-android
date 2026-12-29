@@ -8,8 +8,9 @@ import { gaugeField, noteStat, RANDOM_SHARE, statField } from "@/lib/curriculum/
 import { expressionAsk, grammarAsk, paragraphQuestion } from "@/lib/curriculum/ladderQuiz";
 import { loadParas, loadSpots, parasAt, spotsFor } from "@/lib/curriculum/spotLoad";
 import type { PreparedItem } from "@/lib/curriculum/preparedQuiz";
-import { answeredToday, reviewKeys as ledgerReview, TODAY_GOAL } from "@/lib/curriculum/todayCards";
-import { LEDGER_EVENT, noteLedger, readLedger } from "@/lib/curriculum/logLedger";
+import { useAnsweredToday } from "@/lib/curriculum/useAnsweredToday";
+import { reviewKeys as ledgerReview, TODAY_GOAL } from "@/lib/curriculum/todayCards";
+import { noteLedger, readLedger } from "@/lib/curriculum/logLedger";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePremium } from "@/contexts/PremiumContext";
 import { apiUrl } from "@/lib/apiBase";
@@ -31,7 +32,7 @@ import { usePrepared } from "@/lib/curriculum/preparedLoad";
 import { peekBank, stageCuts, wordKey } from "@/lib/curriculum/vocabBank";
 import { levelOf, noteLevelBatch, pickLevelWords, presumedWords, tooEarly } from "@/lib/curriculum/vocabLevel";
 import { gapSources, gapsFromCards, mergeGaps, readLocalGaps } from "@/lib/curriculum/gaps";
-import { InlineQuiz, type QuizBatch } from "@/components/studyMap/InlineQuiz";
+import { InlineQuiz, type QuizBatch, type QuizRoundEnd } from "@/components/studyMap/InlineQuiz";
 import { useStageGlosses } from "@/lib/curriculum/useStageGlosses";
 import { recordQuiz, type QuizLog } from "@/lib/curriculum/nextStudy";
 import { commonWords, hitsIn, readTalks, shareable, talkShareOn } from "@/lib/curriculum/talkQuiz";
@@ -47,28 +48,10 @@ import { useVocabPreviewOptional } from "@/contexts/VocabPreviewContext";
  * Quizbank — 한 흐름 퀴즈(설계 hub/app/QUIZ.md §3): Logbank 오늘 카드가 맡긴 열쇠 →
  * 다시 볼 것(장부 todayCards.ts reviewKeys)과 새 묶음(낱말 수준 어림 vocabLevel + 표현 카드 + 넣어 둔 문법·표현 문제) 번갈아.
  * 낱말은 예문 속 뜻만(고르기·스스로 체크), 문법·표현은 사다리(ladder.ts — 고르기 → 빈칸 쓰기 → 틀린 곳 → 문장 만들기), 결과는 사건 장부(logLedger)·quizDays·서버 익힘(/api/curriculum/scripts check).
- * 칸 몸통(keep)과 칸 밖에 떠야 하는 것(overlays)을 children으로 넘긴다 — 칸을 그리는 쪽은 notes/NotebookSection.
+ * 홈의 퀴즈 화면(notes/NotebookSection, 전체 화면) 안을 그린다. 10문제마다 끝 화면(renderEnd).
  */
 
 const REVIEW_EVENT = "lb-review";
-
-/** 오늘 퀴즈로 답한 서로 다른 열쇠 수. 자정을 넘기면 그 시각의 오늘로 다시 센다. */
-function useAnsweredToday(language: string): number {
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    const on = (event: Event) => {
-      const detail = (event as CustomEvent<{ language?: string }>).detail;
-      if (!detail?.language || detail.language === language) setTick((n) => n + 1);
-    };
-    window.addEventListener(LEDGER_EVENT, on);
-    return () => window.removeEventListener(LEDGER_EVENT, on);
-  }, [language]);
-  return useMemo(() => {
-    void tick;
-    const today = dayOfSeconds(Math.floor(Date.now() / 1000));
-    return answeredToday(readLedger(language), today, (t) => dayOfSeconds(t));
-  }, [language, tick]);
-}
 
 function localDay(now = new Date()): string {
   return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
@@ -97,7 +80,7 @@ export function Quizbank({
   review: initialReview,
   redo = [],
   cards = [],
-  children,
+  renderEnd,
 }: {
   ui: UICopy;
   locale: string;
@@ -108,7 +91,8 @@ export function Quizbank({
   cards?: readonly { wrong: string; right: string; note: string; at: number; kind?: string }[];
   /** 튜터가 같은 틀을 두 번 고친 것(/api/notebook redo). */
   redo?: readonly { frame: string; card: QuizCard }[];
-  children: (parts: { keep: { summary: ReactNode; body: ReactNode }; review: { summary: ReactNode; body: ReactNode }; overlays: ReactNode }) => ReactNode;
+  /** 10문제를 풀 때마다 보이는 끝 화면(studyMap/QuizEnd). */
+  renderEnd: (end: QuizRoundEnd) => ReactNode;
 }) {
   // 문장구조·대본 이름은 앱 언어로(서버가 옮김) — 퀴즈 뜻 줄이 쓴다.
   useStageGlosses(language, stage, locale);
@@ -614,7 +598,7 @@ export function Quizbank({
     saveGauge(language, next);
     setGauge(next);
   };
-  const keepBody = (
+  return (
     <div data-keep-learning data-focus-serial={focusSerial}>
       {/* 게이지: 이름표(discoverLevelLabel) + 오른쪽으로 갈수록 높아지는 막대 다섯(지금 칸까지 채움) — 글 설명 없이 난이도 조절로 보이게(사용자 2026-11-22 C안). 다음 묶음부터 바뀐다. */}
       <div data-quiz-gauge={gauge} className="mb-2 flex items-center gap-1.5">
@@ -641,7 +625,6 @@ export function Quizbank({
         </button>
         <span data-today-goal aria-label={ui.notebookToday} className={`ms-1 shrink-0 text-note tabular-nums ${answered >= TODAY_GOAL ? "text-good" : "text-slate-300"}`}>{`${Math.min(answered, TODAY_GOAL)}/${TODAY_GOAL}`}</span>
       </div>
-      {/* Today line above the question — the cell that grew lights up briefly (same numbers as the Logbank today line). */}
       <InlineQuiz
         ui={ui}
         locale={locale}
@@ -650,6 +633,7 @@ export function Quizbank({
         resetKey={`${language}|${focusSerial}`}
         make={keepMake}
         adKey="keep"
+        renderEnd={renderEnd}
         retryKey={`${bank?.next.length ?? -1}|${bank?.ready.size ?? 0}|${spotCards.size}|${prepared?.length ?? -1}`}
         onResult={recordOne}
         onParts={(parts) =>
@@ -667,11 +651,6 @@ export function Quizbank({
       />
     </div>
   );
-  return children({
-    keep: { summary: null, body: keepBody },
-    review: { summary: null, body: null },
-    overlays: null,
-  });
 }
 
 /** 넣어 둔 칸이 나온 횟수 — 퀴즈와 첫 측정·실력 확인(exam) 답을 같이 센다(첫 측정에서 본 문장 다음 문장부터). */

@@ -519,7 +519,7 @@ export function FrameLesson({
                       </span>
                     ) : null}
                   </span>
-                  <DictNotesToggle text={example.text} language={language} label={ui.languagebankTitle} />
+                  <DictNotesToggle text={example.text} language={language} label={ui.dictionaryTitle} />
                   <TTSButton text={example.text} lang={tag} voice={SCRIPT_VOICES.me} className="shrink-0" />
                 </li>
               ))}

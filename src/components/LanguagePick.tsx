@@ -5,6 +5,7 @@ import { BodyLayer } from "@/components/FullScreenLayer";
 import { LearningLanguageFlag } from "@/components/LearningLanguageFlag";
 import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
 import type { Locale, UICopy } from "@/lib/copy";
+import { ETS_NOTICE } from "@/lib/exams";
 import {
   getLearningLanguage,
   learningLanguageTextDir,
@@ -135,6 +136,10 @@ export function FirstLanguagePick({
               setPicked((list) => (list.includes(code) ? list.filter((item) => item !== code) : [...list, code]))
             }
           />
+          {/* 시험 상표 안내 — 앱을 처음 여는 화면에(ETS 요구, lib/exams.ts). */}
+          <p lang="en" dir="ltr" data-ets-notice className="mt-6 text-center text-meta leading-relaxed text-slate-500">
+            {ETS_NOTICE}
+          </p>
         </div>
         <div className="fixed inset-x-0 bottom-0 border-t border-line bg-canvas px-4 py-3">
           <button

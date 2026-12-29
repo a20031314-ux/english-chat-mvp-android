@@ -3,7 +3,6 @@
 import { bankTone, PART_BG, PART_BG_DIM, PartMark } from "@/components/studyMap/bankTone";
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { useExpressionInsightOptional } from "@/contexts/ExpressionInsightContext";
 import type { UICopy } from "@/lib/copy";
 import { clearQuizDay, dayValue, readQuizDays, type QuizDays } from "@/lib/curriculum/quizDays";
@@ -256,7 +255,6 @@ export function Logbank({
   items,
   nodeName,
   grammarName = () => "",
-  head,
 }: {
   ui: UICopy;
   locale: string;
@@ -265,7 +263,6 @@ export function Logbank({
   nodeName: (id: string) => string;
   /** 단계·문법 칸 번호 → 이름(배운 것·타임라인의 문법 카드).*/
   grammarName?: (stage: number, index: number) => string;
-  head?: ReactNode;
 }) {
   const insight = useExpressionInsightOptional();
   const { quiz, results, calls, callNotes, allDays } = useLogDays(language, items);
@@ -335,7 +332,7 @@ export function Logbank({
   const timeLegend: { cls: string; place: Place; title: string }[] = [
     { cls: "fill-info text-info", place: "call", title: ui.callRecordsTitle },
     { cls: "fill-info/55 text-info/70", place: "lesson", title: ui.framesTitle },
-    { cls: "fill-slate-400 text-slate-400", place: "quiz", title: ui.keepTitle },
+    { cls: "fill-slate-400 text-slate-400", place: "quiz", title: ui.quizTag },
   ];
   // 날 문자열이 둘(logDays localDay "2026-11-9" · 장부·기간 "2026-11-09") — 숫자로 맞춰 찾는다.
   const dayDetail = openDay ? allDays.find((one) => sameDay(one.day, openDay)) ?? null : null;
@@ -359,7 +356,6 @@ export function Logbank({
           return grammarName(stage ?? 0, index ?? 0);
         }}
       />
-      {head}
       <section data-log-period={kind} className="flex flex-col gap-3 rounded-xl border border-line p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex gap-1" role="group">
@@ -414,8 +410,6 @@ export function Logbank({
         ) : null}
       </section>
       {showTime && (sum.minutes || summary.activeDays) ? <TimeSources ui={ui} summary={summary} input={input} period={period} /> : null}
-      {/* Logbank 아래 네이티브 하나(바닥 칸·전체 화면 모두 — My 탭은 배너가 없어 한 화면에 광고 하나) — 둘러보는 목록 자리 규칙. */}
-      <NativeAdSlot feedId="my-full" slotKey="logbank-list" spaced />
       {dayDetail ? (
         <LogSheet title={dayFormat(locale, dayDetail.day)} ui={ui} onClose={() => setOpenDay(null)}>
           <DayTimeline
@@ -527,7 +521,7 @@ function TimeSources({ ui, summary, input, period }: { ui: UICopy; summary: Peri
     { icon: "call", title: ui.callRecordsTitle, count: String(summary.calls), minutes: summary.callMinutes, show: summary.calls > 0 },
     { icon: "lesson", title: ui.framesTitle, count: String(summary.lessons), minutes: minutesOf("lesson"), show: summary.lessons > 0 },
     { icon: "recall", title: ui.recallTitle, count: String(summary.recalls), minutes: minutesOf("recall"), show: summary.recalls > 0 },
-    { icon: "quiz", title: ui.keepTitle, count: ui.quizScore.replace("{n}", String(summary.quizRight)).replace("{m}", String(summary.quizN)), minutes: Math.round(summary.quizN * ESTIMATE.quizQuestion), show: summary.quizN > 0 },
+    { icon: "quiz", title: ui.quizTag, count: ui.quizScore.replace("{n}", String(summary.quizRight)).replace("{m}", String(summary.quizN)), minutes: Math.round(summary.quizN * ESTIMATE.quizQuestion), show: summary.quizN > 0 },
   ];
   const shown = rows.filter((one) => one.show);
   if (!shown.length) return <p className="text-note text-slate-500">—</p>;
@@ -563,8 +557,6 @@ function LogSheet({ title, ui, onClose, children }: { title: string; ui: UICopy;
         </header>
         <div data-log-sheet className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
           {children}
-          {/* 그날·배운 것 세부 시트 끝 네이티브 하나(읽는 화면 끝). */}
-          <NativeAdSlot feedId="sheets" slotKey="log-sheet" spaced />
         </div>
       </div>
     </FullScreenLayer>
@@ -674,7 +666,7 @@ function PlaceList({ ui, places }: { ui: UICopy; places: readonly Place[] }) {
 }
 
 function placeName(ui: UICopy, place: Place): string {
-  return { quiz: ui.keepTitle, call: ui.homeTabCall, lesson: ui.framesTitle, dict: ui.languagebankTitle, chat: ui.homeTabChat, people: ui.homeTabPeople }[place];
+  return { quiz: ui.quizTag, call: ui.homeTabCall, lesson: ui.framesTitle, dict: ui.dictionaryTitle, chat: ui.homeTabChat, people: ui.homeTabPeople }[place];
 }
 
 
@@ -1153,8 +1145,8 @@ function DayResults({ ui, language, day }: { ui: UICopy; language: string; day: 
       {wrong.length ? (
         <div data-day-wrong className={card}>
           <span className="flex items-center gap-2">
-            <span className="min-w-0 flex-1 text-caption font-semibold text-ink">{ui.keepTitle}</span>
-            {remove(ui.keepTitle, () => clearQuizDay(language, day.day, true), "wrong")}
+            <span className="min-w-0 flex-1 text-caption font-semibold text-ink">{ui.quizTag}</span>
+            {remove(ui.quizTag, () => clearQuizDay(language, day.day, true), "wrong")}
           </span>
           <span className="flex flex-wrap gap-1">
             {wrong.slice(0, 12).map((label) => (
@@ -1431,7 +1423,7 @@ function Learned({
           <UsedCards ui={ui} language={language} locale={locale} uses={usedFirstOn(ledger, usedDay, (t) => dayOfSeconds(t))} itemsOf={itemsOf} grammarName={grammarName} keyLabel={keyLabel}  onLeave={() => setUsedDay(null)} />
         </LogSheet>
       ) : null}
-      {word ? <DictionarySheet ui={ui} language={language} locale={locale} word={word} title={ui.languagebankTitle} onClose={() => setWord(null)} /> : null}
+      {word ? <DictionarySheet ui={ui} language={language} locale={locale} word={word} title={ui.dictionaryTitle} onClose={() => setWord(null)} /> : null}
       {stackCards ? (
         <LogSheet title={stackCards.title} ui={ui} onClose={() => setStackCards(null)}>
           <LearnedCards ui={ui} language={language} locale={locale} items={itemsOf(stackCards.keys.slice(0, 120))} grammarName={grammarName} keyLabel={keyLabel} onLeave={() => setStackCards(null)} />
@@ -1525,7 +1517,7 @@ function LearnedCards({
                 className="rounded-full border border-line px-3 py-0.5 text-caption text-slate-300 hover:bg-white/10"
               >
                 <span aria-hidden>📕 </span>
-                {ui.languagebankTitle}
+                {ui.dictionaryTitle}
               </button>
             </div>
             {card ? (
@@ -1538,7 +1530,7 @@ function LearnedCards({
           </li>
         );
       })}
-      {word ? <DictionarySheet ui={ui} language={language} locale={locale} word={word} title={ui.languagebankTitle} onClose={() => setWord(null)} /> : null}
+      {word ? <DictionarySheet ui={ui} language={language} locale={locale} word={word} title={ui.dictionaryTitle} onClose={() => setWord(null)} /> : null}
     </ul>
   );
 }

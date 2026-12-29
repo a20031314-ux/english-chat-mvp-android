@@ -15,14 +15,28 @@ import { localDay } from "@/lib/curriculum/resume";
 import { needsLetters, useLettersFirst } from "@/lib/curriculum/lettersFirst";
 import { openLettersBank } from "@/lib/curriculum/lettersOpen";
 import { useScript } from "@/components/studyMap/ScriptPractice";
-import { TodaySlot, TodayTimeline } from "@/components/studyMap/Logbank";
+import { TodaySlot } from "@/components/studyMap/Logbank";
 
 /**
- * My의 오늘(2026-11-29). 칸(Quizbank·Logbank·Languagebank) 밖, 위.
- * 오늘의 학습 = 남아 있는 숙제·글자·통화 카드(시간 줄 없음).
- * 학습 시간 = 오늘 한 학습만, 그 아래 시각 막대. 퀴즈 n/10은 Quizbank 게이지 줄.
+ * 오늘의 학습 줄 — 넘겨 보기 · 남아 있는 숙제 · 글자 묶음 · 튜터와 통화. 홈과 퀴즈 끝 화면(다음 할 것)이 같이 쓴다.
  */
-export function TodayCards({ ui, language, locale }: { ui: UICopy; language: string; locale: string }) {
+export function TodayCards({
+  ui,
+  language,
+  locale,
+  title = ui.notebookToday,
+  onFlip,
+  onLeave,
+}: {
+  ui: UICopy;
+  language: string;
+  locale: string;
+  title?: string;
+  /** 단어 넘겨 보기를 연다(없으면 그 줄 없음). */
+  onFlip?: () => void;
+  /** 다른 화면으로 가는 줄을 누르기 직전(퀴즈 끝 화면이 자기를 닫음). */
+  onLeave?: () => void;
+}) {
   const [lettersFlag] = useLettersFirst(language);
   const letters = lettersFlag && needsLetters(language);
   const called = useCalledToday(language);
@@ -38,9 +52,10 @@ export function TodayCards({ ui, language, locale }: { ui: UICopy; language: str
   const sheet = profile ? <AiTutorSheet ui={ui} targetLanguage={language} canCall={scenariosForLanguage(language).length > 0} gender={tutor} onClose={() => setProfile(false)} /> : null;
   return (
     <>
-      {lines.length ? (
-        <div data-today-cards className="mt-3 flex flex-col gap-2">
-          <span className="text-note font-semibold text-ink">{ui.notebookToday}</span>
+      {lines.length || onFlip ? (
+        <div data-today-cards className="flex flex-col gap-2">
+          <h3 className="text-note font-semibold text-ink">{title}</h3>
+          {onFlip ? <TodaySlot kind="flip" done={false} icon="▤" name={ui.flipStart} sub={ui.partVocab} onClick={onFlip} /> : null}
           {lines.map((line) => {
             if (line === "homework" && homework) {
               return (
@@ -50,11 +65,14 @@ export function TodayCards({ ui, language, locale }: { ui: UICopy; language: str
                   done={false}
                   icon={<AiAvatar size={22} language={language} />}
                   name={ui.homeworkTag}
-                  onClick={() => sendAppIntent("openCall", { id: homework.callId, replay: true })}
+                  onClick={() => {
+                    onLeave?.();
+                    sendAppIntent("openCall", { id: homework.callId, replay: true });
+                  }}
                 />
               );
             }
-            if (line === "letters") return <LettersRow key="letters" ui={ui} language={language} locale={locale} onDone={setLettersDone} />;
+            if (line === "letters") return <LettersRow key="letters" ui={ui} language={language} locale={locale} onDone={setLettersDone} onLeave={onLeave} />;
             if (line === "call") {
               return (
                 <TodaySlot
@@ -71,7 +89,6 @@ export function TodayCards({ ui, language, locale }: { ui: UICopy; language: str
           })}
         </div>
       ) : null}
-      <TodayTimeline ui={ui} language={language} locale={locale} title={ui.logStudyTime} />
       {sheet}
     </>
   );
@@ -130,10 +147,10 @@ function lettersTarget(language: string, next: string | null): string | null {
 }
 
 /**
- * 글자부터(curriculum/lettersFirst.ts)면 Quizbank 줄 다음에 오늘의 글자 묶음 → Languagebank 글자·소리 칸.
+ * 글자부터(curriculum/lettersFirst.ts)면 오늘의 글자 묶음 → 단어 사전의 글자·소리 칸.
  * 그날 처음 고른 묶음을 지나면 ✓(todayLetters.v1), 묶음을 다 지나면 줄이 없어진다.
  */
-function LettersRow({ ui, language, locale, onDone }: { ui: UICopy; language: string; locale: string; onDone: (done: boolean) => void }) {
+function LettersRow({ ui, language, locale, onDone, onLeave }: { ui: UICopy; language: string; locale: string; onDone: (done: boolean) => void; onLeave?: () => void }) {
   const { isPremium } = usePremium();
   const [data] = useScript(language, locale, isPremium);
   const groups = data?.course?.groups ?? [];
@@ -153,7 +170,10 @@ function LettersRow({ ui, language, locale, onDone }: { ui: UICopy; language: st
       icon="▶"
       name={ui.notebookScript}
       sub={`${group.title} · ${group.items.map((item) => item.char).join(" ")}`}
-      onClick={() => openLettersBank(language)}
+      onClick={() => {
+        onLeave?.();
+        openLettersBank(language);
+      }}
     />
   );
 }

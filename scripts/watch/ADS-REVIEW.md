@@ -27,12 +27,12 @@
 
 - 새 자리: `node --experimental-strip-types scripts/watch/ads.mjs estimate --format=interstitial --per-month=<무료 한 사람 한 달 횟수>` → 1,000명당 월 수익(low·mid·high). 횟수는 근거(어느 유형이 하루 몇 번 그 끝에 닿나, 3분 간격 한도)를 `basis`에.
 - 자리 빼기: 같은 계산의 음수.
-- 설정: `… ads.mjs settings --ads-after-chats=3`(economics 플래그: ads-gap·ads-after-chats·ads-native·ads-banner·ads-app-open·ads-reward-chats·ads-rewarded-max) → `per1000Mid.diff`.
+- 설정: `… ads.mjs settings --ads-daily=3`(economics 플래그: ads-gap·ads-daily·ads-native·ads-reward-chats·ads-rewarded-max) → `per1000Mid.diff`.
 - 계산이 이 범위를 못 세는 것(지금 모델이 그 흐름을 안 셈)이면 그렇다고 `basis`에 쓰고 `per1000Mid`는 비운다.
 
 ## 손익에 넣기 (`econ` — 안마다, 숫자는 스크립트가 계산)
 
-- 무료 사용자 하루(쓰는 날)에 더하거나 빼는 노출: `"econ": {"extraAds": [{"format": "banner|native|interstitial|appOpen", "perActiveDay": 1.5, "when": "my|any"}]}` — `when: "my"`는 대본을 쓰는 날만(2.76~ 무료는 대부분 이것).
+- 무료 사용자 하루(쓰는 날)에 더하거나 빼는 노출: `"econ": {"extraAds": [{"format": "native|interstitial", "perActiveDay": 1.5, "when": "my|any"}]}` — `when: "my"`는 대본을 쓰는 날만(2.76~ 무료는 대부분 이것).
 - My 끝 전면 횟수를 바꾸는 안(옮기기·빼기): `"econ": {"my": {"linesPerLesson": …, "quizEndsPerDay": …, "checkupEndsPerMonth": …}}`(`economics.json` "my"를 덮음).
 - 서로 바꿔 끼우는 안은 같은 `"alt": "이름"` — 모두 넣은 계산에는 좋은 쪽 하나만 들어감.
 - 다 쓰면 `… ads.mjs scenario`(안마다·모두 넣었을 때 `hub/app/economics.md`와 같은 계산으로 1,000명당 월·무료 한 사람 — `per1000Mid`를 덮어씀) → `… ads.mjs render`.

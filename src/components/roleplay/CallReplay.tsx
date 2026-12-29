@@ -201,7 +201,6 @@ function HomeworkSheet({ ui, language, gender, onClose, children }: { ui: UICopy
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
         {children}
         {/* 숙제 화면 아래 빈 곳 네이티브 하나(읽는 화면 끝 — 버튼과 한 줄 넘게 띄움, 위에 장면·퀴즈가 덮이면 뗌). */}
-        <NativeAdSlot feedId="sheets" slotKey="homework-sheet" spaced />
       </div>
     </FullScreenLayer>
   );

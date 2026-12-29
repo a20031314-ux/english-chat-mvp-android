@@ -1,7 +1,8 @@
 /**
  * 광고: 무료 사용자에게만, 늘려 준 사용량은 광고 수익이 메우는 만큼만 (hub/work/drafts/ads-rewarded.md).
  *
- * - 전면 광고는 자연스러운 끝(통화·팩·미션이 끝날 때, 채팅 몇 번 뒤 화면을 나갈 때)에만, 최소 간격을 두고.
+ * - 전면 광고는 끝 화면을 닫을 때만, 하루 interstitialDailyMax번까지, 최소 간격을 두고.
+ * - 앱 오프닝·배너·채팅/영상 나갈 때 값은 Play의 옛 앱(2.80 이하)만 읽는다 — 최소 지원 버전이 2.81 이상이면 지운다.
  * - 보상형 광고는 "광고 보고 채팅 더": 한 번 보면 채팅 몇 번, 하루 몇 번까지.
  * - 구독자에게는 어떤 광고도 띄우지 않는다.
  *
@@ -35,6 +36,8 @@ export type AdsSettings = {
   rewardedDailyMax: number;
   /** 전면 광고 사이 최소 간격(초). */
   interstitialMinGapSeconds: number;
+  /** 한 사람(이 폰)에게 하루 전면 몇 번까지. 0이면 전면 없음. */
+  interstitialDailyMax: number;
   /** 채팅 화면을 나갈 때 전면 광고를 띄우려면 그 화면에서 이만큼은 보냈어야 한다. */
   interstitialAfterChats: number;
   /** 앱을 열 때 광고(앱 오프닝 형식). */
@@ -65,6 +68,7 @@ export const DEFAULT_ADS_SETTINGS: AdsSettings = {
   rewardChats: 3,
   rewardedDailyMax: 0,
   interstitialMinGapSeconds: 180,
+  interstitialDailyMax: 1,
   interstitialAfterChats: 2,
   appOpenEnabled: true,
   appOpenAfterDays: 3,
@@ -104,7 +108,7 @@ export const AD_REVENUE_USD = {
   source: "한국 AdMob eCPM 대략값(보상형 $8~20, 전면 $3~10), 가정 2026-10-18",
 } as const;
 
-/** 환경 변수(ADS_ENABLED, ADS_REWARD_CHATS, ADS_REWARDED_DAILY_MAX, ADS_INTERSTITIAL_GAP_SECONDS, ADS_INTERSTITIAL_AFTER_CHATS, ADS_APP_OPEN, ADS_APP_OPEN_AFTER_DAYS, ADS_APP_OPEN_GAP_HOURS, ADS_APP_OPEN_AWAY_MINUTES, ADS_BANNER, ADS_NATIVE, ADS_ROOM_LEAVE_MINUTES, ADS_VIDEO_LEAVE_MINUTES)가 있으면 그것으로. */
+/** 환경 변수(ADS_ENABLED, ADS_REWARD_CHATS, ADS_REWARDED_DAILY_MAX, ADS_INTERSTITIAL_GAP_SECONDS, ADS_INTERSTITIAL_DAILY_MAX, ADS_INTERSTITIAL_AFTER_CHATS, ADS_APP_OPEN, ADS_APP_OPEN_AFTER_DAYS, ADS_APP_OPEN_GAP_HOURS, ADS_APP_OPEN_AWAY_MINUTES, ADS_BANNER, ADS_NATIVE, ADS_ROOM_LEAVE_MINUTES, ADS_VIDEO_LEAVE_MINUTES)가 있으면 그것으로. */
 export function adsSettings(env: Record<string, string | undefined> = process.env): AdsSettings {
   const d = DEFAULT_ADS_SETTINGS;
   const flag = env.ADS_ENABLED?.trim().toLowerCase();
@@ -113,6 +117,7 @@ export function adsSettings(env: Record<string, string | undefined> = process.en
     rewardChats: intFrom(env.ADS_REWARD_CHATS, d.rewardChats, 1, 20),
     rewardedDailyMax: intFrom(env.ADS_REWARDED_DAILY_MAX, d.rewardedDailyMax, 0, 10),
     interstitialMinGapSeconds: intFrom(env.ADS_INTERSTITIAL_GAP_SECONDS, d.interstitialMinGapSeconds, 60, 3600),
+    interstitialDailyMax: intFrom(env.ADS_INTERSTITIAL_DAILY_MAX, d.interstitialDailyMax, 0, 20),
     interstitialAfterChats: intFrom(env.ADS_INTERSTITIAL_AFTER_CHATS, d.interstitialAfterChats, 1, 50),
     appOpenEnabled: flagFrom(env.ADS_APP_OPEN, d.appOpenEnabled),
     appOpenAfterDays: intFrom(env.ADS_APP_OPEN_AFTER_DAYS, d.appOpenAfterDays, 0, 60),
@@ -135,4 +140,19 @@ export function adChatBonus(tier: PlanTier, rewardsToday: number, settings: AdsS
   if (!adsApply(tier, settings)) return 0;
   const counted = Math.min(Math.max(0, Math.floor(rewardsToday)), settings.rewardedDailyMax);
   return counted * settings.rewardChats;
+}
+
+/** 오늘 띄운 전면 수(이 폰 저장값). 저장된 날이 오늘이 아니거나 못 읽으면 0. */
+export function shownOn(raw: string | null, today: string): number {
+  try {
+    const row = JSON.parse(raw ?? "null") as { day?: string; count?: number } | null;
+    return row?.day === today && typeof row.count === "number" && row.count > 0 ? Math.floor(row.count) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** 오늘 전면을 더 띄워도 되는지. 서버가 값을 안 주면(옛 서버) 하루 한 번. */
+export function interstitialLeft(shown: number, dailyMax: number | undefined): boolean {
+  return shown < (dailyMax ?? 1);
 }

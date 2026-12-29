@@ -1,7 +1,6 @@
 "use client";
 
 import { DictNotesToggle } from "@/components/studyMap/DictNotes";
-import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { noteLedger, readLedger } from "@/lib/curriculum/logLedger";
 import { dayOfSeconds } from "@/lib/curriculum/checkState";
@@ -206,7 +205,7 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                     className="text-meta text-slate-400 hover:text-ink"
                   >
                     <span aria-hidden className="rtl:rotate-180">‹ </span>
-                    {onIndex ? ui.languagebankTitle : ui.dictionaryTitle}
+                    {ui.dictionaryTitle}
                   </button>}
                   <div data-dictionary-card="1" className="mt-2 rounded-xl border border-line p-3">
                   <div className="flex flex-wrap items-center gap-2">
@@ -237,7 +236,7 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                                 {sense.example ? (
                                   <div className="mt-0.5 flex flex-wrap items-start gap-x-1">
                                     <p dir="auto" className="min-w-0 flex-1 text-meta text-slate-300">{exampleText(sense.example, picked.word)}</p>
-                                    {anyVeil ? null : <DictNotesToggle text={sense.example} language={language} label={ui.languagebankTitle} />}
+                                    {anyVeil ? null : <DictNotesToggle text={sense.example} language={language} label={ui.dictionaryTitle} />}
                                   </div>
                                 ) : null}
                                 {sense.example && sense.exampleGloss && sense.exampleGloss !== sense.example ? <p dir="auto" className="text-meta text-slate-500">{sense.exampleGloss}</p> : null}
@@ -265,7 +264,7 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                         {shown.map((one) => (
                           <div key={one.text} className="mt-1.5 flex flex-wrap items-start gap-x-1 first-of-type:mt-0.5">
                             <p dir="auto" className="min-w-0 flex-1 text-chat text-ink">{exampleText(one.text, picked.word)}</p>
-                            {anyVeil ? null : <DictNotesToggle text={one.text} language={language} label={ui.languagebankTitle} />}
+                            {anyVeil ? null : <DictNotesToggle text={one.text} language={language} label={ui.dictionaryTitle} />}
                             {one.gloss && one.gloss !== one.text && !veiled("meaning") ? <p dir="auto" className="mt-0.5 basis-full text-meta text-slate-400">{one.gloss}</p> : null}
                           </div>
                         ))}
@@ -331,7 +330,6 @@ export function DictionarySheet({ ui, language, locale, word, title, onClose, ab
             <DictionaryBody ui={ui} language={language} locale={locale} above />
           )}
           {/* 사전 시트 아래 네이티브 하나(읽는 시트 끝 — My·Quizbank에서 열 때만, 대화·통화 위(above)에서는 없음: 쓰고 말하는 흐름 위라서). */}
-          {above ? null : <NativeAdSlot feedId="sheets" slotKey="dictionary-sheet" spaced />}
         </div>
       </div>
     </BodyLayer>

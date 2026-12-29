@@ -26,6 +26,8 @@ export async function GET(request: NextRequest) {
     enabled,
     units: ADMOB_UNITS,
     interstitialMinGapSeconds: settings.interstitialMinGapSeconds,
+    interstitialDailyMax: settings.interstitialDailyMax,
+    // interstitialAfterChats·appOpen·banner·leave.videoMinutes는 옛 앱(2.80 이하)만 읽는다.
     interstitialAfterChats: settings.interstitialAfterChats,
     appOpen: {
       enabled: enabled && settings.appOpenEnabled,

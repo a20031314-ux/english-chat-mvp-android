@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ADMOB_UNITS, DEFAULT_ADS_SETTINGS, adChatBonus, adUnitNumber, adsApply, adsSettings } from "./ads.ts";
+import { ADMOB_UNITS, DEFAULT_ADS_SETTINGS, adChatBonus, adUnitNumber, adsApply, adsSettings, interstitialLeft, shownOn } from "./ads.ts";
 import { termsFor } from "./plans.ts";
 
 test("광고는 무료에게만, 구독자는 광고 없음", () => {
@@ -51,4 +51,16 @@ test("방·영상 퇴장 전면: 기본 3분·2분, 0이면 끔, 범위 안으�
   assert.equal(DEFAULT_ADS_SETTINGS.videoLeaveMinutes, 2);
   assert.equal(adsSettings({ ADS_ROOM_LEAVE_MINUTES: "0" }).roomLeaveMinutes, 0);
   assert.equal(adsSettings({ ADS_VIDEO_LEAVE_MINUTES: "999" }).videoLeaveMinutes, 120);
+});
+
+test("전면은 하루 횟수까지만 — 날이 바뀌면 다시, 못 읽는 저장값은 0", () => {
+  const kept = JSON.stringify({ day: "2026-12-29", count: 1 });
+  assert.equal(shownOn(kept, "2026-12-29"), 1);
+  assert.equal(shownOn(kept, "2026-12-30"), 0);
+  assert.equal(shownOn(null, "2026-12-29"), 0);
+  assert.equal(shownOn("{", "2026-12-29"), 0);
+  assert.equal(interstitialLeft(0, undefined), true);
+  assert.equal(interstitialLeft(1, undefined), false);
+  assert.equal(interstitialLeft(0, 0), false);
+  assert.equal(adsSettings({ ADS_INTERSTITIAL_DAILY_MAX: "3" }).interstitialDailyMax, 3);
 });

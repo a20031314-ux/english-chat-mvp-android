@@ -60,8 +60,8 @@ export function AiTutorRows({
 /**
  * 대화 목록의 AI 튜터 한 줄(2026-10-20, `hub/work/drafts/one-list-tabs.md`).
  * 2026-10-27 사용자 "AI 튜터를 아예 사람들과 통합": 사람 탭에 프로필(AiTutorProfile)이 있고, 대화 목록에는 다른 대화처럼
- * 그 사람(이름·국기)과의 대화 한 줄 — 줄을 누르면 채팅. 통화 기록 목록은 사람 탭 프로필 시트(CallList). 사람 탭이 없을 때만 채팅 ⋮.
- * 통화 문 하나(CallDoor, 2026-11-19) — 지금 고른 튜터(main)는 이름 버튼 + 그 튜터 숙제 줄, 다른 튜터는 📞 아이콘.
+ * 그 사람(이름·국기)과의 대화 한 줄 — 줄을 누르면 채팅. 통화 기록 목록은 튜터 프로필과 회화 탭의 지난 통화(CallList).
+ * 통화 문 하나(CallDoor, 2026-11-19) — 지금 고른 튜터(main)는 📞 통화 · 💬 채팅 버튼 + 그 튜터 숙제 줄, 다른 튜터는 📞 아이콘.
  * 숙제가 남았으면 얼굴 모서리에 점. 숫자(통화 수·고친 말)는 Logbank 몫이라 없다.
  */
 export function AiTutorRow({
@@ -120,7 +120,20 @@ export function AiTutorRow({
           </div>
         ) : null}
       </div>
-      {canCall && main ? <div className="mt-2 px-1"><CallDoor ui={ui} onPick={onCall} /></div> : null}
+      {main ? (
+        <div className="mt-2 flex gap-2 px-1">
+          {canCall ? <CallDoor ui={ui} onPick={onCall} className="flex-1" /> : null}
+          <button
+            type="button"
+            data-chat-door
+            onClick={onChat}
+            className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/20 px-2 text-note font-medium text-ink hover:bg-white/10"
+          >
+            <span aria-hidden>💬</span>
+            <span className="truncate">{ui.homeTabChat}</span>
+          </button>
+        </div>
+      ) : null}
       {main && homework ? <TutorHomework ui={ui} homework={homework} className="mt-2" /> : null}
     </div>
   );

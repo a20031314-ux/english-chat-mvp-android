@@ -68,7 +68,7 @@ export function featureOfTab(tab: string): FeatureId | null {
       return "call";
     case "video":
       return "video";
-    case "talk":
+    // 회화(talk)는 늘 있음 — 사람을 숨기면 AI 튜터만 남는다.
     case "messages":
     case "people":
       return "people";
@@ -180,19 +180,24 @@ export function finishChoosing(skip = false) {
   save({ off: skip ? [] : current.off, chosen: true });
 }
 
-/** 하단 탭 id(AppHome `AppTab`과 같은 이름). */
-export type BottomTabId = "talk" | "chat" | "video" | "people" | "rooms" | "map";
+/** 하단 탭 id(AppHome `AppTab`과 같은 이름). map = 홈, talk = 회화, log = 기록. */
+export type BottomTabId = "map" | "exam" | "talk" | "video" | "people" | "rooms" | "log";
 
 /**
- * 꺼 둔 기능으로 정해지는 하단 탭(창구 모드 제외). AppHome과 구조도 미리보기가 같이 쓴다.
- * - social: 플랫폼에 사람 기능이 있는지(iOS 1차는 없음).
- * 사람을 숨기면 iOS 1차 모양(My · 채팅 · 영상). AI 통화는 탭이 아니라 AI 대화의 📞(2026-10-23, conversation-unify).
- * 순서는 왼쪽부터 My → 대화(채팅 기록) → 사람(프로필) → Room(보이스룸) → 영상 학습(사용자 2026-11-02).
+ * 하단 탭(창구 모드 제외) — 홈 · 시험 · 회화 · 영상 · 기록(사용자 2026-12-29 "광고구조, ui도 다시짜고"). AppHome과 구조도 미리보기가 같이 쓴다.
+ * - social: 플랫폼에 사람 기능이 있는지(커뮤니티 숨김·iOS 1차는 없음). 있으면 회화 뒤에 사람 · Room.
+ * - exam: 이 학습 언어에 시험이 있는지(lib/exams.ts — 영어만).
+ * AI 채팅·통화는 탭이 아니라 회화 안에서 열린다.
  */
-export function bottomTabs(off: readonly FeatureId[], { social }: { social: boolean }): BottomTabId[] {
+export function bottomTabs(off: readonly FeatureId[], { social, exam }: { social: boolean; exam: boolean }): BottomTabId[] {
   const on = (feature: FeatureId) => isFeatureOn(off, feature);
-  if (social && on("people")) {
-    return ["map", "talk", "people", ...(on("rooms") ? (["rooms"] as const) : []), ...(on("video") ? (["video"] as const) : [])];
-  }
-  return ["map", "chat", ...(on("video") ? (["video"] as const) : [])];
+  return [
+    "map",
+    ...(exam ? (["exam"] as const) : []),
+    "talk",
+    ...(social && on("people") ? (["people"] as const) : []),
+    ...(social && on("rooms") ? (["rooms"] as const) : []),
+    ...(on("video") ? (["video"] as const) : []),
+    "log",
+  ];
 }

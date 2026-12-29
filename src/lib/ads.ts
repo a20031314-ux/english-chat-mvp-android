@@ -1,50 +1,41 @@
 import { apiUrl } from "@/lib/apiBase";
+import { interstitialLeft, shownOn } from "@/lib/billing/ads";
 import { entitlementHeaders, readCachedTier } from "@/lib/billing/billingService";
 import { adsAvailable, isRemoteShell } from "@/lib/platform";
 
 /**
- * 광고(AdMob) — 무료 사용자에게만, 안드로이드 앱에서만(hub/work/drafts/ads-rewarded.md, 서버 billing/ads.ts).
+ * 광고(AdMob) — 무료 사용자에게만, 안드로이드 앱에서만(자리 전체 hub/app/ADS.md, 서버 billing/ads.ts).
  *
- * - 전면 광고: 자연스러운 끝(통화가 끝날 때, 채팅 몇 번 뒤 채팅 화면을 나갈 때,
- *   공개 말하는 방에 몇 분 있다 나올 때, 영상을 몇 분 보고 나올 때, My 오늘 할 것을 다 끝냈을 때·단계 화면에서 연 수업 끝,
- *   Quizbank 10문제 묶음 경계, 시험 끝, 단계가 올라갈 때)에만,
- *   서버가 정한 최소 간격을 두고. 학습 도중(쓰는 중·답 기다리는 중·통화 중)과 앱을 열자마자는 띄우지 않는다.
- * - 보상형 광고: 채팅 한도 안내의 "광고 보고 채팅 더". 보상은 앱이 아니라 서버가 AdMob 콜백으로 확인해서 준다.
- * - 앱 오프닝 광고: 앱을 새로 켤 때·오래(서버 값, 30분) 떠났다 돌아올 때. 설치 며칠 뒤부터, 몇 시간에 한 번까지.
- *   통화·말하는 방에 있을 때와 시트가 열려 있을 때는 띄우지 않는다.
- * - 배너: 둘러보는 화면(My·영상·대화 목록) 아래, 하단 탭 바로 위. 시트가 열리거나 글을 쓰는 동안은 숨긴다.
- * - 네이티브: 목록 사이·빈 공간(아래 "네이티브 광고"). 한 화면에 하나, 맨 위 층 안의 자리만, 키보드가 올라오면 숨김.
+ * - 네이티브: 홈 아래 · 퀴즈 문제 아래 · 끝 화면 · 영상 목록 · 기록 끝(아래 "네이티브 광고"). 한 화면에 하나, 맨 위 층 안의 자리만, 키보드가 올라오면 숨김.
+ * - 전면: 끝 화면을 닫을 때만, 하루 한 번(서버 interstitialDailyMax). 학습 도중과 앱을 열자마자는 띄우지 않는다.
+ * - 배너와 앱을 열 때 광고는 없다. 시험·통화 중·채팅에는 어떤 광고도 두지 않는다.
+ * - 보상형: 채팅 한도 안내의 "광고 보고 채팅 더"(지금 꺼짐). 보상은 앱이 아니라 서버가 AdMob 콜백으로 확인해서 준다.
  *
  * 어떤 실패도 학습을 막지 않는다 — 광고가 없으면 그냥 지나간다. 구독자는 서버가 enabled=false로 답한다.
  */
 
 type AdsConfig = {
   enabled: boolean;
-  units: { interstitial: string; rewarded: string; appOpen?: string; banner?: string; native?: string };
+  units: { interstitial: string; rewarded: string; native?: string };
   interstitialMinGapSeconds: number;
-  interstitialAfterChats: number;
-  appOpen?: { enabled: boolean; afterDays: number; gapHours: number; awayMinutes: number };
-  banner?: { enabled: boolean };
+  /** 하루(이 폰 날짜) 전면 횟수. */
+  interstitialDailyMax?: number;
   native?: { enabled: boolean };
-  leave?: { roomMinutes: number; videoMinutes: number };
+  leave?: { roomMinutes: number };
   rewarded: { enabled: boolean; chats: number; dailyMax: number; left: number; token: string | null };
 };
 
 export type InterstitialMoment =
   | "callEnd"
   | "homeworkEnd"
-  | "chatLeave"
   | "roomLeave"
-  | "videoLeave"
-  | "quizBreak"
+  | "quizEnd"
   | "flipEnd";
 
 /** Google 데모 광고 단위(개발·내부 테스트용). `NEXT_PUBLIC_ADS_TEST=1`로 빌드하면 실제 광고 대신 이것. */
 const TEST_UNITS = {
   interstitial: "ca-app-pub-3940256099942544/1033173712",
   rewarded: "ca-app-pub-3940256099942544/5224354917",
-  appOpen: "ca-app-pub-3940256099942544/9257395921",
-  banner: "ca-app-pub-3940256099942544/9214589741",
 };
 
 // 시험 앱 껍데기(isRemoteShell)는 운영 웹을 불러 써서 이 값이 꺼진 채라, 거기서도 시험 광고로.
@@ -52,19 +43,13 @@ const testAds = (): boolean => process.env.NEXT_PUBLIC_ADS_TEST?.trim() === "1" 
 
 const CONFIG_TTL_MS = 10 * 60 * 1000;
 const LAST_SHOWN_KEY = "adsLastInterstitialAt";
+const SHOWN_TODAY_KEY = "adsInterstitialDay.v1";
 
 let config: AdsConfig | null = null;
 let configAt = 0;
 let started: Promise<boolean> | null = null;
 let interstitialReady = false;
 let interstitialLoading = false;
-/** 마지막 전면 광고 뒤 보낸 채팅 수("채팅 몇 번 뒤 나갈 때"). */
-let chatsSinceInterstitial = 0;
-
-/** 채팅 한 번을 보냈을 때(채팅 화면이 부름). */
-export function noteChatSent() {
-  chatsSinceInterstitial += 1;
-}
 
 function unitFor(kind: keyof typeof TEST_UNITS, cfg: AdsConfig): string {
   return testAds() ? TEST_UNITS[kind] : (cfg.units[kind] ?? "");
@@ -156,20 +141,45 @@ export async function warmUpAds(): Promise<void> {
   void preloadInterstitial(cfg);
 }
 
+type ShownDay = { day: string; count: number };
+let memoryShown: ShownDay | null = null;
+
+function localDay(now = new Date()): string {
+  return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+}
+
+function readShownToday(): number {
+  const today = localDay();
+  const memory = memoryShown?.day === today ? memoryShown.count : 0;
+  try {
+    return Math.max(memory, shownOn(window.localStorage.getItem(SHOWN_TODAY_KEY), today));
+  } catch {
+    return memory;
+  }
+}
+
+function noteShownToday() {
+  memoryShown = { day: localDay(), count: readShownToday() + 1 };
+  try {
+    window.localStorage.setItem(SHOWN_TODAY_KEY, JSON.stringify(memoryShown));
+  } catch {
+    // 기기 저장이 막혀 있으면 이번 실행 동안만 센다.
+  }
+}
+
 /**
- * 자연스러운 끝에서 부른다. 조건이 맞을 때만(무료·간격·채팅 수), 미리 받아 둔 광고가 있을 때만 띄운다 —
+ * 끝 화면을 닫을 때 부른다. 조건이 맞을 때만(무료·하루 횟수·간격), 미리 받아 둔 광고가 있을 때만 띄운다 —
  * 그 자리에서 광고를 받느라 화면을 붙잡지 않는다.
  */
 export async function maybeShowInterstitial(moment: InterstitialMoment, stayedSeconds = 0): Promise<void> {
   try {
     if (!adsAvailable()) return;
-    if (moment === "chatLeave" && chatsSinceInterstitial === 0) return;
     const cfg = await loadAdsConfig();
     if (!cfg?.enabled) return;
-    if (moment === "chatLeave" && chatsSinceInterstitial < cfg.interstitialAfterChats) return;
-    // 공개 방·영상은 서버가 정한 시간(분) 넘게 있다 나올 때만. 설정이 없으면(옛 서버) 띄우지 않는다.
-    if (moment === "roomLeave" || moment === "videoLeave") {
-      const minutes = moment === "roomLeave" ? cfg.leave?.roomMinutes : cfg.leave?.videoMinutes;
+    if (!interstitialLeft(readShownToday(), cfg.interstitialDailyMax)) return;
+    // 공개 방(커뮤니티 — 지금 숨김)은 서버가 정한 시간(분) 넘게 있다 나올 때만.
+    if (moment === "roomLeave") {
+      const minutes = cfg.leave?.roomMinutes;
       if (!minutes || stayedSeconds < minutes * 60) return;
     }
     const last = Math.max(readLastShown(), memoryLastShown);
@@ -182,7 +192,7 @@ export async function maybeShowInterstitial(moment: InterstitialMoment, stayedSe
     const { AdMob } = await import("@capacitor-community/admob");
     interstitialReady = false;
     writeLastShown(Date.now());
-    chatsSinceInterstitial = 0;
+    noteShownToday();
     await AdMob.showInterstitial();
     // 다음 끝을 위해 조금 뒤 다시 받아 둔다(닫히자마자 받으면 화면 전환과 겹침).
     window.setTimeout(() => void preloadInterstitial(cfg), 30_000);
@@ -245,129 +255,8 @@ export async function waitForChatBonus(previousLimit: number | null, attempts = 
   return null;
 }
 
-// ─── 앱 오프닝 광고 ────────────────────────────────────────────────────────────
+// ─── 화면을 덮는 층(FullScreenLayer·BodyLayer) ───────────────────────────────
 
-const FIRST_SEEN_KEY = "adsFirstSeenAt";
-const APP_OPEN_LAST_KEY = "adsLastAppOpenAt";
-/** 앱을 켤 때 광고가 이만큼 안에 준비되지 않으면 그냥 넘어간다(첫 화면을 붙잡지 않음). */
-const APP_OPEN_LOAD_WAIT_MS = 4000;
-
-function readNumber(key: string): number {
-  try {
-    return Number(window.localStorage.getItem(key) ?? 0) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function writeNumber(key: string, value: number) {
-  try {
-    window.localStorage.setItem(key, String(value));
-  } catch {
-    // 저장이 막혀 있으면 이번 실행 동안만.
-  }
-}
-
-/** 이 기기에서 처음 연 때(설치 며칠 뒤부터 앱 오프닝 광고). 없으면 지금으로 적는다. */
-function firstSeenAt(): number {
-  const seen = readNumber(FIRST_SEEN_KEY);
-  if (seen) return seen;
-  const now = Date.now();
-  writeNumber(FIRST_SEEN_KEY, now);
-  return now;
-}
-
-let appOpenLoaded = false;
-let appOpenLoading: Promise<boolean> | null = null;
-let memoryLastAppOpen = 0;
-/** 지금 보고 있는 화면이 앱 오프닝 광고를 띄워도 되는 곳인지(통화·방이면 false, AppHome이 알려 줌). */
-let appOpenAllowedHere = true;
-
-export function setAppOpenAllowedHere(allowed: boolean) {
-  appOpenAllowedHere = allowed;
-}
-
-function loadAppOpen(cfg: AdsConfig): Promise<boolean> {
-  if (appOpenLoaded) return Promise.resolve(true);
-  if (!appOpenLoading) {
-    appOpenLoading = (async () => {
-      try {
-        const { AdMob } = await import("@capacitor-community/admob");
-        await AdMob.loadAppOpen({ adId: unitFor("appOpen", cfg) });
-        appOpenLoaded = true;
-      } catch {
-        appOpenLoaded = false;
-      } finally {
-        appOpenLoading = null;
-      }
-      return appOpenLoaded;
-    })();
-  }
-  return appOpenLoading;
-}
-
-/**
- * 앱을 켤 때("launch")·오래 떠났다 돌아올 때("resume") 부른다. 조건이 하나라도 안 맞으면 아무것도 하지 않는다:
- * 무료·설정 켜짐·설치 며칠 지남·마지막 앱 오프닝 광고에서 몇 시간 지남·통화/방 아님·시트 없음·막 전면 광고를 본 직후 아님.
- */
-export async function maybeShowAppOpen(_moment: "launch" | "resume"): Promise<void> {
-  try {
-    if (!adsAvailable()) return;
-    const installedAt = firstSeenAt();
-    const cfg = await loadAdsConfig();
-    const rule = cfg?.appOpen;
-    if (!cfg?.enabled || !rule?.enabled || !cfg.units.appOpen) return;
-    const now = Date.now();
-    if (now - installedAt < rule.afterDays * 24 * 60 * 60 * 1000) return;
-    const last = Math.max(readNumber(APP_OPEN_LAST_KEY), memoryLastAppOpen);
-    if (now - last < rule.gapHours * 60 * 60 * 1000) return;
-    if (now - Math.max(readLastShown(), memoryLastShown) < 60_000) return;
-    if (!appOpenAllowedHere || layersOpen > 0) return;
-    if (!(await startAds())) return;
-    const ready = await Promise.race([
-      loadAppOpen(cfg),
-      new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), APP_OPEN_LOAD_WAIT_MS)),
-    ]);
-    // 기다리는 동안 사용자가 통화로 들어갔거나 시트를 열었으면 띄우지 않는다(받아 둔 건 다음에).
-    if (!ready || !appOpenAllowedHere || layersOpen > 0) return;
-    const { AdMob } = await import("@capacitor-community/admob");
-    appOpenLoaded = false;
-    memoryLastAppOpen = now;
-    writeNumber(APP_OPEN_LAST_KEY, now);
-    await AdMob.showAppOpen();
-  } catch {
-    appOpenLoaded = false;
-  }
-}
-
-let hiddenAt = 0;
-let lifecycleWatched = false;
-
-/** 다른 앱에 갔다가 오래(서버 값) 지나 돌아오면 앱 오프닝 광고를 시도한다. 광고 화면에서 돌아오는 건 세지 않는다. */
-export function watchAppLifecycle(): () => void {
-  if (!adsAvailable() || lifecycleWatched) return () => undefined;
-  lifecycleWatched = true;
-  const onVisibility = () => {
-    if (document.visibilityState === "hidden") {
-      hiddenAt = Date.now();
-      return;
-    }
-    const away = hiddenAt ? Date.now() - hiddenAt : 0;
-    hiddenAt = 0;
-    const awayMinutes = config?.appOpen?.awayMinutes ?? 30;
-    if (away >= awayMinutes * 60 * 1000) void maybeShowAppOpen("resume");
-  };
-  document.addEventListener("visibilitychange", onVisibility);
-  return () => {
-    document.removeEventListener("visibilitychange", onVisibility);
-    lifecycleWatched = false;
-  };
-}
-
-// ─── 배너 ────────────────────────────────────────────────────────────────────
-
-/** 화면을 덮는 시트·전체 화면 수(FullScreenLayer·BodyLayer가 셈). 하나라도 있으면 배너를 숨긴다. */
-let layersOpen = 0;
 /**
  * 열린 층의 순서(먼저 연 것부터, 층 id). 네이티브 광고는 맨 위 층(없으면 바닥 화면 0) 안의 자리만 보인다 —
  * 전체 화면 층 안의 광고는 그 층이 맨 위일 때 보이고, 그 위에 다른 층이 덮이면 멈춘다(2026-11-01).
@@ -398,129 +287,16 @@ function notifyLayers() {
   for (const listener of layerListeners) listener();
 }
 
-let bannerWanted = false;
-let bannerBottomMargin = 0;
-let typing = false;
-let bannerState: "none" | "shown" | "hidden" = "none";
-let bannerHeight = 0;
-let bannerListening = false;
-let bannerSync: Promise<void> = Promise.resolve();
-
-/** 배너가 차지하는 높이를 화면이 비워 둘 수 있게 CSS 변수로(AppHome의 내용 칸이 아래 여백으로 씀). */
-function publishBannerSpace(px: number) {
-  try {
-    document.documentElement.style.setProperty("--ad-banner-space", `${Math.max(0, Math.round(px))}px`);
-  } catch {
-    // 서버 렌더링 중에는 없음
-  }
-}
-
 export function noteLayerOpened(id: number = nextAdLayerId()): () => void {
-  layersOpen += 1;
   layerStack.push(id);
-  queueBannerSync();
   syncNativeFeeds();
   notifyLayers();
   return () => {
-    layersOpen = Math.max(0, layersOpen - 1);
     const at = layerStack.lastIndexOf(id);
     if (at >= 0) layerStack.splice(at, 1);
-    queueBannerSync();
     syncNativeFeeds();
     notifyLayers();
   };
-}
-
-/**
- * AppHome이 지금 화면이 배너를 둘 곳인지와 하단 탭 높이(배너를 그 바로 위에)를 알려 준다.
- * 하단 탭 버튼과 바로 붙지 않게 몇 픽셀 띄운다(실수 클릭 방지).
- */
-export function setBannerPlacement(wanted: boolean, bottomNavHeight: number) {
-  const margin = Math.round(bottomNavHeight) + 4;
-  const marginChanged = bannerState !== "none" && Math.abs(margin - bannerBottomMargin) > 2;
-  bannerWanted = wanted;
-  bannerBottomMargin = margin;
-  if (marginChanged) {
-    // 위치는 다시 띄워야 바뀐다.
-    bannerSync = bannerSync.then(async () => {
-      try {
-        const { AdMob } = await import("@capacitor-community/admob");
-        await AdMob.removeBanner();
-      } catch {
-        // 없던 배너
-      }
-      bannerState = "none";
-      publishBannerSpace(0);
-    });
-  }
-  queueBannerSync();
-}
-
-function onFocusIn(event: FocusEvent) {
-  const el = event.target as HTMLElement | null;
-  if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) {
-    typing = true;
-    queueBannerSync();
-  }
-}
-
-function onFocusOut() {
-  // 다음 칸으로 옮겨 가는 사이에 깜빡이지 않게 잠깐 뒤에 본다.
-  window.setTimeout(() => {
-    const el = document.activeElement as HTMLElement | null;
-    typing = Boolean(el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable));
-    queueBannerSync();
-  }, 150);
-}
-
-function queueBannerSync() {
-  if (!adsAvailable()) return;
-  bannerSync = bannerSync.then(syncBanner, syncBanner);
-}
-
-async function syncBanner(): Promise<void> {
-  try {
-    const cfg = config ?? (await loadAdsConfig());
-    const show = Boolean(cfg?.enabled && cfg.banner?.enabled && cfg.units.banner) && bannerWanted && layersOpen === 0 && !typing;
-    const { AdMob, BannerAdPluginEvents, BannerAdPosition, BannerAdSize } = await import("@capacitor-community/admob");
-    if (!bannerListening) {
-      bannerListening = true;
-      document.addEventListener("focusin", onFocusIn);
-      document.addEventListener("focusout", onFocusOut);
-      void AdMob.addListener(BannerAdPluginEvents.SizeChanged, (size) => {
-        bannerHeight = size.height;
-        if (bannerState === "shown") publishBannerSpace(bannerHeight);
-      });
-      void AdMob.addListener(BannerAdPluginEvents.FailedToLoad, () => {
-        bannerHeight = 0;
-        publishBannerSpace(0);
-      });
-    }
-    if (!show) {
-      if (bannerState === "shown") {
-        await AdMob.hideBanner();
-        bannerState = "hidden";
-      }
-      publishBannerSpace(0);
-      return;
-    }
-    if (!cfg || !(await startAds())) return;
-    if (bannerState === "none") {
-      await AdMob.showBanner({
-        adId: unitFor("banner", cfg),
-        adSize: BannerAdSize.ADAPTIVE_BANNER,
-        position: BannerAdPosition.BOTTOM_CENTER,
-        margin: bannerBottomMargin,
-        isTesting: testAds(),
-      });
-    } else if (bannerState === "hidden") {
-      await AdMob.resumeBanner();
-    }
-    bannerState = "shown";
-    publishBannerSpace(bannerHeight);
-  } catch {
-    publishBannerSpace(0);
-  }
 }
 
 // ─── 네이티브 광고(목록 사이, 앱 카드 모양) ─────────────────────────────────────
@@ -529,9 +305,8 @@ async function syncBanner(): Promise<void> {
 // 웹 화면 위에 떠 있어서 그 자리 위에 다른 층이 덮이거나 탭이 숨으면 멈춰야 한다(맨 위 층·active).
 // 한 화면(feedId)에 광고 최대 3개, 동시에 화면 2개까지(플러그인 한도). 그래서 자리는 보이는 동안에만 붙이고(NativeAdSlot의 active·
 // 맨 위 층), 화면을 떠나면 그 화면의 광고를 치운다 — 새 화면의 광고는 앞 화면을 다 치운 뒤에 만든다.
-// 피드 이름은 화면 단위: talk-list · video-library · people-tab · room-lobby(둘러보는 목록), my-full(My 칸 전체 화면),
-// quiz-inline(Quizbank·수업 퀴즈 아래), results(끝 화면 점수 아래), chat-locked(AI 채팅 잠김 화면),
-// sheets(읽는 시트·안내 창 끝 — 📖 배울 수 있는 것·칸 ?·사용법 창·내 진척·실력 기록, 한 번에 하나만 열림).
+// 피드 이름은 화면 단위: home(홈 아래) · quiz-inline(퀴즈·수업 문제 아래) · results(끝 화면) · video-library(영상 목록) · log(기록 끝),
+// 커뮤니티(숨김) talk-list · people-tab · room-lobby.
 
 /** 네이티브 광고 자리 높이(작은 틀, 플러그인 최소 120px). */
 export const NATIVE_SLOT_HEIGHT = 120;

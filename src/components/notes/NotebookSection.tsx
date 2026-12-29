@@ -1,32 +1,40 @@
 "use client";
 
-import { QUIZ_FOCUS_EVENT } from "@/lib/curriculum/quizFocus";
-import { LanguageBank } from "@/components/studyMap/LanguageBank";
-import { noteSpot, takeSpotPart } from "@/lib/resumeSpot";
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
+import { NativeAdSlot } from "@/components/NativeAdSlot";
+import { BankFlip } from "@/components/studyMap/BankFlip";
 import { BankToneProvider } from "@/components/studyMap/bankTone";
+import { LanguageBank } from "@/components/studyMap/LanguageBank";
+import { Logbank, TodayTimeline } from "@/components/studyMap/Logbank";
+import { Quizbank } from "@/components/studyMap/Quizbank";
+import { QuizEnd } from "@/components/studyMap/QuizEnd";
+import { LettersBank, LettersRow } from "@/components/studyMap/ScriptPractice";
+import { TodayCards } from "@/components/studyMap/TodayCards";
+import { maybeShowInterstitial } from "@/lib/ads";
 import { apiUrl } from "@/lib/apiBase";
+import { onAppIntent, sendAppIntent } from "@/lib/appIntents";
 import { entitlementHeaders } from "@/lib/billing/billingService";
 import type { UICopy } from "@/lib/copy";
+import type { ReviewMap } from "@/lib/curriculum/dailyPlan";
+import type { RedoItem } from "@/lib/curriculum/frameRedo";
+import { needsLetters } from "@/lib/curriculum/letterLangs";
+import { LETTERS_OPEN_EVENT, peekLettersOpen } from "@/lib/curriculum/lettersOpen";
+import { peekQuizFocus, QUIZ_FOCUS_EVENT } from "@/lib/curriculum/quizFocus";
+import { TODAY_GOAL } from "@/lib/curriculum/todayCards";
+import { useAnsweredToday } from "@/lib/curriculum/useAnsweredToday";
+import { useHomeFlipWords } from "@/lib/curriculum/useHomeFlipWords";
+import { useItemStats } from "@/lib/curriculum/useItemStats";
+import { useScriptPack } from "@/lib/curriculum/useScriptPack";
 import type { CustomNode, FixCard } from "@/lib/notes/notebook";
 import type { LogItem, StageParts } from "@/lib/notes/stageParts";
-import { onAppIntent, sendAppIntent } from "@/lib/appIntents";
-import type { RedoItem } from "@/lib/curriculum/frameRedo";
-import { useScriptPack } from "@/lib/curriculum/useScriptPack";
-import type { ReviewMap } from "@/lib/curriculum/dailyPlan";
-import { Quizbank } from "@/components/studyMap/Quizbank";
-import { needsLetters } from "@/lib/curriculum/letterLangs";
-import { LettersBank, LettersRow } from "@/components/studyMap/ScriptPractice";
-import { LETTERS_OPEN_EVENT, peekLettersOpen } from "@/lib/curriculum/lettersOpen";
-import { useItemStats } from "@/lib/curriculum/useItemStats";
-import { TodayCards } from "@/components/studyMap/TodayCards";
-import { Logbank } from "@/components/studyMap/Logbank";
+import { noteSpot, takeSpotPart } from "@/lib/resumeSpot";
+import { loadVideoStudySessions, type VideoStudySession } from "@/lib/videoStudySessions";
 
 /**
- * My 칸 셋 [Logbank · Quizbank · Languagebank] — 위 칸 이름 줄이 탭, 누른 칸 하나만 제자리에, 칸을 누르면 전체 화면.
- * 열면 Quizbank 문제. Logbank = 기록, Languagebank = 사전(+ 글자가 다른 언어면 글자·소리 칸, 찾기 아래 넘겨 보기 카드).
- * 재료는 /api/notebook(단계·문법 칸 이름·고친 줄·Logbank 기록). 칸 이름·흐름은 hub/app/STRUCTURE.md "My".
+ * 홈(view="home")과 기록(view="log")의 본문 — 둘 다 /api/notebook(단계·문법 이름·고친 줄·기록)을 재료로 쓴다.
+ * 홈 = 퀴즈 시작 칸 · 오늘의 학습 · 이어 보기 · 광고 하나. 퀴즈는 전체 화면(QuizLayer).
+ * 기록 = [배운 것 | 단어 사전] + 끝에 광고 하나.
  */
 
 type NodeView = { id: string; chapter: string; stage?: number; index?: number; name: string };
@@ -44,56 +52,16 @@ type Book = {
 };
 const NO_REVIEW: ReviewMap = {};
 
-type MyLayer = "log" | "keep" | "lang";
-/** 칸 머리 ?가 여는 사용법 칸(lib/guide/slides.ts my 칸의 covers). */
-const HELP_SECTION: Record<MyLayer, string> = { keep: "my.start", lang: "my.lang", log: "my.growth" };
-const ORDER_WITH_QUIZ: MyLayer[] = ["log", "keep", "lang"];
-const ORDER_LETTERS: MyLayer[] = ["log", "lang"];
+/** 머리 ?가 여는 사용법 칸(lib/guide/slides.ts my 장의 covers). */
+type HelpSection = "my.start" | "my.lang" | "my.growth";
 
-/** 탭을 바꾸면 이름 줄이 보이게 My 맨 위로(긴 칸을 내려 본 채 바꿨을 때). */
-function scrollToTabs() {
-  window.setTimeout(() => {
-    const bar = document.querySelector("[data-my-jump]");
-    if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start", behavior: "smooth" });
-  }, 30);
-}
+export type StudyView = "home" | "log";
 
-export function NotebookSection({
-  ui,
-  locale,
-  language,
-  isPremium,
-}: {
-  ui: UICopy;
-  locale: string;
-  language: string;
-  isPremium: boolean;
-}) {
+export function NotebookSection({ ui, locale, language, isPremium, view }: { ui: UICopy; locale: string; language: string; isPremium: boolean; view: StudyView }) {
   // 앱에 없는 학습 언어의 문장구조·대본 자료는 서버에서(퀴즈 재료).
   useScriptPack(language);
   useItemStats(language);
   const [book, setBook] = useState<Book | null>(null);
-  // 첫 칸은 Quizbank 문제. 통화 끝 숙제 "글자·소리"로 들어왔으면 Languagebank(lettersOpen.ts). 1시간 안 다시 켜면 하던 칸(resumeSpot).
-  const [tab, setTab] = useState<MyLayer>(() => (peekLettersOpen(language) ? "lang" : "keep"));
-  const openLayer = (next: MyLayer) => {
-    setTab(next);
-    scrollToTabs();
-  };
-  // 오늘 카드(Logbank)를 누르면 Quizbank로 — 그 판의 열쇠는 Quizbank가 가져감(curriculum/quizFocus.ts).
-  // 글자·소리 칸(Languagebank 안)을 여는 신호 — 오늘 카드(글자부터)·통화 숙제.
-  useEffect(() => {
-    const quiz = () => setTab("keep");
-    const letters = () => setTab("lang");
-    window.addEventListener(QUIZ_FOCUS_EVENT, quiz);
-    window.addEventListener(LETTERS_OPEN_EVENT, letters);
-    return () => {
-      window.removeEventListener(QUIZ_FOCUS_EVENT, quiz);
-      window.removeEventListener(LETTERS_OPEN_EVENT, letters);
-    };
-  }, []);
-  // 단어장 열기 신호(openNotes words·?screen=vocab) → Quizbank.
-  useEffect(() => onAppIntent("openNotes", () => setTab("keep")), []);
-
   useEffect(() => {
     let cancelled = false;
     fetch(apiUrl(`/api/notebook?lang=${encodeURIComponent(language)}&ui=${encodeURIComponent(locale)}&scripts=1&logDays=366`), {
@@ -115,210 +83,216 @@ export function NotebookSection({
     const node = book.nodes.find((one) => one.chapter === "grammar" && one.stage === stage && one.index === index);
     return node ? nameOf(node.id) : "";
   };
-  const quiz = book.parts?.some((row) => row.scripts);
-  return (
-    <>
-    <div className="mb-3">
-      <TodayCards ui={ui} language={language} locale={locale} />
-    </div>
-    <MyLayers
-      ui={ui}
-      tab={tab}
-      onOpen={openLayer}
-      languagebank={
-        <LanguageBank
-          ui={ui}
-          language={language}
-          locale={locale}
-          stage={book.stage}
-          letters={
-            needsLetters(language)
-              ? {
-                  row: (open) => <LettersRow ui={ui} targetLanguage={language} locale={locale} isPremium={isPremium} onOpen={open} />,
-                  body: <LettersBank ui={ui} targetLanguage={language} locale={locale} isPremium={isPremium} />,
-                }
-              : undefined
-          }
-        />
-      }
-      plan={
-        quiz
-          ? (render) => (
-              <Quizbank
-                ui={ui}
-                locale={locale}
-                language={language}
-                stage={book.stage}
-                review={book.review ?? NO_REVIEW}
-                redo={(book.redo ?? []).map((item) => ({ frame: item.frame, card: { wrong: item.card.wrong, right: item.card.right, note: item.card.note } }))}
-                cards={book.cards}
-              >
-                {render}
-              </Quizbank>
-            )
-          : null
-      }
-      logbank={(head) => <Logbank ui={ui} locale={locale} language={language} items={book.logItems ?? []} nodeName={nameOf} grammarName={grammarName} head={head} />}
-    />
-    </>
-  );
+  const shared = { ui, locale, language, book, grammarName };
+  return view === "home" ? <HomeBody {...shared} /> : <LogBody {...shared} nameOf={nameOf} isPremium={isPremium} />;
 }
 
-type LayerPart = { summary: ReactNode; body: ReactNode };
-type PlanParts = { keep: LayerPart; review: LayerPart; overlays: ReactNode };
+type BodyProps = { ui: UICopy; locale: string; language: string; book: Book; grammarName: (stage: number, index: number) => string };
 
-/** 칸마다 다른 색 — 펼친 칸의 테두리·바탕·제목, 고르지 않은 이름 버튼도 그 칸 색. hub/app/DESIGN.md "My 큰 칸 색". */
-const LAYER_TONE: Record<MyLayer, { box: string; title: string; dim: string }> = {
-  keep: { box: "border-good/40 bg-good/[0.04]", title: "text-good", dim: "border-good/20 text-good/70" },
-  log: { box: "border-info/40 bg-info/[0.04]", title: "text-info", dim: "border-info/20 text-info/70" },
-  lang: { box: "border-status-learned/40 bg-status-learned/[0.04]", title: "text-status-learned", dim: "border-status-learned/20 text-status-learned/70" },
-};
-
-/** 칸 이름 줄 = 탭. 누르면 그 칸 하나만 아래에. 전체 화면 위에도 같은 줄 + ✕. */
-function LayerJump({
-  items,
-  onJump,
-  active,
-  onClose,
-  closeLabel,
-  help,
-}: {
-  items: { id: MyLayer; title: string }[];
-  onJump: (id: MyLayer) => void;
-  active: MyLayer;
-  /** 전체 화면일 때 ✕. */
-  onClose?: () => void;
-  closeLabel?: string;
-  /** 전체 화면에서 그 칸의 "?". */
-  help?: ReactNode;
-}) {
+/** 사용법 My 장의 그 칸을 여는 ?. */
+function HelpButton({ ui, title, section }: { ui: UICopy; title: string; section: HelpSection }) {
   return (
-    <nav
-      data-my-jump
-      role="tablist"
-      className={onClose ? "flex shrink-0 gap-1.5 border-b border-line px-3 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))]" : "sticky -top-4 z-10 -mx-1 flex gap-1.5 bg-surface px-1 pb-2 pt-3"}
+    <button
+      type="button"
+      data-bank-help={section}
+      onClick={() => sendAppIntent("openGuide", { chapter: "my", section })}
+      aria-label={`${title} · ${ui.guideOpen}`}
+      title={ui.guideOpen}
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-note text-slate-400 hover:bg-white/10 hover:text-ink"
     >
-      {items.map((one) => (
-        <button
-          key={one.id}
-          type="button"
-          role="tab"
-          data-my-jump-to={one.id}
-          aria-selected={active === one.id}
-          aria-current={active === one.id ? "true" : undefined}
-          dir="auto"
-          onClick={() => onJump(one.id)}
-          className={`min-w-0 flex-auto truncate rounded-full border px-2.5 py-1.5 text-caption font-semibold ${active === one.id ? `${LAYER_TONE[one.id].box} ${LAYER_TONE[one.id].title}` : `${LAYER_TONE[one.id].dim} hover:bg-white/5`}`}
-        >
-          {one.title}
-        </button>
-      ))}
-      {help ? <div className="flex shrink-0 items-center">{help}</div> : null}
-      {onClose ? (
-        <button type="button" data-my-full-close aria-label={closeLabel} title={closeLabel} onClick={onClose} className="shrink-0 rounded-full px-2 py-1.5 text-caption text-slate-400 hover:bg-white/10">
-          ✕
-        </button>
-      ) : null}
-    </nav>
+      ?
+    </button>
   );
 }
 
-function MyLayers({
-  ui,
-  tab,
-  onOpen,
-  languagebank,
-  plan,
-  logbank,
-}: {
-  ui: UICopy;
-  /** 지금 보는 탭(위 칸 이름 줄). */
-  tab: MyLayer;
-  onOpen: (layer: MyLayer) => void;
-  languagebank: ReactNode;
-  /** Quizbank — 문제 재료가 없을 때만 없음(칸 둘). */
-  plan: ((render: (parts: PlanParts) => ReactNode) => ReactNode) | null;
-  /** Logbank 칸 안(머리 아이콘을 받아서). */
-  logbank: (head: ReactNode) => ReactNode;
-}) {
-  // 탭을 누르면 그 칸이 제자리에 작게, 그 칸을 누르면 전체 화면 — 안에서 탭을 누르면 칸만 바뀜, ✕로 제자리.
-  const [full, setFull] = useState(false);
-  // 앱을 나갔다 다시 켜면 마지막 칸·전체 화면으로(lib/resumeSpot.ts). 예전 Stagebank 자리("stage")는 Languagebank로.
+// ─── 홈 ──────────────────────────────────────────────────────────────────────
+
+function HomeBody({ ui, locale, language, book, grammarName }: BodyProps) {
+  // 문제 재료(대본 틀)가 있는 언어만 퀴즈가 있다.
+  const canQuiz = Boolean(book.parts?.some((row) => row.scripts));
+  const [quiz, setQuiz] = useState(() => peekQuizFocus(language));
+  const [flip, setFlip] = useState(false);
+  const answered = useAnsweredToday(language);
+  const flipWords = useHomeFlipWords(language, book.stage);
+  // 다른 화면이 맡긴 열쇠(curriculum/quizFocus.ts)로 퀴즈 열기.
   useEffect(() => {
-    const my = takeSpotPart("my");
-    if (!my) return;
-    if (my.bank === "keep" || my.bank === "log") onOpen(my.bank);
-    else if (my.bank === "stage" || my.bank === "lang") onOpen("lang");
-    if (my.full) setFull(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const open = () => setQuiz(true);
+    window.addEventListener(QUIZ_FOCUS_EVENT, open);
+    return () => window.removeEventListener(QUIZ_FOCUS_EVENT, open);
+  }, []);
+  // 1시간 안에 다시 켜면 풀던 퀴즈로(lib/resumeSpot.ts).
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 다시 켤 때 한 번(takeSpotPart)
+    if (takeSpotPart("my")?.bank === "quiz") setQuiz(true);
   }, []);
   useEffect(() => {
-    noteSpot({ my: { bank: tab, full } });
-  }, [tab, full]);
-  /** 작은 칸 안을 누르면 전체 화면 — 버튼·입력칸 같은 조작은 그대로, 칸 밖 층(시트)에서 올라온 누름은 빼고. */
-  const enlargeOnTap = (event: MouseEvent<HTMLElement>) => {
-    const target = event.target as Element | null;
-    if (!target || !event.currentTarget.contains(target)) return;
-    if (target.closest("button, a, input, textarea, select, label, summary, [role=button], [role=tab], [role=radio], [role=checkbox], [role=switch], [contenteditable=true], [data-no-enlarge]")) return;
-    setFull(true);
-  };
-  const draw = (parts?: PlanParts) => {
-    const order = parts ? ORDER_WITH_QUIZ : ORDER_LETTERS;
-    const shown: MyLayer = order.includes(tab) ? tab : "lang";
-    const titleOf = (id: MyLayer) => (id === "keep" ? ui.keepTitle : id === "lang" ? ui.languagebankTitle : ui.logbankTitle);
-    // 칸 머리 ?: 사용법 My 장의 그 칸 넘겨 보기(lib/guide/slides.ts covers).
-    const help = (id: MyLayer) => (
+    noteSpot({ my: { bank: quiz && canQuiz ? "quiz" : "home" } });
+  }, [quiz, canQuiz]);
+  return (
+    <div data-home className="flex flex-col gap-6">
+      {canQuiz ? (
+        <button
+          type="button"
+          data-home-quiz
+          onClick={() => setQuiz(true)}
+          className="flex w-full flex-col gap-4 rounded-2xl border border-good/40 bg-good/[0.04] p-4 text-start hover:bg-good/10"
+        >
+          <span className="flex w-full items-baseline justify-between gap-3">
+            <span className="truncate text-title font-semibold text-ink">{ui.quizTag}</span>
+            <span data-today-goal aria-label={ui.notebookToday} className={`shrink-0 text-title tabular-nums ${answered >= TODAY_GOAL ? "text-good" : "text-slate-300"}`}>{`${Math.min(answered, TODAY_GOAL)}/${TODAY_GOAL}`}</span>
+          </span>
+          <span className="flex min-h-11 w-full items-center justify-center rounded-xl bg-platinum px-4 text-note font-semibold text-canvas">{answered ? ui.mapContinue : ui.fcStart}</span>
+        </button>
+      ) : null}
+      <TodayCards ui={ui} language={language} locale={locale} onFlip={flipWords.length ? () => setFlip(true) : undefined} />
+      <WatchNext ui={ui} language={language} />
+      {/* 홈 맨 아래 네이티브 하나. */}
+      <NativeAdSlot feedId="home" slotKey="home-end" spaced />
+      {flip ? <BankFlip ui={ui} language={language} locale={locale} words={flipWords} onClose={() => setFlip(false)} /> : null}
+      {quiz && canQuiz ? <QuizLayer ui={ui} locale={locale} language={language} book={book} grammarName={grammarName} onClose={() => setQuiz(false)} /> : null}
+    </div>
+  );
+}
+
+/** 이어 보기 — 이 학습 언어로 마지막에 본 영상(이 폰). 누르면 영상 탭에서 연다. */
+function WatchNext({ ui, language }: { ui: UICopy; language: string }) {
+  const [last, setLast] = useState<VideoStudySession | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 이 폰 저장을 처음 한 번 읽음
+    setLast(loadVideoStudySessions().filter((one) => one.languageCode === language).sort((a, b) => b.updatedAt - a.updatedAt)[0] ?? null);
+  }, [language]);
+  if (!last) return null;
+  return (
+    <section className="flex flex-col gap-2">
+      <h3 className="text-note font-semibold text-ink">{ui.homeWatchNext}</h3>
       <button
         type="button"
-        data-bank-help={id}
-        onClick={() => sendAppIntent("openGuide", { chapter: "my", section: HELP_SECTION[id] })}
-        aria-label={`${titleOf(id)} · ${ui.guideOpen}`}
-        title={ui.guideOpen}
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-caption text-slate-400 hover:bg-white/10 hover:text-ink"
+        data-home-video
+        onClick={() => {
+          sendAppIntent("openTab", { tab: "video" });
+          sendAppIntent("openVideo", { url: last.videoUrl });
+        }}
+        className="flex min-h-14 w-full items-center gap-3 rounded-xl bg-white/5 px-3 py-2.5 text-start hover:bg-white/10"
       >
-        ?
+        <span aria-hidden className="flex w-6 shrink-0 justify-center text-title">▶</span>
+        <span dir="auto" className="min-w-0 flex-1 truncate text-chat font-semibold text-ink">{last.title || ui.homeTabVideo}</span>
+        <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>
       </button>
-    );
-    const bodyOf = (id: MyLayer): { summary: ReactNode; body: ReactNode } =>
-      id === "keep" && parts ? parts.keep : id === "log" ? { summary: null, body: logbank(parts?.review.body ?? null) } : { summary: null, body: languagebank };
-    const { summary, body } = bodyOf(shown);
-    // 칸 안의 강조색도 그 칸 색(studyMap/bankTone.tsx).
-    const toned = <BankToneProvider tone={shown === "lang" ? "stage" : shown}>{body}</BankToneProvider>;
-    const items = order.map((id) => ({ id, title: titleOf(id) }));
-    const pressTab = (id: MyLayer) => {
-      if (id !== shown) onOpen(id);
-    };
-    if (full)
-      return (
-        <>
-          <FullScreenLayer>
-            <LayerJump items={items} onJump={pressTab} active={shown} onClose={() => setFull(false)} closeLabel={ui.billingClose} help={help(shown)} />
-            <div className="min-h-0 flex-1 overflow-y-auto">
-              <div key={shown} data-my-layer={shown} data-my-full className="px-3 pb-6 pt-3">
-                {toned}
-              </div>
-            </div>
-          </FullScreenLayer>
-          {parts?.overlays}
-        </>
-      );
-    return (
-      <>
-        <LayerJump items={items} onJump={pressTab} active={shown} />
-        <section key={shown} data-my-layer={shown} onClick={enlargeOnTap} className={`mt-3 scroll-mt-14 rounded-2xl border ${LAYER_TONE[shown].box}`}>
-          <div className="flex items-center gap-2 pe-3">
-            <button type="button" data-my-enlarge aria-label={`${titleOf(shown)} · ${ui.videoLearnFullscreen}`} onClick={() => setFull(true)} className="flex min-w-0 flex-1 items-center gap-2 py-3 ps-3 text-start">
-              <h3 className={`min-w-0 flex-1 truncate text-note font-semibold ${LAYER_TONE[shown].title}`}>{titleOf(shown)}</h3>
-              {summary ? <span className="shrink-0 text-caption text-slate-400">{summary}</span> : null}
-              <span aria-hidden className="shrink-0 text-caption text-slate-500">⤢</span>
-            </button>
-            {help(shown)}
-          </div>
-          <div className="px-3 pb-3">{toned}</div>
-        </section>
-        {parts?.overlays}
-      </>
-    );
+    </section>
+  );
+}
+
+/** 퀴즈 전체 화면. 전면 광고는 10문제를 다 풀고 나온 끝 화면을 닫을 때만 — 문제를 풀다 닫으면 없음. */
+function QuizLayer({ ui, locale, language, book, grammarName, onClose }: BodyProps & { onClose: () => void }) {
+  const [ended, setEnded] = useState(false);
+  const close = () => {
+    if (ended) void maybeShowInterstitial("quizEnd");
+    onClose();
   };
-  return <>{plan ? plan(draw) : draw()}</>;
+  return (
+    <FullScreenLayer>
+      <header className="flex shrink-0 items-center gap-1 border-b border-line px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+        <h2 className="min-w-0 flex-1 truncate text-title font-semibold text-ink">{ui.quizTag}</h2>
+        <HelpButton ui={ui} title={ui.quizTag} section="my.start" />
+        <button type="button" data-quiz-close aria-label={ui.billingClose} title={ui.billingClose} onClick={close} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-note text-slate-400 hover:bg-white/10 hover:text-ink">
+          ✕
+        </button>
+      </header>
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div data-my-layer="keep" className="mx-auto max-w-2xl px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3">
+          <BankToneProvider tone="keep">
+            <Quizbank
+              ui={ui}
+              locale={locale}
+              language={language}
+              stage={book.stage}
+              review={book.review ?? NO_REVIEW}
+              redo={(book.redo ?? []).map((item) => ({ frame: item.frame, card: { wrong: item.card.wrong, right: item.card.right, note: item.card.note } }))}
+              cards={book.cards}
+              renderEnd={(end) => <QuizEnd ui={ui} locale={locale} language={language} end={end} grammarName={grammarName} onShown={setEnded} onClose={close} />}
+            />
+          </BankToneProvider>
+        </div>
+      </div>
+    </FullScreenLayer>
+  );
+}
+
+// ─── 기록 ─────────────────────────────────────────────────────────────────────
+
+type LogView = "log" | "lang";
+
+function LogBody({ ui, locale, language, book, grammarName, nameOf, isPremium }: BodyProps & { nameOf: (id: string) => string; isPremium: boolean }) {
+  const [view, setView] = useState<LogView>(() => (peekLettersOpen(language) ? "lang" : "log"));
+  // 글자·소리 칸(사전 안)을 여는 신호 — 홈 오늘의 학습·통화 숙제. 옛 단어장 링크는 사전으로.
+  useEffect(() => {
+    const dictionary = () => setView("lang");
+    window.addEventListener(LETTERS_OPEN_EVENT, dictionary);
+    const off = onAppIntent("openNotes", dictionary);
+    return () => {
+      window.removeEventListener(LETTERS_OPEN_EVENT, dictionary);
+      off();
+    };
+  }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 다시 켤 때 한 번(takeSpotPart)
+    if (takeSpotPart("my")?.bank === "lang") setView("lang");
+  }, []);
+  useEffect(() => {
+    noteSpot({ my: { bank: view } });
+  }, [view]);
+  const tabs: { id: LogView; title: string }[] = [
+    { id: "log", title: ui.itemsLearned },
+    { id: "lang", title: ui.dictionaryTitle },
+  ];
+  const title = tabs.find((one) => one.id === view)?.title ?? "";
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-2">
+        <div role="tablist" className="flex min-w-0 flex-1 gap-2">
+          {tabs.map((one) => (
+            <button
+              key={one.id}
+              type="button"
+              role="tab"
+              data-log-view={one.id}
+              aria-selected={view === one.id}
+              onClick={() => setView(one.id)}
+              className={`min-h-11 min-w-0 truncate rounded-full border px-4 text-note font-semibold ${view === one.id ? "border-transparent bg-platinum text-canvas" : "border-line text-slate-400 hover:bg-white/5"}`}
+            >
+              {one.title}
+            </button>
+          ))}
+        </div>
+        <HelpButton ui={ui} title={title} section={view === "log" ? "my.growth" : "my.lang"} />
+      </div>
+      <div key={view} data-my-layer={view} className="flex flex-col gap-4">
+        <BankToneProvider tone={view === "lang" ? "stage" : "log"}>
+          {view === "log" ? (
+            <>
+              <TodayTimeline ui={ui} language={language} locale={locale} title={ui.logStudyTime} grammarName={grammarName} />
+              <Logbank ui={ui} locale={locale} language={language} items={book.logItems ?? []} nodeName={nameOf} grammarName={grammarName} />
+            </>
+          ) : (
+            <LanguageBank
+              ui={ui}
+              language={language}
+              locale={locale}
+              stage={book.stage}
+              letters={
+                needsLetters(language)
+                  ? {
+                      row: (open) => <LettersRow ui={ui} targetLanguage={language} locale={locale} isPremium={isPremium} onOpen={open} />,
+                      body: <LettersBank ui={ui} targetLanguage={language} locale={locale} isPremium={isPremium} />,
+                    }
+                  : undefined
+              }
+            />
+          )}
+        </BankToneProvider>
+        {/* 기록 끝(배운 것·단어 사전 어느 쪽이든) 네이티브 하나. */}
+        <NativeAdSlot feedId="log" slotKey={`log-end-${view}`} spaced />
+      </div>
+    </div>
+  );
 }

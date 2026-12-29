@@ -1,8 +1,9 @@
 "use client";
 
+import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
+import { hasExams } from "@/lib/exams";
 import { useEffect, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { FeatureMap } from "@/components/FeatureMap";
 import { apiUrl } from "@/lib/apiBase";
 import { onAppIntent } from "@/lib/appIntents";
@@ -36,7 +37,7 @@ import {
 
 /** 화면 → 처음 펼칠 묶음. */
 const SCREEN_CHAPTER: Record<string, string> = {
-  talk: "messages",
+  talk: "ai-chat",
   chat: "ai-chat",
   roleplay: "ai-call",
   messages: "messages",
@@ -44,6 +45,8 @@ const SCREEN_CHAPTER: Record<string, string> = {
   people: "people",
   rooms: "rooms",
   map: "my",
+  log: "my",
+  exam: "my",
 };
 
 /**
@@ -287,6 +290,7 @@ export function GuideButton({
 }) {
   // 처음 설치면 기능 고르기가 첫 화면: 고르기를 마칠 때까지(features.chosen) 열려 있다.
   const picking = Boolean(features && !features.chosen);
+  const { targetLanguage } = useLearningLanguage();
   const [openAsked, setOpen] = useState(false);
   const open = openAsked || picking;
   const [data, setData] = useState<GuideData | null>(null);
@@ -473,6 +477,7 @@ export function GuideButton({
                   off={off}
                   social={availableGo.includes("people")}
                   callAvailable={availableGo.includes("roleplay")}
+                  exam={hasExams(targetLanguage)}
                   onOpenChapter={openChapterFromMap}
                 />
               </div>
@@ -513,7 +518,6 @@ export function GuideButton({
                   );
                 })}
                 {/* 장 본문 맨 끝 네이티브 하나(2026-11-01 — 읽는 안내 끝, 장 머리 스위치·‘이 화면으로 가기’와 떨어짐). 쓸 기능 고르기에는 없음. */}
-                {!choosing ? <NativeAdSlot feedId="sheets" slotKey="guide-end" spaced /> : null}
               </div>
             ) : (
               <p className="mt-10 text-center text-note text-slate-400">{failed ? ui.guideUnavailable : ui.loading}</p>

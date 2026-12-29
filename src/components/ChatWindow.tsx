@@ -24,13 +24,12 @@ import { roomCopy } from "@/lib/rooms/copy";
 import { MessageBubble } from "./MessageBubble";
 import { ChatHistoryPanel } from "./ChatHistoryPanel";
 import { useBillingUi } from "./BillingScreen";
-import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { usePremium } from "@/contexts/PremiumContext";
 import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
 import { Capacitor } from "@capacitor/core";
 import { FREE_DAILY_CHAT_LIMIT } from "@/lib/billing/config";
 import { entitlementHeaders } from "@/lib/billing/billingService";
-import { maybeShowInterstitial, noteChatSent, rewardOffer, showRewardedForChats, waitForChatBonus, type RewardOffer } from "@/lib/ads";
+import { rewardOffer, showRewardedForChats, waitForChatBonus, type RewardOffer } from "@/lib/ads";
 import {
   writtenInLearningLanguage,
 } from "@/lib/inputLanguage";
@@ -674,10 +673,6 @@ type ChatWindowProps = {
   /** 머리의 📞(AI 튜터와 통화). 없으면 두지 않는다(통화 없는 언어·통화를 숨김). */
   onCall?: (() => void) | null;
   callLabel?: string;
-  /** ⋮ 메뉴에 더할 것. */
-  menuItems?: { label: string; onSelect: () => void }[];
-  /** 이 화면이 지금 보이는지(탭은 숨겨도 그려져 있어서) — 잠김 화면 네이티브 광고를 숨은 동안 떼어 둔다. */
-  visible?: boolean;
 };
 
 export function ChatWindow({
@@ -686,8 +681,6 @@ export function ChatWindow({
   back = null,
   onCall = null,
   callLabel,
-  menuItems = [],
-  visible = true,
 }: ChatWindowProps) {
   // "My에서 찾기"가 화면을 찍어도 되는 곳인지(lib/notes/sceneShots.ts — 사람끼리 대화는 안 찍음).
   useEffect(() => enterScene("chat"), []);
@@ -1431,7 +1424,6 @@ export function ChatWindow({
 
   const endCurrentSession = () => {
     // 대화를 끝내는 자리도 자연스러운 끝(채팅 몇 번 뒤에만, lib/ads.ts).
-    void maybeShowInterstitial("chatLeave");
     if (turns.length === 0) {
       startNewChat();
       return;
@@ -1538,7 +1530,6 @@ export function ChatWindow({
     setIsSending(true);
     try {
       await sendChatMessage(trimmed, photo || undefined, ownLanguage);
-      noteChatSent();
       await refreshEntitlement();
       setInput("");
       setPendingPhoto(null);
@@ -1664,19 +1655,6 @@ export function ChatWindow({
                 >
                   {ui.chatHistoryTitle}
                 </button>
-                {menuItems.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => {
-                      setSessionMenuOpen(false);
-                      item.onSelect();
-                    }}
-                    className="block w-full px-3 py-2 text-start text-xs text-slate-100 hover:bg-white/10"
-                  >
-                    {item.label}
-                  </button>
-                ))}
                 <button
                   type="button"
                   onClick={() => {
@@ -2002,7 +1980,6 @@ export function ChatWindow({
             );
           })}
           {/* AI 채팅 잠김 화면(입력칸 없음)의 빈 공간에 네이티브 하나(사용자 2026-11-01 예외) — 위 구독 버튼과 넉넉히 띄움. */}
-          {isChatInputBlocked ? <NativeAdSlot feedId="chat-locked" slotKey="chat-locked" active={visible} spaced /> : null}
           <div ref={bottomRef} />
         </div>
 
