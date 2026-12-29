@@ -4,7 +4,9 @@ import { toBase64 } from "@/lib/roleplay/listen";
 import { isAnswered, type AgainNotes, type AnswerNotes, type Heard, type Report } from "./analysis";
 import type { Question } from "./diagnosis";
 import type { Recording } from "./recorder";
+import { isWeights, relevelled, type Weights } from "./mock";
 import type { Attempt } from "./store";
+import bundled from "./weights.json";
 
 /** 하루 상한에 걸렸을 때 — 다시 시도해도 같으므로 다른 실패와 나눈다. */
 export class OpicLimit extends Error {}
@@ -18,6 +20,18 @@ async function post<T>(path: string, body: unknown, isPremium: boolean): Promise
   if (response.status === 429) throw new OpicLimit();
   if (!response.ok) throw new Error(`opic ${path} ${response.status}`);
   return (await response.json()) as T;
+}
+
+/** 출제 비중 — 서버에 올린 것이 먼저, 못 받으면 앱에 든 것. */
+export async function loadWeights(): Promise<Weights> {
+  try {
+    const response = await fetch(apiUrl("/api/exam/opic/weights"), { signal: AbortSignal.timeout(6000) });
+    const weights: unknown = response.ok ? await response.json() : null;
+    if (isWeights(weights)) return weights;
+  } catch {
+    // 앱에 든 것으로.
+  }
+  return bundled;
 }
 
 /** 소리가 거의 없는 녹음은 보내지 않는다 — 받아쓰기는 조용한 소리에도 문장을 지어낸다. */
@@ -42,7 +56,7 @@ const item = (question: Question, heard: Heard | null) => ({
 });
 
 /**
- * 남은 단계만 이어서 한다 — 받아쓰기 → 답마다 교정(나란히) + 다섯 답을 함께 본 등급. 한 단계가 끝날 때마다 save로 남겨,
+ * 남은 단계만 이어서 한다 — 받아쓰기 → 답마다 교정(나란히) + 모든 답을 함께 본 등급. 한 단계가 끝날 때마다 save로 남겨,
  * 중간에 끊겨도 [다시 시도]는 못 한 것만 부른다. 하나라도 못 하면 던진다(끝난 것은 이미 저장됨).
  */
 export async function analyzeAttempt(
@@ -72,7 +86,7 @@ export async function analyzeAttempt(
     (async () => {
       if (current.report) return;
       const items = current.answers.map((answer) => item(answer.question, answer.heard));
-      const report = await post<Report>("analyze", { part: "report", nativeLanguage, easy: current.level <= 2, items }, isPremium);
+      const report = await post<Report>("analyze", { part: "report", nativeLanguage, easy: (current.mock ? relevelled(current.level, current.mock.relevel) : current.level) <= 2, items }, isPremium);
       keep((from) => ({ ...from, report }));
     })(),
   ]);

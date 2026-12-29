@@ -1,8 +1,8 @@
 /**
- * 오픽 질문 — 모두 새로 쓴 문장(기출·교재 문장 없음, 2026-12-29). 진단(diagnosis.ts)이 여기서 고른다.
+ * 오픽 질문 — 모두 새로 쓴 문장(기출·교재 문장 없음, 2026-12-29). 진단(diagnosis.ts)과 모의고사(mock.ts)가 여기서 고른다.
  *
  * 주제 × 각도마다 한 문장 묶음. `full`은 실전 난이도(난이도 3~6), `easy`는 쉬운 질문(1~2).
- * 각도: D 묘사 · R 습관 · C 비교 · P 과거 경험 · I 이슈. 여기 없는 (주제, 각도)는 출제되지 않으므로,
+ * 각도: D 묘사 · R 습관 · C 비교 · P 과거 경험(P5 어린 시절) · I 이슈 · Q1 면접관에게 묻기. 여기 없는 (주제, 각도)는 출제되지 않으므로,
  * 질문을 늘리려면 이 표에 문장을 더하면 된다.
  */
 
@@ -10,8 +10,9 @@ export type Angle =
   | "D1" | "D2" | "D3" | "D4"
   | "R1" | "R2" | "R3"
   | "C1" | "C2"
-  | "P1" | "P2" | "P3" | "P4"
-  | "I1" | "I2" | "I3" | "I4";
+  | "P1" | "P2" | "P3" | "P4" | "P5"
+  | "I1" | "I2" | "I3" | "I4"
+  | "Q1";
 
 export type Topic = {
   id: string;
@@ -38,6 +39,11 @@ export const TOPICS: readonly Topic[] = [
       P2: "Tell me about the last time you had a guest at your home. Who came, what did you do to get ready, and how did it go?",
       P3: "Think of something that happened at home that you still talk about today. Who was there, what happened, and why do you remember it so well?",
       P4: "Things break or go wrong in every home. Tell me about a problem you had at your place. How did you find out about it, and what did you do to fix it?",
+      P5: "Tell me about the home you lived in as a child. Choose one day you remember there and tell me what you did.",
+      I1: "What problems do people in your country have when they look for a home? Choose one and explain what causes it.",
+      I2: "The homes people choose have changed over the last few decades. Why has this happened, and how has it affected the way families live?",
+      I3: "Some people say it is better to buy a home. Others say paying rent is a smarter choice. What do you think, and why?",
+      Q1: "I moved into a new apartment last month. Ask me three or four questions to find out more about it.",
     },
     easy: {
       D1: "What does your home look like? How many rooms are there?",
@@ -63,6 +69,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "Many people now watch new movies at home instead of in a theater. What caused this change, and how has it affected theaters and the people who go to them?",
       I3: "Some people say movies should be released online on the same day they open in theaters. Others say that would destroy theaters. Which side do you take, and why?",
       I4: "Imagine that every movie theater in your country closed next year. What would people lose, and what would take its place? Explain your thinking.",
+      Q1: "I also enjoy watching movies in my free time. Ask me three or four questions about the movies I like.",
     },
     easy: {
       D3: "What kinds of movies do you like? Tell me about one of them.",
@@ -85,6 +92,7 @@ export const TOPICS: readonly Topic[] = [
       P2: "Tell me about the most recent performance you saw. Where was it, what happened on stage, and how did you feel when it was over?",
       P3: "Think of a performance that surprised you. What were you expecting, what happened instead, and why do you still remember it?",
       P4: "Have you ever had trouble on the day of a show, such as being late or having a problem with your ticket? Tell me what went wrong and how you handled it.",
+      Q1: "I went to see a show with my sister last week. Ask me three or four questions about it.",
     },
     easy: {
       D1: "Think of a concert hall you know. What does it look like?",
@@ -107,6 +115,11 @@ export const TOPICS: readonly Topic[] = [
       P2: "Tell me about your last visit to a park. What was the weather like, who was with you, and what did you do there?",
       P3: "Tell me about something unusual or memorable that happened to you at a park. Start from the beginning and tell me the whole story.",
       P4: "Have you ever had a problem at a park, such as sudden bad weather or losing something? Tell me what happened and what you did about it.",
+      P5: "Tell me about playing in a park when you were a child. Who were you with, what did you do, and what do you remember most?",
+      I1: "What do people complain about when it comes to parks in your area? Explain one problem and how it could be fixed.",
+      I2: "Many cities are building more parks than before. Why are they doing this, and what difference does it make to the people who live there?",
+      I3: "Some people say cities need more parks. Others say the land should be used for homes. Which side do you agree with, and why?",
+      Q1: "There is a park near my house that I visit almost every day. Ask me three or four questions about it.",
     },
     easy: {
       D1: "Think of a park near your home. What can you see there?",
@@ -133,6 +146,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "Online shopping has changed how people spend their money. What made it so popular, and what has it done to small stores in your area?",
       I3: "Some people think next-day delivery is a great service. Others say it costs workers and the environment too much. What is your view? Give me your reasons.",
       I4: "Suppose online shopping stopped for one full year. How would people's lives and local businesses change? Describe what you think would happen first and what would follow.",
+      Q1: "I went shopping for clothes yesterday. Ask me three or four questions about what I did there.",
     },
     easy: {
       D1: "Where do you like to shop? What does the store look like?",
@@ -155,6 +169,10 @@ export const TOPICS: readonly Topic[] = [
       P1: "When did you first start going to cafes? Tell me who you went with, what you ordered, and what you thought of it.",
       P2: "Tell me about the last time you went to a cafe. Why did you go, what did you do there, and how long did you stay?",
       P3: "Tell me about a memorable conversation or event that took place at a cafe. Who was there, and what made it memorable?",
+      I1: "What concerns do people have about cafes these days? Talk about one, such as prices, waste, or noise, and explain it in detail.",
+      I2: "The number of cafes has grown quickly in many cities. What is behind this, and how has it changed the way people spend their time?",
+      I3: "Some people think it is fine to study or work in a cafe for hours. Others think it is unfair to the owner. What do you think, and why?",
+      Q1: "I have a favorite cafe near my office. Ask me three or four questions to learn more about it.",
     },
     easy: {
       D1: "Think of a cafe you like. What does it look like?",
@@ -177,6 +195,10 @@ export const TOPICS: readonly Topic[] = [
       C2: "Compare listening to music at a live concert with listening to it alone. How are the two experiences different, and which do you prefer?",
       P1: "How did you first get interested in music? Tell me about a song or a singer from that time and what was happening in your life.",
       P3: "Is there a song that brings back a strong memory? Tell me when you heard it, what was going on, and how you feel when you hear it today.",
+      I1: "What do people worry about in the music business these days? Choose one problem and explain why it matters to singers or listeners.",
+      I2: "The way people find and listen to music has changed a great deal. What caused this change, and how has it affected musicians?",
+      I3: "Some people say music today is not as good as it was in the past. Do you agree? Explain your opinion with examples.",
+      Q1: "I listen to music every day, too. Ask me three or four questions about the music I like.",
     },
     easy: {
       D3: "What kinds of music do you like? Tell me about one of them.",
@@ -200,6 +222,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "Many people now read on a screen instead of on paper. What brought about this change, and how has it affected the way people read?",
       I3: "Some people believe listening to an audiobook is not really reading. Others say it is just as good. Which opinion is closer to yours, and why?",
       I4: "Imagine that paper books were no longer printed. What would be different for children, for libraries, and for people like you?",
+      Q1: "I just finished reading a very good book. Ask me three or four questions to find out more about it.",
     },
     easy: {
       D3: "What kinds of books do you like? Tell me about one of them.",
@@ -221,6 +244,7 @@ export const TOPICS: readonly Topic[] = [
       P1: "Tell me about the first time you cooked something by yourself. What did you make, who helped you, and how did it turn out?",
       P2: "Tell me about the last meal you cooked. Who was it for, how did you make it, and how did people react?",
       P4: "Cooking does not always go well. Tell me about a time something went wrong in the kitchen. What happened, and how did you save the meal?",
+      Q1: "I started to learn how to cook this year. Ask me three or four questions about my cooking.",
     },
     easy: {
       D3: "What kinds of food do you cook at home? Tell me about one of them.",
@@ -242,6 +266,8 @@ export const TOPICS: readonly Topic[] = [
       P2: "Tell me about your most recent walk or jog. Where did you go, what did you see, and how did you feel afterward?",
       P3: "Tell me about something memorable that happened while you were out walking or jogging. What did you see or do, and why does it stand out?",
       P4: "Have you ever been hurt, gotten lost, or run into trouble while walking or jogging? Tell me what happened and how you dealt with it.",
+      C1: "How has the place where you walk or run changed over the years? Compare how it was before with how it is now.",
+      Q1: "I go for a walk every morning before work. Ask me three or four questions about it.",
     },
     easy: {
       D1: "Where do you walk or jog? What can you see there?",
@@ -264,6 +290,11 @@ export const TOPICS: readonly Topic[] = [
       P2: "Tell me about the last trip you took in your country. Where did you go, what did you do each day, and what did you enjoy the most?",
       P3: "Tell me about a trip from your childhood that you still remember. Who was with you, what happened, and why has it stayed with you?",
       P4: "Tell me about a trip in your country that did not go as planned. What went wrong, how did you deal with it, and how did the trip end?",
+      P5: "Tell me about a trip you took in your country when you were a child. Where did you go, who was with you, and what happened?",
+      I1: "What problems do popular travel spots in your country have? Choose one and explain how it affects visitors and the people who live there.",
+      I2: "More people are taking short trips in their own country these days. Why is this happening, and what has changed because of it?",
+      I3: "Some people think traveling in your own country is just as good as going abroad. Others do not. What do you think, and why?",
+      Q1: "I took a short trip in my country last weekend. Ask me three or four questions about my trip.",
     },
     easy: {
       D1: "Think of a good place to visit in your country. What can you see there?",
@@ -288,6 +319,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "More people travel abroad now than in the past. What has made this possible, and how has it changed the places that receive so many visitors?",
       I3: "Some popular cities have started charging tourists a fee to enter. Do you think this is fair? Tell me your position and support it with reasons.",
       I4: "Imagine that each person could fly abroad only once every five years. How would travel change, and who would be affected the most?",
+      Q1: "I am going to visit another country next month. Ask me three or four questions about my plans.",
     },
     easy: {
       D1: "Think of a city you visited in another country. What did it look like?",
@@ -307,6 +339,10 @@ export const TOPICS: readonly Topic[] = [
       C1: "How are your vacations at home now different from the school vacations you had as a child? Tell me about both.",
       P2: "Tell me about the last vacation you spent at home. What did you do on each day, and how did you feel when it was over?",
       P3: "Tell me about a vacation at home that turned out to be better than a trip. What happened, and what made it special?",
+      I1: "Many workers do not use all of their vacation days. Why do you think this happens, and what problems can it cause?",
+      I2: "More people now choose to rest at home instead of going away for their vacation. What are the reasons, and what does it change?",
+      I3: "Some people say a vacation at home is not a real vacation. Do you agree or disagree? Give me your reasons.",
+      Q1: "I spent my last vacation at home. Ask me three or four questions about what I did.",
     },
     easy: {
       D2: "Who do you spend time with on vacation at home? What do you do together?",
@@ -315,6 +351,233 @@ export const TOPICS: readonly Topic[] = [
       R2: "When do you stay home for your vacation? Who stays with you?",
       P2: "What did you do on your last vacation at home?",
       P3: "Tell me about a fun day you had at home. What did you do?",
+    },
+  },
+  {
+    id: "beach", kind: "survey", say: "going to the beach",
+    full: {
+      D1: "Tell me about a beach you know well. What do you see when you arrive, and what is around it? Describe it in detail.",
+      D2: "What kinds of people go to the beach you usually visit, and what do they do there? Describe the scene for me.",
+      D4: "Which beach do you like the most? Describe it and tell me why you choose it over the others.",
+      R1: "Tell me about a typical day at the beach. What do you do before you leave, while you are there, and on the way home?",
+      R2: "How often do you go to the beach, and at what time of year? Tell me who goes with you and how you get there.",
+      C1: "Think of a beach you have known for a long time. How has it changed? Compare how it used to be with how it is now.",
+      P1: "Do you remember your first trip to the beach? Tell me who took you there, what you did, and how you felt.",
+      P2: "When was the last time you went to the beach? Tell me everything you did that day, from beginning to end.",
+      P3: "Tell me about something surprising or funny that happened to you at the beach. What happened, and why do you still remember it?",
+      P4: "Tell me about a time when a day at the beach did not go as planned. What was the problem, and what did you do about it?",
+      P5: "Tell me about a day you spent at the beach when you were a child. Who were you with, and what did you do together?",
+      Q1: "I live in a town near the beach. Ask me three or four questions to find out more about it.",
+    },
+    easy: {
+      D1: "Tell me about a beach you know. What can you see there?",
+      D2: "Who do you see at the beach? What do they do there?",
+      D4: "What is your favorite beach? Why do you like it?",
+      R1: "What do you do at the beach? Tell me what you do first and what you do next.",
+      R2: "When do you go to the beach? Who goes with you?",
+      P2: "When did you last go to the beach? What did you do there?",
+      P3: "Tell me about a good day at the beach. What happened?",
+    },
+  },
+  {
+    id: "fitness", kind: "survey", say: "going to the gym",
+    full: {
+      D1: "Describe the gym you go to. Where is it, how big is it, and what does it look like inside?",
+      D2: "Tell me about the people at your gym. Who goes there, and what are they usually doing when you see them?",
+      R1: "Walk me through a visit to the gym. What do you do first, what comes next, and how do you finish?",
+      R2: "How often do you go to the gym, and at what time of day? Tell me how you fit it into your week.",
+      P1: "What made you start going to the gym? Tell me about your first few visits and how you felt.",
+      P2: "Tell me about the last time you worked out at the gym. What did you do, and how did you feel afterward?",
+      P3: "Tell me about something that happened at the gym that you still remember. Who was there, and what happened?",
+      Q1: "I recently joined a gym near my office. Ask me three or four questions to find out more about it.",
+    },
+    easy: {
+      D1: "What does your gym look like? What is inside?",
+      D2: "Who do you see at the gym? What do they do?",
+      R1: "What do you do at the gym? What do you do first and last?",
+      R2: "When do you go to the gym? How often do you go?",
+      P1: "When did you first go to a gym? Why did you go?",
+      P2: "What did you do at the gym last time? How did you feel?",
+    },
+  },
+  {
+    id: "workplace", kind: "survey", say: "your work",
+    full: {
+      D1: "Describe the place where you work. What does the building look like, and what do you see around your desk?",
+      D2: "Tell me about the people you work with. What does each person do, and how do you work together?",
+      R1: "Walk me through a normal day at work. What do you do when you arrive, during the day, and just before you leave?",
+      R2: "How often do you have meetings at work, and who joins them? Tell me what usually happens in them.",
+      C1: "How is your work now different from when you first started? Compare your tasks, your schedule, and the way you feel about it.",
+      P1: "Tell me about your first day at work. Who did you meet, what did you do, and how did you feel?",
+      P3: "Tell me about a project or a day at work that you will never forget. What happened, and what made it special?",
+      P4: "Tell me about a time when something went wrong at work. What was the problem, and how did you and the others handle it?",
+      I1: "What do workers in your country worry about most these days? Choose one concern and explain where it comes from.",
+      I2: "The way people work has changed a lot in recent years. What has caused this change, and how has it affected workers and companies?",
+      I3: "Some people think everyone should work in the office. Others say people work better from home. Which side do you agree with, and why?",
+      Q1: "I started a new job two months ago. Ask me three or four questions about my work.",
+    },
+    easy: {
+      D1: "What does your office look like? What is on your desk?",
+      D2: "Who do you work with? What do they do?",
+      R1: "What do you do at work in the morning? What do you do in the afternoon?",
+      R2: "When do you go to work? How do you get there?",
+      P1: "Tell me about your first day at work. Who did you meet?",
+      P3: "Tell me about a good day at work. What happened?",
+    },
+  },
+  {
+    id: "hiking", kind: "survey", say: "hiking",
+    full: {
+      D1: "Tell me about a mountain or a trail you like to hike. What does it look like, and what do you see on the way?",
+      D4: "What is your favorite place to hike? Describe it, and tell me what makes it better than other places.",
+      R1: "What do you do on a typical hiking day? Tell me how you get ready, what you do on the way up, and what you do afterward.",
+      R2: "How often do you go hiking, and when do you like to go? Tell me who goes with you and what you bring.",
+      P1: "How did you first become interested in hiking? Tell me about your first hike and how you felt about it.",
+      P2: "Tell me about your most recent hike. Where did you go, who was with you, and what did you do there?",
+      P3: "Tell me about a hike that you remember better than any other. What happened, and why was it special?",
+      P4: "Tell me about a time when you had trouble during a hike. What went wrong, and how did you get out of the situation?",
+      Q1: "I often go hiking with my friends. Ask me three or four questions about our hikes.",
+    },
+    easy: {
+      D1: "Tell me about a mountain you know. What can you see there?",
+      D4: "Where do you like to hike? Why do you like that place?",
+      R1: "What do you do before you go hiking? What do you do after?",
+      R2: "When do you go hiking? Who goes with you?",
+      P2: "When did you last go hiking? What did you do there?",
+      P3: "Tell me about a good day in the mountains. What happened?",
+    },
+  },
+  {
+    id: "swimming", kind: "survey", say: "swimming",
+    full: {
+      D1: "Describe the place where you usually swim. What does it look like, and what can people do there?",
+      D4: "Where do you most like to swim, in a pool or in the sea? Describe the place and tell me why you prefer it.",
+      R1: "What do you do when you go swimming? Tell me about the things you do before you get in the water, in the water, and afterward.",
+      R2: "How often do you swim, and what time of day do you go? Tell me who you go with and how long you stay.",
+      P1: "How did you learn to swim? Tell me who taught you, where you learned, and what was hard at first.",
+      P2: "Tell me about the last time you went swimming. Where did you go, and what did you do there?",
+      P3: "Tell me about something that happened while you were swimming that you still remember. What happened, and how did you feel?",
+      P5: "Tell me about playing in the water when you were a child. Where did you go, who was with you, and what did you do?",
+      Q1: "I take swimming lessons twice a week. Ask me three or four questions about my lessons.",
+    },
+    easy: {
+      D1: "Where do you swim? What does the place look like?",
+      D4: "Do you like to swim in a pool or in the sea? Why?",
+      R1: "What do you do before you swim? What do you do after?",
+      R2: "When do you go swimming? Who goes with you?",
+      P2: "When did you last go swimming? How was it?",
+      P3: "Tell me about a fun day when you went swimming. What did you do?",
+    },
+  },
+  {
+    id: "tv", kind: "survey", say: "watching TV",
+    full: {
+      D3: "What kinds of TV shows do you like to watch? Describe one or two kinds and tell me what makes them interesting.",
+      D4: "Tell me about your favorite TV show. What is it about, who is in it, and why do you like it so much?",
+      R1: "What do you do on an evening when you watch TV? Tell me what you do before the show, while you watch, and after it ends.",
+      R2: "How often do you watch TV, and when do you usually watch it? Tell me where you watch and who watches with you.",
+      C1: "How have TV shows changed since you were young? Compare the shows you watched then with the ones you watch now.",
+      P1: "Tell me about the first TV show you really loved. When did you watch it, and what did you like about it?",
+      P2: "Tell me about the last TV show you watched. What was it about, and what did you think of it?",
+      P3: "Tell me about a TV show or a scene that you will never forget. What happened in it, and why did it stay with you?",
+      Q1: "There is a TV show that I watch every week. Ask me three or four questions about it.",
+    },
+    easy: {
+      D3: "What kind of TV shows do you like? Why do you like them?",
+      D4: "What is your favorite TV show? What is it about?",
+      R1: "What do you do before you watch TV at night? What do you do after?",
+      R2: "When do you watch TV? Who watches with you?",
+      P2: "What did you watch on TV last time? Did you like it?",
+      P3: "Tell me about a TV show that made you laugh. What happened?",
+    },
+  },
+  {
+    id: "games", kind: "survey", say: "playing games",
+    full: {
+      D3: "What kinds of games do you play? Describe one or two of them and explain how people play them.",
+      D4: "What is your favorite game? Tell me how it works and why you enjoy it more than other games.",
+      R1: "What happens when you sit down to play a game? Tell me how you start, what you do while playing, and how you decide to stop.",
+      R2: "How often do you play games, and for how long? Tell me when you play, where you play, and who plays with you.",
+      C1: "How are the games you play now different from the games you played as a child? Compare them in detail.",
+      P1: "How did you first get into games? Tell me what you played, who showed it to you, and how you felt.",
+      P2: "Tell me about the last time you played a game. What did you play, who was with you, and how did it end?",
+      P3: "Tell me about a game that you will always remember playing. What happened, and why was it so exciting or so frustrating?",
+      Q1: "I like to play games with my family. Ask me three or four questions about the games we play.",
+    },
+    easy: {
+      D3: "What games do you play? How do you play them?",
+      D4: "What is your favorite game? Why do you like it?",
+      R1: "What do you do first when you play a game? What do you do next?",
+      R2: "When do you play games? Who plays with you?",
+      P2: "What game did you play last time? Did you win?",
+      P3: "Tell me about a fun time you had with a game. What happened?",
+    },
+  },
+  {
+    id: "cycling", kind: "survey", say: "riding a bicycle",
+    full: {
+      D1: "Tell me about the place where you usually ride your bicycle. What does it look like, and what do you pass on the way?",
+      D4: "Tell me about your bicycle, or one you would like to have. What does it look like, and why do you like it?",
+      R1: "What do you do when you go for a ride? Tell me what you check before you leave, where you go, and what you do afterward.",
+      R2: "How often do you ride a bicycle, and when do you usually go? Tell me how far you go and who goes with you.",
+      C1: "How has riding a bicycle in your area changed over the years? Compare the roads and the riders then and now.",
+      P1: "How did you learn to ride a bicycle? Tell me who helped you, where you practiced, and what it was like.",
+      P2: "Tell me about your last bicycle ride. Where did you go, and what did you see on the way?",
+      P3: "Tell me about a bicycle ride that you remember well. Where were you, what happened, and why do you still think about it?",
+      P4: "Tell me about a time when you had a problem with your bicycle. What went wrong, and what did you do about it?",
+      Q1: "I ride my bicycle to work every day. Ask me three or four questions about it.",
+    },
+    easy: {
+      D1: "Where do you ride your bicycle? What can you see there?",
+      D4: "What does your bicycle look like? Do you like it?",
+      R1: "What do you do before you ride your bicycle? What do you do after?",
+      R2: "When do you ride your bicycle? Who goes with you?",
+      P2: "Where did you go on your last bicycle ride? What did you see?",
+      P3: "Tell me about a good day on your bicycle. What did you do?",
+    },
+  },
+  {
+    id: "instrument", kind: "survey", say: "playing a musical instrument",
+    full: {
+      D3: "What musical instrument do you play? Describe what it looks like, how it sounds, and how a person plays it.",
+      D4: "What kind of music do you most like to play? Tell me about one song you enjoy playing and why you like it.",
+      R1: "What do you do when you practice your instrument? Tell me how you begin, what you work on, and how you finish.",
+      R2: "How often do you play your instrument, and where do you play it? Tell me when you find the time and who listens to you.",
+      C1: "How is your playing now different from when you first started? Compare the songs you could play then with the ones you play now.",
+      P1: "How did you start playing your instrument? Tell me why you chose it, who taught you, and what was difficult at first.",
+      P2: "Tell me about the last time you played your instrument. Where were you, what did you play, and how did it go?",
+      P3: "Tell me about a time you played music for other people. Where was it, what happened, and how did you feel?",
+      Q1: "I have played the piano since I was a child. Ask me three or four questions about my music.",
+    },
+    easy: {
+      D3: "What instrument do you play? What does it look like?",
+      D4: "What music do you like to play? Why do you like it?",
+      R1: "What do you do first when you play music at home? What do you do next?",
+      R2: "When do you play your instrument? Where do you play it?",
+      P2: "What did you play last time? How was it?",
+      P3: "Tell me about a time you played music for your family or friends. What did you play?",
+    },
+  },
+  {
+    id: "sportsgames", kind: "survey", say: "watching sports",
+    full: {
+      D1: "Describe a place where you have watched a sports game. What did it look like, and what was it like to be there?",
+      D4: "Which sport do you most like to watch? Tell me about it and explain why you enjoy it more than others.",
+      R1: "What do you do on the day of a big game? Tell me what you do before it starts, while you watch, and after it is over.",
+      R2: "How often do you watch sports, and where do you watch them? Tell me who you watch with and when.",
+      C1: "How is watching sports different today from when you were younger? Compare how people watched games then and how they watch now.",
+      P1: "How did you first become interested in watching sports? Tell me about the first game you remember.",
+      P2: "Tell me about the last game you watched. Who was playing, what happened, and how did it end?",
+      P3: "Tell me about the most exciting game you have ever watched. What happened, and why do you still remember it?",
+      Q1: "I went to see a baseball game last Saturday. Ask me three or four questions about it.",
+    },
+    easy: {
+      D1: "Where do you watch sports? What does the place look like?",
+      D4: "What sport do you like to watch? Why do you like it?",
+      R1: "What do you do before a big game? What do you do after it?",
+      R2: "When do you watch sports? Who watches with you?",
+      P2: "What game did you watch last time? Who won?",
+      P3: "Tell me about a very good game you watched. What happened?",
     },
   },
   // ── 돌발 주제 ──────────────────────────────────────────────
@@ -332,6 +595,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "People use far more packaging than they used to. What caused this, and what effects do you see in everyday life?",
       I3: "Some people think you should pay a fine if you sort your recycling incorrectly. Others think that goes too far. What do you think, and why?",
       I4: "Suppose stores were not allowed to use any plastic packaging starting next month. What would happen to shoppers and to businesses? Explain step by step.",
+      Q1: "My neighborhood has just started a new recycling program. Ask me three or four questions about it.",
     },
     easy: {
       D1: "Where do you put your recycling? What does the place look like?",
@@ -349,6 +613,7 @@ export const TOPICS: readonly Topic[] = [
       R3: "What do people in your country usually do when they go to the mountains or the sea? Tell me what a typical outing looks like.",
       C2: "Compare the geography of your country with that of a neighboring country. What is similar, and what stands out as different?",
       P3: "Tell me about a memorable visit to a mountain, a river, or a beach when you were younger. What did you do there, and what do you remember best?",
+      Q1: "I grew up in a small town near the mountains. Ask me three or four questions about the nature there.",
     },
     easy: {},
   },
@@ -366,6 +631,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "Summers in many countries are hotter than before. What do people say is behind this, and how has it changed the way people live and work?",
       I3: "Some people say companies should close when the weather gets too hot or too cold. Others say that is unrealistic. Where do you stand, and why?",
       I4: "Imagine your country had only one season all year round. Which season would it be best to have, and how would daily life, food, and work change?",
+      Q1: "The weather where I live is very different from yours. Ask me three or four questions about it.",
     },
     easy: {
       D3: "How many seasons does your country have? Tell me about one of them.",
@@ -388,6 +654,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "More and more services can only be used online. What is driving this, and how does it affect people who are not comfortable with technology?",
       I3: "Some people think children should not have their own social media accounts. Others think it is up to the parents. What is your opinion, and why?",
       I4: "Suppose everyone had to use their real name for everything they wrote online. How would public discussion change, for better and for worse?",
+      Q1: "I use the Internet for almost everything I do. Ask me three or four questions about how I use it.",
     },
     easy: {},
   },
@@ -405,6 +672,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "In some cities, more people are leaving their cars at home. What has led to this, and what effect does it have on the city?",
       I3: "Some people say public transportation should be free for everyone. Others say those who use it should pay. Which side do you agree with, and why?",
       I4: "Imagine private cars were banned from the center of your city. How would people, shops, and offices adjust? Tell me what you think would happen.",
+      Q1: "I take the subway to work every morning. Ask me three or four questions about my trip to work.",
     },
     easy: {
       D1: "Think of a bus stop or a station you use. What does it look like?",
@@ -427,6 +695,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "Many bank branches have closed in recent years. What is the reason for this, and who has been affected the most?",
       I3: "Some people say we should stop using cash completely. Others say cash is still necessary. What do you think, and what are your reasons?",
       I4: "Suppose all banking apps stopped working for a week. What problems would appear on the first day, and what would things look like by the end of the week?",
+      Q1: "I went to a new bank near my home this week. Ask me three or four questions about it.",
     },
     easy: {
       D1: "Think of a bank near your home. What does it look like?",
@@ -446,6 +715,7 @@ export const TOPICS: readonly Topic[] = [
       P2: "Tell me about the last time you stayed at a hotel. Why were you there, what was it like, and would you go back?",
       P3: "Tell me about a hotel stay you will never forget. Where was it, what happened, and why do you remember it?",
       P4: "Tell me about a problem you had at a hotel. What was wrong, what did you say to the staff, and what did they do about it?",
+      Q1: "I stayed at a wonderful hotel on my last trip. Ask me three or four questions about the hotel.",
     },
     easy: {
       D1: "Think of a hotel you know. What do the rooms look like?",
@@ -465,6 +735,7 @@ export const TOPICS: readonly Topic[] = [
       C1: "How is the way people make plans now different from the way they did it before everyone had a phone? Compare the two.",
       P2: "Tell me about the last plan you made with someone. What did you arrange, how did you decide on it, and how did the day go?",
       P4: "Tell me about a time you had to change or cancel a plan. What happened, how did you tell the other person, and what did you do instead?",
+      Q1: "I am meeting an old friend this weekend. Ask me three or four questions about our plans.",
     },
     easy: {
       D3: "What do you usually do when you meet your friends? Tell me about two things.",
@@ -487,6 +758,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "People seem to spend more money on their health than before. What is behind this change, and has it made people healthier?",
       I3: "Some people think sugary drinks and junk food should be taxed more heavily. Others say it is a personal choice. What is your position, and why?",
       I4: "Suppose every company had to give workers one hour a day for exercise. What would happen to the workers and to the companies?",
+      Q1: "I am trying to live a healthier life this year. Ask me three or four questions about what I do.",
     },
     easy: {
       D3: "What do people do to stay healthy? Tell me about two things.",
@@ -508,6 +780,10 @@ export const TOPICS: readonly Topic[] = [
       P2: "Tell me about the last time you ate at a restaurant. What did you order, who were you with, and how was the meal?",
       P3: "Tell me about a special meal you had at a restaurant. What was the occasion, and what made the evening memorable?",
       P4: "Tell me about a bad experience you had at a restaurant. What went wrong, what did you say, and how did the staff respond?",
+      I1: "What do people in your country complain about most when they eat out? Choose one problem and explain why it happens.",
+      I2: "Many restaurants now use machines instead of people to take orders. Why has this happened, and how does it affect customers and workers?",
+      I3: "Some people say children should not be allowed in certain restaurants. Others think that is wrong. What do you think, and why?",
+      Q1: "There is a new restaurant on my street, and I love it. Ask me three or four questions about it.",
     },
     easy: {
       D1: "Think of a restaurant you like. What does it look like?",
@@ -533,6 +809,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "Gatherings have become smaller and shorter in many places. What caused this change, and how has it affected relationships?",
       I3: "Some people think coworkers should have dinner together regularly. Others think work should end at the office. What is your view, and why?",
       I4: "Imagine people could only meet friends online for a whole year. What would happen to friendships, and what would people do when the year was over?",
+      Q1: "I am having a party at my house next week. Ask me three or four questions about it.",
     },
     easy: {
       D2: "Who do you meet at parties or gatherings? What do you do together?",
@@ -552,6 +829,7 @@ export const TOPICS: readonly Topic[] = [
       C1: "How have fashions changed since you were younger? Compare what people wore then with what they wear today.",
       P2: "Tell me about the last time you bought clothes. What were you looking for, what did you end up with, and are you happy with it?",
       P4: "Tell me about a problem you had with clothes, such as the wrong size or a stain before an important event. What did you do about it?",
+      Q1: "I have to buy new clothes for a friend's wedding. Ask me three or four questions about them.",
     },
     easy: {
       D3: "What clothes do you wear to work or school? What do you wear at home?",
@@ -573,6 +851,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "Some jobs that were common twenty years ago have almost disappeared. What caused this, and what has it meant for the people who did those jobs?",
       I3: "Some people say a four-day work week would be good for everyone. Others say it would hurt the economy. Which side do you take, and why?",
       I4: "Suppose machines could do half of all office work within five years. What should workers, companies, and the government do? Explain your answer.",
+      Q1: "My brother works for a large technology company. Ask me three or four questions about his job.",
     },
     easy: {},
   },
@@ -585,6 +864,7 @@ export const TOPICS: readonly Topic[] = [
       C1: "How is the furniture in your home now different from the furniture you had as a child? Compare the two and tell me what you miss.",
       P2: "Tell me about the last piece of furniture you bought or received. How did you choose it, and how did you get it home?",
       P4: "Tell me about a time a piece of furniture caused you trouble. Did it break, or was it hard to move or put together? What did you do about it?",
+      Q1: "I bought a new sofa for my living room. Ask me three or four questions about it.",
     },
     easy: {
       D3: "What furniture do you have in your room? Tell me about two things.",
@@ -607,6 +887,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "New devices come out every year, and many people replace theirs quickly. What drives this, and what are the results?",
       I3: "Some schools do not let students use phones at all. Do you think this is a good rule? Tell me your view and explain your reasons.",
       I4: "Imagine that phones could only make calls and send messages, and nothing else. How would people's days change? What would get better, and what would get worse?",
+      Q1: "I have just bought a new phone. Ask me three or four questions to find out more about it.",
     },
     easy: {
       D3: "What do you use at home, a computer, a tablet, or a phone? Tell me about two of them.",
@@ -630,6 +911,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "Machines and paid services now do a lot of housework for people. What made this possible, and how has it changed family life?",
       I3: "Some parents pay their children for helping at home. Others think children should help for free. Which do you agree with, and why?",
       I4: "Suppose a machine could do all your housework starting tomorrow. How would your week change, and would anything be lost?",
+      Q1: "I share the housework with two people I live with. Ask me three or four questions about how we do it.",
     },
     easy: {
       D3: "What housework do you do at home? Tell me about two things.",
@@ -652,6 +934,8 @@ export const TOPICS: readonly Topic[] = [
       I2: "Many families no longer celebrate holidays the traditional way. What has caused this, and what has it changed between family members?",
       I3: "Some people say stores should stay open on major holidays. Others say everyone deserves the day off. What do you think? Give me your reasons.",
       I4: "Imagine your country removed all public holidays and gave each worker the same number of days off to use freely. What would be gained, and what would be lost?",
+      P5: "Think of a holiday when you were a small child. Where did your family go, what did you eat, and what did you do that day?",
+      Q1: "My country has a big holiday next month. Ask me three or four questions to learn more about it.",
     },
     easy: {
       D2: "Who do you spend holidays with? What do you do together?",
@@ -671,6 +955,7 @@ export const TOPICS: readonly Topic[] = [
       C1: "How are libraries today different from the ones you used as a student? Compare the places and the way people use them.",
       P2: "Tell me about the last time you went to a library. Why did you go, what did you do there, and did you find what you wanted?",
       P3: "Tell me about something memorable that happened at a library. When was it, who was there, and what happened?",
+      Q1: "I go to the library every Saturday. Ask me three or four questions about what I do there.",
     },
     easy: {
       D1: "Think of a library you know. What does it look like?",
@@ -690,6 +975,7 @@ export const TOPICS: readonly Topic[] = [
       R2: "How often do you get your hair cut, and how do you decide when it is time? Tell me who usually cuts it and why you go back to that person.",
       P2: "Tell me about your last haircut. What did you ask for, what did you talk about, and were you happy with the result?",
       P4: "Tell me about a haircut that did not turn out the way you wanted. What had you asked for, what did you get, and what did you do about it?",
+      Q1: "I got my hair cut at a new place yesterday. Ask me three or four questions about it.",
     },
     easy: {
       D1: "Think of your hair salon. What does it look like?",
@@ -709,6 +995,7 @@ export const TOPICS: readonly Topic[] = [
       C1: "How are festivals now different from the ones you went to when you were younger? Compare the crowds, the food, and the events.",
       P2: "Tell me about the last festival you went to. What was it for, what did you do there, and what did you think of it?",
       P3: "Tell me about a festival you will never forget. Where was it, who were you with, and what made it stand out?",
+      Q1: "My city has a music festival every summer. Ask me three or four questions about the festival.",
     },
     easy: {
       D1: "Think of a festival in your country. What can people see there?",
@@ -732,6 +1019,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "In many places, neighbors hardly know each other anymore. What has caused this, and how does it affect the people who live there?",
       I3: "Some people think new apartment buildings make a neighborhood better. Others think they ruin it. What is your opinion? Support it with reasons.",
       I4: "Suppose everyone in your neighborhood had to spend two hours a month on community work. How would people react at first, and what would change over time?",
+      Q1: "I have lived in the same neighborhood for ten years. Ask me three or four questions about it.",
     },
     easy: {
       D1: "What can you see near your home? Tell me about two or three places.",
@@ -755,6 +1043,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "People now spend more of their free time looking at screens. What has caused this, and what effects have you noticed?",
       I3: "Some people think free time should be used to learn something useful. Others think it is for doing nothing. Which view do you share, and why?",
       I4: "Imagine everyone suddenly had two extra free hours every day. How do you think people would really use them, and what would change in society?",
+      Q1: "I have a lot more free time these days. Ask me three or four questions about how I spend it.",
     },
     easy: {
       D2: "Who do you spend your free time with? What do you do together?",
@@ -774,6 +1063,10 @@ export const TOPICS: readonly Topic[] = [
       C2: "Compare talking on the phone with sending messages. When is each one better, and how do people behave differently?",
       P3: "Tell me about a phone call you will never forget. Who called, what did the person say, and what did you do right after you hung up?",
       P4: "Tell me about a phone call that went badly, such as a misunderstanding or a bad connection. What happened, and how did you clear it up?",
+      I1: "What problems do people have because of phone calls these days? Talk about one, such as calls from strangers, and explain it in detail.",
+      I2: "Many young people would rather send a message than make a phone call. Why is that, and how has it changed the way people talk to each other?",
+      I3: "Some people think important news should always be shared by phone or in person. Others say a message is enough. What do you think, and why?",
+      Q1: "I talk to my parents on the phone every day. Ask me three or four questions about our calls.",
     },
     easy: {
       D3: "Who do you call on the phone? What do you talk about with each person?",
@@ -794,6 +1087,7 @@ export const TOPICS: readonly Topic[] = [
       I2: "Young people keep leaving small towns for big cities. What causes this, and what happens to the towns they leave behind?",
       I3: "Some people say the government should pay people to move to small towns. Others say it is a waste of money. What do you think, and why?",
       I4: "Suppose most people could work from anywhere for the rest of their lives. How would cities and small towns change over the next ten years?",
+      Q1: "I moved from the city to the country last year. Ask me three or four questions about my life there.",
     },
     easy: {},
   },
@@ -810,13 +1104,70 @@ export const TOPICS: readonly Topic[] = [
       I2: "Companies talk about being green much more than they used to. What is behind this, and has it made a real difference?",
       I3: "Some people say individuals must change their habits to save the environment. Others say only governments and companies can make a difference. Where do you stand, and why?",
       I4: "Imagine electricity cost five times as much as it does today. How would families and businesses change, and would the result be good overall?",
+      Q1: "I belong to a group that takes care of the environment. Ask me three or four questions about what we do.",
     },
     easy: {},
+  },
+  {
+    id: "family", kind: "surprise", say: "your family and friends",
+    full: {
+      D2: "What do you and your family or friends like to do together? Describe the people and the things you do with them.",
+      D4: "Choose one person in your family or one close friend. Describe that person and tell me why you feel close to them.",
+      R1: "What usually happens when you spend a day with your family or friends? Tell me how the day starts, what you do, and how it ends.",
+      R2: "How often do you see your family or friends, and how do you keep in touch? Tell me when you meet and where.",
+      C1: "How has your relationship with your family changed since you were young? Compare how you spent time together then and now.",
+      C2: "Choose two people in your family or two friends. How are they alike, and how are they different? Compare them in detail.",
+      P1: "How did you first meet one of your closest friends? Tell me where you were and how you became friends.",
+      P2: "Tell me about the last time you spent time with your family or friends. What did you do, and what did you talk about?",
+      P3: "Tell me about something you did with your family or a friend that you will never forget. What happened, and why does it matter to you?",
+      P5: "Tell me about something you often did with your family when you were a child. Choose one day you remember and tell me what happened.",
+      I1: "What do families in your country worry about these days? Choose one problem and explain why people talk about it.",
+      I2: "Families are smaller today than they were in the past. Why has this happened, and how has it changed the way people live?",
+      I3: "Some people think friends understand us better than our family does. Others do not agree. What do you think, and why?",
+      Q1: "I come from a very large family. Ask me three or four questions about the people in my family.",
+    },
+    easy: {
+      D2: "Who do you spend time with? What do you do together?",
+      D4: "Tell me about one person in your family. Why do you like that person?",
+      R1: "What do you do with your family on the weekend? What do you do first?",
+      R2: "When do you meet your friends? Where do you go?",
+      P2: "When did you last meet your friends? What did you do?",
+      P3: "Tell me about a happy day with your family. What did you do?",
+    },
+  },
+  {
+    id: "food", kind: "surprise", say: "food",
+    full: {
+      D3: "What kinds of food do people in your country eat? Describe one or two dishes and what is in them.",
+      D4: "What is your favorite food? Describe how it looks and tastes, and tell me why you like it so much.",
+      R2: "What do you usually eat during the day, and when? Tell me who you eat with and where you have your meals.",
+      R3: "How do people in your country usually have dinner? Tell me what they eat, who they eat with, and how long it takes.",
+      C1: "How has the food people eat in your country changed? Compare what people ate when you were young with what they eat now.",
+      C2: "Compare food made at home with food from a restaurant. How are they different, and what is good about each one?",
+      P1: "Tell me about the first time you tried a food that was new to you. Where were you, and what did you think of it?",
+      P2: "Tell me about a good meal you had recently. What did you eat, who was with you, and what made it good?",
+      P3: "Tell me about a meal that you will never forget. Where was it, what happened, and why do you still remember it?",
+      P5: "Tell me about a food you often ate when you were a child. Who made it, and what do you remember about eating it?",
+      I1: "What do people in your country worry about when it comes to food? Choose one problem and explain what causes it.",
+      I2: "More and more people order food instead of cooking at home. Why is this happening, and how does it affect people's lives?",
+      I3: "Some people say food from other countries is making people forget their own food. Do you agree? Give me your reasons.",
+      Q1: "I often try food from different countries. Ask me three or four questions about the food I like.",
+    },
+    easy: {
+      D3: "What do people in your country eat? Tell me about one food.",
+      D4: "What is your favorite food? Why do you like it?",
+      R2: "What do you eat in the morning? Who do you eat with?",
+      P1: "Tell me about a new food you tried. Did you like it?",
+      P2: "What did you eat last night? Who did you eat with?",
+      P3: "Tell me about a very good meal you had. Where was it?",
+    },
   },
 ];
 
 /** 12번에 넣을 문제 하나: 무엇이 잘못됐는지 한 문장(실전·도전)과 쉬운 문장(기초). */
-export type RolePlayProblem = { full: string; easy: string };
+export type RolePlayProblem = { type: ProblemType; full: string; easy: string };
+/** 무엇이 잘못됐나 — 갈 수 없음 · 물건이나 결과가 이상함 · 잃어버림 · 돈이나 수량이 틀림 · 약속한 것과 다름 · 취소됨. */
+export type ProblemType = "cannot" | "broken" | "lost" | "charge" | "mismatch" | "canceled";
 
 export type RolePlay = {
   id: string;
@@ -840,9 +1191,9 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to open a bank account.",
     asks: ["what to bring", "any fees", "how long it takes", "using the bank's app"],
     problems: [
-      { full: "A week after you opened the account, you see that you were charged a fee nobody told you about.", easy: "The bank took money from your account, and you do not know why." },
-      { full: "Your new bank card has not arrived, and you think it was lost in the mail.", easy: "You lost your new bank card." },
-      { full: "You arrived with your papers, but you have just learned that one of them cannot be accepted.", easy: "You do not have one of the papers for your account." },
+      { type: "charge", full: "A week after you opened the account, you see that you were charged a fee nobody told you about.", easy: "The bank took money from your account, and you do not know why." },
+      { type: "lost", full: "Your new bank card has not arrived, and you think it was lost in the mail.", easy: "You lost your new bank card." },
+      { type: "mismatch", full: "You arrived with your papers, but you have just learned that one of them cannot be accepted.", easy: "You do not have one of the papers for your account." },
     ],
     experience: "Have you ever had trouble getting something done at a bank or a public office? Tell me when it was, what went wrong, and how everything worked out in the end.",
   },
@@ -852,8 +1203,8 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to buy two tickets for a concert.",
     asks: ["show times", "seats", "prices", "parking"],
     problems: [
-      { full: "You have already paid for the tickets, but you have become sick and cannot go to the concert.", easy: "You bought the tickets, but you are sick today and cannot go." },
-      { full: "You have just received a message saying that the concert has been canceled, and it says nothing about your money.", easy: "The concert is canceled, and you want your money back." },
+      { type: "cannot", full: "You have already paid for the tickets, but you have become sick and cannot go to the concert.", easy: "You bought the tickets, but you are sick today and cannot go." },
+      { type: "canceled", full: "You have just received a message saying that the concert has been canceled, and it says nothing about your money.", easy: "The concert is canceled, and you want your money back." },
     ],
     experience: "Have you ever had to change your plans at the last minute? Tell me what you had planned, what happened, and what you ended up doing.",
   },
@@ -863,8 +1214,8 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to order coffee for ten people at your office.",
     asks: ["the menu", "discounts for large orders", "how much time they need", "delivery"],
     problems: [
-      { full: "The order has arrived, but half of the drinks have spilled and the meeting starts in twenty minutes.", easy: "The coffee came, but some of the cups are broken." },
-      { full: "You have just checked the receipt, and you were charged for thirty drinks instead of twenty.", easy: "You asked for ten cups of coffee, but you got only six." },
+      { type: "broken", full: "The order has arrived, but half of the drinks have spilled and the meeting starts in twenty minutes.", easy: "The coffee came, but some of the cups are broken." },
+      { type: "charge", full: "You have just checked the receipt, and you were charged for thirty drinks instead of twenty.", easy: "You asked for ten cups of coffee, but you got only six." },
     ],
     experience: "Have you ever received something different from what you ordered? Tell me what you ordered, what you got, and how you handled it.",
   },
@@ -874,9 +1225,9 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to have dinner at a restaurant with your family this Saturday.",
     asks: ["open times", "the menu", "the number of people they can seat", "parking"],
     problems: [
-      { full: "Something urgent has come up at work, and you will not be able to make it to the dinner you booked for tonight.", easy: "You cannot go to the restaurant tonight because you have to work." },
-      { full: "You have arrived with your family, but the restaurant has no record of your reservation.", easy: "You are at the restaurant, but they cannot find your name." },
-      { full: "You have just found out that they gave you a small table by the door instead of the private room you asked for.", easy: "You asked for a table for six, but the table is for four." },
+      { type: "cannot", full: "Something urgent has come up at work, and you will not be able to make it to the dinner you booked for tonight.", easy: "You cannot go to the restaurant tonight because you have to work." },
+      { type: "canceled", full: "You have arrived with your family, but the restaurant has no record of your reservation.", easy: "You are at the restaurant, but they cannot find your name." },
+      { type: "mismatch", full: "You have just found out that they gave you a small table by the door instead of the private room you asked for.", easy: "You asked for a table for six, but the table is for four." },
     ],
     experience: "Have you ever had to change or cancel an appointment with someone? Tell me why, how you told the person, and what happened after that.",
   },
@@ -886,9 +1237,9 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to go on a trip next month.",
     asks: ["the schedule", "what is included", "the price", "the cancellation policy"],
     problems: [
-      { full: "You have paid for the tour, but a family matter means you can no longer travel on those dates.", easy: "You paid for the trip, but you cannot go on that day." },
-      { full: "The agency has canceled the tour two days before you were going to leave.", easy: "The trip is canceled, but you already took days off from work." },
-      { full: "You have received the final schedule, and the hotel and two of the stops are different from what you were promised.", easy: "The hotel is not the same as the one in the picture." },
+      { type: "cannot", full: "You have paid for the tour, but a family matter means you can no longer travel on those dates.", easy: "You paid for the trip, but you cannot go on that day." },
+      { type: "canceled", full: "The agency has canceled the tour two days before you were going to leave.", easy: "The trip is canceled, but you already took days off from work." },
+      { type: "mismatch", full: "You have received the final schedule, and the hotel and two of the stops are different from what you were promised.", easy: "The hotel is not the same as the one in the picture." },
     ],
     experience: "Have you ever had a trip that did not go the way you planned? Tell me where you were going, what happened, and what you did about it.",
   },
@@ -898,9 +1249,9 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to rent a car for two days.",
     asks: ["the kinds of cars they have", "the price", "insurance", "where to return the car"],
     problems: [
-      { full: "You have come to pick up the car, and it is much smaller than the one you reserved.", easy: "You wanted a big car, but this car is very small." },
-      { full: "You are on the highway, and a warning light has come on and the car is making a strange noise.", easy: "The car stopped on the road, and it does not start." },
-      { full: "You returned the car last week, and now you have been charged for damage you did not cause.", easy: "You paid for two days, but the bill says four days." },
+      { type: "mismatch", full: "You have come to pick up the car, and it is much smaller than the one you reserved.", easy: "You wanted a big car, but this car is very small." },
+      { type: "broken", full: "You are on the highway, and a warning light has come on and the car is making a strange noise.", easy: "The car stopped on the road, and it does not start." },
+      { type: "charge", full: "You returned the car last week, and now you have been charged for damage you did not cause.", easy: "You paid for two days, but the bill says four days." },
     ],
     experience: "Have you ever had trouble because of a car, a bus, or a train? Tell me where you were going, what happened, and how you got there in the end.",
   },
@@ -910,8 +1261,8 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to buy a jacket at a store.",
     asks: ["sizes", "colors", "the price", "delivery"],
     problems: [
-      { full: "The jacket has arrived, but there is a hole in one sleeve and you need it for an event tomorrow.", easy: "The jacket came today, but it has a hole in it." },
-      { full: "You were charged twice for the same jacket, and only one was delivered.", easy: "You bought one jacket, but you paid for two." },
+      { type: "broken", full: "The jacket has arrived, but there is a hole in one sleeve and you need it for an event tomorrow.", easy: "The jacket came today, but it has a hole in it." },
+      { type: "charge", full: "You were charged twice for the same jacket, and only one was delivered.", easy: "You bought one jacket, but you paid for two." },
     ],
     experience: "Have you ever bought something that had a problem? Tell me what it was, what was wrong with it, and what you did.",
   },
@@ -921,8 +1272,8 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to use your friend's camera this weekend.",
     asks: ["how to use it", "the battery", "when you can pick it up", "what to be careful about"],
     problems: [
-      { full: "You dropped the camera on your trip, and now the screen does not turn on.", easy: "The camera is broken, and you are very sorry." },
-      { full: "You left the camera on a bus, and the bus company has not found it yet.", easy: "You lost the camera on a bus." },
+      { type: "broken", full: "You dropped the camera on your trip, and now the screen does not turn on.", easy: "The camera is broken, and you are very sorry." },
+      { type: "lost", full: "You left the camera on a bus, and the bus company has not found it yet.", easy: "You lost the camera on a bus." },
     ],
     experience: "Have you ever had a problem with something you borrowed or lent? Tell me what it was, what happened, and how you and the other person settled it.",
   },
@@ -932,9 +1283,9 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "Your aunt is going on a trip, and you will stay at her house.",
     asks: ["what you need to do", "taking care of her cat", "the keys", "how to reach her"],
     problems: [
-      { full: "You are standing outside the house, and you cannot find the keys she gave you.", easy: "You are at the door, but you do not have the key." },
-      { full: "You have just come in, and there is water all over the kitchen floor.", easy: "There is water on the kitchen floor." },
-      { full: "You have to leave town for work tomorrow, and there are still three days until she comes back.", easy: "You cannot stay at the house tomorrow because you have to work." },
+      { type: "lost", full: "You are standing outside the house, and you cannot find the keys she gave you.", easy: "You are at the door, but you do not have the key." },
+      { type: "broken", full: "You have just come in, and there is water all over the kitchen floor.", easy: "There is water on the kitchen floor." },
+      { type: "cannot", full: "You have to leave town for work tomorrow, and there are still three days until she comes back.", easy: "You cannot stay at the house tomorrow because you have to work." },
     ],
     experience: "Have you ever promised to do something for someone and then had trouble doing it? Tell me what you promised, what went wrong, and how it ended.",
   },
@@ -944,8 +1295,8 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to see a doctor this week.",
     asks: ["open times", "how to prepare", "the cost", "how long it takes"],
     problems: [
-      { full: "You have an appointment this afternoon, but you are stuck at work and cannot get there in time.", easy: "You cannot go to the clinic today because you are very busy." },
-      { full: "You have arrived for your appointment, and you have been told that the doctor you chose is not there today.", easy: "You are at the clinic, but your doctor is not there today." },
+      { type: "cannot", full: "You have an appointment this afternoon, but you are stuck at work and cannot get there in time.", easy: "You cannot go to the clinic today because you are very busy." },
+      { type: "mismatch", full: "You have arrived for your appointment, and you have been told that the doctor you chose is not there today.", easy: "You are at the clinic, but your doctor is not there today." },
     ],
     experience: "Have you ever missed an appointment or been very late for one? Tell me what caused it, how you explained it, and what happened next.",
   },
@@ -955,9 +1306,9 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to stay at a hotel this weekend.",
     asks: ["the rooms", "the price", "breakfast", "check-in time"],
     problems: [
-      { full: "You asked for a quiet room with two beds, but the room you were given has one bed and faces a busy street.", easy: "You asked for a room with two beds, but your room has only one." },
-      { full: "The air conditioner in your room does not work, and it is a very hot night.", easy: "Your room is very hot, and the air conditioner does not work." },
-      { full: "You are checking out, and the bill includes meals that you never had.", easy: "The bill says you had breakfast, but you did not eat it." },
+      { type: "mismatch", full: "You asked for a quiet room with two beds, but the room you were given has one bed and faces a busy street.", easy: "You asked for a room with two beds, but your room has only one." },
+      { type: "broken", full: "The air conditioner in your room does not work, and it is a very hot night.", easy: "Your room is very hot, and the air conditioner does not work." },
+      { type: "charge", full: "You are checking out, and the bill includes meals that you never had.", easy: "The bill says you had breakfast, but you did not eat it." },
     ],
     experience: "Have you ever stayed somewhere that was not what you expected? Tell me where it was, how it was different, and what you did about it.",
   },
@@ -967,9 +1318,55 @@ export const ROLEPLAYS: readonly RolePlay[] = [
     easyScene: "You want to join a gym near your home.",
     asks: ["opening hours", "classes", "the price", "taking a break from your membership"],
     problems: [
-      { full: "You have been charged for a full year, although you signed up for only one month.", easy: "You wanted one month, but you paid for one year." },
-      { full: "You joined because of the evening class, and you have just learned that it is offered only in the morning.", easy: "You want to take a class at night, but the class is in the morning." },
+      { type: "charge", full: "You have been charged for a full year, although you signed up for only one month.", easy: "You wanted one month, but you paid for one year." },
+      { type: "mismatch", full: "You joined because of the evening class, and you have just learned that it is offered only in the morning.", easy: "You want to take a class at night, but the class is in the morning." },
     ],
     experience: "Have you ever started something, such as a class or a new hobby, and then stopped or changed your mind? Tell me what it was, why you stopped, and how you feel about it now.",
+  },
+  {
+    id: "restaurantorder", overlaps: ["restaurants", "food"], who: "the restaurant",
+    scene: "You want to order dinner from a restaurant that you have never tried before.",
+    easyScene: "You want to order food from a restaurant.",
+    asks: ["the most popular dishes", "what is in the food", "the prices", "how long it takes"],
+    problems: [
+      { type: "charge", full: "The food has arrived, but you paid for three dishes and there are only two in the bag.", easy: "You paid for three dishes, but only two came." },
+      { type: "broken", full: "You have just opened your food, and it is cold and does not taste right.", easy: "The food came, but it is cold and does not taste good." },
+    ],
+    experience: "Have you ever had a problem with the food or the service at a restaurant? Tell me when it was, what went wrong, and what you did about it.",
+  },
+  {
+    id: "haircut", overlaps: ["hair"], who: "the hair salon",
+    scene: "You want to get your hair cut at a new hair salon this weekend.",
+    easyScene: "You want to get a haircut this weekend.",
+    asks: ["open times", "the price", "how long it takes", "the styles they can do"],
+    problems: [
+      { type: "broken", full: "You got home after your haircut, and you see that one side is much shorter than the other.", easy: "You got a haircut, but one side is too short." },
+      { type: "cannot", full: "Something has come up in your family, and you cannot get to the salon at the time you booked.", easy: "You cannot go to the hair salon today because you are sick." },
+      { type: "canceled", full: "The salon has canceled your visit this morning, and you have an important event tonight.", easy: "The hair salon is closed today, but you need a haircut." },
+    ],
+    experience: "Have you ever been unhappy with a haircut or another service you paid for? Tell me what happened, how you felt, and what you did afterward.",
+  },
+  {
+    id: "trainticket", overlaps: ["transport"], who: "the train station",
+    scene: "You want to take a train to visit a friend in another city.",
+    easyScene: "You want to take a train to another city.",
+    asks: ["the train times", "the price", "the seats", "changing the ticket"],
+    problems: [
+      { type: "cannot", full: "You are stuck in traffic, and you are going to miss the train you booked.", easy: "You are late, and you cannot take your train." },
+      { type: "canceled", full: "Your train has been canceled because of the weather, and your friend is already waiting for you.", easy: "Your train is canceled, but you have to go today." },
+      { type: "mismatch", full: "You have just looked at your ticket, and it is for the wrong day.", easy: "Your train ticket is for the wrong day." },
+    ],
+    experience: "Have you ever missed a train, a bus, or a flight, or arrived somewhere very late? Tell me what happened and how you dealt with it.",
+  },
+  {
+    id: "meetup", overlaps: ["plans", "gatherings", "parks", "walking"], who: "your friend",
+    scene: "Your friend has invited you to spend Saturday together with some other friends.",
+    easyScene: "Your friend wants to meet you on Saturday.",
+    asks: ["what time to meet", "the place", "what to bring", "who is coming"],
+    problems: [
+      { type: "cannot", full: "You have to work this Saturday, so you cannot meet your friends.", easy: "You have to work on Saturday, so you cannot meet your friend." },
+      { type: "canceled", full: "It is going to rain all day on Saturday, so what you planned to do outside is not possible.", easy: "It will rain on Saturday, so you cannot meet outside." },
+    ],
+    experience: "Have you ever had to change your plans with friends at the last minute? Tell me why it happened, what you did, and how your friends felt.",
   },
 ];

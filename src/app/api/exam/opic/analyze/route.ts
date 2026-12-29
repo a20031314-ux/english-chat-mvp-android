@@ -19,13 +19,16 @@ import { getOpenAIClient } from "@/lib/server/openai";
 import { opicAllowed } from "@/lib/server/opicLimit";
 
 export const runtime = "nodejs";
-export const maxDuration = 120;
+/** 열다섯 문항을 함께 보는 report가 가장 길다. */
+export const maxDuration = 300;
 
 /**
- * 오픽 답안 분석(lib/exam/opic/analysis.ts) — part: answer(답 하나) · report(답 다섯) · again(같은 질문에 다시 말한 답).
+ * 오픽 답안 분석(lib/exam/opic/analysis.ts) — part: answer(답 하나) · report(한 시험의 답 모두) · again(같은 질문에 다시 말한 답).
  * 받은 답은 이 호출에만 쓰고 서버에 남기지 않는다.
  */
-const KINDS: readonly Kind[] = ["describe", "past", "compare", "solve", "surprise"];
+const KINDS: readonly Kind[] = ["describe", "past", "compare", "solve", "surprise", "intro", "routine", "ask", "issue"];
+/** 모의고사 한 번의 문항 수. */
+const MAX_ITEMS = 15;
 const MAX_ANSWER = 5000;
 
 type Item = { kind: Kind; question: string; answer: string; unsure: string[]; seconds: number; pauses: number | null; words: number };
@@ -70,7 +73,7 @@ export async function POST(request: NextRequest) {
   } catch {
     return jsonWithCors(request, { error: "Invalid JSON" }, { status: 400 });
   }
-  const items = (Array.isArray(body.items) ? body.items : []).slice(0, 5).map(readItem);
+  const items = (Array.isArray(body.items) ? body.items : []).slice(0, MAX_ITEMS).map(readItem);
   if (!items.length || items.some((item) => !item)) return jsonWithCors(request, { error: "BAD_ITEMS" }, { status: 400 });
   const list = items as Item[];
   const ui = interfaceLanguagePromptLabel(coerceLanguageCode(body.nativeLanguage));
@@ -100,11 +103,11 @@ export async function POST(request: NextRequest) {
       const easy = body.easy === true;
       const completion = await completeChat(client, "opicReport", {
         messages: [
-          { role: "system", content: reportPrompt(ui) },
+          { role: "system", content: reportPrompt(ui, list.length) },
           { role: "user", content: JSON.stringify({ easy, answers: list.map((item, index) => ({ n: index + 1, ...forModel(item) })) }) },
         ],
         response_format: { type: "json_object" },
-        max_tokens: 3000,
+        max_tokens: 1500 + 600 * list.length,
       });
       void recordTokens("opicReport", completion.usage);
       const report = parseReport(completion.choices[0]?.message?.content ?? "", list.map(isAnswered), easy);

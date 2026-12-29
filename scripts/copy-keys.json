@@ -6,6 +6,10 @@
   ],
   "same": [
     [
+      "accountBio",
+      "opicIntro"
+    ],
+    [
       "accountClose",
       "billingClose",
       "closeArchive",

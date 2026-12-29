@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { CloseButton, ExamFrame, NextButton, PlainButton } from "@/components/exam/opic/ExamParts";
 import type { UICopy } from "@/lib/copy";
 import { MAX_ANSWER_S, recordAnswer, type AnswerRecorder, type Recording } from "@/lib/exam/opic/recorder";
@@ -23,7 +23,7 @@ export const EXAM_SPEECH = "en-US";
 
 type Phase = "ready" | "playing" | "recording" | "nomic";
 
-export function QuestionScreen({ ui, text, n, total, title, onNext, onClose, note }: { ui: UICopy; text: string; n?: number; total?: number; title: string; onNext: (recording: Recording | null) => void; onClose: () => void; note?: ReactNode }) {
+export function QuestionScreen({ ui, text, n, total, title, onNext, onClose, note, endAt }: { ui: UICopy; text: string; n?: number; total?: number; title: string; onNext: (recording: Recording | null, timeUp?: boolean) => void; onClose: () => void; note?: ReactNode; /** 시험이 끝나는 시각 — 되면 하던 답을 여기까지로 넘긴다. */ endAt?: number }) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [failed, setFailed] = useState(false);
   const [plays, setPlays] = useState(0);
@@ -100,14 +100,23 @@ export function QuestionScreen({ ui, text, n, total, title, onNext, onClose, not
   const playedPart = recording ? 1 : phase === "playing" ? Math.min(0.95, clock.played / Math.max(3, text.length / 15)) : 0;
   const mouthOpen = phase === "playing" && plays > 0 && Math.round(clock.played * 4) % 2 === 1;
 
-  const next = async () => {
+  const next = async (timeUp = false) => {
     if (leaving.current) return;
     leaving.current = true;
     const opened = recorder.current;
     recorder.current = null;
     turn.current += 1;
-    onNext(opened ? await opened.stop().catch(() => null) : null);
+    onNext(opened ? await opened.stop().catch(() => null) : null, timeUp);
   };
+  const timeUp = useEffectEvent(() => void next(true));
+  useEffect(() => {
+    if (endAt === undefined) return;
+    // 화면이 꺼져 타이머가 밀렸어도 시각으로 끝낸다.
+    const timer = window.setInterval(() => {
+      if (Date.now() >= endAt) timeUp();
+    }, 500);
+    return () => window.clearInterval(timer);
+  }, [endAt]);
 
   return (
     <ExamFrame

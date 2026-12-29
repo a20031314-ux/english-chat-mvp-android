@@ -1,10 +1,11 @@
 import type { AgainNotes, AnswerNotes, Heard, Report } from "./analysis.ts";
 import type { Level, Question } from "./diagnosis.ts";
+import type { Relevel } from "./mock.ts";
 import type { Recording } from "./recorder.ts";
 
 /**
  * 오픽 진단 기록 — 이 폰에만(IndexedDB). 녹음은 받아쓸 때만 서버로 가고, 녹음·답·분석 어느 것도 서버에 남기지 않는다.
- * 녹음은 최근 셋만(진단 하나 약 2~3MB), 글과 분석은 최근 스무 번.
+ * 녹음은 최근 셋만(진단 하나 약 2~3MB, 모의고사 하나 약 6~10MB), 글과 분석은 최근 스무 번.
  */
 
 /** 답이 막힌 까닭 — 못 알아들음 · 할 말이 없음 · 영어가 안 나옴. */
@@ -18,7 +19,15 @@ export type Answer = {
   /** 다시 말하기 — 마지막 한 번. */
   again?: { recording: Recording | null; heard: Heard; notes: AgainNotes | null };
 };
-export type Attempt = { id: string; at: number; level: Level; answers: Answer[]; report: Report | null };
+export type Attempt = {
+  id: string;
+  at: number;
+  level: Level;
+  answers: Answer[];
+  report: Report | null;
+  /** 40분 모의고사에만 — 설문에서 고른 것과 7번 뒤 다시 고른 난이도. 없으면 짧은 진단. */
+  mock?: { survey: string[]; relevel: Relevel };
+};
 
 const DB = "opicExam";
 const STORE = "attempts";

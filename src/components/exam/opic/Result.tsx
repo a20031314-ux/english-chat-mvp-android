@@ -15,9 +15,22 @@ import type { Answer, Attempt, Stuck } from "@/lib/exam/opic/store";
  * 발음은 다루지 않는다. 분석에 쓴 글은 진단할 때의 앱 언어 그대로다.
  */
 
-export function kindName(ui: UICopy, kind: Kind, easy: boolean): string {
-  if (kind === "compare") return easy ? ui.opicRoutine : ui.opicCompare;
-  return { describe: ui.topicDescribing, past: ui.opicPast, solve: ui.opicSolve, surprise: ui.opicSurprise }[kind];
+export function kindName(ui: UICopy, attempt: Attempt, index: number): string {
+  // 쉬운 진단은 비교 자리에 습관을 묻는다(diagnosis.ts slotsFor).
+  const { kind } = attempt.answers[index]!.question;
+  if (kind === "compare" && !attempt.mock && attempt.level <= 2) return ui.opicRoutine;
+  const names: Record<Kind, string> = {
+    describe: ui.topicDescribing,
+    past: ui.opicPast,
+    compare: ui.opicCompare,
+    solve: ui.opicSolve,
+    surprise: ui.opicSurprise,
+    intro: ui.opicIntro,
+    routine: ui.opicRoutine,
+    ask: ui.opicAsk,
+    issue: ui.opicIssue,
+  };
+  return names[kind];
 }
 
 function reachedName(ui: UICopy, reached: Reached): string {
@@ -77,7 +90,7 @@ export function QuestionRows({ ui, attempt, onOpen }: { ui: UICopy; attempt: Att
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="text-chat font-semibold text-ink">
-                    {index + 1}. {kindName(ui, answer.question.kind, attempt.level <= 2)}
+                    {index + 1}. {kindName(ui, attempt, index)}
                   </span>
                   {row ? <span className={`shrink-0 text-note ${TONE[row.reached]}`}>{reachedName(ui, row.reached)}</span> : null}
                 </span>

@@ -49,3 +49,22 @@ export function CloseButton({ label, onClick }: { label: string; onClick: () => 
     </button>
   );
 }
+
+/** 고르는 한 줄 — 하나만(동그라미) 또는 여럿(네모). */
+export function Choice({ id, on, many = false, onPick, children }: { id: string | number; on: boolean; many?: boolean; onPick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      role={many ? "checkbox" : "radio"}
+      data-exam-pick={id}
+      aria-checked={on}
+      onClick={onPick}
+      className={`flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-lg border px-3.5 py-2.5 text-start text-body ${on ? "border-exam-navy bg-exam-pick" : "border-exam-edge bg-exam-paper"}`}
+    >
+      <span aria-hidden className={`flex size-5 shrink-0 items-center justify-center border-2 ${many ? "rounded-lg" : "rounded-full"} ${on ? "border-exam-navy" : "border-exam-edge"}`}>
+        {on ? <span className={`size-2.5 bg-exam-navy ${many ? "" : "rounded-full"}`} /> : null}
+      </span>
+      <span className="min-w-0">{children}</span>
+    </button>
+  );
+}

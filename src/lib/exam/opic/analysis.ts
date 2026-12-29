@@ -4,7 +4,7 @@ import type { Kind } from "./diagnosis.ts";
 /**
  * 오픽 답안 분석 — 모델 지시와 답 확인(순수 모듈, 서버 `api/exam/opic/analyze`와 테스트가 씀).
  *
- * 셋으로 나눠 부른다: ① answer = 답 하나(문장 교정·다듬은 답·말할 거리) ② report = 답 다섯을 함께(예상 등급·다음 등급에 필요한 것·문항별 판단)
+ * 셋으로 나눠 부른다: ① answer = 답 하나(문장 교정·다듬은 답·말할 거리) ② report = 한 시험의 답을 모두 함께(예상 등급·다음 등급에 필요한 것·문항별 판단)
  * ③ again = 같은 질문에 다시 말한 답을 처음 답과 견줌. 발음은 평가하지 않는다 — 받아쓴 글과 낱말 시각만 있다.
  * 등급 기준(CRITERIA)은 ACTFL이 공개한 말하기 능력 설명을 바탕으로 새로 쓴 것.
  */
@@ -73,6 +73,10 @@ const TASK: Record<Kind, string> = {
   compare: "compare two times or two things (or, for easy questions, explain a routine)",
   solve: "act out a phone call: explain the problem and offer ways to solve it",
   surprise: "speak about a topic they did not prepare",
+  intro: "introduce themselves (warm-up: fill in its entry, but leave it out of low, high, why and next)",
+  routine: "explain a routine or how things are usually done, in order",
+  ask: "ask the other person three or four clear questions that fit the situation",
+  issue: "explain a social issue: give an opinion or a cause, with reasons and support",
 };
 
 const EVIDENCE = `The answers are speech-to-text transcripts of someone speaking, so:
@@ -111,8 +115,8 @@ Return ONLY JSON:
 ${toneFor(uiName)}`;
 }
 
-export function reportPrompt(uiName: string): string {
-  return `You assess a short practice test of spoken English: five questions, each answered alone in one go.
+export function reportPrompt(uiName: string, count: number): string {
+  return `You assess a practice test of spoken English: ${count} questions, each answered alone in one go.
 
 ${EVIDENCE}
 
@@ -121,10 +125,10 @@ ${CRITERIA}
 Return ONLY JSON:
 {"low":"IM1","high":"IM3","why":"...","next":["..."],"answers":[{"n":1,"reached":"full|part|off|none","missing":["..."],"tense":"...","linking":"...","good":"...","first":"..."}]}
 
-- low, high: the range of grades these answers support. Usually two neighbouring grades, three when the answers disagree with each other. Judge what they can keep up across all five, not their best moment. An unanswered question is evidence too. When "easy" is true the questions only asked for simple sentences, so "high" is ${EASY_TOP} at most.
+- low, high: the range of grades these answers support. Usually two neighbouring grades, three when the answers disagree with each other. Judge what they can keep up across all the answers, not their best moment. An unanswered question is evidence too. When "easy" is true the questions only asked for simple sentences, so "high" is ${EASY_TOP} at most.
 - why: one or two sentences pointing to what in the answers decided the range.
 - next: the 2 things that would move them to the grade above "high", most useful first. Concrete and doable, one line each.
-- answers: one entry per question, in order, n from 1.
+- answers: one entry for each of the ${count} questions, in order, n from 1. Keep each line under 25 words.
   - reached: "full" if every part of the question was answered, "part" if something asked was left out, "off" if they talked about something else, "none" if there is no real answer.
   - missing: the parts of the question they left out, a few words each. [] if none.
   - tense: one line on time: did the verbs match the time they were talking about? Quote one short example of theirs. "" if there is no real answer.

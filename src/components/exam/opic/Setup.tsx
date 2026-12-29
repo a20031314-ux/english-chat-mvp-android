@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CloseButton, ExamFrame, NextButton, PlainButton } from "@/components/exam/opic/ExamParts";
+import { Choice, CloseButton, ExamFrame, NextButton, PlainButton } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import type { UICopy } from "@/lib/copy";
 import { LEVELS, LEVEL_SAMPLES, type Level } from "@/lib/exam/opic/diagnosis";
@@ -20,21 +20,9 @@ export function LevelScreen({ ui, start, onPick, onClose }: { ui: UICopy; start:
       <div role="radiogroup" aria-labelledby="opic-level" className="flex flex-col gap-2.5">
         {LEVELS.map((one) => (
           <div key={one} className="flex gap-2">
-            <button
-              type="button"
-              role="radio"
-              data-exam-pick={one}
-              aria-checked={level === one}
-              onClick={() => setLevel(one)}
-              className={`flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-lg border px-3.5 py-2.5 text-start text-body ${level === one ? "border-exam-navy bg-exam-pick" : "border-exam-edge bg-exam-paper"}`}
-            >
-              <span aria-hidden className={`flex size-5 shrink-0 items-center justify-center rounded-full border-2 ${level === one ? "border-exam-navy" : "border-exam-edge"}`}>
-                {level === one ? <span className="size-2.5 rounded-full bg-exam-navy" /> : null}
-              </span>
-              <span>
-                {one}. {names[one]}
-              </span>
-            </button>
+            <Choice id={one} on={level === one} onPick={() => setLevel(one)}>
+              {one}. {names[one]}
+            </Choice>
             <PlainButton className="w-12 shrink-0 px-0" onClick={() => void playTts(LEVEL_SAMPLES[one], EXAM_SPEECH, EXAM_VOICE).catch(() => undefined)}>
               <span aria-hidden>🔊</span>
               <span className="sr-only">{ui.opicLevelListen.replace("{n}", String(one))}</span>

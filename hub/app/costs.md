@@ -73,7 +73,7 @@
 | 기능(op) | 한 번 | 모델 호출 | 값 매기는 법 | 근거 |
 |---|---|---|---|---|
 | fixedLesson | 75.6원 | 2 | claude-sonnet-5-5 5500/1600 토큰 (기능 fixedLesson) | 가정 |
-| opicReport | 21.8원 | 1 | claude-sonnet-5-5 2300/1100 토큰 (기능 opicReport) | 가정 |
+| opicReport | 58원 | 1 | claude-sonnet-5-5 4700/3200 토큰 (기능 opicReport) | 가정 |
 | stageReadings | 21.4원 | 3 | claude-haiku-5-5 6000/9000 토큰 (기능 translate) | 가정 |
 | roleplayReview | 15.4원 | 1 | claude-sonnet-5-5 1500/800 토큰 (기능 roleplayReview) | 가정 |
 | spotMake | 14.6원 | 1 | claude-sonnet-5-5 700/900 토큰 (기능 spotJudge) | 가정 |

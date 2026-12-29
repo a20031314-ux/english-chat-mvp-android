@@ -34,7 +34,9 @@
 │          └ 이어 보기(마지막 저장 영상 videoStudySessions → 영상 탭 openVideo)
 │
 ├ 시험 exam ─ exam/ExamTab — 목록·이름·열림은 lib/exams.ts 한곳(오픽 열림, 토익·토플 준비 중). 시험 화면은 SCREENS에 잇고 ready를 켠다. ETS 상표 안내는 토익·토플을 열면 앱 시작 화면(LanguagePick)에 한 번만. 광고 없음
-│          └ 오픽 opic/OpicExam: 처음(짧은 진단 시작 · 지난 기록) → 말하기 수준·기기 점검 opic/Setup → 5문항 opic/QuestionScreen(밝은 시험 화면, lib/exam/opic/diagnosis.ts가 bank.ts에서 고름)
+│          └ 오픽 opic/OpicExam: 처음(실전 모의고사 · 짧은 진단 · 지난 기록)
+│              실전 모의고사: 설문 opic/Mock SurveyScreen(survey.ts) → 말하기 수준·기기 점검 opic/Setup → 연습 문항 → 시작 안내 BeginScreen → 12·15문항(mock.ts planMock — 비중은 /api/exam/opic/weights, 못 받으면 앱에 든 weights.json) · 7번 뒤 RelevelScreen → replanMock · 40분이면 끝
+│              짧은 진단: 말하기 수준·기기 점검 → 5문항(diagnosis.ts). 문항 화면은 둘 다 opic/QuestionScreen(밝은 시험 화면), 질문은 bank.ts
 │              → 분석(client.ts → /api/exam/opic/listen 글로 옮기기 · analyze 문항마다 answer → report) → 결과 opic/Result(예상 등급 범위 · 문항 → 교정·내 답안 다듬기·어디서 막혔나 · 다시 말하기 비교 again)
 │              기록은 이 폰 IndexedDB opicExam(store.ts — 20회, 녹음은 최근 3회), 서버에는 안 남김
 │
@@ -164,8 +166,8 @@
 - 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, 영상 학습 탭 · `studyMap/Dictionary` ← 문장분석·표현 시트 · `studyMap/Growth` ← AI 통화 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화 · `studyMap/QuizPlayer` ← AI 통화 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀
 
 ### 시험 탭 — 시험 목록과 시험 화면 `exam`
-- 화면: `exam/ExamTab` · `exam/opic/ExamParts` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup`
-- API: `exam/opic/analyze` · `exam/opic/listen`
+- 화면: `exam/ExamTab` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup`
+- API: `exam/opic/analyze` · `exam/opic/listen` · `exam/opic/weights`
 - 다른 영역이 씀: `exam/ExamTab` ← 앱 틀
 
 ### 계정·로그인 `account`

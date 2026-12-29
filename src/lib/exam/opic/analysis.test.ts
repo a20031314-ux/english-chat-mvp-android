@@ -50,7 +50,7 @@ test("멈춤·길이·확신 없는 낱말 재기", () => {
 });
 
 test("설명은 앱 언어로 쓰라고 하고 발음은 보지 않는다", () => {
-  for (const prompt of [answerPrompt("Japanese"), reportPrompt("Japanese")]) {
+  for (const prompt of [answerPrompt("Japanese"), reportPrompt("Japanese", 15)]) {
     assert.match(prompt, /Write every explanation in Japanese/);
     assert.match(prompt, /Never judge or mention pronunciation/);
   }

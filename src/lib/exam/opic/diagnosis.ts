@@ -6,7 +6,8 @@ import { ROLEPLAYS, TOPICS, type Angle, type Topic } from "./bank.ts";
  * 순수 모듈(화면·서버·테스트가 같이 씀).
  */
 
-export type Kind = "describe" | "past" | "compare" | "solve" | "surprise";
+/** 진단은 앞의 다섯만, 모의고사(mock.ts)는 surprise 말고 모두 쓴다. */
+export type Kind = "describe" | "past" | "compare" | "solve" | "surprise" | "intro" | "routine" | "ask" | "issue";
 export type Question = { id: string; kind: Kind; text: string };
 
 /** 스스로 고른 말하기 수준 1~6. 1~2는 쉬운 질문. */
