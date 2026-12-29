@@ -18,7 +18,7 @@
 앱 열기 ─ AI 동의(iOS만) ─ 배울 언어 고르기(처음 설치만 — 국기 여러 개 ✓ → 언어마다 튜터 얼굴 하나, LanguagePick·lib/firstLanguage.ts)
         ─ 새로워진 점(업데이트 뒤 한 번) ─ 초대 환영(초대 링크로 왔을 때)
 │
-상단바   내 배울 언어 국기 모두(누르면 그 언어로 · 지금 국기 → 언어 설정 시트, lib/myLanguages.ts) · 계정(AccountCard compact) · 포인트/플랜 → 결제 화면 · ? 사용법(지금 탭의 장, GuideSheet — 장마다 칸 칩 + 넘겨 보기 SlideDeck만, lib/guide/slides.ts·/api/guide slides=1, 14개 앱 언어 · 장면 없는 장은 안 보임) · 💬 의견 보내기
+상단바   내 배울 언어 국기 모두(누르면 그 언어로 · 지금 국기 → 언어 설정 시트, lib/myLanguages.ts) · 계정(AccountCard compact) · 포인트/플랜 → 결제 화면 · ? 사용법(지금 탭의 장, GuideSheet — 장마다 칸 칩 + 넘겨 보기 SlideDeck만, lib/guide/slides.ts·/api/guide slides=1, 14개 앱 언어 · 장면 없는 장은 안 보임) · 💬 공지·제보 게시판(NoticeBoard — 공지 · 제보와 운영자 답변 · 제보하기 FeedbackSheet, /api/notice-board, 운영자는 /ops 게시판)
 │        └ 업데이트 배너
 하단 탭  영어 = 시험 │ 회화 │ 영상 학습 · 그 밖 = 홈 │ 회화 │ 영상 │ 기록   (아이콘만, features.ts bottomTabs — 맨 앞이 첫 화면, 영어인지는 exams.ts hasExams)
 │
@@ -174,13 +174,13 @@
 ### 계정·로그인 `account`
 - 화면: `account/AccountCard` · `account/ProfileFacts`
 - API: `account/config`(친구 초대·보상) · `account/delete`(친구 초대·보상) · `account/email/start`(친구 초대·보상) · `account/email/verify`(친구 초대·보상) · `account/google`(친구 초대·보상) · `account/me`(친구 초대·보상) · `account/password/change`(친구 초대·보상) · `account/password/login`(친구 초대·보상) · `account/password/signup`(친구 초대·보상) · `account/profile`(친구 초대·보상)
-- 다른 영역이 씀: `account/AccountCard` ← 여러 영역 8곳 · `account/ProfileFacts` ← 회화 탭, 사람 탭, Room 탭
+- 다른 영역이 씀: `account/AccountCard` ← 여러 영역 9곳 · `account/ProfileFacts` ← 회화 탭, 사람 탭, Room 탭
 
 ### 요금·포인트·광고 `billing`
 - 화면: `BillingScreen` · `NativeAdSlot` · `PointStore` · `PointsIcon` · `WebAdSlot`
 - API: `ads/config`(여러 영역 6곳) · `ads/ssv` · `ads/txt` · `entitlement`(여러 영역 14곳) · `points/sync`(여러 영역 14곳)
 - 웹 페이지: `/subscribe`
-- 다른 영역이 씀: `BillingScreen` ← 앱 틀, 회화 탭, AI 채팅, 영상 학습 탭, 사람 탭 · `NativeAdSlot` ← 여러 영역 7곳 · `PointsIcon` ← 영상 학습 탭, 의견 보내기·반영 소식
+- 다른 영역이 씀: `BillingScreen` ← 앱 틀, 회화 탭, AI 채팅, 영상 학습 탭, 사람 탭 · `NativeAdSlot` ← 여러 영역 7곳 · `PointsIcon` ← 영상 학습 탭, 공지·제보 게시판·반영 소식
 
 ### 친구 초대·보상 `invite`
 - 화면: `invite/InviteButton` · `invite/InviteRewards` · `invite/InviteWelcome`
@@ -188,16 +188,16 @@
 - 웹 페이지: `/invite`
 - 다른 영역이 씀: `invite/InviteButton` ← 사람 탭, Room 탭 · `invite/InviteRewards` ← 앱 틀, 사람 탭 · `invite/InviteWelcome` ← 앱 틀
 
-### 의견 보내기·반영 소식 `feedback`
-- 화면: `FeedbackButton` · `FeedbackFixedSheet`
-- API: `feedback/fixed` · `feedback/image` · `feedback/news` · `feedback`
-- 다른 영역이 씀: `FeedbackButton` ← 앱 틀 · `FeedbackFixedSheet` ← 앱 틀
+### 공지·제보 게시판·반영 소식 `feedback`
+- 화면: `FeedbackFixedSheet` · `FeedbackSheet` · `NoticeBoard`
+- API: `feedback/fixed` · `feedback/image` · `feedback/news` · `feedback` · `notice-board`
+- 다른 영역이 씀: `FeedbackFixedSheet` ← 앱 틀 · `NoticeBoard` ← 앱 틀
 
 ### 웹 전용 페이지 `web`
 - 웹 페이지: `/door/[id]/[[...lang]]` · `/privacy`
 
 ### 예약 작업·점검·개발용 (앱 화면 아님) `ops`
-- API: `account/purge` · `build` · `curriculum/fixed-lesson/seed` · `curriculum/qbank/seed` · `media/sweep` · `ops/reports` · `simcheck/forget`
+- API: `account/purge` · `build` · `curriculum/fixed-lesson/seed` · `curriculum/qbank/seed` · `media/sweep` · `ops/board` · `ops/reports` · `simcheck/forget`
 - 웹 페이지: `/dev/call-preview` · `/dev/roleplay-review` · `/dev/update-notice` · `/ops`
 
 ## 자동: 화면끼리 부르는 신호 (`src/lib/appIntents.ts`)
@@ -216,6 +216,6 @@
 
 - 아무도 안 가져다 쓰는 화면 코드: 없음
 - 앱·스크립트 어디서도 안 부르는 API: 없음
-- 밖에서 부르는 API: `ops/reports` 운영자 신고함 페이지 /ops(운영자 키) · `ads/ssv` AdMob 서버가 보상 확인으로 부름 · `ads/txt` AdSense가 /ads.txt로 읽음(next.config.ts rewrites) · `account/purge` Vercel 예약 작업(vercel.json) · `media/sweep` Vercel 예약 작업(vercel.json) · `curriculum/qbank/seed` Vercel 예약 작업(vercel.json) — 출시 초반 문제은행 미리 채우기 · `curriculum/fixed-lesson/seed` Vercel 예약 작업(vercel.json) — Stagebank 고정 수업 미리 만들기(앱 언어 ko·en) · `feedback/fixed` 의견함 예약 작업(scripts/feedback-notify.mjs) · `feedback/image` 의견함 정리(scripts/feedback-pull.mjs) · `simcheck/forget` 가상 사용자 점검이 끝날 때 · `curriculum/spots` 퀴즈 다시 짜기 — 틀린 곳 고르기 문항 미리 만들기(server/spotMake.ts), 화면은 설계안 5단계에서 붙임. 지금은 운영 확인만 · `learner/growth` 옛 앱 2.48~2.74가 My 망·그래프(여섯 요소)에 씀 — 2.75부터 화면은 네 갈래(/api/notebook parts), 최소 지원 버전을 2.75 이상으로 올리면 화면용으로는 지움(점검 스크립트는 씀) · `learner/brief` 가상 사용자 점검(next·map 묶음)이 튜터 요약 확인에 씀 · `learner/next` 옛 앱 2.80 이하 채팅 빈 화면 '오늘 해볼 것' 카드가 씀 — 새 앱은 카드를 지움, 최소 지원 버전을 2.81 이상으로 올리면 지움(가상 사용자 점검 next 묶음도 같이) · `build` 시험 앱 껍데기(운영 웹을 불러 쓰는 디버그 APK)의 ShellUpdate가 새 배포 확인에 씀 · `curriculum/recall` 꺼내 쓰기(RecallPlayer) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/ask` 오늘 배운 것 직접 묻기 — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/fixed-lesson` 지나온 단계 돌아보기(StageReview) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움
+- 밖에서 부르는 API: `ops/board` 운영자 신고함 페이지 /ops 게시판(운영자 키) · `ops/reports` 운영자 신고함 페이지 /ops(운영자 키) · `ads/ssv` AdMob 서버가 보상 확인으로 부름 · `ads/txt` AdSense가 /ads.txt로 읽음(next.config.ts rewrites) · `account/purge` Vercel 예약 작업(vercel.json) · `media/sweep` Vercel 예약 작업(vercel.json) · `curriculum/qbank/seed` Vercel 예약 작업(vercel.json) — 출시 초반 문제은행 미리 채우기 · `curriculum/fixed-lesson/seed` Vercel 예약 작업(vercel.json) — Stagebank 고정 수업 미리 만들기(앱 언어 ko·en) · `feedback/fixed` 의견함 예약 작업(scripts/feedback-notify.mjs) · `feedback/image` 의견함 정리(scripts/feedback-pull.mjs) · `simcheck/forget` 가상 사용자 점검이 끝날 때 · `curriculum/spots` 퀴즈 다시 짜기 — 틀린 곳 고르기 문항 미리 만들기(server/spotMake.ts), 화면은 설계안 5단계에서 붙임. 지금은 운영 확인만 · `learner/growth` 옛 앱 2.48~2.74가 My 망·그래프(여섯 요소)에 씀 — 2.75부터 화면은 네 갈래(/api/notebook parts), 최소 지원 버전을 2.75 이상으로 올리면 화면용으로는 지움(점검 스크립트는 씀) · `learner/brief` 가상 사용자 점검(next·map 묶음)이 튜터 요약 확인에 씀 · `learner/next` 옛 앱 2.80 이하 채팅 빈 화면 '오늘 해볼 것' 카드가 씀 — 새 앱은 카드를 지움, 최소 지원 버전을 2.81 이상으로 올리면 지움(가상 사용자 점검 next 묶음도 같이) · `build` 시험 앱 껍데기(운영 웹을 불러 쓰는 디버그 APK)의 ShellUpdate가 새 배포 확인에 씀 · `curriculum/recall` 꺼내 쓰기(RecallPlayer) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/ask` 오늘 배운 것 직접 묻기 — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/fixed-lesson` 지나온 단계 돌아보기(StageReview) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움
 
 <!-- 자동 끝 -->

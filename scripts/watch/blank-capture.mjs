@@ -210,8 +210,9 @@ const SCENES = [
     await page.locator("[data-language-settings]").first().click();
     await wait(2000);
   } },
-  { id: "feedback-sheet", label: "의견 보내기 시트", run: async ({ page, wait, ui }) => {
+  { id: "feedback-sheet", label: "공지·제보 게시판 → 제보하기", run: async ({ page, wait, ui }) => {
     await openMy(page, wait, ui);
+    await page.getByRole("button", { name: exactly(ui.noticeBoardTitle) }).first().click();
     await page.getByRole("button", { name: exactly(ui.feedbackOpen) }).first().click();
     await wait(2000);
   } },

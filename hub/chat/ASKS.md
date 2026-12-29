@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (282)
+## 탭이 확인할 것 (285)
 
 ### 탭 1 메인
 
@@ -440,6 +440,10 @@
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 시험 · 첫 측정 · AI 튜터 체험하기 · 배운 것 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 같이 배우기 · 사전 주석 · 칸 설명 · 사전에서 찾기
   - 볼 곳: `components/studyMap/DictNotes.tsx` · `components/studyMap/Dictionary.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/InlineQuiz.tsx` · `components/studyMap/LessonHost.tsx` · `components/studyMap/QuizPlayer.tsx` · `components/studyMap/StudyChips.tsx` · `components/studyMap/StudyMapTab.tsx` · `components/studyMap/Logbank.tsx` · `components/studyMap/ExpressionCard.tsx` … 9개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a261229-1-20** (2026-12-29 20:38, 탭 1 · 8ecb77cd) 상단 💬 의견 보내기 → 공지·제보 게시판
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 채팅 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 첫 측정 · AI 튜터 체험하기 · Logbank · 오늘의 학습 · Quizbank · Languagebank · 넘겨 보기 · 글자·소리 · 소재 수업 · 사전 주석 · 칸 설명 · 문장분석 · My에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `app/api/curriculum/scripts/route.ts` · `app/api/curriculum/ask/route.ts` · `app/api/curriculum/blank-note/route.ts` · `app/api/curriculum/frame-lesson/route.ts` · `app/api/curriculum/item-lesson/route.ts` · `app/api/curriculum/option-notes/route.ts` · `app/api/curriculum/qbank/route.ts` · `app/api/curriculum/recall/route.ts` · `app/api/curriculum/script/route.ts` · `app/api/curriculum/spots/route.ts` … 24개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261229-1-7** (2026-12-29 20:25, 탭 1 · 8e7f6354) AI 채팅 숨김(lib/aiChat.ts), 회화 탭 문장 고치기, 튜터 설정은 튜터 프로필로
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 의견 보내기 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 첫 측정 · AI 튜터 체험하기 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/studyMap/Logbank.tsx` · `components/studyMap/TodayCards.tsx` · `components/notes/NotebookSection.tsx` · `app/api/curriculum/ask/route.ts` · `components/studyMap/StudyMapTab.tsx` · `app/api/curriculum/blank-note/route.ts` · `app/api/curriculum/frame-lesson/route.ts` · `app/api/curriculum/item-lesson/route.ts` · `app/api/curriculum/option-notes/route.ts` · `app/api/curriculum/qbank/route.ts` … 24개 더
@@ -699,6 +703,10 @@
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 시험 · 첫 측정 · AI 튜터 체험하기 · 배운 것 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 같이 배우기 · 사전 주석 · 칸 설명 · 사전에서 찾기
   - 볼 곳: `components/RoleplayScreen.tsx` · `components/TutorSettings.tsx` · `components/roleplay/CallParts.tsx` · `components/CallHost.tsx` · `components/ChatWindow.tsx` · `components/RoleplayPast.tsx` · `components/conversation/LineTools.tsx` · `components/videoLearning/CurrentSubtitleCard.tsx` · `components/roleplay/CallReplay.tsx` · `components/ExpressionPeek.tsx` … 3개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a261229-1-21** (2026-12-29 20:38, 탭 1 · 8ecb77cd) 상단 💬 의견 보내기 → 공지·제보 게시판
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 채팅 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 첫 측정 · AI 튜터 체험하기 · Logbank · 오늘의 학습 · Quizbank · Languagebank · 넘겨 보기 · 글자·소리 · 소재 수업 · 사전 주석 · 칸 설명 · 문장분석 · My에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `app/api/chat/route.ts` · `app/api/roleplay/practice/route.ts` · `app/api/roleplay/turn/route.ts` · `app/api/chat/verify/route.ts` · `app/api/content-discovery/route.ts` · `app/api/roleplay/context/route.ts` · `app/api/roleplay/listen/route.ts` · `app/api/roleplay/replay/route.ts` · `app/api/roleplay/review/route.ts` · `app/api/video-subtitles/prepare/route.ts` … 25개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261229-1-8** (2026-12-29 20:25, 탭 1 · 8e7f6354) AI 채팅 숨김(lib/aiChat.ts), 회화 탭 문장 고치기, 튜터 설정은 튜터 프로필로
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 의견 보내기 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 첫 측정 · AI 튜터 체험하기 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `app/api/chat/route.ts` · `components/ChatWindow.tsx` · `components/TutorSettings.tsx` · `components/roleplay/CallParts.tsx` · `components/roleplay/CallReplay.tsx` · `components/videoLearning/VideoLearningTab.tsx` · `app/api/chat/verify/route.ts` · `app/api/roleplay/listen/route.ts` · `app/api/roleplay/practice/route.ts` · `app/api/roleplay/turn/route.ts` … 26개 더
@@ -775,6 +783,10 @@
 - **a261229-1-12** (2026-12-29 20:43, 탭 1 · 314bf0b0) 영어는 하단 탭이 시험·회화·영상 셋, 홈·퀴즈·기록·측정 표시는 시험이 없는 언어만(exams.ts wordQuizOpen)
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 시험 · 첫 측정 · AI 튜터 체험하기 · 배운 것 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 같이 배우기 · 사전 주석 · 칸 설명 · 사전에서 찾기
   - 볼 곳: `components/SentenceFix.tsx` · `components/SoloTalkTab.tsx` · `components/TutorDemo.tsx` · `components/AiTutorProfile.tsx`
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a261229-1-22** (2026-12-29 20:38, 탭 1 · 8ecb77cd) 상단 💬 의견 보내기 → 공지·제보 게시판
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 채팅 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 첫 측정 · AI 튜터 체험하기 · Logbank · 오늘의 학습 · Quizbank · Languagebank · 넘겨 보기 · 글자·소리 · 소재 수업 · 사전 주석 · 칸 설명 · 문장분석 · My에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `app/api/board/route.ts` · `app/api/dm/route.ts` · `app/api/groups/route.ts` · `app/api/icons/route.ts` · `app/api/invite/route.ts` · `app/api/media/route.ts` · `app/api/random/route.ts` · `app/api/rooms/route.ts` · `app/api/social/route.ts` · `app/invite/InviteLanding.tsx` … 25개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261229-1-9** (2026-12-29 20:25, 탭 1 · 8e7f6354) AI 채팅 숨김(lib/aiChat.ts), 회화 탭 문장 고치기, 튜터 설정은 튜터 프로필로
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 의견 보내기 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 첫 측정 · AI 튜터 체험하기 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트

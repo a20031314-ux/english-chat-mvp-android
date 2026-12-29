@@ -413,11 +413,12 @@ const SCENES = [
   },
   {
     id: "feedback",
-    label: "의견 보내기 시트",
+    label: "공지·제보 게시판 → 제보하기",
     async run({ page, ui, wait }) {
       await page.keyboard.press("Escape").catch(() => undefined);
       await page.goto(`${BASE}/?screen=chat`, { waitUntil: "domcontentloaded" });
       await wait(3000);
+      await page.getByRole("button", { name: exactly(ui.noticeBoardTitle) }).first().click();
       await page.getByRole("button", { name: exactly(ui.feedbackOpen) }).first().click();
       await wait(2500);
     },

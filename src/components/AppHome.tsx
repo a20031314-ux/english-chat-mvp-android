@@ -26,7 +26,7 @@ import { VideoLearningTab } from "@/components/videoLearning/VideoLearningTab";
 import { BillingUiProvider, BillingOpenButton } from "@/components/BillingScreen";
 import { GuideButton } from "@/components/GuideSheet";
 import type { GuideGo } from "@/lib/guide/content";
-import { FeedbackButton } from "@/components/FeedbackButton";
+import { NoticeBoardButton } from "@/components/NoticeBoard";
 import { readEntryDoor } from "@/lib/doors";
 import { FeedbackFixedSheet } from "@/components/FeedbackFixedSheet";
 import { SuspendedNotice } from "@/components/SuspendedNotice";
@@ -367,7 +367,7 @@ function AppHomeInner({
                 features={door ? null : features}
                 onChosen={() => openTab("map")}
               />
-              <FeedbackButton ui={ui} locale={locale} tab={shownTab} />
+              <NoticeBoardButton ui={ui} locale={locale} tab={shownTab} />
               <span className="ms-auto flex">
                 <AccountCard ui={ui} locale={locale} compact />
               </span>

@@ -18,11 +18,11 @@
 | 업데이트 알림 | 새 빌드가 있으면 배너, 최소 지원 버전 밑이면 막는 화면 · 시험 앱 껍데기는 새 배포 줄 | 1 메인 | `components/UpdateNotice.tsx` · `components/ShellUpdate.tsx` |  |
 | AI 데이터 동의 | iOS 처음 열 때 한 번 — 무엇을 누구에게 보내는지·동의(이 기기) | 1 메인 | `components/AiConsentGate.tsx` |  |
 
-### 의견 보내기·반영 소식
+### 공지·제보 게시판·반영 소식
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 의견 보내기 `feedbackOpen` | 상단 💬 — 글·사진, 반영되면 소식 시트와 포인트 | 1 메인 | `components/FeedbackButton.tsx` · `components/FeedbackFixedSheet.tsx` |  |
+| 공지·제보 게시판 `noticeBoardTitle` (화면: 공지·제보) | 상단 💬 — 공지(운영자, 맨 위) · 제보(모두에게 보임, 이름 없음, 운영자 답변, 남의 글 신고·차단) · 제보하기(게시판에 올리기 / 운영자에게만, 화면 사진은 운영자만), 반영되면 소식 시트와 포인트. 운영자는 /ops 게시판 | 1 메인 | `components/NoticeBoard.tsx` · `components/FeedbackSheet.tsx` · `lib/noticeBoard.ts` · `components/FeedbackFixedSheet.tsx` | 의견 보내기 버튼 |
 
 ### 회화 탭 — AI 튜터 카드·지난 통화 (숨긴 커뮤니티: 1:1 메시지·단체방·팀)
 
@@ -194,7 +194,7 @@
 - 공용: 홈·기록 탭 틀 — `studyMap/StudyMapTab.tsx`
 - 공용: 화면 덮는 층 — `FullScreenLayer.tsx`
 
-## 이름 정리할 것 — 같은 말을 쓰는 다른 문구 키 (25)
+## 이름 정리할 것 — 같은 말을 쓰는 다른 문구 키 (24)
 
 > `node scripts/check-copy-keys.mjs`가 찾는다. 같은 기능이면 한 키로 합치고, 다른 기능이면 이름을 바꾼다. 고치면 `--write`로 기준을 줄인다. 새로 생기면 CI가 실패한다.
 
@@ -215,7 +215,6 @@
 - "쓰기" — `replayType`, `tlWrite`
 - "여행" — `discoverTopicTravel`, `selfUseTravel`
 - "예문" — `dictionaryExample`, `example`
-- "의견 보내기" — `feedbackOpen`, `feedbackTitle`
 - "이 문장에서는" — `exploreMeaningHere`, `insightInSentence`
 - "이어서 하기" — `mapContinue`, `roleplayResume`, `scriptResume`
 - "읽기" — `discoverOpenRead`, `discoverTypeReading`
