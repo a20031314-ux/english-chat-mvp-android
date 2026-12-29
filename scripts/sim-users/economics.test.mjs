@@ -26,9 +26,16 @@ test("요금 한도로 잘린다: 무료 채팅은 기본 + 보상형 상한까�
   assert.equal(lite.n.callMinutes, 7 * 30);
 });
 
-test("광고 설정을 바꾸면 결과가 따라 바뀐다(배너 끄면 무료 수입이 준다)", () => {
-  const off = { ...o, ads: { ...o.ads, bannerEnabled: false } };
+test("광고 설정을 바꾸면 결과가 따라 바뀐다(네이티브를 끄면 무료 수입이 준다)", () => {
+  const off = { ...o, ads: { ...o.ads, nativeEnabled: false } };
   assert.ok(simulate(type("꾸준히"), plan("free").terms, off).adKrw("mid") < simulate(type("꾸준히"), plan("free").terms, o).adKrw("mid"));
+});
+
+test("전면은 하루 횟수까지만 센다", () => {
+  for (const max of [0, 1]) {
+    const r = simulate(type("한도 꽉"), plan("free").terms, { ...o, ads: { ...o.ads, interstitialDailyMax: max }, assume: { ...o.assume, my: { quizEndsPerDay: 5, flipEndsPerDay: 5 } } });
+    assert.equal(r.n.interstitial, max * 30);
+  }
 });
 
 test("본전 전환율에서 전체 손익이 0", () => {

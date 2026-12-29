@@ -41,15 +41,14 @@ async function cut(name, locators, { maxH = 520, pad = 10 } = {}) {
   await page.screenshot({ path: `${OUT}/${name}.png`, clip: { x, y, width: w, height: h } });
   got.push(name); console.log("찍음", name, Math.round(w), Math.round(h));
 }
-const top = (l, off = 120) => l.evaluate((el, off) => { el.scrollIntoView({ block: "start" }); (el.closest("[data-my-full]") ?? document.scrollingElement).scrollBy?.(0, -off); }, off).catch(() => {});
+const top = (l, off = 120) => l.evaluate((el, off) => { el.scrollIntoView({ block: "start" }); (el.closest(".overflow-y-auto") ?? document.scrollingElement).scrollBy?.(0, -off); }, off).catch(() => {});
 
 await page.goto(`http://localhost:${PORT}/?screen=map`, { waitUntil: "domcontentloaded" });
-for (let i = 0; i < 40 && !(await page.locator('[data-my-jump-to="keep"]').count()); i++) await wait(500);
+for (let i = 0; i < 40 && !(await page.locator("[data-home-quiz]").count()); i++) await wait(500);
 await wait(3000);
 
-// Quizbank
-await page.locator('[data-my-jump-to="keep"]').first().click(); await wait(1500);
-await page.locator('[data-my-layer="keep"] [data-my-enlarge]').first().click(); await wait(2000);
+// 퀴즈(홈 → 전체 화면)
+await page.locator("[data-home-quiz]").first().click(); await wait(2000);
 const q = () => page.locator("section[data-kind]").first();
 for (let i = 0; i < 40 && !(await q().count()); i++) await wait(500);
 await wait(1500);
@@ -57,6 +56,8 @@ await cut("keep-core", [page.locator("[data-quiz-gauge]").first(), q()]);
 for (let k = 0; k < 2; k++) { await page.locator("[data-quiz-gauge] button").last().click().catch(() => {}); await wait(2500); }
 const kinds = new Set(); let after = false;
 for (let n = 0; n < 45 && (n < 12 || !kinds.has("type") || !kinds.has("spot")); n++) {
+  // 10문제 끝 화면이면 이어서.
+  if (await page.locator("[data-quiz-continue]").count()) { await page.locator("[data-quiz-continue]").first().click(); await wait(1500); }
   const one = q();
   if (!(await one.count())) { await wait(2000); continue; }
   const kind = await one.getAttribute("data-kind");
@@ -81,11 +82,12 @@ for (let n = 0; n < 45 && (n < 12 || !kinds.has("type") || !kinds.has("spot")); 
   if (await next.count()) await next.click().catch(() => {});
   await wait(1500);
 }
-await page.locator("[data-my-full-close]").first().click().catch(() => {}); await wait(2000);
+await page.locator("[data-quiz-close]").first().click().catch(() => {}); await wait(2000);
 
-// Logbank
-await page.locator('[data-my-jump-to="log"]').first().click(); await wait(1500);
-await page.locator('[data-my-layer="log"] [data-my-enlarge]').first().click(); await wait(3000);
+// 기록 — 배운 것
+await page.goto(`http://localhost:${PORT}/?screen=log`, { waitUntil: "domcontentloaded" });
+for (let i = 0; i < 40 && !(await page.locator('[data-log-view="log"]').count()); i++) await wait(500);
+await page.locator('[data-log-view="log"]').first().click(); await wait(3000);
 for (let i = 0; i < 20 && !(await page.locator("[data-learned-table]").count()); i++) await wait(500);
 await cut("log-core", [page.locator("[data-log-period]").first()], { maxH: 360 });
 await page.locator("[data-day-row]").first().dispatchEvent("click").catch(() => {}); await wait(3000);
@@ -93,16 +95,8 @@ await cut("log-timeline", [page.locator("[data-timeline]").first()], { maxH: 400
 const open = page.locator("[data-timeline-open]").first();
 if (await open.count()) { await open.dispatchEvent("click").catch(() => {}); await wait(2500); await top(page.locator("[data-timeline-session]").first(), 10); await wait(400); await cut("log-session", [page.locator("[data-timeline-session]").first()], { maxH: 420 }); }
 
-// Languagebank
-await page.goto(`http://localhost:${PORT}/?screen=map`, { waitUntil: "domcontentloaded" });
-for (let i = 0; i < 40 && !(await page.locator('[data-my-jump-to="lang"]').count()); i++) await wait(500);
-await wait(2500);
-// 다시 연 My에 첫 측정이 뜨면 건너뛴다(이 언어 단계는 이미 정함).
-if (await page.locator("[data-first-skip]").count()) { await page.locator("[data-first-skip]").first().click().catch(() => {}); await wait(2500); }
-for (let i = 0; i < 20 && !(await page.locator('[data-my-jump-to="lang"]').count()); i++) await wait(500);
-for (let k = 0; k < 3 && (await page.locator("[data-my-full-close]").count()); k++) { await page.locator("[data-my-full-close]").first().dispatchEvent("click").catch(() => {}); await wait(1200); }
-await page.locator('[data-my-jump-to="lang"]').first().dispatchEvent("click"); await wait(1500);
-await page.locator('[data-my-layer="lang"] [data-my-enlarge]').first().dispatchEvent("click"); await wait(3000);
+// 기록 — 단어 사전
+await page.locator('[data-log-view="lang"]').first().dispatchEvent("click"); await wait(3000);
 const lk = page.locator("[data-lb-kind]");
 await cut("lang-core", [page.locator("[data-lb-search]").first(), lk.nth(0), lk.nth(2)], { maxH: 640 });
 await lk.nth(0).locator("button").first().click(); await wait(2500);

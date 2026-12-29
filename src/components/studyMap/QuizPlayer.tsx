@@ -368,7 +368,7 @@ export function QuestionView({
               className={`ms-auto rounded-full border px-3 py-1 text-caption hover:bg-white/10 ${answered.correct ? "border-line text-slate-400" : "border-slate-300 font-semibold text-ink"}`}
             >
               <span aria-hidden>📕 </span>
-              {ui.languagebankTitle}
+              {ui.dictionaryTitle}
             </button>
           ) : null}
           {explainLink && !answered.correct && bankKey && /^[efg]\|/.test(bankKey) ? (
@@ -383,7 +383,7 @@ export function QuestionView({
       ) : null}
       {/* 사전 주석(2026-11-08): 답한 뒤에만 — 답하기 전에 뜻이 보이면 답이 샌다. */}
       {answered && sentenceOf(question) ? <DictNotes key={`notes|${sentenceOf(question)}`} text={sentenceOf(question)!} language={language} locale={isLocale(locale) ? locale : undefined} skip={bankKey} /> : null}
-      {dictWord ? <DictionarySheet ui={ui} language={language} locale={locale} word={dictWord} title={ui.languagebankTitle} onClose={() => setDictWord(null)} /> : null}
+      {dictWord ? <DictionarySheet ui={ui} language={language} locale={locale} word={dictWord} title={ui.dictionaryTitle} onClose={() => setDictWord(null)} /> : null}
     </section>
   );
 }

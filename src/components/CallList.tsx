@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
 import { discardCall, readCalls, readCallsOnServer, subscribeCalls } from "@/lib/roleplay/callStore";
@@ -10,7 +9,7 @@ import { isUnfinished, type SavedConversation } from "@/lib/roleplay/saved";
 
 /**
  * AI 통화 기록 — 채팅(메시지)과 따로(2026-10-27 사용자 "통화 기능과 메시지 기능은 분리해줘. 한 탭에 넣더라도 기록이 따로 남도록").
- * 예전엔 AI 대화 안에 🗒 카드로 섞여 있었다. 목록은 AI 튜터 프로필에서 연다. 사람 탭이 없을 때만 채팅 ⋮.
+ * 예전엔 AI 대화 안에 🗒 카드로 섞여 있었다. 목록은 회화 탭의 지난 통화와 AI 튜터 프로필에서 연다.
  * 통화는 하나라 한 목록(2026-11-19). 새 통화(📞)·이어서 하기·돌아보기·지우기. 기록은 예전처럼 이 폰에만(callStore → saved.ts, 최근 20개).
  */
 export function CallList({
@@ -60,18 +59,13 @@ export function CallList({
         {calls.map((call) => (
           <CallRow key={call.id} call={call} ui={ui} locale={locale} onLeave={onClose} />
         ))}
-        {/* 기록 목록 끝 네이티브 하나(둘러보는 목록 끝 — 기록이 있을 때만, 마지막 줄 버튼과 한 줄 넘게 띄움). */}
-        {calls.length ? (
-          <li>
-            <NativeAdSlot feedId="sheets" slotKey="call-records" spaced />
-          </li>
-        ) : null}
       </ol>
     </FullScreenLayer>
   );
 }
 
-function CallRow({ call, ui, locale, onLeave }: { call: SavedConversation; ui: UICopy; locale: string; onLeave: () => void }) {
+/** 통화 한 줄 — 통화 기록 목록과 회화 탭의 지난 통화가 같이 쓴다. */
+export function CallRow({ call, ui, locale, onLeave }: { call: SavedConversation; ui: UICopy; locale: string; onLeave: () => void }) {
   const unfinished = isUnfinished(call);
   const when = new Date(call.updatedAt).toLocaleString(locale, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   return (

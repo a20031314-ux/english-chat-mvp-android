@@ -14,7 +14,6 @@ import { TurnDiagBox } from "@/components/roleplay/TurnDiagBox";
 import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
 import { usePremium } from "@/contexts/PremiumContext";
 import { maybeShowInterstitial } from "@/lib/ads";
-import { sendAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
 import { refreshLedgerSoon } from "@/lib/learner/ledgerClient";
 import type { LearningLanguageCode } from "@/lib/learningLanguages";
@@ -1097,9 +1096,8 @@ export function RoleplayScreen({
             language={scenario.language}
             gender={tutorGender}
             onOpen={() => {
-              openLettersBank(scenario.language);
               onClose();
-              sendAppIntent("openTab", { tab: "map" });
+              openLettersBank(scenario.language);
             }}
           />
         ) : null}

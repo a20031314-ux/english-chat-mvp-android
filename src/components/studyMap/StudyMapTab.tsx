@@ -8,7 +8,7 @@ import { apiUrl } from "@/lib/apiBase";
 import { entitlementHeaders } from "@/lib/billing/billingService";
 import type { UICopy } from "@/lib/copy";
 import { fetchStudyMap } from "@/lib/studyMapClient";
-import { NotebookSection } from "@/components/notes/NotebookSection";
+import { NotebookSection, type StudyView } from "@/components/notes/NotebookSection";
 import { FirstCheck } from "@/components/studyMap/FirstCheck";
 import { startStageOf } from "@/lib/curriculum/firstCheck";
 import { AccountCard } from "@/components/account/AccountCard";
@@ -75,11 +75,11 @@ function TutorDemo({ ui }: { ui: UICopy }) {
 type StageRef = { id: string; order: number };
 
 /**
- * My 탭: 계정 카드 → 칸 셋 [Logbank · Quizbank · Languagebank](NotebookSection).
- * 학습 언어로 처음 열면(서버에 단계가 없음) 첫 측정(FirstCheck) → 결과 단계를 서버에(POST /api/learner/self-check), 건너뛰면 1단계.
+ * 홈 탭(view="home" — 머리에 계정 카드)과 기록 탭(view="log"). 본문은 NotebookSection.
+ * 학습 언어로 처음 열면(서버에 단계가 없음) 어느 쪽이든 첫 측정(FirstCheck) → 결과 단계를 서버에(POST /api/learner/self-check), 건너뛰면 1단계.
  * 옛 지도 기록(api/curriculum)이 있는 사람도 시작한 것으로 본다.
  */
-export function StudyMapTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: string; targetLanguage: string }) {
+export function StudyMapTab({ ui, locale, targetLanguage, view }: { ui: UICopy; locale: string; targetLanguage: string; view: StudyView }) {
   const { isPremium } = usePremium();
   const [hasMap, setHasMap] = useState<boolean | null>(null);
   const [chosenStage, setChosenStage] = useState<string | null | undefined>(undefined);
@@ -139,15 +139,15 @@ export function StudyMapTab({ ui, locale, targetLanguage }: { ui: UICopy; locale
   return (
     <div className="tb-panel flex h-full min-h-0 flex-col overflow-hidden rounded-2xl">
       <header className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
-        <TabTitle tab="map" label={ui.homeTabProfile} />
-        <AccountCard ui={ui} locale={locale} compact />
+        <TabTitle tab={view === "home" ? "map" : "log"} label={view === "home" ? ui.homeTabProfile : ui.fillRecords} />
+        {view === "home" ? <AccountCard ui={ui} locale={locale} compact /> : null}
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
         {loading ? (
           <p className="text-sm text-slate-400">{ui.loading}</p>
         ) : started ? (
           <div className="mx-auto max-w-2xl">
-            <NotebookSection ui={ui} locale={locale} language={targetLanguage} isPremium={isPremium} />
+            <NotebookSection ui={ui} locale={locale} language={targetLanguage} isPremium={isPremium} view={view} />
           </div>
         ) : (
           <div className="mx-auto flex max-w-md flex-col gap-4">

@@ -10,7 +10,9 @@
 
 export type AppIntents = {
   /** Switch to a bottom tab. */
-  openTab: { tab: "map" | "chat" | "roleplay" | "video" | "vocab" };
+  openTab: { tab: "map" | "log" | "chat" | "roleplay" | "video" | "vocab" };
+  /** 저장한 영상을 영상 탭에서 연다(홈 "이어 보기"). */
+  openVideo: { url: string };
   /**
    * AI 튜터와 통화(2026-10-23, conversation-unify 3단계 — 통화 첫 화면 없이 📞로 바로). `resumeId`면 멈춘 그 통화를 이어서.
    * CallHost가 받는다(앱 어디서나 떠 있는 통화 화면).
@@ -21,11 +23,11 @@ export type AppIntents = {
   /** id 없음 = 통화 기록 목록(CallList, 2026-10-27 채팅과 통화 기록 분리). */
   /** replay = 그 통화의 🎭 장면을 바로(숙제 줄, 2026-11-08). */
   openCall: { id?: string; replay?: boolean };
-  /** 노트(My)의 한 부분을 연다 — 단어장 탭이 노트로 들어온 뒤 "단어장으로" 가던 곳. */
+  /** 기록 탭의 사전을 연다(옛 단어장 링크). */
   openNotes: { section: "words" };
   /**
    * 사용법 창을 그 칸으로 연다(새로워진 점의 "자세히", 2026-10-20). 칸 id는 guide/content.ts GUIDE_SECTION_IDS.
-   * `chapter`는 묶음으로, `hidden`은 숨긴 기능으로 가려다 온 것(그 장 위에 안내), `manage`는 My "기능 고르기"(묶음 버튼 보임).
+   * `chapter`는 묶음으로, `hidden`은 숨긴 기능으로 가려다 온 것(그 장 위에 안내), `manage`는 "기능 고르기"(묶음 버튼 보임).
    */
   openGuide: { section?: string; chapter?: string; hidden?: boolean; manage?: boolean };
   /**

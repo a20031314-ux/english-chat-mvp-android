@@ -43,16 +43,16 @@ const OPEN = {
   rewards: `${APP}/?screen=people`,
   room: `${APP}/?screen=rooms`,
   my: `${APP}/?screen=map`,
-  growth: `${APP}/?screen=map`,
+  growth: `${APP}/?screen=log`,
   notes: `${APP}/?screen=vocab`,
   sheet: `${APP}/?screen=chat`,
   learner: `${APP}/?screen=map`,
 };
 
 // 앱 탭 이름(AppHome) → 지도 칸
-const TAB_NODE = { talk: "talk", chat: "chat", roleplay: "call", video: "video", people: "people", rooms: "room", map: "my", random: "spin" };
-const TAB_LABEL = { talk: "대화", chat: "채팅", roleplay: "통화", video: "영상 학습", people: "사람", rooms: "Room", map: "My", random: "랜덤" };
-const TAB_ICON = { talk: "talk", chat: "talk", roleplay: "call", video: "video", people: "people", rooms: "room", map: "my", random: "dice" };
+const TAB_NODE = { talk: "talk", chat: "chat", roleplay: "call", video: "video", people: "people", rooms: "room", map: "my", log: "growth", random: "spin" };
+const TAB_LABEL = { talk: "회화", chat: "채팅", roleplay: "통화", video: "영상 학습", people: "사람", rooms: "Room", map: "홈", log: "기록", random: "랜덤" };
+const TAB_ICON = { talk: "talk", chat: "talk", roleplay: "call", video: "video", people: "people", rooms: "room", map: "my", log: "my", random: "dice" };
 
 // 창구: doors.ts의 하단 탭·첫 화면·주소를 그대로.
 const DOOR_NODE = { "group-call": "moyeo", "random-chat": "pingo", "random-meet": "spin" };
@@ -74,11 +74,11 @@ for (const d of doors) OPEN[d.node] = d.open;
 const modes = {
   app: {
     label: "안드로이드 · 웹",
-    tabs: ["map", "talk", "people", "rooms", "video"].map((t) => ({ tab: t, node: TAB_NODE[t], label: TAB_LABEL[t], icon: TAB_ICON[t], open: `${APP}/?screen=${t}` })),
+    tabs: ["map", "talk", "video", "log"].map((t) => ({ tab: t, node: TAB_NODE[t], label: TAB_LABEL[t], icon: TAB_ICON[t], open: `${APP}/?screen=${t}` })),
   },
   ios: {
     label: "iOS 1차",
-    tabs: ["chat", "video", "map"].map((t) => ({ tab: t, node: TAB_NODE[t], label: TAB_LABEL[t], icon: TAB_ICON[t], open: `${APP}/?screen=${t}` })),
+    tabs: ["map", "talk", "video", "log"].map((t) => ({ tab: t, node: TAB_NODE[t], label: TAB_LABEL[t], icon: TAB_ICON[t], open: `${APP}/?screen=${t}` })),
   },
 };
 

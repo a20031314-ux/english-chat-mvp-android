@@ -108,6 +108,7 @@ export function FeatureMap({
   off,
   social,
   callAvailable,
+  exam,
   onOpenChapter,
 }: {
   ui: UICopy;
@@ -116,51 +117,46 @@ export function FeatureMap({
   social: boolean;
   /** 이 학습 언어에 통화가 있는지. */
   callAvailable: boolean;
+  /** 이 학습 언어에 시험이 있는지(lib/exams.ts). */
+  exam: boolean;
   onOpenChapter: (chapter: string) => void;
 }) {
   const call: Node[] = callAvailable ? [{ key: "call", label: ui.talkAiCall, feature: "call", chapter: "ai-call" }] : [];
-  const my: Node = {
-    key: "my",
-    label: ui.homeTabProfile,
-    feature: null,
-    chapter: "my",
-    icon: "map",
-  };
-  const tree: Node[] = social
-    ? [
-        {
-          key: "talk",
-          label: ui.homeTabTalk,
-          feature: null,
-          chapter: "messages",
-          icon: "talk",
-          children: [
-            { key: "chat", label: ui.talkAiTutor, feature: null, chapter: "ai-chat" },
-            ...call,
-            { key: "dm", label: ui.featureMapDm, feature: "people", chapter: "messages" },
-          ],
-        },
-        { key: "video", label: ui.homeTabVideo, feature: "video", chapter: "video", icon: "video" },
-        { key: "people", label: ui.homeTabPeople, feature: "people", chapter: "people", icon: "people" },
-        { key: "rooms", label: ui.homeTabRooms, feature: "rooms", chapter: "rooms", icon: "rooms" },
-        my,
-      ]
-    : [
-        // AI 통화는 채팅 머리의 📞(2026-10-23) — 채팅 아래 칸.
-        { key: "chat", label: ui.homeTabChat, feature: null, chapter: "ai-chat", icon: "chat", children: call },
-        { key: "video", label: ui.homeTabVideo, feature: "video", chapter: "video", icon: "video" },
-        my,
-      ];
+  const tree: Node[] = [
+    { key: "home", label: ui.homeTabProfile, feature: null, chapter: "my", icon: "map" },
+    ...(exam ? [{ key: "exam", label: ui.examTitle, feature: null, chapter: "my", icon: "exam" as const }] : []),
+    {
+      key: "talk",
+      label: social ? ui.homeTabTalk : ui.homeTabSpeak,
+      feature: null,
+      chapter: social ? "messages" : "ai-chat",
+      icon: "talk",
+      children: [
+        { key: "chat", label: ui.homeTabChat, feature: null, chapter: "ai-chat" },
+        ...call,
+        ...(social ? [{ key: "dm", label: ui.featureMapDm, feature: "people" as const, chapter: "messages" }] : []),
+      ],
+    },
+    ...(social
+      ? [
+          { key: "people", label: ui.homeTabPeople, feature: "people" as const, chapter: "people", icon: "people" as const },
+          { key: "rooms", label: ui.homeTabRooms, feature: "rooms" as const, chapter: "rooms", icon: "rooms" as const },
+        ]
+      : []),
+    { key: "video", label: ui.homeTabVideo, feature: "video", chapter: "video", icon: "video" },
+    { key: "log", label: ui.fillRecords, feature: null, chapter: "my", icon: "log" },
+  ];
 
   const labels: Record<BottomTabId, string> = {
-    talk: ui.homeTabTalk,
-    chat: ui.homeTabChat,
+    map: ui.homeTabProfile,
+    exam: ui.examTitle,
+    talk: social ? ui.homeTabTalk : ui.homeTabSpeak,
     video: ui.homeTabVideo,
     people: ui.homeTabPeople,
     rooms: ui.homeTabRooms,
-    map: ui.homeTabProfile,
+    log: ui.fillRecords,
   };
-  const preview = bottomTabs(off, { social });
+  const preview = bottomTabs(off, { social, exam });
 
   return (
     <div className="flex flex-col gap-3" data-feature-map>

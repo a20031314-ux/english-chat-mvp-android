@@ -6,6 +6,7 @@ import {
   appPlatform,
   iosStoreWording,
   otherStoreName,
+  inviteRewardsActive,
   socialFeaturesEnabled,
   STORE_WORDING_KEYS,
   subscriptionTermsUrl,
@@ -47,9 +48,16 @@ test("iOS 문구: 한국어·일본어·러시아어·아랍어 표기", () => {
   assert.equal(iosStoreWording("Play ConsoleとRevenueCat"), "App Store ConnectとRevenueCat");
 });
 
-test("플랫폼: 앱 밖(노드·웹)에서는 웹, 방·메시지는 켜짐", () => {
+test("플랫폼: 앱 밖(노드·웹)에서는 웹, 커뮤니티는 숨김 — 초대 보상은 이어 감, 스위치를 켜면 방·메시지가 돌아옴", () => {
   assert.equal(appPlatform(), "web");
-  assert.equal(socialFeaturesEnabled(), true);
+  assert.equal(socialFeaturesEnabled(), false);
+  assert.equal(inviteRewardsActive(), true);
+  process.env.NEXT_PUBLIC_COMMUNITY = "1";
+  try {
+    assert.equal(socialFeaturesEnabled(), true);
+  } finally {
+    delete process.env.NEXT_PUBLIC_COMMUNITY;
+  }
 });
 
 test("다른 스토어 구독: 아이폰에서 Play 구독, 안드로이드에서 App Store 구독만 막는다", () => {
@@ -70,3 +78,11 @@ test("iOS 심사 항목: 약관 링크·AI 동의·영상 가져오기", () => {
   assert.equal(videoImportAvailable("android"), true);
 });
 
+
+test("ETS 상표 안내는 토익·토플이 열렸을 때만", async () => {
+  const { EXAMS, etsNoticeShown } = await import("./exams.ts");
+  const open = (id: string) => EXAMS.map((exam) => ({ ...exam, ready: exam.id === id }));
+  assert.equal(etsNoticeShown(open("opic")), false);
+  assert.equal(etsNoticeShown(open("toeic")), true);
+  assert.equal(etsNoticeShown(open("toefl")), true);
+});

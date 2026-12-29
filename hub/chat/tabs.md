@@ -5,10 +5,10 @@
 
 | 번호 | 이름 | 맡는 곳 | 역할 파일 |
 |---|---|---|---|
-| 1 | 메인 | 공통(앱 틀·시트·계정·요금·광고) + 여러 탭에 걸친 정리·버전 자르기 전 통합 확인 | `hub/work/roles/dev.md` |
-| 2 | My | My 탭(Logbank·Quizbank·Languagebank, `lib/curriculum`·`studyMap`) | `hub/work/roles/dev.md` |
+| 1 | 메인 | 공통(앱 틀·시트·계정·요금·광고·시험 탭) + 여러 탭에 걸친 정리·버전 자르기 전 통합 확인 | `hub/work/roles/dev.md` |
+| 2 | My | 홈·기록 탭(퀴즈·오늘의 학습·배운 것·단어 사전, `lib/curriculum`·`studyMap`) | `hub/work/roles/dev.md` |
 | 3 | AI | AI 채팅·통화·영상 학습 | `hub/work/roles/dev.md` |
-| 4 | 사람 | 대화(1:1·단체방)·사람·Room·랜덤·초대 | `hub/work/roles/dev.md` |
+| 4 | 사람 | 회화 탭·1:1·단체방·사람·Room·랜덤·초대 | `hub/work/roles/dev.md` |
 | 5 | 점검 | 가상 사용자·브라우저 확인·점검 결과 나눠 주기 | `hub/work/roles/qa.md` |
 | 6 | 스토어 | 출시 노트·등록정보·버전 | `hub/work/roles/store.md` |
 

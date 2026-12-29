@@ -11,6 +11,7 @@ import { APP_LOCALE_STORAGE_KEY } from "@/lib/copy";
 import { tutorAbout } from "@/lib/tutorAbout";
 import { setTutorFollow, useFollowedTutors } from "@/lib/tutorFollows";
 import { roomCopy } from "@/lib/rooms/copy";
+import { socialFeaturesEnabled } from "@/lib/platform";
 import { CALL_NOTES_EVENT, readCallNotes, type CallNote } from "@/lib/roleplay/callNotes";
 import { readCalls } from "@/lib/roleplay/callStore";
 import { readHomework, type Homework } from "@/lib/roleplay/replay";
@@ -284,6 +285,8 @@ export function AiTutorSheet({
   const locale = appLocale();
   // 사람 프로필과 같은 버튼 이름(rooms/copy — 14개 언어 이미 있음).
   const t = roomCopy(locale);
+  // 팔로우는 대화 탭 목록에 그 튜터 줄을 두는 것 — 목록이 없는 앱(사람 기능 숨김)에는 두지 않는다.
+  const canFollow = socialFeaturesEnabled();
   const following = useFollowedTutors(targetLanguage).includes(who);
   const desk = useTutorDesk(targetLanguage, who);
   const go = (action: () => void) => () => {
@@ -315,7 +318,8 @@ export function AiTutorSheet({
         <MemoCard memo={desk.memo} locale={locale} label={ui.packSeeRetro} onLeave={onClose} />
       ) : null}
       {/* 사람 프로필처럼: 팔로우(대화 탭에 그 튜터 줄) · 메시지(그 튜터와의 AI 대화) · 통화 기록 — 차단·신고는 기본 튜터라 없음. */}
-      <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
+      <div className={`mt-4 grid gap-2 border-t border-white/10 pt-3 ${canFollow ? "grid-cols-3" : "grid-cols-2"}`}>
+        {canFollow ? (
         <button
           type="button"
           aria-pressed={following}
@@ -324,6 +328,7 @@ export function AiTutorSheet({
         >
           {following ? `✓ ${t.following}` : `+ ${t.follow}`}
         </button>
+        ) : null}
         <button type="button" onClick={go(() => chatWithTutor(targetLanguage, who))} className={small}>
           💬 {t.message}
         </button>

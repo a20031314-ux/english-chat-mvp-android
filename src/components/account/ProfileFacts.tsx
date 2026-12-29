@@ -213,7 +213,9 @@ export function ShowToggles({
   receiptsLabel?: string;
 }) {
   const t = profileCopy(locale);
-  const rows: [ShowKey, string][] = [
+  // 사람 기능이 없으면(onHidden 없음) 남에게 보이는 칸은 뜻이 없다 — 튜터가 관심사를 쓰는 것만 남긴다.
+  const social = Boolean(onHidden);
+  const all: [ShowKey, string][] = [
     ["help", t.showHelp],
     ["streak", t.showStreak],
     ["study", t.showStudy],
@@ -223,9 +225,10 @@ export function ShowToggles({
     ["follows", t.showFollows],
     ["tutor", t.showTutor],
   ];
+  const rows = social ? all : all.filter(([key]) => key === "tutor");
   return (
     <div className="mt-5">
-      <p className="text-caption text-slate-400">{t.showTitle}</p>
+      {social ? <p className="text-caption text-slate-400">{t.showTitle}</p> : null}
       <div className="mt-1.5 divide-y divide-white/[0.06] rounded-xl border border-line">
         {rows.map(([key, label]) => (
           <label key={key} className="flex items-center gap-2 px-3 py-2.5 text-note text-slate-200">

@@ -1,11 +1,10 @@
 "use client";
 
-import { NativeAdSlot } from "@/components/NativeAdSlot";
-import { BankFlip, FlipDeck } from "@/components/studyMap/BankFlip";
+import { BankFlip } from "@/components/studyMap/BankFlip";
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import type { UICopy } from "@/lib/copy";
 import { DictionaryBody } from "@/components/studyMap/Dictionary";
-import { loadBank, posGroup, stageCuts, stageOfRank, wordKey, type BankWord } from "@/lib/curriculum/vocabBank";
+import { loadBank, posGroup, stageOfRank, type BankWord } from "@/lib/curriculum/vocabBank";
 import { ladderFor } from "@/lib/curriculum/stages/index";
 import { glossFor } from "@/lib/curriculum/stageScripts";
 import { openLesson } from "@/lib/appIntents";
@@ -13,9 +12,6 @@ import { LETTERS_OPEN_EVENT, takeLettersOpen } from "@/lib/curriculum/lettersOpe
 import { LEDGER_EVENT, readLedger } from "@/lib/curriculum/logLedger";
 import { estimateChance, measuredNow, quizShade } from "@/lib/curriculum/firstCheck";
 import { oftenUsed, talkCounts } from "@/lib/curriculum/wordUse";
-import { checkStates } from "@/lib/curriculum/checkState";
-import { emptyCircle, type Circle } from "@/lib/curriculum/circle";
-import { homeFlipWords } from "@/lib/curriculum/homeFlip";
 
 /**
  * Languagebank 탭 — Stagebank 자리의 사전(2026-11-06 개편 1단계, 스위치 lib/reform.ts). 설계 hub/work/drafts/languagebank-2026-11-03.md,
@@ -129,26 +125,6 @@ export function LanguageBank({
   // 대화에서 쓴 수(curriculum/wordUse.ts) — 퀴즈 칠하기와 따로, 자주 쓴 말 줄·대화 순서에만.
   const talks = useMemo(() => talkCounts(ledger), [ledger]);
   const often = useMemo(() => oftenUsed(ledger, 8), [ledger]);
-  // 찾기 아래 카드 = 퀴즈 구간의 넘겨 보기. 알아요·자주 쓴 말은 빼다.
-  const homeWords = useMemo(() => {
-    if (!words?.length) return [];
-    let circle = emptyCircle();
-    try {
-      const raw = JSON.parse(localStorage.getItem(`quizCircle.v1.${language}`) ?? "null") as Circle | null;
-      if (raw && typeof raw.size === "number" && raw.items && typeof raw.items === "object") circle = raw;
-    } catch {
-      // 이 폰에 없으면 처음부터.
-    }
-    const states = checkStates(ledger);
-    return homeFlipWords({
-      ranked: words.map((one) => wordKey(one.w)),
-      circle,
-      stage,
-      cuts: stageCuts(language),
-      known: (key) => states.get(key)?.level === "known",
-      skip: new Set(often.map((one) => one.key)),
-    });
-  }, [words, language, stage, ledger, often]);
   const items = useMemo(() => {
     const ladder = ladderFor(language);
     const wordItems: Item[] = (words ?? []).map((one, rank) => ({
@@ -225,14 +201,9 @@ export function LanguageBank({
       <div data-lb-search className="flex min-h-0 flex-col">
         <DictionaryBody ui={ui} language={language} locale={locale} word={word} onIndex={() => setWord(null)} onPick={(w) => setWord(w)} />
       </div>
-      {!lettersView && homeWords.length ? (
-        <div data-lb-home-flip className={word ? "hidden" : undefined}>
-          <FlipDeck key={language} ui={ui} language={language} locale={locale} words={homeWords} inline />
-        </div>
-      ) : null}
       {word ? null : (
         <>
-          <nav aria-label={ui.languagebankTitle} className="flex flex-wrap items-center gap-1.5 text-note">
+          <nav aria-label={ui.dictionaryTitle} className="flex flex-wrap items-center gap-1.5 text-note">
             {crumbs.map((one, index) => (
               <span key={`${one.label}-${index}`} className="flex items-center gap-1.5">
                 {index ? <span aria-hidden className="text-slate-600 rtl:rotate-180">›</span> : null}
@@ -412,7 +383,6 @@ export function LanguageBank({
         </>
       )}
       {/* Languagebank 맨 끝 네이티브 하나(색인·묶음·낱말 화면 아래 — 둘러보는 목록 끝, 바닥 칸·전체 화면 모두, 글자 연습 중에는 없음). */}
-      {lettersView ? null : <NativeAdSlot feedId="my-full" slotKey="langbank-list" spaced />}
       {flip ? <BankFlip ui={ui} language={language} locale={locale} words={flip} onClose={() => setFlip(null)} /> : null}
     </div>
   );

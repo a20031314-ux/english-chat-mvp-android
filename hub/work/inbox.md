@@ -195,3 +195,5 @@
 - 2026-11-14 dev → qa: 다음 체감 점검에서 My 오늘의 학습(오늘 한 학습 시간 줄 + ▶ Quizbank n/10·숙제·🎓 수업 칸, 덩어리 누르면 세부)과 통화 모드 설명창(문 넷 각각 처음 열 때 한 번, 맨 위 모드 이름 ⓘ) — ux-issues U50. 실제 통화에서 튜터 첫 마디가 수업·가르치기임을 말하는지. ja 학습/ko 앱, en 학습/ja 앱, es 학습/ar 앱.
 - 2026-11-19 dev → qa: 다음 시험 앱(웹 바로)·2.80에서 통화 하나: 튜터 줄·프로필·사람 탭에 📞 통화 문 하나, 통화 중 일부러 틀리게 말하기 → 튜터는 말로 안 고치고 내 얼굴 아래 코치 띠, 그 문장을 따라 말하면 ✓(활용만 다르게 말하면 ✓ 없음), 다른 말을 하면 띠가 흐려지고 대화가 이어지는지, 끝 화면 숙제 [퀴즈 | 대화]. ja/ko, en/ja, es/ar.
 - 2026-11-23 dev → qa: 최소 지원 2.76으로 옛 앱 서버를 지움 — 가상 사용자 묶음 ask·pack은 없어짐, map은 "My 첫 열기"(지도 없음·요약 2요청), sheet는 해석·고를 단위·빠른 질문·단어장, notes는 자리 찾기 빠짐. qa.md 가상 사용자 점검 줄을 지금 묶음에 맞게.
+- 2026-12-29 dev → qa: 커뮤니티 숨김(`src/lib/community.ts`) — 대화·사람·Room 화면을 여는 스크립트(`scripts/watch/blank-capture.mjs`·`sim-users/screens.mjs`·`room-views`·`load-voice`·`video-call`·`group-ask-views`·`capture-whats-new`·`guide-slides/shoot-call`)는 `NEXT_PUBLIC_COMMUNITY=1`로 빌드한 것에서만 그 화면이 나온다. 안 켜고 돌리면 채팅이 열린다. 서비스 지도(`service-map`·`phone-map`)의 창구·사람·Room 칸도 숨김으로 표시.
+- 2026-12-29 dev → store: 다음 앱부터 사람·Room이 없다 — 등록정보 14개 언어의 "다른 사람과 함께" 문단과 사람·Room 스크린샷을 그 앱이 나갈 때 같이 뺀다(지금 Play 2.80에는 아직 있음).

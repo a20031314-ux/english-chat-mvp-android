@@ -5,24 +5,39 @@ type TabIconProps = {
   className?: string;
 };
 
-type TabId = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random";
+type TabId = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random" | "exam" | "log";
 
 const iconBox = "h-6 w-6";
 
-export function MapTabIcon({ active, className = "" }: TabIconProps) {
+export function HomeTabIcon({ active, className = "" }: TabIconProps) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={`${iconBox} ${className}`}
-      aria-hidden
-    >
-      {/* Four sectors with a path through them: the study map, not a place map. */}
-      <rect x="3.5" y="4.5" width="7.5" height="6.5" rx="1.8" className={active ? "fill-[#e8e8e4]" : "fill-white/40"} />
-      <rect x="13" y="4.5" width="7.5" height="6.5" rx="1.8" className={active ? "fill-white/55" : "fill-white/20"} />
-      <rect x="3.5" y="13" width="7.5" height="6.5" rx="1.8" className={active ? "fill-white/55" : "fill-white/20"} />
-      <rect x="13" y="13" width="7.5" height="6.5" rx="1.8" className={active ? "fill-[#e8e8e4]" : "fill-white/40"} />
-      <path d="M7.25 7.75h9.5v8.5" stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
+      <path
+        d="M4 10.8 12 4.2l8 6.6v7.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2v-7.4Z"
+        className={active ? "fill-platinum" : "fill-white/40"}
+      />
+      <path d="M9.8 20v-4.6a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1V20" className="fill-canvas" />
+    </svg>
+  );
+}
+
+export function ExamTabIcon({ active, className = "" }: TabIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
+      {/* A test paper with checked lines. */}
+      <rect x="5" y="3.5" width="14" height="17" rx="2.2" className={active ? "fill-platinum" : "fill-white/40"} />
+      <path d="m8 9 1.2 1.2L11.4 8M8 15l1.2 1.2 2.2-2.2M13.5 9.3H16M13.5 15.3H16" className="stroke-canvas" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function LogTabIcon({ active, className = "" }: TabIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
+      {/* Bars growing day by day. */}
+      <rect x="4" y="13" width="4" height="7" rx="1.2" className={active ? "fill-white/55" : "fill-white/20"} />
+      <rect x="10" y="9" width="4" height="11" rx="1.2" className={active ? "fill-white/75" : "fill-white/30"} />
+      <rect x="16" y="4" width="4" height="16" rx="1.2" className={active ? "fill-platinum" : "fill-white/40"} />
     </svg>
   );
 }
@@ -172,7 +187,17 @@ export const TAB_ICON_META: Record<
   }
 > = {
   map: {
-    Icon: MapTabIcon,
+    Icon: HomeTabIcon,
+    activeBg: "bg-white/10 tb-glow-platinum",
+    idleBg: "hover:bg-white/5",
+  },
+  exam: {
+    Icon: ExamTabIcon,
+    activeBg: "bg-white/10 tb-glow-platinum",
+    idleBg: "hover:bg-white/5",
+  },
+  log: {
+    Icon: LogTabIcon,
     activeBg: "bg-white/10 tb-glow-platinum",
     idleBg: "hover:bg-white/5",
   },

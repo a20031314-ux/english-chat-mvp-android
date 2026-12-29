@@ -89,7 +89,7 @@ export function DictNotes({ text, language, locale, className = "", tone = "dark
           <bdi dir="auto">{note.label}</bdi>
         </button>
       ))}
-      {word ? <DictionarySheet ui={ui} language={lang} locale={loc} word={word} title={ui.languagebankTitle} above onClose={() => setWord(null)} /> : null}
+      {word ? <DictionarySheet ui={ui} language={lang} locale={loc} word={word} title={ui.dictionaryTitle} above onClose={() => setWord(null)} /> : null}
     </div>
   );
 }

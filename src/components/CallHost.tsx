@@ -29,15 +29,12 @@ export function CallHost({
   nativeLanguage,
   ui,
   enabled,
-  onActiveChange,
 }: {
   targetLanguage: LearningLanguageCode;
   nativeLanguage: LearningLanguageCode;
   ui: UICopy;
   /** 통화를 쓸 수 있는지(이 언어에 통화가 있고, 쓸 기능 고르기에서 숨기지 않음). */
   enabled: boolean;
-  /** 통화 화면이 떠 있는 동안 true(앱 오프닝 광고를 막는 데 씀). */
-  onActiveChange?: (active: boolean) => void;
 }) {
   const openTalk = scenariosForLanguage(targetLanguage).find((scenario) => scenario.openEnded)?.id ?? null;
   const [playing, setPlaying] = useState<string | null>(null);
@@ -47,9 +44,6 @@ export function CallHost({
   const [listing, setListing] = useState(false);
   const { isPremium } = usePremium();
 
-  useEffect(() => {
-    onActiveChange?.(Boolean(playing));
-  }, [playing, onActiveChange]);
 
   useEffect(
     () =>

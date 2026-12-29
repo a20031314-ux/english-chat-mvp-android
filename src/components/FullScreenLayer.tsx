@@ -34,7 +34,7 @@ export function useAdLayer(): number {
   return useContext(AdLayerContext);
 }
 
-/** 층 하나: id를 한 번 받아 열린 동안 맨 위 층 목록에 올린다(배너·앱 오프닝은 층이 하나라도 있으면 숨김). */
+/** 층 하나: id를 한 번 받아 열린 동안 맨 위 층 목록에 올린다. */
 function useLayer(): number {
   const [id] = useState(nextAdLayerId);
   useEffect(() => noteLayerOpened(id), [id]);
@@ -61,7 +61,7 @@ export function FullScreenLayer({ children }: { children: ReactNode; /** PeekLay
     () => true,
     () => false,
   );
-  // 광고 배너(네이티브라 웹 화면 위에 뜸)가 이 층을 가리지 않게, 열려 있는 동안 숨긴다(lib/ads.ts).
+  // 바닥 화면의 네이티브 광고(웹 화면 위에 뜸)가 이 층을 가리지 않게(lib/ads.ts).
   const layer = useLayer();
   if (!onClient) return null;
   return createPortal(
