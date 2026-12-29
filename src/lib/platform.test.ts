@@ -78,3 +78,11 @@ test("iOS 심사 항목: 약관 링크·AI 동의·영상 가져오기", () => {
   assert.equal(videoImportAvailable("android"), true);
 });
 
+
+test("ETS 상표 안내는 토익·토플이 열렸을 때만", async () => {
+  const { EXAMS, etsNoticeShown } = await import("./exams.ts");
+  const open = (id: string) => EXAMS.map((exam) => ({ ...exam, ready: exam.id === id }));
+  assert.equal(etsNoticeShown(open("opic")), false);
+  assert.equal(etsNoticeShown(open("toeic")), true);
+  assert.equal(etsNoticeShown(open("toefl")), true);
+});

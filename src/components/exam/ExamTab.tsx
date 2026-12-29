@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { TabTitle } from "@/components/TabIcons";
 import type { UICopy } from "@/lib/copy";
-import { ETS_NOTICE, EXAMS, type ExamId } from "@/lib/exams";
+import { EXAMS, type ExamId } from "@/lib/exams";
 
 /**
  * 시험 탭 — 시험마다 한 칸(목록·이름·열림은 lib/exams.ts). 열린 시험을 누르면 그 시험 화면이 전체 화면으로 뜬다.
@@ -43,9 +43,6 @@ export function ExamTab({ ui }: { ui: UICopy }) {
               </button>
             );
           })}
-          <p lang="en" dir="ltr" data-ets-notice className="pt-3 text-caption leading-relaxed text-slate-500">
-            {ETS_NOTICE}
-          </p>
         </div>
       </div>
       {Screen ? <Screen onClose={() => setOpen(null)} /> : null}

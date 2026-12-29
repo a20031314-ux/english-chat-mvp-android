@@ -33,7 +33,7 @@
 │          │    · 글자부터(lettersFirst.ts)면 오늘의 글자 묶음 → 기록 탭 사전 글자 칸(lettersOpen.ts) · 고른 튜터와 통화(→ 튜터 프로필, 오늘 통화하면 빠짐)
 │          └ 이어 보기(마지막 저장 영상 videoStudySessions → 영상 탭 openVideo)
 │
-├ 시험 exam ─ exam/ExamTab — 목록·이름·열림은 lib/exams.ts 한곳(오픽·토익·토플, 지금 모두 준비 중). 시험 화면은 SCREENS에 잇고 ready를 켠다. ETS 상표 안내. 광고 없음
+├ 시험 exam ─ exam/ExamTab — 목록·이름·열림은 lib/exams.ts 한곳(오픽·토익·토플, 지금 모두 준비 중). 시험 화면은 SCREENS에 잇고 ready를 켠다. ETS 상표 안내는 토익·토플을 열면 앱 시작 화면(LanguagePick)에 한 번만. 광고 없음
 │
 ├ 회화 talk ─ SoloTalkTab: AI 튜터 카드(AiTutorRow — 고른·팔로우한 튜터마다 [통화 | 채팅], 숙제 줄 TutorHomework·점) · 지난 통화 다섯(CallRow) → 통화 기록
 │           │   └ 채팅 → ChatWindow(튜터별 대화방 — ⋮ 튜터 목소리·말 빠르기·튜터가 쓰는 말·고친 문장 보기·채팅 기록 · 편한 말 줄 → 표현 보기 ExpressionPeek → 같이 배우기 studyMap/StudyChips), 위에 ‹ 회화

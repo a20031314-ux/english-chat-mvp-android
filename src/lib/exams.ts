@@ -21,5 +21,12 @@ export function hasExams(language: string): boolean {
   return language === "en";
 }
 
-/** ETS가 요구하는 상표 안내. 정해진 영어 문장이라 옮기지 않는다 — 시작 화면과 시험 탭에 그대로. */
+/**
+ * ETS가 요구하는 상표 안내. 정해진 영어 문장이라 옮기지 않는다.
+ * 토익·토플 중 하나라도 열리면(ready) 앱 시작 화면(LanguagePick)에 작게 한 번만 저절로 나온다 — 준비 중인 동안과 다른 화면엔 없음(사용자 2026-12-29).
+ */
 export const ETS_NOTICE = "TOEIC® and TOEFL® are registered trademarks of ETS. This product is not endorsed or approved by ETS.";
+
+export function etsNoticeShown(exams: readonly Exam[] = EXAMS): boolean {
+  return exams.some((exam) => exam.ready && (exam.id === "toeic" || exam.id === "toefl"));
+}
