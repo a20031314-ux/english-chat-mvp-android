@@ -45,6 +45,8 @@ export const OPENAI_TEXT_DEFAULTS = {
   wordSenses: "gpt-6-luna",
   spotMake: "gpt-6-luna",
   spotJudge: "gpt-6-luna",
+  opicAnswer: "gpt-6-luna",
+  opicReport: "gpt-5.6-terra",
 } as const;
 
 export type TextTask = keyof typeof OPENAI_TEXT_DEFAULTS;
@@ -99,6 +101,9 @@ export const DEFAULT_ROUTES: Partial<Record<TextTask, string>> = {
   // 단어 사전 여러 뜻(2026-11-06, server/wordSenses.ts): 낱말 × 앱 언어마다 한 번 만들어 고정(모두가 오래 봄) — Sonnet.
   // Haiku로 먼저 해 보니 en means를 mean(의미하다)의 뜻으로, ja 上がる에 "肩の荷が上がった" 같은 틀린 예문을 냄.
   wordSenses: SONNET,
+  // 오픽 진단(2026-12-29): 답마다 한 번은 Haiku, 등급 범위를 정하는 진단마다 한 번은 Sonnet.
+  opicAnswer: HAIKU,
+  opicReport: SONNET,
   learnerRead: HAIKU,
   ask: HAIKU,
   roleplayReview: SONNET,

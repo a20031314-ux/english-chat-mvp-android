@@ -1,0 +1,134 @@
+import { NextRequest } from "next/server";
+import {
+  againPrompt,
+  answerPrompt,
+  countWords,
+  isAnswered,
+  parseAgain,
+  parseAnswer,
+  parseReport,
+  questionTask,
+  reportPrompt,
+} from "@/lib/exam/opic/analysis";
+import type { Kind } from "@/lib/exam/opic/diagnosis";
+import { coerceLanguageCode, interfaceLanguagePromptLabel } from "@/lib/learningLanguages";
+import { corsPreflightResponse, jsonWithCors } from "@/lib/server/cors";
+import { completeChat } from "@/lib/server/llm";
+import { meterRequest, recordTokens } from "@/lib/server/meterRequest";
+import { getOpenAIClient } from "@/lib/server/openai";
+import { opicAllowed } from "@/lib/server/opicLimit";
+
+export const runtime = "nodejs";
+export const maxDuration = 120;
+
+/**
+ * 오픽 답안 분석(lib/exam/opic/analysis.ts) — part: answer(답 하나) · report(답 다섯) · again(같은 질문에 다시 말한 답).
+ * 받은 답은 이 호출에만 쓰고 서버에 남기지 않는다.
+ */
+const KINDS: readonly Kind[] = ["describe", "past", "compare", "solve", "surprise"];
+const MAX_ANSWER = 5000;
+
+type Item = { kind: Kind; question: string; answer: string; unsure: string[]; seconds: number; pauses: number | null; words: number };
+
+function readItem(raw: unknown): Item | null {
+  const row = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;
+  const question = typeof row.question === "string" ? row.question.trim().slice(0, 700) : "";
+  if (!question || !KINDS.includes(row.kind as Kind)) return null;
+  const answer = typeof row.answer === "string" ? row.answer.replace(/\s+/g, " ").trim().slice(0, MAX_ANSWER) : "";
+  const number = (value: unknown) => (typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.round(value)) : null);
+  return {
+    kind: row.kind as Kind,
+    question,
+    answer,
+    unsure: (Array.isArray(row.unsure) ? row.unsure : []).filter((word): word is string => typeof word === "string").map((word) => word.slice(0, 40)).slice(0, 40),
+    seconds: number(row.seconds) ?? 0,
+    pauses: number(row.pauses),
+    words: countWords(answer),
+  };
+}
+
+const forModel = (item: Item) => ({
+  task: questionTask(item.kind),
+  question: item.question,
+  answer: item.answer,
+  seconds: item.seconds,
+  words: item.words,
+  ...(item.pauses === null ? {} : { long_pauses: item.pauses }),
+  ...(item.unsure.length ? { unsure: item.unsure } : {}),
+});
+
+export async function OPTIONS(request: NextRequest) {
+  return corsPreflightResponse(request);
+}
+
+export async function POST(request: NextRequest) {
+  const client = getOpenAIClient();
+  if (!client) return jsonWithCors(request, { error: "MISSING_OPENAI_KEY" }, { status: 503 });
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonWithCors(request, { error: "Invalid JSON" }, { status: 400 });
+  }
+  const items = (Array.isArray(body.items) ? body.items : []).slice(0, 5).map(readItem);
+  if (!items.length || items.some((item) => !item)) return jsonWithCors(request, { error: "BAD_ITEMS" }, { status: 400 });
+  const list = items as Item[];
+  const ui = interfaceLanguagePromptLabel(coerceLanguageCode(body.nativeLanguage));
+  const limited = () => jsonWithCors(request, { error: "OPIC_LIMIT" }, { status: 429 });
+  const failed = () => jsonWithCors(request, { error: "ANALYSIS_FAILED" }, { status: 502 });
+
+  try {
+    if (body.part === "answer") {
+      if (!(await opicAllowed(request, "opicAnswer"))) return limited();
+      await meterRequest(request, "opicAnswer");
+      const item = list[0]!;
+      const completion = await completeChat(client, "opicAnswer", {
+        messages: [
+          { role: "system", content: answerPrompt(ui) },
+          { role: "user", content: JSON.stringify(forModel(item)) },
+        ],
+        response_format: { type: "json_object" },
+        max_tokens: 2000,
+      });
+      void recordTokens("opicAnswer", completion.usage);
+      const notes = parseAnswer(completion.choices[0]?.message?.content ?? "", { text: item.answer, unsure: item.unsure });
+      return notes ? jsonWithCors(request, notes) : failed();
+    }
+    if (body.part === "report") {
+      if (!(await opicAllowed(request, "opicReport"))) return limited();
+      await meterRequest(request, "opicReport");
+      const easy = body.easy === true;
+      const completion = await completeChat(client, "opicReport", {
+        messages: [
+          { role: "system", content: reportPrompt(ui) },
+          { role: "user", content: JSON.stringify({ easy, answers: list.map((item, index) => ({ n: index + 1, ...forModel(item) })) }) },
+        ],
+        response_format: { type: "json_object" },
+        max_tokens: 3000,
+      });
+      void recordTokens("opicReport", completion.usage);
+      const report = parseReport(completion.choices[0]?.message?.content ?? "", list.map(isAnswered), easy);
+      return report ? jsonWithCors(request, report) : failed();
+    }
+    if (body.part === "again" && list.length === 2) {
+      if (!(await opicAllowed(request, "opicAgain"))) return limited();
+      await meterRequest(request, "opicAgain");
+      const [first, second] = list as [Item, Item];
+      const completion = await completeChat(client, "opicReport", {
+        messages: [
+          { role: "system", content: againPrompt(ui) },
+          { role: "user", content: JSON.stringify({ task: questionTask(first.kind), question: first.question, first: forModel(first), second: forModel(second) }) },
+        ],
+        response_format: { type: "json_object" },
+        max_tokens: 900,
+      });
+      void recordTokens("opicAgain", completion.usage);
+      const notes = parseAgain(completion.choices[0]?.message?.content ?? "");
+      return notes ? jsonWithCors(request, notes) : failed();
+    }
+    return jsonWithCors(request, { error: "BAD_PART" }, { status: 400 });
+  } catch (error) {
+    console.error("[exam/opic/analyze]", error);
+    return failed();
+  }
+}

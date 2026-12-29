@@ -115,6 +115,7 @@
     "components/studyMap/": "my",
     "components/notes/": "my",
     "components/exam/": "exam",
+    "api/exam/": "exam",
     "api/curriculum": "my",
     "api/curriculum/": "my",
     "api/notebook": "my",

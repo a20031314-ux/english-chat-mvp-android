@@ -5,7 +5,7 @@
 > **쓰는 탭**은 코드에서 자동(`node scripts/scope.mjs <기능 id>`로 파일까지) — 둘 이상인 기능을 고치면 끝내기 훅이 그 탭들에 확인 요청을 만들게 한다(`hub/chat/ASKS.md`).
 > 기능을 빼면 줄을 지우고 코드·문구 14개 언어·사용법·문서를 같은 커밋에서 지운다. 옛 앱이 쓰는 서버만 "옛 앱 전용"으로 남기고 지울 조건을 적는다.
 
-## 지금 앱 (49)
+## 지금 앱 (50)
 
 ### 앱 틀 — 상단바·하단 탭·업데이트·새로워진 점·사용법
 
@@ -81,7 +81,8 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 시험 `examTitle` | 영어를 배울 때만 — 오픽·토익·토플 한 칸씩. 화면이 있는 시험만 열리고 나머지는 준비 중(지금은 셋 다) | 1 메인 | `components/exam/ExamTab.tsx` · `lib/exams.ts` |  |
+| 시험 `examTitle` | 영어를 배울 때만 — 오픽·토익·토플 한 칸씩. 화면이 있는 시험만 열리고 나머지는 준비 중(지금 열린 것: 오픽) | 1 메인 | `components/exam/ExamTab.tsx` · `lib/exams.ts` |  |
+| 오픽 짧은 진단 `opicQuick` (화면: 짧은 진단) | 말하기 수준 1~6 → 기기 점검 → 실제 시험 모양 5문항(질문은 듣기만, 다시 듣기 한 번, 5초 안에) → 예상 등급 범위 · 문항마다 답한 정도·빠뜨린 것·교정·내 답안 다듬기 · 어디서 막혔나 · 다시 말하기 비교. 기록 20개·녹음 최근 3회는 이 폰 | 1 메인 | `components/exam/opic/OpicExam.tsx` · `lib/exam/opic/diagnosis.ts` · `lib/exam/opic/analysis.ts` · `lib/exam/opic/store.ts` |  |
 
 ### 홈·기록 탭 — 계정 카드·퀴즈·오늘의 학습·배운 것·단어 사전·첫 측정·소재 수업
 
@@ -158,7 +159,7 @@
 | 통화 화면 `call-screen` | 얼굴 칸·자막·🙉·버튼 줄·끝내기 — AI 통화와 사람 통화(1:1·Room)가 같은 화면인지 | 통화 `components/roleplay/CallParts.tsx` / 1:1 메시지 `components/rooms/RoomCall.tsx` / Room `components/rooms/VideoStage.tsx`·`components/rooms/RoomView.tsx` / 공용 `components/speech/CallKit.tsx` |  |
 | 사전 열기 `dict-open` | 낱말·표현을 누르면 사전 시트·소재 수업 — 사전 주석·사전에서 찾기·단어 사전가 같은 시트·같은 순서인지 | 사전 주석 `components/studyMap/DictNotes.tsx`·`lib/curriculum/dictNotes.ts` / 사전에서 찾기 `components/FindInMy.tsx` / 단어 사전 `components/studyMap/LanguageBank.tsx` / 공용 `components/studyMap/Dictionary.tsx` |  |
 
-## 부품 (50) — 기능 줄에 딸린 화면 코드
+## 부품 (54) — 기능 줄에 딸린 화면 코드
 
 > 화면 코드는 모두 기능 줄 code나 여기에 있다(`--check`). 기능을 지우면 그 부품도 같이 지운다.
 
@@ -174,6 +175,7 @@
 - 친구 초대 — `invite/InviteWelcome.tsx`
 - 소재 수업 — `studyMap/FixedExplain.tsx`
 - 배운 것 — `studyMap/Growth.tsx`
+- 오픽 짧은 진단 — `exam/opic/ExamParts.tsx` · `exam/opic/QuestionScreen.tsx` · `exam/opic/Setup.tsx` · `exam/opic/Result.tsx`
 - 사람 — `SuspendedNotice.tsx` · `rooms/MateAsk.tsx`
 - 퀴즈 — `studyMap/QuizPlayer.tsx`
 - Room — `rooms/RoomParts.tsx` · `rooms/VideoStage.tsx`

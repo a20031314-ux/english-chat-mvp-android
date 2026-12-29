@@ -41,3 +41,4 @@ jobs:
           npm run test:call
           npm run test:curriculum
           npm run test:subtitle
+          npm run test:exam

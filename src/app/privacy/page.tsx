@@ -41,6 +41,7 @@ const en: Section[] = [
     body: [
       "• Chat messages and photos you send in the chat tab, so the app can reply, correct your sentences and explain them.",
       "• Practice calls. When you start a call and allow microphone access, the app records each of your turns as a short audio clip on your device and sends it to our server, which has it transcribed into text. The transcript, together with the recent conversation, is used to write the character's reply, which is then turned into speech. We do not store the audio clips: each one is discarded once it has been transcribed. The microphone is used only while a call is open.",
+      "• Speaking test practice (OPIc). When you start a test and allow microphone access, the app records each answer on your device and sends it to our server, which has it transcribed into text by an AI provider. The text of your answers and the questions are then sent to an AI provider to estimate a level range and write corrections. We do not store the recordings or the text of your answers on our servers. Your results and your most recent recordings are kept only on your device, and you can delete each result.",
       "• Video learning. Links or video IDs you open, and the video's captions or audio, so the app can prepare subtitles, translations and explanations. Video audio may be transcribed on your device or by our AI provider.",
       "• Searches you make when looking for videos or channels, which are sent to search providers to return results.",
       "• Sentences or words you ask to have analysed, translated or looked up, and questions you type about them.",
@@ -73,7 +74,7 @@ const en: Section[] = [
   {
     title: "Information Stored on Your Device",
     body: [
-      "Some information is kept only on your device and is not sent to us for storage: your chat history, saved call conversations (up to 20), saved videos and study sessions, your vocabulary, and your language and app settings.",
+      "Some information is kept only on your device and is not sent to us for storage: your chat history, saved call conversations (up to 20), speaking test results (up to 20, with recordings of the latest 3), saved videos and study sessions, your vocabulary, and your language and app settings.",
       "You can remove it by deleting conversations in the app, clearing the app's data, or uninstalling the app.",
     ],
   },
@@ -94,7 +95,7 @@ const en: Section[] = [
       "We use the following providers to run languagebank. They process information only to provide their service to us:",
       "• OpenAI (United States) — generating replies, corrections and explanations; transcribing speech; generating speech; translation.",
       "• Anthropic (United States) — generating replies, corrections, explanations, translations and learning materials from the text you send.",
-      "• ElevenLabs (United States) — transcribing speech: your recorded turns in calls, voice-room captions, and the audio of videos without captions.",
+      "• ElevenLabs (United States) — transcribing speech: your recorded turns in calls, your recorded test answers, voice-room captions, and the audio of videos without captions.",
       "• Cloudflare (United States) — relaying voice and video calls between members when a direct connection is not possible. The call passes through encrypted and is not stored.",
       "• Mistral AI (France) — generating speech: the text to be read aloud (the tutor's lines and any sentence you tap to hear).",
       "• Vercel (United States) — hosting the app's web pages and server, including server logs.",
@@ -121,7 +122,7 @@ const en: Section[] = [
   {
     title: "How Long We Keep Information",
     body: [
-      "• Audio from practice calls: not stored; discarded after transcription.",
+      "• Audio from practice calls and speaking test answers: not stored on our servers; discarded after transcription.",
       "• Chat messages, photos and other content sent for processing: not stored after the reply is produced, except as described in “Conversation Content We Keep”.",
       "• Text of conversations described in “Conversation Content We Keep”: up to 12 months.",
       "• Study maps (goal, map and progress): while you use them, and deleted about 13 months after the map was last opened or changed. A new goal replaces the map; the one it replaced is kept once so it can be restored.",
@@ -186,6 +187,7 @@ const ko: Section[] = [
     body: [
       "• 채팅 탭에서 보내는 메시지와 사진: 답변, 문장 교정, 설명을 제공하기 위해 처리합니다.",
       "• 말하기 통화: 통화를 시작하고 마이크 권한을 허용하면, 앱이 이용자의 발화를 턴마다 짧은 음성으로 기기에서 녹음해 서버로 보내고, 서버가 이를 글자로 변환합니다. 변환된 글자와 최근 대화는 캐릭터의 답변을 만드는 데 쓰이고, 답변은 음성으로 합성됩니다. 녹음된 음성은 저장하지 않으며 글자 변환 후 즉시 폐기합니다. 마이크는 통화가 열려 있는 동안에만 사용됩니다.",
+      "• 말하기 시험 연습(오픽): 시험을 시작하고 마이크 권한을 허용하면, 앱이 문항마다 답변을 기기에서 녹음해 서버로 보내고, 서버가 AI 제공자를 통해 글자로 변환합니다. 변환된 답변 글과 질문은 예상 등급 범위와 교정을 만들기 위해 AI 제공자에게 전송합니다. 녹음과 답변 글은 서버에 저장하지 않습니다. 결과와 최근 녹음은 이용자의 기기에만 저장되며, 결과마다 지울 수 있습니다.",
       "• 영상 학습: 이용자가 연 영상 링크나 영상 ID, 영상의 자막 또는 음성. 자막·번역·설명을 만들기 위해 처리하며, 영상 음성은 기기에서 또는 AI 제공자를 통해 글자로 변환될 수 있습니다.",
       "• 영상이나 채널을 찾을 때 입력한 검색어: 결과를 받기 위해 검색 제공자에게 전송됩니다.",
       "• 분석·번역·뜻 찾기를 요청한 문장이나 단어, 그리고 그에 대해 입력한 질문.",
@@ -218,7 +220,7 @@ const ko: Section[] = [
   {
     title: "기기에만 저장되는 정보",
     body: [
-      "채팅 기록, 저장된 통화 대화(최대 20개), 저장한 영상과 학습 기록, 단어장, 언어·앱 설정은 이용자의 기기에만 저장되며 서버에 보관하지 않습니다.",
+      "채팅 기록, 저장된 통화 대화(최대 20개), 말하기 시험 결과(최대 20개, 녹음은 최근 3회), 저장한 영상과 학습 기록, 단어장, 언어·앱 설정은 이용자의 기기에만 저장되며 서버에 보관하지 않습니다.",
       "앱에서 대화를 삭제하거나, 앱 데이터를 지우거나, 앱을 삭제하면 지워집니다.",
     ],
   },
@@ -239,7 +241,7 @@ const ko: Section[] = [
       "서비스 운영을 위해 아래 업체에 정보 처리를 맡기며, 이 과정에서 정보가 국외로 이전됩니다. 이전은 이용자가 해당 기능을 사용할 때 네트워크를 통해 이루어집니다.",
       "• OpenAI (미국): 채팅·통화·영상 내용, 통화 음성(글자 변환용), 분석 요청 문장 / 답변·교정·설명 생성, 음성 인식, 음성 합성, 번역 / 처리 후 OpenAI 정책에 따라 남용 감시를 위해 제한된 기간 보관",
       "• Anthropic (미국): 채팅·통화·영상 내용, 분석 요청 문장 / 답변·교정·설명·번역·학습 자료 생성 / Anthropic 정책에 따라 남용 감시를 위해 제한된 기간 보관",
-      "• ElevenLabs (미국): 통화의 녹음된 발화, 말하는 방 음성, 자막 없는 영상의 소리 / 음성 인식(글자 변환) / 각 서비스 정책에 따름",
+      "• ElevenLabs (미국): 통화의 녹음된 발화, 말하기 시험의 녹음된 답변, 말하는 방 음성, 자막 없는 영상의 소리 / 음성 인식(글자 변환) / 각 서비스 정책에 따름",
       "• Cloudflare (미국): 회원 사이 음성·영상 통화 / 직접 연결이 안 될 때 통화 중계(암호화된 채 지나가며 보관하지 않음) / 보관하지 않음",
       "• Mistral AI (프랑스): 소리로 읽을 글(튜터의 말, 듣기를 누른 문장) / 음성 합성 / 각 서비스 정책에 따름",
       "• Vercel (미국): 요청 내용과 서버 로그 / 앱 웹페이지와 서버 호스팅 / 호스팅 제공자가 정한 기간",
@@ -267,7 +269,7 @@ const ko: Section[] = [
   {
     title: "보관 기간",
     body: [
-      "• 통화 녹음 음성: 저장하지 않으며 글자 변환 후 폐기",
+      "• 통화와 말하기 시험의 녹음 음성: 서버에 저장하지 않으며 글자 변환 후 폐기",
       "• 처리를 위해 보낸 채팅 메시지·사진 등: 답변을 만든 뒤 보관하지 않음(단, “보관하는 대화 내용”에 해당하는 기록은 제외)",
       "• “보관하는 대화 내용”의 발화 내용(글자): 최대 12개월",
       "• 학습 지도(목표, 지도, 진행 상황): 이용하는 동안 보관하며, 마지막으로 열거나 바꾼 때로부터 약 13개월 뒤 삭제. 새 목표를 만들면 지도가 바뀌고, 바뀌기 전 지도는 되돌릴 수 있도록 한 개만 보관",

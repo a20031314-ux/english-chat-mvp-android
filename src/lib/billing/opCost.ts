@@ -161,6 +161,13 @@ export const OP_COST: Record<string, OpCost> = {
   expressionUnits: llm("analysis"),
   vocabSearch: llm("vocab"),
   contentDiscovery: llm("video"),
+  // 오픽 답 하나 — 한 문항에 평균 75초쯤 말한다고 봄(40분 15문항의 절반 남짓).
+  opicListen: { kind: "transcribe", seconds: 75, stt: "turn", basis: "assumed" },
+  // 지시 약 750 + 질문·답 약 250토큰, 교정 여섯 + 다듬은 답 + 말할 거리 약 700토큰(앱 언어).
+  opicAnswer: estimated("opicAnswer", { input: 1000, output: 700 }),
+  // 지시 약 1,150 + 답 다섯 약 1,100토큰, 문항별 판단 다섯 + 등급 약 1,100토큰(앱 언어).
+  opicReport: estimated("opicReport", { input: 2300, output: 1100 }),
+  opicAgain: estimated("opicReport", { input: 900, output: 250 }),
 };
 
 export function callsPerRequest(op: string): number {

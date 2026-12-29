@@ -33,7 +33,8 @@
     { "id": "room-game", "area": "room", "name": "방 게임", "copy": null, "does": "숨김(`lib/community.ts`) — 🎭 방장이 라이어 게임·마피아", "code": ["src/components/rooms/RoomGame.tsx"], "status": "live" },
 
     { "id": "video", "area": "video", "name": "영상 학습", "copy": "homeTabVideo", "does": "[영상 | 읽기(준비 중)] · 이달의 영상·링크 넣기·학습 언어 자막·문장 바 → 문장분석", "code": ["src/components/videoLearning/VideoLearningTab.tsx"], "status": "live" },
-    { "id": "exams", "area": "exam", "name": "시험", "copy": "examTitle", "does": "영어를 배울 때만 — 오픽·토익·토플 한 칸씩. 화면이 있는 시험만 열리고 나머지는 준비 중(지금은 셋 다)", "code": ["src/components/exam/ExamTab.tsx", "src/lib/exams.ts"], "status": "live" },
+    { "id": "exams", "area": "exam", "name": "시험", "copy": "examTitle", "does": "영어를 배울 때만 — 오픽·토익·토플 한 칸씩. 화면이 있는 시험만 열리고 나머지는 준비 중(지금 열린 것: 오픽)", "code": ["src/components/exam/ExamTab.tsx", "src/lib/exams.ts"], "status": "live" },
+    { "id": "opic-diagnosis", "area": "exam", "name": "오픽 짧은 진단", "copy": "opicQuick", "does": "말하기 수준 1~6 → 기기 점검 → 실제 시험 모양 5문항(질문은 듣기만, 다시 듣기 한 번, 5초 안에) → 예상 등급 범위 · 문항마다 답한 정도·빠뜨린 것·교정·내 답안 다듬기 · 어디서 막혔나 · 다시 말하기 비교. 기록 20개·녹음 최근 3회는 이 폰", "code": ["src/components/exam/opic/OpicExam.tsx", "src/lib/exam/opic/diagnosis.ts", "src/lib/exam/opic/analysis.ts", "src/lib/exam/opic/store.ts"], "status": "live" },
 
     { "id": "first-check", "area": "my", "name": "첫 측정", "copy": null, "does": "학습 언어로 처음 홈·기록을 열면 — 글자(글자가 다른 언어) → 단계 문단 한 장씩 [어려워요 · 딱 맞아요 · 쉬워요] → 시작 단계(건너뛰기 = 1단계)", "code": ["src/components/studyMap/FirstCheck.tsx", "src/lib/curriculum/firstCheck.ts"], "status": "live", "replaces": ["단계 고르기(대화 예시)", "단계 오르내리기 시험(PlacementPlayer)", "초급·중급·고급 체크", "낱말 예/아니오·뜻 고르기·표현·문법 오르기"] },
     { "id": "tutor-demo", "area": "my", "name": "AI 튜터 체험하기", "copy": "tutorDemoPlay", "does": "영어 첫 측정 위 — 예시 발화와 AI 튜터 교정을 미리 녹음한 음성으로 재생", "code": ["src/components/studyMap/StudyMapTab.tsx"], "status": "live" },
@@ -100,6 +101,10 @@
     "src/components/studyMap/bankTone.tsx": "공용: 퀴즈·기록 칸 색",
     "src/components/studyMap/LineParts.tsx": "공용: 한 줄 말하기 조각(수업·퀴즈)",
     "src/components/FeatureMap.tsx": "guide",
+    "src/components/exam/opic/ExamParts.tsx": "opic-diagnosis",
+    "src/components/exam/opic/QuestionScreen.tsx": "opic-diagnosis",
+    "src/components/exam/opic/Setup.tsx": "opic-diagnosis",
+    "src/components/exam/opic/Result.tsx": "opic-diagnosis",
     "src/components/ChatHistoryPanel.tsx": "ai-chat",
     "src/components/ExpressionPeek.tsx": "ai-chat",
     "src/components/ReportContentDialog.tsx": "ai-chat",

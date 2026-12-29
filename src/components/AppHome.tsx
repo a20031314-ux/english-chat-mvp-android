@@ -410,7 +410,7 @@ function AppHomeInner({
                 <StudyMapTab key={`log-${targetLanguage}`} view="log" ui={ui} locale={locale} targetLanguage={targetLanguage} />
               ) : null}
 
-              {shownTab === "exam" ? <ExamTab ui={ui} /> : null}
+              {shownTab === "exam" ? <ExamTab ui={ui} locale={locale} /> : null}
 
               {shownTab === "talk" && !socialLayout ? (
                 <SoloTalkTab

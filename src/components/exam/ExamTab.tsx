@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { TabTitle } from "@/components/TabIcons";
+import { OpicExam } from "@/components/exam/opic/OpicExam";
 import type { UICopy } from "@/lib/copy";
 import { EXAMS, type ExamId } from "@/lib/exams";
 
@@ -11,9 +12,11 @@ import { EXAMS, type ExamId } from "@/lib/exams";
  */
 
 /** 시험 → 화면. 시험을 열 때 여기 한 줄을 더하고 exams.ts의 ready를 켠다. */
-const SCREENS: Partial<Record<ExamId, (props: { onClose: () => void }) => ReactNode>> = {};
+const SCREENS: Partial<Record<ExamId, (props: { ui: UICopy; locale: string; onClose: () => void }) => ReactNode>> = {
+  opic: OpicExam,
+};
 
-export function ExamTab({ ui }: { ui: UICopy }) {
+export function ExamTab({ ui, locale }: { ui: UICopy; locale: string }) {
   const [open, setOpen] = useState<ExamId | null>(null);
   const Screen = open ? SCREENS[open] : undefined;
   return (
@@ -45,7 +48,7 @@ export function ExamTab({ ui }: { ui: UICopy }) {
           })}
         </div>
       </div>
-      {Screen ? <Screen onClose={() => setOpen(null)} /> : null}
+      {Screen ? <Screen ui={ui} locale={locale} onClose={() => setOpen(null)} /> : null}
     </div>
   );
 }

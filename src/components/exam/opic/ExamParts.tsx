@@ -1,0 +1,51 @@
+"use client";
+
+import type { ReactNode } from "react";
+
+/** 시험 화면 공용 틀 — 밝은 바탕의 머리·몸·바닥(점검·난이도·문항·끝). 색은 globals.css의 exam 토큰만. */
+
+export function ExamFrame({ title, right, progress, footer, children }: { title: string; right?: ReactNode; /** 0~1 — 문항 화면만. */ progress?: number; footer: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col bg-exam text-exam-ink">
+      <header className="flex min-h-13 shrink-0 items-center justify-between gap-3 border-b border-exam-line bg-exam-paper px-4 pt-[env(safe-area-inset-top)]">
+        <h1 className="text-chat font-bold">{title}</h1>
+        {right}
+      </header>
+      {progress === undefined ? null : (
+        <div aria-hidden className="h-1 shrink-0 bg-exam-line">
+          <div className="h-1 bg-exam-navy" style={{ width: `${Math.round(progress * 100)}%` }} />
+        </div>
+      )}
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-5">{children}</div>
+      </div>
+      <footer className="shrink-0 border-t border-exam-line bg-exam-paper px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+        <div className="mx-auto flex w-full max-w-xl items-center justify-end gap-3">{footer}</div>
+      </footer>
+    </div>
+  );
+}
+
+export function NextButton({ label = "Next", disabled = false, onClick }: { label?: string; disabled?: boolean; onClick: () => void }) {
+  return (
+    <button type="button" data-exam-next disabled={disabled} onClick={onClick} className="min-h-12 min-w-28 rounded-lg bg-exam-next px-5 text-chat font-semibold text-exam-paper disabled:opacity-45">
+      {label}
+    </button>
+  );
+}
+
+export function PlainButton({ children, disabled = false, onClick, className = "" }: { children: ReactNode; disabled?: boolean; onClick: () => void; className?: string }) {
+  return (
+    <button type="button" disabled={disabled} onClick={onClick} className={`flex min-h-12 items-center justify-center gap-2 rounded-lg border border-exam-edge bg-exam-paper px-4 text-body font-semibold text-exam-ink disabled:opacity-45 ${className}`}>
+      {children}
+    </button>
+  );
+}
+
+export function CloseButton({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <button type="button" aria-label={label} title={label} onClick={onClick} className="-me-2 flex size-11 items-center justify-center text-title">
+      <span aria-hidden>✕</span>
+    </button>
+  );
+}
