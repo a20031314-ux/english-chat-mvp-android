@@ -42,6 +42,7 @@ export function InlineQuiz({
   dictDoor = false,
   adKey,
   renderEnd,
+  head,
 }: {
   ui: UICopy;
   locale: string;
@@ -63,6 +64,8 @@ export function InlineQuiz({
   adKey?: string;
   /** 있으면 TODAY_GOAL 문제마다 끝 화면. */
   renderEnd?: (end: QuizRoundEnd) => React.ReactNode;
+  /** 문제 위 줄(난이도·오늘 수) — 끝 화면에서는 뺀다. */
+  head?: React.ReactNode;
 }) {
   const [batch, setBatch] = useState<QuizBatch | null>(null);
   const [index, setIndex] = useState(0);
@@ -110,7 +113,7 @@ export function InlineQuiz({
   useEffect(() => () => stopTts(), []);
 
   const question = batch?.questions[index];
-  if (!batch || !question) return <>{empty}</>;
+  if (!batch || !question) return <>{head}{empty}</>;
   const advance = () => {
     setAnswered(null);
     if (index + 1 < batch.questions.length) {
@@ -142,6 +145,8 @@ export function InlineQuiz({
     else advance();
   };
   return (
+    <>
+    {head}
     <div data-inline-quiz className="mt-1">
       <QuestionView
         key={`${serial}-${index}`}
@@ -171,5 +176,6 @@ export function InlineQuiz({
       {/* 퀴즈 문제 아래 빈 공간에 네이티브 하나 — 입력칸·버튼과 한 줄 넘게 띄우고, 키보드가 올라오면 숨김, 문제가 바뀔 때 60초 넘었으면 새 광고. */}
       {adKey ? <NativeAdSlot feedId="quiz-inline" slotKey={`${adKey}-${adRound}`} spaced /> : null}
     </div>
+    </>
   );
 }
