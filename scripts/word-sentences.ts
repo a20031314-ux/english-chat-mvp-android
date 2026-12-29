@@ -104,6 +104,8 @@ function accept(language: string, stage: number, word: BankWord, raw: Row, taken
   if (!/\p{Script=Hangul}/u.test(ko)) return "한국어";
   if (!/[A-Za-z]/.test(en) || /\p{Script=Hangul}/u.test(en)) return "영어";
   if (language !== "ko" && ko.includes(text)) return "한국어가 문장을 베낌";
+  // "나는 네가 더 쉬길 advise해"처럼 뜻에 답이 새는 줄. TV·DNA처럼 한국어에서도 대문자로 쓰는 약자는 둔다.
+  if (language !== "ko" && ko.replace(/[A-Z]{2,}/g, "").toLocaleLowerCase().includes(blank.toLocaleLowerCase())) return "한국어 뜻에 학습 언어가 남음";
   if (/\b(the word|this word|means that|phrase)\b/i.test(text)) return "설명문";
   const key = norm(text);
   if (taken.has(key)) return "중복";
