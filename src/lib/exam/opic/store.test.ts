@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { KEEP_ATTEMPTS, KEEP_AUDIO, trimmed, type Attempt } from "./store.ts";
+import { KEEP, trimmed, type Attempt } from "./store.ts";
 
 const attempt = (n: number, heard = true): Attempt => ({
   id: `a${n}`,
@@ -15,16 +15,16 @@ const attempt = (n: number, heard = true): Attempt => ({
   }],
 });
 
-test("녹음은 최근 셋만, 진단은 스무 번까지", () => {
-  const list = Array.from({ length: KEEP_ATTEMPTS + 2 }, (_, n) => attempt(n));
-  const { put, remove } = trimmed(list);
-  assert.equal(put.length, KEEP_ATTEMPTS - KEEP_AUDIO);
-  assert.equal(put[0]!.id, `a${KEEP_AUDIO}`);
+test("모의고사와 연습은 따로 세어 남긴다", () => {
+  const mocks = Array.from({ length: KEEP.mock.all + 1 }, (_, n) => ({ ...attempt(1000 + n), mock: { survey: [], relevel: 0 as const } }));
+  const drills = Array.from({ length: KEEP.drill.all + 2 }, (_, n) => attempt(n));
+  const { put, remove } = trimmed([...drills, ...mocks]);
+  assert.equal(put.length, KEEP.mock.all - KEEP.mock.audio + KEEP.drill.all - KEEP.drill.audio);
   assert.ok(put.every((one) => one.answers[0]!.recording === null && one.answers[0]!.heard));
-  assert.deepEqual(remove, [`a${KEEP_ATTEMPTS}`, `a${KEEP_ATTEMPTS + 1}`]);
+  assert.deepEqual(remove, [`a${1000 + KEEP.mock.all}`, `a${KEEP.drill.all}`, `a${KEEP.drill.all + 1}`]);
 });
 
 test("아직 받아쓰지 못한 녹음은 오래돼도 남긴다", () => {
-  const list = Array.from({ length: 5 }, (_, n) => attempt(n, n !== 4));
-  assert.deepEqual(trimmed(list).put.map((one) => one.id), ["a3"]);
+  const list = Array.from({ length: 7 }, (_, n) => attempt(n, n !== 6));
+  assert.deepEqual(trimmed(list).put.map((one) => one.id), ["a5"]);
 });

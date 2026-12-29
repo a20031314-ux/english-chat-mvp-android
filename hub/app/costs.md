@@ -79,6 +79,7 @@
 | spotMake | 14.6원 | 1 | claude-sonnet-5-5 700/900 토큰 (기능 spotJudge) | 가정 |
 | wordCards | 13.3원 | 2 | claude-haiku-5-5 2500/9000 토큰 (기능 translate) | 가정 |
 | scriptRecheck | 9.8원 | 1 | claude-sonnet-5-5 2000/300 토큰 (기능 scriptRecheck) | 가정 |
+| opicOne | 9.1원 | 1 | claude-sonnet-5-5 1500/350 토큰 (기능 opicReport) | 가정 |
 | wordSenses | 7.6원 | 1 | claude-sonnet-5-5 450/450 토큰 (기능 wordSenses) | 가정 |
 | opicListen | 6.3원 | 1 | 받아쓰기 75초 scribe_v2 | 가정 |
 | opicAgain | 6원 | 1 | claude-sonnet-5-5 900/250 토큰 (기능 opicReport) | 가정 |
@@ -137,6 +138,7 @@
 | mediaUpload | 0.1원 | 1 | 한 번 고정값 | 가정 |
 | roomGameJudge | 0원 | 1 | claude-haiku-5-5 220/20 토큰 (기능 roomGame) | 가정 |
 | quizTypedCheck | 0원 | 1 | claude-haiku-5-5 250/10 토큰 (기능 scriptJudge) | 가정 |
+| boardCheck | 0원 | 1 | 한 번 고정값 | 가정 |
 | randomFrame | 0원 | 1 | 한 번 고정값 | 가정 |
 | roleplayBankLine | 0원 | 0 | 돈 안 듦(비율용 기록) | — |
 | roleplayInventedLine | 0원 | 0 | 돈 안 듦(비율용 기록) | — |
@@ -199,7 +201,7 @@ Vercel에 `MODEL_ROUTES`·`OPENAI_*_MODEL` 값을 넣었다면 운영은 그 모
 
 ## 기록 확인
 
-모델을 쓰는 서버 경로 44개 중 43개가 사용량을 기록합니다 (`scripts/cost-coverage.mjs`).
+모델을 쓰는 서버 경로 45개 중 44개가 사용량을 기록합니다 (`scripts/cost-coverage.mjs`).
 - 일부러 뺌: `src/app/api/curriculum/fixed-lesson/route.ts` — 고정 수업 읽기 전용 — 모델 호출 없음
 
 ## 가정 (믿기 어려운 숫자부터 확인)
@@ -207,7 +209,7 @@ Vercel에 `MODEL_ROUTES`·`OPENAI_*_MODEL` 값을 넣었다면 운영은 그 모
 - 모델 단가: https://developers.openai.com/api/docs/pricing (2026-09-04 확인). 1달러 1400원(2026-09-04).
 - 음성 합성 분당 $0.0131 — 통화 비용의 대부분, `cost.ts`에서 가장 약한 숫자.
 - 잰 적 없는 모델 호출 한 번 = 2000/300 토큰. 실측 보고서는 서버가 잰 토큰(`usage:tok:*`)이 20번 넘게 쌓인 기능부터 그 값을 씁니다.
-- 가정으로 값을 매기는 기능 65개: chat, chatReread, chatReply, howToSay, howToSayCard, mediaUpload, iconUpload, randomFrame, chatStart, learnerAsk, expressionInsight, chatVerify, expressionAsk, expressionAskRetry, expressionAskQuick, stageCopy, wordCards, recallPrompts, frameLesson, fixedLesson, wordSenses, preparedCopy, qbankGrow, qbankSeed, qbankJudge, spotMake, qbankOffer, wordAdd, stageReadings, learnerObserve, notebookFix, notebookPhrases, notebookLocate, weakRead, weakMission, vocabGloss, learningSpans, translate, tts, videoPrepare, roleplayListen, roomListen, roomFix, roomFixListen, roomGameWord, roomGameJudge, roomGameStory, roleplayCorrect, roleplayContext, callReplay, roleplayReview, roleplayHint, roleplayPractice, scriptJudge, scriptRecheck, quizTypedCheck, quizOptionNotes, quizBlankNote, expressionUnits, vocabSearch, contentDiscovery, opicListen, opicAnswer, opicReport, opicAgain.
+- 가정으로 값을 매기는 기능 67개: chat, chatReread, chatReply, howToSay, howToSayCard, mediaUpload, boardCheck, iconUpload, randomFrame, chatStart, learnerAsk, expressionInsight, chatVerify, expressionAsk, expressionAskRetry, expressionAskQuick, stageCopy, wordCards, recallPrompts, frameLesson, fixedLesson, wordSenses, preparedCopy, qbankGrow, qbankSeed, qbankJudge, spotMake, qbankOffer, wordAdd, stageReadings, learnerObserve, notebookFix, notebookPhrases, notebookLocate, weakRead, weakMission, vocabGloss, learningSpans, translate, tts, videoPrepare, roleplayListen, roomListen, roomFix, roomFixListen, roomGameWord, roomGameJudge, roomGameStory, roleplayCorrect, roleplayContext, callReplay, roleplayReview, roleplayHint, roleplayPractice, scriptJudge, scriptRecheck, quizTypedCheck, quizOptionNotes, quizBlankNote, expressionUnits, vocabSearch, contentDiscovery, opicListen, opicAnswer, opicReport, opicOne, opicAgain.
 
 ## 새 기능을 넣을 때
 

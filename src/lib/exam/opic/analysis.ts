@@ -1,5 +1,5 @@
 import { EXPLAIN_TONE } from "../../explainTone.ts";
-import type { Kind } from "./diagnosis.ts";
+import type { Kind } from "./question.ts";
 
 /**
  * 오픽 답안 분석 — 모델 지시와 답 확인(순수 모듈, 서버 `api/exam/opic/analyze`와 테스트가 씀).
@@ -70,9 +70,8 @@ export function isAnswered(heard: Pick<Heard, "words"> | null | undefined): bool
 const TASK: Record<Kind, string> = {
   describe: "describe something in detail",
   past: "tell a story about a past event, in the past tense, with a beginning and an end",
-  compare: "compare two times or two things (or, for easy questions, explain a routine)",
+  compare: "compare two times or two things",
   solve: "act out a phone call: explain the problem and offer ways to solve it",
-  surprise: "speak about a topic they did not prepare",
   intro: "introduce themselves (warm-up: fill in its entry, but leave it out of low, high, why and next)",
   routine: "explain a routine or how things are usually done, in order",
   ask: "ask the other person three or four clear questions that fit the situation",
@@ -210,7 +209,7 @@ const REACHED: readonly Reached[] = ["full", "part", "off", "none"];
 /** 쉬운 질문(난이도 1~2)으로는 이 위를 볼 수 없다 — 문단으로 말할 자리가 없는 질문이라. */
 const EASY_TOP: Grade = "IM2";
 
-/** 범위는 세 등급까지. 답이 없는 문항은 모델이 뭐라 하든 none. easy = 쉬운 질문으로 본 진단. */
+/** 범위는 세 등급까지. 답이 없는 문항은 모델이 뭐라 하든 none. easy = 쉬운 질문으로 본 시험. */
 export function parseReport(raw: string, answered: readonly boolean[], easy = false): Report | null {
   const body = json(raw);
   if (!body) return null;

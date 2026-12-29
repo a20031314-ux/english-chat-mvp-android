@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { apiUrl } from "@/lib/apiBase";
 import { appVersion } from "@/lib/appVersion";
 import { entitlementHeaders } from "@/lib/billing/billingService";
@@ -17,10 +17,11 @@ import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
 import { BodyLayer } from "@/components/FullScreenLayer";
 
 /**
- * 의견 보내기: from any screen, a note and a picture of the screen they were
- * looking at, in two taps. The picture is taken before the sheet opens, so it
- * shows what bothered them rather than the sheet; they can leave it out, or
- * pick another one from their photos.
+ * 제보하기(공지·제보 게시판 NoticeBoard에서 염): a note and a picture of the
+ * screen they were looking at. The picture is taken without the board and this
+ * sheet in it (data-feedback-skip), so it shows what bothered them; they can
+ * leave it out, or pick another one from their photos. The note can go on the
+ * board for everyone; the picture only ever goes to the person who runs the app.
  *
  * Read and sorted later (common, one-off, urgent) by the person who runs the
  * app — see scripts/feedback-pull.mjs.
@@ -53,7 +54,7 @@ async function shrink(source: string): Promise<string> {
   return "";
 }
 
-async function captureScreen(): Promise<string> {
+export async function captureScreen(): Promise<string> {
   try {
     const { toJpeg } = await import("html-to-image");
     const raw = await toJpeg(document.body, {
@@ -86,39 +87,40 @@ async function readPhoto(file: File): Promise<string> {
   }
 }
 
-type Status = "idle" | "sending" | "sent" | "failed" | "limit";
+type Status = "idle" | "sending" | "failed" | "limit";
 
-export function FeedbackButton({ ui, locale, tab }: { ui: UICopy; locale: string; tab: string }) {
+/** 보낸 결과: 게시판에 올라감 · 운영자에게만 감 · 게시판엔 못 올리고 운영자에게만 감. */
+export type FeedbackResult = "posted" | "sent" | "notPosted";
+
+export function FeedbackSheet({
+  ui,
+  locale,
+  tab,
+  screen,
+  signedIn,
+  onClose,
+  onSent,
+}: {
+  ui: UICopy;
+  locale: string;
+  tab: string;
+  /** 게시판을 열기 전 화면(JPEG data URL). 못 찍었으면 빈 문자열. */
+  screen: string;
+  signedIn: boolean;
+  onClose: () => void;
+  onSent: (result: FeedbackResult) => void;
+}) {
   const { targetLanguage } = useLearningLanguage();
-  const [open, setOpen] = useState(false);
-  const [capturing, setCapturing] = useState(false);
-  const [screen, setScreen] = useState("");
   const [photo, setPhoto] = useState("");
   const [attachScreen, setAttachScreen] = useState(true);
+  const [toAll, setToAll] = useState(true);
   const [note, setNote] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const fileRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (status !== "sent") return;
-    const timer = window.setTimeout(() => setStatus("idle"), 3500);
-    return () => window.clearTimeout(timer);
-  }, [status]);
-
-  const start = async () => {
-    setCapturing(true);
-    const shot = await captureScreen();
-    setScreen(shot);
-    setAttachScreen(Boolean(shot));
-    setPhoto("");
-    setNote("");
-    setStatus("idle");
-    setCapturing(false);
-    setOpen(true);
-  };
+  const onBoard = signedIn && toAll;
 
   const image = photo || (attachScreen ? screen : "");
-  const canSend = (note.trim().length > 0 || Boolean(image)) && status !== "sending";
+  const canSend = (note.trim().length > 0 || (Boolean(image) && !onBoard)) && status !== "sending";
 
   const send = async () => {
     setStatus("sending");
@@ -133,55 +135,30 @@ export function FeedbackButton({ ui, locale, tab }: { ui: UICopy; locale: string
           uiLocale: locale,
           learningLanguage: targetLanguage,
           appVersion: appVersion(),
+          public: onBoard,
           platform: appPlatform(),
         }),
       });
       if (response.status === 429) return setStatus("limit");
       if (!response.ok) return setStatus("failed");
-      setStatus("sent");
-      setOpen(false);
+      const { posted } = (await response.json().catch(() => ({}))) as { posted?: boolean };
+      onSent(posted ? "posted" : onBoard ? "notPosted" : "sent");
     } catch {
       setStatus("failed");
     }
   };
 
   return (
-    <>
-      <button
-        type="button"
-        data-feedback-skip="1"
-        onClick={() => void start()}
-        disabled={capturing}
-        aria-label={ui.feedbackOpen}
-        title={ui.feedbackOpen}
-        className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-100 hover:bg-white/10 disabled:opacity-60"
-      >
-        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <path d="M4 4.5h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-3.5 3v-3H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z" strokeLinejoin="round" />
-          <path d="M7 8.5h6M7 11h4" strokeLinecap="round" />
-        </svg>
-      </button>
-      {/* On the body: the top bar blurs what is behind it, which makes it the
-          frame for anything fixed inside it, and the sheet was cut to its height. */}
-      <BodyLayer>
-      {status === "sent" ? (
-        <div
-          role="status"
-          className="fixed inset-x-0 top-[calc(3.25rem+env(safe-area-inset-top,0px))] z-[90] mx-auto w-fit max-w-[90%] rounded-full border border-white/15 bg-[#1a1a1a] px-4 py-2 text-[12px] text-slate-100 shadow-lg"
-        >
-          {ui.feedbackThanks}
-        </div>
-      ) : null}
-      {open ? (
+    <BodyLayer>
         <div
           data-feedback-skip="1"
-          className="fixed inset-0 z-[85] flex items-end justify-center bg-black/60 p-3 sm:items-center"
-          onClick={() => status !== "sending" && setOpen(false)}
+          className="fixed inset-0 z-[86] flex items-end justify-center bg-black/60 p-3 sm:items-center"
+          onClick={() => status !== "sending" && onClose()}
         >
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={ui.feedbackTitle}
+            aria-label={ui.feedbackOpen}
             className="flex max-h-[88%] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121212] shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
@@ -189,13 +166,13 @@ export function FeedbackButton({ ui, locale, tab }: { ui: UICopy; locale: string
             <div className="flex shrink-0 items-center gap-2 border-b border-white/10 px-3 py-2">
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={onClose}
                 disabled={status === "sending"}
                 className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-200 hover:bg-white/10 disabled:opacity-60"
               >
                 {ui.feedbackCancel}
               </button>
-              <h2 className="min-w-0 flex-1 truncate text-center text-sm font-semibold text-white">{ui.feedbackTitle}</h2>
+              <h2 className="min-w-0 flex-1 truncate text-center text-sm font-semibold text-white">{ui.feedbackOpen}</h2>
               <button
                 type="button"
                 onClick={() => void send()}
@@ -206,6 +183,21 @@ export function FeedbackButton({ ui, locale, tab }: { ui: UICopy; locale: string
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+              {signedIn ? (
+                <div className="flex gap-2">
+                  {([true, false] as const).map((all) => (
+                    <button
+                      key={String(all)}
+                      type="button"
+                      aria-pressed={toAll === all}
+                      onClick={() => setToAll(all)}
+                      className={`rounded-full border px-3 py-1 text-caption ${toAll === all ? "border-platinum bg-platinum text-black" : "border-line text-slate-300 hover:bg-white/10"}`}
+                    >
+                      {all ? ui.noticeToBoard : ui.noticeToOps}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <textarea
                 value={note}
                 maxLength={FEEDBACK_NOTE_MAX}
@@ -264,12 +256,10 @@ export function FeedbackButton({ ui, locale, tab }: { ui: UICopy; locale: string
               </div>
               {status === "failed" ? <p className="mt-3 text-[12px] text-rose-300">{ui.feedbackFailed}</p> : null}
               {status === "limit" ? <p className="mt-3 text-[12px] text-amber-200">{ui.feedbackLimit}</p> : null}
-              <p className="mt-3 text-[11px] leading-relaxed text-slate-500">{ui.feedbackPrivacy}</p>
+              <p className="mt-3 text-[11px] leading-relaxed text-slate-500">{onBoard ? ui.noticePublicNote : ui.feedbackPrivacy}</p>
             </div>
           </div>
         </div>
-      ) : null}
-      </BodyLayer>
-    </>
+    </BodyLayer>
   );
 }

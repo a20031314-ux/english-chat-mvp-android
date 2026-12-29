@@ -2,7 +2,7 @@ import { apiUrl } from "@/lib/apiBase";
 import { entitlementHeaders } from "@/lib/billing/billingService";
 import { toBase64 } from "@/lib/roleplay/listen";
 import { isAnswered, type AgainNotes, type AnswerNotes, type Heard, type Report } from "./analysis";
-import type { Question } from "./diagnosis";
+import type { Question } from "./question";
 import type { Recording } from "./recorder";
 import { isWeights, relevelled, type Weights } from "./mock";
 import type { Attempt } from "./store";
@@ -22,12 +22,17 @@ async function post<T>(path: string, body: unknown, isPremium: boolean): Promise
   return (await response.json()) as T;
 }
 
+let loaded: Weights | null = null;
+
+/** 기다리지 않고 바로 쓸 비중 — 받은 것이 있으면 그것, 없으면 앱에 든 것. */
+export const weightsNow = (): Weights => loaded ?? bundled;
+
 /** 출제 비중 — 서버에 올린 것이 먼저, 못 받으면 앱에 든 것. */
 export async function loadWeights(): Promise<Weights> {
   try {
     const response = await fetch(apiUrl("/api/exam/opic/weights"), { signal: AbortSignal.timeout(6000) });
     const weights: unknown = response.ok ? await response.json() : null;
-    if (isWeights(weights)) return weights;
+    if (isWeights(weights)) return (loaded = weights);
   } catch {
     // 앱에 든 것으로.
   }

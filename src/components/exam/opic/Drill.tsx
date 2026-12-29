@@ -5,11 +5,11 @@ import { baseKindName } from "@/components/exam/opic/Result";
 import type { UICopy } from "@/lib/copy";
 import { TOPICS } from "@/lib/exam/opic/bank";
 import { DRILL_COUNTS, DRILL_KINDS, drillPool, type DrillPick } from "@/lib/exam/opic/drill";
-import type { Level } from "@/lib/exam/opic/diagnosis";
+import type { Level } from "@/lib/exam/opic/question";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 import type { Weights } from "@/lib/exam/opic/mock";
 
-/** 골라 연습의 고르는 화면 — [고른 것만 | 고른 것 빼고] · 유형 · 설문 주제 · 돌발 주제 · 문항 수. */
+/** 여럿 고르기 — [고른 것만 | 고른 것 빼고] · 유형 · 설문 주제 · 돌발 주제 · 문항 수. */
 
 function Chip({ on, mark, role = "checkbox", onClick, children }: { on: boolean; mark: string; role?: "checkbox" | "radio"; onClick: () => void; children: ReactNode }) {
   return (
@@ -41,7 +41,7 @@ export function DrillSetup({ ui, start, level, weights, onNext }: { ui: UICopy; 
   const chosen = pick.kinds.length + pick.topics.length > 0;
   return (
     <div className="flex flex-col gap-6">
-      <div role="radiogroup" aria-label={ui.opicDrill} className="flex gap-2">
+      <div role="radiogroup" aria-label={ui.examPickMany} className="flex gap-2">
         {(["only", "except"] as const).map((mode) => (
           <Chip key={mode} role="radio" mark={mode} on={pick.mode === mode} onClick={() => setPick({ ...pick, mode })}>
             {mode === "only" ? ui.opicDrillOnly : ui.opicDrillExcept}
@@ -56,7 +56,7 @@ export function DrillSetup({ ui, start, level, weights, onNext }: { ui: UICopy; 
         ))}
       </Group>
       <Group title={ui.opicDrillSurvey}>{topics("survey")}</Group>
-      <Group title={ui.opicSurprise}>{topics("surprise")}</Group>
+      <Group title={ui.opicDrillSurprise}>{topics("surprise")}</Group>
       <div className="sticky bottom-0 -mx-4 flex flex-col gap-3 border-t border-line bg-canvas px-4 py-3">
         <div role="radiogroup" aria-label={ui.opicDrillCount.replace("{n}", String(pick.count))} className="flex flex-wrap gap-2">
           {DRILL_COUNTS.map((count) => (

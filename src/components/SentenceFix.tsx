@@ -4,11 +4,14 @@ import { useState } from "react";
 import { AnalyzableEnglish } from "@/components/AnalyzableEnglish";
 import { useBillingUi } from "@/components/BillingScreen";
 import { LineTools } from "@/components/conversation/LineTools";
+import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { usePremium } from "@/contexts/PremiumContext";
 import type { Locale, UICopy } from "@/lib/copy";
 import { readFixedLines, withFixedLine, writeFixedLines, type FixedLine } from "@/lib/fixedLines";
 import { FixLimitError, fixLine } from "@/lib/sentenceFix";
 
+/** 탭에는 이만큼만, 나머지는 고친 문장 목록에서. */
+const SHOWN_LINES = 3;
 type Trouble = "daily" | "help" | "failed";
 
 /** 회화 탭 문장 고치기 — 쓴 문장을 고치고(편한 말이면 학습 언어로), 듣기·분석. 학습 언어가 바뀌면 key로 새로 그린다. */
@@ -19,6 +22,7 @@ export function SentenceFix({ ui, locale, targetLanguage }: { ui: UICopy; locale
   const [busy, setBusy] = useState(false);
   const [trouble, setTrouble] = useState<Trouble | null>(null);
   const [lines, setLines] = useState<FixedLine[]>(() => readFixedLines(targetLanguage));
+  const [listing, setListing] = useState(false);
   const keep = (next: FixedLine[]) => {
     setLines(next);
     writeFixedLines(targetLanguage, next);
@@ -40,6 +44,9 @@ export function SentenceFix({ ui, locale, targetLanguage }: { ui: UICopy; locale
     }
   };
 
+  const card = (line: FixedLine) => (
+    <FixedCard key={line.id} ui={ui} line={line} targetLanguage={targetLanguage} onDelete={() => keep(lines.filter((one) => one.id !== line.id))} />
+  );
   return (
     <section data-sentence-fix className="flex flex-col gap-3">
       <form
@@ -81,15 +88,31 @@ export function SentenceFix({ ui, locale, targetLanguage }: { ui: UICopy; locale
           {busy ? "…" : ui.lineFixGo}
         </button>
       </form>
-      {lines.map((line) => (
-        <FixedCard
-          key={line.id}
-          ui={ui}
-          line={line}
-          targetLanguage={targetLanguage}
-          onDelete={() => keep(lines.filter((one) => one.id !== line.id))}
-        />
-      ))}
+      {lines.length ? (
+        <button
+          type="button"
+          data-fixed-lines
+          onClick={() => setListing(true)}
+          className="mt-3 flex min-h-11 items-center justify-between text-start text-note font-semibold text-ink"
+        >
+          {ui.chatCorrectionView}
+          <span aria-hidden className="text-title text-slate-500 rtl:rotate-180">›</span>
+        </button>
+      ) : null}
+      {lines.slice(0, SHOWN_LINES).map(card)}
+      {listing ? (
+        <FullScreenLayer>
+          <header className="flex shrink-0 items-center gap-1 border-b border-line px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+            <h2 className="min-w-0 flex-1 truncate text-title font-semibold text-ink">{ui.chatCorrectionView}</h2>
+            <button type="button" aria-label={ui.billingClose} title={ui.billingClose} onClick={() => setListing(false)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-note text-slate-400 hover:bg-white/10 hover:text-ink">
+              ✕
+            </button>
+          </header>
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <div className="mx-auto flex max-w-2xl flex-col gap-3 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">{lines.map(card)}</div>
+          </div>
+        </FullScreenLayer>
+      ) : null}
     </section>
   );
 }

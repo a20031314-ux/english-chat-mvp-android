@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { ROLEPLAYS, TOPICS } from "./bank.ts";
-import { LEVELS, type Level } from "./diagnosis.ts";
+import { LEVELS, type Level } from "./question.ts";
 import { isWeights, mockLength, mockQuestions, planMock, relevelled, replanMock, topicOfQuestion, WORK_TOPIC, type MockPlan, type Weights } from "./mock.ts";
 
 const weights = JSON.parse(readFileSync(new URL("./weights.json", import.meta.url), "utf8")) as Weights;

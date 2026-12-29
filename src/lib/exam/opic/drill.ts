@@ -1,5 +1,5 @@
 import { ROLEPLAYS, TOPICS, type Angle, type RolePlay, type Topic } from "./bank.ts";
-import type { Kind, Level, Question } from "./diagnosis.ts";
+import type { Kind, Level, Question } from "./question.ts";
 import { INTRO, chooser, listed, topicOfQuestion, type Weights } from "./mock.ts";
 import type { Attempt } from "./store.ts";
 
@@ -16,7 +16,7 @@ export type DrillPick = { mode: "only" | "except"; kinds: DrillKind[]; topics: s
 
 const KIND: Record<string, DrillKind> = { D: "describe", R: "routine", C: "compare", P: "past", I: "issue", Q: "ask" };
 
-/** 문항이 어느 유형인지 — 진단의 돌발·쉬운 비교 자리도 실제로 물은 것으로 본다. 자기소개는 없음. */
+/** 문항이 어느 유형인지 — 문항 id로 안다. 자기소개는 없음. */
 export function drillKindOf(id: string): DrillKind | null {
   if (id === INTRO) return null;
   const mark = id.split(":")[1] ?? "";

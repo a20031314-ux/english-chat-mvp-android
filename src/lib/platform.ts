@@ -136,7 +136,7 @@ export function videoImportAvailable(platform: AppPlatform = appPlatform()): boo
 }
 
 /**
- * "준비 중"으로만 보이는 칸(토익·토플·읽기)을 보여 줄지. 애플은 아직 안 되는 것이 보이는 앱을 미완성으로 본다
+ * "준비 중"으로만 보이는 것(문제 없는 시험 유형·없는 모의고사·읽기)을 보여 줄지. 애플은 아직 안 되는 것이 보이는 앱을 미완성으로 본다
  * (심사 지침 2.1(a) 임시 내용 금지) — iOS는 열린 것만 보인다.
  */
 export function upcomingShown(platform: AppPlatform = appPlatform()): boolean {
