@@ -1,12 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import type { UICopy } from "@/lib/copy";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { CONVERSATION_SESSIONS_KEY, lastLineFor, normalizeConversationSession, type ConversationSession } from "@/lib/chatArchive";
 import { getLearningLanguage } from "@/lib/learningLanguages";
 import { useTutorGender } from "@/lib/tutorGender";
 import { tutorChatRows, useFollowedTutors } from "@/lib/tutorFollows";
-import { AiAvatar, CallDoor, HomeworkDot, TutorHomework, useTutorDesk } from "@/components/AiTutorProfile";
+import { AiAvatar, AiTutorSheet, CallDoor, HomeworkDot, TutorHomework, useTutorDesk } from "@/components/AiTutorProfile";
 
 function savedSessions(): ConversationSession[] {
   try {
@@ -31,12 +32,13 @@ export function AiTutorRows({
   ui: UICopy;
   targetLanguage: string;
   canCall: boolean;
-  onChat: (gender: TutorGender) => void;
+  /** 채팅을 숨긴 동안(lib/aiChat.ts)은 null — 줄을 누르면 튜터 프로필. */
+  onChat: ((gender: TutorGender) => void) | null;
   onCall: (gender: TutorGender) => void;
 }) {
   const chosen = useTutorGender(targetLanguage);
   const followed = useFollowedTutors(targetLanguage);
-  const sessions = savedSessions();
+  const sessions = onChat ? savedSessions() : [];
   const code = getLearningLanguage(targetLanguage).code;
   return (
     <div className="flex flex-col gap-2">
@@ -49,7 +51,7 @@ export function AiTutorRows({
           last={lastLineFor(sessions, code, gender, chosen)}
           canCall={canCall}
           main={gender === chosen}
-          onChat={() => onChat(gender)}
+          onChat={onChat ? () => onChat(gender) : null}
           onCall={() => onCall(gender)}
         />
       ))}
@@ -83,16 +85,17 @@ export function AiTutorRow({
   canCall: boolean;
   /** 지금 고른 튜터 — 넓은 문 + 숙제 줄. */
   main: boolean;
-  onChat: () => void;
+  onChat: (() => void) | null;
   onCall: () => void;
 }) {
   const partner = chatPartnerForLanguage(targetLanguage, gender);
   const { homework } = useTutorDesk(targetLanguage, gender);
   const open = Boolean(homework && !homework.done);
+  const [profile, setProfile] = useState(false);
   return (
     <div data-tutor-row={main ? "main" : "other"} className="rounded-xl border border-line bg-surface p-2">
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={onChat} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 text-start hover:bg-white/5">
+        <button type="button" onClick={onChat ?? (() => setProfile(true))} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 text-start hover:bg-white/5">
           <span className="relative shrink-0">
             <AiAvatar size={main ? 48 : 44} language={targetLanguage} gender={gender} />
             {open ? <HomeworkDot /> : null}
@@ -123,7 +126,7 @@ export function AiTutorRow({
       {main ? (
         <div className="mt-2 flex gap-2 px-1">
           {canCall ? <CallDoor ui={ui} onPick={onCall} className="flex-1" /> : null}
-          <button
+          {onChat ? <button
             type="button"
             data-chat-door
             onClick={onChat}
@@ -131,10 +134,11 @@ export function AiTutorRow({
           >
             <span aria-hidden>💬</span>
             <span className="truncate">{ui.homeTabChat}</span>
-          </button>
+          </button> : null}
         </div>
       ) : null}
       {main && homework ? <TutorHomework ui={ui} homework={homework} className="mt-2" /> : null}
+      {profile ? <AiTutorSheet ui={ui} targetLanguage={targetLanguage} canCall={canCall} gender={main ? undefined : gender} onClose={() => setProfile(false)} /> : null}
     </div>
   );
 }

@@ -1,20 +1,21 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { SentenceFix } from "@/components/SentenceFix";
 import { AiTutorRows } from "@/components/AiTutorRow";
 import { callTutor } from "@/components/AiTutorProfile";
 import { CallRow } from "@/components/CallList";
 import { TabTitle } from "@/components/TabIcons";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { TutorGender } from "@/lib/chatPartner";
-import type { UICopy } from "@/lib/copy";
+import type { Locale, UICopy } from "@/lib/copy";
 import { readCalls, readCallsOnServer, subscribeCalls } from "@/lib/roleplay/callStore";
 
 /** 지난 통화는 이만큼만, 나머지는 통화 기록 목록(CallList). */
 const SHOWN_CALLS = 5;
 
 /**
- * 회화 탭(커뮤니티를 숨긴 동안) — AI 튜터 카드(통화 · 채팅 · 숙제) + 지난 통화.
+ * 회화 탭(커뮤니티를 숨긴 동안) — AI 튜터 카드(통화 · 숙제, 줄을 누르면 튜터 프로필) · 문장 고치기 · 지난 통화.
  * 커뮤니티를 다시 열면 이 자리에 1:1·단체방까지 있는 대화 목록(rooms/MessagesTab)이 온다. 광고 없음.
  */
 export function SoloTalkTab({
@@ -25,10 +26,10 @@ export function SoloTalkTab({
   onChat,
 }: {
   ui: UICopy;
-  locale: string;
+  locale: Locale;
   targetLanguage: string;
   canCall: boolean;
-  onChat: (gender: TutorGender) => void;
+  onChat: ((gender: TutorGender) => void) | null;
 }) {
   const calls = useSyncExternalStore(subscribeCalls, readCalls, readCallsOnServer).filter((call) => call.language === targetLanguage);
   return (
@@ -39,6 +40,7 @@ export function SoloTalkTab({
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
         <div className="mx-auto flex max-w-2xl flex-col gap-6">
           <AiTutorRows ui={ui} targetLanguage={targetLanguage} canCall={canCall} onChat={onChat} onCall={(gender) => callTutor(targetLanguage, gender)} />
+          <SentenceFix ui={ui} locale={locale} targetLanguage={targetLanguage} />
           {canCall && calls.length ? (
             <section data-past-calls className="flex flex-col gap-2">
               <button

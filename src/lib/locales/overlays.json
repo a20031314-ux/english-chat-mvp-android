@@ -553,7 +553,15 @@
     "examSoon": "準備中",
     "homeWatchNext": "続きを見る",
     "quizReviewTitle": "もう一度見るもの",
-    "quizNextTitle": "次にすること"
+    "quizNextTitle": "次にすること",
+    "lineFixTitle": "文を直す",
+    "lineFixGo": "直す",
+    "lineFixClean": "直すところはありません",
+    "lineFixFreeUsed": "無料の文の添削を使い切りました",
+    "lineFixUsedUp": "今日の文の添削を使い切りました。明日また使えます。",
+    "planLineFix": "文の添削 1日{n}回",
+    "planLineFixUnlimited": "文の添削 回数制限なし",
+    "planStatusFix": "{plan} · 今日の通話は残り{left}分 · 文の添削 {used}/{limit}"
   },
   "zh": {
     "tutorDemoPlay": "体验 AI 导师",
@@ -1109,7 +1117,15 @@
     "examSoon": "即将推出",
     "homeWatchNext": "继续观看",
     "quizReviewTitle": "需要再看",
-    "quizNextTitle": "接下来"
+    "quizNextTitle": "接下来",
+    "lineFixTitle": "修改句子",
+    "lineFixGo": "修改",
+    "lineFixClean": "没有需要修改的地方",
+    "lineFixFreeUsed": "免费的句子修改次数已用完",
+    "lineFixUsedUp": "今天的句子修改次数已用完，明天会恢复。",
+    "planLineFix": "每天修改句子{n}次",
+    "planLineFixUnlimited": "修改句子不限次数",
+    "planStatusFix": "{plan} · 今天通话还剩{left}分钟 · 修改句子 {used}/{limit}"
   },
   "vi": {
     "tutorDemoPlay": "Thử gia sư AI",
@@ -1668,7 +1684,15 @@
     "examSoon": "Sắp có",
     "homeWatchNext": "Xem tiếp",
     "quizReviewTitle": "Cần xem lại",
-    "quizNextTitle": "Tiếp theo"
+    "quizNextTitle": "Tiếp theo",
+    "lineFixTitle": "Sửa câu",
+    "lineFixGo": "Sửa",
+    "lineFixClean": "Không có gì cần sửa",
+    "lineFixFreeUsed": "Bạn đã dùng hết lượt sửa câu miễn phí",
+    "lineFixUsedUp": "Bạn đã dùng hết lượt sửa câu hôm nay. Ngày mai sẽ có lại.",
+    "planLineFix": "{n} lượt sửa câu mỗi ngày",
+    "planLineFixUnlimited": "Sửa câu không giới hạn mỗi ngày",
+    "planStatusFix": "{plan} · hôm nay còn {left} phút gọi · sửa câu {used}/{limit}"
   },
   "fr": {
     "tutorDemoPlay": "Essayer le tuteur IA",
@@ -2229,7 +2253,15 @@
     "examSoon": "Bientôt",
     "homeWatchNext": "Reprendre la vidéo",
     "quizReviewTitle": "À revoir",
-    "quizNextTitle": "Ensuite"
+    "quizNextTitle": "Ensuite",
+    "lineFixTitle": "Corriger une phrase",
+    "lineFixGo": "Corriger",
+    "lineFixClean": "Rien à corriger",
+    "lineFixFreeUsed": "Vous avez utilisé vos corrections gratuites",
+    "lineFixUsedUp": "Vous avez utilisé les corrections du jour. Elles reviennent demain.",
+    "planLineFix": "{n} corrections de phrases par jour",
+    "planLineFixUnlimited": "Corrections de phrases sans limite quotidienne",
+    "planStatusFix": "{plan} · encore {left} min d'appel aujourd'hui · corrections {used}/{limit}"
   },
   "it": {
     "tutorDemoPlay": "Prova il tutor IA",
@@ -2922,7 +2954,15 @@
     "examSoon": "In arrivo",
     "homeWatchNext": "Continua a guardare",
     "quizReviewTitle": "Da rivedere",
-    "quizNextTitle": "Prossimi passi"
+    "quizNextTitle": "Prossimi passi",
+    "lineFixTitle": "Correggi una frase",
+    "lineFixGo": "Correggi",
+    "lineFixClean": "Niente da correggere",
+    "lineFixFreeUsed": "Hai usato le correzioni gratuite",
+    "lineFixUsedUp": "Hai usato le correzioni di oggi. Tornano domani.",
+    "planLineFix": "{n} correzioni di frasi al giorno",
+    "planLineFixUnlimited": "Correzioni di frasi senza limite giornaliero",
+    "planStatusFix": "{plan} · ancora {left} min di chiamata oggi · correzioni {used}/{limit}"
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -3482,7 +3522,15 @@
     "examSoon": "Em breve",
     "homeWatchNext": "Continuar assistindo",
     "quizReviewTitle": "Para rever",
-    "quizNextTitle": "A seguir"
+    "quizNextTitle": "A seguir",
+    "lineFixTitle": "Corrigir uma frase",
+    "lineFixGo": "Corrigir",
+    "lineFixClean": "Nada para corrigir",
+    "lineFixFreeUsed": "Você usou suas correções grátis",
+    "lineFixUsedUp": "Você usou as correções de hoje. Amanhã elas voltam.",
+    "planLineFix": "{n} correções de frases por dia",
+    "planLineFixUnlimited": "Correções de frases sem limite diário",
+    "planStatusFix": "{plan} · restam {left} min de ligação hoje · correções {used}/{limit}"
   },
   "ru": {
     "tutorDemoPlay": "Попробовать ИИ-репетитора",
@@ -4173,7 +4221,15 @@
     "examSoon": "Скоро",
     "homeWatchNext": "Смотреть дальше",
     "quizReviewTitle": "Повторить",
-    "quizNextTitle": "Дальше"
+    "quizNextTitle": "Дальше",
+    "lineFixTitle": "Исправить предложение",
+    "lineFixGo": "Исправить",
+    "lineFixClean": "Исправлять нечего",
+    "lineFixFreeUsed": "Бесплатные исправления закончились",
+    "lineFixUsedUp": "Исправления на сегодня закончились. Завтра они появятся снова.",
+    "planLineFix": "Исправлений предложений в день: {n}",
+    "planLineFixUnlimited": "Исправления предложений без дневного лимита",
+    "planStatusFix": "{plan} · сегодня осталось {left} мин звонков · исправления {used}/{limit}"
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
@@ -4734,7 +4790,15 @@
     "examSoon": "Segera hadir",
     "homeWatchNext": "Lanjut menonton",
     "quizReviewTitle": "Perlu diulang",
-    "quizNextTitle": "Berikutnya"
+    "quizNextTitle": "Berikutnya",
+    "lineFixTitle": "Perbaiki kalimat",
+    "lineFixGo": "Perbaiki",
+    "lineFixClean": "Tidak ada yang perlu diperbaiki",
+    "lineFixFreeUsed": "Perbaikan kalimat gratismu sudah habis",
+    "lineFixUsedUp": "Perbaikan kalimat hari ini sudah habis. Besok terisi lagi.",
+    "planLineFix": "{n} perbaikan kalimat per hari",
+    "planLineFixUnlimited": "Perbaikan kalimat tanpa batas harian",
+    "planStatusFix": "{plan} · sisa {left} menit panggilan hari ini · perbaikan {used}/{limit}"
   },
   "ar": {
     "tutorDemoPlay": "جرّب المعلّم الذكي",
@@ -5290,7 +5354,15 @@
     "examSoon": "قريبًا",
     "homeWatchNext": "تابع المشاهدة",
     "quizReviewTitle": "للمراجعة",
-    "quizNextTitle": "التالي"
+    "quizNextTitle": "التالي",
+    "lineFixTitle": "تصحيح جملة",
+    "lineFixGo": "تصحيح",
+    "lineFixClean": "لا يوجد ما يحتاج إلى تصحيح",
+    "lineFixFreeUsed": "استخدمت كل التصحيحات المجانية",
+    "lineFixUsedUp": "استخدمت تصحيحات اليوم. ستتجدد غدًا.",
+    "planLineFix": "{n} من تصحيحات الجمل يوميًا",
+    "planLineFixUnlimited": "تصحيح الجمل بلا حد يومي",
+    "planStatusFix": "{plan} · بقي {left} دقيقة من المكالمات اليوم · التصحيحات {used}/{limit}"
   },
   "th": {
     "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
@@ -5846,7 +5918,15 @@
     "examSoon": "เร็ว ๆ นี้",
     "homeWatchNext": "ดูต่อ",
     "quizReviewTitle": "ต้องทบทวน",
-    "quizNextTitle": "ถัดไป"
+    "quizNextTitle": "ถัดไป",
+    "lineFixTitle": "แก้ประโยค",
+    "lineFixGo": "แก้",
+    "lineFixClean": "ไม่มีอะไรต้องแก้",
+    "lineFixFreeUsed": "ใช้สิทธิ์แก้ประโยคฟรีครบแล้ว",
+    "lineFixUsedUp": "วันนี้ใช้สิทธิ์แก้ประโยคครบแล้ว พรุ่งนี้จะใช้ได้อีก",
+    "planLineFix": "แก้ประโยควันละ {n} ครั้ง",
+    "planLineFixUnlimited": "แก้ประโยคได้ไม่จำกัดต่อวัน",
+    "planStatusFix": "{plan} · วันนี้เหลือโทร {left} นาที · แก้ประโยค {used}/{limit}"
   },
   "hi": {
     "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
@@ -6402,6 +6482,14 @@
     "examSoon": "जल्द आ रहा है",
     "homeWatchNext": "देखना जारी रखें",
     "quizReviewTitle": "दोबारा देखें",
-    "quizNextTitle": "आगे क्या"
+    "quizNextTitle": "आगे क्या",
+    "lineFixTitle": "वाक्य सुधारें",
+    "lineFixGo": "सुधारें",
+    "lineFixClean": "सुधारने को कुछ नहीं है",
+    "lineFixFreeUsed": "आपके मुफ़्त वाक्य सुधार पूरे हो गए",
+    "lineFixUsedUp": "आज के वाक्य सुधार पूरे हो गए। कल फिर मिलेंगे।",
+    "planLineFix": "रोज़ {n} वाक्य सुधार",
+    "planLineFixUnlimited": "वाक्य सुधार की कोई रोज़ाना सीमा नहीं",
+    "planStatusFix": "{plan} · आज कॉल के {left} मिनट बाकी · वाक्य सुधार {used}/{limit}"
   }
 }

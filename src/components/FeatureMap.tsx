@@ -1,5 +1,6 @@
 "use client";
 
+import { aiChatOpen } from "@/lib/aiChat";
 import type { ReactNode } from "react";
 import { TAB_ICON_META } from "@/components/TabIcons";
 import type { UICopy } from "@/lib/copy";
@@ -129,10 +130,10 @@ export function FeatureMap({
       key: "talk",
       label: social ? ui.homeTabTalk : ui.homeTabSpeak,
       feature: null,
-      chapter: social ? "messages" : "ai-chat",
+      chapter: social ? "messages" : aiChatOpen() ? "ai-chat" : "ai-call",
       icon: "talk",
       children: [
-        { key: "chat", label: ui.homeTabChat, feature: null, chapter: "ai-chat" },
+        ...(aiChatOpen() ? [{ key: "chat", label: ui.homeTabChat, feature: null, chapter: "ai-chat" }] : [{ key: "fix", label: ui.lineFixTitle, feature: null, chapter: "ai-call" }]),
         ...call,
         ...(social ? [{ key: "dm", label: ui.featureMapDm, feature: "people" as const, chapter: "messages" }] : []),
       ],
