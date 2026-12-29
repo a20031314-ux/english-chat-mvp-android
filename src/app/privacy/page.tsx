@@ -22,8 +22,8 @@ export const metadata: Metadata = {
  * LEARNER_TEXT_STORE is on, and it is off.
  */
 
-const LAST_UPDATED_EN = "November 6, 2026";
-const LAST_UPDATED_KO = "2026년 11월 6일";
+const LAST_UPDATED_EN = "December 29, 2026";
+const LAST_UPDATED_KO = "2026년 12월 29일";
 
 type Section = { title: string; body: string[] };
 
@@ -32,7 +32,7 @@ const en: Section[] = [
     title: "Introduction",
     body: [
       "languagebank (“we,” “us,” or “our”) helps people learn languages through chat practice with corrections, spoken practice calls with an AI character, and learning from videos.",
-      "This Privacy Policy explains what information we process when you use languagebank on Google Play or the web, why, how long we keep it, and the choices you have.",
+      "This Privacy Policy explains what information we process when you use languagebank on Google Play, the App Store or the web, why, how long we keep it, and the choices you have.",
       "languagebank does not ask you to create an account, and does not ask for your name, email address or phone number to use its features.",
     ],
   },
@@ -55,7 +55,7 @@ const en: Section[] = [
       "• Board posts (signed-in members only): posts and comments you write on the board in the People tab, with the time and the language you were learning, are shown to other signed-in members and kept until you delete them. Only the writer can edit or delete a post or comment, and the writer of a post can also delete comments on it. When you delete your account, your posts and comments are deleted with it. Posts from members who blocked you, or whom you blocked, are not shown. Likes: when you like a post we keep that you liked it and the post's like count; other members see the count. Your recent posts are also shown on your profile, which you can turn off. When you delete your account, your likes are removed.",
       "• Icons and stickers made by members (signed-in members, 7 days after signing up): you can create icon packs and upload images (still or animated: PNG, JPEG, WebP or GIF). When you create a pack you choose a license — CC BY 4.0 (others may use and change it if they credit you) or CC0 (no conditions) — and agree that you made the images or have the right to share them. Icons are public as soon as they are uploaded: anyone can see and use them, with your nickname shown as the creator. Before storing, our server resizes each image and checks several frames with OpenAI’s moderation model; refused images are not kept. We keep the pack (name, license, icon sizes and an optional short phrase), how often it is used (counting each person once a day), who added it to their list and how many icons you uploaded today. Anyone can report a pack, including for copyright; reports go to our review inbox and we can take a pack down. Images are kept in our file storage (Vercel Blob) until you delete them or the pack; deleting your account deletes every pack you made. Copies already received by others under the license you chose cannot be withdrawn. You may instead put a pack up for sale for points (2 to 30 points, set by the creator; an “app-only” license, so only people who bought it in this app may use it); a pack for sale is listed only after our review. For packs for sale we keep the price, the review status, who bought it and how many points were paid and passed on (70% to the creator, as points — never cash); if a pack for sale is taken down or deleted, buyers get their points back and the creator’s share is taken back from what is left.",
       "• Photos in messages, group chats and board posts (signed-in members only): when you attach a photo, the app shrinks it on your device and sends it to our server. Before it is stored, it is checked automatically by OpenAI’s moderation model, and a photo that looks sexual, violent or hateful is refused and not kept. Stored photos are kept privately in our file storage (Vercel Blob) and are shown only through our server: photos in a 1:1 message or group chat only to the people in that conversation, board photos to other members. Photos in messages and group chats (including teams) are deleted 30 days after they were sent; a photo you picked but did not send is deleted after one day; board photos are deleted when you delete the post or comment. When you delete your account, every photo you uploaded is deleted. We count how many photos you upload each day (10 a day on the free plan, 50 on paid plans).",
-      "• Purchase and subscription status, handled through Google Play Billing and RevenueCat. We never receive your full payment card details.",
+      "• Purchase and subscription status, handled through Google Play Billing or Apple In-App Purchase, and RevenueCat. We never receive your full payment card details.",
       "• Basic technical information needed to run the service securely, such as IP address, device and platform type, and request times, recorded in server logs.",
     ],
   },
@@ -102,6 +102,7 @@ const en: Section[] = [
       "• Upstash (via Vercel) — storing usage counts, points and the conversation records described above.",
       "• RevenueCat (United States) — subscription and purchase status (and your account ID, if you sign in, so a subscription follows your account).",
       "• Resend (United States) — sending the one-time sign-in code to your email address.",
+      "• Apple (United States) — In-App Purchase for purchases in the iOS app.",
       "• Google — Google Play Billing for purchases; YouTube and Google APIs for playing videos, reading captions and searching videos and channels.",
       "• Brave Search — web search when finding learning content.",
       "• Google AdMob (United States) — showing ads in the Android app to people without a subscription (see “Advertising”).",
@@ -178,7 +179,7 @@ const ko: Section[] = [
     title: "개요",
     body: [
       "languagebank(이하 “서비스”)는 교정이 포함된 채팅 연습, AI 캐릭터와의 말하기 통화 연습, 영상 학습을 통해 언어 학습을 돕는 앱입니다.",
-      "이 개인정보처리방침은 Google Play 및 웹에서 서비스를 이용할 때 어떤 정보를 왜 처리하고, 얼마나 보관하며, 이용자가 어떤 선택을 할 수 있는지 설명합니다.",
+      "이 개인정보처리방침은 Google Play, App Store 및 웹에서 서비스를 이용할 때 어떤 정보를 왜 처리하고, 얼마나 보관하며, 이용자가 어떤 선택을 할 수 있는지 설명합니다.",
       "서비스는 회원가입을 요구하지 않으며, 기능 이용을 위해 이름·이메일·전화번호를 받지 않습니다.",
     ],
   },
@@ -201,7 +202,7 @@ const ko: Section[] = [
       "• 게시판 글(로그인한 회원만): “사람” 탭 게시판에 쓴 글과 댓글은 쓴 시각·그때의 학습 언어와 함께 로그인한 다른 회원에게 보이며, 직접 지울 때까지 보관합니다. 글과 댓글은 쓴 사람만 고치거나 지울 수 있고, 글쓴이는 자기 글의 댓글도 지울 수 있습니다. 계정을 삭제하면 그 사람의 글과 댓글도 함께 삭제합니다. 나를 차단했거나 내가 차단한 회원의 글은 보이지 않습니다. 좋아요: 글에 좋아요를 누르면 누른 사실과 그 글의 좋아요 수를 보관하고, 다른 회원에게는 수가 보입니다. 내가 올린 최근 글은 내 프로필에도 보이며 끌 수 있습니다. 계정을 지우면 내가 누른 좋아요는 취소됩니다.",
       "• 회원이 만든 아이콘·짤(로그인한 회원, 가입 7일 뒤부터): 아이콘 묶음을 만들고 그림(정지·움직이는 그림: PNG·JPEG·WebP·GIF)을 올릴 수 있습니다. 묶음을 만들 때 라이선스 — CC BY 4.0(출처를 밝히면 누구나 쓰고 고칠 수 있음) 또는 CC0(조건 없음) — 를 고르고, 직접 만들었거나 공유할 권리가 있는 그림이라는 데 동의합니다. 아이콘은 올리자마자 공개되어 누구나 보고 쓸 수 있고, 만든 사람으로 내 닉네임이 보입니다. 저장하기 전에 서버가 그림을 줄이고 여러 프레임을 OpenAI의 검사 모델로 확인하며, 거절된 그림은 보관하지 않습니다. 묶음(이름·라이선스·아이콘 크기·붙인 짧은 한 마디), 쓰인 수(한 사람은 하루 한 번만 셈), 내 목록에 받아 둔 사람, 오늘 올린 아이콘 수를 보관합니다. 누구나 묶음을 신고할 수 있고(저작권 포함) 신고는 검토함으로 가며 묶음을 내릴 수 있습니다. 그림은 지우거나 묶음을 지울 때까지 파일 저장소(Vercel Blob)에 두고, 계정을 지우면 만든 묶음을 모두 삭제합니다. 고른 라이선스로 이미 다른 사람이 받아 간 사본은 되돌릴 수 없습니다. 묶음을 포인트로 팔 수도 있습니다(만든 사람이 정하는 2~30포인트, ‘이 앱에서 산 사람만 사용’ 라이선스). 판매 묶음은 검토한 뒤에 목록에 오르며, 가격·검토 상태·산 사람·낸 포인트와 만든 사람에게 간 몫(70%, 포인트로만 — 현금 아님)을 보관합니다. 판매 묶음이 내려지거나 지워지면 산 사람에게 포인트를 돌려주고, 만든 사람 몫은 남은 포인트에서 거둡니다.",
       "• 메시지·단체방·게시판의 사진(로그인한 회원만): 사진을 붙이면 앱이 기기에서 줄여 서버로 보냅니다. 저장하기 전에 OpenAI의 검사 모델로 자동 검사하고, 성적·폭력적·혐오 사진으로 보이면 거절하고 보관하지 않습니다. 저장한 사진은 비공개 파일 저장소(Vercel Blob)에 두고 우리 서버를 거쳐서만 보여 줍니다: 1:1 메시지·단체방 사진은 그 대화의 사람에게만, 게시판 사진은 다른 회원에게. 메시지·단체방(팀 포함)의 사진은 보낸 지 30일 뒤, 골랐지만 보내지 않은 사진은 하루 뒤, 게시판 사진은 그 글·댓글을 지울 때 삭제합니다. 계정을 삭제하면 올린 사진 전부를 삭제합니다. 하루에 올린 사진 수를 셉니다(무료 하루 10장, 유료 50장).",
-      "• 구독·구매 상태: Google Play 결제와 RevenueCat을 통해 처리되며, 카드 번호 등 결제 정보 전체는 받지 않습니다.",
+      "• 구독·구매 상태: Google Play 또는 Apple 앱 내 결제와 RevenueCat을 통해 처리되며, 카드 번호 등 결제 정보 전체는 받지 않습니다.",
       "• 서비스를 안전하게 운영하는 데 필요한 기본 기술 정보: IP 주소, 기기·플랫폼 종류, 요청 시각 등이 서버 로그에 기록됩니다.",
     ],
   },
@@ -248,6 +249,7 @@ const ko: Section[] = [
       "• Upstash (Vercel을 통해 이용): 익명 앱 식별자, 이용 횟수, 포인트, “보관하는 대화 내용”의 기록과 대화 정보 / 데이터 저장 / 이 방침의 보관 기간",
       "• RevenueCat (미국): 익명 앱 식별자(로그인한 경우 계정 ID), 구독·구매 상태 / 결제 상태 확인, 구독을 계정에 연결 / 구독 관리에 필요한 기간",
       "• Resend (미국): 이메일 주소 / 로그인 일회용 코드 메일 발송 / 발송에 필요한 기간",
+      "• Apple (미국): 구매 정보 / iOS 앱의 앱 내 결제 / Apple 정책에 따름",
       "• Google (미국): 구매 정보, 영상 ID, 검색어 / Google Play 결제, YouTube 영상 재생·자막·검색 / 각 서비스 정책에 따름",
       "• Brave Search (미국): 검색어 / 학습 콘텐츠 검색 / 각 서비스 정책에 따름",
       "• Google AdMob (미국): 광고 ID, IP 주소, 기기·앱 정보, 광고 반응 / 구독하지 않은 이용자에게 안드로이드 앱 광고 표시·측정 / Google 정책에 따름",

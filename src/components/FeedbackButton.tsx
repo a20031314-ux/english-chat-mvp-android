@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Capacitor } from "@capacitor/core";
 import { apiUrl } from "@/lib/apiBase";
 import { appVersion } from "@/lib/appVersion";
 import { entitlementHeaders } from "@/lib/billing/billingService";
+import { appPlatform } from "@/lib/platform";
 import type { UICopy } from "@/lib/copy";
 import {
   dataUrlBytes,
@@ -133,7 +133,7 @@ export function FeedbackButton({ ui, locale, tab }: { ui: UICopy; locale: string
           uiLocale: locale,
           learningLanguage: targetLanguage,
           appVersion: appVersion(),
-          platform: Capacitor.isNativePlatform() ? "android" : "web",
+          platform: appPlatform(),
         }),
       });
       if (response.status === 429) return setStatus("limit");

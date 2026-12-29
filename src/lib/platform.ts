@@ -135,14 +135,36 @@ export function videoImportAvailable(platform: AppPlatform = appPlatform()): boo
   return platform !== "ios";
 }
 
+/** App Store Connect 앱 ID(2026-10-23 첫 제출). */
+const APP_STORE_ID = "6824542951";
+
+/**
+ * App Store에 지금 올라가 있는 버전을 애플의 공개 조회에 묻는 주소. 한국 스토어를 먼저, 없으면 기본(미국).
+ * 출시 전에는 결과가 비어 있다.
+ */
+export const APP_STORE_LOOKUP_URLS = [
+  `https://itunes.apple.com/lookup?id=${APP_STORE_ID}&country=kr`,
+  `https://itunes.apple.com/lookup?id=${APP_STORE_ID}`,
+] as const;
+
+/** 조회 답에서 버전 이름만("2.81"). 앱이 없거나 모양이 다르면 null. */
+export function appStoreVersionIn(body: string): string | null {
+  try {
+    const version = (JSON.parse(body) as { results?: { version?: unknown }[] }).results?.[0]?.version;
+    return typeof version === "string" && /^\d+(\.\d+){0,2}$/.test(version) ? version : null;
+  } catch {
+    return null;
+  }
+}
+
 /** 앱 바깥(스토어)으로 보내는 업데이트 링크. */
 const PLAY_LISTING = "https://play.google.com/store/apps/details?id=com.yourname.englishchat";
 
 export function storeListingUrl(): string {
   if (isIosApp()) {
-    // App Store Connect 앱 ID 6824542951(2026-10-23 첫 제출). 바꿀 일이 있으면 NEXT_PUBLIC_APP_STORE_URL.
+    // 바꿀 일이 있으면 NEXT_PUBLIC_APP_STORE_URL.
     const fromEnv = process.env.NEXT_PUBLIC_APP_STORE_URL?.trim();
-    return fromEnv || "https://apps.apple.com/app/id6824542951";
+    return fromEnv || `https://apps.apple.com/app/id${APP_STORE_ID}`;
   }
   return PLAY_LISTING;
 }

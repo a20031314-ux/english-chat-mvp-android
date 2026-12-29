@@ -35,7 +35,7 @@ export type FeedbackSubmission = {
   uiLocale: string;
   learningLanguage: string;
   appVersion: string;
-  platform: "android" | "web";
+  platform: "android" | "ios" | "web";
 };
 
 export type FeedbackItem = Omit<FeedbackSubmission, "image"> & {

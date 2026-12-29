@@ -2655,7 +2655,7 @@ for (const locale of only ?? Object.keys(copy)) {
   if (IOS) {
     await context.addInitScript(() => {
       window.CapacitorCustomPlatform = { name: "ios", plugins: {} };
-      try { localStorage.setItem("aiDataConsent", "capture"); } catch {}
+      try { localStorage.setItem("aiDataConsent.v2", "capture"); } catch {}
     });
   }
   // 2026-10-31부터 처음 설치(저장소 비었을 때)는 앱 언어를 기기 언어로 정해 적는다 — 첫 화면이 뜨기 전에 언어를 넣어 둔다.

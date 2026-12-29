@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   aiConsentRequired,
   appPlatform,
+  appStoreVersionIn,
   iosStoreWording,
   otherStoreName,
   inviteRewardsActive,
@@ -85,4 +86,26 @@ test("ETS 상표 안내는 토익·토플이 열렸을 때만", async () => {
   assert.equal(etsNoticeShown(open("opic")), false);
   assert.equal(etsNoticeShown(open("toeic")), true);
   assert.equal(etsNoticeShown(open("toefl")), true);
+});
+
+test("App Store 조회 답에서 버전만 읽고, 출시 전(빈 답)·깨진 답은 null", () => {
+  assert.equal(appStoreVersionIn('\n\n{"resultCount":1,"results":[{"version":"2.81","trackName":"languagebank"}]}'), "2.81");
+  assert.equal(appStoreVersionIn('{"resultCount":0,"results":[]}'), null);
+  assert.equal(appStoreVersionIn('{"results":[{"version":"beta"}]}'), null);
+  assert.equal(appStoreVersionIn("<html>"), null);
+});
+
+test("AI 동의 글: 보내는 AI 회사 넷이 모든 언어에 이름으로 있음(애플 5.1.2)", () => {
+  const texts = Object.values(overlays as Record<string, Record<string, string>>).map((table) => table.aiConsentBody);
+  for (const match of copySource.matchAll(/aiConsentBody:\s*\n?\s*"([^"]+)"/g)) texts.push(match[1]!);
+  assert.ok(texts.length >= 14, `${texts.length}개`);
+  for (const text of texts) for (const name of ["OpenAI", "Anthropic", "ElevenLabs", "Mistral"]) assert.ok(text?.includes(name), `${name}: ${text}`);
+});
+
+test("아이폰 권한 글: 14개 언어 모두 마이크·카메라·사진", () => {
+  const strings = JSON.parse(readFileSync(new URL("../../scripts/ios-permission-strings.json", import.meta.url), "utf8"));
+  const languages = Object.keys(strings).filter((key) => !key.startsWith("_"));
+  assert.equal(languages.length, 14);
+  for (const lang of languages)
+    for (const key of ["NSMicrophoneUsageDescription", "NSCameraUsageDescription", "NSPhotoLibraryUsageDescription"]) assert.ok(strings[lang][key], `${lang} ${key}`);
 });

@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
     uiLocale: asText(body.uiLocale, 10),
     learningLanguage: asText(body.learningLanguage, 10),
     appVersion: asText(body.appVersion, 20) || request.headers.get("x-app-version")?.slice(0, 20) || "",
-    platform: body.platform === "android" ? "android" : "web",
+    platform: body.platform === "android" || body.platform === "ios" ? body.platform : "web",
   });
   if (!saved.ok) {
     return jsonWithCors(request, { error: saved.error }, { status: 429 });

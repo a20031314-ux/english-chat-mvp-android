@@ -28,7 +28,7 @@ import type { Locale, UICopy } from "@/lib/copy";
  * post: whatever has to be said has to be said here.
  *
  * 출시마다 저절로: 안드로이드 앱은 Play에 직접 새 빌드가 있는지 묻는다
- * (appUpdate.ts checkStoreUpdate). 물어볼 수 없을 때만 서버 헤더
+ * (appUpdate.ts checkStoreUpdate), iOS는 App Store에 올라간 버전을 본다. 물어볼 수 없을 때만 서버 헤더
  * (RECOMMENDED_APP_VERSION)를 따른다. 새 빌드가 있으면 서버에서 그 버전의
  * "바뀐 점"(새로워진 점과 같은 글·캡처, 학습자 앱 언어)을 받아 버전마다 한 번
  * 시트로 보여 주고, 그 뒤로는 배너에서 다시 열 수 있다.
@@ -116,12 +116,14 @@ export function UpdateNotice({
   // Play가 답하면 그 답이 맞다(그 폰이 실제로 받을 수 있는지). 못 물으면 서버 헤더.
   const offered = store ? store.available : store === null && level === "available";
   const code = store?.available ? store.code : null;
+  const storeVersion = store?.available ? (store.version ?? null) : null;
 
   useEffect(() => {
     if (!offered) return;
     let live = true;
     const params = new URLSearchParams({ from: from ?? appVersion(), ui: locale });
     if (code) params.set("code", String(code));
+    else if (storeVersion) params.set("to", storeVersion);
     void fetch(apiUrl(`/api/whats-new?${params}`), { headers: entitlementHeaders() })
       .then((response) => {
         noteUpdateLevel(response);
@@ -144,7 +146,7 @@ export function UpdateNotice({
     return () => {
       live = false;
     };
-  }, [offered, code, locale, from]);
+  }, [offered, code, storeVersion, locale, from]);
 
   if (level === "required") {
     return (

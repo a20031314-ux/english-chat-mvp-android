@@ -78,7 +78,7 @@ const generatedBillingOverlay = {
   aiConsentTitle:
     "Your AI tutor and your data",
   aiConsentBody:
-    "To write replies, corrections and calls, the text and photos you send in chat and your voice in calls are sent to OpenAI (United States) for processing. OpenAI does not use this data to train its models. You need to agree to use the AI tutor.",
+    "To write replies, corrections, calls and speaking-test feedback, the text you write, the photos you send, and your voice in calls and tests are sent to OpenAI, Anthropic and ElevenLabs (United States) and Mistral AI (France) for processing. OpenAI and Anthropic do not use this data to train their models. You need to agree to use the AI tutor.",
   aiConsentAgree:
     "Agree and start",
   videoLearnQuotaReached:
@@ -1781,7 +1781,7 @@ export const copy = {
     aiConsentTitle:
       "AI 튜터와 내 데이터",
     aiConsentBody:
-      "답장·교정·통화를 만들기 위해, 채팅에 쓴 글과 보낸 사진, 통화에서 말한 목소리를 OpenAI(미국)로 보내 처리해요. OpenAI는 이 데이터를 모델 학습에 쓰지 않아요. 동의해야 AI 튜터를 쓸 수 있어요.",
+      "답장·교정·통화·말하기 시험 분석을 만들기 위해, 내가 쓴 글과 보낸 사진, 통화와 시험에서 말한 목소리를 OpenAI·Anthropic·ElevenLabs(미국)와 Mistral AI(프랑스)로 보내 처리해요. OpenAI와 Anthropic은 이 데이터를 모델 학습에 쓰지 않아요. 동의해야 AI 튜터를 쓸 수 있어요.",
     aiConsentAgree:
       "동의하고 시작",
   },
@@ -2766,7 +2766,7 @@ export const copy = {
     aiConsentTitle:
       "Your AI tutor and your data",
     aiConsentBody:
-      "To write replies, corrections and calls, the text and photos you send in chat and your voice in calls are sent to OpenAI (United States) for processing. OpenAI does not use this data to train its models. You need to agree to use the AI tutor.",
+      "To write replies, corrections, calls and speaking-test feedback, the text you write, the photos you send, and your voice in calls and tests are sent to OpenAI, Anthropic and ElevenLabs (United States) and Mistral AI (France) for processing. OpenAI and Anthropic do not use this data to train their models. You need to agree to use the AI tutor.",
     aiConsentAgree:
       "Agree and start",
   },
@@ -3751,7 +3751,7 @@ export const copy = {
     aiConsentTitle:
       "Tu tutor de IA y tus datos",
     aiConsentBody:
-      "Para escribir respuestas, correcciones y llamadas, el texto y las fotos que envías en el chat y tu voz en las llamadas se envían a OpenAI (Estados Unidos) para procesarlos. OpenAI no usa estos datos para entrenar sus modelos. Debes aceptar para usar el tutor de IA.",
+      "Para crear respuestas, correcciones, llamadas y análisis de exámenes orales, el texto que escribes, las fotos que envías y tu voz en las llamadas y los exámenes se envían a OpenAI, Anthropic y ElevenLabs (Estados Unidos) y a Mistral AI (Francia) para procesarlos. OpenAI y Anthropic no usan estos datos para entrenar sus modelos. Debes aceptar para usar el tutor de IA.",
     aiConsentAgree:
       "Aceptar y empezar",
   },

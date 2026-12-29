@@ -1,5 +1,5 @@
-import { APP_UPDATE_HEADER, type UpdateLevel } from "@/lib/appVersion";
-import { appPlatform, storeListingUrl } from "@/lib/platform";
+import { APP_UPDATE_HEADER, appVersion, compareVersions, type UpdateLevel } from "@/lib/appVersion";
+import { APP_STORE_LOOKUP_URLS, appPlatform, appStoreVersionIn, storeListingUrl } from "@/lib/platform";
 
 /**
  * Whether this build has been left behind, as the server sees it.
@@ -78,11 +78,32 @@ export type StoreUpdate = {
   available: boolean;
   /** Play versionCode of the build on offer. */
   code: number | null;
+  /** App Store에 올라간 버전 이름(iOS만 — App Store는 versionCode가 없다). */
+  version?: string | null;
   /** Play's own full-screen update flow can run. */
   immediate: boolean;
 };
 
+/**
+ * iOS는 App Store에 올라간 버전과 견준다. 서버 헤더의 "업데이트 권장"은 Play에 나간 버전 기준이라
+ * 아이폰에는 아직 없는 버전을 권할 수 있으므로, 못 물었을 때도 null(서버 헤더로) 대신 "없음"으로 답한다.
+ * 최소 지원 버전 밑(required)은 서버가 정한 그대로 막는다.
+ */
+async function checkAppStoreUpdate(): Promise<StoreUpdate> {
+  for (const url of APP_STORE_LOOKUP_URLS) {
+    try {
+      const response = await fetch(url);
+      const version = response.ok ? appStoreVersionIn(await response.text()) : null;
+      if (version) return { available: compareVersions(version, appVersion()) > 0, code: null, version, immediate: false };
+    } catch {
+      // 오프라인·차단: 다음 주소로, 다 안 되면 아래로.
+    }
+  }
+  return { available: false, code: null, version: null, immediate: false };
+}
+
 export async function checkStoreUpdate(): Promise<StoreUpdate | null> {
+  if (appPlatform() === "ios") return checkAppStoreUpdate();
   if (appPlatform() !== "android") return null;
   try {
     const { AppUpdate, AppUpdateAvailability } = await import("@capawesome/capacitor-app-update");
