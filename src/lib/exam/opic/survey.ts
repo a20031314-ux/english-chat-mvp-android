@@ -72,3 +72,37 @@ export function surveyTopics(picks: readonly string[]): string[] {
   const works = picks.some((pick) => pick.startsWith("job-") && pick !== "job-none");
   return ["home", ...(works ? [WORK_TOPIC] : []), ...picks];
 }
+
+/** 주제의 화면 이름 — 설문에서 고르는 것은 설문의 이름 그대로. */
+export const TOPIC_NAME: Readonly<Record<string, keyof UICopy>> = {
+  ...Object.fromEntries(SURVEY[3]!.flatMap((group) => group.options.map((option) => [option.id, option.name]))),
+  home: "opicTopicHome",
+  workplace: "opicTopicWorkplace",
+  family: "opicTopicFamily",
+  food: "opicTopicFood",
+  recycling: "opicTopicRecycling",
+  nature: "opicTopicNature",
+  weather: "opicTopicWeather",
+  internet: "opicTopicInternet",
+  transport: "opicTopicTransport",
+  banks: "opicTopicBanks",
+  hotels: "opicTopicHotels",
+  plans: "opicTopicPlans",
+  health: "opicTopicHealth",
+  restaurants: "opicTopicRestaurants",
+  gatherings: "opicTopicGatherings",
+  clothes: "opicTopicClothes",
+  jobs: "opicTopicJobs",
+  furniture: "opicTopicFurniture",
+  phones: "opicTopicPhones",
+  chores: "opicTopicChores",
+  holidays: "opicTopicHolidays",
+  library: "opicTopicLibrary",
+  hair: "opicTopicHair",
+  festivals: "opicTopicFestivals",
+  neighborhood: "opicTopicNeighborhood",
+  freetime: "opicTopicFreetime",
+  calls: "opicTopicCalls",
+  citycountry: "opicTopicCitycountry",
+  environment: "opicTopicEnvironment",
+};

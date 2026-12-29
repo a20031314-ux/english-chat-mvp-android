@@ -7,8 +7,10 @@ import { TTSButton } from "@/components/TTSButton";
 import type { UICopy } from "@/lib/copy";
 import { gradeRange, isAnswered, type Heard, type Reached } from "@/lib/exam/opic/analysis";
 import type { Kind } from "@/lib/exam/opic/diagnosis";
+import { questionTopic, weakKinds, type DrillKind } from "@/lib/exam/opic/drill";
 import { playRecording, type Recording } from "@/lib/exam/opic/recorder";
 import type { Answer, Attempt, Stuck } from "@/lib/exam/opic/store";
+import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 
 /**
  * 답안 분석 결과 — 예상 등급(범위)·까닭·다음 등급에 필요한 것 → 문항 줄 → 문항 하나(내 답변 · 판단 · 교정 · 다듬은 답 · 다시 말하기).
@@ -17,8 +19,14 @@ import type { Answer, Attempt, Stuck } from "@/lib/exam/opic/store";
 
 export function kindName(ui: UICopy, attempt: Attempt, index: number): string {
   // 쉬운 진단은 비교 자리에 습관을 묻는다(diagnosis.ts slotsFor).
-  const { kind } = attempt.answers[index]!.question;
-  if (kind === "compare" && !attempt.mock && attempt.level <= 2) return ui.opicRoutine;
+  const { id, kind } = attempt.answers[index]!.question;
+  if (kind === "compare" && !attempt.mock && !attempt.drill && attempt.level <= 2) return ui.opicRoutine;
+  const topic = questionTopic(id);
+  const name = topic ? TOPIC_NAME[topic] : undefined;
+  return name ? `${baseKindName(ui, kind)} · ${ui[name] as string}` : baseKindName(ui, kind);
+}
+
+export function baseKindName(ui: UICopy, kind: Kind): string {
   const names: Record<Kind, string> = {
     describe: ui.topicDescribing,
     past: ui.opicPast,
@@ -33,26 +41,56 @@ export function kindName(ui: UICopy, attempt: Attempt, index: number): string {
   return names[kind];
 }
 
+/** 모의고사에서 답 없이 지나간 문항 — 넘겼는지, 시간이 끝나 못 왔는지. */
+function passed(attempt: Attempt, index: number): "skipped" | "unseen" | null {
+  const answer = attempt.answers[index]!;
+  if (!attempt.mock || isAnswered(answer.heard)) return null;
+  return answer.reached ? "skipped" : "unseen";
+}
+
+function statusName(ui: UICopy, attempt: Attempt, index: number, reached: Reached): string {
+  const how = passed(attempt, index);
+  return how ? (how === "skipped" ? ui.opicSkippedOne : ui.opicUnseen) : reachedName(ui, reached);
+}
+
 function reachedName(ui: UICopy, reached: Reached): string {
   return { full: ui.opicFull, part: ui.opicPart, off: ui.opicOff, none: ui.opicNone }[reached];
 }
 
 const TONE: Record<Reached, string> = { full: "text-good", part: "text-warn", off: "text-bad", none: "text-bad" };
 
-export function RangeCard({ ui, attempt }: { ui: UICopy; attempt: Attempt }) {
+export function RangeCard({ ui, attempt, onDrill }: { ui: UICopy; attempt: Attempt; onDrill: (kinds: DrillKind[]) => void }) {
   const report = attempt.report;
   if (!report) return null;
+  const skipped = attempt.answers.flatMap((_, index) => (passed(attempt, index) === "skipped" ? [index + 1] : []));
+  const weak = weakKinds(attempt);
   return (
     <section data-opic-range className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-body text-slate-300">{ui.opicRange}</h2>
-        <p dir="ltr" className="text-heading font-bold tabular-nums text-ink">{gradeRange(report)}</p>
-      </div>
-      <p dir="auto" className="text-body leading-relaxed text-slate-200">{report.why}</p>
+      {/* 고른 유형만 본 답으로는 등급을 말하지 않는다. */}
+      {attempt.drill ? null : (
+        <>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-body text-slate-300">{ui.opicRange}</h2>
+            <p dir="ltr" className="text-heading font-bold tabular-nums text-ink">{gradeRange(report)}</p>
+          </div>
+          <p dir="auto" className="text-body leading-relaxed text-slate-200">{report.why}</p>
+        </>
+      )}
+      {skipped.length ? (
+        <Block title={ui.opicSkipped}>
+          <p data-opic-skipped className="text-body tabular-nums text-ink">{skipped.join(", ")}</p>
+        </Block>
+      ) : null}
       {report.next.length ? (
         <Block title={ui.opicNextGrade}>
           <Lines lines={report.next} />
         </Block>
+      ) : null}
+      {weak.length ? (
+        <button type="button" data-opic-weak onClick={() => onDrill(weak)} className="flex min-h-12 flex-wrap items-center justify-center gap-x-2 rounded-2xl bg-platinum px-5 py-2 text-chat font-semibold text-canvas hover:bg-platinum-hover">
+          <span>{ui.opicDrillWeak}</span>
+          <span className="text-note font-normal">{weak.map((kind) => baseKindName(ui, kind)).join(" · ")}</span>
+        </button>
       ) : null}
     </section>
   );
@@ -60,7 +98,7 @@ export function RangeCard({ ui, attempt }: { ui: UICopy; attempt: Attempt }) {
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5 border-t border-line pt-3">
+    <div className="flex flex-col gap-1.5 border-t border-line pt-3 first:border-t-0 first:pt-0">
       <h3 className="text-note font-semibold text-slate-400">{title}</h3>
       {children}
     </div>
@@ -92,7 +130,7 @@ export function QuestionRows({ ui, attempt, onOpen }: { ui: UICopy; attempt: Att
                   <span className="text-chat font-semibold text-ink">
                     {index + 1}. {kindName(ui, attempt, index)}
                   </span>
-                  {row ? <span className={`shrink-0 text-note ${TONE[row.reached]}`}>{reachedName(ui, row.reached)}</span> : null}
+                  {row ? <span className={`shrink-0 text-note ${TONE[row.reached]}`}>{statusName(ui, attempt, index, row.reached)}</span> : null}
                 </span>
                 {row?.first ? (
                   <span dir="auto" className="text-note leading-relaxed text-slate-300">
@@ -154,7 +192,7 @@ export function QuestionDetail({ ui, attempt, index, comparing, onRetry, onStuck
           <p dir="ltr" className="min-w-0 flex-1 text-body leading-relaxed text-slate-200">{answer.question.text}</p>
           <TTSButton text={answer.question.text} lang={EXAM_SPEECH} voice={EXAM_VOICE} ariaLabel={ui.listen} />
         </div>
-        {row ? <p className={`text-body font-semibold ${TONE[row.reached]}`}>{reachedName(ui, row.reached)}</p> : null}
+        {row ? <p className={`text-body font-semibold ${TONE[row.reached]}`}>{statusName(ui, attempt, index, row.reached)}</p> : null}
         {row?.missing.length ? (
           <Block title={ui.opicMissing}>
             <Lines lines={row.missing} />

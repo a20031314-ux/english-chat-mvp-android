@@ -75,7 +75,7 @@ const topicOf = (id: string): Topic => TOPICS.find((topic) => topic.id === id)!;
 const playOf = (id: string): RolePlay => ROLEPLAYS.find((play) => play.id === id)!;
 const bandOf = (level: Level) => (level <= 4 ? "low" : "high");
 
-function chooser(random: () => number) {
+export function chooser(random: () => number) {
   return <T extends string | number>(list: readonly T[], weightOf: (one: T) => number | undefined): T => {
     const known = list.map(weightOf);
     const least = Math.min(...known.filter((value): value is number => value !== undefined && value > 0));
@@ -173,7 +173,7 @@ export function replanMock(plan: MockPlan, input: MockInput): MockPlan {
 
 const KIND: Record<string, Kind> = { D: "describe", R: "routine", C: "compare", P: "past", I: "issue", Q: "ask" };
 
-function listed(items: readonly string[]): string {
+export function listed(items: readonly string[]): string {
   return items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
 }
 

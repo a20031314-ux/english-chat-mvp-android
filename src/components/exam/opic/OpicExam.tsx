@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
+import { DrillSetup } from "@/components/exam/opic/Drill";
 import { ExamFrame, NextButton, PlainButton } from "@/components/exam/opic/ExamParts";
 import { Announce, BeginScreen, RelevelScreen, SurveyScreen } from "@/components/exam/opic/Mock";
 import { QuestionScreen } from "@/components/exam/opic/QuestionScreen";
@@ -12,6 +13,7 @@ import type { UICopy } from "@/lib/copy";
 import { gradeRange } from "@/lib/exam/opic/analysis";
 import { OpicLimit, analyzeAttempt, compareAgain, hear, loadWeights } from "@/lib/exam/opic/client";
 import { pickDiagnosis, type Level } from "@/lib/exam/opic/diagnosis";
+import { pickDrill, type DrillPick } from "@/lib/exam/opic/drill";
 import { EXAM_MS, RELEVEL_AFTER, SAMPLE_QUESTION, mockQuestions, planMock, relevelled, replanMock, topicOfQuestion, type MockInput, type MockPlan, type Relevel, type Weights } from "@/lib/exam/opic/mock";
 import { KEEP_ATTEMPTS, loadAttempts, removeAttempt, saveAttempt, type Attempt } from "@/lib/exam/opic/store";
 import type { Recording } from "@/lib/exam/opic/recorder";
@@ -19,15 +21,16 @@ import { surveyTopics } from "@/lib/exam/opic/survey";
 
 /**
  * 오픽 — 실전 모의고사: 설문 → 난이도 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(7번 뒤 난이도 다시 고르기).
- * 짧은 진단: 난이도 → 기기 점검 → 다섯 문항. 둘 다 끝나면 답안 분석 → 문항별 결과·다시 말하기.
+ * 짧은 진단: 난이도 → 기기 점검 → 다섯 문항. 골라 연습: 유형·주제 고르기 → 난이도 → 고른 문항. 모두 끝나면 답안 분석 → 문항별 결과·다시 말하기.
  * 녹음·답·분석은 이 폰에만(lib/exam/opic/store.ts). 이 화면들에는 광고가 없다.
  */
 
 type Screen =
   | { at: "home" }
   | { at: "survey" }
-  /** survey가 있으면 모의고사, 없으면 짧은 진단. */
-  | { at: "level"; survey?: string[] }
+  | { at: "drill"; start: DrillPick; weights: Weights }
+  /** survey가 있으면 모의고사, drill이 있으면 골라 연습, 없으면 짧은 진단. */
+  | { at: "level"; survey?: string[]; drill?: { pick: DrillPick; weights: Weights } }
   | { at: "device"; level: Level; survey?: string[] }
   | { at: "sample"; level: Level; survey: string[] }
   | { at: "begin"; level: Level; survey: string[] }
@@ -153,11 +156,31 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
     return () => window.clearInterval(timer);
   }, [screen.at, endAt]);
 
+  const openDrill = async (kinds: DrillPick["kinds"] | null) => {
+    if (starting) return;
+    setStarting(true);
+    const table = await (weights.current ??= loadWeights());
+    setStarting(false);
+    const before = attempts?.find((one) => one.drill)?.drill;
+    setScreen({ at: "drill", weights: table, start: kinds ? { mode: "only", kinds, topics: [], count: before?.count ?? 5 } : (before ?? { mode: "only", kinds: [], topics: [], count: 5 }) });
+  };
+
+  const beginDrill = (level: Level, pick: DrillPick, table: Weights) => {
+    const at = Date.now();
+    const seen = (attempts ?? []).slice(0, 8).flatMap((one) => one.answers.map((answer) => answer.question.id));
+    hearing.current = [];
+    exam.current = null;
+    setEndAt(null);
+    openAttempt({ id: `opic-${at}`, at, level, report: null, drill: pick, answers: pickDrill(pick, level, table, seen).map((question) => ({ question, recording: null, heard: null, notes: null })) });
+    setScreen({ at: "question", index: 0 });
+  };
+
   const answered = (index: number, recording: Recording | null, timeUp = false) => {
     const id = latest.current?.id;
     const last = timeUp || index + 1 >= (latest.current?.answers.length ?? 0);
     // 끝까지 풀어야 저장한다 — 그만두면 남기지 않는다.
-    change(index, { recording }, last);
+    // 말하기 전에 시간이 끝난 문항은 넘긴 것이 아니다.
+    change(index, { recording, ...(timeUp && !recording ? {} : { reached: true as const }) }, last);
     // 다음 문항을 듣는 동안 앞 답을 받아쓴다. 실패는 분석할 때 다시.
     hearing.current.push(
       hear(recording, isPremium).then(
@@ -221,10 +244,17 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
 
   const total = attempt?.answers.length ?? 0;
   let body: ReactNode;
-  if (screen.at === "survey") {
+  if (screen.at === "drill") {
+    const { weights: table, start } = screen;
+    body = (
+      <Plain title={ui.opicDrill} back={ui.guideClose} onBack={goHome}>
+        <DrillSetup ui={ui} start={start} level={attempts?.[0]?.level ?? 3} weights={table} onNext={(pick) => setScreen({ at: "level", drill: { pick, weights: table } })} />
+      </Plain>
+    );
+  } else if (screen.at === "survey") {
     body = <SurveyScreen ui={ui} start={attempts?.find((one) => one.mock)?.mock?.survey ?? []} onDone={(survey) => setScreen({ at: "level", survey })} onClose={goHome} />;
   } else if (screen.at === "level") {
-    body = <LevelScreen ui={ui} start={attempts?.[0]?.level ?? null} onPick={(level) => setScreen({ at: "device", level, survey: screen.survey })} onClose={goHome} />;
+    body = <LevelScreen ui={ui} start={attempts?.[0]?.level ?? null} onPick={(level) => (screen.drill ? beginDrill(level, screen.drill.pick, screen.drill.weights) : setScreen({ at: "device", level, survey: screen.survey }))} onClose={goHome} />;
   } else if (screen.at === "device") {
     const { level, survey } = screen;
     body = <DeviceScreen ui={ui} onReady={() => (survey ? setScreen({ at: "sample", level, survey }) : begin(level))} onClose={goHome} />;
@@ -298,14 +328,14 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
     body = (
       <Plain
         key={detail === null ? "result" : `detail-${detail}`}
-        title={detail === null ? (attempt.mock ? ui.opicMock : ui.opicQuick) : `${detail + 1}. ${kindName(ui, attempt, detail)}`}
+        title={detail === null ? (attemptName(ui, attempt)) : `${detail + 1}. ${kindName(ui, attempt, detail)}`}
         back={ui.guideClose}
         onBack={detail === null ? goHome : () => setScreen({ at: "result" })}
         inner={detail !== null}
       >
         {detail === null ? (
           <>
-            <RangeCard ui={ui} attempt={attempt} />
+            <RangeCard ui={ui} attempt={attempt} onDrill={(kinds) => void openDrill(kinds)} />
             <QuestionRows ui={ui} attempt={attempt} onOpen={(index) => setScreen({ at: "detail", index })} />
             <button
               type="button"
@@ -347,6 +377,7 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
           }}
         />
         <StartCard name={ui.opicQuick} meta={ui.opicQuickMeta} label={ui.fcStart} mark="quick" disabled={!attempts} onStart={() => setScreen({ at: "level" })} />
+        <StartCard name={ui.opicDrill} meta={ui.opicDrillMeta} label={ui.fcStart} mark="drill" disabled={!attempts || starting} onStart={() => void openDrill(null)} />
         {attempts?.length ? (
           <ul className="flex flex-col gap-2">
             {attempts.map((one) => (
@@ -362,10 +393,10 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
                   className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-start hover:bg-white/5"
                 >
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-body text-ink">{one.mock ? ui.opicMock : ui.opicQuick}</span>
+                    <span className="text-body text-ink">{attemptName(ui, one)}</span>
                     <span className="text-note text-slate-300">{new Date(one.at).toLocaleDateString(locale, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</span>
                   </span>
-                  <span dir="ltr" className="text-chat font-semibold text-ink">{one.report ? gradeRange(one.report) : ui.opicAnalyze}</span>
+                  <span dir="ltr" className="text-chat font-semibold text-ink">{!one.report ? ui.opicAnalyze : one.drill ? ui.opicDrillCount.replace("{n}", String(one.answers.length)) : gradeRange(one.report)}</span>
                   <span aria-hidden className="text-title text-slate-400 rtl:rotate-180">›</span>
                 </button>
               </li>
@@ -394,7 +425,11 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
   );
 }
 
-function StartCard({ name, meta, label, mark, disabled, onStart }: { name: string; meta: string; label: string; mark: "mock" | "quick"; disabled: boolean; onStart: () => void }) {
+function attemptName(ui: UICopy, attempt: Attempt): string {
+  return attempt.mock ? ui.opicMock : attempt.drill ? ui.opicDrill : ui.opicQuick;
+}
+
+function StartCard({ name, meta, label, mark, disabled, onStart }: { name: string; meta: string; label: string; mark: "mock" | "quick" | "drill"; disabled: boolean; onStart: () => void }) {
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4">
       <div className="flex items-baseline justify-between gap-3">

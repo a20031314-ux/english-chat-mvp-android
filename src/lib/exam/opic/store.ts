@@ -1,5 +1,6 @@
 import type { AgainNotes, AnswerNotes, Heard, Report } from "./analysis.ts";
 import type { Level, Question } from "./diagnosis.ts";
+import type { DrillPick } from "./drill.ts";
 import type { Relevel } from "./mock.ts";
 import type { Recording } from "./recorder.ts";
 
@@ -16,6 +17,8 @@ export type Answer = {
   heard: Heard | null;
   notes: AnswerNotes | null;
   stuck?: Stuck;
+  /** 이 문항까지 왔나 — 답이 없는데 왔으면 넘긴 것, 못 왔으면 시간이 끝난 것. */
+  reached?: true;
   /** 다시 말하기 — 마지막 한 번. */
   again?: { recording: Recording | null; heard: Heard; notes: AgainNotes | null };
 };
@@ -25,8 +28,10 @@ export type Attempt = {
   level: Level;
   answers: Answer[];
   report: Report | null;
-  /** 40분 모의고사에만 — 설문에서 고른 것과 7번 뒤 다시 고른 난이도. 없으면 짧은 진단. */
+  /** 40분 모의고사에만 — 설문에서 고른 것과 7번 뒤 다시 고른 난이도. mock도 drill도 없으면 짧은 진단. */
   mock?: { survey: string[]; relevel: Relevel };
+  /** 골라 연습에만 — 고른 것. */
+  drill?: DrillPick;
 };
 
 const DB = "opicExam";
