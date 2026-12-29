@@ -6,7 +6,7 @@
     { "id": "guide", "area": "shell", "name": "사용법", "copy": "guideOpen", "does": "상단 ? — 지금 탭의 장, 맨 앞 탭은 쓸 기능 고르기. 장마다 넘겨 보기 장면만(14개 앱 언어, 칸 칩 → 첫 장 핵심, 넘기면 세부 — 기능 이름·설명은 그림 안), 장면 없는 장은 안 보임", "code": ["src/components/GuideSheet.tsx", "src/lib/guide/slides.ts"], "status": "live", "replaces": ["학습 흐름", "장마다 카드 둘·칸 글", "노트·단어장 장"] },
     { "id": "whats-new", "area": "shell", "name": "새로워진 점", "copy": "whatsNewTitle", "does": "업데이트 뒤 한 번, 앱 언어별 캡처", "code": ["src/components/WhatsNewSheet.tsx", "src/lib/whatsNew.ts"], "status": "live" },
 
-    { "id": "feedback", "area": "feedback", "name": "의견 보내기", "copy": "feedbackOpen", "does": "상단 💬 — 글·사진, 반영되면 소식 시트와 포인트", "code": ["src/components/FeedbackButton.tsx", "src/components/FeedbackFixedSheet.tsx"], "status": "live" },
+    { "id": "feedback", "area": "feedback", "name": "공지·제보 게시판", "copy": "noticeBoardTitle", "does": "상단 💬 — 공지(운영자, 맨 위) · 제보(모두에게 보임, 이름 없음, 운영자 답변, 남의 글 신고·차단) · 제보하기(게시판에 올리기 / 운영자에게만, 화면 사진은 운영자만), 반영되면 소식 시트와 포인트. 운영자는 /ops 게시판", "code": ["src/components/NoticeBoard.tsx", "src/components/FeedbackSheet.tsx", "src/lib/noticeBoard.ts", "src/components/FeedbackFixedSheet.tsx"], "status": "live", "replaces": ["의견 보내기 버튼"] },
 
     { "id": "tutor-row", "area": "talk", "name": "AI 튜터 줄", "copy": null, "does": "대화 탭과 같이 숨김(`lib/community.ts`) — 대화 탭 맨 위 — 고른·팔로우한 튜터마다 한 줄, 마지막 말, 📞 통화 문 하나, 숙제 줄·점", "code": ["src/components/AiTutorRow.tsx", "src/lib/tutorFollows.ts"], "status": "live" },
 
