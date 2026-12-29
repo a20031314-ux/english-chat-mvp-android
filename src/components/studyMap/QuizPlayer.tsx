@@ -1699,8 +1699,13 @@ function OrderView({
   return (
     <div className="flex flex-col gap-3">
       {/* 뜻 줄이 없으면(앱 언어 = 학습 언어) 듣고 맞추기. */}
-      {quizGloss(question.gloss, locale, language) === null ? (
-        <TTSButton text={question.text} lang={tag} voice={SCRIPT_VOICES.me} className="self-start" />
+      {question.lead ? (
+        <p dir="auto" data-quiz-lead className="rounded-xl bg-white/[0.04] px-3 py-2 text-chat text-slate-300">
+          {question.lead}
+        </p>
+      ) : null}
+      {question.lead && !answered ? null : quizGloss(question.gloss, locale, language) === null ? (
+        question.lead ? null : <TTSButton text={question.text} lang={tag} voice={SCRIPT_VOICES.me} className="self-start" />
       ) : (
         <p dir="auto" className="text-note text-slate-400">
           {quizGloss(question.gloss, locale, language)}

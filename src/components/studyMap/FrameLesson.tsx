@@ -13,6 +13,7 @@ import { usePremium } from "@/contexts/PremiumContext";
 import { apiUrl } from "@/lib/apiBase";
 import { entitlementHeaders } from "@/lib/billing/billingService";
 import type { UICopy } from "@/lib/copy";
+import { wordQuizOpen } from "@/lib/exams";
 import { fallbackTurns, lessonPassed, type FrameLesson as Lesson, type LessonStep, type LessonTurn } from "@/lib/curriculum/frameLesson";
 import { noteDayResult } from "@/lib/curriculum/dayLog";
 import type { Frame } from "@/lib/curriculum/frames";
@@ -524,11 +525,13 @@ export function FrameLesson({
                 </li>
               ))}
             </ul>
-            <div className="flex items-center justify-end gap-2">
-              <button type="button" data-lesson-next onClick={goNext} className="rounded-full bg-white/90 px-5 py-1.5 text-caption font-semibold text-slate-900">
-                {ui.lessonToQuiz}
-              </button>
-            </div>
+            {wordQuizOpen(language) ? (
+              <div className="flex items-center justify-end gap-2">
+                <button type="button" data-lesson-next onClick={goNext} className="rounded-full bg-white/90 px-5 py-1.5 text-caption font-semibold text-slate-900">
+                  {ui.lessonToQuiz}
+                </button>
+              </div>
+            ) : null}
           </div>
         ) : null}
 

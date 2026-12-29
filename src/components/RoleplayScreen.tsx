@@ -15,6 +15,7 @@ import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
 import { usePremium } from "@/contexts/PremiumContext";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
+import { wordQuizOpen } from "@/lib/exams";
 import { refreshLedgerSoon } from "@/lib/learner/ledgerClient";
 import type { LearningLanguageCode } from "@/lib/learningLanguages";
 import { openLettersBank } from "@/lib/curriculum/lettersOpen";
@@ -420,7 +421,7 @@ export function RoleplayScreen({
     let cancelled = false;
     setDirecting(true);
     // 요즘 퀴즈로 배운 낱말·표현을 튜터에게(대화에 녹이기만 — director.ts recent).
-    const recent = scenario.openEnded ? recentLearned(readLedger(scenario.language), Date.now() / 1000) : [];
+    const recent = scenario.openEnded && wordQuizOpen(scenario.language) ? recentLearned(readLedger(scenario.language), Date.now() / 1000) : [];
     // 코치 띠의 바른 문장을 따라 말한 차례인가 → 앱이 채점하고(gradeRedo), 튜터에겐 띠 문장을 실어 맞장구만.
     // 일본어·중국어는 받아쓰기가 가나·한자를 바꿔 써 낱말 대조가 못 알아봄(점검 2026-11-19 준호 ✓ 한 번도 없음) — 감독 판단(saidAgain)을 같이 본다.
     const heardNow = instruction.request.heard;
@@ -1089,7 +1090,7 @@ export function RoleplayScreen({
             justEnded
           />
         ) : null}
-        <div className="px-4"><CallGrowthPairs ui={ui} language={scenario.language} locale={nativeLanguage} since={Math.floor(openedAt.current / 1000)} /></div>
+        {wordQuizOpen(scenario.language) ? <div className="px-4"><CallGrowthPairs ui={ui} language={scenario.language} locale={nativeLanguage} since={Math.floor(openedAt.current / 1000)} /></div> : null}
         {lettersBeginner && scenario.openEnded ? (
           <LettersHomework
             ui={ui}

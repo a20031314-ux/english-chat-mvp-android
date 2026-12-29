@@ -9,6 +9,7 @@ import type { LessonScene } from "@/lib/curriculum/lessonKey";
 import { readLedger } from "@/lib/curriculum/logLedger";
 import { studyFor, type StudyWith } from "@/lib/curriculum/wordUse";
 import type { UICopy } from "@/lib/copy";
+import { wordQuizOpen } from "@/lib/exams";
 
 /**
  * 같이 배우기 칩 줄(`lbStudyWith`) — 한 기능, 여러 자리(2026-11-09):
@@ -32,7 +33,8 @@ export function StudyChipRow({
   scene?: LessonScene;
   title?: boolean;
 }) {
-  if (!list.length) return null;
+  // 시험이 있는 언어는 단어·문법 수업으로 가는 문을 두지 않는다(lib/exams.ts).
+  if (!list.length || !wordQuizOpen(language)) return null;
   return (
     <div data-study-with className={title ? "mt-3" : "mt-1.5"}>
       {title ? <p className="text-meta text-slate-500">{ui.lbStudyWith}</p> : null}
@@ -81,6 +83,6 @@ export function StudyChips({
     () => studyFor({ language, locale, line, said, events: readLedger(language), dayOf: (t) => dayOfSeconds(t) }),
     [language, locale, line, said],
   );
-  if (!list.length) return <>{fallback}</>;
+  if (!list.length || !wordQuizOpen(language)) return <>{fallback}</>;
   return <StudyChipRow ui={ui} language={language} list={list} above={above} scene={scene} title={title} />;
 }

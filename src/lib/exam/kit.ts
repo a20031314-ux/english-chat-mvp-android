@@ -1,0 +1,35 @@
+import type { ReactNode } from "react";
+import type { Locale, UICopy } from "../copy.ts";
+
+/**
+ * 시험 하나가 시험 탭(components/exam/ExamTab.tsx)에 내주는 것. 시험을 열 때 ExamTab의 KITS에 한 줄.
+ * 시험 화면 순서는 어느 시험이나 같다: 지금 풀 문제 · 유형 골라 풀기 · 실전 모의고사 · 지난 결과.
+ */
+
+/** 시험 자료의 이름(유형·묶음) — 앱 언어가 한국어면 ko, 아니면 en. 시험 용어라 문구 표가 아니라 자료에 둔다. */
+export type ExamText = { ko: string; en: string };
+export const examText = (text: ExamText, locale: string): string => (locale === "ko" ? text.ko : text.en);
+
+export type ExamType = { id: string; name: ExamText; /** 낼 문제가 있는 유형만 true. */ ready: boolean };
+/** 유형 구조도의 한 묶음 — where는 시험에서의 자리(예: 11~13번 문제). */
+export type ExamGroup = { id: string; name: ExamText; where?: ExamText; types: readonly ExamType[] };
+
+export type ExamNext = { itemId: string; typeId: string; /** 카드에 보일 문제. */ text: string };
+export type ExamScreen = { ui: UICopy; locale: Locale; onClose: () => void };
+
+export type ExamKit = {
+  groups: readonly ExamGroup[];
+  /** 카드에 보일, 지금 풀 문제. */
+  next: () => Promise<ExamNext | null>;
+  /** 전체 화면 풀기 — itemId면 그 문제부터, typeId면 그 유형만. */
+  Practice: (props: ExamScreen & { itemId?: string; typeId?: string }) => ReactNode;
+  /** 실전 모의고사. 없으면 준비 중. */
+  Mock?: (props: ExamScreen) => ReactNode;
+  /** 지난 결과. */
+  Past: (props: ExamScreen) => ReactNode;
+};
+
+export const typeName = (groups: readonly ExamGroup[], id: string, locale: string): string => {
+  const type = groups.flatMap((group) => group.types).find((one) => one.id === id);
+  return type ? examText(type.name, locale) : "";
+};

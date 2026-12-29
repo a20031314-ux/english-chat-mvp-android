@@ -180,11 +180,11 @@ export function finishChoosing(skip = false) {
   save({ off: skip ? [] : current.off, chosen: true });
 }
 
-/** 하단 탭 id(AppHome `AppTab`과 같은 이름). map = 홈, talk = 회화, log = 기록. */
+/** 하단 탭 id(AppHome `AppTab`과 같은 이름). exam = 시험, talk = 회화, map = 홈, log = 기록. */
 export type BottomTabId = "map" | "exam" | "talk" | "video" | "people" | "rooms" | "log";
 
 /**
- * 하단 탭(창구 모드 제외) — 홈 · 시험 · 회화 · 영상 · 기록(사용자 2026-12-29 "광고구조, ui도 다시짜고"). AppHome과 구조도 미리보기가 같이 쓴다.
+ * 하단 탭(창구 모드 제외) — 시험이 있는 학습 언어(영어)는 시험 · 회화 · 영상, 없는 언어는 홈 · 회화 · 영상 · 기록(사용자 2026-12-29). AppHome과 구조도 미리보기가 같이 쓴다.
  * - social: 플랫폼에 사람 기능이 있는지(커뮤니티 숨김·iOS 1차는 없음). 있으면 회화 뒤에 사람 · Room.
  * - exam: 이 학습 언어에 시험이 있는지(lib/exams.ts — 영어만).
  * AI 채팅·통화는 탭이 아니라 회화 안에서 열린다.
@@ -192,12 +192,11 @@ export type BottomTabId = "map" | "exam" | "talk" | "video" | "people" | "rooms"
 export function bottomTabs(off: readonly FeatureId[], { social, exam }: { social: boolean; exam: boolean }): BottomTabId[] {
   const on = (feature: FeatureId) => isFeatureOn(off, feature);
   return [
-    "map",
-    ...(exam ? (["exam"] as const) : []),
+    exam ? "exam" : "map",
     "talk",
     ...(social && on("people") ? (["people"] as const) : []),
     ...(social && on("rooms") ? (["rooms"] as const) : []),
     ...(on("video") ? (["video"] as const) : []),
-    "log",
+    ...(exam ? [] : (["log"] as const)),
   ];
 }

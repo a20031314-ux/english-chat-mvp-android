@@ -12977,27 +12977,162 @@
       "base": "HEAD",
       "head": "8e7f6354",
       "status": "open"
+    },
+    {
+      "id": "a261229-1-10",
+      "at": "2026-12-29 20:43",
+      "kind": "apply",
+      "from": "1",
+      "to": "2",
+      "what": "영어는 하단 탭이 시험·회화·영상 셋, 홈·퀴즈·기록·측정 표시는 시험이 없는 언어만(exams.ts wordQuizOpen)",
+      "files": [
+        "src/components/studyMap/DictNotes.tsx",
+        "src/components/studyMap/Dictionary.tsx",
+        "src/components/studyMap/FrameLesson.tsx",
+        "src/components/studyMap/InlineQuiz.tsx",
+        "src/components/studyMap/LessonHost.tsx",
+        "src/components/studyMap/QuizPlayer.tsx",
+        "src/components/studyMap/StudyChips.tsx",
+        "src/components/studyMap/StudyMapTab.tsx",
+        "src/components/studyMap/Logbank.tsx",
+        "src/components/studyMap/ExpressionCard.tsx",
+        "src/components/studyMap/BankFlip.tsx",
+        "src/components/studyMap/LanguageBank.tsx",
+        "src/components/studyMap/QuizEnd.tsx",
+        "src/components/studyMap/Quizbank.tsx",
+        "src/app/api/curriculum/item-lesson/route.ts",
+        "src/components/notes/NotebookSection.tsx",
+        "src/components/studyMap/FirstCheck.tsx",
+        "src/app/api/curriculum/words/route.ts",
+        "src/lib/curriculum/ladderQuiz.ts"
+      ],
+      "features": [
+        "처음 언어·튜터 고르기",
+        "사용법",
+        "새로워진 점",
+        "튜터 프로필",
+        "AI 채팅",
+        "문장 고치기",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "이렇게도 말할 수 있었어요",
+        "시험",
+        "첫 측정",
+        "AI 튜터 체험하기",
+        "배운 것",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "단어 사전",
+        "넘겨 보기",
+        "소재 수업",
+        "같이 배우기",
+        "사전 주석",
+        "칸 설명",
+        "사전에서 찾기"
+      ],
+      "base": "314bf0b0",
+      "head": "314bf0b0",
+      "status": "open"
+    },
+    {
+      "id": "a261229-1-11",
+      "at": "2026-12-29 20:43",
+      "kind": "apply",
+      "from": "1",
+      "to": "3",
+      "what": "영어는 하단 탭이 시험·회화·영상 셋, 홈·퀴즈·기록·측정 표시는 시험이 없는 언어만(exams.ts wordQuizOpen)",
+      "files": [
+        "src/components/RoleplayScreen.tsx",
+        "src/components/TutorSettings.tsx",
+        "src/components/roleplay/CallParts.tsx",
+        "src/components/CallHost.tsx",
+        "src/components/ChatWindow.tsx",
+        "src/components/RoleplayPast.tsx",
+        "src/components/conversation/LineTools.tsx",
+        "src/components/videoLearning/CurrentSubtitleCard.tsx",
+        "src/components/roleplay/CallReplay.tsx",
+        "src/components/ExpressionPeek.tsx",
+        "src/components/roleplay/CallRecap.tsx",
+        "src/components/roleplay/callHooks.ts",
+        "src/lib/pack/pack.ts"
+      ],
+      "features": [
+        "처음 언어·튜터 고르기",
+        "사용법",
+        "새로워진 점",
+        "튜터 프로필",
+        "AI 채팅",
+        "문장 고치기",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "이렇게도 말할 수 있었어요",
+        "시험",
+        "첫 측정",
+        "AI 튜터 체험하기",
+        "배운 것",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "단어 사전",
+        "넘겨 보기",
+        "소재 수업",
+        "같이 배우기",
+        "사전 주석",
+        "칸 설명",
+        "사전에서 찾기"
+      ],
+      "base": "314bf0b0",
+      "head": "314bf0b0",
+      "status": "open"
+    },
+    {
+      "id": "a261229-1-12",
+      "at": "2026-12-29 20:43",
+      "kind": "apply",
+      "from": "1",
+      "to": "4",
+      "what": "영어는 하단 탭이 시험·회화·영상 셋, 홈·퀴즈·기록·측정 표시는 시험이 없는 언어만(exams.ts wordQuizOpen)",
+      "files": [
+        "src/components/SentenceFix.tsx",
+        "src/components/SoloTalkTab.tsx",
+        "src/components/TutorDemo.tsx",
+        "src/components/AiTutorProfile.tsx"
+      ],
+      "features": [
+        "처음 언어·튜터 고르기",
+        "사용법",
+        "새로워진 점",
+        "튜터 프로필",
+        "AI 채팅",
+        "문장 고치기",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "이렇게도 말할 수 있었어요",
+        "시험",
+        "첫 측정",
+        "AI 튜터 체험하기",
+        "배운 것",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "단어 사전",
+        "넘겨 보기",
+        "소재 수업",
+        "같이 배우기",
+        "사전 주석",
+        "칸 설명",
+        "사전에서 찾기"
+      ],
+      "base": "314bf0b0",
+      "head": "314bf0b0",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-11-23 21:00",
-      "from": "2",
-      "base": "16b5da0cf417c762a583df784948a38a3e8251bc",
-      "head": "16b5da0",
-      "what": "통화 내 말 기다리기(0.9~2초) — 채팅 ⋮ 말 빠르기 아래·통화 ⓘ 창에 같은 칸(TurnWaitPicker), 새 문구 turnWait",
-      "tabs": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "asks": [
-        "a261123-2-2",
-        "a261123-2-3",
-        "a261123-2-4"
-      ]
-    },
     {
       "at": "2026-11-24 13:12",
       "from": "3",
@@ -13627,9 +13762,27 @@
         "a261229-1-8",
         "a261229-1-9"
       ]
+    },
+    {
+      "at": "2026-12-29 20:43",
+      "from": "1",
+      "base": "314bf0b0",
+      "head": "314bf0b0",
+      "what": "영어는 하단 탭이 시험·회화·영상 셋, 홈·퀴즈·기록·측정 표시는 시험이 없는 언어만(exams.ts wordQuizOpen)",
+      "tabs": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a261229-1-10",
+        "a261229-1-11",
+        "a261229-1-12"
+      ]
     }
   ],
   "seq": {
-    "261229-1": 9
+    "261229-1": 12
   }
 }

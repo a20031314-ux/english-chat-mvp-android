@@ -38,6 +38,7 @@
     "page:/": "shell",
     "components/AiTutorRow": "talk",
     "components/SoloTalkTab": "talk",
+    "components/TutorDemo": "talk",
     "components/SentenceFix": "talk",
     "components/TutorSettings": "speech",
     "components/AiTutorProfile": "people",
