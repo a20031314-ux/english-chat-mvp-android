@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Choice, CloseButton, ExamFrame, NextButton, PlainButton } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import type { UICopy } from "@/lib/copy";
-import { LEVELS, LEVEL_SAMPLES, type Level } from "@/lib/exam/opic/diagnosis";
+import { LEVELS, LEVEL_SAMPLES, type Level } from "@/lib/exam/opic/question";
 import { playRecording, recordAnswer, type AnswerRecorder, type Recording } from "@/lib/exam/opic/recorder";
 import { playTts, stopTts } from "@/lib/ttsPlayer";
 

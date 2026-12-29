@@ -11,7 +11,7 @@ export type ExamId = "opic" | "toeic" | "toefl";
 export type Exam = { id: ExamId; name: keyof UICopy; ready: boolean };
 
 export const EXAMS: readonly Exam[] = [
-  { id: "opic", name: "examOpic", ready: false },
+  { id: "opic", name: "examOpic", ready: true },
   { id: "toeic", name: "examToeic", ready: true },
   { id: "toefl", name: "examToefl", ready: true },
 ];

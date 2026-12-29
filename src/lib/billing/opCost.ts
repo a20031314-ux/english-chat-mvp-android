@@ -166,8 +166,9 @@ export const OP_COST: Record<string, OpCost> = {
   opicListen: { kind: "transcribe", seconds: 75, stt: "turn", basis: "assumed" },
   // 지시 약 750 + 질문·답 약 250토큰, 교정 여섯 + 다듬은 답 + 말할 거리 약 700토큰(앱 언어).
   opicAnswer: estimated("opicAnswer", { input: 1000, output: 700 }),
-  // 열다섯 문항 모의고사 — 지시 약 1,250 + 답 열다섯 약 3,400토큰, 문항별 판단 열다섯 + 등급 약 3,200토큰(앱 언어). 다섯 문항 진단은 이 셋 가운데 하나쯤.
+  // 열다섯 문항 모의고사 — 지시 약 1,250 + 답 열다섯 약 3,400토큰, 문항별 판단 열다섯 + 등급 약 3,200토큰(앱 언어).
   opicReport: estimated("opicReport", { input: 4700, output: 3200 }),
+  opicOne: estimated("opicReport", { input: 1500, output: 350 }),
   opicAgain: estimated("opicReport", { input: 900, output: 250 }),
 };
 

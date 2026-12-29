@@ -48,7 +48,7 @@ export function SurveyScreen({ ui, start, onDone, onClose }: { ui: UICopy; /** ì
 
 export function BeginScreen({ ui, busy, onStart, onClose }: { ui: UICopy; busy: boolean; onStart: () => void; onClose: () => void }) {
   return (
-    <ExamFrame title={ui.opicMock} right={<CloseButton label={ui.guideClose} onClick={onClose} />} footer={<NextButton label={ui.opicBeginStart} disabled={busy} onClick={onStart} />}>
+    <ExamFrame title={ui.examMock} right={<CloseButton label={ui.guideClose} onClick={onClose} />} footer={<NextButton label={ui.opicBeginStart} disabled={busy} onClick={onStart} />}>
       <Announce text="You are now ready to begin the test. Listen to each question carefully, and answer in as much detail as you can. Good luck." />
       <h2 className="text-heading font-bold">{ui.opicBegin}</h2>
       <ol className="flex flex-col gap-3 rounded-xl border border-exam-line bg-exam-paper p-4 text-chat">

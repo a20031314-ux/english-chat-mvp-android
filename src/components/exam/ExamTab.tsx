@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ItemPast, ItemPractice, itemNext } from "@/components/exam/ItemPractice";
-import { OpicExam } from "@/components/exam/opic/OpicExam";
+import { opicKit } from "@/components/exam/opic/OpicExam";
 import { TypeMap } from "@/components/exam/TypeMap";
 import { TabTitle } from "@/components/TabIcons";
 import type { Locale, UICopy } from "@/lib/copy";
@@ -28,14 +28,13 @@ const itemKit = (exam: ItemExam): ExamKit => ({
 
 /** 시험 → 내용. 시험을 열 때 여기 한 줄을 더하고 exams.ts의 ready를 켠다. */
 const KITS: Partial<Record<ExamId, ExamKit>> = {
-  // 아직 닫힘(exams.ts ready) — 유형 묶음과 모의고사를 채우면서 연다.
-  opic: { groups: [], next: async () => null, Practice: OpicExam, Past: OpicExam },
+  opic: opicKit,
   toeic: itemKit("toeic"),
   toefl: itemKit("toefl"),
 };
 const isOpen = (id: ExamId) => Boolean(KITS[id] && EXAMS.find((exam) => exam.id === id)?.ready);
 
-type Screen = { at: "practice"; itemId?: string; typeId?: string } | { at: "types" } | { at: "mock" } | { at: "past" };
+type Screen = { at: "practice"; itemId?: string; typeId?: string } | { at: "types" } | { at: "many" } | { at: "mock" } | { at: "past" };
 
 export function ExamTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
   const [exam, setExam] = useState<ExamId>(() => {
@@ -99,7 +98,7 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
   }, [kit, home]);
 
   const props: ExamScreen = { ui, locale, onClose: () => setScreen(null) };
-  const { Practice, Mock, Past } = kit;
+  const { Practice, Pick, Mock, Past } = kit;
   const back = screen?.at === "practice" && screen.typeId ? () => setScreen({ at: "types" }) : props.onClose;
   return (
     <>
@@ -122,7 +121,8 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
         <Row mark="mock" label={ui.examMock} soon={Mock ? undefined : ui.examSoon} onClick={() => setScreen({ at: "mock" })} />
         <Row mark="past" label={ui.examPast} onClick={() => setScreen({ at: "past" })} />
       </div>
-      {screen?.at === "types" ? <TypeMap {...props} groups={kit.groups} onPick={(typeId) => setScreen({ at: "practice", typeId })} /> : null}
+      {screen?.at === "types" ? <TypeMap {...props} groups={kit.groups} onPick={(typeId) => setScreen({ at: "practice", typeId })} onMany={Pick ? () => setScreen({ at: "many" }) : undefined} /> : null}
+      {screen?.at === "many" && Pick ? <Pick {...props} onClose={() => setScreen({ at: "types" })} /> : null}
       {screen?.at === "practice" ? <Practice {...props} itemId={screen.itemId} typeId={screen.typeId} onClose={back} /> : null}
       {screen?.at === "mock" && Mock ? <Mock {...props} /> : null}
       {screen?.at === "past" ? <Past {...props} /> : null}

@@ -1,5 +1,5 @@
 import { ROLEPLAYS, TOPICS, type Angle, type ProblemType, type RolePlay, type Topic } from "./bank.ts";
-import type { Kind, Level, Question } from "./diagnosis.ts";
+import type { Kind, Level, Question } from "./question.ts";
 
 /**
  * 40분 모의고사 출제 — 실제 시험의 자리 그대로(순수 모듈).

@@ -192,10 +192,11 @@ export const MODEL_CALLS_PER_REQUEST = {
   // learning language, and the ranking of candidates — up to three calls.
   // Uncounted until 2026-10-18 (scripts/cost-coverage.mjs found it).
   contentDiscovery: 3,
-  // 오픽 진단(api/exam/opic): 답 하나 받아쓰기 · 답 하나 교정(둘 다 진단 다섯 번, 모의고사 열둘~열다섯 번) · 모든 답을 함께 본 등급 · 다시 말한 답 견주기.
+  // 오픽 분석(api/exam/opic): 답 하나 받아쓰기 · 답 하나 교정(둘 다 문항마다) · 모든 답을 함께 본 등급 · 한 문제 연습의 판단 · 다시 말한 답 견주기.
   opicListen: 1,
   opicAnswer: 1,
   opicReport: 1,
+  opicOne: 1,
   opicAgain: 1,
 } as const;
 

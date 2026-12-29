@@ -6,7 +6,7 @@ import { RightWithChanges, SaidWithMistakes } from "@/components/RoleplayReview"
 import { TTSButton } from "@/components/TTSButton";
 import type { UICopy } from "@/lib/copy";
 import { gradeRange, isAnswered, type Heard, type Reached } from "@/lib/exam/opic/analysis";
-import type { Kind } from "@/lib/exam/opic/diagnosis";
+import type { Kind } from "@/lib/exam/opic/question";
 import { questionTopic, weakKinds, type DrillKind } from "@/lib/exam/opic/drill";
 import { playRecording, type Recording } from "@/lib/exam/opic/recorder";
 import type { Answer, Attempt, Stuck } from "@/lib/exam/opic/store";
@@ -14,13 +14,12 @@ import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 
 /**
  * 답안 분석 결과 — 예상 등급(범위)·까닭·다음 등급에 필요한 것 → 문항 줄 → 문항 하나(내 답변 · 판단 · 교정 · 다듬은 답 · 다시 말하기).
- * 발음은 다루지 않는다. 분석에 쓴 글은 진단할 때의 앱 언어 그대로다.
+ * 재는 표시(등급·답한 정도·말한 시간·잘한 것)는 모의고사 결과에만 — 연습에는 고칠 것과 쓸 말만 보인다.
+ * 발음은 다루지 않는다. 분석에 쓴 글은 분석할 때의 앱 언어 그대로다.
  */
 
 export function kindName(ui: UICopy, attempt: Attempt, index: number): string {
-  // 쉬운 진단은 비교 자리에 습관을 묻는다(diagnosis.ts slotsFor).
   const { id, kind } = attempt.answers[index]!.question;
-  if (kind === "compare" && !attempt.mock && !attempt.drill && attempt.level <= 2) return ui.opicRoutine;
   const topic = questionTopic(id);
   const name = topic ? TOPIC_NAME[topic] : undefined;
   return name ? `${baseKindName(ui, kind)} · ${ui[name] as string}` : baseKindName(ui, kind);
@@ -32,7 +31,6 @@ export function baseKindName(ui: UICopy, kind: Kind): string {
     past: ui.opicPast,
     compare: ui.opicCompare,
     solve: ui.opicSolve,
-    surprise: ui.opicSurprise,
     intro: ui.opicIntro,
     routine: ui.opicRoutine,
     ask: ui.opicAsk,
@@ -59,6 +57,7 @@ function reachedName(ui: UICopy, reached: Reached): string {
 
 const TONE: Record<Reached, string> = { full: "text-good", part: "text-warn", off: "text-bad", none: "text-bad" };
 
+/** 모의고사 결과에만. */
 export function RangeCard({ ui, attempt, onDrill }: { ui: UICopy; attempt: Attempt; onDrill: (kinds: DrillKind[]) => void }) {
   const report = attempt.report;
   if (!report) return null;
@@ -66,16 +65,11 @@ export function RangeCard({ ui, attempt, onDrill }: { ui: UICopy; attempt: Attem
   const weak = weakKinds(attempt);
   return (
     <section data-opic-range className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
-      {/* 고른 유형만 본 답으로는 등급을 말하지 않는다. */}
-      {attempt.drill ? null : (
-        <>
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-body text-slate-300">{ui.opicRange}</h2>
-            <p dir="ltr" className="text-heading font-bold tabular-nums text-ink">{gradeRange(report)}</p>
-          </div>
-          <p dir="auto" className="text-body leading-relaxed text-slate-200">{report.why}</p>
-        </>
-      )}
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-body text-slate-300">{ui.opicRange}</h2>
+        <p dir="ltr" className="text-heading font-bold tabular-nums text-ink">{gradeRange(report)}</p>
+      </div>
+      <p dir="auto" className="text-body leading-relaxed text-slate-200">{report.why}</p>
       {skipped.length ? (
         <Block title={ui.opicSkipped}>
           <p data-opic-skipped className="text-body tabular-nums text-ink">{skipped.join(", ")}</p>
@@ -130,7 +124,7 @@ export function QuestionRows({ ui, attempt, onOpen }: { ui: UICopy; attempt: Att
                   <span className="text-chat font-semibold text-ink">
                     {index + 1}. {kindName(ui, attempt, index)}
                   </span>
-                  {row ? <span className={`shrink-0 text-note ${TONE[row.reached]}`}>{statusName(ui, attempt, index, row.reached)}</span> : null}
+                  {row && attempt.mock ? <span className={`shrink-0 text-note ${TONE[row.reached]}`}>{statusName(ui, attempt, index, row.reached)}</span> : null}
                 </span>
                 {row?.first ? (
                   <span dir="auto" className="text-note leading-relaxed text-slate-300">
@@ -177,6 +171,7 @@ export function QuestionDetail({ ui, attempt, index, comparing, onRetry, onStuck
   const answer: Answer = attempt.answers[index]!;
   const row = attempt.report?.answers[index];
   const { heard, notes, again } = answer;
+  const measured = Boolean(attempt.mock);
   const spoke = isAnswered(heard);
   const stuck: { id: Stuck; name: string }[] = [
     { id: "heard", name: ui.opicStuckHeard },
@@ -192,7 +187,7 @@ export function QuestionDetail({ ui, attempt, index, comparing, onRetry, onStuck
           <p dir="ltr" className="min-w-0 flex-1 text-body leading-relaxed text-slate-200">{answer.question.text}</p>
           <TTSButton text={answer.question.text} lang={EXAM_SPEECH} voice={EXAM_VOICE} ariaLabel={ui.listen} />
         </div>
-        {row ? <p className={`text-body font-semibold ${TONE[row.reached]}`}>{statusName(ui, attempt, index, row.reached)}</p> : null}
+        {row && measured ? <p className={`text-body font-semibold ${TONE[row.reached]}`}>{statusName(ui, attempt, index, row.reached)}</p> : null}
         {row?.missing.length ? (
           <Block title={ui.opicMissing}>
             <Lines lines={row.missing} />
@@ -232,8 +227,8 @@ export function QuestionDetail({ ui, attempt, index, comparing, onRetry, onStuck
           {answer.recording ? <PlayMine ui={ui} recording={answer.recording} /> : null}
         </div>
         {heard?.text ? <p dir="ltr" data-opic-said className="text-body leading-relaxed text-ink">{heard.text}</p> : null}
-        {spoke && heard ? <Block title={ui.opicFlow}><p className="text-body tabular-nums text-ink">{flow(ui, heard)}</p></Block> : null}
-        {row?.good ? <Block title={ui.opicGood}><Lines lines={[row.good]} /></Block> : null}
+        {spoke && heard && measured ? <Block title={ui.opicFlow}><p className="text-body tabular-nums text-ink">{flow(ui, heard)}</p></Block> : null}
+        {row?.good && measured ? <Block title={ui.opicGood}><Lines lines={[row.good]} /></Block> : null}
         {row?.tense ? <Block title={ui.opicTense}><Lines lines={[row.tense]} /></Block> : null}
         {row?.linking ? <Block title={ui.opicLinking}><Lines lines={[row.linking]} /></Block> : null}
       </section>
@@ -280,12 +275,12 @@ export function QuestionDetail({ ui, attempt, index, comparing, onRetry, onStuck
             </>
           ) : again && heard ? (
             <>
-              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body tabular-nums">
+              {measured ? <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body tabular-nums">
                 <dt className="text-slate-400">{ui.opicBefore}</dt>
                 <dd className="text-ink">{flow(ui, heard)}</dd>
                 <dt className="text-slate-400">{ui.opicAfter}</dt>
                 <dd className="text-ink">{flow(ui, again.heard)}</dd>
-              </dl>
+              </dl> : null}
               {again.heard.text ? <p dir="ltr" className="text-body leading-relaxed text-ink">{again.heard.text}</p> : null}
               {again.notes?.better.length ? <Block title={ui.opicBetter}><Lines lines={again.notes.better} /></Block> : null}
               {again.notes?.still.length ? <Block title={ui.opicStill}><Lines lines={again.notes.still} /></Block> : null}

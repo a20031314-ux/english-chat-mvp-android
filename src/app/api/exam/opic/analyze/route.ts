@@ -10,7 +10,7 @@ import {
   questionTask,
   reportPrompt,
 } from "@/lib/exam/opic/analysis";
-import type { Kind } from "@/lib/exam/opic/diagnosis";
+import type { Kind } from "@/lib/exam/opic/question";
 import { coerceLanguageCode, interfaceLanguagePromptLabel } from "@/lib/learningLanguages";
 import { corsPreflightResponse, jsonWithCors } from "@/lib/server/cors";
 import { completeChat } from "@/lib/server/llm";
@@ -26,7 +26,7 @@ export const maxDuration = 300;
  * 오픽 답안 분석(lib/exam/opic/analysis.ts) — part: answer(답 하나) · report(한 시험의 답 모두) · again(같은 질문에 다시 말한 답).
  * 받은 답은 이 호출에만 쓰고 서버에 남기지 않는다.
  */
-const KINDS: readonly Kind[] = ["describe", "past", "compare", "solve", "surprise", "intro", "routine", "ask", "issue"];
+const KINDS: readonly Kind[] = ["describe", "past", "compare", "solve", "intro", "routine", "ask", "issue"];
 /** 모의고사 한 번의 문항 수. */
 const MAX_ITEMS = 15;
 const MAX_ANSWER = 5000;
@@ -98,8 +98,10 @@ export async function POST(request: NextRequest) {
       return notes ? jsonWithCors(request, notes) : failed();
     }
     if (body.part === "report") {
-      if (!(await opicAllowed(request, "opicReport"))) return limited();
-      await meterRequest(request, "opicReport");
+      // 한 문제씩 푸는 연습은 모의고사와 따로 센다.
+      const op = list.length === 1 ? "opicOne" : "opicReport";
+      if (!(await opicAllowed(request, op))) return limited();
+      await meterRequest(request, op);
       const easy = body.easy === true;
       const completion = await completeChat(client, "opicReport", {
         messages: [
@@ -109,7 +111,7 @@ export async function POST(request: NextRequest) {
         response_format: { type: "json_object" },
         max_tokens: 1500 + 600 * list.length,
       });
-      void recordTokens("opicReport", completion.usage);
+      void recordTokens(op, completion.usage);
       const report = parseReport(completion.choices[0]?.message?.content ?? "", list.map(isAnswered), easy);
       return report ? jsonWithCors(request, report) : failed();
     }

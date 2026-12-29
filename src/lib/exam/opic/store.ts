@@ -1,12 +1,12 @@
 import type { AgainNotes, AnswerNotes, Heard, Report } from "./analysis.ts";
-import type { Level, Question } from "./diagnosis.ts";
+import type { Level, Question } from "./question.ts";
 import type { DrillPick } from "./drill.ts";
 import type { Relevel } from "./mock.ts";
 import type { Recording } from "./recorder.ts";
 
 /**
- * 오픽 진단 기록 — 이 폰에만(IndexedDB). 녹음은 받아쓸 때만 서버로 가고, 녹음·답·분석 어느 것도 서버에 남기지 않는다.
- * 녹음은 최근 셋만(진단 하나 약 2~3MB, 모의고사 하나 약 6~10MB), 글과 분석은 최근 스무 번.
+ * 오픽 기록 — 이 폰에만(IndexedDB). 녹음은 받아쓸 때만 서버로 가고, 녹음·답·분석 어느 것도 서버에 남기지 않는다.
+ * 모의고사와 연습을 따로 세어, 짧은 연습을 여러 번 해도 모의고사 결과가 밀려나지 않는다(녹음 하나 약 0.5MB, 모의고사 하나 약 6~10MB).
  */
 
 /** 답이 막힌 까닭 — 못 알아들음 · 할 말이 없음 · 영어가 안 나옴. */
@@ -28,16 +28,16 @@ export type Attempt = {
   level: Level;
   answers: Answer[];
   report: Report | null;
-  /** 40분 모의고사에만 — 설문에서 고른 것과 7번 뒤 다시 고른 난이도. mock도 drill도 없으면 짧은 진단. */
+  /** 40분 모의고사에만 — 설문에서 고른 것과 7번 뒤 다시 고른 난이도. */
   mock?: { survey: string[]; relevel: Relevel };
-  /** 골라 연습에만 — 고른 것. */
+  /** 연습에만 — 고른 것. count가 1이면 한 문제씩 푸는 연습. */
   drill?: DrillPick;
 };
 
 const DB = "opicExam";
 const STORE = "attempts";
-export const KEEP_AUDIO = 3;
-export const KEEP_ATTEMPTS = 20;
+/** 녹음까지 · 글과 분석까지 남기는 수. */
+export const KEEP = { mock: { audio: 3, all: 20 }, drill: { audio: 5, all: 50 } } as const;
 
 function open(): Promise<IDBDatabase | null> {
   return new Promise((resolve) => {
@@ -73,14 +73,22 @@ function withoutAudio(attempt: Attempt): Attempt {
   };
 }
 
-/** 저장한 뒤 남길 것 — 오래된 녹음은 비우고 스무 번을 넘으면 지운다(순수 함수, 새것부터 정렬된 목록). */
+/** 저장한 뒤 남길 것 — 오래된 녹음은 비우고, 수를 넘으면 지운다(순수 함수, 새것부터 정렬된 목록). */
 export function trimmed(attempts: readonly Attempt[]): { put: Attempt[]; remove: string[] } {
-  const put = attempts
-    .slice(KEEP_AUDIO, KEEP_ATTEMPTS)
-    // 아직 받아쓰지 못한 답이 있으면 녹음이 전부라 남긴다.
-    .filter((attempt) => attempt.answers.every((answer) => answer.heard || !answer.recording) && attempt.answers.some((answer) => answer.recording || answer.again?.recording))
-    .map(withoutAudio);
-  return { put, remove: attempts.slice(KEEP_ATTEMPTS).map((attempt) => attempt.id) };
+  const groups = [
+    { list: attempts.filter((one) => one.mock), ...KEEP.mock },
+    { list: attempts.filter((one) => !one.mock), ...KEEP.drill },
+  ];
+  return {
+    put: groups.flatMap(({ list, audio, all }) =>
+      list
+        .slice(audio, all)
+        // 아직 받아쓰지 못한 답이 있으면 녹음이 전부라 남긴다.
+        .filter((attempt) => attempt.answers.every((answer) => answer.heard || !answer.recording) && attempt.answers.some((answer) => answer.recording || answer.again?.recording))
+        .map(withoutAudio),
+    ),
+    remove: groups.flatMap(({ list, all }) => list.slice(all).map((attempt) => attempt.id)),
+  };
 }
 
 export async function saveAttempt(attempt: Attempt): Promise<void> {

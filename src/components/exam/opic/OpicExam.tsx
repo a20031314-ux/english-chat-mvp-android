@@ -5,33 +5,42 @@ import { DrillSetup } from "@/components/exam/opic/Drill";
 import { ExamFrame, NextButton, PlainButton } from "@/components/exam/opic/ExamParts";
 import { Announce, BeginScreen, RelevelScreen, SurveyScreen } from "@/components/exam/opic/Mock";
 import { QuestionScreen } from "@/components/exam/opic/QuestionScreen";
-import { QuestionDetail, QuestionRows, RangeCard, kindName } from "@/components/exam/opic/Result";
+import { QuestionDetail, QuestionRows, RangeCard, baseKindName, kindName } from "@/components/exam/opic/Result";
 import { DeviceScreen, LevelScreen } from "@/components/exam/opic/Setup";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { usePremium } from "@/contexts/PremiumContext";
 import type { UICopy } from "@/lib/copy";
 import { gradeRange } from "@/lib/exam/opic/analysis";
-import { OpicLimit, analyzeAttempt, compareAgain, hear, loadWeights } from "@/lib/exam/opic/client";
-import { pickDiagnosis, type Level } from "@/lib/exam/opic/diagnosis";
-import { pickDrill, type DrillPick } from "@/lib/exam/opic/drill";
+import { OpicLimit, analyzeAttempt, compareAgain, hear, loadWeights, weightsNow } from "@/lib/exam/opic/client";
+import { isDrillKind, levelOf, OPIC_GROUPS, oneOf, pickMany, pickOne } from "@/lib/exam/opic/kit";
+import type { Level, Question } from "@/lib/exam/opic/question";
+import type { ExamKit, ExamNext, ExamScreen } from "@/lib/exam/kit";
+import { drillKindOf, type DrillKind, type DrillPick } from "@/lib/exam/opic/drill";
 import { EXAM_MS, RELEVEL_AFTER, SAMPLE_QUESTION, mockQuestions, planMock, relevelled, replanMock, topicOfQuestion, type MockInput, type MockPlan, type Relevel, type Weights } from "@/lib/exam/opic/mock";
-import { KEEP_ATTEMPTS, loadAttempts, removeAttempt, saveAttempt, type Attempt } from "@/lib/exam/opic/store";
+import { loadAttempts, removeAttempt, saveAttempt, type Attempt } from "@/lib/exam/opic/store";
 import type { Recording } from "@/lib/exam/opic/recorder";
 import { surveyTopics } from "@/lib/exam/opic/survey";
 
 /**
- * 오픽 — 실전 모의고사: 설문 → 난이도 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(7번 뒤 난이도 다시 고르기).
- * 짧은 진단: 난이도 → 기기 점검 → 다섯 문항. 골라 연습: 유형·주제 고르기 → 난이도 → 고른 문항. 모두 끝나면 답안 분석 → 문항별 결과·다시 말하기.
+ * 오픽 — 시험 탭(ExamTab)이 여는 전체 화면 넷. 시작하는 곳만 다르고 문항 화면·분석·기록은 하나다.
+ * 실전 모의고사: 설문 → 난이도 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(7번 뒤 난이도 다시 고르기) → 답안 분석.
+ * 한 문제 연습(문제 카드·유형 하나): 바로 그 문항 → 분석 → 고친 문장 → 이어서 하기. 여럿 고르기: 유형·주제 → 난이도 → 3·5·10문항 → 분석.
  * 녹음·답·분석은 이 폰에만(lib/exam/opic/store.ts). 이 화면들에는 광고가 없다.
  */
 
+/** 어디로 들어왔나 — 닫으면 past는 목록으로, 나머지는 시험 탭으로. */
+type Entry = { at: "one"; itemId?: string; kind?: DrillKind } | { at: "many" } | { at: "mock" } | { at: "past" };
+
 type Screen =
-  | { at: "home" }
+  /** 지난 기록을 읽는 동안. */
+  | { at: "wait" }
+  | { at: "past" }
   | { at: "survey" }
   | { at: "drill"; start: DrillPick; weights: Weights }
-  /** survey가 있으면 모의고사, drill이 있으면 골라 연습, 없으면 짧은 진단. */
-  | { at: "level"; survey?: string[]; drill?: { pick: DrillPick; weights: Weights } }
-  | { at: "device"; level: Level; survey?: string[] }
+  /** survey가 있으면 모의고사, drill이 있으면 연습. */
+  | { at: "level"; survey: string[] }
+  | { at: "level"; drill: { pick: DrillPick; weights: Weights } }
+  | { at: "device"; level: Level; survey: string[] }
   | { at: "sample"; level: Level; survey: string[] }
   | { at: "begin"; level: Level; survey: string[] }
   | { at: "question"; index: number }
@@ -44,29 +53,46 @@ type Screen =
 
 type Work = null | "busy" | "failed" | "limit";
 
-export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; onClose: () => void }) {
+/** 카드에 보인 문항 — 풀기 전까지 바뀌지 않고, 누르면 이 문항이 나온다. */
+let held: Question | null = null;
+
+async function opicNext(): Promise<ExamNext> {
+  const attempts = await loadAttempts();
+  if (!held || attempts.some((one) => one.answers.some((answer) => answer.question.id === held!.id))) held = pickOne(attempts, weightsNow());
+  return { itemId: held.id, typeId: drillKindOf(held.id)!, text: held.text };
+}
+
+function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry }) {
   const { isPremium } = usePremium();
-  const [screen, setScreen] = useState<Screen>({ at: "home" });
+  const [screen, setScreen] = useState<Screen>({ at: "wait" });
   const [attempts, setAttempts] = useState<Attempt[] | null>(null);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [work, setWork] = useState<Work>(null);
   const [comparing, setComparing] = useState<{ index: number; state: "busy" | "failed" | "limit"; recording: Recording } | null>(null);
   const [asking, setAsking] = useState(false);
-  /** 지금 진단의 최신 값 — 문항을 넘기는 동안 뒤에서 받아쓴 결과가 서로 덮지 않게. */
+  /** 지금 보는 것의 최신 값 — 문항을 넘기는 동안 뒤에서 받아쓴 결과가 서로 덮지 않게. */
   const latest = useRef<Attempt | null>(null);
   const hearing = useRef<Promise<void>[]>([]);
   const running = useRef(false);
-  /** 보는 중인 모의고사의 설계와 끝나는 시각. 진단이면 null. */
+  /** 보는 중인 모의고사의 설계와 끝나는 시각. 연습이면 null. */
   const exam = useRef<{ plan: MockPlan; input: MockInput } | null>(null);
   const [endAt, setEndAt] = useState<number | null>(null);
   const weights = useRef<Promise<Weights> | null>(null);
   const [starting, setStarting] = useState(false);
   useKeepAwake(screen.at === "question" || screen.at === "relevel" || screen.at === "again");
 
+  const enter = useEffectEvent((list: Attempt[]) => {
+    if (entry.at === "one") return beginOne(list, held?.id === entry.itemId ? held : null);
+    if (entry.at === "many") return void openDrill(null, list);
+    if (entry.at === "mock") weights.current = loadWeights();
+    setScreen({ at: entry.at === "mock" ? "survey" : "past" });
+  });
   useEffect(() => {
     let gone = false;
     void loadAttempts().then((list) => {
-      if (!gone) setAttempts(list);
+      if (gone) return;
+      setAttempts(list);
+      enter(list);
     });
     return () => {
       gone = true;
@@ -74,13 +100,13 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
   }, []);
 
   const keep = (next: Attempt, save = true) => {
-    // 지운 진단이나 다른 진단을 연 뒤에 늦게 온 결과는 화면을 바꾸지 않는다.
+    // 지운 기록이나 다른 기록을 연 뒤에 늦게 온 결과는 화면을 바꾸지 않는다.
     if (latest.current?.id === next.id) {
       latest.current = next;
       setAttempt(next);
     }
     if (save) {
-      setAttempts((list) => [next, ...(list ?? []).filter((one) => one.id !== next.id)].sort((a, b) => b.at - a.at).slice(0, KEEP_ATTEMPTS));
+      setAttempts((list) => [next, ...(list ?? []).filter((one) => one.id !== next.id)].sort((a, b) => b.at - a.at));
       void saveAttempt(next);
     }
   };
@@ -95,14 +121,18 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
     setWork(null);
   };
 
-  const begin = (level: Level) => {
-    exam.current = null;
-    setEndAt(null);
-    const recent = (attempts ?? []).slice(0, 4).flatMap((one) => one.answers.map((answer) => answer.question.id));
+  const beginDrill = (level: Level, pick: DrillPick, questions: Question[]) => {
     const at = Date.now();
     hearing.current = [];
-    openAttempt({ id: `opic-${at}`, at, level, report: null, answers: pickDiagnosis(level, recent).map((question) => ({ question, recording: null, heard: null, notes: null })) });
+    exam.current = null;
+    setEndAt(null);
+    openAttempt({ id: `opic-${at}`, at, level, report: null, drill: pick, answers: questions.map((question) => ({ question, recording: null, heard: null, notes: null })) });
     setScreen({ at: "question", index: 0 });
+  };
+  /** 한 문제 — given이 없으면 그 유형에서 고른다. */
+  const beginOne = (list: readonly Attempt[], given: Question | null = null) => {
+    const kind = entry.at === "one" ? entry.kind : undefined;
+    beginDrill(levelOf(list), oneOf(kind), [given ?? pickOne(list, weightsNow(), kind)]);
   };
 
   const beginMock = async (level: Level, survey: string[]) => {
@@ -156,23 +186,13 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
     return () => window.clearInterval(timer);
   }, [screen.at, endAt]);
 
-  const openDrill = async (kinds: DrillPick["kinds"] | null) => {
+  const openDrill = async (kinds: DrillPick["kinds"] | null, list: readonly Attempt[]) => {
     if (starting) return;
     setStarting(true);
     const table = await (weights.current ??= loadWeights());
     setStarting(false);
-    const before = attempts?.find((one) => one.drill)?.drill;
+    const before = list.find((one) => (one.drill?.count ?? 1) > 1)?.drill;
     setScreen({ at: "drill", weights: table, start: kinds ? { mode: "only", kinds, topics: [], count: before?.count ?? 5 } : (before ?? { mode: "only", kinds: [], topics: [], count: 5 }) });
-  };
-
-  const beginDrill = (level: Level, pick: DrillPick, table: Weights) => {
-    const at = Date.now();
-    const seen = (attempts ?? []).slice(0, 8).flatMap((one) => one.answers.map((answer) => answer.question.id));
-    hearing.current = [];
-    exam.current = null;
-    setEndAt(null);
-    openAttempt({ id: `opic-${at}`, at, level, report: null, drill: pick, answers: pickDrill(pick, level, table, seen).map((question) => ({ question, recording: null, heard: null, notes: null })) });
-    setScreen({ at: "question", index: 0 });
   };
 
   const answered = (index: number, recording: Recording | null, timeUp = false) => {
@@ -190,7 +210,11 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
         () => undefined,
       ),
     );
-    if (last) finish(timeUp ? "time" : "done");
+    if (last) {
+      finish(timeUp ? "time" : "done");
+      // 한 문제는 누를 것 없이 바로 분석한다.
+      if (isOne(latest.current)) void analyze();
+    }
     else setScreen(latest.current?.mock && index + 1 === RELEVEL_AFTER ? { at: "relevel" } : { at: "question", index: index + 1 });
   };
 
@@ -211,7 +235,7 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
     }
     if (latest.current?.id !== id) return;
     setWork(outcome);
-    if (!outcome) setScreen({ at: "result" });
+    if (!outcome) setScreen(opened(latest.current));
   };
 
   const againDone = async (index: number, recording: Recording | null) => {
@@ -239,25 +263,32 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
     setEndAt(null);
     setAttempt(null);
     setWork(null);
-    setScreen({ at: "home" });
+    if (entry.at === "past") setScreen({ at: "past" });
+    else onClose();
+  };
+  const remove = (id: string) => {
+    void removeAttempt(id);
+    setAttempts((list) => (list ?? []).filter((one) => one.id !== id));
+    goHome();
   };
 
   const total = attempt?.answers.length ?? 0;
+  const one = isOne(attempt);
   let body: ReactNode;
   if (screen.at === "drill") {
     const { weights: table, start } = screen;
     body = (
-      <Plain title={ui.opicDrill} back={ui.guideClose} onBack={goHome}>
-        <DrillSetup ui={ui} start={start} level={attempts?.[0]?.level ?? 3} weights={table} onNext={(pick) => setScreen({ at: "level", drill: { pick, weights: table } })} />
+      <Plain title={ui.examPickMany} back={ui.guideClose} onBack={goHome}>
+        <DrillSetup ui={ui} start={start} level={levelOf(attempts ?? [])} weights={table} onNext={(pick) => setScreen({ at: "level", drill: { pick, weights: table } })} />
       </Plain>
     );
   } else if (screen.at === "survey") {
     body = <SurveyScreen ui={ui} start={attempts?.find((one) => one.mock)?.mock?.survey ?? []} onDone={(survey) => setScreen({ at: "level", survey })} onClose={goHome} />;
   } else if (screen.at === "level") {
-    body = <LevelScreen ui={ui} start={attempts?.[0]?.level ?? null} onPick={(level) => (screen.drill ? beginDrill(level, screen.drill.pick, screen.drill.weights) : setScreen({ at: "device", level, survey: screen.survey }))} onClose={goHome} />;
+    body = <LevelScreen ui={ui} start={attempts?.[0]?.level ?? null} onPick={(level) => ("drill" in screen ? beginDrill(level, screen.drill.pick, pickMany(screen.drill.pick, level, attempts ?? [], screen.drill.weights)) : setScreen({ at: "device", level, survey: screen.survey }))} onClose={goHome} />;
   } else if (screen.at === "device") {
     const { level, survey } = screen;
-    body = <DeviceScreen ui={ui} onReady={() => (survey ? setScreen({ at: "sample", level, survey }) : begin(level))} onClose={goHome} />;
+    body = <DeviceScreen ui={ui} onReady={() => setScreen({ at: "sample", level, survey })} onClose={goHome} />;
   } else if (screen.at === "sample") {
     const { level, survey } = screen;
     body = (
@@ -282,12 +313,12 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
         key={`${attempt.id}-${screen.index}`}
         ui={ui}
         text={attempt.answers[screen.index]!.question.text}
-        n={screen.index + 1}
-        total={total}
-        title={`Question ${screen.index + 1} of ${total}`}
+        n={one ? undefined : screen.index + 1}
+        total={one ? undefined : total}
+        title={one ? kindName(ui, attempt, 0) : `Question ${screen.index + 1} of ${total}`}
         endAt={endAt ?? undefined}
         onNext={(recording, timeUp) => answered(screen.index, recording, timeUp)}
-        onClose={() => setAsking(true)}
+        onClose={() => (one ? goHome() : setAsking(true))}
       />
     );
   } else if (screen.at === "again" && attempt) {
@@ -306,7 +337,7 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
     const label = work === "failed" ? ui.opicFailed : work === "limit" ? ui.opicLimit : heardCount < total ? ui.opicHearing.replace("{n}", String(heardCount)).replace("{m}", String(total)) : ui.opicAnalyzing;
     body = (
       <ExamFrame
-        title={ui.examOpic}
+        title={attemptName(ui, attempt)}
         footer={
           <>
             <PlainButton disabled={work === "busy"} onClick={goHome}>{ui.guideClose}</PlainButton>
@@ -315,7 +346,7 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
         }
       >
         {screen.just ? <Announce text="This is the end of the test. Thank you." /> : null}
-        <h2 className="text-heading font-bold">{screen.just === "time" ? ui.opicTimeUp : ui.opicEnd}</h2>
+        {one ? null : <h2 className="text-heading font-bold">{screen.just === "time" ? ui.opicTimeUp : ui.opicEnd}</h2>}
         {work ? (
           <p role="status" data-opic-work={work} className={`text-chat ${work === "busy" ? "animate-pulse motion-reduce:animate-none" : ""}`}>
             {label}
@@ -328,26 +359,15 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
     body = (
       <Plain
         key={detail === null ? "result" : `detail-${detail}`}
-        title={detail === null ? (attemptName(ui, attempt)) : `${detail + 1}. ${kindName(ui, attempt, detail)}`}
+        title={detail === null || one ? attemptName(ui, attempt) : `${detail + 1}. ${kindName(ui, attempt, detail)}`}
         back={ui.guideClose}
-        onBack={detail === null ? goHome : () => setScreen({ at: "result" })}
-        inner={detail !== null}
+        onBack={detail === null || one ? goHome : () => setScreen({ at: "result" })}
+        inner={detail !== null && !one}
       >
         {detail === null ? (
           <>
-            <RangeCard ui={ui} attempt={attempt} onDrill={(kinds) => void openDrill(kinds)} />
+            {attempt.mock ? <RangeCard ui={ui} attempt={attempt} onDrill={(kinds) => void openDrill(kinds, attempts ?? [])} /> : null}
             <QuestionRows ui={ui} attempt={attempt} onOpen={(index) => setScreen({ at: "detail", index })} />
-            <button
-              type="button"
-              onClick={() => {
-                void removeAttempt(attempt.id);
-                setAttempts((list) => (list ?? []).filter((one) => one.id !== attempt.id));
-                goHome();
-              }}
-              className="min-h-11 self-center px-4 text-note text-slate-400"
-            >
-              {ui.delete}
-            </button>
           </>
         ) : (
           <QuestionDetail
@@ -360,51 +380,53 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
             onAgain={() => setScreen({ at: "again", index: detail })}
           />
         )}
+        {one && entry.at === "one" ? (
+          <button type="button" data-opic-continue onClick={() => beginOne(attempts ?? [])} className="min-h-12 rounded-full border border-line px-5 text-chat font-semibold text-ink hover:bg-white/5">
+            {ui.mapContinue}
+          </button>
+        ) : null}
+        {detail === null || one ? (
+          <button type="button" data-opic-delete onClick={() => remove(attempt.id)} className="min-h-11 self-center px-4 text-note text-slate-400">
+            {ui.delete}
+          </button>
+        ) : null}
       </Plain>
     );
-  } else {
+  } else if (screen.at === "past" && attempts) {
     body = (
-      <Plain title={ui.examOpic} back={ui.guideClose} onBack={onClose}>
-        <StartCard
-          name={ui.opicMock}
-          meta={ui.opicMockMeta}
-          label={ui.fcStart}
-          mark="mock"
-          disabled={!attempts}
-          onStart={() => {
-            weights.current = loadWeights();
-            setScreen({ at: "survey" });
-          }}
-        />
-        <StartCard name={ui.opicQuick} meta={ui.opicQuickMeta} label={ui.fcStart} mark="quick" disabled={!attempts} onStart={() => setScreen({ at: "level" })} />
-        <StartCard name={ui.opicDrill} meta={ui.opicDrillMeta} label={ui.fcStart} mark="drill" disabled={!attempts || starting} onStart={() => void openDrill(null)} />
-        {attempts?.length ? (
+      <Plain title={ui.examPast} back={ui.guideClose} onBack={onClose}>
+        {attempts.length ? (
           <ul className="flex flex-col gap-2">
-            {attempts.map((one) => (
-              <li key={one.id}>
+            {attempts.map((past) => (
+              <li key={past.id}>
                 <button
                   type="button"
-                  data-opic-past
+                  data-opic-past={past.mock ? "mock" : "drill"}
                   onClick={() => {
-                    openAttempt(one);
+                    openAttempt(past);
                     hearing.current = [];
-                    setScreen({ at: one.report ? "result" : "end" });
+                    setScreen(opened(past));
                   }}
                   className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-start hover:bg-white/5"
                 >
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-body text-ink">{attemptName(ui, one)}</span>
-                    <span className="text-note text-slate-300">{new Date(one.at).toLocaleDateString(locale, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span className="text-meta text-slate-400">{new Date(past.at).toLocaleDateString(locale, { month: "short", day: "numeric" })}</span>
+                    <span className="text-body text-ink">{attemptName(ui, past)}</span>
+                    {isOne(past) ? <span lang="en" dir="ltr" className="line-clamp-2 text-note text-slate-300">{past.answers[0]!.question.text}</span> : null}
                   </span>
-                  <span dir="ltr" className="text-chat font-semibold text-ink">{!one.report ? ui.opicAnalyze : one.drill ? ui.opicDrillCount.replace("{n}", String(one.answers.length)) : gradeRange(one.report)}</span>
+                  {past.mock && past.report ? <span dir="ltr" className="text-chat font-semibold text-ink">{gradeRange(past.report)}</span> : past.report ? null : <span className="text-note text-ink">{ui.opicAnalyze}</span>}
                   <span aria-hidden className="text-title text-slate-400 rtl:rotate-180">›</span>
                 </button>
               </li>
             ))}
           </ul>
-        ) : null}
+        ) : (
+          <p className="py-8 text-center text-note text-slate-400">{ui.examPastEmpty}</p>
+        )}
       </Plain>
     );
+  } else {
+    body = null;
   }
 
   return (
@@ -425,23 +447,38 @@ export function OpicExam({ ui, locale, onClose }: { ui: UICopy; locale: string; 
   );
 }
 
-function attemptName(ui: UICopy, attempt: Attempt): string {
-  return attempt.mock ? ui.opicMock : attempt.drill ? ui.opicDrill : ui.opicQuick;
+/** 한 문제씩 푸는 연습인가 — 끝 화면과 문항 줄을 건너뛰고 그 문항만 보인다. */
+const isOne = (attempt: Attempt | null): boolean => attempt?.drill?.count === 1;
+
+/** 기록 하나를 열 때의 화면. 분석이 덜 됐으면 이어서 할 수 있게 끝 화면으로. */
+function opened(attempt: Attempt): Screen {
+  if (!attempt.report || attempt.answers.some((answer) => !answer.notes)) return { at: "end" };
+  return isOne(attempt) ? { at: "detail", index: 0 } : { at: "result" };
 }
 
-function StartCard({ name, meta, label, mark, disabled, onStart }: { name: string; meta: string; label: string; mark: "mock" | "quick" | "drill"; disabled: boolean; onStart: () => void }) {
-  return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-title font-semibold text-ink">{name}</h2>
-        <p className="text-note text-slate-300">{meta}</p>
-      </div>
-      <button type="button" data-opic-start={mark} disabled={disabled} onClick={onStart} className="min-h-12 rounded-full bg-platinum px-5 text-chat font-semibold text-canvas hover:bg-platinum-hover disabled:opacity-60">
-        {label}
-      </button>
-    </section>
-  );
+function attemptName(ui: UICopy, attempt: Attempt): string {
+  if (attempt.mock) return ui.examMock;
+  if (isOne(attempt)) return kindName(ui, attempt, 0);
+  return [...new Set(attempt.answers.map((answer) => baseKindName(ui, answer.question.kind)))].join(" · ");
 }
+
+/** 시험 탭에 내주는 오픽 하나. */
+export const opicKit: ExamKit = {
+  groups: OPIC_GROUPS,
+  next: opicNext,
+  Practice: function Practice({ itemId, typeId, ...props }) {
+    return <OpicExam {...props} entry={{ at: "one", itemId, kind: isDrillKind(typeId) ? typeId : undefined }} />;
+  },
+  Pick: function Pick(props) {
+    return <OpicExam {...props} entry={{ at: "many" }} />;
+  },
+  Mock: function Mock(props) {
+    return <OpicExam {...props} entry={{ at: "mock" }} />;
+  },
+  Past: function Past(props) {
+    return <OpicExam {...props} entry={{ at: "past" }} />;
+  },
+};
 
 /** 말하는 동안에는 화면을 누르지 않는다 — 폰이 저절로 잠기면 녹음이 끊긴다. 못 켜는 기기에서는 그냥 둔다. */
 function useKeepAwake(on: boolean) {
