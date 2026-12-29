@@ -146,7 +146,7 @@ export function AiTutorPerson({ ui, targetLanguage, canCall, gender }: { ui: UIC
             <button
               type="button"
               onClick={() => chatWithTutor(targetLanguage, gender)}
-              aria-label={roomCopy(appLocale()).message}
+              aria-label={ui.homeTabChat}
               title={roomCopy(appLocale()).message}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-title hover:bg-white/10"
             >
@@ -330,7 +330,7 @@ export function AiTutorSheet({
         </button>
         ) : null}
         <button type="button" onClick={go(() => chatWithTutor(targetLanguage, who))} className={small}>
-          💬 {t.message}
+          💬 {ui.homeTabChat}
         </button>
         {canCall ? (
           <button type="button" onClick={go(() => sendAppIntent("openCall", {}))} className={small}>
