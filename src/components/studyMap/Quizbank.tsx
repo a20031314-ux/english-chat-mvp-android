@@ -600,31 +600,6 @@ export function Quizbank({
   };
   return (
     <div data-keep-learning data-focus-serial={focusSerial}>
-      {/* 게이지: 이름표(discoverLevelLabel) + 오른쪽으로 갈수록 높아지는 막대 다섯(지금 칸까지 채움) — 글 설명 없이 난이도 조절로 보이게(사용자 2026-11-22 C안). 다음 묶음부터 바뀐다. */}
-      <div data-quiz-gauge={gauge} className="mb-2 flex items-center gap-1.5">
-        <span data-quiz-gauge-name className="me-auto text-caption text-slate-400">
-          {ui.discoverLevelLabel}
-        </span>
-        <button type="button" aria-label={ui.gaugeEasier} title={ui.gaugeEasier} onClick={() => moveGauge(gauge - 1)} disabled={gauge <= -2} className="h-6 w-6 rounded-full border border-line text-caption text-slate-300 disabled:opacity-30">
-          −
-        </button>
-        <span className="flex h-5 items-end gap-1" dir="ltr">
-          {[-2, -1, 0, 1, 2].map((dot, i) => (
-            <button
-              key={dot}
-              type="button"
-              aria-label={`${ui.discoverLevelLabel} ${i + 1}`}
-              aria-pressed={dot === gauge}
-              onClick={() => moveGauge(dot)}
-              className={`w-1.5 rounded-full ${["h-1.5", "h-2.5", "h-3.5", "h-4", "h-5"][i]} ${dot <= gauge ? "bg-good" : "bg-slate-600"}`}
-            />
-          ))}
-        </span>
-        <button type="button" aria-label={ui.gaugeHarder} title={ui.gaugeHarder} onClick={() => moveGauge(gauge + 1)} disabled={gauge >= 2} className="h-6 w-6 rounded-full border border-line text-caption text-slate-300 disabled:opacity-30">
-          +
-        </button>
-        <span data-today-goal aria-label={ui.notebookToday} className={`ms-1 shrink-0 text-note tabular-nums ${answered >= TODAY_GOAL ? "text-good" : "text-slate-300"}`}>{`${Math.min(answered, TODAY_GOAL)}/${TODAY_GOAL}`}</span>
-      </div>
       <InlineQuiz
         ui={ui}
         locale={locale}
@@ -634,6 +609,34 @@ export function Quizbank({
         make={keepMake}
         adKey="keep"
         renderEnd={renderEnd}
+        // 게이지: 이름표(discoverLevelLabel) + 오른쪽으로 갈수록 높아지는 막대 다섯(지금 칸까지 채움) — 글 설명 없이 난이도 조절로 보이게(사용자 2026-11-22 C안). 다음 묶음부터 바뀐다.
+        // 끝 화면에서는 안 보인다 — 맞은 수 옆에 오늘 센 수(n/10)가 또 나오면 헷갈림.
+        head={
+          <div data-quiz-gauge={gauge} className="mb-2 flex items-center gap-1.5">
+            <span data-quiz-gauge-name className="me-auto text-caption text-slate-400">
+              {ui.discoverLevelLabel}
+            </span>
+            <button type="button" aria-label={ui.gaugeEasier} title={ui.gaugeEasier} onClick={() => moveGauge(gauge - 1)} disabled={gauge <= -2} className="h-6 w-6 rounded-full border border-line text-caption text-slate-300 disabled:opacity-30">
+              −
+            </button>
+            <span className="flex h-5 items-end gap-1" dir="ltr">
+              {[-2, -1, 0, 1, 2].map((dot, i) => (
+                <button
+                  key={dot}
+                  type="button"
+                  aria-label={`${ui.discoverLevelLabel} ${i + 1}`}
+                  aria-pressed={dot === gauge}
+                  onClick={() => moveGauge(dot)}
+                  className={`w-1.5 rounded-full ${["h-1.5", "h-2.5", "h-3.5", "h-4", "h-5"][i]} ${dot <= gauge ? "bg-good" : "bg-slate-600"}`}
+                />
+              ))}
+            </span>
+            <button type="button" aria-label={ui.gaugeHarder} title={ui.gaugeHarder} onClick={() => moveGauge(gauge + 1)} disabled={gauge >= 2} className="h-6 w-6 rounded-full border border-line text-caption text-slate-300 disabled:opacity-30">
+              +
+            </button>
+            <span data-today-goal aria-label={ui.notebookToday} className={`ms-1 shrink-0 text-note tabular-nums ${answered >= TODAY_GOAL ? "text-good" : "text-slate-300"}`}>{`${Math.min(answered, TODAY_GOAL)}/${TODAY_GOAL}`}</span>
+          </div>
+        }
         retryKey={`${bank?.next.length ?? -1}|${bank?.ready.size ?? 0}|${spotCards.size}|${prepared?.length ?? -1}`}
         onResult={recordOne}
         onParts={(parts) =>
