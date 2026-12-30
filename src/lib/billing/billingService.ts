@@ -1,3 +1,4 @@
+import { setChatKept } from "@/lib/aiChat";
 import { Capacitor } from "@capacitor/core";
 import { otherStoreName } from "@/lib/platform";
 import {
@@ -24,6 +25,7 @@ import {
   PLAN_PRODUCT_IDS,
   TZ_OFFSET_HEADER,
   isPlanTier,
+  subscribedBeforeChatHidden,
   tierForProduct,
   type PlanTier,
 } from "./plans";
@@ -159,6 +161,7 @@ export function writeCachedPremium(isPremium: boolean): void {
   } catch {
     // ignore
   }
+  if (!isPremium) setChatKept(false);
 }
 
 export function isPremiumFromCustomerInfo(customerInfo: CustomerInfo): boolean {
@@ -190,9 +193,21 @@ export function readCachedTier(): PlanTier {
   }
 }
 
+/** 채팅을 숨기기 전부터 구독 중인지(lib/aiChat.ts) — 지금 구독이 살아 있을 때만. */
+function keepsChatFromCustomerInfo(customerInfo: CustomerInfo): boolean {
+  if (!isPremiumFromCustomerInfo(customerInfo)) return false;
+  return subscribedBeforeChatHidden(
+    Object.values(customerInfo.subscriptionsByProductIdentifier ?? {}).map((one) => ({
+      startedAt: one.originalPurchaseDate,
+      expiresAt: one.expiresDate,
+    })),
+  );
+}
+
 function rememberCustomerInfo(customerInfo: CustomerInfo): boolean {
   const isPremium = isPremiumFromCustomerInfo(customerInfo);
   writeCachedPremium(isPremium);
+  setChatKept(keepsChatFromCustomerInfo(customerInfo));
   try {
     window.localStorage.setItem(PLAN_TIER_STORAGE_KEY, tierFromCustomerInfo(customerInfo));
   } catch {
@@ -454,13 +469,14 @@ export async function fetchPlanFromServer(): Promise<boolean> {
   }
   const response = await fetch(apiUrl("/api/entitlement"), { headers: entitlementHeaders() });
   if (!response.ok) return readCachedPremium();
-  const data = (await response.json()) as { tier?: unknown; premiumSource?: unknown; grant?: unknown };
+  const data = (await response.json()) as { tier?: unknown; premiumSource?: unknown; grant?: unknown; keepsChat?: unknown };
   try {
     if (data.grant === "staff") window.localStorage.setItem(STAFF_GRANT_STORAGE_KEY, "premium");
     else window.localStorage.removeItem(STAFF_GRANT_STORAGE_KEY);
   } catch {
     // ignore
   }
+  if (data.premiumSource === "revenuecat") setChatKept(data.keepsChat === true);
   if (data.grant === "staff") return true;
   if (data.premiumSource !== "revenuecat" || !isPlanTier(data.tier)) return readCachedPremium();
   const isPremium = data.tier !== "free";

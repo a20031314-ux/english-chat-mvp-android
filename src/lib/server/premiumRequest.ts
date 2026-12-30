@@ -27,6 +27,8 @@ export type RequestEntitlement = {
   verified: boolean;
   /** 운영자·점검 계정이라 프리미엄(server/staffGrant.ts, Vercel STAFF_PREMIUM). */
   staff?: boolean;
+  /** 채팅을 숨기기 전부터 구독 중(lib/aiChat.ts). RevenueCat이 확인한 답에만 있다. */
+  keepsChat?: boolean;
 };
 
 /**
@@ -117,7 +119,7 @@ export async function resolveRequestEntitlement(
 
   if (appUserId && revenueCatConfigured()) {
     const plan = await planInRevenueCat(appUserId);
-    if (plan !== null) return { ...withTier(userId, withPass(plan), true, scriptsApp), staff };
+    if (plan !== null) return { ...withTier(userId, withPass(plan.tier), true, scriptsApp), staff, keepsChat: plan.keepsChat };
     // RevenueCat could not be reached. Keep the id for counting, but fall
     // through to the claim rather than locking a subscriber out mid-outage.
     return { ...withTier(userId, withPass(claimedTier(request)), false, scriptsApp), staff };
@@ -128,7 +130,7 @@ export async function resolveRequestEntitlement(
   // 계정 id로 묻을 수 있으면 앱이 보낸 요금 표시는 믿지 않는다(웹에서 머리를 바꿔 유료인 척 못 하게).
   if (accountId && revenueCatConfigured()) {
     const plan = await planInRevenueCat(accountId);
-    if (plan !== null) return { ...withTier(userId, withPass(plan), true, scriptsApp), staff };
+    if (plan !== null) return { ...withTier(userId, withPass(plan.tier), true, scriptsApp), staff, keepsChat: plan.keepsChat };
     return { ...withTier(userId, withPass(claimedTier(request)), false, scriptsApp), staff };
   }
 

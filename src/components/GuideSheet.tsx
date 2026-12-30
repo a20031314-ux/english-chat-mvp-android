@@ -1,6 +1,6 @@
 "use client";
 
-import { aiChatOpen } from "@/lib/aiChat";
+import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
 import { hasExams } from "@/lib/exams";
 import { useEffect, useRef, useState } from "react";
@@ -38,7 +38,7 @@ import {
 
 /** 화면 → 처음 펼칠 묶음. */
 const SCREEN_CHAPTER: Record<string, string> = {
-  talk: aiChatOpen() ? "ai-chat" : "ai-call",
+  talk: "ai-call",
   chat: "ai-chat",
   roleplay: "ai-call",
   messages: "messages",
@@ -311,9 +311,10 @@ export function GuideButton({
   const scroller = useRef<HTMLDivElement>(null);
   // 구조도에서 누른 장: 설명 보기가 그려진 뒤 그 장으로 내린다.
   const pendingJump = useRef<string | null>(null);
+  const chatOpen = useAiChatOpen();
 
   const openAt = (next: { chapter?: string; section?: string; hidden?: boolean; manage?: boolean }) => {
-    setTarget({ chapter: next.chapter ?? SCREEN_CHAPTER[tab] ?? "my", section: next.section, hidden: next.hidden, manage: next.manage });
+    setTarget({ chapter: next.chapter ?? (tab === "talk" && chatOpen ? "ai-chat" : SCREEN_CHAPTER[tab]) ?? "my", section: next.section, hidden: next.hidden, manage: next.manage });
     setFailed(false);
     setOpen(true);
   };
