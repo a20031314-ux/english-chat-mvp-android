@@ -12,7 +12,7 @@
 
     { "id": "tutor-profile", "area": "people", "name": "튜터 프로필", "copy": null, "does": "사람 프로필과 같은 틀 — 소개 · 📞 통화 문 하나 · 숙제 · 마지막 메모(누르면 그 통화 돌아보기) · 팔로우·메시지·통화 기록", "code": ["src/components/AiTutorProfile.tsx", "src/lib/roleplay/tutorDesk.ts"], "status": "live" },
 
-    { "id": "ai-chat", "area": "chat", "name": "AI 채팅", "copy": "homeTabChat", "does": "숨김(`lib/aiChat.ts`) — 튜터별 대화방, 입력창 하나(학습 언어면 대화, 편한 말이면 학습 언어로 이어감 + 표현 보기), 교정 칩", "code": ["src/components/ChatWindow.tsx", "src/components/MessageBubble.tsx"], "status": "live" },
+    { "id": "ai-chat", "area": "chat", "name": "AI 채팅", "copy": "homeTabChat", "does": "숨기기 전부터 구독 중인 사람에게만 보임(`lib/aiChat.ts`) — 튜터별 대화방, 입력창 하나(학습 언어면 대화, 편한 말이면 학습 언어로 이어감 + 표현 보기), 교정 칩", "code": ["src/components/ChatWindow.tsx", "src/components/MessageBubble.tsx"], "status": "live" },
     { "id": "sentence-fix", "area": "talk", "name": "문장 고치기", "copy": "lineFixTitle", "does": "회화 탭 — 문장을 쓰면 고친 줄·까닭·더 자연스럽게(학습 언어), 편한 말이면 학습 언어로 어떻게 말하는지 → 듣기·분석·사전 주석. 마지막 세 줄과 [고친 문장 ›] 전체(쉰 줄까지)는 이 폰에만", "code": ["src/components/SentenceFix.tsx", "src/lib/sentenceFix.ts", "src/lib/fixedLines.ts", "src/lib/correctionResult.ts"], "status": "live" },
 
     { "id": "call-mode-info", "area": "call", "name": "통화 설명", "does": "통화 중 맨 위 📞 통화 ⓘ → 설명창(튜터 · 코치 · 끝나면, 세 줄) — 처음 한 번 저절로(callInfoSeen.v1 이 폰)", "code": ["src/components/roleplay/CallParts.tsx"], "status": "live" },

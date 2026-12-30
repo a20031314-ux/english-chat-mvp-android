@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { TutorSettings } from "@/components/TutorSettings";
 import { ProfileFrame } from "@/components/ProfileFrame";
-import { aiChatOpen } from "@/lib/aiChat";
+import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
@@ -131,6 +131,7 @@ export function AiTutorPeople({ ui, targetLanguage, canCall }: { ui: UICopy; tar
 /** 사람 탭 목록의 AI 튜터 한 줄(사람 카드와 같은 모양). */
 export function AiTutorPerson({ ui, targetLanguage, canCall, gender }: { ui: UICopy; targetLanguage: string; canCall: boolean; gender?: TutorGender }) {
   const [open, setOpen] = useState(false);
+  const chatOpen = useAiChatOpen();
   const about = useTutorAbout(targetLanguage, ui.aiTutorBio, gender);
   return (
     <>
@@ -145,7 +146,7 @@ export function AiTutorPerson({ ui, targetLanguage, canCall, gender }: { ui: UIC
             <p className="mt-1.5 line-clamp-2 text-note leading-relaxed text-slate-300">{about}</p>
           </button>
           <div className="mt-1.5 flex flex-wrap items-center justify-end gap-2">
-            {aiChatOpen() ? <button
+            {chatOpen ? <button
               type="button"
               onClick={() => chatWithTutor(targetLanguage, gender)}
               aria-label={ui.homeTabChat}
@@ -295,6 +296,7 @@ export function AiTutorSheet({
     onClose();
     action();
   };
+  const chatOpen = useAiChatOpen();
   const small = "min-h-11 rounded-xl border border-white/20 px-2 text-note text-slate-100 hover:bg-white/5";
   return (
     <ProfileFrame
@@ -320,7 +322,7 @@ export function AiTutorSheet({
         <MemoCard memo={desk.memo} locale={locale} label={ui.packSeeRetro} onLeave={onClose} />
       ) : null}
       {/* 사람 프로필처럼: 팔로우(대화 탭에 그 튜터 줄) · 메시지(그 튜터와의 AI 대화) · 통화 기록 — 차단·신고는 기본 튜터라 없음. */}
-      <div className={`mt-4 grid gap-2 border-t border-white/10 pt-3 ${["grid-cols-1", "grid-cols-2", "grid-cols-3"][Number(canFollow) + Number(aiChatOpen())]}`}>
+      <div className={`mt-4 grid gap-2 border-t border-white/10 pt-3 ${["grid-cols-1", "grid-cols-2", "grid-cols-3"][Number(canFollow) + Number(chatOpen)]}`}>
         {canFollow ? (
         <button
           type="button"
@@ -331,7 +333,7 @@ export function AiTutorSheet({
           {following ? `✓ ${t.following}` : `+ ${t.follow}`}
         </button>
         ) : null}
-        {aiChatOpen() ? (
+        {chatOpen ? (
           <button type="button" onClick={go(() => chatWithTutor(targetLanguage, who))} className={small}>
             💬 {ui.homeTabChat}
           </button>

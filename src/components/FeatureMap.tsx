@@ -1,6 +1,6 @@
 "use client";
 
-import { aiChatOpen } from "@/lib/aiChat";
+import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import type { ReactNode } from "react";
 import { TAB_ICON_META } from "@/components/TabIcons";
 import type { UICopy } from "@/lib/copy";
@@ -122,6 +122,7 @@ export function FeatureMap({
   exam: boolean;
   onOpenChapter: (chapter: string) => void;
 }) {
+  const chatOpen = useAiChatOpen();
   const call: Node[] = callAvailable ? [{ key: "call", label: ui.talkAiCall, feature: "call", chapter: "ai-call" }] : [];
   const tree: Node[] = [
     exam ? { key: "exam", label: ui.examTitle, feature: null, chapter: "ai-call", icon: "exam" } : { key: "home", label: ui.homeTabProfile, feature: null, chapter: "my", icon: "map" },
@@ -129,10 +130,10 @@ export function FeatureMap({
       key: "talk",
       label: social ? ui.homeTabTalk : ui.homeTabSpeak,
       feature: null,
-      chapter: social ? "messages" : aiChatOpen() ? "ai-chat" : "ai-call",
+      chapter: social ? "messages" : chatOpen ? "ai-chat" : "ai-call",
       icon: "talk",
       children: [
-        ...(aiChatOpen() ? [{ key: "chat", label: ui.homeTabChat, feature: null, chapter: "ai-chat" }] : [{ key: "fix", label: ui.lineFixTitle, feature: null, chapter: "ai-call" }]),
+        ...(chatOpen ? [{ key: "chat", label: ui.homeTabChat, feature: null, chapter: "ai-chat" }] : [{ key: "fix", label: ui.lineFixTitle, feature: null, chapter: "ai-call" }]),
         ...call,
         ...(social ? [{ key: "dm", label: ui.featureMapDm, feature: "people" as const, chapter: "messages" }] : []),
       ],
