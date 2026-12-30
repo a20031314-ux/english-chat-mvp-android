@@ -47,7 +47,7 @@
 ├ 회화 talk ─ SoloTalkTab: AI 튜터 카드(AiTutorRow — 고른·팔로우한 튜터마다 [통화], 숙제 줄 TutorHomework·점, 줄을 누르면 튜터 프로필 AiTutorSheet) · 영어에 통화가 없으면 AI 튜터 체험하기(TutorDemo) · 문장 고치기 · 지난 통화 다섯(CallRow) → 통화 기록
 │           │   ├ 문장 고치기 SentenceFix(lib/sentenceFix.ts) — 학습 언어 줄 → /api/chat fixOnly(교정만, 채팅 한 통으로 셈) → 위험한 교정은 /api/chat/verify · 편한 말 줄 → 표현 보기(how_to_say) → 카드 LineTools(듣기·분석·📕), 마지막 세 줄 + [고친 문장 ›] 전체(쉰 줄) fixedLines.v1 이 폰
 │           │   ├ 튜터 프로필 맨 아래 TutorSettings — 쓰는 말 · 목소리 · 말 빠르기 · 내 말 기다리기 · 퀴즈 예문 나누기(채팅 ⋮과 같은 부품)
-│           │   └ (숨김 `lib/aiChat.ts` AI_CHAT_OPEN, 점검용 빌드 `NEXT_PUBLIC_AI_CHAT=1` — 옛 링크 ?screen=chat·openTab chat은 회화로) 채팅 → ChatWindow(튜터별 대화방 — ⋮ 튜터 목소리·말 빠르기·튜터가 쓰는 말·고친 문장 보기·채팅 기록 · 편한 말 줄 → 표현 보기 ExpressionPeek → 같이 배우기 studyMap/StudyChips), 위에 ‹ 회화
+│           │   └ (숨기기 전부터 구독 중인 사람에게만 — `lib/aiChat.ts` useAiChatOpen, 튜터 줄에 💬. 그 밖에는 숨김, 점검용 빌드 `NEXT_PUBLIC_AI_CHAT=1` — 옛 링크 ?screen=chat·openTab chat은 회화로) 채팅 → ChatWindow(튜터별 대화방 — ⋮ 튜터 목소리·말 빠르기·튜터가 쓰는 말·고친 문장 보기·채팅 기록 · 편한 말 줄 → 표현 보기 ExpressionPeek → 같이 배우기 studyMap/StudyChips), 위에 ‹ 회화
 │           (숨김 — 커뮤니티를 열면 이 자리에 rooms/MessagesTab: 튜터 카드 + 단체방(팀이면 "대화 | 워크스페이스", 📞 비공개 Room) + 1:1 메시지(📞 rooms/RoomCall))
 ├ 영상 video ─ [영상 | 읽기(준비 중)] · 이달의 영상 · 링크 넣기 · 학습 언어 자막 · 문장 바 → 문장분석 시트
 ├ 기록 log(시험이 없는 언어만) ─ StudyMapTab view="log" → NotebookSection LogBody [배운 것 | 단어 사전] · ? 사용법 My 장의 그 칸(lib/guide/slides.ts covers)

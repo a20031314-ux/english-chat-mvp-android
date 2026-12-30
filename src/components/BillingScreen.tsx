@@ -1,6 +1,6 @@
 "use client";
 
-import { aiChatOpen } from "@/lib/aiChat";
+import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { PRIVACY_POLICY_URL, subscriptionStoreName, subscriptionTermsUrl, turnDiagnosticsEnabled } from "@/lib/platform";
 import {
   createContext,
@@ -65,7 +65,7 @@ type PlanSummary = {
 };
 
 /** What a plan gives, one short line each, from the server's terms. */
-function planLines(terms: PlanSummary, ui: UICopy): string[] {
+function planLines(terms: PlanSummary, ui: UICopy, chatOpen: boolean): string[] {
   const lines: string[] = [];
   if (terms.dailyCallMinutes !== null) {
     const days = terms.callWindowDays ?? 1;
@@ -79,7 +79,7 @@ function planLines(terms: PlanSummary, ui: UICopy): string[] {
     lines.push(ui.planLinePoints.replace("{points}", String(terms.monthlyGrantPoints)));
   }
   lines.push(
-    aiChatOpen()
+    chatOpen
       ? terms.dailyChat === null
         ? ui.planLineChatUnlimited
         : ui.planLineChat.replace("{n}", String(terms.dailyChat))
@@ -219,6 +219,7 @@ export function BillingScreen({
     refreshPremium,
     setPremiumForUi,
   } = usePremium();
+  const chatOpen = useAiChatOpen();
   const [isPurchasing, setIsPurchasing] = useState(false);
   const [isRestoring, setIsRestoring] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -301,7 +302,7 @@ export function BillingScreen({
       ? ui.billingFreeLabel
       : ui.planFree.replace("{used}", String(dailyUsed)).replace("{limit}", String(dailyLimit))
     : todayLeftSeconds !== null && current.dailyChat !== null
-      ? (aiChatOpen() ? ui.planStatusDaily : ui.planStatusFix)
+      ? (chatOpen ? ui.planStatusDaily : ui.planStatusFix)
           .replace("{plan}", planName(tier, ui))
           .replace("{left}", String(Math.ceil(todayLeftSeconds / 60)))
           .replace("{used}", String(dailyUsed))
@@ -443,7 +444,7 @@ export function BillingScreen({
                 >
                   <p className="text-sm font-semibold text-white">{name}</p>
                   <ul className="mt-1.5 space-y-1 text-[13px] text-slate-300">
-                    {planLines(termsOf(offer.tier), ui).map((line) => (
+                    {planLines(termsOf(offer.tier), ui, chatOpen).map((line) => (
                       <li key={line} className="flex gap-2">
                         <span className="text-slate-500" aria-hidden>
                           ·
