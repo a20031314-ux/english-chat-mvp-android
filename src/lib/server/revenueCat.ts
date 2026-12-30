@@ -12,7 +12,7 @@
  * the key is provisioned.
  */
 
-import { isPlanTier, planFromSubscriber, type PlanTier } from "@/lib/billing/plans";
+import { isPlanTier, planFromSubscriber, subscribedBeforeChatHidden, type PlanTier } from "@/lib/billing/plans";
 import { kvGetJson, kvSetJson } from "@/lib/server/kv";
 
 /** Long enough to keep a busy session off the API, short enough that a
@@ -33,6 +33,8 @@ export function revenueCatConfigured(): boolean {
 type SubscriberResponse = {
   subscriber?: {
     entitlements?: Record<string, { expires_date?: string | null; product_identifier?: string | null }>;
+    /** 구독마다 처음 산 때와 끝나는 때 — 채팅을 숨기기 전부터 구독 중이었는지(plans.ts). */
+    subscriptions?: Record<string, { original_purchase_date?: string | null; expires_date?: string | null }>;
     /**
      * One-time purchases, keyed by store product id, each an array of the times
      * that product was bought. Subscriptions live in `entitlements`; consumables
@@ -53,19 +55,29 @@ export type NonSubscriptionPurchase = {
   productId: string;
 };
 
+/** 산 요금과, 채팅을 숨기기 전부터 구독 중인지(lib/aiChat.ts). */
+export type SubscriberPlan = { tier: PlanTier; keepsChat: boolean };
+
+const NOTHING_BOUGHT: SubscriberPlan = { tier: "free", keepsChat: false };
+
+function isSubscriberPlan(value: unknown): value is SubscriberPlan {
+  const plan = value as Partial<SubscriberPlan> | null;
+  return typeof plan === "object" && plan !== null && isPlanTier(plan.tier) && typeof plan.keepsChat === "boolean";
+}
+
 /**
  * The plan RevenueCat has on record, or null when we could not find out — no
  * key configured, or the API was unreachable. Null is deliberately not "free":
  * an outage on their side should not log every paying subscriber out of what
  * they bought.
  */
-export async function planInRevenueCat(appUserId: string): Promise<PlanTier | null> {
+export async function planInRevenueCat(appUserId: string): Promise<SubscriberPlan | null> {
   const key = secretKey();
   if (!key || !appUserId) return null;
 
   const cacheKey = `rc:plan:${appUserId}`;
-  const cached = await kvGetJson<PlanTier>(cacheKey);
-  if (isPlanTier(cached)) return cached;
+  const cached = await kvGetJson<SubscriberPlan>(cacheKey);
+  if (isSubscriberPlan(cached)) return cached;
 
   try {
     const response = await fetch(
@@ -77,15 +89,20 @@ export async function planInRevenueCat(appUserId: string): Promise<PlanTier | nu
     );
     // An id RevenueCat has never seen is a real answer: nothing was bought.
     if (response.status === 404) {
-      await kvSetJson(cacheKey, "free", CACHE_TTL_SECONDS);
-      return "free";
+      await kvSetJson(cacheKey, NOTHING_BOUGHT, CACHE_TTL_SECONDS);
+      return NOTHING_BOUGHT;
     }
     if (!response.ok) {
       console.error("[revenuecat] lookup failed with", response.status);
       return null;
     }
     const body = (await response.json()) as SubscriberResponse;
-    const plan = planFromSubscriber(body);
+    const tier = planFromSubscriber(body);
+    const spans = Object.values(body.subscriber?.subscriptions ?? {}).map((one) => ({
+      startedAt: one.original_purchase_date,
+      expiresAt: one.expires_date,
+    }));
+    const plan: SubscriberPlan = { tier, keepsChat: tier !== "free" && subscribedBeforeChatHidden(spans) };
     await kvSetJson(cacheKey, plan, CACHE_TTL_SECONDS);
     return plan;
   } catch (error) {

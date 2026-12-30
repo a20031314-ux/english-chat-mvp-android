@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { bestTier, callWindowStart, localDay, parseOffset, planFromSubscriber, premiumDailyAt, termsFor, tierForProduct } from "./plans.ts";
+import { bestTier, callWindowStart, localDay, parseOffset, planFromSubscriber, premiumDailyAt, subscribedBeforeChatHidden, termsFor, tierForProduct } from "./plans.ts";
 import { isScriptsApp } from "../appVersion.ts";
 import { evaluateVideoAccess } from "./videoPrep.ts";
 
@@ -134,4 +134,21 @@ test("대본 앱 판정: 2.76부터, 모르는 빌드는 옛 앱", () => {
   assert.equal(isScriptsApp("2.75.0"), false);
   assert.equal(isScriptsApp("unknown"), false);
   assert.equal(isScriptsApp(null), false);
+});
+
+test("채팅은 숨기기 전부터 구독 중이던 사람에게만 남는다", () => {
+  const kept = (...spans: [string | null, string | null][]) =>
+    subscribedBeforeChatHidden(spans.map(([startedAt, expiresAt]) => ({ startedAt, expiresAt })));
+  // 11월부터 매달 이어 온 구독
+  assert.equal(kept(["2026-11-05T00:00:00Z", "2027-03-05T00:00:00Z"]), true);
+  // 새 구독, 아무것도 산 적 없음
+  assert.equal(kept(["2027-01-10T00:00:00Z", "2027-02-10T00:00:00Z"]), false);
+  assert.equal(kept(), false);
+  // 숨기기 전에 끝난 구독은 새로 사도 새 구독
+  assert.equal(kept(["2026-10-05T00:00:00Z", "2026-12-05T00:00:00Z"], ["2027-02-01T00:00:00Z", "2027-03-01T00:00:00Z"]), false);
+  // 라이트에서 프리미엄으로 바꿔 새 구독이 생긴 오래된 구독자
+  assert.equal(kept(["2026-11-05T00:00:00Z", "2027-02-01T00:00:00Z"], ["2027-02-01T00:00:00Z", "2027-03-01T00:00:00Z"]), true);
+  // 끝나지 않는 구독과 못 읽는 날짜
+  assert.equal(kept(["2026-11-05T00:00:00Z", null]), true);
+  assert.equal(kept([null, "2027-03-01T00:00:00Z"]), false);
 });

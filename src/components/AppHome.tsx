@@ -4,6 +4,7 @@ import { noteSpot, takeSpotPart, touchSpot } from "@/lib/resumeSpot";
 import { AiConsentGate } from "@/components/AiConsentGate";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { aiChatOpen } from "@/lib/aiChat";
+import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { warmUpAds } from "@/lib/ads";
 import { ChatWindow } from "@/components/ChatWindow";
 import { FirstLanguagePick, LanguageSettingsButton } from "@/components/LanguagePick";
@@ -148,10 +149,12 @@ function AppHomeInner({
   const inviteOn = useSyncExternalStore(noSubscribe, inviteRewardsActive, () => false);
   const socialLayout = socialOn && (Boolean(door) || featureOn("people"));
   const examOn = hasExams(targetLanguage);
+  const chatOpen = useAiChatOpen();
   const tabHidden = (value: AppTab): boolean => {
     if (value === "roleplay" && !roleplayAvailable) return true;
     if (PEOPLE_TABS.includes(value) && !socialFeaturesEnabled()) return true;
     if (value === "exam" && !examOn) return true;
+    if (value === "chat" && !chatOpen) return true;
     // 시험이 있는 언어에는 홈·기록이 없다(lib/exams.ts wordQuizOpen).
     if ((value === "map" || value === "log") && examOn) return true;
     const feature = featureOfTab(value);
@@ -311,7 +314,7 @@ function AppHomeInner({
   // 사용법(?): 대화 목록은 채팅 안내, 사람은 말하는 방 안내를 같이 쓴다.
   // 사용법 창: "?"는 지금 화면의 기능 칸으로 열고(GuideSheet SCREEN_CHAPTER), 묶음마다 "이 화면으로 가기".
   const guideGo: GuideGo[] = [
-    ...(aiChatOpen() ? (["chat"] as const) : []),
+    ...(chatOpen ? (["chat"] as const) : []),
     ...(roleplayAvailable ? (["roleplay"] as const) : []),
     "video",
     ...(examOn ? [] : (["map"] as const)),
@@ -320,7 +323,7 @@ function AppHomeInner({
   const goFromGuide = (go: GuideGo) => openTab(go === "notes" ? "log" : go);
 
   // 튜터 줄 → 그 튜터와의 채팅. 숨긴 동안은 문이 없다.
-  const chatWith = aiChatOpen()
+  const chatWith = chatOpen
     ? (gender: TutorGender) => {
         writeTutorGender(targetLanguage, gender);
         openTab("chat");
@@ -386,7 +389,7 @@ function AppHomeInner({
             <div
               className="relative z-0 min-h-0 flex-1 overflow-hidden p-2 pb-0 sm:p-4 sm:pb-0"
             >
-              {aiChatOpen() ? <div
+              {chatOpen ? <div
                 className={
                   shownTab === "chat"
                     ? "h-full"

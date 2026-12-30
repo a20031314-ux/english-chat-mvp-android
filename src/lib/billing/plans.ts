@@ -189,6 +189,28 @@ export function planFromSubscriber(body: SubscriberEntitlements, now = Date.now(
   return tierForProduct(entitlement.product_identifier) ?? "premium";
 }
 
+/**
+ * AI 채팅을 숨긴 때(한국 시각 2027-01-01 0시). 이때 구독 중이던 사람에게는 채팅을 남긴다(사용자 2026-12-30, lib/aiChat.ts).
+ * 채팅 횟수가 적힌 요금제를 보고 결제한 사람들이라서다.
+ */
+export const CHAT_HIDDEN_FROM = Date.parse("2026-12-31T15:00:00Z");
+
+/** 구독 하나가 언제 시작해 언제 끝나는지(끝이 null이면 끝나지 않음). */
+export type SubscriptionSpan = { startedAt: string | null | undefined; expiresAt: string | null | undefined };
+
+/**
+ * 채팅을 숨기기 전부터 구독 중이었는지. 구독마다 그때를 품고 있었는지만 본다 —
+ * 요금제를 바꾸면 스토어에 새 구독이 생기므로, 지금 구독의 시작일만 보면 오래된 구독자를 놓친다.
+ * 지금도 구독 중인지는 부르는 쪽이 따로 확인한다.
+ */
+export function subscribedBeforeChatHidden(spans: SubscriptionSpan[]): boolean {
+  return spans.some(({ startedAt, expiresAt }) => {
+    const start = Date.parse(startedAt ?? "");
+    if (!Number.isFinite(start) || start >= CHAT_HIDDEN_FROM) return false;
+    return expiresAt === null || Date.parse(expiresAt ?? "") > CHAT_HIDDEN_FROM;
+  });
+}
+
 /** The highest of several plans, for someone who somehow holds two. */
 export function bestTier(tiers: PlanTier[]): PlanTier {
   const order: PlanTier[] = ["free", "script", "lite", "plus", "premium"];
