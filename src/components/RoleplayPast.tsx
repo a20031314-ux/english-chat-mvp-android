@@ -8,7 +8,7 @@ import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { CallRecap } from "@/components/roleplay/CallRecap";
 import { CallReplay } from "@/components/roleplay/CallReplay";
 import { findScenario } from "@/lib/roleplay/catalog";
-import { CallPages, CallSummary, MeFace, TutorFace } from "@/components/roleplay/CallParts";
+import { CallPages, CallSummary, MeFace } from "@/components/roleplay/CallParts";
 import { hadFix, tallyCall } from "@/lib/roleplay/transcriptMarks";
 import { buildRecap } from "@/lib/roleplay/recap";
 import { RoleplayLine, RoleplayReviewPanel } from "@/components/RoleplayReview";
@@ -148,7 +148,7 @@ export function RoleplayPast({
             // 막힌 차례의 [할 수 있었던 말]은 통화 중·끝 화면과 같은 창(사용자 2026-11-27 — 여기선 버튼을 숨겼고 끝 화면에선 눌러도 안 떴음).
             line={line}
             ui={ui}
-            face={line.who === "learner" ? <MeFace /> : <TutorFace />}
+            face={line.who === "learner" ? <MeFace /> : undefined}
             flat
             onReview={openReview}
             onAnalyze={analyze}

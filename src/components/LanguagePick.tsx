@@ -14,7 +14,6 @@ import {
   type LearningLanguageCode,
 } from "@/lib/learningLanguages";
 import { myLanguagesRaw, parseMyLanguages, readMyLanguages, saveMyLanguages, subscribeMyLanguages, toggleMyLanguage } from "@/lib/myLanguages";
-import { AiAvatar } from "@/components/AiTutorProfile";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { readTutorGender, writeTutorGender } from "@/lib/tutorGender";
 
@@ -197,7 +196,7 @@ function FirstTutorPick({
             {languages.map((code) => (
               <li key={code} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3" data-first-tutor-language={code}>
                 <LearningLanguageFlag language={getLearningLanguage(code)} />
-                <div className="flex flex-1 justify-around gap-2">
+                <div className="flex min-w-0 flex-1 gap-2">
                   {(["f", "m"] as const).map((gender) => {
                     const person = chatPartnerForLanguage(code, gender);
                     const on = (chosen[code] ?? readTutorGender(code)) === person.gender;
@@ -208,10 +207,9 @@ function FirstTutorPick({
                         aria-pressed={on}
                         data-first-tutor-choice={gender}
                         onClick={() => setChosen((all) => ({ ...all, [code]: person.gender }))}
-                        className={`flex flex-col items-center gap-1.5 rounded-xl p-2 ${on ? "bg-white/10 ring-2 ring-platinum" : "opacity-50"}`}
+                        className={`flex min-h-14 min-w-0 flex-1 items-center justify-center rounded-xl px-2 ${on ? "bg-white/10 ring-2 ring-platinum" : "opacity-50"}`}
                       >
-                        <AiAvatar size={72} language={code} gender={person.gender} />
-                        <bdi className="text-note font-semibold text-ink">{person.givenName}</bdi>
+                        <bdi className="truncate text-body font-semibold text-ink">{person.givenName}</bdi>
                       </button>
                     );
                   })}

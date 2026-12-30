@@ -1123,7 +1123,7 @@ function DayResults({ ui, language, day }: { ui: UICopy; language: string; day: 
             </span>
             {remove(note.title, () => removeCallNote(language, note.id), "call-note")}
           </div>
-          {note.summary ? <TutorNote compact text={note.summary} language={language} {...(note.gender ? { gender: note.gender } : {})} /> : null}
+          {note.summary ? <TutorNote compact text={note.summary} /> : null}
         </div>
       ))}
       {day.results.map((result, i) => (
@@ -1198,7 +1198,7 @@ function CallResultCard({ ui, language, call, note, removable = true }: { ui: UI
               </button>
               {removable ? remove(call.title, () => setAsking(call.id), "call") : null}
             </div>
-            {note ? <TutorNote compact text={note} language={language} /> : null}
+            {note ? <TutorNote compact text={note} /> : null}
             {/* Each corrected line opens its Stagebank lesson carrying the sentence (or the call review when no topic is found). */}
             {fixes.slice(0, 2).map((item, i) => {
               const key = item.frames[0] ? `f|${item.frames[0].id}` : expressionKeysIn(language, item.line, 1)[0];

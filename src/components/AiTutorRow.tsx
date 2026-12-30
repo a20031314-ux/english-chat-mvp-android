@@ -7,7 +7,7 @@ import { CONVERSATION_SESSIONS_KEY, lastLineFor, normalizeConversationSession, t
 import { getLearningLanguage } from "@/lib/learningLanguages";
 import { useTutorGender } from "@/lib/tutorGender";
 import { tutorChatRows, useFollowedTutors } from "@/lib/tutorFollows";
-import { AiAvatar, AiTutorSheet, CallDoor, HomeworkDot, TutorHomework, useTutorDesk } from "@/components/AiTutorProfile";
+import { AiTutorSheet, CallDoor, HomeworkDot, TutorHomework, useTutorDesk } from "@/components/AiTutorProfile";
 
 function savedSessions(): ConversationSession[] {
   try {
@@ -64,7 +64,7 @@ export function AiTutorRows({
  * 2026-10-27 사용자 "AI 튜터를 아예 사람들과 통합": 사람 탭에 프로필(AiTutorProfile)이 있고, 대화 목록에는 다른 대화처럼
  * 그 사람(이름·국기)과의 대화 한 줄 — 줄을 누르면 채팅. 통화 기록 목록은 튜터 프로필과 회화 탭의 지난 통화(CallList).
  * 통화 문 하나(CallDoor, 2026-11-19) — 지금 고른 튜터(main)는 📞 통화 · 💬 채팅 버튼 + 그 튜터 숙제 줄, 다른 튜터는 📞 아이콘.
- * 숙제가 남았으면 얼굴 모서리에 점. 숫자(통화 수·고친 말)는 Logbank 몫이라 없다.
+ * 숙제가 남았으면 이름 옆에 점. 숫자(통화 수·고친 말)는 Logbank 몫이라 없다.
  */
 export function AiTutorRow({
   ui,
@@ -95,11 +95,7 @@ export function AiTutorRow({
   return (
     <div data-tutor-row={main ? "main" : "other"} className="rounded-xl border border-line bg-surface p-2">
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={onChat ?? (() => setProfile(true))} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 text-start hover:bg-white/5">
-          <span className="relative shrink-0">
-            <AiAvatar size={main ? 48 : 44} language={targetLanguage} gender={gender} />
-            {open ? <HomeworkDot /> : null}
-          </span>
+        <button type="button" onClick={onChat ?? (() => setProfile(true))} className="flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-2 py-1 text-start hover:bg-white/5">
           <span className="min-w-0">
             <span className="flex items-center gap-1.5 text-body font-semibold text-ink">
               <bdi className="truncate">{partner.givenName}</bdi>
@@ -107,6 +103,7 @@ export function AiTutorRow({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={`/flags/${partner.flagCountry}.png`} alt="" className="h-3.5 w-5 shrink-0 object-cover" />
               ) : null}
+              {open ? <HomeworkDot /> : null}
             </span>
             {last ? (
               <span className="block truncate text-meta text-slate-400" dir="auto">
