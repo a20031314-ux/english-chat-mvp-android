@@ -286,6 +286,29 @@ export function resetBillingConfigure(): void {
  * bought, rather than believing a header, and counts usage against it.
  */
 let cachedAppUserId: string | null = null;
+/** 이 앱의 사용자 id를 물어봤는지(못 받았어도 참). */
+let identityAsked = false;
+const identityListeners = new Set<() => void>();
+function noteIdentity(id: string | null): void {
+  cachedAppUserId = id;
+  identityAsked = true;
+  for (const listener of identityListeners) listener();
+}
+
+/**
+ * 서버 기록을 누구 것으로 읽는지. 앱을 켠 직후 RevenueCat이 id를 주기 전에는 null — 그때 기록을 물으면 401이라
+ * 배우던 사람도 처음 온 사람으로 보인다. 첫 화면에서 기록을 읽는 곳은 null이면 기다리고, 값이 바뀌면 다시 읽는다(useIdentity.ts).
+ */
+export function readIdentity(): string | null {
+  if (readAuthToken()) return "account";
+  if (!isBillingNativePlatform()) return "web";
+  return cachedAppUserId ?? (identityAsked ? "none" : null);
+}
+export function subscribeIdentity(listener: () => void): () => void {
+  identityListeners.add(listener);
+  return () => identityListeners.delete(listener);
+}
+
 /** Headers that tell the API who is asking. Safe to call before billing is ready. */
 export function entitlementHeaders(isPremium?: boolean): Record<string, string> {
   const headers: Record<string, string> = {};
@@ -318,6 +341,7 @@ async function ensureConfigured(onStep?: BillingStepListener): Promise<boolean> 
   const apiKey = getRevenueCatApiKey();
   if (!apiKey) {
     lastConfigureError = "NO_API_KEY";
+    noteIdentity(null);
     reportStep(onStep, "NO_API_KEY");
     console.warn("[billing] RevenueCat API key missing for this platform.");
     return false;
@@ -345,8 +369,9 @@ async function ensureConfigured(onStep?: BillingStepListener): Promise<boolean> 
       lastConfigureError = null;
       try {
         const { appUserID } = await plugin.getAppUserID();
-        cachedAppUserId = appUserID?.trim() || null;
+        noteIdentity(appUserID?.trim() || null);
       } catch (error) {
+        noteIdentity(null);
         console.warn("[billing] could not read the RevenueCat user id", error);
       }
     })();
@@ -361,6 +386,7 @@ async function ensureConfigured(onStep?: BillingStepListener): Promise<boolean> 
     lastConfigureError = formatBillingError(error);
     reportStep(onStep, `CONFIGURE_FAILED:${lastConfigureError}`);
     console.error("[billing] configure failed", error);
+    if (!cachedAppUserId) noteIdentity(null);
     configurePromise = null;
     return false;
   }
@@ -388,7 +414,7 @@ export async function linkBillingAccount(accountId: string): Promise<void> {
     );
     rememberCustomerInfo(customerInfo);
     const { appUserID } = await plugin.getAppUserID();
-    cachedAppUserId = appUserID?.trim() || cachedAppUserId;
+    noteIdentity(appUserID?.trim() || cachedAppUserId);
   } catch (error) {
     console.warn("[billing] RevenueCat logIn failed", error);
   }
@@ -407,7 +433,7 @@ export async function unlinkBillingAccount(): Promise<void> {
     const { customerInfo } = await withBillingTimeout("logOut", plugin.logOut(), BILLING_CONFIGURE_TIMEOUT_MS);
     rememberCustomerInfo(customerInfo);
     const { appUserID } = await plugin.getAppUserID();
-    cachedAppUserId = appUserID?.trim() || null;
+    noteIdentity(appUserID?.trim() || null);
   } catch (error) {
     // 이미 익명이면 RevenueCat이 오류를 낸다 — 그대로 두면 된다.
     console.warn("[billing] RevenueCat logOut failed", error);
