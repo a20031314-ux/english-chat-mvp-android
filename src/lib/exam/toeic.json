@@ -1,0 +1,1364 @@
+{
+ "items": [
+  {
+   "id": "toeic-vocab-1",
+   "type": "vocab",
+   "text": "Please ____ the attached invoice and let us know if any item is incorrect.",
+   "options": [
+    "review",
+    "arrive",
+    "remind",
+    "attend"
+   ],
+   "answer": 0,
+   "ko": "첨부한 청구서를 검토하시고 틀린 항목이 있으면 알려 주세요.",
+   "why": {
+    "ko": "review는 '검토하다'예요. arrive는 목적어를 바로 받지 않고, remind는 사람을, attend는 행사를 목적어로 받아요.",
+    "en": "“Review” means to check something. “Arrive” takes no direct object, “remind” takes a person, and “attend” takes an event."
+   }
+  },
+  {
+   "id": "toeic-vocab-2",
+   "type": "vocab",
+   "text": "The hotel offers a free shuttle ____ to and from the airport.",
+   "options": [
+    "value",
+    "service",
+    "request",
+    "reason"
+   ],
+   "answer": 1,
+   "ko": "그 호텔은 공항을 오가는 무료 셔틀 서비스를 제공합니다.",
+   "why": {
+    "ko": "shuttle service는 '셔틀 운행 서비스'로 함께 쓰는 말이에요.",
+    "en": "“Shuttle service” is a fixed combination for regular transport between two places."
+   }
+  },
+  {
+   "id": "toeic-vocab-3",
+   "type": "vocab",
+   "text": "Because of heavy snow, the outdoor concert has been ____ until next Saturday.",
+   "options": [
+    "reduced",
+    "invited",
+    "postponed",
+    "replaced"
+   ],
+   "answer": 2,
+   "ko": "폭설 때문에 야외 공연이 다음 주 토요일로 연기되었습니다.",
+   "why": {
+    "ko": "until next Saturday가 새 날짜를 알려 주므로 '연기하다'인 postpone이 맞아요.",
+    "en": "“Until next Saturday” gives a new date, so “postponed” fits."
+   }
+  },
+  {
+   "id": "toeic-vocab-4",
+   "type": "vocab",
+   "text": "Employees must wear safety helmets at all ____ in the warehouse.",
+   "options": [
+    "cases",
+    "places",
+    "orders",
+    "times"
+   ],
+   "answer": 3,
+   "ko": "직원들은 창고에서 항상 안전모를 써야 합니다.",
+   "why": {
+    "ko": "at all times는 '항상'이라는 굳은 표현이에요.",
+    "en": "“At all times” is a fixed phrase meaning always."
+   }
+  },
+  {
+   "id": "toeic-vocab-5",
+   "type": "vocab",
+   "text": "The new printer is easy to use and comes with a two-year ____.",
+   "options": [
+    "warranty",
+    "schedule",
+    "deadline",
+    "vacancy"
+   ],
+   "answer": 0,
+   "ko": "새 프린터는 쓰기 쉽고 2년 품질 보증이 딸려 있습니다.",
+   "why": {
+    "ko": "제품과 함께 오는 2년짜리는 품질 보증인 warranty예요.",
+    "en": "A product comes with a warranty, a promise to repair or replace it."
+   }
+  },
+  {
+   "id": "toeic-vocab-6",
+   "type": "vocab",
+   "text": "Ms. Ortega was promoted because she has ____ met her sales targets.",
+   "options": [
+    "narrowly",
+    "consistently",
+    "mutually",
+    "accidentally"
+   ],
+   "answer": 1,
+   "ko": "오르테가 씨는 판매 목표를 꾸준히 달성해서 승진했습니다.",
+   "why": {
+    "ko": "승진한 까닭이 되려면 '꾸준히'인 consistently가 맞아요.",
+    "en": "A promotion follows from meeting targets regularly, so “consistently” fits."
+   }
+  },
+  {
+   "id": "toeic-vocab-7",
+   "type": "vocab",
+   "text": "The company will ____ employees for train tickets if they turn in their receipts.",
+   "options": [
+    "replace",
+    "reimburse",
+    "renew",
+    "recruit"
+   ],
+   "answer": 1,
+   "ko": "영수증을 내면 회사가 직원에게 기차표 값을 돌려줍니다.",
+   "why": {
+    "ko": "reimburse는 '쓴 돈을 돌려주다'예요. 사람을 목적어로 받고, 무엇의 값인지는 for로 이어요.",
+    "en": "“Reimburse” means to pay back money someone has spent, and it takes a person plus “for.”"
+   }
+  },
+  {
+   "id": "toeic-vocab-8",
+   "type": "vocab",
+   "text": "The bakery is so popular that customers should ____ a long line on weekend mornings.",
+   "options": [
+    "inspect",
+    "regard",
+    "expect",
+    "consult"
+   ],
+   "answer": 2,
+   "ko": "그 빵집은 워낙 인기가 많아 주말 아침에는 줄이 길 것으로 생각해야 합니다.",
+   "why": {
+    "ko": "줄이 길 것을 미리 생각해 두라는 뜻이라 expect예요. inspect는 '점검하다', consult는 '상담하다'예요.",
+    "en": "Customers should think ahead of time that there will be a line, so “expect” fits."
+   }
+  },
+  {
+   "id": "toeic-vocab-9",
+   "type": "vocab",
+   "text": "Hotel rooms facing the lake are in high ____ during August.",
+   "options": [
+    "demand",
+    "pressure",
+    "growth",
+    "height"
+   ],
+   "answer": 0,
+   "ko": "호수가 보이는 호텔 방은 8월에 찾는 사람이 아주 많습니다.",
+   "why": {
+    "ko": "in high demand는 '찾는 사람이 많은'이라는 굳은 표현이에요.",
+    "en": "“In high demand” is a fixed phrase meaning many people want it."
+   }
+  },
+  {
+   "id": "toeic-vocab-10",
+   "type": "vocab",
+   "text": "The tailor needs your exact measurements, so a ____ guess will not be enough.",
+   "options": [
+    "brief",
+    "rough",
+    "steep",
+    "narrow"
+   ],
+   "answer": 1,
+   "ko": "재단사에게는 정확한 치수가 필요하므로 어림짐작으로는 부족합니다.",
+   "why": {
+    "ko": "정확한 치수와 반대되는 '대강의' 짐작이라 rough guess예요.",
+    "en": "“Exact” contrasts with a “rough guess,” one that is only approximate."
+   }
+  },
+  {
+   "id": "toeic-vocab-11",
+   "type": "vocab",
+   "text": "The two clinics share a building but are run ____.",
+   "options": [
+    "highly",
+    "previously",
+    "nearly",
+    "separately"
+   ],
+   "answer": 3,
+   "ko": "두 병원은 건물을 함께 쓰지만 따로 운영됩니다.",
+   "why": {
+    "ko": "건물은 같이 쓰지만(but) 운영은 따로 한다는 뜻이라 separately예요.",
+    "en": "“But” contrasts sharing a building with being run “separately.”"
+   }
+  },
+  {
+   "id": "toeic-vocab-12",
+   "type": "vocab",
+   "text": "Ms. Okafor was the only engineer who could ____ the source of the noise.",
+   "options": [
+    "satisfy",
+    "notify",
+    "identify",
+    "qualify"
+   ],
+   "answer": 2,
+   "ko": "오카포 씨는 소음이 어디서 나는지 알아낼 수 있었던 유일한 기술자였습니다.",
+   "why": {
+    "ko": "소음의 근원을 '알아내다'는 identify예요. notify는 사람을 목적어로 받아요.",
+    "en": "To find out where a noise comes from is to “identify” its source."
+   }
+  },
+  {
+   "id": "toeic-vocab-13",
+   "type": "vocab",
+   "text": "The harbor tour lasts ____ ninety minutes if the sea is calm.",
+   "options": [
+    "recently",
+    "gradually",
+    "closely",
+    "approximately"
+   ],
+   "answer": 3,
+   "ko": "바다가 잔잔하면 항구 관광은 대략 90분쯤 걸립니다.",
+   "why": {
+    "ko": "숫자 앞에서 '대략'을 뜻하는 말은 approximately예요.",
+    "en": "Before a number, “approximately” means about."
+   }
+  },
+  {
+   "id": "toeic-vocab-14",
+   "type": "vocab",
+   "text": "Please keep this card, as it is your only ____ of purchase.",
+   "options": [
+    "proof",
+    "trial",
+    "truth",
+    "belief"
+   ],
+   "answer": 0,
+   "ko": "이 카드는 구매를 증명하는 유일한 것이니 보관해 주세요.",
+   "why": {
+    "ko": "proof of purchase는 샀다는 '증거'라는 굳은 표현이에요.",
+    "en": "“Proof of purchase” is a fixed phrase for something that shows you bought an item."
+   }
+  },
+  {
+   "id": "toeic-vocab-15",
+   "type": "vocab",
+   "text": "The orchestra is looking for a larger ____ because its concerts keep selling out.",
+   "options": [
+    "outcome",
+    "venue",
+    "agenda",
+    "amount"
+   ],
+   "answer": 1,
+   "ko": "그 관현악단은 공연이 계속 매진되어 더 큰 공연장을 찾고 있습니다.",
+   "why": {
+    "ko": "표가 다 팔리니 더 큰 '장소'가 필요해요. venue는 행사가 열리는 곳이에요.",
+    "en": "Sold-out concerts call for a bigger place, and a “venue” is where an event is held."
+   }
+  },
+  {
+   "id": "toeic-vocab-16",
+   "type": "vocab",
+   "text": "Mr. Haddad agreed to ____ as the interpreter during the factory visit.",
+   "options": [
+    "act",
+    "place",
+    "treat",
+    "hold"
+   ],
+   "answer": 0,
+   "ko": "하다드 씨는 공장 방문 동안 통역을 맡기로 했습니다.",
+   "why": {
+    "ko": "act as는 '~의 역할을 하다'예요. 나머지는 as 앞에 목적어가 있어야 해요.",
+    "en": "“Act as” means to do the job of. The other verbs would need an object before “as.”"
+   }
+  },
+  {
+   "id": "toeic-form-1",
+   "type": "form",
+   "text": "The committee reached a final ____ after two hours of discussion.",
+   "options": [
+    "decide",
+    "decisive",
+    "decision",
+    "decisively"
+   ],
+   "answer": 2,
+   "ko": "위원회는 두 시간 논의한 끝에 최종 결정에 이르렀습니다.",
+   "why": {
+    "ko": "관사 a와 형용사 final 뒤에는 명사가 와요.",
+    "en": "After “a” and the adjective “final,” a noun is needed."
+   }
+  },
+  {
+   "id": "toeic-form-2",
+   "type": "form",
+   "text": "All applications are ____ checked by our hiring team.",
+   "options": [
+    "carefully",
+    "careful",
+    "care",
+    "caring"
+   ],
+   "answer": 0,
+   "ko": "모든 지원서는 채용 팀이 꼼꼼히 확인합니다.",
+   "why": {
+    "ko": "are와 checked 사이에서 동사를 꾸미는 말은 부사예요.",
+    "en": "An adverb goes between “are” and “checked” to modify the verb."
+   }
+  },
+  {
+   "id": "toeic-form-3",
+   "type": "form",
+   "text": "The museum provides ____ audio guides in six languages.",
+   "options": [
+    "inform",
+    "informatively",
+    "information",
+    "informative"
+   ],
+   "answer": 3,
+   "ko": "그 박물관은 여섯 개 언어로 유익한 음성 안내를 제공합니다.",
+   "why": {
+    "ko": "명사 audio guides를 앞에서 꾸미는 자리라 형용사가 맞아요.",
+    "en": "An adjective is needed before the noun phrase “audio guides.”"
+   }
+  },
+  {
+   "id": "toeic-form-4",
+   "type": "form",
+   "text": "Mr. Tan is responsible for the ____ of the company website.",
+   "options": [
+    "maintain",
+    "maintenance",
+    "maintained",
+    "maintainable"
+   ],
+   "answer": 1,
+   "ko": "탄 씨는 회사 웹사이트의 유지 관리를 맡고 있습니다.",
+   "why": {
+    "ko": "the와 of 사이에는 명사가 와요.",
+    "en": "A noun is needed between “the” and “of.”"
+   }
+  },
+  {
+   "id": "toeic-form-5",
+   "type": "form",
+   "text": "Sales rose ____ in the third quarter.",
+   "options": [
+    "sharp",
+    "sharpen",
+    "sharply",
+    "sharpness"
+   ],
+   "answer": 2,
+   "ko": "3분기에 매출이 급격히 올랐습니다.",
+   "why": {
+    "ko": "자동사 rose를 꾸미는 말은 부사예요.",
+    "en": "An adverb is needed to modify the verb “rose.”"
+   }
+  },
+  {
+   "id": "toeic-form-6",
+   "type": "form",
+   "text": "The training session was very ____ for new staff members.",
+   "options": [
+    "helpful",
+    "helpfully",
+    "help",
+    "helps"
+   ],
+   "answer": 0,
+   "ko": "그 교육은 신입 직원에게 아주 도움이 되었습니다.",
+   "why": {
+    "ko": "was의 보어이고 very의 꾸밈을 받으므로 형용사가 맞아요.",
+    "en": "“Was very” needs an adjective to complete it."
+   }
+  },
+  {
+   "id": "toeic-form-7",
+   "type": "form",
+   "text": "Even after a three-hour delay, the passengers remained ____.",
+   "options": [
+    "calmly",
+    "calmness",
+    "calmed",
+    "calm"
+   ],
+   "answer": 3,
+   "ko": "세 시간이나 늦어졌는데도 승객들은 침착했습니다.",
+   "why": {
+    "ko": "remain은 뒤에 주어의 상태를 말하는 형용사를 받아요.",
+    "en": "“Remain” is followed by an adjective that describes the subject."
+   }
+  },
+  {
+   "id": "toeic-form-8",
+   "type": "form",
+   "text": "Several ____ to the menu were suggested by regular customers.",
+   "options": [
+    "additions",
+    "additional",
+    "add",
+    "additionally"
+   ],
+   "answer": 0,
+   "ko": "단골손님들이 메뉴에 더할 것을 몇 가지 제안했습니다.",
+   "why": {
+    "ko": "Several의 꾸밈을 받고 were의 주어가 되므로 복수 명사예요.",
+    "en": "A plural noun is needed after “several” as the subject of “were.”"
+   }
+  },
+  {
+   "id": "toeic-form-9",
+   "type": "form",
+   "text": "____, the road was repaired two days ahead of schedule.",
+   "options": [
+    "Fortune",
+    "Fortunes",
+    "Fortunate",
+    "Fortunately"
+   ],
+   "answer": 3,
+   "ko": "다행히 도로는 예정보다 이틀 먼저 고쳐졌습니다.",
+   "why": {
+    "ko": "쉼표 앞에서 문장 전체를 꾸미는 말은 부사예요.",
+    "en": "An adverb set off by a comma can modify the whole sentence."
+   }
+  },
+  {
+   "id": "toeic-form-10",
+   "type": "form",
+   "text": "Look for the ____ marked door at the end of the hall.",
+   "options": [
+    "clear",
+    "clearing",
+    "clearly",
+    "clarity"
+   ],
+   "answer": 2,
+   "ko": "복도 끝에서 표시가 뚜렷한 문을 찾으세요.",
+   "why": {
+    "ko": "'표시된'이라는 뜻의 marked를 꾸미므로 부사예요.",
+    "en": "An adverb is needed to modify “marked.”"
+   }
+  },
+  {
+   "id": "toeic-form-11",
+   "type": "form",
+   "text": "Every ____ must bring two forms of identification to the driving test.",
+   "options": [
+    "apply",
+    "applicant",
+    "applicable",
+    "application"
+   ],
+   "answer": 1,
+   "ko": "모든 신청자는 운전면허 시험에 신분증 두 가지를 가져와야 합니다.",
+   "why": {
+    "ko": "신분증을 가져오는 것은 사람이므로 '신청자'인 applicant예요. application은 '신청서'예요.",
+    "en": "A person brings identification, so “applicant,” not “application,” is correct."
+   }
+  },
+  {
+   "id": "toeic-form-12",
+   "type": "form",
+   "text": "Many readers found the last chapter of the novel ____.",
+   "options": [
+    "surprise",
+    "surprised",
+    "surprising",
+    "surprisingly"
+   ],
+   "answer": 2,
+   "ko": "많은 독자가 그 소설의 마지막 장이 뜻밖이라고 느꼈습니다.",
+   "why": {
+    "ko": "find 다음에 목적어와 형용사가 와요. 장은 놀라움을 주는 쪽이라 -ing 꼴이에요.",
+    "en": "The chapter causes the feeling, so the -ing adjective describes it."
+   }
+  },
+  {
+   "id": "toeic-form-13",
+   "type": "form",
+   "text": "The new machines will ____ ordering for customers.",
+   "options": [
+    "simplify",
+    "simplicity",
+    "simply",
+    "simple"
+   ],
+   "answer": 0,
+   "ko": "새 기계는 손님이 주문하는 일을 간단하게 해 줄 것입니다.",
+   "why": {
+    "ko": "will 뒤이고 ordering을 목적어로 받으므로 동사예요.",
+    "en": "A verb is needed after “will,” with “ordering” as its object."
+   }
+  },
+  {
+   "id": "toeic-form-14",
+   "type": "form",
+   "text": "The coach praised Ms. Ryu's ____ during the long race.",
+   "options": [
+    "persistence",
+    "persistent",
+    "persistently",
+    "persist"
+   ],
+   "answer": 0,
+   "ko": "감독은 긴 경주 동안 류 씨가 보인 끈기를 칭찬했습니다.",
+   "why": {
+    "ko": "소유격 Ms. Ryu's 뒤이고 praised의 목적어이므로 명사예요.",
+    "en": "A noun is needed after the possessive “Ms. Ryu's” as the object of “praised.”"
+   }
+  },
+  {
+   "id": "toeic-form-15",
+   "type": "form",
+   "text": "Bicycles left in this hallway without ____ will be removed.",
+   "options": [
+    "authorizes",
+    "authorization",
+    "authorized",
+    "authorize"
+   ],
+   "answer": 1,
+   "ko": "허가 없이 이 복도에 둔 자전거는 치워집니다.",
+   "why": {
+    "ko": "전치사 without 뒤에는 명사가 와요.",
+    "en": "A noun is needed after the preposition “without.”"
+   }
+  },
+  {
+   "id": "toeic-form-16",
+   "type": "form",
+   "text": "It is ____ to check the air in your tires before a long trip.",
+   "options": [
+    "advisor",
+    "advisable",
+    "advisably",
+    "advise"
+   ],
+   "answer": 1,
+   "ko": "먼 길을 떠나기 전에는 타이어 공기를 확인하는 것이 좋습니다.",
+   "why": {
+    "ko": "It is 뒤에서 to check 이하를 설명하는 형용사 자리예요.",
+    "en": "“It is … to” needs an adjective."
+   }
+  },
+  {
+   "id": "toeic-verb-1",
+   "type": "verb",
+   "text": "The revised contract ____ to all department heads yesterday.",
+   "options": [
+    "sends",
+    "sent",
+    "was sent",
+    "has sent"
+   ],
+   "answer": 2,
+   "ko": "수정된 계약서는 어제 모든 부서장에게 보내졌습니다.",
+   "why": {
+    "ko": "계약서는 보내지는 쪽이라 수동태이고, yesterday가 있어 과거형이에요.",
+    "en": "The contract receives the action, so the passive is needed, and “yesterday” calls for the past."
+   }
+  },
+  {
+   "id": "toeic-verb-2",
+   "type": "verb",
+   "text": "Ms. Park ____ at this branch since it opened in 2015.",
+   "options": [
+    "works",
+    "has worked",
+    "is working",
+    "will work"
+   ],
+   "answer": 1,
+   "ko": "박 씨는 이 지점이 2015년에 문을 연 뒤로 계속 여기서 일해 왔습니다.",
+   "why": {
+    "ko": "since가 이끄는 시작 시점부터 지금까지 이어지므로 현재완료예요.",
+    "en": "“Since” marks a period that continues until now, so the present perfect is used."
+   }
+  },
+  {
+   "id": "toeic-verb-3",
+   "type": "verb",
+   "text": "Customers who wish ____ their order should call the service desk.",
+   "options": [
+    "cancel",
+    "canceling",
+    "canceled",
+    "to cancel"
+   ],
+   "answer": 3,
+   "ko": "주문을 취소하고 싶은 고객은 고객 창구에 전화해야 합니다.",
+   "why": {
+    "ko": "wish 뒤에는 to부정사가 와요.",
+    "en": "“Wish” is followed by a to-infinitive."
+   }
+  },
+  {
+   "id": "toeic-verb-4",
+   "type": "verb",
+   "text": "If the shipment arrives late, we ____ the store manager immediately.",
+   "options": [
+    "will notify",
+    "notified",
+    "have notified",
+    "notifying"
+   ],
+   "answer": 0,
+   "ko": "배송이 늦게 도착하면 바로 매장 관리자에게 알리겠습니다.",
+   "why": {
+    "ko": "if절이 현재형으로 앞으로의 일을 말하므로 주절은 will을 써요.",
+    "en": "With a present-tense “if” clause about the future, the main clause uses “will.”"
+   }
+  },
+  {
+   "id": "toeic-verb-5",
+   "type": "verb",
+   "text": "Mr. Lee suggested ____ the meeting to a larger room.",
+   "options": [
+    "move",
+    "to move",
+    "moving",
+    "moved"
+   ],
+   "answer": 2,
+   "ko": "이 씨는 회의를 더 큰 방으로 옮기자고 제안했습니다.",
+   "why": {
+    "ko": "suggest는 뒤에 동명사를 목적어로 받아요.",
+    "en": "“Suggest” takes a gerund as its object."
+   }
+  },
+  {
+   "id": "toeic-verb-6",
+   "type": "verb",
+   "text": "The list of approved suppliers ____ every six months.",
+   "options": [
+    "update",
+    "is updated",
+    "are updated",
+    "updating"
+   ],
+   "answer": 1,
+   "ko": "승인된 공급업체 목록은 여섯 달마다 갱신됩니다.",
+   "why": {
+    "ko": "주어는 단수인 The list이고, 목록은 갱신되는 쪽이라 is updated예요.",
+    "en": "The subject is the singular “list,” and it is acted upon, so “is updated” is correct."
+   }
+  },
+  {
+   "id": "toeic-verb-7",
+   "type": "verb",
+   "text": "The photographs ____ in the lobby were taken by a former employee.",
+   "options": [
+    "displays",
+    "displayed",
+    "display",
+    "displaying"
+   ],
+   "answer": 1,
+   "ko": "로비에 걸린 사진들은 예전 직원이 찍은 것입니다.",
+   "why": {
+    "ko": "문장의 동사는 were taken이에요. 사진은 걸리는 쪽이라 명사 뒤에서 과거분사로 꾸며요.",
+    "en": "The main verb is “were taken,” and photographs are put on display, so a past participle modifies them."
+   }
+  },
+  {
+   "id": "toeic-verb-8",
+   "type": "verb",
+   "text": "Next March, Mr. Doyle ____ here for ten years.",
+   "options": [
+    "was working",
+    "worked",
+    "has worked",
+    "will have worked"
+   ],
+   "answer": 3,
+   "ko": "다음 3월이면 도일 씨가 여기서 일한 지 10년이 됩니다.",
+   "why": {
+    "ko": "앞으로의 한 시점까지 이어진 기간을 말하므로 will have worked예요.",
+    "en": "The ten years will be complete at a future time, so the future perfect is needed."
+   }
+  },
+  {
+   "id": "toeic-verb-9",
+   "type": "verb",
+   "text": "The lights went out while the chef ____ dessert.",
+   "options": [
+    "was preparing",
+    "has prepared",
+    "prepares",
+    "will prepare"
+   ],
+   "answer": 0,
+   "ko": "요리사가 후식을 준비하던 중에 불이 나갔습니다.",
+   "why": {
+    "ko": "과거의 한 순간에 진행 중이던 일이라 과거진행이에요.",
+    "en": "An action in progress at a past moment takes the past progressive."
+   }
+  },
+  {
+   "id": "toeic-verb-10",
+   "type": "verb",
+   "text": "The doctor recommended that Mr. Silva ____ more water each day.",
+   "options": [
+    "drinks",
+    "drinking",
+    "drink",
+    "to drink"
+   ],
+   "answer": 2,
+   "ko": "의사는 실바 씨에게 날마다 물을 더 마시라고 권했습니다.",
+   "why": {
+    "ko": "recommend that 뒤에서는 주어와 상관없이 동사원형을 써요.",
+    "en": "After “recommend that,” the base form is used with any subject."
+   }
+  },
+  {
+   "id": "toeic-verb-11",
+   "type": "verb",
+   "text": "The manager had the carpet ____ before the open house.",
+   "options": [
+    "replacing",
+    "replaced",
+    "replace",
+    "to replace"
+   ],
+   "answer": 1,
+   "ko": "관리자는 집 공개 행사 전에 카펫을 갈게 했습니다.",
+   "why": {
+    "ko": "have 다음에 물건이 오면, 그 물건은 일을 당하는 쪽이라 과거분사예요.",
+    "en": "In “have something done,” the thing is acted on, so a past participle follows."
+   }
+  },
+  {
+   "id": "toeic-verb-12",
+   "type": "verb",
+   "text": "____ these forms in advance will save you time at the counter.",
+   "options": [
+    "Completing",
+    "Complete",
+    "Completion",
+    "Completed"
+   ],
+   "answer": 0,
+   "ko": "이 양식을 미리 쓰면 창구에서 시간을 아낄 수 있습니다.",
+   "why": {
+    "ko": "will save의 주어이면서 these forms를 목적어로 받으므로 동명사예요.",
+    "en": "A gerund can be the subject and still take “these forms” as its object."
+   }
+  },
+  {
+   "id": "toeic-verb-13",
+   "type": "verb",
+   "text": "____ from the north, the castle appears to float on the water.",
+   "options": [
+    "See",
+    "Saw",
+    "Seen",
+    "Seeing"
+   ],
+   "answer": 2,
+   "ko": "북쪽에서 보면 그 성은 물 위에 떠 있는 것 같습니다.",
+   "why": {
+    "ko": "쉼표 뒤의 주어 the castle은 보이는 쪽이라 과거분사로 시작해요.",
+    "en": "The castle is what is seen, so the clause begins with a past participle."
+   }
+  },
+  {
+   "id": "toeic-verb-14",
+   "type": "verb",
+   "text": "If we had left ten minutes earlier, we ____ the last ferry.",
+   "options": [
+    "would have caught",
+    "will catch",
+    "are catching",
+    "had caught"
+   ],
+   "answer": 0,
+   "ko": "십 분만 일찍 나섰다면 마지막 배를 탔을 것입니다.",
+   "why": {
+    "ko": "if절이 had left이면 지난 일을 거꾸로 가정한 것이라 would have caught예요.",
+    "en": "“If we had left” imagines a different past, so “would have caught” follows."
+   }
+  },
+  {
+   "id": "toeic-verb-15",
+   "type": "verb",
+   "text": "The gym has hired two more trainers ____ its evening classes.",
+   "options": [
+    "have led",
+    "to lead",
+    "lead",
+    "leads"
+   ],
+   "answer": 1,
+   "ko": "그 체육관은 저녁 수업을 맡길 강사를 두 명 더 뽑았습니다.",
+   "why": {
+    "ko": "뽑은 목적을 말하므로 to부정사예요. 한 문장에 동사 has hired가 이미 있어요.",
+    "en": "An infinitive shows the purpose, since the sentence already has the verb “has hired.”"
+   }
+  },
+  {
+   "id": "toeic-verb-16",
+   "type": "verb",
+   "text": "This hotel lobby ____ a train station until the 1970s.",
+   "options": [
+    "uses to be",
+    "is used to",
+    "used to being",
+    "used to be"
+   ],
+   "answer": 3,
+   "ko": "이 호텔 로비는 1970년대까지 기차역이었습니다.",
+   "why": {
+    "ko": "지금은 아니지만 예전에 그랬다는 뜻은 used to be예요. is used to는 '~에 익숙하다'예요.",
+    "en": "“Used to be” describes something that was true in the past but is not now."
+   }
+  },
+  {
+   "id": "toeic-link-1",
+   "type": "link",
+   "text": "The office will be closed ____ Friday because of the holiday.",
+   "options": [
+    "in",
+    "at",
+    "of",
+    "on"
+   ],
+   "answer": 3,
+   "ko": "공휴일이라 사무실은 금요일에 문을 닫습니다.",
+   "why": {
+    "ko": "요일 앞에는 on을 써요.",
+    "en": "“On” is used with days of the week."
+   }
+  },
+  {
+   "id": "toeic-link-2",
+   "type": "link",
+   "text": "____ the traffic was heavy, the delivery arrived on time.",
+   "options": [
+    "Although",
+    "Despite",
+    "During",
+    "Because of"
+   ],
+   "answer": 0,
+   "ko": "길이 많이 막혔지만 배송은 제시간에 도착했습니다.",
+   "why": {
+    "ko": "뒤에 주어와 동사가 있어 접속사가 필요하고, 두 내용이 반대라 Although예요. Despite, During, Because of 뒤에는 명사가 와요.",
+    "en": "A clause follows, so a conjunction is needed, and the ideas contrast. The other choices take a noun."
+   }
+  },
+  {
+   "id": "toeic-link-3",
+   "type": "link",
+   "text": "Please submit your expense report ____ the end of the month.",
+   "options": [
+    "until",
+    "by",
+    "since",
+    "among"
+   ],
+   "answer": 1,
+   "ko": "이달 말까지 경비 보고서를 제출해 주세요.",
+   "why": {
+    "ko": "정해진 때까지 끝내라는 마감은 by예요. until은 그때까지 계속될 때 써요.",
+    "en": "“By” marks a deadline. “Until” is for something that continues up to a time."
+   }
+  },
+  {
+   "id": "toeic-link-4",
+   "type": "link",
+   "text": "The store offers discounts to both new ____ returning customers.",
+   "options": [
+    "or",
+    "but",
+    "and",
+    "nor"
+   ],
+   "answer": 2,
+   "ko": "그 매장은 새 고객과 다시 찾은 고객 모두에게 할인을 제공합니다.",
+   "why": {
+    "ko": "both는 and와 짝을 이뤄요.",
+    "en": "“Both” pairs with “and.”"
+   }
+  },
+  {
+   "id": "toeic-link-5",
+   "type": "link",
+   "text": "The café is located ____ the bank and the post office.",
+   "options": [
+    "between",
+    "into",
+    "along",
+    "through"
+   ],
+   "answer": 0,
+   "ko": "그 카페는 은행과 우체국 사이에 있습니다.",
+   "why": {
+    "ko": "A and B 두 곳의 사이는 between이에요.",
+    "en": "“Between” is used with two places joined by “and.”"
+   }
+  },
+  {
+   "id": "toeic-link-6",
+   "type": "link",
+   "text": "You will not receive a refund ____ you present the original receipt.",
+   "options": [
+    "if",
+    "unless",
+    "so",
+    "while"
+   ],
+   "answer": 1,
+   "ko": "원본 영수증을 내지 않으면 환불받을 수 없습니다.",
+   "why": {
+    "ko": "'~하지 않으면'이라는 조건이라 unless가 맞아요.",
+    "en": "“Unless” means “if you do not,” which fits the condition."
+   }
+  },
+  {
+   "id": "toeic-link-7",
+   "type": "link",
+   "text": "The shop will move to Grant Street ____ its current building is being sold.",
+   "options": [
+    "during",
+    "therefore",
+    "because",
+    "due to"
+   ],
+   "answer": 2,
+   "ko": "지금 있는 건물이 팔리고 있어서 그 가게는 그랜트가로 옮깁니다.",
+   "why": {
+    "ko": "뒤에 주어와 동사가 있으므로 접속사 because예요. due to와 during 뒤에는 명사가 오고, therefore는 두 문장을 잇지 못해요.",
+    "en": "A clause follows, so the conjunction “because” is needed. “Due to” and “during” take a noun, and “therefore” cannot join two clauses."
+   }
+  },
+  {
+   "id": "toeic-link-8",
+   "type": "link",
+   "text": "Passengers may bring one small bag on board ____ charge.",
+   "options": [
+    "except",
+    "against",
+    "beyond",
+    "without"
+   ],
+   "answer": 3,
+   "ko": "승객은 작은 가방 하나를 요금 없이 들고 탈 수 있습니다.",
+   "why": {
+    "ko": "without charge는 '무료로'라는 뜻이에요.",
+    "en": "“Without charge” means free."
+   }
+  },
+  {
+   "id": "toeic-link-9",
+   "type": "link",
+   "text": "The library is open to everyone, ____ only members can borrow films.",
+   "options": [
+    "but",
+    "for",
+    "or",
+    "so"
+   ],
+   "answer": 0,
+   "ko": "도서관은 누구나 들어갈 수 있지만 영화는 회원만 빌릴 수 있습니다.",
+   "why": {
+    "ko": "누구나 들어오지만 빌리는 것은 회원만이라는 반대 내용이라 but이에요.",
+    "en": "The second part limits the first, so “but” shows the contrast."
+   }
+  },
+  {
+   "id": "toeic-link-10",
+   "type": "link",
+   "text": "The price of a room varies ____ on the season.",
+   "options": [
+    "including",
+    "depending",
+    "according",
+    "regarding"
+   ],
+   "answer": 1,
+   "ko": "방값은 철에 따라 달라집니다.",
+   "why": {
+    "ko": "'~에 따라'는 depending on이에요. according은 on이 아니라 to와 써요.",
+    "en": "“Depending on” is the fixed phrase. “According” goes with “to.”"
+   }
+  },
+  {
+   "id": "toeic-link-11",
+   "type": "link",
+   "text": "Please save your work ____ you turn off the computer.",
+   "options": [
+    "ahead",
+    "prior",
+    "during",
+    "before"
+   ],
+   "answer": 3,
+   "ko": "컴퓨터를 끄기 전에 작업을 저장해 주세요.",
+   "why": {
+    "ko": "뒤에 주어와 동사가 오는 접속사는 before뿐이에요. during 뒤에는 명사가 와요.",
+    "en": "Only “before” can introduce the clause “you turn off the computer.”"
+   }
+  },
+  {
+   "id": "toeic-link-12",
+   "type": "link",
+   "text": "____ a password has been chosen, it cannot be changed for thirty days.",
+   "options": [
+    "Whether",
+    "Once",
+    "So",
+    "Unlike"
+   ],
+   "answer": 1,
+   "ko": "비밀번호를 한번 정하면 30일 동안 바꿀 수 없습니다.",
+   "why": {
+    "ko": "'일단 ~하면'이라는 뜻의 접속사는 Once예요.",
+    "en": "“Once” means as soon as something has happened."
+   }
+  },
+  {
+   "id": "toeic-link-13",
+   "type": "link",
+   "text": "The museum ticket is valid ____ three days from the date of purchase.",
+   "options": [
+    "during",
+    "for",
+    "at",
+    "since"
+   ],
+   "answer": 1,
+   "ko": "박물관 표는 산 날부터 사흘 동안 쓸 수 있습니다.",
+   "why": {
+    "ko": "three days처럼 숫자로 말한 기간 앞에는 for를 써요.",
+    "en": "“For” is used before a length of time given in numbers."
+   }
+  },
+  {
+   "id": "toeic-link-14",
+   "type": "link",
+   "text": "All of the paintings were sold on the first day ____ the largest one.",
+   "options": [
+    "except",
+    "instead",
+    "among",
+    "onto"
+   ],
+   "answer": 0,
+   "ko": "가장 큰 그림만 빼고 모든 그림이 첫날 팔렸습니다.",
+   "why": {
+    "ko": "모두 팔렸는데 하나만 빠졌으므로 except예요.",
+    "en": "“Except” leaves one thing out of “all.”"
+   }
+  },
+  {
+   "id": "toeic-link-15",
+   "type": "link",
+   "text": "The hall was ____ crowded that some guests had to stand outside.",
+   "options": [
+    "such",
+    "too",
+    "so",
+    "very"
+   ],
+   "answer": 2,
+   "ko": "강당이 너무 붐벼서 몇몇 손님은 밖에 서 있어야 했습니다.",
+   "why": {
+    "ko": "뒤의 that과 짝을 이뤄 '너무 ~해서'가 되는 말은 so예요. such 뒤에는 명사가 와요.",
+    "en": "“So … that” links a cause and its result. “Such” would need a noun."
+   }
+  },
+  {
+   "id": "toeic-link-16",
+   "type": "link",
+   "text": "____ the instructions, the shelf can hold up to forty kilograms.",
+   "options": [
+    "According to",
+    "In addition to",
+    "Instead of",
+    "As long as"
+   ],
+   "answer": 0,
+   "ko": "설명서에 따르면 그 선반은 40킬로그램까지 버팁니다.",
+   "why": {
+    "ko": "설명서가 알려 준 내용이므로 According to예요. As long as 뒤에는 주어와 동사가 와요.",
+    "en": "The instructions are the source of the information, so “according to” fits."
+   }
+  },
+  {
+   "id": "toeic-other-1",
+   "type": "other",
+   "text": "Ms. Gomez finished the budget report by ____.",
+   "options": [
+    "she",
+    "her",
+    "herself",
+    "hers"
+   ],
+   "answer": 2,
+   "ko": "고메즈 씨는 예산 보고서를 혼자 힘으로 끝냈습니다.",
+   "why": {
+    "ko": "by oneself는 '혼자서'라는 뜻이에요.",
+    "en": "“By herself” means alone, without help."
+   }
+  },
+  {
+   "id": "toeic-other-2",
+   "type": "other",
+   "text": "This year's conference was ____ than last year's.",
+   "options": [
+    "large",
+    "largest",
+    "largely",
+    "larger"
+   ],
+   "answer": 3,
+   "ko": "올해 학회는 작년보다 더 컸습니다.",
+   "why": {
+    "ko": "than이 있으면 비교급을 써요.",
+    "en": "“Than” calls for the comparative form."
+   }
+  },
+  {
+   "id": "toeic-other-3",
+   "type": "other",
+   "text": "The technician ____ repaired our server also teaches a computer class.",
+   "options": [
+    "who",
+    "which",
+    "whose",
+    "whom"
+   ],
+   "answer": 0,
+   "ko": "우리 서버를 고친 기술자는 컴퓨터 수업도 합니다.",
+   "why": {
+    "ko": "앞의 사람 technician을 받고 repaired의 주어가 되므로 who예요.",
+    "en": "It refers to a person and is the subject of “repaired,” so “who” is correct."
+   }
+  },
+  {
+   "id": "toeic-other-4",
+   "type": "other",
+   "text": "____ employee must complete the online survey by Thursday.",
+   "options": [
+    "All",
+    "Every",
+    "Many",
+    "Most"
+   ],
+   "answer": 1,
+   "ko": "모든 직원은 목요일까지 온라인 설문을 마쳐야 합니다.",
+   "why": {
+    "ko": "단수 명사 employee 앞에는 every가 와요. 나머지는 복수 명사와 써요.",
+    "en": "“Every” goes with a singular noun. The others need a plural noun."
+   }
+  },
+  {
+   "id": "toeic-other-5",
+   "type": "other",
+   "text": "The company replaced ____ old computers with newer models.",
+   "options": [
+    "it",
+    "itself",
+    "its",
+    "they"
+   ],
+   "answer": 2,
+   "ko": "그 회사는 오래된 컴퓨터를 새 모델로 바꾸었습니다.",
+   "why": {
+    "ko": "명사 앞에서 '회사의'라는 소유를 나타내야 하므로 its예요.",
+    "en": "A possessive form is needed before the noun."
+   }
+  },
+  {
+   "id": "toeic-other-6",
+   "type": "other",
+   "text": "Of the three proposals, Mr. Diaz's was the ____.",
+   "options": [
+    "more practical",
+    "practically",
+    "practicality",
+    "most practical"
+   ],
+   "answer": 3,
+   "ko": "세 제안 가운데 디아스 씨의 제안이 가장 실용적이었습니다.",
+   "why": {
+    "ko": "셋 가운데 하나를 고르고 the가 있으니 최상급이에요.",
+    "en": "Three things are compared and “the” is present, so the superlative is used."
+   }
+  },
+  {
+   "id": "toeic-other-7",
+   "type": "other",
+   "text": "If you lose your parking pass, the front desk can print ____ for you.",
+   "options": [
+    "each other",
+    "other",
+    "another",
+    "every"
+   ],
+   "answer": 2,
+   "ko": "주차증을 잃어버리면 안내 데스크에서 하나 더 뽑아 드립니다.",
+   "why": {
+    "ko": "'하나 더'를 혼자서 나타내는 말은 another예요. other는 뒤에 명사가 있어야 해요.",
+    "en": "“Another” can stand alone to mean one more. “Other” needs a noun."
+   }
+  },
+  {
+   "id": "toeic-other-8",
+   "type": "other",
+   "text": "The chairs in the lobby are much older than ____ in the dining room.",
+   "options": [
+    "them",
+    "that",
+    "they",
+    "those"
+   ],
+   "answer": 3,
+   "ko": "로비의 의자는 식당의 의자보다 훨씬 오래되었습니다.",
+   "why": {
+    "ko": "복수인 chairs를 다시 말하고 뒤에서 꾸밈을 받으므로 those예요.",
+    "en": "“Those” replaces the plural “chairs” and can be followed by a phrase."
+   }
+  },
+  {
+   "id": "toeic-other-9",
+   "type": "other",
+   "text": "The new soap cleans just as ____ as the more expensive brands.",
+   "options": [
+    "effectively",
+    "effect",
+    "effective",
+    "more effective"
+   ],
+   "answer": 0,
+   "ko": "새 비누는 더 비싼 상표만큼 잘 닦입니다.",
+   "why": {
+    "ko": "as와 as 사이지만 동사 cleans를 꾸미므로 부사의 원래 꼴이에요.",
+    "en": "Between “as” and “as,” the plain adverb modifies the verb “cleans.”"
+   }
+  },
+  {
+   "id": "toeic-other-10",
+   "type": "other",
+   "text": "This is the village ____ the final scene of the film was shot.",
+   "options": [
+    "whom",
+    "where",
+    "which",
+    "what"
+   ],
+   "answer": 1,
+   "ko": "이곳은 그 영화의 마지막 장면을 찍은 마을입니다.",
+   "why": {
+    "ko": "장소를 받고, 뒤 문장에 빠진 것이 없으므로 where예요.",
+    "en": "It refers to a place and the clause after it is complete, so “where” is used."
+   }
+  },
+  {
+   "id": "toeic-other-11",
+   "type": "other",
+   "text": "There is not ____ space in the closet for a suitcase this size.",
+   "options": [
+    "several",
+    "many",
+    "much",
+    "few"
+   ],
+   "answer": 2,
+   "ko": "옷장에는 이만한 여행 가방이 들어갈 자리가 별로 없습니다.",
+   "why": {
+    "ko": "space는 셀 수 없는 말로 쓰였으므로 much예요.",
+    "en": "“Space” is uncountable here, so “much” is used."
+   }
+  },
+  {
+   "id": "toeic-other-12",
+   "type": "other",
+   "text": "The clock tower, ____ was built in 1890, is now open to visitors.",
+   "options": [
+    "that",
+    "which",
+    "what",
+    "who"
+   ],
+   "answer": 1,
+   "ko": "1890년에 지어진 그 시계탑은 이제 방문객에게 열려 있습니다.",
+   "why": {
+    "ko": "사물을 받고 앞뒤가 쉼표이므로 which예요. that은 쉼표 뒤에 쓰지 않아요.",
+    "en": "It refers to a thing and follows a comma, where “that” is not used."
+   }
+  },
+  {
+   "id": "toeic-other-13",
+   "type": "other",
+   "text": "The side entrance is ____ narrower, but it is closer to the elevators.",
+   "options": [
+    "far",
+    "very",
+    "so",
+    "too"
+   ],
+   "answer": 0,
+   "ko": "옆문이 훨씬 좁지만 엘리베이터와는 더 가깝습니다.",
+   "why": {
+    "ko": "비교급 narrower를 '훨씬'으로 강조하는 말은 far예요. very는 비교급 앞에 못 와요.",
+    "en": "“Far” can strengthen a comparative. “Very” cannot."
+   }
+  },
+  {
+   "id": "toeic-other-14",
+   "type": "other",
+   "text": "Dr. Lim invited Ms. Farah and ____ to the opening of the gallery.",
+   "options": [
+    "my",
+    "I",
+    "mine",
+    "me"
+   ],
+   "answer": 3,
+   "ko": "임 박사는 파라 씨와 저를 미술관 개관식에 초대했습니다.",
+   "why": {
+    "ko": "invited의 목적어라서 and 뒤에 있어도 목적격 me예요.",
+    "en": "It is an object of “invited,” so the object form is needed even after “and.”"
+   }
+  },
+  {
+   "id": "toeic-other-15",
+   "type": "other",
+   "text": "The longer the tea sits, the ____ it tastes.",
+   "options": [
+    "stronger",
+    "strongest",
+    "strongly",
+    "strong"
+   ],
+   "answer": 0,
+   "ko": "차는 오래 둘수록 맛이 진해집니다.",
+   "why": {
+    "ko": "'~할수록 더 ~하다'는 the 비교급, the 비교급이에요.",
+    "en": "“The longer …, the stronger …” uses two comparatives."
+   }
+  },
+  {
+   "id": "toeic-other-16",
+   "type": "other",
+   "text": "Both spare keys were tried, but ____ of them fit the lock.",
+   "options": [
+    "nothing",
+    "neither",
+    "other",
+    "everyone"
+   ],
+   "answer": 1,
+   "ko": "여벌 열쇠 둘을 다 넣어 보았지만 어느 것도 맞지 않았습니다.",
+   "why": {
+    "ko": "둘 다 아니라는 뜻이고 of them을 받을 수 있는 말은 neither예요.",
+    "en": "“Neither of them” means not one of the two."
+   }
+  }
+ ]
+}

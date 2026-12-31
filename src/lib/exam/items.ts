@@ -1,7 +1,8 @@
 import type { QuizQuestion } from "../curriculum/quiz.ts";
 import { hash, rng, shuffled } from "../curriculum/quiz.ts";
 import type { ExamGroup, ExamText } from "./kit.ts";
-import raw from "./items.json" with { type: "json" };
+import toeic from "./toeic.json" with { type: "json" };
+import toefl from "./toefl.json" with { type: "json" };
 
 /**
  * 고르기·순서 맞추기로 푸는 시험(토익 단문 빈칸, 토플 문장 만들기)의 문제와 푼 기록.
@@ -12,7 +13,7 @@ type Choice = { id: string; type: string; text: string; options: string[]; answe
 type Order = { id: string; type: string; lead: string; words: string[]; text: string; ko: string };
 export type ExamItem = Choice | Order;
 
-export const ITEMS = raw as { toeic: Choice[]; toefl: Order[] };
+export const ITEMS = { toeic: toeic.items as Choice[], toefl: toefl.items as Order[] };
 export const itemsOf = (exam: ItemExam): readonly ExamItem[] => ITEMS[exam];
 const isOrder = (item: ExamItem): item is Order => "words" in item;
 
