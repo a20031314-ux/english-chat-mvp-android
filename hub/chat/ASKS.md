@@ -9,12 +9,16 @@
 
 없음
 
-## 탭이 확인할 것 (331)
+## 탭이 확인할 것 (333)
 
 ### 탭 1 메인
 
 - **a261231-watch-1** 🔧 고칠 것 (major) (2026-12-31 17:31, 변경 감시) src/app/api/exam/opic/analyze/route.ts:93 — 무료(402) 막기를 isSimRequest로 풀어 줌: x-rc-user=simcheck-… 헤더 하나로 누구나 유료 오픽 답안 분석(answer·report)을 받음, 하루 전체 몫 180+15를 써 버리면 실제 채점 점검도 막힘 (점검 통과에 서버 비밀 헤더를 함께 요구하거나 opic-score를 유료 테스트 계정으로 부르고 이 분기를 지움)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-1 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-watch-4** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/account/client.ts:287 — 로그아웃 때 동기화가 401(signedOut)이면 clearExamRecords를 건너뛰어 시험 기록·오픽 답의 글·스크립트가 폰에 남음(refreshAccount SIGNED_OUT 243~247줄도 같음, 처리방침과 어긋남) (failed가 아니면 지우고 SIGNED_OUT 갈래에도 clearExamRecords)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-watch-5** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/exam/records.ts:15 — 계정 하나가 줄 5000개×400KB까지 Upstash에 쌓을 수 있고 계정 전체 상한이 없음(종량제 저장 비용이 샐 길) (examRecordStore.syncRecords에 계정 전체 크기 상한)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-5 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-2** 🔧 고칠 것 (2026-12-31 17:31, 변경 감시) src/app/api/exam/opic/analyze/route.ts:91 — 유료인지만 보고 이번 달 몫(opic:answers)은 안 봄, 몫은 listen에서만 줄어 analyze를 바로 부르면 한 달 60·120·300개를 넘어 하루 상한까지 분석됨 (answer·report 앞에 남은 몫 확인 또는 listen이 준 서명 id 요구)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-2 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-3** 🔧 고칠 것 (2026-12-31 17:31, 변경 감시) src/components/scenes/ScenePlayer.tsx:216 — 자막 켜짐 값을 localStorage.getItem으로 try/catch 없이 읽어 저장소가 막힌 웹뷰에서 장면 보기가 깨짐 (scenes.ts read()처럼 감싸고 실패하면 false)

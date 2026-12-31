@@ -16909,6 +16909,34 @@
       "status": "open"
     },
     {
+      "id": "a261231-watch-4",
+      "at": "2026-12-31 19:26",
+      "kind": "fix",
+      "from": "watch",
+      "to": "1",
+      "severity": "minor",
+      "what": "src/lib/account/client.ts:287 — 로그아웃 때 동기화가 401(signedOut)이면 clearExamRecords를 건너뛰어 시험 기록·오픽 답의 글·스크립트가 폰에 남음(refreshAccount SIGNED_OUT 243~247줄도 같음, 처리방침과 어긋남) (failed가 아니면 지우고 SIGNED_OUT 갈래에도 clearExamRecords)",
+      "files": [
+        "src/lib/account/client.ts"
+      ],
+      "head": "436018cc",
+      "status": "open"
+    },
+    {
+      "id": "a261231-watch-5",
+      "at": "2026-12-31 19:26",
+      "kind": "fix",
+      "from": "watch",
+      "to": "1",
+      "severity": "minor",
+      "what": "src/lib/exam/records.ts:15 — 계정 하나가 줄 5000개×400KB까지 Upstash에 쌓을 수 있고 계정 전체 상한이 없음(종량제 저장 비용이 샐 길) (examRecordStore.syncRecords에 계정 전체 크기 상한)",
+      "files": [
+        "src/lib/exam/records.ts"
+      ],
+      "head": "436018cc",
+      "status": "open"
+    },
+    {
       "id": "a261231-1-28",
       "at": "2026-12-31 17:36",
       "kind": "apply",
@@ -17816,7 +17844,7 @@
     "261231-1": 30,
     "261231-2": 1,
     "261231-3": 3,
-    "261224-2": 1,
-    "261231-watch": 3
+    "261231-watch": 5,
+    "261224-2": 1
   }
 }
