@@ -16,8 +16,6 @@ export type ChatPartner = {
   flagCountry: string;
   languageCode: LearningLanguageCode;
   gender: TutorGender;
-  /** 프로필 그림(public/tutors/<언어>-<f|m>.webp). */
-  photo: string;
   /** The tutor's voice (roleplay/voices.ts) — chat 듣기, the call and anything spoken without a scene voice. */
   voice: string;
 };
@@ -28,7 +26,7 @@ type Person = { givenName: string; voice: string };
  * 튜터는 언어마다 여자·남자 한 사람씩(사용자 2026-11-01 "음성을 언어별로 남, 녀" → A: 사용자가 고름).
  * `default`는 고르기 전의 사람(사용자 2026-11-01 "그림 속 사람을 기본 튜터로" — 처음 받은 그림이 언어마다 한 사람이라 그 사람).
  * 아랍어 튜터는 특정 나라 출신으로 두지 않는다(countryEn "", 이름 옆 국기 없음) — 나라를 주면 그 나라 방언으로 끌려 표준어 통일이 깨짐(사용자 2026-11-01).
- * 프로필 그림은 28명 모두 `public/tutors/<언어>-<f|m>.webp`(사용자 2026-11-01 "성별별로 만들었어").
+ * 튜터 그림은 두지 않는다 — 이름과 목소리로만(사용자 2026-12-31 "튜터 프로필이미지 이런것도 빼줘").
  * `legacy`는 예전 기본(Alex·Minjun·Yuki…) — 튜터를 고르는 칸이 없는 옛 앱(`tutor`·`tutorGender`를 안 보냄)에 서버가 쓴다(`serverTutorGender`). 옛 앱 화면의 이름과 말투·목소리가 맞게.
  * 목소리는 Realtime이 받는 것으로(server/realtimeSpeech.ts — nova·onyx·fable은 가까운 목소리로 바뀜).
  * 그 언어 "그냥 대화"의 녹음된 인사·작별(justTalk.ts `voice`)과 같은 목소리면 녹음을 쓰고, 다르면 그 두 줄도 합성한다.
@@ -103,7 +101,6 @@ export function chatPartnerForLanguage(
     languageCode: lang.code,
     gender: who,
     voice: profile[who].voice,
-    photo: `/tutors/${lang.code}-${who}.webp`,
   };
 }
 

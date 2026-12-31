@@ -7,7 +7,6 @@ import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
-import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
 import { useTutorGender, writeTutorGender } from "@/lib/tutorGender";
 import { APP_LOCALE_STORAGE_KEY } from "@/lib/copy";
 import { tutorAbout } from "@/lib/tutorAbout";
@@ -42,48 +41,6 @@ function useTutorAbout(targetLanguage: string, fallback: string, pick?: TutorGen
  * 이름·국기는 학습 언어별 튜터(lib/chatPartner.ts — AI 대화 머리와 같은 사람). 로그인 없이도 보인다(AI 기능은 로그인 없이).
  * 소개 글은 튜터 자기소개만(lib/tutorAbout.ts) — 실제 사람 프로필처럼, AI라는 표시는 이름 아래 "AI 튜터" 칩 하나(사용자 2026-11-02 "그냥 실제 캐릭터처럼 쓰고 AI 표시만"). 예전 설명 글 `aiTutorBio`는 소개가 없을 때만.
  */
-/**
- * AI 튜터 그림(2026-10-27 사용자 "AI 아이콘으로 이미지와 프로필을 만들어 넣어줘. 사람처럼 만들 필요는 없고"):
- * 사람 얼굴 대신 말풍선 + 반짝임. 색은 토큰(info)에서 — currentColor.
- * 2026-11-01 사용자 "이걸로 국가별로 튜터 프로필에 넣어줘"·"성별별로 만들었어": 그 언어·성의 튜터 그림(public/tutors, chatPartner.ts `photo`).
- * 언어를 모를 때만 이 아이콘. 언어를 안 주면 지금 학습 언어, 성을 안 주면 고른 튜터.
- */
-export function AiAvatar({ size = 60, language, gender }: { size?: number; language?: string; gender?: TutorGender }) {
-  const learning = useLearningLanguageOptional();
-  const lang = language ?? learning?.targetLanguage ?? null;
-  const chosen = useTutorGender(lang);
-  const photo = lang ? chatPartnerForLanguage(lang, gender ?? chosen).photo : undefined;
-  if (photo) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={photo}
-        alt=""
-        aria-hidden
-        width={size}
-        height={size}
-        style={{ width: size, height: size }}
-        className="shrink-0 rounded-full border border-info/40 object-cover"
-      />
-    );
-  }
-  return (
-    <span
-      aria-hidden
-      style={{ width: size, height: size }}
-      className="flex shrink-0 items-center justify-center rounded-full border border-info/40 bg-info/15 text-info"
-    >
-      <svg viewBox="0 0 48 48" width={Math.round(size * 0.6)} height={Math.round(size * 0.6)} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
-        {/* 말풍선 */}
-        <path d="M9 12.5A5.5 5.5 0 0 1 14.5 7h19A5.5 5.5 0 0 1 39 12.5v13A5.5 5.5 0 0 1 33.5 31H22l-8 7v-7h0.5A5.5 5.5 0 0 1 9 25.5z" />
-        {/* 반짝임(큰 별 + 작은 별) */}
-        <path d="M23 12.5l1.6 4.2 4.2 1.6-4.2 1.6L23 24.1l-1.6-4.2-4.2-1.6 4.2-1.6z" fill="currentColor" stroke="none" />
-        <path d="M31.5 21.5l0.8 2 2 0.8-2 0.8-0.8 2-0.8-2-2-0.8 2-0.8z" fill="currentColor" stroke="none" />
-      </svg>
-    </span>
-  );
-}
-
 function TutorName({ targetLanguage, gender, className = "" }: { targetLanguage: string; gender?: TutorGender; className?: string }) {
   const chosen = useTutorGender(targetLanguage);
   const partner = chatPartnerForLanguage(targetLanguage, gender ?? chosen);
@@ -136,9 +93,6 @@ export function AiTutorPerson({ ui, targetLanguage, canCall, gender }: { ui: UIC
   return (
     <>
       <div className="flex gap-3 border-b border-white/[0.07] pb-3">
-        <button type="button" onClick={() => setOpen(true)} className="shrink-0 self-start" aria-label={ui.talkAiTutor}>
-          <AiAvatar language={targetLanguage} gender={gender} />
-        </button>
         <div className="min-w-0 flex-1">
           <button type="button" onClick={() => setOpen(true)} className="block w-full text-start">
             <TutorName targetLanguage={targetLanguage} gender={gender} className="text-body font-semibold text-white" />
@@ -219,9 +173,9 @@ export function TutorHomework({ ui, homework, className = "" }: { ui: UICopy; ho
   );
 }
 
-/** 숙제가 남은 튜터 얼굴 모서리 점. */
-export function HomeworkDot({ size = 12 }: { size?: number }) {
-  return <span aria-hidden style={{ width: size, height: size }} className="absolute -end-0.5 -top-0.5 rounded-full border-2 border-surface bg-warn" />;
+/** 숙제가 남은 튜터 이름 옆 점. */
+export function HomeworkDot() {
+  return <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-warn" />;
 }
 
 function shortDay(at: number, locale: string): string {
@@ -303,7 +257,6 @@ export function AiTutorSheet({
       label={name}
       closeLabel={ui.billingClose}
       onClose={onClose}
-      face={<AiAvatar size={64} language={targetLanguage} gender={gender} />}
       name={<TutorName targetLanguage={targetLanguage} gender={gender} />}
       sub={<span className="inline-block rounded-full bg-info/15 px-2 py-0.5 text-meta text-info">{ui.talkAiTutor}</span>}
       bio={

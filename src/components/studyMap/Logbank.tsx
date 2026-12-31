@@ -1,6 +1,7 @@
 "use client";
 
 import { aiChatOpen } from "@/lib/aiChat";
+import { sentenceFixOpen } from "@/lib/sentenceFixOpen";
 import { bankTone, PART_BG, PART_BG_DIM, PartMark } from "@/components/studyMap/bankTone";
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
@@ -667,7 +668,7 @@ function PlaceList({ ui, places }: { ui: UICopy; places: readonly Place[] }) {
 }
 
 function placeName(ui: UICopy, place: Place): string {
-  return { quiz: ui.quizTag, call: ui.homeTabCall, lesson: ui.framesTitle, dict: ui.dictionaryTitle, chat: aiChatOpen() ? ui.homeTabChat : ui.lineFixTitle, people: ui.homeTabPeople }[place];
+  return { quiz: ui.quizTag, call: ui.homeTabCall, lesson: ui.framesTitle, dict: ui.dictionaryTitle, chat: sentenceFixOpen() && !aiChatOpen() ? ui.lineFixTitle : ui.homeTabChat, people: ui.homeTabPeople }[place];
 }
 
 
@@ -1123,7 +1124,7 @@ function DayResults({ ui, language, day }: { ui: UICopy; language: string; day: 
             </span>
             {remove(note.title, () => removeCallNote(language, note.id), "call-note")}
           </div>
-          {note.summary ? <TutorNote compact text={note.summary} language={language} {...(note.gender ? { gender: note.gender } : {})} /> : null}
+          {note.summary ? <TutorNote compact text={note.summary} /> : null}
         </div>
       ))}
       {day.results.map((result, i) => (
@@ -1198,7 +1199,7 @@ function CallResultCard({ ui, language, call, note, removable = true }: { ui: UI
               </button>
               {removable ? remove(call.title, () => setAsking(call.id), "call") : null}
             </div>
-            {note ? <TutorNote compact text={note} language={language} /> : null}
+            {note ? <TutorNote compact text={note} /> : null}
             {/* Each corrected line opens its Stagebank lesson carrying the sentence (or the call review when no topic is found). */}
             {fixes.slice(0, 2).map((item, i) => {
               const key = item.frames[0] ? `f|${item.frames[0].id}` : expressionKeysIn(language, item.line, 1)[0];

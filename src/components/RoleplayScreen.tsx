@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { RoleplayLine, RoleplayReviewPanel, type TranscriptLine } from "@/components/RoleplayReview";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
-import { CallControls, CallFooter, CallHeader, CallPages, CallModeInfo, callInfoSeen, CallStage, CallSummary, LearnerComposing, LettersHomework, MeFace, TutorFace, TutorNote, type CallSpeaker } from "@/components/roleplay/CallParts";
+import { CallControls, CallFooter, CallHeader, CallPages, CallModeInfo, callInfoSeen, CallStage, CallSummary, LearnerComposing, LettersHomework, MeFace, TutorNote, type CallSpeaker } from "@/components/roleplay/CallParts";
 import { CallReplay } from "@/components/roleplay/CallReplay";
 import { CallRecap } from "@/components/roleplay/CallRecap";
 import { useCallRecap, useCallTimeLine, useStoredToggle } from "@/components/roleplay/callHooks";
@@ -1074,7 +1074,7 @@ export function RoleplayScreen({
           seconds={activeBefore.current + Math.max(0, Math.round(((overAt || openedAt.current) - openedAt.current) / 1000))}
           tally={tallyCall(said)}
         />
-        {tutorNote ? <TutorNote text={tutorNote} language={scenario.language} gender={tutorGender} /> : null}
+        {tutorNote ? <TutorNote text={tutorNote} /> : null}
         {scenario.openEnded ? (
           <CallReplay
             ui={ui}
@@ -1094,8 +1094,8 @@ export function RoleplayScreen({
         {lettersBeginner && scenario.openEnded ? (
           <LettersHomework
             ui={ui}
-            language={scenario.language}
-            gender={tutorGender}
+           
+           
             onOpen={() => {
               onClose();
               openLettersBank(scenario.language);
@@ -1113,7 +1113,7 @@ export function RoleplayScreen({
             key={index}
             line={line}
             ui={ui}
-            face={line.who === "learner" ? <MeFace /> : <TutorFace />}
+            face={line.who === "learner" ? <MeFace /> : undefined}
             flat
             onReview={openReview}
             onTranslate={translateLine}
