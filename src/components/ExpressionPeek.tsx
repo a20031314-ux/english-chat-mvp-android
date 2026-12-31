@@ -99,7 +99,7 @@ export function ExpressionPeek({
               <button
                 type="button"
                 onClick={() => onUse(expression.expression)}
-                className="mt-2 rounded-lg bg-[#e8e8e4] px-3 py-1.5 text-[13px] font-medium text-neutral-900 hover:bg-[#f5f5f3]"
+                className="mt-2 rounded-xl bg-act px-3 py-1.5 text-[13px] font-medium text-white hover:bg-act-hover"
               >
                 {ui.chatUseExpression}
               </button>

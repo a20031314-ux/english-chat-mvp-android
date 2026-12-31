@@ -58,6 +58,33 @@
     [
       "scriptNext",
       "studyChapterNext"
+    ],
+    [
+      "mapContinue",
+      "opicKeepGoing",
+      "roleplayResume",
+      "scriptResume"
+    ],
+    [
+      "examPast",
+      "fillRecords"
+    ],
+    [
+      "opicRetry",
+      "roleplayPracticeRetry",
+      "scriptRetry"
+    ],
+    [
+      "fcStart",
+      "packStart"
+    ],
+    [
+      "roleplayOwnLineUse",
+      "scriptStart"
+    ],
+    [
+      "feedbackSend",
+      "send"
     ]
   ],
   "known": {
@@ -79,7 +106,6 @@
       "discoverTopicTravel+selfUseTravel",
       "dictionaryExample+example",
       "exploreMeaningHere+insightInSentence",
-      "mapContinue+roleplayResume+scriptResume",
       "discoverOpenRead+discoverTypeReading",
       "discoverCaptionsLabel+roleplayCaptions",
       "discoverSearching+findInMyBusy",

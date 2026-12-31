@@ -34,8 +34,11 @@ async function localRows(): Promise<Map<string, RecordRow>> {
 
 async function apply(all: readonly RecordRow[]): Promise<void> {
   // 받는 사이 이 폰에서 다시 고친 줄은 덮지 않는다.
+  const held = await localRows();
   const before = readMarks().rows;
-  const give = all.filter((row) => Math.abs(before[row.key] ?? 0) < Math.abs(row.at));
+  // 표시만 있고 기록이 없는 줄은 그 종류를 모르던 옛 화면이 받은 것 — 다시 받는다.
+  const mineAt = (key: string) => ((before[key] ?? 0) > 0 && !held.has(key) ? 0 : Math.abs(before[key] ?? 0));
+  const give = all.filter((row) => mineAt(row.key) < Math.abs(row.at));
   const alive = give.filter((row) => row.at > 0);
   const gone = give.filter((row) => row.at < 0).map((row) => row.key);
   // 표시를 먼저 — 받은 것이 자리가 모자라 바로 정리되면 그 지움 표시가 남아야 한다.

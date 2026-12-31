@@ -1,12 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { MenuCard } from "@/components/Controls";
 import { SentenceFix } from "@/components/SentenceFix";
 import { AiTutorRows } from "@/components/AiTutorRow";
 import { callTutor } from "@/components/AiTutorProfile";
 import { CallRow } from "@/components/CallList";
 import { TutorDemo } from "@/components/TutorDemo";
-import { TabTitle } from "@/components/TabIcons";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { TutorGender } from "@/lib/chatPartner";
 import type { Locale, UICopy } from "@/lib/copy";
@@ -36,25 +36,16 @@ export function SoloTalkTab({
 }) {
   const calls = useSyncExternalStore(subscribeCalls, readCalls, readCallsOnServer).filter((call) => call.language === targetLanguage);
   return (
-    <div className="tb-panel flex h-full min-h-0 flex-col overflow-hidden rounded-2xl">
-      <header className="flex shrink-0 items-center border-b border-line px-4 py-3">
-        <TabTitle tab="talk" label={ui.homeTabSpeak} />
-      </header>
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
-        <div className="mx-auto flex max-w-2xl flex-col gap-6">
+    <div className="flex h-full min-h-0 flex-col overflow-y-auto px-2">
+      <h1 className="sr-only">{ui.homeTabSpeak}</h1>
+      <div className="pb-4 pt-2">
+        <div className="mx-auto flex max-w-2xl flex-col gap-3">
           <AiTutorRows ui={ui} targetLanguage={targetLanguage} canCall={canCall} onChat={onChat} onCall={(gender) => callTutor(targetLanguage, gender)} />
           {canCall && targetLanguage === "en" && !calls.length ? <TutorDemo ui={ui} /> : null}
           {sentenceFixOpen() ? <SentenceFix ui={ui} locale={locale} targetLanguage={targetLanguage} /> : null}
           {canCall && calls.length ? (
             <section data-past-calls className="flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={() => sendAppIntent("openCall", {})}
-                className="flex min-h-11 items-center justify-between text-start text-note font-semibold text-ink"
-              >
-                {ui.callRecordsTitle}
-                <span aria-hidden className="text-title text-slate-500 rtl:rotate-180">›</span>
-              </button>
+              <MenuCard icon="record" tone="gray" size="small" label={ui.callRecordsTitle} onClick={() => sendAppIntent("openCall", {})} />
               {wordQuizOpen(targetLanguage) ? (
                 <ol className="flex flex-col gap-2">
                   {calls.slice(0, SHOWN_CALLS).map((call) => (

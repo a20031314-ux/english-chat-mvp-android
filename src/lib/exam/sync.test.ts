@@ -271,3 +271,12 @@ test("저장한 단어는 언어마다 한 줄, 지우면 다른 기기에서도
   assert.equal(await sync(), "done");
   assert.deepEqual(loadVocabulary().map((row) => row.languageCode), ["pt"]);
 });
+
+test("그 종류를 모르던 옛 화면이 표시만 남긴 줄은 업데이트 뒤에 다시 받는다", async () => {
+  await syncRecords("A", {}, [{ key: "s:late", at: 7, value: script("late", "kept", 7) }]);
+  const phone = new Phone();
+  use(phone, "A");
+  phone.setItem("examMarks.v1", JSON.stringify({ owner: "A", rows: { "s:late": 7 } }));
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadScripts().map((row) => row.id), ["late"]);
+});

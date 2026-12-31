@@ -163,7 +163,7 @@ function Board({ ui, locale, tab, onClose }: { ui: UICopy; locale: string; tab: 
                 type="button"
                 onClick={() => void write()}
                 disabled={busy}
-                className="rounded-lg bg-platinum px-3 py-1.5 text-caption font-medium text-black hover:bg-platinum-hover disabled:opacity-50"
+                className="rounded-xl bg-act px-3 py-1.5 text-caption font-medium text-white hover:bg-act-hover disabled:opacity-50"
               >
                 {ui.feedbackOpen}
               </button>

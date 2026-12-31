@@ -77,7 +77,7 @@ function LanguageGrid({
               }`}
             >
               {ticked ? (
-                <span aria-hidden className="absolute end-1.5 top-1.5 rounded-full bg-platinum px-1.5 text-meta font-semibold text-canvas">
+                <span aria-hidden className="absolute end-1.5 top-1.5 rounded-full bg-pick px-1.5 text-meta font-semibold text-canvas">
                   ✓
                 </span>
               ) : null}
@@ -160,7 +160,7 @@ export function FirstLanguagePick({
             onClick={() => {
               if (picked.length) setTutorStep(true);
             }}
-            className="mx-auto flex w-full max-w-md items-center justify-center gap-1.5 rounded-xl bg-platinum px-3 py-3 text-body font-semibold text-canvas hover:bg-platinum-hover disabled:opacity-40"
+            className="mx-auto flex w-full max-w-md items-center justify-center gap-1.5 rounded-xl bg-act px-3 py-3 text-body font-semibold text-white hover:bg-act-hover disabled:opacity-40"
           >
             {picked.map((code) => (
               <LearningLanguageFlag key={code} language={getLearningLanguage(code)} />
@@ -240,7 +240,7 @@ function FirstTutorPick({
               for (const code of languages) writeTutorGender(code, chosen[code] ?? readTutorGender(code));
               onDone();
             }}
-            className="mx-auto flex w-full max-w-md items-center justify-center rounded-xl bg-platinum px-3 py-3 text-body font-semibold text-canvas hover:bg-platinum-hover"
+            className="mx-auto flex w-full max-w-md items-center justify-center rounded-xl bg-act px-3 py-3 text-body font-semibold text-white hover:bg-act-hover"
           >
             {ui.packStart}
           </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { CALL_BUTTON, LineIcon } from "@/components/Controls";
 import { useEffect, useState } from "react";
 import { TutorSettings } from "@/components/TutorSettings";
 import { ProfileFrame } from "@/components/ProfileFrame";
@@ -199,21 +200,15 @@ export function CallDoor({ ui, onPick, look = "wide", className = "" }: { ui: UI
         onClick={onPick}
         aria-label={ui.homeTabCall}
         title={ui.homeTabCall}
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-title hover:bg-white/10"
+        className="grid size-11 shrink-0 place-items-center rounded-full bg-call text-white hover:bg-call-hover"
       >
-        <span aria-hidden>📞</span>
+        <LineIcon name="phone" />
       </button>
     );
   }
   return (
-    <button
-      type="button"
-      data-call-door
-      onClick={onPick}
-      className={`flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-white/20 px-2 text-note font-medium text-ink hover:bg-white/10 ${className}`}
-    >
-      <span aria-hidden>📞</span>
-      <span className="truncate">{ui.homeTabCall}</span>
+    <button type="button" data-call-door onClick={onPick} className={`${CALL_BUTTON} ${className}`}>
+      {ui.homeTabCall}
     </button>
   );
 }

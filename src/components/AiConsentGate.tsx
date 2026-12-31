@@ -54,7 +54,7 @@ export function AiConsentGate({ ui, dir }: { ui: UICopy; dir: "ltr" | "rtl" }) {
           <button
             type="button"
             onClick={agree}
-            className="mt-5 w-full rounded-xl bg-platinum px-4 py-3 text-sm font-medium text-slate-900 hover:bg-platinum-hover"
+            className="mt-5 w-full rounded-xl bg-act px-4 py-3 text-sm font-medium text-white hover:bg-act-hover"
           >
             {ui.aiConsentAgree}
           </button>

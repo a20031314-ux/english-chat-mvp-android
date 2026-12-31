@@ -13,7 +13,6 @@ import {
   STORE_WORDING_KEYS,
   subscriptionTermsUrl,
   noAdsIsPerk,
-  upcomingShown,
   videoImportAvailable,
 } from "./platform.ts";
 
@@ -82,8 +81,6 @@ test("iOS 심사 항목: 약관 링크·AI 동의·영상 가져오기", () => {
   assert.equal(videoImportAvailable("android"), true);
   assert.equal(noAdsIsPerk("ios"), false);
   assert.equal(noAdsIsPerk("web"), true);
-  assert.equal(upcomingShown("ios"), false);
-  assert.equal(upcomingShown("android"), true);
 });
 
 

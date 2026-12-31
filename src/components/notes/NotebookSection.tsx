@@ -115,7 +115,7 @@ export function LoadAgain({ ui, onAgain }: { ui: UICopy; onAgain: () => void }) 
   return (
     <div data-load-again className="flex flex-col items-start gap-3">
       <p className="text-note text-slate-300">{ui.mapFailed}</p>
-      <button type="button" onClick={onAgain} className="min-h-11 rounded-full bg-platinum px-5 text-note font-semibold text-canvas">
+      <button type="button" onClick={onAgain} className="min-h-11 rounded-xl bg-act px-5 text-note font-semibold text-white">
         {ui.opicRetry}
       </button>
     </div>
@@ -177,7 +177,7 @@ function HomeBody({ ui, locale, language, book, grammarName }: BodyProps) {
             <span className="truncate text-title font-semibold text-ink">{ui.quizTag}</span>
             <span data-today-goal aria-label={ui.notebookToday} className={`shrink-0 text-title tabular-nums ${answered >= TODAY_GOAL ? "text-good" : "text-slate-300"}`}>{`${Math.min(answered, TODAY_GOAL)}/${TODAY_GOAL}`}</span>
           </span>
-          <span className="flex min-h-11 w-full items-center justify-center rounded-xl bg-platinum px-4 text-note font-semibold text-canvas">{answered ? ui.mapContinue : ui.fcStart}</span>
+          <span className="flex min-h-11 w-full items-center justify-center rounded-xl bg-act px-4 text-note font-semibold text-white">{answered ? ui.mapContinue : ui.fcStart}</span>
         </button>
       ) : null}
       <TodayCards ui={ui} language={language} locale={locale} onFlip={flipWords.length ? () => setFlip(true) : undefined} />
@@ -295,7 +295,7 @@ function LogBody({ ui, locale, language, book, grammarName, nameOf, isPremium }:
               data-log-view={one.id}
               aria-selected={view === one.id}
               onClick={() => setView(one.id)}
-              className={`min-h-11 min-w-0 truncate rounded-full border px-4 text-note font-semibold ${view === one.id ? "border-transparent bg-platinum text-canvas" : "border-line text-slate-400 hover:bg-white/5"}`}
+              className={`min-h-11 min-w-0 truncate rounded-full border px-4 text-note font-semibold ${view === one.id ? "border-pick text-pick" : "border-line text-slate-400 hover:bg-white/5"}`}
             >
               {one.title}
             </button>

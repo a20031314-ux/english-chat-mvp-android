@@ -65,7 +65,7 @@ export function SubscribePage() {
             type="button"
             onClick={handlePurchase}
             disabled={isPurchasing}
-            className="w-full rounded-lg bg-[#e8e8e4] shadow-[0_0_12px_rgba(255,255,255,0.22)] px-4 py-2 text-sm font-medium text-neutral-900"
+            className="w-full rounded-xl bg-act px-4 py-2 text-sm font-medium text-white"
           >
             {isPurchasing ? "결제 진행 중..." : "월 9,900원으로 시작하기"}
           </button>

@@ -1542,7 +1542,7 @@ export function ChatWindow({
                         onClick={() => chooseCorrectionView(view)}
                         className={`rounded-lg px-2 py-1 text-start text-xs ${
                           correctionView === view
-                            ? "bg-platinum text-slate-900"
+                            ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                             : "text-slate-200 hover:bg-white/10"
                         }`}
                       >
@@ -1582,7 +1582,7 @@ export function ChatWindow({
                 <button
                   type="button"
                   onClick={() => openPaywall("PAYWALL_OPEN_LIMIT_REACHED")}
-                  className="rounded-lg bg-[#e8e8e4] shadow-[0_0_12px_rgba(255,255,255,0.22)] px-3 py-1.5 text-xs font-medium text-neutral-900 hover:bg-[#f5f5f3]"
+                  className="rounded-xl bg-act px-3 py-1.5 text-xs font-medium text-white hover:bg-act-hover"
                 >
                   {ui.upgradeCta}
                 </button>
@@ -1877,7 +1877,7 @@ export function ChatWindow({
                     openPaywall("PAYWALL_OPEN_LIMIT_REACHED");
                   }
                 }}
-                className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-[#e8e8e4] text-neutral-900 shadow-[0_0_16px_rgba(255,255,255,0.32)] transition hover:bg-[#f5f5f3] disabled:cursor-not-allowed disabled:bg-slate-600 disabled:shadow-none"
+                className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-act text-white transition hover:bg-act-hover disabled:cursor-not-allowed disabled:bg-slate-600"
               >
                 {isSending ? (
                   <svg

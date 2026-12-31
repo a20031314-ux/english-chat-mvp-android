@@ -506,7 +506,7 @@ export function EnglishSentenceList({
                         type="button"
                         disabled={!canPlayRange}
                         onClick={() => onPlayRange(rangeIds)}
-                        className="rounded-lg bg-[#e8e8e4] shadow-[0_0_12px_rgba(255,255,255,0.22)] px-2.5 py-1.5 text-xs font-medium text-neutral-900 hover:bg-[#f5f5f3] disabled:opacity-50"
+                        className="rounded-xl bg-act px-2.5 py-1.5 text-xs font-medium text-white hover:bg-act-hover disabled:opacity-50"
                       >
                         {ui.videoLearnPlayRange}
                       </button>
@@ -577,7 +577,7 @@ export function EnglishSentenceList({
                         type="button"
                         disabled={splitPreview.cut == null}
                         onClick={confirmSplit}
-                        className="rounded-lg bg-[#e8e8e4] shadow-[0_0_12px_rgba(255,255,255,0.22)] px-2.5 py-1.5 text-xs font-medium text-neutral-900 hover:bg-[#f5f5f3] disabled:opacity-50"
+                        className="rounded-xl bg-act px-2.5 py-1.5 text-xs font-medium text-white hover:bg-act-hover disabled:opacity-50"
                       >
                         {ui.videoLearnSplitConfirm}
                       </button>

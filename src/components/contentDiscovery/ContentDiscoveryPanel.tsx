@@ -684,7 +684,7 @@ export function ContentDiscoveryPanel({
               }}
               className={`flex-1 rounded-xl px-3 py-2 text-sm font-medium ${
                 discoverMode === tab.id
-                  ? "bg-[#e8e8e4] text-neutral-900"
+                  ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                   : "border border-white/15 bg-[#121212] text-slate-200"
               }`}
             >
@@ -961,7 +961,7 @@ export function ContentDiscoveryPanel({
                 onClick={() => setTopicCategory(category.id)}
                 className={`rounded-full px-3 py-1 text-xs font-medium ${
                   topicCategory === category.id
-                    ? "bg-[#e8e8e4] text-neutral-900"
+                    ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                     : "border border-white/15 bg-[#121212] text-slate-200"
                 }`}
               >
@@ -999,7 +999,7 @@ export function ContentDiscoveryPanel({
                 onClick={() => setContentType(option.id)}
                 className={`flex-1 rounded-xl px-3 py-2 text-sm font-medium ${
                   contentType === option.id
-                    ? "bg-[#e8e8e4] text-neutral-900"
+                    ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                     : "border border-white/15 bg-[#121212] text-slate-200"
                 }`}
               >
@@ -1021,7 +1021,7 @@ export function ContentDiscoveryPanel({
                 onClick={() => setDuration(option.id)}
                 className={`rounded-full px-3 py-1 text-xs font-medium ${
                   duration === option.id
-                    ? "bg-[#e8e8e4] text-neutral-900"
+                    ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                     : "border border-white/15 bg-[#121212] text-slate-200"
                 }`}
               >
@@ -1043,7 +1043,7 @@ export function ContentDiscoveryPanel({
                 onClick={() => setLevel(option.id)}
                 className={`rounded-full px-3 py-1 text-xs font-medium ${
                   level === option.id
-                    ? "bg-[#e8e8e4] text-neutral-900"
+                    ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                     : "border border-white/15 bg-[#121212] text-slate-200"
                 }`}
               >
@@ -1066,7 +1066,7 @@ export function ContentDiscoveryPanel({
                   onClick={() => setRequireOriginalCaptions(option.id)}
                   className={`rounded-full px-3 py-1 text-xs font-medium ${
                     requireOriginalCaptions === option.id
-                      ? "bg-[#e8e8e4] text-neutral-900"
+                      ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                       : "border border-white/15 bg-[#121212] text-slate-200"
                   }`}
                 >
@@ -1080,7 +1080,7 @@ export function ContentDiscoveryPanel({
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-[#e8e8e4] shadow-[0_0_14px_rgba(255,255,255,0.28)] px-4 py-2.5 text-sm font-medium text-neutral-900 hover:bg-[#f5f5f3] disabled:opacity-60"
+          className="w-full rounded-xl bg-act px-4 py-2.5 text-sm font-medium text-white hover:bg-act-hover disabled:opacity-60"
         >
           {loading ? ui.discoverSearching : ui.discoverSearch}
         </button>
@@ -1157,7 +1157,7 @@ export function ContentDiscoveryPanel({
                   <button
                     type="button"
                     onClick={() => onSelect(item)}
-                    className="flex-1 rounded-xl bg-[#e8e8e4] shadow-[0_0_14px_rgba(255,255,255,0.28)] px-3 py-2 text-sm font-medium text-neutral-900 hover:bg-[#f5f5f3]"
+                    className="flex-1 rounded-xl bg-act px-3 py-2 text-sm font-medium text-white hover:bg-act-hover"
                   >
                     {ui.discoverLearn}
                   </button>
