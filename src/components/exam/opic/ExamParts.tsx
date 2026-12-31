@@ -80,7 +80,7 @@ export function Plain({ title, back, onBack, inner = false, children }: { title:
         <h1 className="min-w-0 flex-1 truncate text-title font-semibold text-ink">{title}</h1>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">{children}</div>
+        <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col gap-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">{children}</div>
       </div>
     </div>
   );

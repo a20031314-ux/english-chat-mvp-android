@@ -72,7 +72,6 @@ const item = (question: Question, heard: Heard | null) => ({
   seconds: heard?.seconds ?? 0,
   pauses: heard?.pauses ?? null,
   unsure: heard?.unsure ?? [],
-  ...(heard?.ticket ? { ticket: heard.ticket } : {}),
 });
 
 /**

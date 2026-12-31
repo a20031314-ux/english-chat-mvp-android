@@ -157,7 +157,10 @@ function HeaderImportPoints({
 
   // Only premium's old terms grant points each month (billing/plans.ts).
   const grant = tier === "premium" ? termsFor("premium").monthlyGrantPoints : monthlyImportPoints(false);
-  const remaining = formatPoints(isPremium && server !== null ? server : Math.max(0, (isPremium ? grant : 0) - used));
+  const left = isPremium ? (server ?? Math.max(0, grant - used)) : 0;
+  // 쓸 포인트가 없으면 자리를 차지하지 않는다 — 사는 곳은 옆의 플랜 버튼 안.
+  if (left <= 0) return null;
+  const remaining = formatPoints(left);
   return (
     <button
       type="button"

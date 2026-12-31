@@ -110,13 +110,11 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
           type="button"
           data-exam-next={next.itemId}
           onClick={() => setScreen({ at: "practice", itemId: next.itemId })}
-          className="flex min-h-36 w-full flex-col gap-3 rounded-2xl border border-line bg-surface p-5 text-start hover:bg-white/5"
+          className="flex w-full flex-col gap-3 rounded-2xl border border-line bg-surface p-5 text-start hover:bg-white/5"
         >
-          <span className="flex w-full items-center gap-3">
-            <span className="min-w-0 flex-1 truncate text-note text-slate-400">{typeName(kit.groups, next.typeId, locale)}</span>
-            <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>
-          </span>
-          <span lang="en" dir="ltr" className="line-clamp-4 whitespace-pre-line text-title font-semibold leading-relaxed text-ink">{next.text}</span>
+          <span className={next.text ? "max-w-full truncate text-note text-slate-400" : "text-heading font-semibold text-ink"}>{ui.examItemOf.replace("{type}", typeName(kit.groups, next.typeId, locale))}</span>
+          {next.text ? <span lang="en" dir="ltr" className="line-clamp-4 whitespace-pre-line text-title font-semibold leading-relaxed text-ink">{next.text}</span> : null}
+          <span className="mt-1 flex min-h-11 items-center justify-center self-stretch rounded-full bg-platinum px-5 text-chat font-semibold text-canvas">{next.text ? ui.lessonToQuiz : ui.examListen}</span>
         </button>
       ) : null}
       <div className="flex flex-col gap-2">

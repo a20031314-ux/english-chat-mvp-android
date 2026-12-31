@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DRILL_KINDS } from "./drill.ts";
 import { parseScripts, withLine, withScript, SCRIPTS_MAX } from "./scripts.ts";
-import { fill, FRAME_LEVELS, framesFor, pieces, STEPS, type MyScript, type Study } from "./study.ts";
+import { cueOf, fill, FRAME_LEVELS, framesFor, PARTS, partOf, pieces, STEPS, type MyScript, type Study } from "./study.ts";
 
 const study = JSON.parse(readFileSync(new URL("./study.json", import.meta.url), "utf8")) as Study;
 const slots = (line: string) => pieces(line).flatMap((piece) => ("slot" in piece ? [piece.options.length] : []));
@@ -18,6 +18,20 @@ test("틀마다 영어와 한국어의 바꿔 끼울 자리가 짝이 맞는다"
 
 test("유형마다, 난이도마다 문장 틀이 있다", () => {
   for (const kind of DRILL_KINDS) for (const level of FRAME_LEVELS.keys()) assert.ok(framesFor(study.frames, kind, level).length, `${kind} ${level}`);
+});
+
+test("문장이 하는 일은 저마다 큰 제목 하나에만 든다", () => {
+  assert.deepEqual(PARTS.flatMap((part) => part.steps).toSorted((a, b) => a - b), [...STEPS.keys()]);
+  assert.equal(partOf(undefined), -1);
+  for (const kind of DRILL_KINDS) {
+    const shown = [...FRAME_LEVELS.keys()].flatMap((level) => framesFor(study.frames, kind, level).flatMap((group) => group.frames));
+    assert.equal(shown.length, study.frames.filter((frame) => frame.kinds.includes(kind)).length, kind);
+  }
+});
+
+test("뼈대에는 첫 세 낱말만, 짧은 문장은 그대로", () => {
+  assert.equal(cueOf("I first got into music."), "I first got …");
+  assert.equal(cueOf("That's it."), "That's it.");
 });
 
 test("모범답안은 줄마다 하는 일이 있고 빈 줄이 없다", () => {

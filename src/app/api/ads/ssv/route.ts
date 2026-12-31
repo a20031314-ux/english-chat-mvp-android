@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { ADMOB_UNITS, adUnitNumber, adsSettings } from "@/lib/billing/ads";
 import { admobVerifierKeys, readAdRewardToken, ssvKeyId, verifySsv } from "@/lib/server/adReward";
 import { grantAdReward } from "@/lib/server/entitlementStore";
-import { grantOpicAd } from "@/lib/server/opicAccess";
 
 /**
  * AdMob 보상형 광고의 서버 측 확인 콜백(AdMob 콘솔 → 광고 단위 rewarded_more_chats → 서버 측 확인 URL).
@@ -25,11 +24,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ ok: true, result: "other_unit" });
   }
   const userId = readAdRewardToken(callback.customData);
-  if (!userId) {
-    // 이미 끝까지 본 광고의 몫이라, 그 사이 설정을 꺼도 준다.
-    const learner = readAdRewardToken(callback.customData, "opic");
-    return NextResponse.json({ ok: true, result: learner ? await grantOpicAd(learner, callback.transactionId) : "bad_token" });
-  }
+  if (!userId) return NextResponse.json({ ok: true, result: "bad_token" });
 
   const settings = adsSettings();
   if (!settings.enabled) return NextResponse.json({ ok: true, result: "disabled" });

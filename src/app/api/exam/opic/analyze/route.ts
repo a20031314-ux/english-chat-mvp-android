@@ -19,7 +19,6 @@ import { corsPreflightResponse, jsonWithCors } from "@/lib/server/cors";
 import { completeChat } from "@/lib/server/llm";
 import { meterRequest, recordTokens } from "@/lib/server/meterRequest";
 import { getOpenAIClient } from "@/lib/server/openai";
-import { heardIsOurs } from "@/lib/server/opicAccess";
 import { opicAllowed, opicCheckAllowed } from "@/lib/server/opicLimit";
 import { resolveRequestEntitlement } from "@/lib/server/premiumRequest";
 import { isSimRequest } from "@/lib/server/simData";
@@ -87,13 +86,11 @@ export async function POST(request: NextRequest) {
   const limited = () => jsonWithCors(request, { error: "OPIC_LIMIT" }, { status: 429 });
   const failed = () => jsonWithCors(request, { error: "ANALYSIS_FAILED" }, { status: 502 });
 
-  // 유료는 받아쓸 때 이미 몫을 썼다. 무료는 광고 몫으로 받아쓴 답 하나만 — 여러 답을 함께 본 등급과 다시 말하기는 유료.
+  // 분석은 유료에만(몫은 받아쓸 때 이미 썼다). 채점 비교 점검만 요금 없이 부른다.
   const who = await resolveRequestEntitlement(request);
   if (who.terms.monthlyOpicAnswers === 0) {
     const part = body.part === "answer" || body.part === "report" ? body.part : null;
-    const allowed = isSimRequest(request)
-      ? part !== null && (await opicCheckAllowed(part))
-      : part !== null && raw.length === 1 && isAnswered(list[0]) && (await heardIsOurs(who.userId, list[0]!.answer, (raw[0] as { ticket?: unknown } | null)?.ticket, part));
+    const allowed = isSimRequest(request) && part !== null && (await opicCheckAllowed(part));
     if (!allowed) return jsonWithCors(request, { error: "OPIC_PAID" }, { status: 402 });
   }
 

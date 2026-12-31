@@ -35,6 +35,15 @@ export const STEPS: readonly ExamText[] = [
   { ko: "마무리", en: "Wrapping up" },
 ];
 
+/** 답을 크게 나눈 넷 — 화면의 제목은 이것만, 위의 이름은 문장마다 작게. pick은 골라 쓰는 문장 목록(문장 틀)의 제목, 이름은 이어지는 답(내 스크립트) 안의 자리. */
+export const PARTS: readonly (ExamText & { pick: ExamText; steps: readonly number[] })[] = [
+  { ko: "시작", en: "Start", pick: { ko: "시작할 때 쓰는 말", en: "Ways to start" }, steps: [0, 1, 6] },
+  { ko: "이어 가기", en: "Keep going", pick: { ko: "이어 갈 때 쓰는 말", en: "Ways to keep going" }, steps: [2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 21] },
+  { ko: "마무리", en: "Finish", pick: { ko: "마무리할 때 쓰는 말", en: "Ways to finish" }, steps: [18, 19, 20, 24] },
+  { ko: "막힐 때", en: "Stuck", pick: { ko: "막힐 때 쓰는 말", en: "What to say when you get stuck" }, steps: [22, 23] },
+];
+export const partOf = (step: number | undefined): number => PARTS.findIndex((part) => step !== undefined && part.steps.includes(step));
+
 /** 문장 틀의 난이도. */
 export const FRAME_LEVELS: readonly ExamText[] = [
   { ko: "기초", en: "Basic" },
@@ -68,12 +77,21 @@ export function filled(options: readonly string[], swap: Swap | undefined): stri
 
 export const fill = (line: string, swaps: readonly (Swap | undefined)[]): string => pieces(line).map((piece) => ("text" in piece ? piece.text : filled(piece.options, swaps[piece.slot]))).join("");
 
-/** 한 유형의 문장 틀 — 답하는 순서로 묶는다. 어느 주제에나 쓰는 것이 먼저. */
-export function framesFor(frames: readonly Frame[], kind: DrillKind, level: number): { step: number; frames: Frame[] }[] {
+/** 한 유형의 문장 틀 — 답하는 순서로 묶는다. 같은 일을 하는 문장끼리, 어느 주제에나 쓰는 것이 먼저. */
+export function framesFor(frames: readonly Frame[], kind: DrillKind, level: number): { part: number; frames: Frame[] }[] {
   const mine = frames.filter((frame) => frame.level === level && frame.kinds.includes(kind));
-  return STEPS.map((_, step) => ({ step, frames: mine.filter((frame) => frame.step === step).sort((a, b) => Number(Boolean(a.topic)) - Number(Boolean(b.topic))) })).filter((group) => group.frames.length);
+  return PARTS.map((one, part) => ({
+    part,
+    frames: mine.filter((frame) => one.steps.includes(frame.step)).sort((a, b) => a.step - b.step || Number(Boolean(a.topic)) - Number(Boolean(b.topic))),
+  })).filter((group) => group.frames.length);
 }
 
-/** 내 스크립트 한 줄 — step은 뼈대에 보일 이름. */
+/** 뼈대에 보일 실마리 — 첫 세 낱말. */
+export const cueOf = (en: string): string => {
+  const words = en.trim().split(/\s+/);
+  return words.length > 3 ? `${words.slice(0, 3).join(" ")} …` : en.trim();
+};
+
+/** 내 스크립트 한 줄 — step은 줄마다 작게 보일 이름. */
 export type ScriptLine = { en: string; step?: number };
 export type MyScript = { id: string; at: number; kind: DrillKind; topic?: string; question?: string; lines: ScriptLine[] };
