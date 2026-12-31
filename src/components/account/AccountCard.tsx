@@ -241,7 +241,7 @@ function AvatarFace({ account, size }: { account: PublicAccount | null; size: nu
 }
 
 /** `settings`: 계정 창 맨 위에 두는 앱 설정 줄(상단바의 카드만 — 앱 언어). 로그인하지 않아도 열린다. */
-export function AccountCard({ ui, locale, compact = false, settings }: { ui: UICopy; locale: string; compact?: boolean; settings?: ReactNode }) {
+export function AccountCard({ ui, locale, compact = false, row = false, settings }: { ui: UICopy; locale: string; compact?: boolean; /** 목록의 한 줄로(MY) — 로그인하지 않았을 때만 보인다. */ row?: boolean; settings?: ReactNode }) {
   const account = useAccount();
   const [open, setOpen] = useState(false);
   const [config, setConfig] = useState<AuthConfig | null>(null);
@@ -287,6 +287,8 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
   // 로그인 방식이 하나도 켜지지 않았고(서버 설정 전) 보여 줄 설정도 없으면 카드를 숨긴다.
   if (!account && !canSignIn && !settings) return null;
 
+  if (row && !open && (account || !canSignIn)) return null;
+
   const openSheet = () => {
     setOpenedSignedOut(!account);
     setOpen(true);
@@ -305,6 +307,11 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
           className="flex shrink-0 items-center justify-center rounded-full hover:bg-white/10"
         >
           <Avatar account={account} size={32} locale={locale} />
+        </button>
+      ) : row ? (
+        <button type="button" data-my-row="signin" onClick={openSheet} className="flex min-h-14 w-full items-center gap-3 text-start text-chat text-ink">
+          <span className="min-w-0 flex-1">{ui.accountSignInTitle}</span>
+          <span aria-hidden className="text-title text-slate-500 rtl:rotate-180">›</span>
         </button>
       ) : (
       <button

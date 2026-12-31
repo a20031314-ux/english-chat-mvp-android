@@ -32,7 +32,7 @@ const itemKit = (exam: ItemExam): ExamKit => ({
 });
 
 /** 시험 → 내용. 시험을 열 때 여기 한 줄을 더하고 exams.ts의 ready를 켠다. */
-const KITS: Partial<Record<ExamId, ExamKit>> = {
+export const KITS: Partial<Record<ExamId, ExamKit>> = {
   opic: opicKit,
   toeic: itemKit("toeic"),
   toefl: itemKit("toefl"),

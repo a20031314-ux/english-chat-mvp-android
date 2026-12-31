@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SeenMark } from "@/components/scenes/SceneParts";
 import { AgainPlayer, ScenePlayer } from "@/components/scenes/ScenePlayer";
 import { TabTitle } from "@/components/TabIcons";
 import type { Locale, UICopy } from "@/lib/copy";
+import { onExamRecords } from "@/lib/exam/marks";
 import { EPISODES, episodeOf, GROUPS, isSeen, PURPOSES, readAgain, readPlace, saveScene, stillOf, type Again, type Group, type Purpose } from "@/lib/scenes/scenes";
 
 /**
@@ -48,6 +49,12 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     setPlace(readPlace());
     setAgain(readAgain());
   };
+  // 계정에서 받은 것이 들어오면 다시 읽는다.
+  useEffect(() => onExamRecords((event) => {
+    if (event !== "synced") return;
+    setPlace(readPlace());
+    setAgain(readAgain());
+  }), []);
   const now = episodeOf(place.ep)!;
   const scroller = useRef<HTMLDivElement>(null);
   const [purpose, setPurpose] = useState<Purpose>(now.purpose);

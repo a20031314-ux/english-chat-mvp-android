@@ -10,9 +10,9 @@ import type { Locale, UICopy } from "@/lib/copy";
 import { DEFAULT_LEARNING_LANGUAGE_CODE } from "@/lib/learningLanguages";
 import {
   isWordSaved,
+  keepVocabulary,
   loadVocabulary,
   normalizeVocabHeadword,
-  persistVocabulary,
   saveVocabularyWords,
   isSentenceVocabUnit,
   type VocabLookupResult,
@@ -161,7 +161,7 @@ export function VocabPreviewProvider({
         [previewDetail],
         targetLanguage,
       );
-      persistVocabulary(updated);
+      keepVocabulary(updated);
       setEntries(updated);
       noteComprehension(targetLanguage, { kind: "save", text: previewWord });
       showToast(ui.vocabPickSavedToast);

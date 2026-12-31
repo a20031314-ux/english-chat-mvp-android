@@ -19,7 +19,7 @@ import { TOPIC_NAME } from "@/lib/exam/opic/survey";
  * 한국어 뜻은 앱 언어가 한국어일 때만 보인다(자료가 영어와 한국어로만 있다). 광고는 없다.
  */
 
-type At = { at: "home" } | { at: "kind"; kind: DrillKind } | { at: "model"; model: Model } | { at: "script"; id: string; back: At };
+type At = { at: "home" } | { at: "kind"; kind: DrillKind } | { at: "model"; model: Model } | { at: "script"; id: string; back: At | null };
 
 let bundled: StudyData | null = null;
 
@@ -30,8 +30,10 @@ const main = "min-h-12 rounded-full bg-platinum px-5 text-chat font-semibold tex
 const plain = "min-h-11 rounded-full border border-line px-4 text-note text-ink hover:bg-white/5";
 const More = () => <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>;
 
-export function Study({ ui, locale, onClose, onPractice, start }: ExamScreen & { onPractice?: (kind: DrillKind) => void; start?: DrillKind }) {
-  const first: At = start ? { at: "kind", kind: start } : { at: "home" };
+export function Study({ ui, locale, onClose, onPractice, start }: ExamScreen & { onPractice?: (kind: DrillKind) => void; start?: DrillKind | "mine" | { script: string } }) {
+  /** MY에서 내 스크립트만 보러 왔나. */
+  const mine = start === "mine";
+  const first: At = typeof start === "object" ? { at: "script", id: start.script, back: null } : start && start !== "mine" ? { at: "kind", kind: start } : { at: "home" };
   const [at, setAt] = useState<At>(first);
   const [data, setData] = useState(bundled);
   const [scripts, setScripts] = useState<MyScript[]>(loadScripts);
@@ -59,11 +61,12 @@ export function Study({ ui, locale, onClose, onPractice, start }: ExamScreen & {
   let back: At | null = null;
   let body: ReactNode = null;
   if (at.at === "home") {
+    if (mine) title = ui.opicMyScript;
     body = (
       <>
         {scripts.length ? (
           <section className="flex flex-col gap-2">
-            <h2 className="text-chat font-semibold text-ink">{ui.opicMyScript}</h2>
+            {mine ? null : <h2 className="text-chat font-semibold text-ink">{ui.opicMyScript}</h2>}
             {scripts.map((one) => (
               <button key={one.id} type="button" data-study-script={one.id} onClick={() => setAt({ at: "script", id: one.id, back: at })} className={rowClass}>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -75,14 +78,14 @@ export function Study({ ui, locale, onClose, onPractice, start }: ExamScreen & {
             ))}
           </section>
         ) : null}
-        <div className="flex flex-col gap-2">
+        {mine ? null : <div className="flex flex-col gap-2">
           {DRILL_KINDS.map((kind) => (
             <button key={kind} type="button" data-study-kind={kind} onClick={() => setAt({ at: "kind", kind })} className={rowClass}>
               <span className="min-w-0 flex-1 text-chat font-semibold">{baseKindName(ui, kind)}</span>
               <More />
             </button>
           ))}
-        </div>
+        </div>}
       </>
     );
   } else if (at.at === "kind") {
@@ -123,7 +126,7 @@ export function Study({ ui, locale, onClose, onPractice, start }: ExamScreen & {
     const script = scripts.find((one) => one.id === at.id);
     title = ui.opicMyScript;
     back = at.back;
-    body = script ? <ScriptScreen key={script.id} ui={ui} script={script} step={step} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onChange={(lines) => keep(scripts.map((one) => (one.id === script.id ? { ...one, lines } : one)))} onDelete={() => { keep(scripts.filter((one) => one.id !== script.id)); setAt({ at: "home" }); }} onPractice={onPractice} /> : null;
+    body = script ? <ScriptScreen key={script.id} ui={ui} script={script} step={step} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onChange={(lines) => keep(scripts.map((one) => (one.id === script.id ? { ...one, lines } : one)))} onDelete={() => { keep(scripts.filter((one) => one.id !== script.id)); if (at.back && !(mine && scripts.length === 1)) setAt({ at: "home" }); else onClose(); }} onPractice={onPractice} /> : null;
   }
   return (
     <FullScreenLayer>

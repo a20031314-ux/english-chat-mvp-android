@@ -10,7 +10,7 @@
 
 export type AppIntents = {
   /** Switch to a bottom tab. */
-  openTab: { tab: "map" | "log" | "chat" | "roleplay" | "video" | "vocab" };
+  openTab: { tab: "map" | "log" | "my" | "chat" | "roleplay" | "video" | "vocab" };
   /** 저장한 영상을 영상 탭에서 연다(홈 "이어 보기"). */
   openVideo: { url: string };
   /**
