@@ -20,7 +20,7 @@ if (!paths.length || paths.length % 2) throw new Error("원본은 두 파일씩 
 const copy = fs.readFileSync("src/lib/copy.ts", "utf8");
 const topicId = new Map(TOPICS.map((topic) => [copy.match(new RegExp(`\\b${TOPIC_NAME[topic.id]}: "([^"]*[가-힣][^"]*)"`))?.[1] ?? "", topic.id]));
 /** 원본의 주제 이름이 설문 문구와 다른 것. */
-const ALSO: Record<string, string> = { "집": "home", "쇼핑": "shopping", "공연 보기": "shows", "걷기·조깅": "walking", "음악 듣기": "music", "독서": "reading", "요리": "cooking", "집에서 보내는 휴가": "staycation", "국내 여행": "domestic", "해외여행": "abroad", "지형과 자연": "nature", "가족·친구": "family", "동네와 이웃": "neighborhood" };
+const ALSO: Record<string, string> = { "카페 가기": "cafes", "TV 보기": "tv", "운동 경기 보기": "sportsgames", "악기 연주": "instrument", "걷기나 조깅": "walking", "하이킹이나 등산": "hiking", "헬스장 가기": "fitness", "자전거 타기": "cycling", "집": "home", "쇼핑": "shopping", "공연 보기": "shows", "걷기·조깅": "walking", "음악 듣기": "music", "독서": "reading", "요리": "cooking", "집에서 보내는 휴가": "staycation", "국내 여행": "domestic", "해외여행": "abroad", "지형과 자연": "nature", "가족·친구": "family", "동네와 이웃": "neighborhood" };
 /** 롤플레이 상황은 주제가 아니라 상황 이름이라 붙이지 않는다. */
 const PLAYS = new Set(["은행 계좌", "카페 단체 주문", "친척 집 봐주기", "여행 상품", "헬스장 등록", "물건 구매", "호텔 예약", "친구 기기 빌리기", "식당 예약", "공연 표", "병원 예약", "차 빌리기", "친구와의 약속"]);
 const topicOf = (name: string): string | undefined => {
