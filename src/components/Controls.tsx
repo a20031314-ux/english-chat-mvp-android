@@ -22,6 +22,7 @@ const PATHS = {
   sound: "M4 9.500v5h3.500l4.500 4v-13l-4.500 4H4ZM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11",
   stop: "M7.500 7.500h9v9h-9z",
   go: "m9.500 6 6 6-6 6",
+  down: "m6 9.500 6 6 6-6",
   back: "m14.500 6-6 6 6 6",
   close: "m6.500 6.500 11 11M17.500 6.500l-11 11",
   check: "m5.500 12.500 4.200 4.200L18.500 7.500",
@@ -31,6 +32,9 @@ const PATHS = {
   script: "M7 3.500h7l4 4V20.500H7a1.500 1.500 0 0 1-1.500-1.500V5A1.500 1.500 0 0 1 7 3.500ZM14 3.500v4h4M9 12h6M9 15.500h4",
   mock: "M12 6.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM12 10v3.500l2.300 1.500M9.500 3.500h5M12 3.500v3",
   record: "M4.500 12a7.500 7.500 0 1 0 2.300-5.400L4.500 9M4.500 4.500V9H9M12 8v4.300l2.800 1.700",
+  mic: "M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3ZM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3",
+  work: "M6 8h12a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 18 19H6a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 6 8ZM9 8V5h6v3M4.500 12.500h15",
+  book: "M12 6.500c-2-1.500-4.500-2-8-2V18c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4.500c-3.500 0-6 .5-8 2ZM12 6.500V20",
 } as const;
 export type LineIconName = keyof typeof PATHS;
 
@@ -62,17 +66,31 @@ const CARD_TONE = {
 
 /**
  * 탭 첫 화면의 메뉴 — 가로로 긴 카드에 아이콘과 이름만(사용자 2026-12-31). 유료면 끝에 자물쇠.
- * 자주 쓰는 것은 big(MenuCards 안에서 남는 높이를 나눠 채움), 덜 쓰는 것은 small. 첫 화면이 아닌 곳의 목록은 GoRow.
+ * 탭 전체를 나누는 갈래(시험 고르기)는 huge, 자주 쓰는 것은 big(MenuCards 안에서 남는 높이를 나눠 채움), 덜 쓰는 것은 small. 첫 화면이 아닌 곳의 목록은 GoRow.
  */
-export function MenuCard({ icon, tone, label, size = "big", locked = false, onClick, ...data }: { icon: LineIconName; tone: keyof typeof CARD_TONE; label: string; size?: "big" | "small"; locked?: boolean; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
-  const big = size === "big";
+export function MenuCard({ icon, tone, label, size = "big", locked = false, onClick, ...data }: { icon: LineIconName; tone: keyof typeof CARD_TONE; label: string; size?: "huge" | "big" | "small"; locked?: boolean; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
+  const [box, tile, mark, name] = {
+    huge: ["min-h-32 flex-1 gap-5 px-6 py-4", "size-20", "size-11", "text-focus font-bold"],
+    big: ["min-h-18 max-h-36 flex-1 gap-4 px-4 py-2", "size-14", "size-8", "text-heading font-bold"],
+    small: ["min-h-16 gap-4 px-4 py-2.5", "size-11", "size-6", "text-chat font-semibold"],
+  }[size];
   return (
-    <button type="button" {...data} onClick={onClick} className={`flex w-full items-center gap-4 rounded-2xl bg-surface-raised px-4 text-start text-ink hover:bg-white/10 ${big ? "min-h-18 max-h-36 flex-1 py-2" : "min-h-16 py-2.5"}`}>
-      <span className={`grid shrink-0 place-items-center rounded-xl ${CARD_TONE[tone]} ${big ? "size-14" : "size-11"}`}>
-        <LineIcon name={icon} className={big ? "size-8" : "size-6"} />
+    <button type="button" {...data} onClick={onClick} className={`flex w-full items-center rounded-2xl bg-surface-raised text-start text-ink hover:bg-white/10 ${box}`}>
+      <span className={`grid shrink-0 place-items-center rounded-xl ${CARD_TONE[tone]} ${tile}`}>
+        <LineIcon name={icon} className={mark} />
       </span>
-      <span dir="auto" className={`min-w-0 flex-1 ${big ? "text-heading font-bold" : "text-chat font-semibold"}`}>{label}</span>
+      <span dir="auto" className={`min-w-0 flex-1 ${name}`}>{label}</span>
       {locked ? <LineIcon name="lock" className="size-5 text-warn" /> : null}
+    </button>
+  );
+}
+
+/** 여러 개 고르는 줄 — 끝의 체크 칸만 라임으로 채운다. */
+export function CheckRow({ label, on, onClick, ...data }: { label: ReactNode; on: boolean; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
+  return (
+    <button type="button" role="checkbox" aria-checked={on} {...data} onClick={onClick} className="flex min-h-13 w-full items-center gap-3 border-b border-line text-start text-chat font-semibold text-ink last:border-b-0">
+      <span dir="auto" className="min-w-0 flex-1">{label}</span>
+      <span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-lg ${on ? "bg-pick text-canvas" : "bg-white/15"}`}>{on ? <LineIcon name="check" className="size-5" /> : null}</span>
     </button>
   );
 }
@@ -89,7 +107,7 @@ export function ViewTabs<T extends string>({ label, value, tabs, onPick, big = f
       {tabs.map((tab) => {
         const on = tab.id === value;
         return (
-          <button key={tab.id} type="button" role="radio" aria-checked={on} {...(mark ? { [`data-${mark}`]: tab.id } : {})} onClick={() => onPick(tab.id)} className={`min-h-11 shrink-0 whitespace-nowrap border-b-3 ${big ? "text-title" : "text-chat"} ${on ? "border-pick font-bold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
+          <button key={tab.id} type="button" role="radio" aria-checked={on} {...(mark ? { [`data-${mark}`]: tab.id } : {})} onClick={() => onPick(tab.id)} className={`min-h-11 min-w-8 shrink-0 whitespace-nowrap border-b-3 ${big ? "text-title" : "text-chat"} ${on ? "border-pick font-bold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
             {tab.name}
           </button>
         );

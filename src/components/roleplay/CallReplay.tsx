@@ -558,7 +558,7 @@ function ReplayPlayer({
               ✓ {results.filter((one) => one!.ok).length}/{results.length}
               {whole ? ` · ${ui.replayWhole} ${answers.whole?.ok ? "✓" : "✗"}` : ""}
             </p>
-            {/* 장면 끝 점수 아래 네이티브 하나(끝 화면 — 아래 닫기 버튼과 한 줄 넘게 띄움). */}
+            {/* 장면 끝 점수 아래 네이티브 하나(끝 화면 — 닫기는 위의 ✕ 하나). */}
             <div className="mt-4">
               <NativeAdSlot feedId="results" slotKey={`replay-end-${scene.kind}`} spaced />
             </div>
@@ -566,11 +566,7 @@ function ReplayPlayer({
         ) : null}
       </ol>
       <div className="shrink-0 border-t border-white/10 px-4 py-3">
-        {step.at === "end" ? (
-          <button type="button" onClick={onClose} className="w-full rounded-xl bg-white/15 px-4 py-2.5 text-note font-semibold text-white">
-            {ui.guideClose}
-          </button>
-        ) : target && !answer ? (
+        {step.at === "end" ? null : target && !answer ? (
           typing ? (
             <form
               className="flex gap-2"
