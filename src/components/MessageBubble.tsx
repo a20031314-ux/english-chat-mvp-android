@@ -8,7 +8,7 @@ import { CorrectionChip, LineTools } from "./conversation/LineTools";
 
 type MessageBubbleProps = {
   role: "user" | "assistant";
-  /** 말풍선 옆 얼굴 — 튜터는 왼쪽, 나는 오른쪽(2026-11-01 사용자 "채팅에도 튜터 얼굴, 사용자 얼굴"). */
+  /** 말풍선 옆 얼굴 — 내 줄에만(튜터는 그림 없음). */
   face?: ReactNode;
   message: string;
   /** English line attached under a how-to-say user message */

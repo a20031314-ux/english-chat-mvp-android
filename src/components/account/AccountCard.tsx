@@ -51,7 +51,7 @@ import {
  * 로그인은 선택이다 — 하지 않아도 앱은 지금처럼 쓴다.
  */
 
-function useAccount(): PublicAccount | null {
+export function useAccount(): PublicAccount | null {
   return useSyncExternalStore(subscribeSession, readCachedAccount, () => null);
 }
 

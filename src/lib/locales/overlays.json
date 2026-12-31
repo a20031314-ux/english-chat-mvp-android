@@ -735,7 +735,8 @@
     "opicTopicEnvironment": "環境",
     "opicSolve": "問題の解決",
     "opicDrillSurprise": "想定外のトピック",
-    "examPickMany": "種類とトピックをまとめて選ぶ"
+    "examPickMany": "種類とトピックをまとめて選ぶ",
+    "planStatusCall": "{plan} · 今日の通話は残り{left}分"
   },
   "zh": {
     "tutorDemoPlay": "体验 AI 导师",
@@ -1473,7 +1474,8 @@
     "opicTopicEnvironment": "环境",
     "opicSolve": "解决问题",
     "opicDrillSurprise": "突发话题",
-    "examPickMany": "选多个题型和话题"
+    "examPickMany": "选多个题型和话题",
+    "planStatusCall": "{plan} · 今天通话还剩{left}分钟"
   },
   "vi": {
     "tutorDemoPlay": "Thử gia sư AI",
@@ -2214,7 +2216,8 @@
     "opicTopicEnvironment": "Môi trường",
     "opicSolve": "Giải quyết vấn đề",
     "opicDrillSurprise": "Chủ đề bất ngờ",
-    "examPickMany": "Chọn nhiều dạng và chủ đề"
+    "examPickMany": "Chọn nhiều dạng và chủ đề",
+    "planStatusCall": "{plan} · hôm nay còn {left} phút gọi"
   },
   "fr": {
     "tutorDemoPlay": "Essayer le tuteur IA",
@@ -2957,7 +2960,8 @@
     "opicTopicEnvironment": "L'environnement",
     "opicSolve": "Résoudre un problème",
     "opicDrillSurprise": "Sujets surprises",
-    "examPickMany": "Choisir plusieurs types et sujets"
+    "examPickMany": "Choisir plusieurs types et sujets",
+    "planStatusCall": "{plan} · encore {left} min d'appel aujourd'hui"
   },
   "it": {
     "tutorDemoPlay": "Prova il tutor IA",
@@ -3832,7 +3836,8 @@
     "opicTopicEnvironment": "Ambiente",
     "opicSolve": "Risolvere un problema",
     "opicDrillSurprise": "Argomenti a sorpresa",
-    "examPickMany": "Scegli più tipi e argomenti"
+    "examPickMany": "Scegli più tipi e argomenti",
+    "planStatusCall": "{plan} · ancora {left} min di chiamata oggi"
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -4574,7 +4579,8 @@
     "opicTopicEnvironment": "Meio ambiente",
     "opicSolve": "Resolver um problema",
     "opicDrillSurprise": "Temas surpresa",
-    "examPickMany": "Escolher vários tipos e temas"
+    "examPickMany": "Escolher vários tipos e temas",
+    "planStatusCall": "{plan} · restam {left} min de ligação hoje"
   },
   "ru": {
     "tutorDemoPlay": "Попробовать ИИ-репетитора",
@@ -5447,7 +5453,8 @@
     "opicTopicEnvironment": "Окружающая среда",
     "opicSolve": "Решение проблемы",
     "opicDrillSurprise": "Неожиданные темы",
-    "examPickMany": "Выбрать несколько типов и тем"
+    "examPickMany": "Выбрать несколько типов и тем",
+    "planStatusCall": "{plan} · сегодня осталось {left} мин звонков"
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
@@ -6190,7 +6197,8 @@
     "opicTopicEnvironment": "Lingkungan hidup",
     "opicSolve": "Menyelesaikan masalah",
     "opicDrillSurprise": "Topik kejutan",
-    "examPickMany": "Pilih beberapa jenis dan topik"
+    "examPickMany": "Pilih beberapa jenis dan topik",
+    "planStatusCall": "{plan} · sisa {left} menit panggilan hari ini"
   },
   "ar": {
     "tutorDemoPlay": "جرّب المعلّم الذكي",
@@ -6928,7 +6936,8 @@
     "opicTopicEnvironment": "البيئة",
     "opicSolve": "حل مشكلة",
     "opicDrillSurprise": "مواضيع مفاجئة",
-    "examPickMany": "اختيار عدة أنواع ومواضيع"
+    "examPickMany": "اختيار عدة أنواع ومواضيع",
+    "planStatusCall": "{plan} · بقي {left} دقيقة من المكالمات اليوم"
   },
   "th": {
     "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
@@ -7666,7 +7675,8 @@
     "opicTopicEnvironment": "สิ่งแวดล้อม",
     "opicSolve": "แก้ปัญหา",
     "opicDrillSurprise": "หัวข้อไม่คาดคิด",
-    "examPickMany": "เลือกหลายประเภทและหัวข้อ"
+    "examPickMany": "เลือกหลายประเภทและหัวข้อ",
+    "planStatusCall": "{plan} · วันนี้เหลือโทร {left} นาที"
   },
   "hi": {
     "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
@@ -8404,6 +8414,7 @@
     "opicTopicEnvironment": "पर्यावरण",
     "opicSolve": "समस्या सुलझाना",
     "opicDrillSurprise": "अचानक आने वाले विषय",
-    "examPickMany": "कई प्रकार और विषय चुनें"
+    "examPickMany": "कई प्रकार और विषय चुनें",
+    "planStatusCall": "{plan} · आज कॉल के {left} मिनट बाकी"
   }
 }

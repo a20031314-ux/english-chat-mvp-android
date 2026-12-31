@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AiAvatar } from "@/components/AiTutorProfile";
 import { TurnWaitPicker } from "@/components/speech/CallKit";
 import { tutorChoices, type TutorGender } from "@/lib/chatPartner";
 import type { UICopy } from "@/lib/copy";
@@ -72,9 +71,8 @@ export function TutorSettings({
               type="button"
               aria-pressed={gender === one}
               onClick={() => writeTutorGender(targetLanguage, one)}
-              className={`flex min-w-0 flex-1 items-center gap-1.5 rounded-lg px-1.5 py-1 text-meta ${gender === one ? chosenStyle : otherStyle}`}
+              className={`flex min-w-0 flex-1 items-center justify-center rounded-lg px-1.5 py-1.5 text-meta ${gender === one ? chosenStyle : otherStyle}`}
             >
-              <AiAvatar size={24} language={targetLanguage} gender={one} />
               <bdi className="truncate">{tutorChoices(targetLanguage)[one]}</bdi>
             </button>
           ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useAiChatOpen } from "@/lib/useAiChatOpen";
+import { sentenceFixOpen } from "@/lib/sentenceFixOpen";
 import { PRIVACY_POLICY_URL, subscriptionStoreName, subscriptionTermsUrl, turnDiagnosticsEnabled } from "@/lib/platform";
 import {
   createContext,
@@ -78,15 +79,12 @@ function planLines(terms: PlanSummary, ui: UICopy, chatOpen: boolean): string[] 
   if (terms.monthlyGrantPoints > 0) {
     lines.push(ui.planLinePoints.replace("{points}", String(terms.monthlyGrantPoints)));
   }
-  lines.push(
-    chatOpen
-      ? terms.dailyChat === null
-        ? ui.planLineChatUnlimited
-        : ui.planLineChat.replace("{n}", String(terms.dailyChat))
-      : terms.dailyChat === null
-        ? ui.planLineFixUnlimited
-        : ui.planLineFix.replace("{n}", String(terms.dailyChat)),
-  );
+  // 하루 횟수는 쓸 곳이 보일 때만: 채팅(lib/aiChat.ts) 아니면 문장 고치기(lib/sentenceFixOpen.ts), 둘 다 숨김이면 줄 없음.
+  if (chatOpen) {
+    lines.push(terms.dailyChat === null ? ui.planLineChatUnlimited : ui.planLineChat.replace("{n}", String(terms.dailyChat)));
+  } else if (sentenceFixOpen()) {
+    lines.push(terms.dailyChat === null ? ui.planLineFixUnlimited : ui.planLineFix.replace("{n}", String(terms.dailyChat)));
+  }
   lines.push(
     terms.libraryOpen
       ? ui.planLineLibrary
@@ -297,12 +295,13 @@ export function BillingScreen({
   const busy = isPurchasing || isRestoring;
   const termsOf = (one: PlanTier): PlanSummary => plans[one] ?? termsFor(one);
   const current = termsOf(tier);
+  const countShown = chatOpen || sentenceFixOpen();
   const statusText = !isPremium
-    ? dailyLimit === 0
-      ? ui.billingFreeLabel
+    ? dailyLimit === 0 || !countShown
+      ? null
       : ui.planFree.replace("{used}", String(dailyUsed)).replace("{limit}", String(dailyLimit))
     : todayLeftSeconds !== null && current.dailyChat !== null
-      ? (chatOpen ? ui.planStatusDaily : ui.planStatusFix)
+      ? (chatOpen ? ui.planStatusDaily : countShown ? ui.planStatusFix : ui.planStatusCall)
           .replace("{plan}", planName(tier, ui))
           .replace("{left}", String(Math.ceil(todayLeftSeconds / 60)))
           .replace("{used}", String(dailyUsed))
@@ -419,9 +418,7 @@ export function BillingScreen({
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
               {planName(tier, ui)}
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-slate-200">
-              {statusText}
-            </p>
+            {statusText ? <p className="mt-1 text-sm leading-relaxed text-slate-200">{statusText}</p> : null}
           </div>
 
           <h2 className="mt-6 text-lg font-semibold text-white">
