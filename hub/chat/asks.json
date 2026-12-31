@@ -16865,59 +16865,51 @@
       "base": "cd7822f",
       "head": "cd7822f",
       "status": "open"
+    },
+    {
+      "id": "a261231-watch-1",
+      "at": "2026-12-31 17:31",
+      "kind": "fix",
+      "from": "watch",
+      "to": "1",
+      "severity": "major",
+      "what": "src/app/api/exam/opic/analyze/route.ts:93 — 무료(402) 막기를 isSimRequest로 풀어 줌: x-rc-user=simcheck-… 헤더 하나로 누구나 유료 오픽 답안 분석(answer·report)을 받음, 하루 전체 몫 180+15를 써 버리면 실제 채점 점검도 막힘 (점검 통과에 서버 비밀 헤더를 함께 요구하거나 opic-score를 유료 테스트 계정으로 부르고 이 분기를 지움)",
+      "files": [
+        "src/app/api/exam/opic/analyze/route.ts"
+      ],
+      "head": "b74467b2",
+      "status": "open"
+    },
+    {
+      "id": "a261231-watch-2",
+      "at": "2026-12-31 17:31",
+      "kind": "fix",
+      "from": "watch",
+      "to": "1",
+      "severity": "minor",
+      "what": "src/app/api/exam/opic/analyze/route.ts:91 — 유료인지만 보고 이번 달 몫(opic:answers)은 안 봄, 몫은 listen에서만 줄어 analyze를 바로 부르면 한 달 60·120·300개를 넘어 하루 상한까지 분석됨 (answer·report 앞에 남은 몫 확인 또는 listen이 준 서명 id 요구)",
+      "files": [
+        "src/app/api/exam/opic/analyze/route.ts"
+      ],
+      "head": "b74467b2",
+      "status": "open"
+    },
+    {
+      "id": "a261231-watch-3",
+      "at": "2026-12-31 17:31",
+      "kind": "fix",
+      "from": "watch",
+      "to": "1",
+      "severity": "minor",
+      "what": "src/components/scenes/ScenePlayer.tsx:216 — 자막 켜짐 값을 localStorage.getItem으로 try/catch 없이 읽어 저장소가 막힌 웹뷰에서 장면 보기가 깨짐 (scenes.ts read()처럼 감싸고 실패하면 false)",
+      "files": [
+        "src/components/scenes/ScenePlayer.tsx"
+      ],
+      "head": "b74467b2",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-11-23 20:44",
-      "from": "3",
-      "base": "46b90216624f759a890db6dc4a7cf1e0ccd1b998",
-      "head": "61e0479",
-      "what": "통화 남은 시간 줄어듦",
-      "tabs": [
-        "3"
-      ],
-      "asks": []
-    },
-    {
-      "at": "2026-11-24 13:12",
-      "from": "3",
-      "base": "be5b8d169e94f92f5b6d4c3baf4e65dc0b69fa31",
-      "head": "9472285",
-      "what": "Quizbank 측정 칸 지금 칸 이상",
-      "tabs": [
-        "2"
-      ],
-      "asks": [
-        "a261124-3-1"
-      ]
-    },
-    {
-      "at": "2026-11-24 13:15",
-      "from": "3",
-      "base": "403db6e3dd1b449358d20b98e1a47e1cac1e9850",
-      "head": "e9ac881",
-      "what": "새 문법 오래 안 낸 칸부터",
-      "tabs": [
-        "2"
-      ],
-      "asks": [
-        "a261124-3-2"
-      ]
-    },
-    {
-      "at": "2026-11-24 13:28",
-      "from": "3",
-      "base": "a1d342009db3bfba66875e4da182d7323df734f8",
-      "head": "2d370f5",
-      "what": "Quizbank 비율·단계·사다리·게이지",
-      "tabs": [
-        "2"
-      ],
-      "asks": [
-        "a261124-3-3"
-      ]
-    },
     {
       "at": "2026-11-24 22:30",
       "from": "1",
@@ -17499,12 +17491,76 @@
         "a261231-1-20",
         "a261231-1-21"
       ]
+    },
+    {
+      "at": "2026-11-23 20:51",
+      "from": "3",
+      "base": "2d8bd81cc97e0c2b3eb071fb7d3710a0bf557e19",
+      "head": "7056644",
+      "what": "Logbank 부족한 것 칩 이름",
+      "tabs": [
+        "2"
+      ],
+      "asks": [
+        "a261123-3-9"
+      ]
+    },
+    {
+      "at": "2026-11-23 21:00",
+      "from": "2",
+      "base": "16b5da0cf417c762a583df784948a38a3e8251bc",
+      "head": "16b5da0",
+      "what": "통화 내 말 기다리기(0.9~2초) — 채팅 ⋮ 말 빠르기 아래·통화 ⓘ 창에 같은 칸(TurnWaitPicker), 새 문구 turnWait",
+      "tabs": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a261123-2-2",
+        "a261123-2-3",
+        "a261123-2-4"
+      ]
+    },
+    {
+      "at": "2026-12-31 12:04",
+      "from": "1",
+      "base": "0deb187",
+      "head": "0deb187",
+      "what": "영어에 영상 회화 탭(scenes)이 세 번째로 생김 — 하단 탭 수와 이름이 그 화면에서 맞는지",
+      "tabs": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a261231-1-13",
+        "a261231-1-14",
+        "a261231-1-15"
+      ]
+    },
+    {
+      "at": "2026-11-23 19:20",
+      "from": "3",
+      "base": "7ee61e7766ac4b1a1d8dcc193c0b11ed87b3a0c4",
+      "head": "b2e3185",
+      "what": "퀴즈 답 뒤 근거(틀린 곳 이유·보기 설명)",
+      "tabs": [
+        "2",
+        "3"
+      ],
+      "asks": [
+        "a261123-3-8"
+      ]
     }
   ],
   "seq": {
     "261231-1": 27,
     "261231-2": 1,
     "261231-3": 3,
-    "261224-2": 1
+    "261224-2": 1,
+    "261231-watch": 3
   }
 }

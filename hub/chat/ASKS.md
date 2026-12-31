@@ -9,10 +9,16 @@
 
 없음
 
-## 탭이 확인할 것 (325)
+## 탭이 확인할 것 (328)
 
 ### 탭 1 메인
 
+- **a261231-watch-1** 🔧 고칠 것 (major) (2026-12-31 17:31, 변경 감시) src/app/api/exam/opic/analyze/route.ts:93 — 무료(402) 막기를 isSimRequest로 풀어 줌: x-rc-user=simcheck-… 헤더 하나로 누구나 유료 오픽 답안 분석(answer·report)을 받음, 하루 전체 몫 180+15를 써 버리면 실제 채점 점검도 막힘 (점검 통과에 서버 비밀 헤더를 함께 요구하거나 opic-score를 유료 테스트 계정으로 부르고 이 분기를 지움)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-1 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-watch-2** 🔧 고칠 것 (2026-12-31 17:31, 변경 감시) src/app/api/exam/opic/analyze/route.ts:91 — 유료인지만 보고 이번 달 몫(opic:answers)은 안 봄, 몫은 listen에서만 줄어 analyze를 바로 부르면 한 달 60·120·300개를 넘어 하루 상한까지 분석됨 (answer·report 앞에 남은 몫 확인 또는 listen이 준 서명 id 요구)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-2 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-watch-3** 🔧 고칠 것 (2026-12-31 17:31, 변경 감시) src/components/scenes/ScenePlayer.tsx:216 — 자막 켜짐 값을 localStorage.getItem으로 try/catch 없이 읽어 저장소가 막힌 웹뷰에서 장면 보기가 깨짐 (scenes.ts read()처럼 감싸고 실패하면 false)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-3 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261128-watch-11** 🔧 고칠 것 (2026-11-28 15:29, 변경 감시) hub/app/STRUCTURE.md:30 — 학습 시간 줄에서 비율 막대를 지웠는데 'PartSplit — 학습 시간 줄과 같이 씀'이 남음, 오늘의 학습 '이전 학습 n' 접기도 23줄에 없음 (문서는 지금만 — 두 줄 고치기)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261128-watch-11 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261128-watch-5** 🔧 고칠 것 (2026-11-28 11:25, 변경 감시) src/lib/server/stageCopy.ts:161 — writtenIn 작은따옴표 인용을 앞뒤가 글자가 아닐 때만 빼게 바뀌어 조사가 바로 붙는 ko·ja·zh·th 메모('…'를·'…'の)는 인용이 안 빠져 다시 쓰기 호출·메모 빠짐 (앞뒤 검사를 라틴 문자로만 좁히기)
