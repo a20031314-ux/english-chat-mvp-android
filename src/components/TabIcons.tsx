@@ -5,7 +5,7 @@ type TabIconProps = {
   className?: string;
 };
 
-type TabId = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random" | "exam" | "log";
+type TabId = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random" | "exam" | "log" | "scenes";
 
 const iconBox = "h-6 w-6";
 
@@ -27,6 +27,17 @@ export function ExamTabIcon({ active, className = "" }: TabIconProps) {
       {/* A test paper with checked lines. */}
       <rect x="5" y="3.5" width="14" height="17" rx="2.2" className={active ? "fill-platinum" : "fill-white/40"} />
       <path d="m8 9 1.2 1.2L11.4 8M8 15l1.2 1.2 2.2-2.2M13.5 9.3H16M13.5 15.3H16" className="stroke-canvas" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ScenesTabIcon({ active, className = "" }: TabIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
+      {/* A clapperboard: the open stick over the slate. */}
+      <path d="m3.6 8.2 15.2-4.1a1 1 0 0 1 1.2.7l.4 1.5L4.3 10.6l-.7-2.4Z" className={active ? "fill-white/70" : "fill-white/30"} />
+      <path d="M4 11.2h16.5v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7Z" className={active ? "fill-platinum" : "fill-white/40"} />
+      <path d="M10.6 13.4v4.6l3.8-2.3-3.8-2.3Z" className="fill-canvas" />
     </svg>
   );
 }
@@ -193,6 +204,11 @@ export const TAB_ICON_META: Record<
   },
   exam: {
     Icon: ExamTabIcon,
+    activeBg: "bg-white/10 tb-glow-platinum",
+    idleBg: "hover:bg-white/5",
+  },
+  scenes: {
+    Icon: ScenesTabIcon,
     activeBg: "bg-white/10 tb-glow-platinum",
     idleBg: "hover:bg-white/5",
   },

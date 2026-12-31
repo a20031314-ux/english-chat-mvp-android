@@ -14368,24 +14368,85 @@
       "base": "8e944c85",
       "head": "0e7a83c8",
       "status": "open"
+    },
+    {
+      "id": "a261231-1-13",
+      "at": "2026-12-31 12:04",
+      "kind": "apply",
+      "from": "1",
+      "to": "2",
+      "what": "영어에 영상 회화 탭(scenes)이 세 번째로 생김 — 하단 탭 수와 이름이 그 화면에서 맞는지",
+      "files": [
+        "src/components/studyMap/Dictionary.tsx",
+        "src/components/studyMap/StudyMapTab.tsx"
+      ],
+      "features": [
+        "사람",
+        "Room",
+        "영상 학습",
+        "영상 회화",
+        "시험",
+        "단어 사전",
+        "랜덤 연결"
+      ],
+      "base": "0deb187",
+      "head": "0deb187",
+      "status": "open"
+    },
+    {
+      "id": "a261231-1-14",
+      "at": "2026-12-31 12:04",
+      "kind": "apply",
+      "from": "1",
+      "to": "3",
+      "what": "영어에 영상 회화 탭(scenes)이 세 번째로 생김 — 하단 탭 수와 이름이 그 화면에서 맞는지",
+      "files": [
+        "src/components/contentDiscovery/ContentDiscoveryPanel.tsx",
+        "src/components/videoLearning/VideoLearningTab.tsx"
+      ],
+      "features": [
+        "사람",
+        "Room",
+        "영상 학습",
+        "영상 회화",
+        "시험",
+        "단어 사전",
+        "랜덤 연결"
+      ],
+      "base": "0deb187",
+      "head": "0deb187",
+      "status": "open"
+    },
+    {
+      "id": "a261231-1-15",
+      "at": "2026-12-31 12:04",
+      "kind": "apply",
+      "from": "1",
+      "to": "4",
+      "what": "영어에 영상 회화 탭(scenes)이 세 번째로 생김 — 하단 탭 수와 이름이 그 화면에서 맞는지",
+      "files": [
+        "src/components/SoloTalkTab.tsx",
+        "src/components/rooms/MessagesTab.tsx",
+        "src/components/rooms/PeopleTab.tsx",
+        "src/components/rooms/RandomScreen.tsx",
+        "src/components/rooms/RoomsScreen.tsx",
+        "src/app/invite/page.tsx"
+      ],
+      "features": [
+        "사람",
+        "Room",
+        "영상 학습",
+        "영상 회화",
+        "시험",
+        "단어 사전",
+        "랜덤 연결"
+      ],
+      "base": "0deb187",
+      "head": "0deb187",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-11-24 23:40",
-      "from": "1",
-      "base": "da2721ef",
-      "head": "91e72029",
-      "what": "소재 수업 퀴즈가 넣어 둔 칸(고르기 까닭·틀린 곳·다른 문장 빈칸)을 먼저 내고, 숙제 고치기에 코치 한마디가 '왜'로 — My 소재 수업·통화 숙제 퀴즈 화면 확인",
-      "tabs": [
-        "2",
-        "3"
-      ],
-      "asks": [
-        "a261124-1-7",
-        "a261124-1-8"
-      ]
-    },
     {
       "at": "2026-11-25 00:28",
       "from": "3",
@@ -15030,9 +15091,27 @@
         "a261231-1-11",
         "a261231-1-12"
       ]
+    },
+    {
+      "at": "2026-12-31 12:04",
+      "from": "1",
+      "base": "0deb187",
+      "head": "0deb187",
+      "what": "영어에 영상 회화 탭(scenes)이 세 번째로 생김 — 하단 탭 수와 이름이 그 화면에서 맞는지",
+      "tabs": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a261231-1-13",
+        "a261231-1-14",
+        "a261231-1-15"
+      ]
     }
   ],
   "seq": {
-    "261231-1": 12
+    "261231-1": 15
   }
 }
