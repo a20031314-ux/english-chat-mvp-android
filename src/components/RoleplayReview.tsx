@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton, INLINE_BUTTON } from "@/components/Controls";
 import { ChatFaceSlot } from "@/components/speech/CallKit";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ICON_BUTTON, LineIcon } from "@/components/Controls";
@@ -318,7 +319,7 @@ export function RoleplayLine({
                 event.stopPropagation();
                 onReview(line.stuck!);
               }}
-              className="rounded-full border border-white/20 px-2.5 py-1 text-[11px] text-neutral-300 hover:bg-white/10"
+              className={INLINE_BUTTON}
             >
               {ui.roleplayWhyStuck}
             </button>
@@ -365,13 +366,7 @@ export function RoleplayLine({
               onListen={onSayAgain!}
               onGrew={() => againRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" })}
             />
-            <button
-              type="button"
-              onClick={() => setSayingAgain(false)}
-              className="mt-2 text-[11px] text-neutral-500 underline-offset-4 hover:text-neutral-300 hover:underline"
-            >
-              {ui.billingClose}
-            </button>
+            <IconButton name="close" label={ui.billingClose} onClick={() => setSayingAgain(false)} />
           </div>
         ) : null}
       </div>

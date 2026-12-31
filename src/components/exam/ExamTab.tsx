@@ -65,11 +65,11 @@ export function ExamTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
         ) : (
           <>
             <h1 className="sr-only">{ui.examTitle}</h1>
-            <MenuCards>
+            <div className="grid grid-cols-3 gap-3">
               {EXAMS.filter((one) => isOpen(one.id)).map((one) => (
-                <MenuCard key={one.id} data-exam={one.id} size="huge" {...CARD[one.id]} label={name(one.id)} onClick={() => setExam(one.id)} />
+                <MenuCard key={one.id} data-exam={one.id} size="square" {...CARD[one.id]} label={name(one.id)} onClick={() => setExam(one.id)} />
               ))}
-            </MenuCards>
+            </div>
           </>
         )}
       </div>

@@ -27,13 +27,13 @@
 │          처음(서버에 단계 없음) → 첫 측정 studyMap/FirstCheck(글자 → 단계 문단 [어려워요 · 딱 맞아요 · 쉬워요] → 시작 단계, curriculum/firstCheck.ts·spotLoad loadParas — 다시 재지 않고 퀴즈로 고쳐 감. 기록 탭도 같음)
 │          본문 notes/NotebookSection HomeBody
 │          ├ 퀴즈 칸(오늘 n/10 useAnsweredToday, 시작 | 계속) → QuizLayer 전체 화면(✕·?) → Quizbank → InlineQuiz → QuizPlayer — 한 흐름(hub/app/QUIZ.md)
-│          │    10문제마다 끝 화면 QuizEnd(맞은 수 · 다시 볼 것 → 그 카드 · 다음 할 것 = 오늘의 학습 줄 · 닫기 | 계속)
+│          │    10문제마다 끝 화면 QuizEnd(맞은 수 · 다시 볼 것 → 그 카드 · 다음 할 것 = 오늘의 학습 줄 · 계속)
 │          │    다른 화면이 맡긴 열쇠(quizFocus.ts focusQuiz — 배운 것 부족한 칩·넘겨 보기 끝)면 홈으로 와서 바로 열림
 │          ├ 오늘의 학습 studyMap/TodayCards: 넘겨 보기(BankFlip, 낱말은 useHomeFlipWords 퀴즈 구간) · 숙제(→ openCall replay)
 │          │    · 글자부터(lettersFirst.ts)면 오늘의 글자 묶음 → 기록 탭 사전 글자 칸(lettersOpen.ts) · 튜터와 통화(→ 튜터 화면, 오늘 통화하면 빠짐)
 │          └ 이어 보기(영상 학습 탭이 남은 사람만 — 마지막 저장 영상 videoStudySessions → 영상 탭 openVideo)
 │
-├ 시험 exam(영어만) ─ exam/ExamTab — 위에서 시험 고르기(lib/exams.ts 목록·이름·열림, lastExam.v1) → 고른 시험의 ExamKit(lib/exam/kit.ts, ExamTab KITS에 등록 — 토익·토플은 lib/exam/items.ts 문제, 오픽은 opic/OpicExam)
+├ 시험 exam(영어만) ─ exam/ExamTab — 첫 화면은 시험마다 정사각형 카드 한 줄(lib/exams.ts 목록·이름·열림) → 고른 시험의 ExamKit(lib/exam/kit.ts, ExamTab KITS에 등록 — 토익·토플은 lib/exam/items.ts 문제, 오픽은 opic/OpicExam)
 │          ├ 지금 풀 문제 카드(kit.next) → Practice 전체 화면(exam/ItemPractice → InlineQuiz round 5 → 끝 화면 ✓·✗)
 │          ├ 유형별 학습 → exam/TypeMap 유형 구조도(kit.groups) → 그 유형만 Practice
 │          ├ 스크립트(kit.Study — 오픽만)
@@ -133,7 +133,7 @@
 - 화면: `AiConsentGate` · `AppHome` · `Controls` · `FullScreenLayer` · `GuideSheet` · `LanguagePick` · `LearningLanguageFlag` · `Providers` · `ShellUpdate` · `TabIcons` · `UpdateNotice` · `WhatsNewSheet`
 - API: `guide` · `whats-new`
 - 웹 페이지: `/`
-- 다른 영역이 씀: `AppHome` ← 사람 탭, 웹 전용 페이지 · `Controls` ← 여러 영역 6곳 · `FullScreenLayer` ← 여러 영역 12곳 · `TabIcons` ← 여러 영역 7곳
+- 다른 영역이 씀: `AppHome` ← 사람 탭, 웹 전용 페이지 · `Controls` ← 여러 영역 10곳 · `FullScreenLayer` ← 여러 영역 12곳 · `TabIcons` ← 여러 영역 7곳
 
 ### 회화 탭 — 튜터 목록·만들기·상황별 통화·통화 기록 (숨긴 커뮤니티: 1:1 메시지·단체방·팀) `talk`
 - 화면: `SentenceFix` · `SoloTalkTab` · `TutorDemo` · `rooms/MateAsk` · `rooms/MessagesTab` · `rooms/RoomDm` · `rooms/RoomGroups` · `rooms/TeamSpace` · `tutor/TutorList` · `tutor/TutorMaker` · `tutor/TutorPage` · `tutor/TutorPickers` · `tutor/TutorScenes`

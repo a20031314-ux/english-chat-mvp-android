@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ACT_BUTTON, BottomBar, CALL_BUTTON, GoRow, INLINE_BUTTON, LineIcon, ViewTabs } from "@/components/Controls";
+import { GoRow, INLINE_BUTTON, LineIcon, MarkKey, StateMark, ViewTabs, type Mark } from "@/components/Controls";
 import { Asked } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import { RightWithChanges, SaidWithMistakes } from "@/components/RoleplayReview";
@@ -58,6 +58,8 @@ function reachedName(ui: UICopy, reached: Reached): string {
   return { full: ui.opicFull, part: ui.opicPart, off: ui.opicOff, none: ui.opicNone }[reached];
 }
 
+const MARK: Record<Reached, Mark> = { full: "full", part: "half", off: "off", none: "empty" };
+
 const TONE: Record<Reached, string> = { full: "text-good", part: "text-warn", off: "text-bad", none: "text-bad" };
 
 /** 모의고사 결과에만 — 등급 하나를 가장 크게, 그다음 고칠 것. */
@@ -87,11 +89,7 @@ export function RangeCard({ ui, attempt }: { ui: UICopy; attempt: Attempt }) {
 export function WeakButton({ ui, attempt, onDrill }: { ui: UICopy; attempt: Attempt; onDrill: (kinds: DrillKind[]) => void }) {
   const weak = weakKinds(attempt);
   if (!attempt.report || !weak.length) return null;
-  return (
-    <BottomBar>
-      <button type="button" data-opic-weak onClick={() => onDrill(weak)} className={ACT_BUTTON}>{ui.opicDrillWeak}</button>
-    </BottomBar>
-  );
+  return <GoRow label={ui.opicDrillWeak} data-opic-weak onClick={() => onDrill(weak)} />;
 }
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -122,11 +120,16 @@ export function QuestionRows({ ui, attempt, onOpen }: { ui: UICopy; attempt: Att
   const report = attempt.report;
   const again = attempt.mock && report ? indexes.filter((index) => passed(attempt, index) || report.answers[index]?.reached !== "full") : [];
   const short = again.length > 0 && again.length < indexes.length && !all;
+  const rows = again.length && !all ? again : indexes;
+  // 재는 표시는 모의고사에만 — 연습 목록에는 표시가 없다.
+  const markOf = (index: number): Mark | null => (attempt.mock && report ? (passed(attempt, index) ? "empty" : MARK[report.answers[index]?.reached ?? "none"]) : null);
+  const used = (["full", "part", "off", "none"] as const).filter((one) => rows.some((index) => markOf(index) === MARK[one]));
   return (
     <section>
       {again.length && !all ? <h2 className="text-title font-bold text-ink">{ui.quizReviewTitle}</h2> : null}
-      {(short || (again.length && !all) ? again : indexes).map((index) => (
-        <GoRow key={attempt.answers[index]!.question.id} label={`${index + 1}. ${kindName(ui, attempt, index)}`} data-opic-row={index + 1} onClick={() => onOpen(index)} />
+      {used.length ? <div className="py-2"><MarkKey marks={used.map((one) => ({ mark: MARK[one], name: reachedName(ui, one) }))} /></div> : null}
+      {rows.map((index) => (
+        <GoRow key={attempt.answers[index]!.question.id} label={`${index + 1}. ${kindName(ui, attempt, index)}`} mark={markOf(index) ? <StateMark mark={markOf(index)!} name={statusName(ui, attempt, index, report!.answers[index]?.reached ?? "none")} /> : undefined} data-opic-row={index + 1} onClick={() => onOpen(index)} />
       ))}
       {short ? <GoRow label={ui.opicAllQuestions} data-opic-all onClick={() => setAll(true)} /> : null}
     </section>
@@ -273,10 +276,8 @@ export function QuestionDetail({ ui, attempt, index, comparing, locked, onRetry,
           </section>
         ) : null}
       </div>
+      {comparing === "busy" ? null : <GoRow label={ui.opicAgain} locked={locked} data-opic-again onClick={onAgain} />}
       {children}
-      <BottomBar>
-        <button type="button" data-opic-again disabled={comparing === "busy"} onClick={onAgain} className={locked ? ACT_BUTTON : CALL_BUTTON}>{locked ? ui.opicPlans : ui.opicAgain}</button>
-      </BottomBar>
     </>
   );
 }

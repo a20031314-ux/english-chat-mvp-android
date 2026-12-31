@@ -27,7 +27,7 @@
       "heading": "말로 대화하기",
       "body": [
         "튜터가 먼저 말하고, 내가 말을 멈추면 자동으로 내 차례가 끝나요.",
-        "팩에서는 위 띠에 몇 번째 질문인지 보이고, 끝나면 ‘{ui:packSeeRetro}’로 오늘 무엇이 늘었는지 봐요.",
+        "팩에서는 위 띠에 몇 번째 질문인지 보이고, 끝나면 ‘다시보기’로 오늘 무엇이 늘었는지 봐요.",
         "주제 없이 말하고 싶으면 ‘{ui:roleplayStart}’를 눌러요."
       ],
       "shot": "call-talk"
@@ -76,7 +76,7 @@
       "heading": "Talk out loud",
       "body": [
         "The tutor speaks first. When you stop speaking, your turn ends by itself.",
-        "In a pack, the band at the top shows which question you're on, and when it ends {ui:packSeeRetro} shows what grew today.",
+        "In a pack, the band at the top shows which question you're on, and when it ends Look back shows what grew today.",
         "To talk about anything, tap {ui:roleplayStart}."
       ],
       "shot": "call-talk"
@@ -126,7 +126,7 @@
       "shot": "call-talk",
       "body": [
         "El tutor habla primero. Cuando dejas de hablar, tu turno termina solo.",
-        "En el paquete, la franja de arriba muestra en qué pregunta vas, y al terminar {ui:packSeeRetro} muestra qué mejoró hoy.",
+        "En el paquete, la franja de arriba muestra en qué pregunta vas, y al terminar Repasar muestra qué mejoró hoy.",
         "Para hablar de lo que quieras, toca {ui:roleplayStart}."
       ]
     },
@@ -175,7 +175,7 @@
       "shot": "call-talk",
       "body": [
         "チューターが先に話します。話し終えると自動で自分の番が終わります。",
-        "パックでは上の帯に何問目かが出て、終わったら{ui:packSeeRetro}で今日伸びたところを見られます。",
+        "パックでは上の帯に何問目かが出て、終わったら振り返るで今日伸びたところを見られます。",
         "テーマなしで話したいときは{ui:roleplayStart}を押します。"
       ]
     },
@@ -224,7 +224,7 @@
       "shot": "call-talk",
       "body": [
         "导师先说话。你停下来，你这一轮就自动结束。",
-        "练习包里，上方的条显示正在第几题，结束后用 {ui:packSeeRetro} 看看今天哪里进步了。",
+        "练习包里，上方的条显示正在第几题，结束后用 回顾 看看今天哪里进步了。",
         "想随便聊，点 {ui:roleplayStart}。"
       ]
     },
@@ -273,7 +273,7 @@
       "shot": "call-talk",
       "body": [
         "Gia sư nói trước. Khi bạn ngừng nói, lượt của bạn tự kết thúc.",
-        "Trong gói, dải phía trên cho biết bạn đang ở câu hỏi thứ mấy, và khi xong {ui:packSeeRetro} cho thấy hôm nay bạn tiến bộ ở đâu.",
+        "Trong gói, dải phía trên cho biết bạn đang ở câu hỏi thứ mấy, và khi xong Nhìn lại cho thấy hôm nay bạn tiến bộ ở đâu.",
         "Muốn nói chuyện tự do, chạm {ui:roleplayStart}."
       ]
     },
@@ -322,7 +322,7 @@
       "shot": "call-talk",
       "body": [
         "Le tuteur parle en premier. Quand vous vous arrêtez de parler, votre tour se termine tout seul.",
-        "Dans le pack, le bandeau du haut indique la question en cours, et à la fin {ui:packSeeRetro} montre ce qui a progressé aujourd’hui.",
+        "Dans le pack, le bandeau du haut indique la question en cours, et à la fin Faire le bilan montre ce qui a progressé aujourd’hui.",
         "Pour parler librement, touchez {ui:roleplayStart}."
       ]
     },
@@ -371,7 +371,7 @@
       "shot": "call-talk",
       "body": [
         "Il tutor parla per primo. Quando smetti di parlare, il tuo turno finisce da solo.",
-        "Nel pacchetto, la fascia in alto mostra a che domanda sei, e alla fine {ui:packSeeRetro} mostra cosa è cresciuto oggi.",
+        "Nel pacchetto, la fascia in alto mostra a che domanda sei, e alla fine Ripensaci mostra cosa è cresciuto oggi.",
         "Per parlare liberamente, tocca {ui:roleplayStart}."
       ]
     },
@@ -420,7 +420,7 @@
       "shot": "call-talk",
       "body": [
         "O tutor fala primeiro. Quando você para de falar, sua vez termina sozinha.",
-        "No pacote, a faixa de cima mostra em que pergunta você está, e no fim {ui:packSeeRetro} mostra o que cresceu hoje.",
+        "No pacote, a faixa de cima mostra em que pergunta você está, e no fim Rever mostra o que cresceu hoje.",
         "Para falar sobre qualquer coisa, toque em {ui:roleplayStart}."
       ]
     },
@@ -469,7 +469,7 @@
       "shot": "call-talk",
       "body": [
         "Первым говорит репетитор. Когда вы замолкаете, ваш ход заканчивается сам.",
-        "В наборе полоса вверху показывает, на каком вы вопросе, а в конце {ui:packSeeRetro} показывает, что выросло сегодня.",
+        "В наборе полоса вверху показывает, на каком вы вопросе, а в конце Оглянуться показывает, что выросло сегодня.",
         "Чтобы поговорить о чём угодно, нажмите {ui:roleplayStart}."
       ]
     },
@@ -518,7 +518,7 @@
       "shot": "call-talk",
       "body": [
         "Tutor bicara lebih dulu. Saat kamu berhenti bicara, giliranmu selesai sendiri.",
-        "Di paket, pita di atas menunjukkan kamu di pertanyaan ke berapa, dan setelah selesai {ui:packSeeRetro} menunjukkan apa yang berkembang hari ini.",
+        "Di paket, pita di atas menunjukkan kamu di pertanyaan ke berapa, dan setelah selesai Tinjau menunjukkan apa yang berkembang hari ini.",
         "Untuk ngobrol bebas, ketuk {ui:roleplayStart}."
       ]
     },
@@ -567,7 +567,7 @@
       "shot": "call-talk",
       "body": [
         "يتحدث المعلّم أولًا. عندما تتوقف عن الكلام ينتهي دورك تلقائيًا.",
-        "في الباقة يُظهر الشريط في الأعلى رقم السؤال الذي وصلت إليه، وعند الانتهاء يُريك {ui:packSeeRetro} ما تحسّن اليوم.",
+        "في الباقة يُظهر الشريط في الأعلى رقم السؤال الذي وصلت إليه، وعند الانتهاء يُريك راجِع ما تحسّن اليوم.",
         "للحديث في أي موضوع، اضغط {ui:roleplayStart}."
       ]
     },
@@ -616,7 +616,7 @@
       "shot": "call-talk",
       "body": [
         "ติวเตอร์พูดก่อน เมื่อคุณหยุดพูด ตาของคุณจะจบเอง",
-        "ในแพ็ก แถบด้านบนบอกว่าอยู่คำถามที่เท่าไร และเมื่อจบ {ui:packSeeRetro} จะบอกว่าวันนี้อะไรดีขึ้น",
+        "ในแพ็ก แถบด้านบนบอกว่าอยู่คำถามที่เท่าไร และเมื่อจบ ทบทวน จะบอกว่าวันนี้อะไรดีขึ้น",
         "ถ้าอยากคุยเรื่องอะไรก็ได้ แตะ {ui:roleplayStart}"
       ]
     },
@@ -665,7 +665,7 @@
       "shot": "call-talk",
       "body": [
         "ट्यूटर पहले बोलता है। आप बोलना रोकते हैं तो आपकी बारी अपने-आप खत्म हो जाती है।",
-        "पैक में ऊपर की पट्टी बताती है कि आप कौन-से सवाल पर हैं, और खत्म होने पर {ui:packSeeRetro} दिखाता है कि आज क्या बढ़ा।",
+        "पैक में ऊपर की पट्टी बताती है कि आप कौन-से सवाल पर हैं, और खत्म होने पर पीछे देखें दिखाता है कि आज क्या बढ़ा।",
         "किसी भी बारे में बात करनी हो तो {ui:roleplayStart} दबाएँ।"
       ]
     },

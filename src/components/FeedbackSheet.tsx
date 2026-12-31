@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton, INLINE_BUTTON } from "@/components/Controls";
 import { useRef, useState } from "react";
 import { apiUrl } from "@/lib/apiBase";
 import { appVersion } from "@/lib/appVersion";
@@ -164,14 +165,7 @@ export function FeedbackSheet({
           >
             {/* Actions in the header: the keyboard cannot push them off. */}
             <div className="flex shrink-0 items-center gap-2 border-b border-white/10 px-3 py-2">
-              <button
-                type="button"
-                onClick={onClose}
-                disabled={status === "sending"}
-                className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-200 hover:bg-white/10 disabled:opacity-60"
-              >
-                {ui.feedbackCancel}
-              </button>
+              <IconButton name="close" label={ui.feedbackCancel} disabled={status === "sending"} onClick={onClose} />
               <h2 className="min-w-0 flex-1 truncate text-center text-sm font-semibold text-white">{ui.feedbackOpen}</h2>
               <button
                 type="button"
@@ -225,18 +219,12 @@ export function FeedbackSheet({
                     </label>
                   ) : null}
                   {photo ? (
-                    <button
-                      type="button"
-                      onClick={() => setPhoto("")}
-                      className="w-fit rounded-full border border-white/15 px-3 py-1 text-[11px] text-slate-300 hover:bg-white/10"
-                    >
-                      {ui.feedbackRemovePhoto}
-                    </button>
+                    <IconButton name="trash" label={ui.feedbackRemovePhoto} onClick={() => setPhoto("")} className="-ms-2.5" />
                   ) : (
                     <button
                       type="button"
                       onClick={() => fileRef.current?.click()}
-                      className="w-fit rounded-full border border-white/15 px-3 py-1 text-[11px] text-slate-300 hover:bg-white/10"
+                      className={`w-fit ${INLINE_BUTTON}`}
                     >
                       {ui.feedbackAddPhoto}
                     </button>
