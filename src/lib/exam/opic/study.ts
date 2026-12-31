@@ -3,7 +3,7 @@ import type { DrillKind } from "./drill.ts";
 
 /**
  * 스크립트 공부 — 등급별 모범답안과 그 줄마다 다는 바꿔 쓸 문장, 그것으로 만든 내 스크립트(순수 모듈).
- * 자료는 study.json(scripts/opic-study/build.ts가 만듦, 앱에 들어 있다). 서버를 쓰는 것은 문장 화면의 말하기 확인·분석과, 고친 문장·한국어 밖 앱의 번역뿐. 내 스크립트는 이 폰에만.
+ * 자료는 study.json(scripts/opic-study/build.ts가 만듦, 앱에 들어 있다). 서버를 쓰는 것은 문장 화면의 말하기 확인·분석과, 고친 문장·한국어 밖 앱의 번역뿐. 내 스크립트 저장은 scripts.ts.
  */
 
 /** 문장이 답에서 하는 일 — 답하는 순서대로. when은 바꿔 쓸 문장 앞에 붙는 상황. 시험 자료의 이름이라 문구 표가 아니라 여기에(kit.ts ExamText). */

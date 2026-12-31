@@ -10,7 +10,10 @@ import { forgetRandom } from "./randomStore.ts";
 import { forgetOps } from "./opsStore.ts";
 import { forgetContrib } from "./contribStore.ts";
 import { forgetIcons } from "./iconStore.ts";
+import { forgetExamRecords } from "./examRecordStore.ts";
 import { isIdentified } from "./identity.ts";
+import { revokeApple } from "./appleSignIn.ts";
+import { unlinkKakao } from "./kakaoLogin.ts";
 import {
   EMAIL_CODE_LENGTH,
   EMAIL_CODE_TTL_SECONDS,
@@ -25,6 +28,10 @@ import { factsOf, showOf, type ProfileFacts, type ProfileShow } from "../account
  *   account:v1:<id>            계정 한 줄 (아래 AccountRecord)
  *   account:v1:email:<email>   이메일 → 계정 id
  *   account:v1:google:<sub>    Google 사용자 → 계정 id
+ *   account:v1:kakao:<id>      카카오 사용자 → 계정 id
+ *   account:v1:apple:<sub>     Apple 사용자 → 계정 id
+ *   account:v1:appletoken:<id> 계정을 지울 때 Apple 연결을 끊는 토큰
+ *   account:v1:ticket:<표>     카카오·Apple 로그인 마무리 표, 5분(socialLogin.ts)
  *   account:v1:user:<아이디>   아이디 → 계정 id (SET NX로 먼저 잡은 사람이 가짐)
  *   account:v1:fail:<아이디>   비밀번호 틀린 횟수, 1시간
  *   account:v1:photo:<id>      프로필 사진 data URL (따로 두어 계정 읽기를 가볍게)
@@ -46,6 +53,9 @@ export type AccountRecord = {
   dataUserId: string;
   email: string | null;
   googleSub: string | null;
+  /** 예전 줄에는 없다. */
+  kakaoSub?: string | null;
+  appleSub?: string | null;
   /** 아이디·비밀번호 계정. 예전 줄에는 없을 수 있다(undefined = null). */
   username?: string | null;
   passwordHash?: string | null;
@@ -68,6 +78,14 @@ export type AccountRecord = {
 const accountKey = (id: string) => `account:v1:${id}`;
 const emailKey = (email: string) => `account:v1:email:${email}`;
 const googleKey = (sub: string) => `account:v1:google:${sub}`;
+const appleTokenKey = (id: string) => `account:v1:appletoken:${id}`;
+
+/** 밖의 로그인마다 계정 줄의 칸과 찾는 키. */
+const SOCIAL_LINKS = {
+  google: { field: "googleSub", key: googleKey },
+  kakao: { field: "kakaoSub", key: (sub: string) => `account:v1:kakao:${sub}` },
+  apple: { field: "appleSub", key: (sub: string) => `account:v1:apple:${sub}` },
+} as const;
 const photoKey = (id: string) => `account:v1:photo:${id}`;
 /** 읽음 표시를 끈 계정(있으면 끔) — 1:1·단체방이 3초마다 한 번에 읽도록 계정 줄과 따로 둔다. */
 const readReceiptsOffKey = (id: string) => `account:v1:rroff:${id}`;
@@ -106,6 +124,8 @@ export async function toPublic(record: AccountRecord): Promise<PublicAccount> {
     createdAt: record.createdAt,
     email: record.email,
     google: record.googleSub !== null,
+    kakao: Boolean(record.kakaoSub),
+    apple: Boolean(record.appleSub),
     username: record.username ?? null,
     profile: {
       nickname: record.profile.nickname,
@@ -120,14 +140,14 @@ export async function toPublic(record: AccountRecord): Promise<PublicAccount> {
 }
 
 export type LoginIdentity =
-  | { kind: "google"; sub: string; email: string | null; name: string | null }
+  | { kind: "google" | "kakao" | "apple"; sub: string; email: string | null; name: string | null }
   | { kind: "email"; email: string };
 
 /**
  * 로그인한 신원으로 계정을 찾거나 만든다.
  *
- * Google이 확인한 이메일이 이메일 로그인 계정과 같으면 같은 계정으로 잇는다
- * (반대도 같다) — 같은 사람이 버튼을 바꿔 눌러 계정이 둘로 갈리지 않게.
+ * Google·카카오·Apple이 확인한 이메일이 이미 있는 계정과 같으면 같은 계정으로 잇는다
+ * (이메일 로그인도 같다) — 같은 사람이 버튼을 바꿔 눌러 계정이 둘로 갈리지 않게.
  * `currentUserId`는 지금 이 기기의 사용자 id. 새 계정이면 그게 계정의 기록이 된다.
  */
 export async function findOrCreateAccount(
@@ -135,20 +155,16 @@ export async function findOrCreateAccount(
   currentUserId: string,
   now: Date = new Date(),
 ): Promise<{ account: AccountRecord; created: boolean }> {
-  let id: string | null = null;
-  if (identity.kind === "google") {
-    id = await kvGetJson<string>(googleKey(identity.sub));
-    if (!id && identity.email) id = await kvGetJson<string>(emailKey(identity.email));
-  } else {
-    id = await kvGetJson<string>(emailKey(identity.email));
-  }
+  const link = identity.kind === "email" ? null : { ...SOCIAL_LINKS[identity.kind], sub: identity.sub };
+  let id = link ? await kvGetJson<string>(link.key(link.sub)) : null;
+  if (!id && identity.email) id = await kvGetJson<string>(emailKey(identity.email));
 
   const existing = id ? await readAccount(id) : null;
   if (existing) {
     let changed = false;
-    if (identity.kind === "google" && existing.googleSub !== identity.sub) {
-      existing.googleSub = identity.sub;
-      await kvSetJson(googleKey(identity.sub), existing.id);
+    if (link && existing[link.field] !== link.sub) {
+      existing[link.field] = link.sub;
+      await kvSetJson(link.key(link.sub), existing.id);
       changed = true;
     }
     const email = identity.email;
@@ -169,9 +185,10 @@ export async function findOrCreateAccount(
     // 로그인 전 기록이 없던 기기(웹 등)는 계정 자신의 id로 새로 시작.
     dataUserId: isIdentified(currentUserId) ? currentUserId : `acct:${accountId}`,
     email,
-    googleSub: identity.kind === "google" ? identity.sub : null,
+    googleSub: null,
+    ...(link ? { [link.field]: link.sub } : {}),
     profile: {
-      nickname: identity.kind === "google" ? defaultNickname(identity.name) : "",
+      nickname: identity.kind === "email" ? "" : defaultNickname(identity.name),
       bio: "",
       hasPhoto: false,
       updatedAt: now.toISOString(),
@@ -179,8 +196,37 @@ export async function findOrCreateAccount(
   };
   await kvSetJson(accountKey(accountId), record);
   if (email) await kvSetJson(emailKey(email), accountId);
-  if (record.googleSub) await kvSetJson(googleKey(record.googleSub), accountId);
+  if (link) await kvSetJson(link.key(link.sub), accountId);
   return { account: record, created: true };
+}
+
+export async function saveAppleToken(accountId: string, token: string): Promise<void> {
+  await kvSetJson(appleTokenKey(accountId), token);
+}
+
+/** 계정을 지우기 전에 카카오·Apple 쪽 연결을 끊는다. 그쪽이 답하지 않아도 계정은 지운다. */
+export async function disconnectSocial(record: AccountRecord): Promise<void> {
+  const appleToken = record.appleSub ? await kvGetJson<string>(appleTokenKey(record.id)) : null;
+  await Promise.all([
+    record.kakaoSub ? unlinkKakao(record.kakaoSub) : null,
+    appleToken ? revokeApple(appleToken) : null,
+  ]).catch((error) => console.error("[account] social disconnect failed", error));
+}
+
+/**
+ * Apple 계정이 완전히 지워졌다는 알림. 들어올 다른 방법이 있으면 Apple 연결만 빼고,
+ * 없으면 아무도 다시 못 여는 계정이라 지운다. Apple 가림 주소(relay)도 같이 사라져 방법으로 안 친다.
+ */
+export async function appleAccountGone(sub: string): Promise<void> {
+  const linkKey = SOCIAL_LINKS.apple.key(sub);
+  const id = await kvGetJson<string>(linkKey);
+  const record = id ? await readAccount(id) : null;
+  if (!record || record.appleSub !== sub) return;
+  const otherWay =
+    record.googleSub || record.kakaoSub || record.username || (record.email && !record.email.endsWith("@privaterelay.appleid.com"));
+  if (!otherWay) return deleteAccount(record);
+  await kvSetJson(accountKey(record.id), { ...record, appleSub: null });
+  await kvDelete([linkKey, appleTokenKey(record.id)]);
 }
 
 function defaultNickname(name: string | null): string {
@@ -217,7 +263,7 @@ export async function saveProfile(
 export const PURGE_QUEUE_KEY = "account:v1:purge";
 
 /**
- * 계정을 지운다: 계정 줄, 이메일·Google 연결, 사진, 코드는 바로.
+ * 계정을 지운다: 계정 줄, 이메일·Google·카카오·Apple 연결, 사진, 코드는 바로.
  * 학습 기록(계정의 dataUserId로 키가 잡힌 모든 줄)은 키 공간을 훑어야 해서
  * 요청 안에서 지우지 않고(kv.ts kvScanKeys 주석) 목록에 넣는다 —
  * `scripts/account-purge.mjs`가 그 목록을 비우며 지운다.
@@ -225,7 +271,11 @@ export const PURGE_QUEUE_KEY = "account:v1:purge";
 export async function deleteAccount(record: AccountRecord): Promise<void> {
   const keys = [accountKey(record.id), photoKey(record.id), readReceiptsOffKey(record.id)];
   if (record.email) keys.push(emailKey(record.email), codeKey(record.email), sendKey(record.email));
-  if (record.googleSub) keys.push(googleKey(record.googleSub));
+  for (const { field, key } of Object.values(SOCIAL_LINKS)) {
+    const sub = record[field];
+    if (sub) keys.push(key(sub));
+  }
+  keys.push(appleTokenKey(record.id));
   if (record.username) keys.push(userKey(record.username), failKey(record.username));
   await kvDelete(keys);
   await forgetPresence(record.id);
@@ -244,6 +294,8 @@ export async function deleteAccount(record: AccountRecord): Promise<void> {
   await forgetContrib(record.id);
   // 만든 아이콘 묶음(파일까지)과 받아 둔 목록(lib/server/iconStore.ts).
   await forgetIcons(record.id);
+  // 시험 기록과 내 스크립트(lib/server/examRecordStore.ts).
+  await forgetExamRecords(record.id);
   await kvListPush(PURGE_QUEUE_KEY, [record.dataUserId], 400 * 24 * 60 * 60);
 }
 
