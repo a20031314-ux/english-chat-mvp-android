@@ -256,7 +256,7 @@ function FrameCard({ ui, ko, frame, onAdd }: { ui: UICopy; ko: boolean; frame: P
         <TTSButton text={text} lang={EXAM_SPEECH} voice={own ? undefined : EXAM_VOICE} ariaLabel={ui.listen} />
         {onAdd ? (
           <button type="button" data-study-add disabled={added === text} onClick={() => { onAdd(text); setAdded(text); }} className={INLINE_BUTTON}>
-            {added === text ? ui.opicAdded : ui.opicAddLine}
+            {added === text ? ui.opicAdded : ui.opicMakeMine}
           </button>
         ) : null}
       </div>
