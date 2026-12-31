@@ -10,10 +10,11 @@ import { TabTitle } from "@/components/TabIcons";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { TutorGender } from "@/lib/chatPartner";
 import type { Locale, UICopy } from "@/lib/copy";
+import { wordQuizOpen } from "@/lib/exams";
 import { sentenceFixOpen } from "@/lib/sentenceFixOpen";
 import { readCalls, readCallsOnServer, subscribeCalls } from "@/lib/roleplay/callStore";
 
-/** 지난 통화는 이만큼만, 나머지는 통화 기록 목록(CallList). */
+/** 지난 통화는 이만큼만, 나머지는 통화 기록 목록(CallList). 영어는 줄 하나 — 누르면 그 목록(사용자 2026-12-31). */
 const SHOWN_CALLS = 5;
 
 /**
@@ -54,11 +55,13 @@ export function SoloTalkTab({
                 {ui.callRecordsTitle}
                 <span aria-hidden className="text-title text-slate-500 rtl:rotate-180">›</span>
               </button>
-              <ol className="flex flex-col gap-2">
-                {calls.slice(0, SHOWN_CALLS).map((call) => (
-                  <CallRow key={call.id} call={call} ui={ui} locale={locale} onLeave={() => undefined} />
-                ))}
-              </ol>
+              {wordQuizOpen(targetLanguage) ? (
+                <ol className="flex flex-col gap-2">
+                  {calls.slice(0, SHOWN_CALLS).map((call) => (
+                    <CallRow key={call.id} call={call} ui={ui} locale={locale} onLeave={() => undefined} />
+                  ))}
+                </ol>
+              ) : null}
             </section>
           ) : null}
         </div>
