@@ -1,0 +1,20 @@
+# 사전 예문 문장 오류 (2026-12-31 매주 보태기에서, 고칠 방향 포함 — 사전 데이터는 고치지 않음)
+
+## fr
+w|se soucier#1	Tu ne devrais pas tant te se soucier de ce problème.	재귀대명사 중복 — "te soucier"로
+w|disparu#1	Le portefeuille est disparu sans trace.	"a disparu sans laisser de trace"로
+w|tant#1	Merci tant pour ton aide.	불어로 안 씀 — "Merci beaucoup pour ton aide."로
+w|éternité#0	On dirait une éternité qu'on ne s'est pas vus.	"Ça fait une éternité qu'on ne s'est pas vus."로(en 뜻에도 'éternité'가 그대로 남음)
+w|pouce#0	J'ai mal au pouce depuis hier.	en 뜻에 'pouce'가 안 옮겨짐 — "thumb"
+w|pouce#1	Montre-moi ton pouce si tu es d'accord.	en 뜻에 'pouce'가 안 옮겨짐 — "thumb"
+
+## pt
+w|voluntário#0	Vocês já fizerem algum trabalho voluntário?	fizerem(접속법 미래) → fizeram(완료 과거)
+
+## es
+w|pudrir#0	La fruta puede pudrir si hace calor.	재귀가 빠짐 → "pudrirse"
+w|quedarse#1	Puedes quedarse a cenar si quieres.	tú 주어인데 se → "quedarte"
+w|hundir#0	El barco empezó a hundir tras el golpe.	자동사 뜻은 재귀 → "hundirse"
+w|obsesionar#0	No dejes que el trabajo llegue a obsesionar tanto.	목적어 빠짐 → "obsesionarte"
+w|tan#0	Hace tan calor aquí.	명사 앞은 tanto → "Hace tanto calor aquí"(예문 낱말 tan과도 안 맞음, 예문 바꿀 것)
+w|suicidarse#0	Hablaron con calma para que no se quisiera suicidarse.	se가 두 번 → "no quisiera suicidarse", 민감 주제라 예문 교체 권장
