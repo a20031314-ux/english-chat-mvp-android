@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { BottomBar, CALL_BUTTON, DELETE_BUTTON, GoRow, ICON_BUTTON, LineIcon } from "@/components/Controls";
+import { BottomBar, CALL_BUTTON, GoRow, IconButton } from "@/components/Controls";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { TutorMaker, voiceLabels, type MakerStep } from "@/components/tutor/TutorMaker";
@@ -96,28 +96,18 @@ function Page({ ui, locale, language, tutor, canCall, onClose }: { ui: UICopy; l
                 <dt className="text-note text-slate-400">{name}</dt>
                 <dd className="mt-0.5 text-chat text-ink"><bdi>{value}</bdi></dd>
               </div>
-              <button type="button" data-tutor-edit={step} aria-label={`${name} ${t.edit}`} onClick={() => setEdit(step)} className={ICON_BUTTON}>
-                <LineIcon name="edit" />
-              </button>
+              <IconButton name="edit" data-tutor-edit={step} label={`${name} ${t.edit}`} onClick={() => setEdit(step)} />
             </div>
           ))}
         </dl>
         <TutorPace ui={ui} locale={locale} tutor={tutor} onTutor={saveTutor} className="mt-4" />
         <TutorSettings ui={ui} locale={locale} targetLanguage={language} speed={false} />
-        {base && !tutor.at ? null : (
-          <button
-            type="button"
-            data-tutor-remove
-            aria-label={base ? t.reset : t.remove}
-            onClick={() => {
-              if (!base && !sure) return setSure(true);
-              if (!base) onClose();
-              removeTutor(tutor.id);
-            }}
-            className={DELETE_BUTTON}
-          >
-            {base ? t.reset : sure ? t.remove : <LineIcon name="trash" />}
+        {base && !tutor.at ? null : base || sure ? (
+          <button type="button" data-tutor-remove onClick={() => { if (!base) onClose(); removeTutor(tutor.id); }} className="mt-8 inline-flex min-h-11 items-center text-chat font-semibold text-bad">
+            {base ? t.reset : t.remove}
           </button>
+        ) : (
+          <IconButton name="trash" data-tutor-remove label={t.remove} onClick={() => setSure(true)} className="-ms-2.5 mt-8" />
         )}
         {canCall ? (
           <BottomBar>

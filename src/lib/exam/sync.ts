@@ -50,7 +50,10 @@ async function apply(all: readonly RecordRow[]): Promise<void> {
   writeMarks(marks);
   const values = (prefix: string) => alive.filter((row) => row.key.startsWith(prefix)).map((row) => row.value);
   const ids = (prefix: string) => gone.filter((key) => key.startsWith(prefix)).map((key) => key.slice(prefix.length));
-  for (const exam of EXAMS) mergeSolved(exam, values(`q:${exam}:`));
+  for (const exam of EXAMS) {
+    const prefix = `q:${exam}:`;
+    mergeSolved(exam, values(prefix), new Map(give.filter((row) => row.at < 0 && row.key.startsWith(prefix)).map((row) => [row.key.slice(prefix.length), -row.at])));
+  }
   mergeScripts(values("s:"), ids("s:"));
   await mergeAttempts(values("a:"), ids("a:"));
   mergePlace(alive.filter((row) => row.key.startsWith("v:")).map((row) => [row.key, row.value]));

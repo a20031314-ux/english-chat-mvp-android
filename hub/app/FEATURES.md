@@ -28,7 +28,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 튜터 목록 | 회화 탭 맨 위 — Emma, 내가 만든 튜터, 끝에 + 카드(튜터 만들기). 줄을 누르면 튜터 화면, 초록 전화 버튼은 바로 통화. 채팅 버튼은 채팅이 열린 사람에게만, 숙제 줄·점은 시험이 없는 언어만 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/tutor/TutorList.tsx` · `lib/tutors/myTutors.ts` · `lib/tutors/useTutors.ts` | 언어마다 튜터 둘·팔로우 |
+| 튜터 목록 | 회화 탭 맨 위 — Emma, 내가 만든 튜터, 끝에 + 카드(튜터 만들기). 모두 같은 크기의 카드, 누르면 그 튜터의 화면 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/tutor/TutorList.tsx` · `lib/tutors/myTutors.ts` · `lib/tutors/useTutors.ts` | 언어마다 튜터 둘·팔로우 |
 | 튜터 화면 | 튜터 하나의 설정 — 이름·관계·직업·성격·말투·목소리·상황 등을 항목마다 하나씩 바꿈, 통화 · 상황별 통화 · 숙제 · 지난 통화 메모 · 말 빠르기·내 말 기다리기. Emma도 바꿀 수 있고 처음 상태로 되돌림, 만든 튜터는 삭제 | 2 My · 3 AI · 4 사람 | `components/tutor/TutorPage.tsx` · `components/tutor/TutorPickers.tsx` · `lib/roleplay/tutorDesk.ts` | 튜터 프로필 · 튜터 목소리 고르기(언어마다 여자·남자) |
 | 튜터 만들기 | 한 화면에 하나씩 골라 통화 상대를 만듦(직업은 묶음에서 고르거나 직접 입력, 목소리 13가지, 성격·말투, 랜덤) — 직접 쓴 글만 서버가 한 번 확인. 이 폰에 저장, 로그인하면 계정에도 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/tutor/TutorMaker.tsx` · `lib/tutors/copy.ts` · `lib/tutors/scenes.ts` · `lib/server/castCheck.ts` |  |
 | 상황별 통화 | 그 튜터에게 어울리는 상황 목록 → 그 상황으로 통화. 고르지 않으면 설정 안에서 자유 대화 | 2 My · 3 AI · 4 사람 | `components/tutor/TutorScenes.tsx` · `lib/tutors/client.ts` · `lib/tutors/ready.ts` |  |
@@ -51,7 +51,7 @@
 | 통화 `homeTabCall` | 📞 하나 — 튜터 목록·튜터 화면에서 시작(만든 튜터는 그 설정과 상황 속 인물로), 튜터는 대화만(요즘 퀴즈로 배운 말이 나오는 화제·가끔 내 쪽 것을 설명해 달라고), 고친 말은 코치(같은 언어 짝 튜터) 띠가 내 얼굴 아래 소리 없이 — 따라 말하면 앱이 낱말 대조로 ✓, 내 말 기다리기(멈춘 뒤 0.9~2초, 튜터 화면·통화 ⓘ·일시정지 화면에서 고름, 기본 1.8초), 일시정지(마이크·튜터 소리·통화 시간이 멈춤, 멈춘 화면에서 말 빠르기·성격·말투를 바꾸고 계속, 앱을 나가면 저절로) | 1 메인 · 2 My · 3 AI | `components/CallHost.tsx` · `components/RoleplayScreen.tsx` · `lib/roleplay/pauseClock.ts` · `lib/roleplay/transcriptMarks.ts` · `lib/roleplay/recentLearned.ts` | 통화 문 넷(자유대화·🎓 수업·🎲 게임 스무고개·🧑‍🏫 가르치기) · 수업 튜터가 말로 짚고 다시 말해 보기 · 수업 계획(틀 셋·칠판 카드·⏭ 다음 문장·숙제 리뷰) |
 | 통화 끝 화면 | 요약 한 줄 · 튜터 메모 · 이렇게도 말할 수 있었어요 · 전체 대본 · 통화 정리 · 이번 통화의 고쳐 씀 · 대본의 튜터 줄마다 신고 | 1 메인 · 2 My · 3 AI | `components/roleplay/CallParts.tsx` · `components/roleplay/CallRecap.tsx` |  |
 | 이렇게도 말할 수 있었어요 `replayTitle` | 끝난 대본으로 대화 시뮬레이션 하나(통화 흐름 그대로 → 짧게 끝낸 곳에서 한 걸음 더) — 바뀐 조각만 빈칸 → 말하기 → 한 줄 전체 | 3 AI | `components/roleplay/CallReplay.tsx` | 장면 둘(같은 흐름 · 한 걸음 더/다른 갈래) |
-| 숙제 `homeworkTag` | 코치가 하나라도 고친 통화 끝 — [퀴즈 \| 대화](퀴즈는 고친 말·장면 조각), 숙제 줄은 튜터 화면 · 시험이 없는 언어는 회화의 튜터 목록·홈 오늘의 학습에도 | 2 My · 3 AI · 4 사람 | `lib/roleplay/homeworkQuiz.ts` |  |
+| 숙제 `homeworkTag` | 코치가 하나라도 고친 통화 끝 — [퀴즈 \| 대화](퀴즈는 고친 말·장면 조각), 숙제 줄은 튜터 화면 · 시험이 없는 언어는 홈 오늘의 학습에도 | 2 My · 3 AI · 4 사람 | `lib/roleplay/homeworkQuiz.ts` |  |
 | 통화 기록 `callRecordsTitle` | 회화 탭 통화 기록 줄 → 전체(시험이 없는 언어는 지난 통화 다섯도) — 한 목록, 계속·돌아보기(이 폰) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/CallList.tsx` · `lib/roleplay/callStore.ts` |  |
 
 ### 사람 탭 — 프로필 목록·게시판·사진
@@ -85,7 +85,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 대화 장면 403개로. 지금 볼 장면 그림 하나 → 분야(일상·사람 사귀기·비즈니스·여행·면접) 고르기 → 작은 묶음 22개의 그림 줄(제목 = 핵심 표현 영어 그대로, 다 본 편은 ✓) → 장면마다 [장면 보기 → 표현 → 역할 맡기](자막은 켤 때만, 역할은 내 차례에 영상이 멈추고 배운 표현이 빈칸) · 막힌 말이 있으면 다시 볼 표현. 점수·개수 없음, 이 폰에만 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` |  |
+| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 대화 장면 403개로. 지금 볼 장면 그림 하나 → 분야(일상·사람 사귀기·비즈니스·여행·면접) 고르기 → 작은 묶음 22개의 그림 줄(제목 = 핵심 표현 영어 그대로, 다 본 편은 ✓) → 장면마다 [장면 보기 → 표현 → 역할 맡기](자막은 켤 때만, 역할은 내 차례에 영상이 멈추고 배운 표현이 빈칸) · 막힌 말이 있으면 표현 복습. 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` |  |
 
 ### 시험 탭 — 시험 목록과 시험 화면
 

@@ -1,7 +1,7 @@
 import type { QuizQuestion } from "../curriculum/quiz.ts";
 import { hash, rng, shuffled } from "../curriculum/quiz.ts";
 import type { ExamGroup, ExamText } from "./kit.ts";
-import { tellExamRecords } from "./marks.ts";
+import { markRecords, tellExamRecords } from "./marks.ts";
 import raw from "./items.json" with { type: "json" };
 
 /**
@@ -88,10 +88,18 @@ export function noteSolved(exam: ItemExam, id: string, right: boolean, at = Date
   tellExamRecords("local");
 }
 
-/** 계정에서 받은 것을 합친다 — 문제마다 나중에 푼 것이 남는다. */
-export function mergeSolved(exam: ItemExam, values: readonly unknown[]): void {
+/** 기록에서 지운다 — 다시 풀면 새로 남는다. */
+export function dropSolved(exam: ItemExam, id: string): void {
+  writeSolved(exam, readSolved(exam).filter((one) => one.id !== id));
+  markRecords([], [`q:${exam}:${id}`]);
+}
+
+/** 계정에서 받은 것을 합친다 — 문제마다 나중에 푼 것이 남는다. gone은 다른 기기에서 지운 문제와 그때. */
+export function mergeSolved(exam: ItemExam, values: readonly unknown[], gone: ReadonlyMap<string, number> = new Map()): void {
   const theirs = values.filter(isSolved).map(({ id, right, at }) => ({ id, right, at }));
-  if (theirs.length) writeSolved(exam, [...theirs, ...readSolved(exam)].sort((a, b) => b.at - a.at));
+  if (!theirs.length && !gone.size) return;
+  const mine = readSolved(exam).filter((one) => one.at > (gone.get(one.id) ?? 0));
+  writeSolved(exam, [...theirs, ...mine].sort((a, b) => b.at - a.at));
 }
 
 export function clearSolved(exam: ItemExam): void {

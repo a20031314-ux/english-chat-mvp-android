@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BottomBar, CALL_BUTTON, ChoiceRow, GoRow, ICON_BUTTON, LineIcon } from "@/components/Controls";
+import { BottomBar, CALL_BUTTON, ChoiceRow, GoRow, ICON_BUTTON, IconButton, LineIcon } from "@/components/Controls";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { usePremium } from "@/contexts/PremiumContext";
@@ -66,7 +66,7 @@ export function TutorScenes({ locale, tutor, onClose, onCall }: { locale: string
         {typeof list === "string" ? (
           <div className="flex items-center gap-3">
             <p role="alert" className="min-w-0 flex-1 text-chat text-bad">{t[list]}</p>
-            {list === "offline" ? <button type="button" aria-label={t.scenes} onClick={() => { setList(null); setTries(tries + 1); }} className={ICON_BUTTON}><LineIcon name="again" /></button> : null}
+            {list === "offline" ? <IconButton name="again" label={t.scenes} onClick={() => { setList(null); setTries(tries + 1); }} /> : null}
           </div>
         ) : null}
         {Array.isArray(list) ? <div data-tutor-scenes={list.length}>{list.map((one) => <GoRow key={one.id} data-tutor-scene={one.id} label={one.title} onClick={() => setPicked(one)} />)}</div> : null}

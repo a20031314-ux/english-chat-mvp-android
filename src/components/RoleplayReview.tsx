@@ -1,9 +1,8 @@
 "use client";
 
-import { IconButton, INLINE_BUTTON } from "@/components/Controls";
 import { ChatFaceSlot } from "@/components/speech/CallKit";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ICON_BUTTON, LineIcon } from "@/components/Controls";
+import { IconButton, INLINE_BUTTON } from "@/components/Controls";
 import { BodyLayer } from "@/components/FullScreenLayer";
 import { ReportContentDialog } from "@/components/ReportContentDialog";
 import { TTSButton } from "@/components/TTSButton";
@@ -484,9 +483,7 @@ function LineReport({ ui, text, locale, language }: { ui: UICopy; text: string; 
   const [sent, setSent] = useState<boolean | null>(null);
   return (
     <>
-      <button type="button" data-line-report aria-label={ui.reportContent} title={ui.reportContent} onClick={() => setOpen(true)} className={`-my-1.5 ${ICON_BUTTON}`}>
-        <LineIcon name="flag" />
-      </button>
+      <IconButton name="flag" data-line-report label={ui.reportContent} onClick={() => setOpen(true)} className="-my-1.5" />
       {sent === null ? null : <span role="status" className="text-note text-slate-300">{sent ? ui.reportThanks : ui.reportFailed}</span>}
       {open ? (
         <BodyLayer>

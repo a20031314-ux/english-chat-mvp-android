@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { AccountCard } from "@/components/account/AccountCard";
-import { DELETE_BUTTON, GoRow, MenuCard, MenuCards, type LineIconName } from "@/components/Controls";
+import { GoRow, IconButton, MenuCard, MenuCards, type LineIconName } from "@/components/Controls";
 import { KITS } from "@/components/exam/ExamTab";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { attemptName } from "@/components/exam/opic/OpicExam";
@@ -141,9 +141,7 @@ function SavedWords({ ui, language, onClose }: { ui: UICopy; language: string; o
           {picked.reading ? <p dir="auto" className="text-note text-slate-400">{picked.reading}</p> : null}
           <VocabSenseList senses={vocabSensesOf(picked)} otherLabel={ui.vocabOtherSenses} listenLabel={ui.listen} />
           {picked.example && picked.example !== vocabSensesOf(picked)[0]?.example ? <p lang={language} dir="auto" className="text-chat text-slate-200">{picked.example}</p> : null}
-          <button type="button" data-my-word-delete onClick={() => remove(picked)} className={DELETE_BUTTON}>
-            {ui.delete}
-          </button>
+          <IconButton name="trash" data-my-word-delete label={ui.delete} onClick={() => remove(picked)} className="mt-8 self-end" />
         </Plain>
       ) : (
         <Plain title={ui.vocabSavedTitle} back={ui.guideClose} onBack={onClose}>
