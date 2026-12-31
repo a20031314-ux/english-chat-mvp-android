@@ -334,17 +334,17 @@ function Expressions({ scene, ui, locale, play, onOther, onEnd }: { scene: Scene
     <div className="flex flex-1 flex-col gap-6">
       <div className="flex flex-wrap items-center gap-x-6">
         <button type="button" onClick={hear} className="min-h-11 text-body text-slate-200">
-          🔊 {ui.listen}
+          {ui.listen}
         </button>
         {expression.o ? (
           <button type="button" onClick={() => onOther(expression.o!)} className="min-h-11 text-body text-slate-200">
-            ▶ {ui.sceneOther}
+            {ui.sceneOther}
           </button>
         ) : null}
       </div>
       <SayBox key={at} pieces={piecesOf(scene, expression.l)} only={at} expressions={scene.x} line={row.t} hide={false} ui={ui} locale={locale}>
         <button type="button" onClick={() => (at + 1 < scene.x.length ? setAt(at + 1) : onEnd())} className="min-h-12 px-3 text-body font-semibold text-ink">
-          {ui.scriptNext} <span aria-hidden className="inline-block rtl:rotate-180">›</span>
+          {ui.scriptNext}
         </button>
       </SayBox>
     </div>
@@ -417,7 +417,7 @@ function Role({ data, at, line, roles, ui, locale, play, last, onEnd }: { data: 
           <img src={stillOf(data.id, at + 1)} alt="" className="aspect-[64/27] w-full rounded-xl object-cover" />
         )}
         <span className="text-title font-semibold text-ink">
-          {last ? ui.sceneNextStory : ui.sceneNext} <span aria-hidden className="inline-block rtl:rotate-180">›</span>
+          {last ? ui.sceneNextStory : ui.sceneNext}
         </span>
       </button>
     );
@@ -529,7 +529,7 @@ export function AgainPlayer({ rows, ui, locale, onClose }: { rows: Again[]; ui: 
               }}
             >
               <button type="button" onClick={step} className="min-h-12 px-3 text-body font-semibold text-ink">
-                {ui.scriptNext} <span aria-hidden className="inline-block rtl:rotate-180">›</span>
+                {ui.scriptNext}
               </button>
             </SayBox>
           </div>

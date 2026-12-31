@@ -77,7 +77,6 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
 
           {again.length ? (
             <button type="button" data-scene-again onClick={() => setReview(again)} className="flex min-h-14 items-center gap-4 px-4 text-start">
-              <span aria-hidden className="text-heading text-warn">↺</span>
               <span className="flex-1 text-title font-semibold text-ink">{ui.sceneAgain}</span>
               <span aria-hidden className="text-title text-slate-500 rtl:rotate-180">›</span>
             </button>
