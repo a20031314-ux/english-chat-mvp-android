@@ -1,7 +1,7 @@
-# iOS 제출 묶음 (2026-12-29)
+# iOS 제출 묶음 (2026-12-31)
 
 > 지금 무엇을 어떤 순서로 하면 App Store에 나가는지, 그리고 App Store Connect에 붙여 넣을 글. 지난 경위는 `drafts/ios-launch.md`.
-> 범위: 개편된 화면(영어는 시험 · 회화 · 영상 학습, 나머지 13개 언어는 홈 · 회화 · 영상 · 기록)과 상단 공지·제보 게시판. 사람 기능·AI 채팅 화면·광고·Google 로그인·영상 링크 넣기 없음, 준비 중인 시험 유형과 모의고사 줄은 안 보임. 앱 ID 6824542951.
+> 범위: 배우는 언어는 영어만(앱 언어는 14개), 하단 탭은 시험 · 회화 · 영상 학습, 상단 공지·제보 게시판. 다른 학습 언어·문장 고치기·사람 기능·AI 채팅 화면·광고·Google 로그인·영상 링크 넣기 없음, 준비 중인 시험 유형과 모의고사 줄은 안 보임. 앱 ID 6824542951.
 > **아직 안 정해진 것: 앱 이름, 요금 구성.** 아래에서 `〔이름〕`과 "상품" 줄만 바뀐다.
 
 ## 순서
@@ -22,11 +22,11 @@
 
 ## 기기에서 볼 것 (3번)
 
-1. 첫 실행: 검은 화면 없이 뜨나, AI 동의 창, 노치와 홈 표시줄 여백.
+1. 첫 실행: 검은 화면 없이 뜨나, AI 동의 창, 바로 영어 튜터 고르기(언어를 묻지 않음), 노치와 홈 표시줄 여백.
 2. 통화: 마이크 허용 **직후 바로** 듣고 말하나. 앱을 껐다 켠 뒤도 한 번. 틀리게 말하면 코치 카드가 뜨나.
 3. 오픽 문제 카드(기기 점검 없이 바로 문항): 재생을 눌러 질문 음성 → **질문이 끝난 뒤 뜨는 마이크 허용 창** → 허용하면 녹음이 시작되나 → 분석 결과 → 내 녹음 듣기 → 다시 말하기. 마이크를 처음 묻는 상태(새로 설치)에서 한 번. 아이폰에서 아직 한 번도 안 해 봄.
 4. 오픽 모의고사 40분: 화면이 안 꺼지는지, 다른 앱에 갔다 와도 이어지는지.
-5. 토익·토플 문제 다섯 개 한 판, 회화 탭 문장 고치기, 영상 재생과 소리, 일본어로 바꿔 홈 퀴즈.
+5. 토익·토플 문제 다섯 개 한 판, 영상 재생과 소리.
 6. 상단 💬 게시판: 제보하기(사진 고르기·찍기), 게시판에 올리기, 신고, 차단, 내 글 삭제.
 7. 결제(샌드박스): 상품 이름·가격, 구독, 포인트, 복원.
 
@@ -47,7 +47,7 @@
 
 부제(30자):
 ```
-AI 통화로 배우는 외국어 회화
+AI 통화로 배우는 영어 회화
 ```
 
 프로모션 텍스트(170자):
@@ -57,7 +57,7 @@ AI 튜터와 통화하고, 틀린 문장은 바로 고쳐 보세요. 오픽 말�
 
 키워드(100자, 쉼표로):
 ```
-영어회화,영어공부,말하기시험,전화영어,영어단어,일본어,중국어,스페인어,문장교정,영작,발화,퀴즈,모의고사
+영어회화,영어공부,말하기시험,전화영어,영어말하기,영어듣기,스피킹,문장교정,발화,모의고사,영어영상,AI튜터
 ```
 
 설명:
@@ -70,19 +70,10 @@ AI 튜터와 통화하고, 틀린 문장은 바로 고쳐 보세요. 오픽 말�
 ■ 영어 시험 연습
 오픽은 한 문제씩 말하고 바로 고칠 문장을 봅니다. 원하는 유형만 고르거나 40분 모의고사로 예상 등급 범위를 볼 수도 있습니다. 토익은 단문 빈칸(Part 5), 토플은 문장 만들기를 풀고 까닭을 확인합니다. 문제는 모두 직접 만든 것입니다.
 
-■ 문장 고치기
-배우는 언어로 쓰면 틀린 곳과 까닭을, 한국어로 쓰면 그 언어로 어떻게 말하는지 알려 줍니다.
-
-■ 퀴즈와 단어 사전 (영어 외 언어)
-막혔던 말과 틀린 것이 다시 나옵니다. 단어 뜻, 문법, 표현을 문장 속에서 풉니다.
-
 ■ 영상으로 배우기
-매달 고른 영상을 배우는 언어 자막으로 보고, 문장마다 다시 듣고 분석합니다.
+매달 고른 영상을 영어 자막으로 보고, 문장마다 다시 듣고 분석합니다.
 
-■ 기록 (영어 외 언어)
-퀴즈로 배운 것과 대화에서 실제로 쓴 것을 나눠 보여 줍니다.
-
-14개 언어를 배울 수 있습니다. 시험 연습은 영어를 배울 때 열립니다.
+앱 화면과 설명은 한국어를 포함한 14개 언어로 볼 수 있습니다.
 
 구독은 확인 시 Apple 계정으로 결제되며, 기간이 끝나기 24시간 전까지 해지하지 않으면 자동으로 갱신됩니다. 해지는 App Store 계정 설정에서 할 수 있습니다.
 
@@ -94,7 +85,7 @@ AI 튜터와 통화하고, 틀린 문장은 바로 고쳐 보세요. 오픽 말�
 
 ### 영어(미국)
 
-부제: `Speak with an AI tutor`
+부제: `Speak English with an AI tutor`
 
 프로모션 텍스트:
 ```
@@ -103,12 +94,12 @@ Call an AI tutor and fix your sentences as you go. Practice OPIc-style speaking:
 
 키워드:
 ```
-english,speaking,conversation,language,learn,korean,japanese,spanish,vocabulary,grammar,quiz,tutor
+conversation,learn,practice,esl,speaking,fluency,listening,grammar,mock,test,exam,phone,call,video
 ```
 
 설명:
 ```
-If you can read a language but freeze when you speak it, speak first and fix it after.
+If you can read English but freeze when you speak it, speak first and fix it after.
 
 CALL AN AI TUTOR
 The tutor starts the conversation. When a sentence is wrong, the corrected version appears quietly on screen without stopping the call. Say it again and the app checks it.
@@ -116,19 +107,10 @@ The tutor starts the conversation. When a sentence is wrong, the corrected versi
 ENGLISH TEST PRACTICE
 OPIc: answer one question at a time and see the sentences to fix, choose only the question types you want, or take a 40-minute mock test for an estimated level range. TOEIC: incomplete sentences (Part 5). TOEFL: build a sentence. All questions are our own.
 
-FIX A SENTENCE
-Write in the language you are learning to see what to fix and why, or write in your own language to see how to say it.
-
-QUIZZES AND DICTIONARY (languages other than English)
-What you missed or got stuck on comes back. Words, grammar and expressions are practiced inside sentences.
-
 LEARN WITH VIDEOS
-A monthly selection with subtitles in the language you are learning. Replay and analyze any sentence.
+A monthly selection with English subtitles. Replay and analyze any sentence.
 
-RECORDS (languages other than English)
-See what you learned in quizzes and what you actually used in conversation.
-
-14 learning languages. Test practice opens when you are learning English.
+The app itself is available in 14 languages.
 
 Payment is charged to your Apple Account at confirmation. Subscriptions renew automatically unless canceled at least 24 hours before the end of the period. Cancel in your App Store account settings.
 
@@ -138,7 +120,7 @@ Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://www.languagebank.net/privacy
 ```
 
-상표: 오픽·토익·토플(OPIc·TOEIC·TOEFL)은 부제·키워드·앱 이름·프로모션 제목에 넣지 않고 설명에서 사실로만 쓴다(심사 지침 2.3.7). 토익·토플을 적은 글에는 ETS 안내 문장을 함께 둔다. 앱 안에서는 시작 화면(배울 언어 고르기)에 한 번.
+상표: 오픽·토익·토플(OPIc·TOEIC·TOEFL)은 부제·키워드·앱 이름·프로모션 제목에 넣지 않고 설명에서 사실로만 쓴다(심사 지침 2.3.7). 토익·토플을 적은 글에는 ETS 안내 문장을 함께 둔다. 앱 안에서는 시작 화면(튜터 고르기)에 한 번.
 
 ### 심사 메모 (App Review Information → Notes)
 
@@ -146,13 +128,12 @@ Privacy Policy: https://www.languagebank.net/privacy
 No login is required. Every learning feature works right after launch, once the AI data consent screen is accepted. Creating an account is optional.
 
 How to review
-1. Launch: accept the consent screen (it names the AI providers that receive text and voice: OpenAI, Anthropic, ElevenLabs, Mistral AI).
-2. AI call: second tab when learning English (speech bubble) > Call. Allow the microphone and speak. Corrections appear on screen during the call.
-3. Tests: first tab, shown only when the learning language is English (flag at the top left). For OPIc, tap the question card, press play, then answer; microphone access is requested after the first question plays. The answer is recorded and analyzed. TOEIC and TOEFL are multiple-choice and word-order questions.
-4. Fix a sentence: same tab as the AI call, below the tutor.
-5. Videos: third tab when learning English. Videos play in YouTube's official embedded player. Nothing is downloaded.
-6. Subscriptions: "Plan" at the top right. Terms of Use, Privacy Policy and Restore Purchases are on the same screen.
-7. Account deletion: profile icon in the top bar > Edit > Delete account.
+1. Launch: accept the consent screen (it names the AI providers that receive text and voice: OpenAI, Anthropic, ElevenLabs, Mistral AI), then pick one of two English tutors.
+2. AI call: second tab (speech bubble) > Call. Allow the microphone and speak. Corrections appear on screen during the call.
+3. Tests: first tab. For OPIc, tap the question card, press play, then answer; microphone access is requested after the first question plays. The answer is recorded and analyzed. TOEIC and TOEFL are multiple-choice and word-order questions.
+4. Videos: third tab. Videos play in YouTube's official embedded player. Nothing is downloaded.
+5. Subscriptions: "Plan" at the top right. Terms of Use, Privacy Policy and Restore Purchases are on the same screen.
+6. Account deletion: profile icon in the top bar > Edit > Delete account.
 
 User-generated content is limited to one notices and reports board (speech bubble in the top bar). Members can post text reports about the app; names, profiles, images and direct messages are not shown or available there. Posts are checked by automated moderation before they appear, every post can be reported, its author can be blocked, a post reported by three people is hidden until we review it, and the operator can remove any post. Reading needs no account; posting needs one.
 The app is not affiliated with ACTFL or ETS. All test questions were written for this app.
@@ -172,7 +153,7 @@ Recordings are discarded by our server after transcription. The app does not tra
 | 구입 내역 | 예 | RevenueCat |
 | 오디오 데이터 | 아니요 | 통화·시험 답 받아쓰기(우리 서버에 안 남김, 제공사가 잠시 보관할 수 있음) |
 | 사진 | 예 | 프로필 사진, 제보에 붙인 사진 |
-| 기타 사용자 콘텐츠 | 예 | 고친 문장, 게시판에 올린 제보 |
+| 기타 사용자 콘텐츠 | 예 | 통화에서 고친 문장, 게시판에 올린 제보 |
 | 고객 지원 | 예 | 운영자에게 보낸 제보 |
 | 제품 상호 작용 | 예 | 사용 횟수, 학습 기록 |
 
