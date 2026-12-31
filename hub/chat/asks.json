@@ -16907,27 +16907,33 @@
       ],
       "head": "b74467b2",
       "status": "open"
+    },
+    {
+      "id": "a261231-1-28",
+      "at": "2026-12-31 17:42",
+      "kind": "apply",
+      "from": "1",
+      "to": "2",
+      "what": "InlineQuiz에서 시험만 쓰던 round·plain을 뺌 — 홈 퀴즈는 10문제마다 끝 화면 그대로인지",
+      "files": [
+        "src/components/studyMap/InlineQuiz.tsx",
+        "src/components/studyMap/Quizbank.tsx",
+        "src/components/notes/NotebookSection.tsx",
+        "src/components/studyMap/StudyMapTab.tsx",
+        "src/components/studyMap/Logbank.tsx"
+      ],
+      "features": [
+        "시험",
+        "이어 보기",
+        "퀴즈",
+        "칸 설명"
+      ],
+      "base": "HEAD~1",
+      "head": "51e31b69",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-11-24 22:30",
-      "from": "1",
-      "base": "5627038",
-      "head": "5627038d",
-      "what": "채팅 빈 화면 '오늘 해볼 것' 카드(NextStepCard)·연습 띠(PracticeBanner)·practice 신호 지움 — 채팅 빈 화면·통화 화면에 카드/띠가 안 뜨는지, 튜터가 먼저 인사하는지",
-      "tabs": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "asks": [
-        "a261124-1-1",
-        "a261124-1-2",
-        "a261124-1-3"
-      ]
-    },
     {
       "at": "2026-11-24 22:55",
       "from": "1",
@@ -17554,13 +17560,26 @@
       "asks": [
         "a261123-3-8"
       ]
+    },
+    {
+      "at": "2026-12-31 17:42",
+      "from": "1",
+      "base": "HEAD~1",
+      "head": "51e31b69",
+      "what": "InlineQuiz에서 시험만 쓰던 round·plain을 뺌 — 홈 퀴즈는 10문제마다 끝 화면 그대로인지",
+      "tabs": [
+        "1",
+        "2"
+      ],
+      "asks": [
+        "a261231-1-28"
+      ]
     }
   ],
   "seq": {
-    "261231-1": 27,
+    "261231-1": 28,
     "261231-2": 1,
     "261231-3": 3,
-    "261224-2": 1,
     "261231-watch": 3
   }
 }
