@@ -104,7 +104,7 @@
 
 ## 자동: 하단 탭 (`src/lib/features.ts` bottomTabs)
 
-- 지금(커뮤니티 숨김 `lib/community.ts`): 시험이 없는 언어 홈`map` · 회화`talk` · 영상 회화`scenes` · 영상 학습`video` · 기록`log` — 영어(`lib/exams.ts` hasExams) 시험`exam` · 회화`talk` · 영상 학습`video`
+- 지금(커뮤니티 숨김 `lib/community.ts`): 시험이 없는 언어 홈`map` · 회화`talk` · 영상 학습`video` · 기록`log` — 영어(`lib/exams.ts` hasExams) 시험`exam` · 회화`talk` · 영상 회화`scenes` · 영상 학습`video`
 - 커뮤니티를 열면 더해짐: 사람`people` · Room`rooms`
 
 ## 자동: 영역별 코드
