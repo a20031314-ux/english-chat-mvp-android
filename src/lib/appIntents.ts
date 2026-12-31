@@ -29,7 +29,7 @@ export type AppIntents = {
    * 사용법 창을 그 칸으로 연다(새로워진 점의 "자세히", 2026-10-20). 칸 id는 guide/content.ts GUIDE_SECTION_IDS.
    * `chapter`는 묶음으로, `hidden`은 숨긴 기능으로 가려다 온 것(그 장 위에 안내), `manage`는 "기능 고르기"(묶음 버튼 보임).
    */
-  openGuide: { section?: string; chapter?: string; hidden?: boolean; manage?: boolean };
+  openGuide: { section?: string; chapter?: string };
   /**
    * Stagebank의 소재 수업(문장구조·표현·문법 칸)을 연다 — "모를 때 이동해서 확인"(2026-11-01 설계, hub/work/drafts/quiz-pages-2026-11-01.md).
    * 통화 정리·대본 틀린 줄·Logbank 칩·Quizbank 틀린 문제가 보내고 LessonHost(앱 어디서나 뜨는 층)가 받는다. 열어 본 소재는 정기 시험 재료로 모인다.

@@ -1,5 +1,7 @@
 "use client";
 
+import { guideOpen } from "@/lib/guideOpen";
+import { useVideoOpen } from "@/lib/videoOpen";
 import { useEffect, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
@@ -91,6 +93,7 @@ type BodyProps = { ui: UICopy; locale: string; language: string; book: Book; gra
 
 /** 사용법 My 장의 그 칸을 여는 ?. */
 function HelpButton({ ui, title, section }: { ui: UICopy; title: string; section: HelpSection }) {
+  if (!guideOpen()) return null;
   return (
     <button
       type="button"
@@ -156,12 +159,13 @@ function HomeBody({ ui, locale, language, book, grammarName }: BodyProps) {
 
 /** 이어 보기 — 이 학습 언어로 마지막에 본 영상(이 폰). 누르면 영상 탭에서 연다. */
 function WatchNext({ ui, language }: { ui: UICopy; language: string }) {
+  const open = useVideoOpen();
   const [last, setLast] = useState<VideoStudySession | null>(null);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- 이 폰 저장을 처음 한 번 읽음
     setLast(loadVideoStudySessions().filter((one) => one.languageCode === language).sort((a, b) => b.updatedAt - a.updatedAt)[0] ?? null);
   }, [language]);
-  if (!last) return null;
+  if (!last || !open) return null;
   return (
     <section className="flex flex-col gap-2">
       <h3 className="text-note font-semibold text-ink">{ui.homeWatchNext}</h3>

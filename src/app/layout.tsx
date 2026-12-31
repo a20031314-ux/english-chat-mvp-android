@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
   openGraph: {
     title: "languagebank",
-    description: "Practice English exam questions, talk with an AI tutor and learn from videos.",
+    description: "Practice English exam questions and talk with an AI tutor.",
     images: [{ url: "/icon-512.png", width: 512, height: 512 }],
   },
   // AdSense 사이트 확인(웹 광고, lib/webAds.ts). 값이 없으면 넣지 않는다.

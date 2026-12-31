@@ -1,5 +1,6 @@
 "use client";
 
+import { guideOpen } from "@/lib/guideOpen";
 import { useEffect, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { apiUrl } from "@/lib/apiBase";
@@ -114,7 +115,7 @@ export function WhatsNewSheet({
               <Shot item={item} locale={locale} alt={titleOf(item)} />
               <div className="mt-3 flex flex-wrap gap-2">
                 {/* whatsNewTry(그 탭으로 옮기기만)는 뺐다 — 기능 없이 다른 탭으로만 가는 버튼 정리(사용자 2026-10-30). */}
-                {item.guide ? (
+                {item.guide && guideOpen() ? (
                   <button
                     type="button"
                     onClick={() => {
