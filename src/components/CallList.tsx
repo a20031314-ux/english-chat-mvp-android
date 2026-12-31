@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import { useSyncExternalStore } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { sendAppIntent } from "@/lib/appIntents";
@@ -29,15 +30,7 @@ export function CallList({
     <FullScreenLayer>
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
         <h2 className="min-w-0 truncate text-sm font-semibold text-white">{ui.callRecordsTitle}</h2>
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-white/15 px-3 py-1.5 text-meta text-slate-300 hover:bg-white/10"
-          >
-            {ui.billingClose}
-          </button>
-        </div>
+        <IconButton name="close" label={ui.billingClose} onClick={onClose} className="-me-2" />
       </header>
       <ol className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3">
         {calls.map((call) => (
@@ -77,15 +70,7 @@ export function CallRow({ call, ui, locale, onLeave }: { call: SavedConversation
       >
         {ui.packSeeRetro}
       </button>
-      <button
-        type="button"
-        onClick={() => discardCall(call.id)}
-        aria-label={ui.delete}
-        title={ui.delete}
-        className="-me-1 shrink-0 rounded-full px-1.5 text-title leading-none text-slate-500 hover:bg-white/10 hover:text-slate-200"
-      >
-        ×
-      </button>
+      <IconButton name="trash" label={ui.delete} onClick={() => discardCall(call.id)} className="-me-2" />
     </li>
   );
 }

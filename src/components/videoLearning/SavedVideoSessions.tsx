@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import type { UICopy } from "@/lib/copy";
 import { formatSubtitleTime } from "@/lib/videoLearning";
 import type { VideoStudySession } from "@/lib/videoStudySessions";
@@ -65,13 +66,7 @@ export function SavedVideoSessions({
                   >
                     {ui.videoLearnOpenSession}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => onDelete(session)}
-                    className="rounded-lg px-2.5 py-1.5 text-xs text-slate-400 hover:bg-white/10"
-                  >
-                    {ui.videoLearnDeleteSession}
-                  </button>
+                  <IconButton name="trash" label={ui.videoLearnDeleteSession} onClick={() => onDelete(session)} />
                 </div>
               </div>
             </li>

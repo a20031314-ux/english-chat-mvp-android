@@ -716,9 +716,6 @@ export function FrameLesson({
                   {ui.scriptRestart}
                 </button>
               ) : null}
-              <button type="button" onClick={close} className="rounded-xl bg-act px-5 py-1.5 text-caption font-semibold text-white">
-                {ui.billingClose}
-              </button>
             </div>
             {/* 끝 화면 점수 아래 네이티브 하나(닫을 때 전면 없음 — 수업은 다른 흐름으로 돌아가는 도중) — 버튼과 한 줄 넘게 띄움. */}
             <NativeAdSlot feedId="results" slotKey={`lesson-end-${itemId}`} spaced />

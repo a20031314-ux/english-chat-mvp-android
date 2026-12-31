@@ -1,5 +1,6 @@
 "use client";
 
+import { ACT_BUTTON } from "@/components/Controls";
 import { useEffect, useState } from "react";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { DictionarySheet } from "@/components/studyMap/Dictionary";
@@ -70,14 +71,9 @@ export function QuizEnd({
         </section>
       ) : null}
       <TodayCards ui={ui} language={language} locale={locale} title={ui.quizNextTitle} onLeave={onClose} />
-      <div className="flex gap-2">
-        <button type="button" data-quiz-end-close onClick={onClose} className="min-h-11 flex-1 rounded-xl border border-line px-4 text-note text-slate-200 hover:bg-white/5">
-          {ui.billingClose}
-        </button>
-        <button type="button" data-quiz-continue onClick={end.onContinue} className="min-h-11 flex-1 rounded-xl bg-act px-4 text-note font-semibold text-white hover:bg-act-hover">
+      <button type="button" data-quiz-continue onClick={end.onContinue} className={ACT_BUTTON}>
           {ui.mapContinue}
         </button>
-      </div>
       {/* 퀴즈 10문제 끝 화면, 버튼 아래 네이티브 하나(한 줄 넘게 띄움). */}
       <NativeAdSlot feedId="results" slotKey="quizbank-end" spaced />
       {word ? <DictionarySheet ui={ui} language={language} locale={locale} word={word} onClose={() => setWord(null)} /> : null}

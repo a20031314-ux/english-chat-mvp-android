@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ACT_BUTTON, BottomBar, CALL_BUTTON, GoRow, INLINE_BUTTON, LineIcon, ViewTabs } from "@/components/Controls";
+import { ACT_BUTTON, BottomBar, CALL_BUTTON, GoRow, INLINE_BUTTON, LineIcon, MarkKey, StateMark, ViewTabs, type Mark } from "@/components/Controls";
 import { Asked } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import { RightWithChanges, SaidWithMistakes } from "@/components/RoleplayReview";
@@ -57,6 +57,8 @@ function statusName(ui: UICopy, attempt: Attempt, index: number, reached: Reache
 function reachedName(ui: UICopy, reached: Reached): string {
   return { full: ui.opicFull, part: ui.opicPart, off: ui.opicOff, none: ui.opicNone }[reached];
 }
+
+const MARK: Record<Reached, Mark> = { full: "full", part: "half", off: "off", none: "empty" };
 
 const TONE: Record<Reached, string> = { full: "text-good", part: "text-warn", off: "text-bad", none: "text-bad" };
 
@@ -122,11 +124,16 @@ export function QuestionRows({ ui, attempt, onOpen }: { ui: UICopy; attempt: Att
   const report = attempt.report;
   const again = attempt.mock && report ? indexes.filter((index) => passed(attempt, index) || report.answers[index]?.reached !== "full") : [];
   const short = again.length > 0 && again.length < indexes.length && !all;
+  const rows = again.length && !all ? again : indexes;
+  // 재는 표시는 모의고사에만 — 연습 목록에는 표시가 없다.
+  const markOf = (index: number): Mark | null => (attempt.mock && report ? (passed(attempt, index) ? "empty" : MARK[report.answers[index]?.reached ?? "none"]) : null);
+  const used = (["full", "part", "off", "none"] as const).filter((one) => rows.some((index) => markOf(index) === MARK[one]));
   return (
     <section>
       {again.length && !all ? <h2 className="text-title font-bold text-ink">{ui.quizReviewTitle}</h2> : null}
-      {(short || (again.length && !all) ? again : indexes).map((index) => (
-        <GoRow key={attempt.answers[index]!.question.id} label={`${index + 1}. ${kindName(ui, attempt, index)}`} data-opic-row={index + 1} onClick={() => onOpen(index)} />
+      {used.length ? <div className="py-2"><MarkKey marks={used.map((one) => ({ mark: MARK[one], name: reachedName(ui, one) }))} /></div> : null}
+      {rows.map((index) => (
+        <GoRow key={attempt.answers[index]!.question.id} label={`${index + 1}. ${kindName(ui, attempt, index)}`} mark={markOf(index) ? <StateMark mark={markOf(index)!} name={statusName(ui, attempt, index, report!.answers[index]?.reached ?? "none")} /> : undefined} data-opic-row={index + 1} onClick={() => onOpen(index)} />
       ))}
       {short ? <GoRow label={ui.opicAllQuestions} data-opic-all onClick={() => setAll(true)} /> : null}
     </section>

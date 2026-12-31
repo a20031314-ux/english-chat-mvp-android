@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import type { UICopy } from "@/lib/copy";
 import type { ExpressionInsight } from "@/lib/expressionInsight";
 import {
@@ -66,12 +67,12 @@ export function ExpressionInsightSheet({
       >
         <div className="px-4 pb-6 pt-4">
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20 sm:hidden" />
-          <p
-            id="expression-insight-title"
-            className="text-lg font-semibold text-slate-100"
-          >
-            {insight?.title || selected}
-          </p>
+          <div className="flex items-start gap-2">
+            <p id="expression-insight-title" className="min-w-0 flex-1 text-lg font-semibold text-slate-100">
+              {insight?.title || selected}
+            </p>
+            <IconButton name="close" label={ui.insightClose} onClick={onClose} className="-me-2 -mt-2" />
+          </div>
           {insight?.meaning ? (
             <p className="mt-1 text-sm font-medium text-[#e4e4e0]">
               {insight.meaning}
@@ -197,14 +198,6 @@ export function ExpressionInsightSheet({
               ) : null}
             </div>
           ) : null}
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-5 w-full rounded-xl border border-white/10 px-3 py-2 text-sm text-slate-200 hover:bg-white/10"
-          >
-            {ui.insightClose}
-          </button>
         </div>
       </div>
     </div>
