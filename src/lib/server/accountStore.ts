@@ -10,6 +10,7 @@ import { forgetRandom } from "./randomStore.ts";
 import { forgetOps } from "./opsStore.ts";
 import { forgetContrib } from "./contribStore.ts";
 import { forgetIcons } from "./iconStore.ts";
+import { forgetExamRecords } from "./examRecordStore.ts";
 import { isIdentified } from "./identity.ts";
 import {
   EMAIL_CODE_LENGTH,
@@ -244,6 +245,8 @@ export async function deleteAccount(record: AccountRecord): Promise<void> {
   await forgetContrib(record.id);
   // 만든 아이콘 묶음(파일까지)과 받아 둔 목록(lib/server/iconStore.ts).
   await forgetIcons(record.id);
+  // 시험 기록과 내 스크립트(lib/server/examRecordStore.ts).
+  await forgetExamRecords(record.id);
   await kvListPush(PURGE_QUEUE_KEY, [record.dataUserId], 400 * 24 * 60 * 60);
 }
 

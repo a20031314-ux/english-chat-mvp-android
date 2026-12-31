@@ -187,11 +187,18 @@ async function signOutHere(): Promise<void> {
   if (typeof window !== "undefined") window.location.reload();
 }
 
+/** 시험 기록을 계정에 다 넣은 뒤에만 이 폰에서 지운다. 못 넣었으면 로그아웃하지 않는다 — 잃어버리지 않게. */
 export async function logout(): Promise<void> {
+  const { clearExamRecords, flushExamRecords } = await import("@/lib/exam/sync");
+  const synced = await flushExamRecords(entitlementHeaders);
+  if (synced === "failed") throw new AccountRequestError("NETWORK");
+  if (synced === "done") await clearExamRecords();
   await signOutHere();
 }
 
 export async function deleteAccount(): Promise<void> {
   await call("/api/account/delete", { body: {} });
+  const { clearExamRecords } = await import("@/lib/exam/sync");
+  await clearExamRecords();
   await signOutHere();
 }

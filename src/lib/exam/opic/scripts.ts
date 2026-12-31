@@ -1,9 +1,10 @@
 import { DRILL_KINDS } from "./drill.ts";
+import { markRecords } from "../marks.ts";
 import type { MyScript, ScriptLine } from "./study.ts";
 
-/** 내 스크립트 — 이 폰에만(localStorage). 서버에 보내지 않는다. */
+/** 내 스크립트 — 이 폰에(localStorage), 로그인했으면 계정에도(../sync.ts). */
 const KEY = "opicScripts.v1";
-export const SCRIPTS_MAX = 40;
+export const SCRIPTS_MAX = 100;
 export const LINES_MAX = 40;
 
 const isScript = (value: unknown): value is MyScript => {
@@ -40,10 +41,37 @@ export function loadScripts(): MyScript[] {
   }
 }
 
-export function saveScripts(list: readonly MyScript[]): void {
+function write(list: readonly MyScript[]): void {
   try {
     window.localStorage.setItem(KEY, JSON.stringify(list));
   } catch {
     // 저장이 막혀 있으면 이번 화면에서만 쓴다.
+  }
+}
+
+/** 바뀐 스크립트와 지운 스크립트를 같이 표시한다. */
+export function saveScripts(list: readonly MyScript[]): void {
+  const before = new Map(loadScripts().map((one) => [one.id, JSON.stringify(one)]));
+  write(list);
+  const kept = new Set(list.map((one) => one.id));
+  markRecords(
+    list.filter((one) => before.get(one.id) !== JSON.stringify(one)).map((one) => `s:${one.id}`),
+    [...before.keys()].filter((id) => !kept.has(id)).map((id) => `s:${id}`),
+  );
+}
+
+/** 계정에서 받은 것을 합친다. 이 폰의 스크립트와 합쳐 수를 넘어도 버리지 않는다. */
+export function mergeScripts(values: readonly unknown[], gone: readonly string[]): void {
+  const theirs = values.filter(isScript);
+  if (!theirs.length && !gone.length) return;
+  const replaced = new Set([...theirs.map((one) => one.id), ...gone]);
+  write([...theirs, ...loadScripts().filter((one) => !replaced.has(one.id))].sort((a, b) => b.at - a.at));
+}
+
+export function clearScripts(): void {
+  try {
+    window.localStorage.removeItem(KEY);
+  } catch {
+    // 막혀 있으면 남긴 것도 없다.
   }
 }
