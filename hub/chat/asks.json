@@ -16018,21 +16018,14 @@
         "src/components/scenes/ScenePlayer.tsx"
       ],
       "head": "b74467b2",
-      "status": "open"
+      "status": "고침",
+      "by": "1",
+      "note": "자막 값도 scenes.ts read·write로 — 못 읽으면 꺼짐",
+      "until": "",
+      "answeredAt": "2026-12-31 17:33"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-12-29 17:51",
-      "from": "1",
-      "base": "b7bb1931",
-      "head": "b7bb1931",
-      "what": "오픽 40분 실전 모의고사 추가",
-      "tabs": [
-        "1"
-      ],
-      "asks": []
-    },
     {
       "at": "2026-12-29 20:00",
       "from": "1",
@@ -16651,8 +16644,8 @@
         "a261231-1-20",
         "a261231-1-21"
       ]
-      },
-      {
+    },
+    {
       "at": "2026-12-31 17:22",
       "from": "1",
       "base": "origin/main",

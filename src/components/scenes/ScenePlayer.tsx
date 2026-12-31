@@ -14,11 +14,13 @@ import {
   markSeen,
   missedIn,
   piecesOf,
+  readCaptions,
   readPlace,
   rolesOf,
   saveScene,
   stillOf,
   turnsOf,
+  writeCaptions,
   type Again,
   type EpisodeData,
   type Piece,
@@ -220,12 +222,10 @@ function OtherClip({ src, poster, from, to, ui, onEnd }: { src: string; poster: 
 
 type Play = (from: number, to: number, onEnd?: () => void) => void;
 
-const CAPTIONS_KEY = "sceneCaptions.v1";
-
 /** 장면 보기: 처음엔 자막 없이. 자막을 끄면 이 편의 장면 그림, 켜면 대사(누르면 그 줄부터, 뜻이 펼쳐짐). */
 function Watch({ data, at, seen, line, ui, locale, play, onScene, onEnd }: { data: EpisodeData; at: number; seen: number[]; line: number; ui: UICopy; locale: Locale; play: Play; onScene: (scene: number) => void; onEnd: () => void }) {
   const scene = data.scenes[at]!;
-  const [captions, setCaptions] = useState(() => globalThis.localStorage?.getItem(CAPTIONS_KEY) === "1");
+  const [captions, setCaptions] = useState(readCaptions);
   const [open, setOpen] = useState(-1);
   const now = useRef<HTMLLIElement>(null);
   const end = useRef(onEnd);
@@ -247,11 +247,7 @@ function Watch({ data, at, seen, line, ui, locale, play, onScene, onEnd }: { dat
         aria-checked={captions}
         onClick={() => {
           setCaptions(!captions);
-          try {
-            globalThis.localStorage?.setItem(CAPTIONS_KEY, captions ? "0" : "1");
-          } catch {
-            // 이번에만.
-          }
+          writeCaptions(!captions);
         }}
         className="flex min-h-10 items-center gap-3 self-start text-body text-ink"
       >

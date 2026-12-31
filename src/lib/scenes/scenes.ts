@@ -203,3 +203,12 @@ export function addAgain(row: Again): void {
 export function dropAgain(row: Again): void {
   write(AGAIN_KEY, readAgain().filter((kept) => !same(kept, row)));
 }
+
+const CAPTIONS_KEY = "sceneCaptions.v1";
+/** 장면 보기의 자막 켜짐 — 저장된 것이 없거나 못 읽으면 꺼짐. */
+export function readCaptions(): boolean {
+  return read<number>(CAPTIONS_KEY) === 1;
+}
+export function writeCaptions(on: boolean): void {
+  write(CAPTIONS_KEY, on ? 1 : 0);
+}

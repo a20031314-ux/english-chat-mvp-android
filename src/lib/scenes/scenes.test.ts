@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cleanPlace, EPISODES, GROUPS, isSeen, lineAt, missedIn, nextEpisode, piecesOf, PURPOSES, rolesOf, stillOf, turnsOf, type EpisodeData } from "./scenes.ts";
+import { cleanPlace, EPISODES, GROUPS, isSeen, lineAt, missedIn, nextEpisode, piecesOf, PURPOSES, readCaptions, rolesOf, stillOf, turnsOf, writeCaptions, type EpisodeData } from "./scenes.ts";
 
 const root = new URL("../../../public", import.meta.url).pathname;
 const read = (id: string) => JSON.parse(readFileSync(`${root}/scenes/${id}.json`, "utf8")) as EpisodeData;
@@ -87,4 +87,24 @@ test("본 영상은 장면을 다 봤을 때만, 다음 이야기는 같은 묶�
   assert.deepEqual(cleanPlace({ ep: "9-99", scene: 3 }), { ep: "1-01", scene: 0, seen: {} });
   assert.deepEqual(cleanPlace({ ep: "1-17", scene: 99, seen: { "9-99": [0], "1-17": [0, 0, 9, "x"] } }), { ep: "1-17", scene: 3, seen: { "1-17": [0] } });
   assert.deepEqual(cleanPlace({ ep: "1-17", scene: 0, done: ["x", "1-17"] }).seen, { "1-17": [0, 1, 2, 3] });
+});
+
+test("자막 켜짐 — 저장되고, 저장소가 막혀도 꺼짐으로 이어 감", () => {
+  const before = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const kept = new Map<string, string>();
+  const storage = (get: () => unknown) => Object.defineProperty(globalThis, "localStorage", { configurable: true, get });
+  try {
+    storage(() => ({ getItem: (key: string) => kept.get(key) ?? null, setItem: (key: string, value: string) => void kept.set(key, value) }));
+    assert.equal(readCaptions(), false);
+    writeCaptions(true);
+    assert.equal(readCaptions(), true);
+    storage(() => {
+      throw new Error("SecurityError");
+    });
+    writeCaptions(true);
+    assert.equal(readCaptions(), false);
+  } finally {
+    if (before) Object.defineProperty(globalThis, "localStorage", before);
+    else delete (globalThis as { localStorage?: unknown }).localStorage;
+  }
 });

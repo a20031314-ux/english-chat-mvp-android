@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (319)
+## 탭이 확인할 것 (318)
 
 ### 탭 1 메인
 
@@ -17,8 +17,6 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-1 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-2** 🔧 고칠 것 (2026-12-31 17:31, 변경 감시) src/app/api/exam/opic/analyze/route.ts:91 — 유료인지만 보고 이번 달 몫(opic:answers)은 안 봄, 몫은 listen에서만 줄어 analyze를 바로 부르면 한 달 60·120·300개를 넘어 하루 상한까지 분석됨 (answer·report 앞에 남은 몫 확인 또는 listen이 준 서명 id 요구)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-2 --status 고침`, 아니면 `--status 해당없음 --note 이유`
-- **a261231-watch-3** 🔧 고칠 것 (2026-12-31 17:31, 변경 감시) src/components/scenes/ScenePlayer.tsx:216 — 자막 켜짐 값을 localStorage.getItem으로 try/catch 없이 읽어 저장소가 막힌 웹뷰에서 장면 보기가 깨짐 (scenes.ts read()처럼 감싸고 실패하면 false)
-  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-3 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261128-watch-11** 🔧 고칠 것 (2026-11-28 15:29, 변경 감시) hub/app/STRUCTURE.md:30 — 학습 시간 줄에서 비율 막대를 지웠는데 'PartSplit — 학습 시간 줄과 같이 씀'이 남음, 오늘의 학습 '이전 학습 n' 접기도 23줄에 없음 (문서는 지금만 — 두 줄 고치기)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261128-watch-11 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261128-watch-5** 🔧 고칠 것 (2026-11-28 11:25, 변경 감시) src/lib/server/stageCopy.ts:161 — writtenIn 작은따옴표 인용을 앞뒤가 글자가 아닐 때만 빼게 바뀌어 조사가 바로 붙는 ko·ja·zh·th 메모('…'를·'…'の)는 인용이 안 빠져 다시 쓰기 호출·메모 빠짐 (앞뒤 검사를 라틴 문자로만 좁히기)
@@ -1087,7 +1085,8 @@
   - 볼 곳: `components/AiTutorProfile.tsx` · `components/rooms/RoomView.tsx` · `components/AiTutorRow.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/RoomsScreen.tsx`
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 
-## 최근 답 (2, 14일 뒤 저절로 빠짐 — 경위는 git 기록)
+## 최근 답 (3, 14일 뒤 저절로 빠짐 — 경위는 git 기록)
 
+- a261231-watch-3 → 1 메인: **고침** — 자막 값도 scenes.ts read·write로 — 못 읽으면 꺼짐 · src/components/scenes/ScenePlayer.tsx:216 — 자막 켜짐 값을 localStorage.getItem으로 try/catch 없이 읽어 저장소가 막힌 웹뷰에서 장면 보기가 깨짐 (scenes.ts read()처럼 감싸고 실패하면 false) (2026-12-31 17:33)
 - a261231-2-1 → 사용자: **지움** — PR 45가 이미 지움 — 사용자가 열린 PR을 모두 합치라고 함(12-31), 이 물음에 따로 답한 것은 아님 · todayCards.ts nextTodayLine은 10c63934 뒤 테스트만 씀(화면에서 안 부름) — 지울까요? (같은 물음 a261224-2-1이 열린 PR #44에만 있어 이 PR에도 올림) (2026-12-31 16:46)
 - a261224-2-1 → 사용자: **지움** — PR 45가 이미 지움 — 사용자가 열린 PR을 모두 합치라고 함(12-31), 이 물음에 따로 답한 것은 아님 · todayCards.ts nextTodayLine은 10c63934 뒤 테스트만 씀(화면에서 안 부름) — 지울까요? (12-10 물음 a261210-2-1이 데이터만 합칠 때 빠져 다시 올림) (2026-12-31 16:46)
