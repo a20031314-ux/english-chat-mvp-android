@@ -3,7 +3,7 @@ import type { UICopy } from "@/lib/copy";
 /**
  * 시험 탭의 시험 목록 — 이름·순서·열림을 바꾸는 곳은 여기 하나(사용자 2026-12-29 "시험은 오픽, 토익, 토플").
  *
- * - ready: 화면이 있는 시험만 true. false면 "준비 중"으로만 보이고 눌리지 않는다.
+ * - ready: 화면이 있는 시험만 true. false면 화면에 없다.
  * - name: 메뉴 이름(copy.ts 키 — 앱 언어마다). TOEIC·TOEFL은 ETS 상표라 이름을 바꿔야 하면 그 문구 두 줄만 고친다.
  * - 내용은 `components/exam/ExamTab.tsx`의 KITS(lib/exam/kit.ts ExamKit)에 한 줄.
  */

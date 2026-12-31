@@ -172,7 +172,7 @@ export function SentenceAskPanel({
         <button
           type="submit"
           disabled={!question.trim() || Boolean(pending)}
-          className="h-[44px] shrink-0 rounded-xl bg-[#e8e8e4] px-4 text-sm font-medium text-neutral-900 hover:bg-[#f5f5f3] disabled:opacity-40"
+          className="h-[44px] shrink-0 rounded-xl bg-act px-4 text-sm font-medium text-white hover:bg-act-hover disabled:opacity-40"
         >
           {ui.askSend}
         </button>

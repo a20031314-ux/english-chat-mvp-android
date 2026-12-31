@@ -140,14 +140,6 @@ export function videoImportAvailable(platform: AppPlatform = appPlatform()): boo
   return platform !== "ios";
 }
 
-/**
- * "준비 중"으로만 보이는 것(문제 없는 시험 유형)을 보여 줄지. 애플은 아직 안 되는 것이 보이는 앱을 미완성으로 본다
- * (심사 지침 2.1(a) 임시 내용 금지) — iOS는 열린 것만 보인다.
- */
-export function upcomingShown(platform: AppPlatform = appPlatform()): boolean {
-  return platform !== "ios";
-}
-
 /** App Store Connect 앱 ID(2026-10-23 첫 제출). */
 const APP_STORE_ID = "6824542951";
 

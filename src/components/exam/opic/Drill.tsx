@@ -13,7 +13,7 @@ import type { Weights } from "@/lib/exam/opic/mock";
 
 function Chip({ on, mark, role = "checkbox", onClick, children }: { on: boolean; mark: string; role?: "checkbox" | "radio"; onClick: () => void; children: ReactNode }) {
   return (
-    <button type="button" role={role} aria-checked={on} data-drill={mark} onClick={onClick} className={`min-h-11 rounded-full border px-4 text-note ${on ? "border-platinum bg-platinum text-canvas" : "border-line text-ink hover:bg-white/5"}`}>
+    <button type="button" role={role} aria-checked={on} data-drill={mark} onClick={onClick} className={`min-h-11 rounded-full border px-4 text-note ${on ? "border-pick text-pick" : "border-line text-ink hover:bg-white/5"}`}>
       {children}
     </button>
   );
@@ -65,7 +65,7 @@ export function DrillSetup({ ui, start, level, weights, onNext }: { ui: UICopy; 
             </Chip>
           ))}
         </div>
-        <button type="button" data-drill-next disabled={!chosen || !drillPool(pick, level, weights).length} onClick={() => onNext(pick)} className="min-h-12 rounded-full bg-platinum px-5 text-chat font-semibold text-canvas hover:bg-platinum-hover disabled:opacity-60">
+        <button type="button" data-drill-next disabled={!chosen || !drillPool(pick, level, weights).length} onClick={() => onNext(pick)} className="min-h-12 rounded-xl bg-act px-5 text-chat font-semibold text-white hover:bg-act-hover disabled:opacity-60">
           {ui.fcStart}
         </button>
       </div>

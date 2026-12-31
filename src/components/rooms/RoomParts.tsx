@@ -636,7 +636,7 @@ export function Composer({
           type="button"
           disabled={disabled || (!text.trim() && !photo) || busy}
           onClick={() => void send(text)}
-          className="shrink-0 rounded-xl bg-white/90 px-3 text-sm font-medium text-black disabled:opacity-40"
+          className="shrink-0 rounded-xl bg-act px-3 text-sm font-medium text-white disabled:opacity-40"
         >
           {t.send}
         </button>

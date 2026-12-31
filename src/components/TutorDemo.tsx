@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { INLINE_BUTTON } from "@/components/Controls";
 import type { UICopy } from "@/lib/copy";
 
 /** AI 튜터 체험하기 — 미리 녹음한 영어 예시와 교정(교정은 4초부터). 아직 통화한 적이 없을 때 회화 탭에. */
@@ -22,14 +23,14 @@ export function TutorDemo({ ui }: { ui: UICopy }) {
   }
 
   return (
-    <section className="rounded-2xl border border-sky-300/25 bg-sky-950/40 p-4">
-      <p className="mb-2 text-sm text-sky-200">{ui.tutorDemoSample}</p>
+    <section className="px-1 pt-4">
+      <p className="text-note text-slate-400">{ui.tutorDemoSample}</p>
       <button
         type="button"
         onClick={play}
-        className="min-h-12 w-full rounded-xl bg-sky-200 px-4 py-3 font-semibold text-slate-950 hover:bg-sky-100"
+        className={INLINE_BUTTON}
       >
-        ▶ {ui.tutorDemoPlay}
+        {ui.tutorDemoPlay}
       </button>
       <audio
         ref={audio}

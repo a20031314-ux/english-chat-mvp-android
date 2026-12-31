@@ -164,7 +164,7 @@ export function PeopleList({
             aria-pressed={filter === value}
             onClick={() => choose(value)}
             className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] ${
-              filter === value ? "bg-white/90 font-medium text-black" : "bg-white/[0.06] text-slate-300"
+              filter === value ? "font-medium font-semibold text-pick underline decoration-2 underline-offset-8" : "bg-white/[0.06] text-slate-300"
             }`}
           >
             {label}

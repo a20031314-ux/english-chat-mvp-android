@@ -1,5 +1,6 @@
 "use client";
 
+import { INLINE_BUTTON } from "@/components/Controls";
 import { useState } from "react";
 import type { UICopy } from "@/lib/copy";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
@@ -111,9 +112,7 @@ export function AiTutorRow({
               <span className="block truncate text-meta text-slate-400" dir="auto">
                 {last}
               </span>
-            ) : (
-              <span className="block truncate text-meta text-info">{ui.talkAiTutor}</span>
-            )}
+            ) : null}
           </span>
         </button>
         {canCall && !main ? (
@@ -129,10 +128,9 @@ export function AiTutorRow({
             type="button"
             data-chat-door
             onClick={onChat}
-            className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/20 px-2 text-note font-medium text-ink hover:bg-white/10"
+            className={`justify-center px-4 ${INLINE_BUTTON}`}
           >
-            <span aria-hidden>💬</span>
-            <span className="truncate">{ui.homeTabChat}</span>
+            {ui.homeTabChat}
           </button> : null}
         </div>
       ) : null}

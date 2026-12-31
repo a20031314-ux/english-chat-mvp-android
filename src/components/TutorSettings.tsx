@@ -11,7 +11,7 @@ import { useTutorGender, writeTutorGender } from "@/lib/tutorGender";
 import { bilingualPossible, readTutorLanguage, writeTutorLanguage, type TutorLanguage } from "@/lib/tutorLanguage";
 import { TUTOR_SPEEDS, useTutorSpeed, writeTutorSpeed } from "@/lib/tutorSpeed";
 
-const chosenStyle = "bg-platinum text-slate-900";
+const chosenStyle = "font-semibold text-pick underline decoration-2 underline-offset-8";
 const otherStyle = "text-slate-200 hover:bg-white/10";
 
 /**

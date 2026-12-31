@@ -27,6 +27,8 @@
 > 남은 것만 한 줄씩(2026-11-09 다시 씀). 그 전 열린 일 원문은 `hub/archive/roles-dev-2026-11-09.md` — 거기서 아직 남은 일을 찾으면 여기로 한 줄 옮긴다.
 > 사용자 결정 대기는 `hub/STATE.md` "결정 대기", 점검·리뷰가 넘긴 버그는 `hub/work/inbox.md`의 `→ dev` 줄.
 
+- **남은 placeholder 빼기**(사용자 2026-12-31): 계정 창 이메일·코드 칸(이름을 칸 위로, 카카오·Apple 로그인이 합쳐진 뒤), 옛 영상 학습 탭 링크 칸, 채팅 입력칸, 오픽 스크립트 내 말 칸(오픽 PR에서 뺌), 숨긴 커뮤니티(방 이름·단체방 이름·댓글·아이콘 마켓·게임·팀·초대 이름)와 랜덤의 "해외 인증은 준비 중". 자리는 `npm run check:design -- --files` placeholderText.
+- **새 화면 규칙으로 옮길 화면**(`hub/app/DESIGN.md`): 문장분석 창 · 통화 끝 화면 · 결제 화면 · 스크립트 공부 · 회화 첫 화면 순서. 숫자는 `check:design` outlineButton·borderedBox·emojiIcon.
 - **사용법 넘겨 보기 장면 다듬기:** 14개 앱 언어 모두 들어감(`lib/guide/slides.ts`·`slideTitles.ts`·`scripts/guide-slides/`). 남은 것: 몇 언어는 흐름 첫 그림이 고르기 문제가 아님(pt·ar·ru 등 — 이름표만 고르기), 문장 쓰기 문제가 안 나와 흐름이 두 단계인 언어, 수업 숙제 화면 장면, 친구 초대 장면, 칸 머리 ?(BankHelp — 예전 글)를 사용법 그 칸으로 열지, 예전 칸 글·학습 흐름(`overview.ts`·`content.ts` 칸 글)은 옛 앱 2.79만 받게 된 뒤 정리. `whatsNew.ts` 94 항목도 없음.
 - **Logbank 쌓기·Quizbank 게이지 장면:** 사용법 `log-core`(쌓기 기둥 전)·Quizbank 장면(게이지 이름표·막대 전)·오늘의 학습(문제 아래 두 층 전)이 옛 화면 — 버전 자를 때 `scripts/guide-slides/shoot.mjs` 다시(14개 앱 언어). 남은 숫자 어긋남 둘은 inbox `qa → dev` 2026-11-21 줄.
 - **이름 정리 56묶음:** `hub/app/FEATURES.md` 끝 목록 — 같은 기능이면 한 키로, 다른 기능이면 이름을 바꾼다. 먼저 "알아요"(checkKnown·itemsMastered·knownTag·markKnown)·"복습"·"이어서 하기". 고치면 `node scripts/check-copy-keys.mjs --write`.

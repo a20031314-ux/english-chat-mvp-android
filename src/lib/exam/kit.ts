@@ -25,7 +25,7 @@ export type ExamKit = {
   Practice: (props: ExamScreen & { itemId?: string; typeId?: string }) => ReactNode;
   /** 유형 구조도 끝의 한 줄 — 유형과 주제를 여럿 골라 풀거나 빼고 푸는 화면. 없으면 줄도 없음. */
   Pick?: (props: ExamScreen) => ReactNode;
-  /** 실전 모의고사. 없으면 준비 중. */
+  /** 실전 모의고사. 없으면 줄도 없음. */
   Mock?: (props: ExamScreen) => ReactNode;
   /** 모의고사와 여럿 고르기가 유료인가 — 무료에게는 자물쇠를 보이고, 누르면 요금제 화면. */
   locks?: true;
@@ -40,6 +40,6 @@ export const typeName = (groups: readonly ExamGroup[], id: string, locale: strin
   return type ? examText(type.name, locale) : "";
 };
 
-/** 낼 문제가 있는 유형만 — 준비 중을 보이지 않는 곳(iOS)에서 쓴다. 남는 유형이 없는 묶음도 뺀다. */
+/** 낼 문제가 있는 유형만 화면에 보인다. 남는 유형이 없는 묶음도 뺀다. */
 export const readyGroups = (groups: readonly ExamGroup[]): ExamGroup[] =>
   groups.map((group) => ({ ...group, types: group.types.filter((type) => type.ready) })).filter((group) => group.types.length > 0);

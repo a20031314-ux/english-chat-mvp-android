@@ -83,7 +83,7 @@ export function SentenceFix({ ui, locale, targetLanguage }: { ui: UICopy; locale
           type="submit"
           disabled={busy || !text.trim()}
           aria-busy={busy}
-          className="min-h-11 self-end rounded-xl bg-platinum px-6 text-body font-semibold text-slate-900 disabled:opacity-50"
+          className="min-h-11 self-end rounded-xl bg-act px-6 text-body font-semibold text-white disabled:opacity-50"
         >
           {busy ? "…" : ui.lineFixGo}
         </button>
