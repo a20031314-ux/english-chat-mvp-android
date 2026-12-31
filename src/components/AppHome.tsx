@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { aiChatOpen } from "@/lib/aiChat";
 import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { warmUpAds } from "@/lib/ads";
+import { entitlementHeaders } from "@/lib/billing/billingService";
 import { ChatWindow } from "@/components/ChatWindow";
 import { AppLanguageRow, FirstLanguagePick, LanguageSettingsButton } from "@/components/LanguagePick";
 import { AccountCard, LearnsSync } from "@/components/account/AccountCard";
@@ -163,6 +164,18 @@ function AppHomeInner({
   useEffect(() => {
     const timer = window.setTimeout(() => void warmUpAds(), 8_000);
     return () => window.clearTimeout(timer);
+  }, []);
+  // 로그인했으면 시험 기록·내 스크립트를 계정과 맞춘다(lib/exam/sync.ts).
+  useEffect(() => {
+    let gone = false;
+    let stop: (() => void) | undefined;
+    void import("@/lib/exam/sync").then(({ watchExamRecords }) => {
+      if (!gone) stop = watchExamRecords(entitlementHeaders);
+    });
+    return () => {
+      gone = true;
+      stop?.();
+    };
   }, []);
   const insideTalk = shownTab === "chat";
   const talkLabel = socialOn ? ui.homeTabTalk : ui.homeTabSpeak;

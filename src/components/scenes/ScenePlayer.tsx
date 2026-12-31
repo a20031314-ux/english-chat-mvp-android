@@ -2,18 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { LineText, Meaning, SayBox, SceneVideo, type SceneVideoHandle } from "@/components/scenes/SceneParts";
+import { LineText, Meaning, SayBox, SceneVideo, SeenMark, type SceneVideoHandle } from "@/components/scenes/SceneParts";
 import type { Locale, UICopy } from "@/lib/copy";
 import {
   addAgain,
   dropAgain,
-  episodeName,
   episodeOf,
   finishEpisode,
   lineAt,
   loadEpisode,
+  markSeen,
   missedIn,
   piecesOf,
+  readPlace,
   rolesOf,
   saveScene,
   stillOf,
@@ -60,8 +61,8 @@ export function ScenePlayer({ start, ui, locale, onClose }: { start: { ep: strin
         <button type="button" onClick={onClose} aria-label={ui.guideClose} className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-title text-slate-400">
           ✕
         </button>
-        <h2 dir="auto" className="min-w-0 flex-1 truncate text-body font-semibold text-ink">
-          {episodeName(episode, locale)}
+        <h2 dir="ltr" lang="en" className="min-w-0 flex-1 truncate text-body font-semibold text-ink rtl:text-end">
+          {episode.say}
         </h2>
       </header>
       {data === "failed" ? (
@@ -69,7 +70,7 @@ export function ScenePlayer({ start, ui, locale, onClose }: { start: { ep: strin
           {ui.sceneLoadFailed}
         </button>
       ) : nextUp ? (
-        <NextEpisode id={nextUp} ui={ui} locale={locale} onOpen={() => go(nextUp, 0)} />
+        <NextEpisode id={nextUp} ui={ui} onOpen={() => go(nextUp, 0)} />
       ) : loaded ? (
         <SceneStage
           key={`${spot.ep}-${spot.scene}`}
@@ -89,15 +90,15 @@ export function ScenePlayer({ start, ui, locale, onClose }: { start: { ep: strin
   );
 }
 
-function NextEpisode({ id, ui, locale, onOpen }: { id: string; ui: UICopy; locale: Locale; onOpen: () => void }) {
+function NextEpisode({ id, ui, onOpen }: { id: string; ui: UICopy; onOpen: () => void }) {
   const episode = episodeOf(id)!;
   return (
     <button type="button" onClick={onOpen} data-next-episode={id} className="m-auto w-full max-w-3xl text-start">
       <span className="block px-5 pb-3 text-caption text-slate-400">{ui.sceneNextStory}</span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={stillOf(id)} alt="" className="aspect-[64/27] w-full object-cover" />
-      <span dir="auto" className="block px-5 pt-4 text-heading font-semibold text-ink">
-        {episodeName(episode, locale)}
+      <span dir="ltr" lang="en" className="block px-5 pt-4 text-heading font-semibold text-ink rtl:text-end">
+        {episode.say}
       </span>
     </button>
   );
@@ -135,15 +136,26 @@ function SceneStage({
   const [line, setLine] = useState(-1);
   const [other, setOther] = useState<{ src: string; poster: string; from: number; to: number } | null>(null);
 
+  /** 이 편에서 본 장면 — 그림에 ✓. */
+  const [seen, setSeen] = useState(() => readPlace().seen[data.id] ?? []);
+
   const enter = useCallback((next: Step) => {
+    if (next !== "watch") {
+      markSeen(data.id, at);
+      setSeen(readPlace().seen[data.id] ?? []);
+    }
     video.current?.pause();
     setOther(null);
     setLine(-1);
     setStep(next);
     setRound((n) => n + 1);
-  }, []);
+  }, [data.id, at]);
   const after = steps[steps.findIndex((row) => row.id === step) + 1]?.id;
-  const onward = () => (after ? enter(after) : onDone());
+  const onward = () => {
+    if (after) return enter(after);
+    markSeen(data.id, at);
+    onDone();
+  };
   const play = useCallback((from: number, to: number, onEnd?: () => void) => {
     setOther(null);
     video.current?.play(from, to, onEnd);
@@ -181,7 +193,7 @@ function SceneStage({
       <div className="min-h-0 flex-1 overflow-y-auto pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-5 py-5">
           {step === "watch" ? (
-            <Watch key={round} data={data} at={at} line={line} ui={ui} locale={locale} play={play} onScene={onScene} onEnd={onward} />
+            <Watch key={round} data={data} at={at} seen={seen} line={line} ui={ui} locale={locale} play={play} onScene={onScene} onEnd={onward} />
           ) : step === "expressions" ? (
             <Expressions key={round} scene={scene} ui={ui} locale={locale} play={play} onOther={playOther} onEnd={onward} />
           ) : (
@@ -211,7 +223,7 @@ type Play = (from: number, to: number, onEnd?: () => void) => void;
 const CAPTIONS_KEY = "sceneCaptions.v1";
 
 /** 장면 보기: 처음엔 자막 없이. 자막을 끄면 이 편의 장면 그림, 켜면 대사(누르면 그 줄부터, 뜻이 펼쳐짐). */
-function Watch({ data, at, line, ui, locale, play, onScene, onEnd }: { data: EpisodeData; at: number; line: number; ui: UICopy; locale: Locale; play: Play; onScene: (scene: number) => void; onEnd: () => void }) {
+function Watch({ data, at, seen, line, ui, locale, play, onScene, onEnd }: { data: EpisodeData; at: number; seen: number[]; line: number; ui: UICopy; locale: Locale; play: Play; onScene: (scene: number) => void; onEnd: () => void }) {
   const scene = data.scenes[at]!;
   const [captions, setCaptions] = useState(() => globalThis.localStorage?.getItem(CAPTIONS_KEY) === "1");
   const [open, setOpen] = useState(-1);
@@ -295,10 +307,11 @@ function Watch({ data, at, line, ui, locale, play, onScene, onEnd }: { data: Epi
                 aria-label={String(index + 1)}
                 aria-current={index === at || undefined}
                 onClick={() => (index === at ? play(scene.a, scene.b, () => end.current()) : onScene(index))}
-                className={`block w-full overflow-hidden rounded-xl ${index === at ? "ring-2 ring-platinum" : "opacity-55"}`}
+                className={`relative block w-full overflow-hidden rounded-xl ${index === at ? "ring-2 ring-platinum" : "opacity-55"}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={stillOf(data.id, index)} alt="" className="aspect-[64/27] w-full object-cover" />
+                {seen.includes(index) ? <SeenMark label={ui.sceneSeen} /> : null}
               </button>
             </li>
           ))}

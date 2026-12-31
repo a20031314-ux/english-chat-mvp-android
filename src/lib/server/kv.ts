@@ -528,3 +528,54 @@ export async function kvHashGetAll(key: string): Promise<Record<string, number>>
     {},
   );
 }
+
+/* ---- 글자 해시, 실패하면 던짐: "못 읽음"을 "없음"으로 알면 남의 기기 기록을 덮는 것(시험 기록)에 ---- */
+
+/** 해시의 칸들. fields를 안 주면 전부. 저장소에 못 닿으면 던진다. */
+export async function kvHashStrings(key: string, fields?: readonly string[]): Promise<Record<string, string>> {
+  if (fields && !fields.length) return {};
+  if (!credentials()) {
+    warnOnce();
+    const all = JSON.parse(memoryRead(key) ?? "{}") as Record<string, string>;
+    return fields ? Object.fromEntries(fields.filter((field) => field in all).map((field) => [field, all[field]!])) : all;
+  }
+  const result = await command(fields ? ["HMGET", key, ...fields] : ["HGETALL", key]);
+  const out: Record<string, string> = {};
+  if (fields) {
+    if (!Array.isArray(result)) throw new Error("kv HMGET gave no list");
+    fields.forEach((field, at) => {
+      if (typeof result[at] === "string") out[field] = result[at];
+    });
+  } else if (Array.isArray(result)) {
+    for (let i = 0; i + 1 < result.length; i += 2) out[String(result[i])] = String(result[i + 1]);
+  } else if (result && typeof result === "object") {
+    for (const [field, value] of Object.entries(result)) out[field] = String(value);
+  }
+  return out;
+}
+
+/** 여러 해시를 한 번에 바꾼다(MULTI/EXEC — 모두 되거나 모두 안 됨). 실패하면 던진다. */
+export async function kvHashChange(changes: readonly { key: string; set?: Record<string, string>; remove?: readonly string[] }[]): Promise<void> {
+  const creds = credentials();
+  const commands: string[][] = [];
+  for (const { key, set = {}, remove = [] } of changes) {
+    const pairs = Object.entries(set);
+    if (pairs.length) commands.push(["HSET", key, ...pairs.flat()]);
+    if (remove.length) commands.push(["HDEL", key, ...remove]);
+    if (creds) continue;
+    warnOnce();
+    const all = { ...(JSON.parse(memoryRead(key) ?? "{}") as Record<string, string>), ...set };
+    for (const field of remove) delete all[field];
+    memoryWrite(key, JSON.stringify(all));
+  }
+  if (!creds || !commands.length) return;
+  const response = await fetch(`${creds.url}/multi-exec`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${creds.token}`, "Content-Type": "application/json" },
+    body: JSON.stringify(commands),
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error(`kv multi-exec failed with ${response.status}`);
+  const results = (await response.json()) as unknown;
+  if (!Array.isArray(results) || results.some((one) => (one as { error?: unknown } | null)?.error)) throw new Error("kv multi-exec was not applied");
+}
