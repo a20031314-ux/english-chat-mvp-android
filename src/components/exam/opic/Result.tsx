@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ACT_BUTTON, BottomBar, CALL_BUTTON, GoRow, INLINE_BUTTON, LineIcon, MarkKey, StateMark, ViewTabs, type Mark } from "@/components/Controls";
+import { GoRow, INLINE_BUTTON, LineIcon, MarkKey, StateMark, ViewTabs, type Mark } from "@/components/Controls";
 import { Asked } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import { RightWithChanges, SaidWithMistakes } from "@/components/RoleplayReview";
@@ -89,11 +89,7 @@ export function RangeCard({ ui, attempt }: { ui: UICopy; attempt: Attempt }) {
 export function WeakButton({ ui, attempt, onDrill }: { ui: UICopy; attempt: Attempt; onDrill: (kinds: DrillKind[]) => void }) {
   const weak = weakKinds(attempt);
   if (!attempt.report || !weak.length) return null;
-  return (
-    <BottomBar>
-      <button type="button" data-opic-weak onClick={() => onDrill(weak)} className={ACT_BUTTON}>{ui.opicDrillWeak}</button>
-    </BottomBar>
-  );
+  return <GoRow label={ui.opicDrillWeak} data-opic-weak onClick={() => onDrill(weak)} />;
 }
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -280,10 +276,8 @@ export function QuestionDetail({ ui, attempt, index, comparing, locked, onRetry,
           </section>
         ) : null}
       </div>
+      {comparing === "busy" ? null : <GoRow label={ui.opicAgain} locked={locked} data-opic-again onClick={onAgain} />}
       {children}
-      <BottomBar>
-        <button type="button" data-opic-again disabled={comparing === "busy"} onClick={onAgain} className={locked ? ACT_BUTTON : CALL_BUTTON}>{locked ? ui.opicPlans : ui.opicAgain}</button>
-      </BottomBar>
     </>
   );
 }

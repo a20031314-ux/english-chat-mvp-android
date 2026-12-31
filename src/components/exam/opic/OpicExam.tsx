@@ -459,8 +459,8 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
             {one ? erase : null}
           </QuestionDetail>
         )}
-        {detail === null ? erase : null}
         {detail === null && attempt.mock ? <WeakButton ui={ui} attempt={attempt} onDrill={(kinds) => void openDrill(kinds, attempts ?? [])} /> : null}
+        {detail === null ? erase : null}
       </Plain>
     );
   } else if (screen.at === "past" && attempts) {
