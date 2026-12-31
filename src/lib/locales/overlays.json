@@ -4132,7 +4132,9 @@
     "opicNotHeard": "Non si è sentita alcuna voce",
     "opicSet": "Prova {n}",
     "opicSetStart": "Inizia la prova {n}",
-    "opicOwnSurvey": "Usa il mio questionario"
+    "opicOwnSurvey": "Usa il mio questionario",
+    "translation": "Traduzione",
+    "translating": "Traduzione in corso…"
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -5867,7 +5869,9 @@
     "opicNotHeard": "Речь не распознана",
     "opicSet": "Тест {n}",
     "opicSetStart": "Начать тест {n}",
-    "opicOwnSurvey": "Пройти по своей анкете"
+    "opicOwnSurvey": "Пройти по своей анкете",
+    "translation": "Перевод",
+    "translating": "Переводим…"
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
