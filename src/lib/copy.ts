@@ -1025,7 +1025,7 @@ export const copy = {
     sceneNext: "다음 장면",
     sceneNextStory: "다음 이야기",
     sceneOther: "다른 장면에서",
-    sceneAgain: "다시 볼 표현",
+    sceneAgain: "표현 복습",
     sceneLoadFailed: "영상을 불러오지 못했어요. 눌러서 다시 해 보세요.",
     purposeDaily: "일상",
     purposePeople: "사람 사귀기",

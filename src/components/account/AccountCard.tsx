@@ -310,7 +310,7 @@ export function AccountCard({ ui, locale, compact = false, row = false, settings
         </button>
       ) : row ? (
         <button type="button" data-my-row="signin" onClick={openSheet} className="flex min-h-14 w-full items-center gap-3 text-start text-chat text-ink">
-          <span className="min-w-0 flex-1">{ui.accountSignInTitle}</span>
+          <span className="min-w-0 flex-1">{ui.accountLoginTitle}</span>
           <span aria-hidden className="text-title text-slate-500 rtl:rotate-180">›</span>
         </button>
       ) : (

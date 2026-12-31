@@ -83,7 +83,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 대화 장면 403개로. 지금 볼 장면 그림 하나 → 분야(일상·사람 사귀기·비즈니스·여행·면접) 고르기 → 작은 묶음 22개의 그림 줄(제목 = 핵심 표현 영어 그대로, 다 본 편은 ✓) → 장면마다 [장면 보기 → 표현 → 역할 맡기](자막은 켤 때만, 역할은 내 차례에 영상이 멈추고 배운 표현이 빈칸) · 막힌 말이 있으면 다시 볼 표현. 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` |  |
+| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 대화 장면 403개로. 지금 볼 장면 그림 하나 → 분야(일상·사람 사귀기·비즈니스·여행·면접) 고르기 → 작은 묶음 22개의 그림 줄(제목 = 핵심 표현 영어 그대로, 다 본 편은 ✓) → 장면마다 [장면 보기 → 표현 → 역할 맡기](자막은 켤 때만, 역할은 내 차례에 영상이 멈추고 배운 표현이 빈칸) · 막힌 말이 있으면 표현 복습. 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` |  |
 
 ### 시험 탭 — 시험 목록과 시험 화면
 
@@ -93,13 +93,13 @@
 | 오픽 실전 모의고사 `examMock` (화면: 실전 모의고사) | 유료(무료는 🔒 → 결제 화면) — 배경 설문 → 말하기 수준 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(난이도 1~2는 12문항, 3~6은 15문항, 7번 뒤 난이도 다시 고르기, 40분이 되면 끝) → 예상 등급 범위·넘긴 문항 번호 · 문항마다 답한 정도·빠뜨린 것·교정·내 답안 다듬기 · 어디서 막혔나 · 다시 말하기. 문항은 최근 출제 비중(weights.json, 서버가 내줌)대로, 지난 두 번의 주제는 피함. 기록 20개, 녹음 최근 3회는 이 폰에만 | 1 메인 | `components/exam/opic/OpicExam.tsx` · `components/exam/opic/Mock.tsx` · `lib/exam/opic/mock.ts` · `lib/exam/opic/survey.ts` · `lib/exam/opic/question.ts` · `lib/exam/opic/analysis.ts` · `lib/exam/opic/rules.ts` · `lib/exam/opic/store.ts` | 오픽 짧은 진단(5문항) |
 | 오픽 유형 연습 `examPickMany` (화면: 유형·주제 여러 개 고르기) | 분석과 여러 개 고르기는 유료(무료는 한 문제를 말하고 내 녹음 듣기까지) — 문제 카드·유형 하나 = 한 문제 말하고 바로 분석 → 고칠 문장·다듬은 답 → 이어서 하기. 유형·주제 여러 개 고르기 = [고른 것만 \| 고른 것 빼고] 유형 일곱·설문 주제·돌발 주제 → 3·5·10문항 → 말하기 수준 → 모의고사와 같은 문항 화면·분석. 등급·답한 정도·말한 시간 같은 재는 표시 없음. 모의고사 결과의 [약한 유형 연습]에서도 열림. 기록 50개, 녹음 최근 5회는 이 폰에만 | 1 메인 | `components/exam/opic/Drill.tsx` · `lib/exam/opic/drill.ts` · `lib/exam/opic/kit.ts` | 오픽 골라 연습 시작 칸 |
 | 스크립트 공부 `examStudy` | 무료 — 오픽 유형 일곱마다 [문장 틀 \| 모범답안]: 문장 틀은 시작·이어 가기·마무리·막힐 때로, 자리를 다른 말이나 내 말로 바꿔 듣고 내 스크립트에 넣기 → 고치기·순서·뼈대만 보기 → 이 유형 풀기. AI 안 씀 | 1 메인 | `components/exam/opic/Study.tsx` · `lib/exam/opic/study.ts` · `lib/exam/opic/scripts.ts` |  |
-| 시험 기록 계정 저장 | 로그인하면 푼 문제, 오픽 결과(답의 글·분석), 내 스크립트, 영상 회화에서 본 장면·다시 볼 표현, 저장한 단어가 계정에 저장돼 다른 기기에서 이어짐 — 녹음은 이 폰에만. 로그인 전 기록은 합쳐지고, 로그아웃하면 계정에 넣은 뒤 이 폰에서 지움 | 1 메인 · 2 My · 3 AI · 4 사람 | `lib/exam/sync.ts` · `lib/exam/records.ts` · `lib/exam/marks.ts` |  |
+| 시험 기록 계정 저장 | 로그인하면 푼 문제, 오픽 결과(답의 글·분석), 내 스크립트, 영상 회화에서 본 장면·표현 복습, 저장한 단어가 계정에 저장돼 다른 기기에서 이어짐 — 녹음은 이 폰에만. 로그인 전 기록은 합쳐지고, 로그아웃하면 계정에 넣은 뒤 이 폰에서 지움 | 1 메인 · 2 My · 3 AI · 4 사람 | `lib/exam/sync.ts` · `lib/exam/records.ts` · `lib/exam/marks.ts` |  |
 
 ### MY 탭 — 내가 남긴 것 다시 열기
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| MY `homeTabMy` | 영어를 배울 때만 맨 끝 탭 — 내가 남긴 것을 다시 여는 곳. 마지막에 남긴 것 카드 하나 · 내 스크립트 · 시험마다 지난 결과 · 통화 기록 · 다시 볼 표현 · 저장한 단어(보기·지우기) · 단어 사전. 있는 것만 보이고 개수·점수 없음 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/MyTab.tsx` · `lib/vocabulary.ts` |  |
+| MY `homeTabMy` | 영어를 배울 때만 맨 끝 탭 — 내가 남긴 것을 다시 여는 곳. 마지막에 남긴 것 카드 하나 · 내 스크립트 · 시험마다 지난 결과 · 통화 기록 · 표현 복습 · 저장한 단어(보기·지우기) · 단어 사전. 있는 것만 보이고 개수·점수 없음 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/MyTab.tsx` · `lib/vocabulary.ts` |  |
 
 ### 홈·기록 탭 — 계정 카드·퀴즈·오늘의 학습·배운 것·단어 사전·첫 측정·소재 수업
 

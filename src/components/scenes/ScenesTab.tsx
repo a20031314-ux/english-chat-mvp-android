@@ -11,7 +11,7 @@ import { EPISODES, episodeOf, GROUPS, isSeen, PURPOSES, readAgain, readPlace, sa
 /**
  * 영상 회화 탭(영어만) — 맨 위 큰 그림 하나가 지금 볼 장면(보던 자리, 없으면 첫 편), 아래로 분야를 고르면(처음엔 보던 편의 분야) 작은 묶음마다 그림 줄.
  * 제목은 그 편의 핵심 표현을 영어 그대로, 다 본 편은 그림에 ✓.
- * 역할에서 막힌 말이 있을 때만 "다시 볼 표현" 줄이 생긴다. 점수·개수·진척 표시는 두지 않는다.
+ * 역할에서 막힌 말이 있을 때만 "표현 복습" 줄이 생긴다. 점수·개수·진척 표시는 두지 않는다.
  */
 export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
   const [place, setPlace] = useState(readPlace);

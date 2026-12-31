@@ -458,7 +458,7 @@ function Role({ data, at, line, roles, ui, locale, play, last, onEnd }: { data: 
   );
 }
 
-/** 다시 볼 표현: 역할에서 막힌 말만. 그 장면이 멈추고 빈칸을 말한다 — 말하면 목록에서 빠진다. */
+/** 표현 복습: 역할에서 막힌 말만. 그 장면이 멈추고 빈칸을 말한다 — 말하면 목록에서 빠진다. */
 export function AgainPlayer({ rows, ui, locale, onClose }: { rows: Again[]; ui: UICopy; locale: Locale; onClose: () => void }) {
   const [at, setAt] = useState(0);
   const row = rows[at]!;

@@ -26,7 +26,7 @@ import { keepVocabulary, loadVocabulary, vocabSensesOf, type VocabularyEntry } f
 /**
  * MY — 내가 남긴 것을 다시 여는 곳(영어). 맨 위 카드 하나가 마지막에 남긴 것, 아래는 종류마다 한 줄.
  * 남긴 것이 없는 줄은 없고(단어 사전만 늘 있음), 점수·개수·막대는 두지 않는다. 여기서 새로 시작하는 버튼도 없다.
- * 화면은 저마다의 자리에 있는 것을 그대로 연다 — 시험은 KITS, 통화는 openCall, 다시 볼 표현은 AgainPlayer.
+ * 화면은 저마다의 자리에 있는 것을 그대로 연다 — 시험은 KITS, 통화는 openCall, 표현 복습은 AgainPlayer.
  * 로그인했으면 계정과 맞춘다(lib/exam/sync.ts).
  */
 type Open =

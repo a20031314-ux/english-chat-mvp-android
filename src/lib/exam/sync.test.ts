@@ -214,7 +214,7 @@ test("오픽 결과가 다른 기기로 가고, 고친 것·지운 것이 따라
   assert.equal((await loadAttempts()).length, KEEP.drill.all);
 });
 
-test("영상 회화에서 본 장면은 두 기기 것을 더하고, 이어 볼 자리와 다시 볼 표현이 따라간다", async () => {
+test("영상 회화에서 본 장면은 두 기기 것을 더하고, 이어 볼 자리와 표현 복습이 따라간다", async () => {
   const [one, two] = [new Phone(), new Phone()];
   use(one, "A");
   saveScene("1-01", 0);
