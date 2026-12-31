@@ -106,7 +106,7 @@ export function VocabWordPanel({
           className={`mt-4 w-full rounded-xl px-3 py-2.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 ${
             alreadySaved
               ? "bg-white/10 text-[#d4d4d0]"
-              : "bg-[#e8e8e4] text-neutral-900 hover:bg-[#f5f5f3]"
+              : "bg-act text-white hover:bg-act-hover"
           }`}
         >
           {alreadySaved

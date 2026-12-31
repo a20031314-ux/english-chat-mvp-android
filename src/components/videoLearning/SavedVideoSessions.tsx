@@ -61,7 +61,7 @@ export function SavedVideoSessions({
                   <button
                     type="button"
                     onClick={() => onOpen(session)}
-                    className="rounded-lg bg-[#e8e8e4] px-2.5 py-1.5 text-xs font-medium text-neutral-900 hover:bg-[#f5f5f3]"
+                    className="rounded-xl bg-act px-2.5 py-1.5 text-xs font-medium text-white hover:bg-act-hover"
                   >
                     {ui.videoLearnOpenSession}
                   </button>

@@ -1218,7 +1218,7 @@ export function RoleplayScreen({
           <NativeAdSlot feedId="results" slotKey="call-end" spaced />
         </div>
         </div>
-        <CallFooter ui={ui} instruction={instruction} outOfPoints={outOfPoints} onClose={closeEnd} />
+        <CallFooter ui={ui} instruction={instruction} outOfPoints={outOfPoints} />
         {/* 끝 화면 대본의 [할 수 있었던 말]도 통화 중과 같은 창(사용자 2026-11-27 — 끝 화면엔 창이 없어 눌러도 안 뜨던 것). */}
         {reviewing ? (
           <RoleplayReviewPanel turn={reviewing.turn} review={reviewing.review} failed={reviewing.failed} ui={ui} onClose={closeReview} onSayItBack={sayItBack} />

@@ -1,5 +1,6 @@
 "use client";
 
+import { ICON_BUTTON, LineIcon } from "@/components/Controls";
 import { useEffect, useRef, useState } from "react";
 import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
 import {
@@ -96,9 +97,9 @@ export function TTSButton({ text, className, ariaLabel, lang, voice, play }: TTS
       lang={speechLang}
       aria-label={ariaLabel ?? "Listen"}
       aria-busy={busy}
-      className={`rounded-md border border-white/15 bg-[#121212] px-2 py-1 text-sm transition hover:bg-white/10 disabled:opacity-50 ${className ?? ""}`}
+      className={`-my-1.5 ${ICON_BUTTON} ${className ?? ""}`}
     >
-      🔊
+      <LineIcon name="sound" />
     </button>
   );
 }

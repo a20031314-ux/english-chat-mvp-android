@@ -391,7 +391,7 @@ function SheetHeader({ title, onClose, closeLabel, action }: {
 const inputClass =
   "w-full rounded-lg border border-white/15 bg-[#0a0a0a] px-3 py-2.5 text-[14px] text-slate-100 outline-none placeholder:text-slate-600 focus:border-white/30";
 const primaryClass =
-  "w-full rounded-lg bg-[#e8e8e4] px-3 py-2.5 text-[14px] font-medium text-neutral-900 hover:bg-white disabled:opacity-50";
+  "w-full rounded-xl bg-act px-3 py-2.5 text-[14px] font-medium text-white hover:bg-act-hover disabled:opacity-50";
 
 function LoginPanel({ ui, locale, config, failed, settings, onClose }: {
   ui: UICopy;
@@ -778,7 +778,7 @@ function ProfileEditor({ ui, locale, account, settings, onClose }: { ui: UICopy;
             type="button"
             onClick={() => void save()}
             disabled={busy || !changed}
-            className="rounded-lg bg-[#e8e8e4] px-3 py-1.5 text-xs font-medium text-neutral-900 hover:bg-white disabled:opacity-50"
+            className="rounded-xl bg-act px-3 py-1.5 text-xs font-medium text-white hover:bg-act-hover disabled:opacity-50"
           >
             {saved ? ui.accountSaved : ui.accountSave}
           </button>
@@ -902,7 +902,7 @@ function ProfileEditor({ ui, locale, account, settings, onClose }: { ui: UICopy;
                   disabled={busy}
                   onClick={() => void finish(confirm)}
                   className={`flex-1 rounded-lg px-3 py-2 text-[13px] font-medium ${
-                    confirm === "delete" ? "bg-rose-500/90 text-white" : "bg-[#e8e8e4] text-neutral-900"
+                    confirm === "delete" ? "bg-rose-500/90 text-white" : "bg-act text-white"
                   } disabled:opacity-50`}
                 >
                   {busy ? ui.accountWorking : confirm === "delete" ? ui.accountDeleteYes : ui.accountLogout}
@@ -965,7 +965,7 @@ function FactsSetup({ locale, account, onDone }: { locale: string; account: Publ
           type="button"
           onClick={() => void done()}
           disabled={busy || isEmptyFacts(facts)}
-          className="rounded-lg bg-platinum px-3 py-1.5 text-xs font-medium text-black hover:bg-platinum-hover disabled:opacity-50"
+          className="rounded-xl bg-act px-3 py-1.5 text-xs font-medium text-white hover:bg-act-hover disabled:opacity-50"
         >
           {t.setupDone}
         </button>
@@ -1062,7 +1062,7 @@ function PasswordChange({ ui }: { ui: UICopy }) {
         >
           {ui.accountCancel}
         </button>
-        <button type="submit" disabled={busy || !current || !next} className="flex-1 rounded-lg bg-[#e8e8e4] px-3 py-2 text-[13px] font-medium text-neutral-900 disabled:opacity-50">
+        <button type="submit" disabled={busy || !current || !next} className="flex-1 rounded-xl bg-act px-3 py-2 text-[13px] font-medium text-white disabled:opacity-50">
           {busy ? ui.accountWorking : ui.accountSave}
         </button>
       </div>

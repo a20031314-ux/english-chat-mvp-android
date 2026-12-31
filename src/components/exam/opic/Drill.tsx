@@ -1,74 +1,64 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
+import { ACT_BUTTON, BottomBar, CheckRow, LineIcon, ViewTabs } from "@/components/Controls";
 import { baseKindName } from "@/components/exam/opic/Result";
+import { NativeAdSlot } from "@/components/NativeAdSlot";
 import type { UICopy } from "@/lib/copy";
 import { TOPICS } from "@/lib/exam/opic/bank";
-import { DRILL_COUNTS, DRILL_KINDS, drillPool, type DrillPick } from "@/lib/exam/opic/drill";
+import { DRILL_COUNTS, DRILL_KINDS, drillPool, type DrillKind, type DrillPick } from "@/lib/exam/opic/drill";
 import type { Level } from "@/lib/exam/opic/question";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 import type { Weights } from "@/lib/exam/opic/mock";
 
-/** 여럿 고르기 — [고른 것만 | 고른 것 빼고] · 유형 · 설문 주제 · 돌발 주제 · 문항 수. */
-
-function Chip({ on, mark, role = "checkbox", onClick, children }: { on: boolean; mark: string; role?: "checkbox" | "radio"; onClick: () => void; children: ReactNode }) {
-  return (
-    <button type="button" role={role} aria-checked={on} data-drill={mark} onClick={onClick} className={`min-h-11 rounded-full border px-4 text-note ${on ? "border-platinum bg-platinum text-canvas" : "border-line text-ink hover:bg-white/5"}`}>
-      {children}
-    </button>
-  );
-}
-
-function Group({ title, role = "group", children }: { title: string; role?: "group" | "radiogroup"; children: ReactNode }) {
-  return (
-    <section role={role} aria-label={title} className="flex flex-col gap-2.5">
-      <h2 className="text-chat font-semibold text-ink">{title}</h2>
-      <div className="flex flex-wrap gap-2">{children}</div>
-    </section>
-  );
-}
+/** 오픽 유형별 학습 — 유형은 처음부터, 주제는 누르면 펼쳐진다. 하나만 골라 한 문항이면 무료, 그 밖은 유료(끝에 자물쇠). */
 
 const flipped = <T,>(list: readonly T[], one: T): T[] => (list.includes(one) ? list.filter((item) => item !== one) : [...list, one]);
 
-export function DrillSetup({ ui, start, level, weights, onNext }: { ui: UICopy; start: DrillPick; level: Level; weights: Weights; onNext: (pick: DrillPick) => void }) {
+type TopicKind = "survey" | "surprise";
+
+export function DrillSetup({ ui, start, level, weights, locked, onOne, onNext }: { ui: UICopy; start: DrillPick; level: Level; weights: Weights; /** 여럿 고르기가 잠겼나(무료). */ locked: boolean; onOne: (kind: DrillKind) => void; onNext: (pick: DrillPick) => void }) {
   const [pick, setPick] = useState(start);
-  const topics = (kind: "survey" | "surprise") =>
-    TOPICS.filter((topic) => topic.kind === kind).map((topic) => (
-      <Chip key={topic.id} mark={topic.id} on={pick.topics.includes(topic.id)} onClick={() => setPick({ ...pick, topics: flipped(pick.topics, topic.id) })}>
-        {ui[TOPIC_NAME[topic.id]!] as string}
-      </Chip>
-    ));
+  const [open, setOpen] = useState<TopicKind | null>(null);
   const chosen = pick.kinds.length + pick.topics.length > 0;
+  const one = pick.mode === "only" && pick.count === 1 && pick.kinds.length === 1 && !pick.topics.length ? pick.kinds[0]! : null;
   return (
-    <div className="flex flex-col gap-6">
-      <div role="radiogroup" aria-label={ui.examPickMany} className="flex gap-2">
-        {(["only", "except"] as const).map((mode) => (
-          <Chip key={mode} role="radio" mark={mode} on={pick.mode === mode} onClick={() => setPick({ ...pick, mode })}>
-            {mode === "only" ? ui.opicDrillOnly : ui.opicDrillExcept}
-          </Chip>
-        ))}
-      </div>
-      <Group title={ui.opicDrillTypes}>
+    <>
+      <div role="group" aria-label={ui.examTypes}>
         {DRILL_KINDS.map((kind) => (
-          <Chip key={kind} mark={kind} on={pick.kinds.includes(kind)} onClick={() => setPick({ ...pick, kinds: flipped(pick.kinds, kind) })}>
-            {baseKindName(ui, kind)}
-          </Chip>
+          <CheckRow key={kind} data-drill={kind} label={baseKindName(ui, kind)} on={pick.kinds.includes(kind)} onClick={() => setPick({ ...pick, kinds: flipped(pick.kinds, kind) })} />
         ))}
-      </Group>
-      <Group title={ui.opicDrillSurvey}>{topics("survey")}</Group>
-      <Group title={ui.opicDrillSurprise}>{topics("surprise")}</Group>
-      <div className="sticky bottom-0 -mx-4 flex flex-col gap-3 border-t border-line bg-canvas px-4 py-3">
-        <div role="radiogroup" aria-label={ui.opicDrillCount.replace("{n}", String(pick.count))} className="flex flex-wrap gap-2">
-          {DRILL_COUNTS.map((count) => (
-            <Chip key={count} role="radio" mark={`count${count}`} on={pick.count === count} onClick={() => setPick({ ...pick, count })}>
-              {ui.opicDrillCount.replace("{n}", String(count))}
-            </Chip>
-          ))}
-        </div>
-        <button type="button" data-drill-next disabled={!chosen || !drillPool(pick, level, weights).length} onClick={() => onNext(pick)} className="min-h-12 rounded-full bg-platinum px-5 text-chat font-semibold text-canvas hover:bg-platinum-hover disabled:opacity-60">
-          {ui.fcStart}
-        </button>
       </div>
-    </div>
+      <div>
+        {(["survey", "surprise"] as const).map((kind) => (
+          <div key={kind} className="border-b border-line last:border-b-0">
+            <button type="button" data-drill-open={kind} aria-expanded={open === kind} onClick={() => setOpen(open === kind ? null : kind)} className="flex min-h-14 w-full items-center gap-3 text-start text-chat font-semibold text-ink">
+              <span className="min-w-0 flex-1">{kind === "survey" ? ui.opicDrillSurvey : ui.opicDrillSurprise}</span>
+              <LineIcon name="down" className={`size-5 text-slate-400 ${open === kind ? "rotate-180" : ""}`} />
+            </button>
+            {open === kind ? (
+              <div className="pb-4 ps-4">
+                {TOPICS.filter((topic) => topic.kind === kind).map((topic) => (
+                  <CheckRow key={topic.id} data-drill={topic.id} label={ui[TOPIC_NAME[topic.id]!] as string} on={pick.topics.includes(topic.id)} onClick={() => setPick({ ...pick, topics: flipped(pick.topics, topic.id) })} />
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ))}
+      </div>
+      {chosen ? <CheckRow data-drill="except" label={ui.opicDrillExcept} on={pick.mode === "except"} onClick={() => setPick({ ...pick, mode: pick.mode === "except" ? "only" : "except" })} /> : null}
+      {/* 유형을 고르는 화면 맨 아래 네이티브 하나(유형 구조도와 같은 자리). */}
+      <NativeAdSlot feedId="exam-types" slotKey="exam-types-end" spaced />
+      <BottomBar>
+        <div className="flex items-center gap-4 pb-3">
+          <span className="min-w-0 flex-1 text-note text-slate-400">{ui.opicDrillCount}</span>
+          <ViewTabs mark="drill-count" label={ui.opicDrillCount} value={String(pick.count)} tabs={DRILL_COUNTS.map((count) => ({ id: String(count), name: String(count) }))} onPick={(count) => setPick({ ...pick, count: Number(count) })} />
+        </div>
+        <button type="button" data-drill-next disabled={!chosen || !drillPool(pick, level, weights).length} onClick={() => (one ? onOne(one) : onNext(pick))} className={`gap-2 ${ACT_BUTTON}`}>
+          {ui.fcStart}
+          {locked && chosen && !one ? <LineIcon name="lock" className="size-5" /> : null}
+        </button>
+      </BottomBar>
+    </>
   );
 }

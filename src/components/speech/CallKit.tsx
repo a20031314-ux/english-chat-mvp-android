@@ -235,7 +235,7 @@ export function TurnWaitPicker({ ui, className = "" }: { ui: UICopy; className?:
             type="button"
             aria-pressed={wait === one}
             onClick={() => writeTurnWait(one)}
-            className={`min-w-0 flex-1 rounded-lg py-1 text-xs tabular-nums ${wait === one ? "bg-platinum text-slate-900" : "text-slate-200 hover:bg-white/10"}`}
+            className={`min-w-0 flex-1 rounded-lg py-1 text-xs tabular-nums ${wait === one ? "font-semibold text-pick underline decoration-2 underline-offset-8" : "text-slate-200 hover:bg-white/10"}`}
           >
             {one}
           </button>

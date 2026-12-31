@@ -98,7 +98,7 @@ export function HearingButtons({ ui, hearing }: { ui: UICopy; hearing: ReturnTyp
         {ui.scriptUnsure}
       </button>
       {hearing.paused ? (
-        <button type="button" onClick={hearing.saidAll} className="rounded-full bg-white/90 px-3 py-1.5 text-caption font-semibold text-slate-900">
+        <button type="button" onClick={hearing.saidAll} className="rounded-xl bg-act px-3 py-1.5 text-caption font-semibold text-white">
           {ui.scriptSaidAll}
         </button>
       ) : null}

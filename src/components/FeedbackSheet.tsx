@@ -177,7 +177,7 @@ export function FeedbackSheet({
                 type="button"
                 onClick={() => void send()}
                 disabled={!canSend}
-                className="rounded-lg bg-[#e8e8e4] px-3 py-1.5 text-xs font-medium text-neutral-900 hover:bg-white disabled:opacity-50"
+                className="rounded-xl bg-act px-3 py-1.5 text-xs font-medium text-white hover:bg-act-hover disabled:opacity-50"
               >
                 {status === "sending" ? ui.feedbackSending : ui.feedbackSend}
               </button>
@@ -191,7 +191,7 @@ export function FeedbackSheet({
                       type="button"
                       aria-pressed={toAll === all}
                       onClick={() => setToAll(all)}
-                      className={`rounded-full border px-3 py-1 text-caption ${toAll === all ? "border-platinum bg-platinum text-black" : "border-line text-slate-300 hover:bg-white/10"}`}
+                      className={`rounded-full border px-3 py-1 text-caption ${toAll === all ? "border-pick text-pick" : "border-line text-slate-300 hover:bg-white/10"}`}
                     >
                       {all ? ui.noticeToBoard : ui.noticeToOps}
                     </button>
@@ -204,8 +204,8 @@ export function FeedbackSheet({
                 onChange={(event) => setNote(event.target.value)}
                 rows={4}
                 dir="auto"
-                placeholder={ui.feedbackPlaceholder}
-                className="mt-2 w-full resize-none rounded-lg border border-white/15 bg-[#0a0a0a] px-3 py-2 text-[13px] text-slate-100 outline-none placeholder:text-slate-600 focus:border-white/30"
+                aria-label={ui.feedbackOpen}
+                className="mt-2 w-full resize-none rounded-lg border border-white/15 bg-[#0a0a0a] px-3 py-2 text-[13px] text-slate-100 outline-none focus:border-white/30"
               />
               <div className="mt-3 flex items-start gap-3">
                 {image ? (

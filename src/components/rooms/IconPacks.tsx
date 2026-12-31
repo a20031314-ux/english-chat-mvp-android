@@ -360,7 +360,7 @@ function CreatePackSheet({ t, onClose, onCreated }: { t: IconCopy; onClose: () =
         <span>{selling ? t.agreeSale : t.agree}</span>
       </label>
       {error ? <p className="mt-2 text-caption text-bad">{error}</p> : null}
-      <button type="button" disabled={!name.trim() || !agree || !priceOk || busy} onClick={() => void create()} className="mt-3 w-full rounded-lg bg-platinum py-2.5 text-note font-semibold text-black hover:bg-platinum-hover disabled:opacity-40">
+      <button type="button" disabled={!name.trim() || !agree || !priceOk || busy} onClick={() => void create()} className="mt-3 w-full rounded-xl bg-act py-2.5 text-note font-semibold text-white hover:bg-act-hover disabled:opacity-40">
         {t.create}
       </button>
     </Sheet>
@@ -497,7 +497,7 @@ function PackSheet({
               type="button"
               disabled={busy || !pack.icons.length}
               onClick={() => void run(async () => update((await sellIconPack(pack.id)).pack))}
-              className="shrink-0 rounded-lg bg-platinum px-3 py-1.5 text-caption font-semibold text-black hover:bg-platinum-hover disabled:opacity-40"
+              className="shrink-0 rounded-xl bg-act px-3 py-1.5 text-caption font-semibold text-white hover:bg-act-hover disabled:opacity-40"
             >
               {t.sell}
             </button>
@@ -533,7 +533,7 @@ function PackSheet({
                 }}
               />
               <div className="flex gap-2">
-                <button type="button" disabled={busy} onClick={() => picker.current?.click()} className="flex-1 rounded-lg bg-platinum py-2.5 text-note font-semibold text-black hover:bg-platinum-hover disabled:opacity-40">
+                <button type="button" disabled={busy} onClick={() => picker.current?.click()} className="flex-1 rounded-xl bg-act py-2.5 text-note font-semibold text-white hover:bg-act-hover disabled:opacity-40">
                   {busy ? t.uploading : t.addIcon}
                 </button>
                 <button
@@ -580,7 +580,7 @@ function PackSheet({
               type="button"
               disabled={busy || pack.sale !== "approved"}
               onClick={() => void run(async () => update({ ...(await buyIconPack(pack.id)).pack, bought: true, added: true }))}
-              className="w-full rounded-lg bg-platinum py-2.5 text-note font-semibold text-black hover:bg-platinum-hover disabled:opacity-40"
+              className="w-full rounded-xl bg-act py-2.5 text-note font-semibold text-white hover:bg-act-hover disabled:opacity-40"
             >
               <bdi>{fill(t.buy, { n: pack.price ?? 0 })}</bdi>
             </button>
@@ -590,7 +590,7 @@ function PackSheet({
               disabled={busy}
               aria-pressed={Boolean(pack.added)}
               onClick={() => void run(async () => update({ ...pack, added: (await collectIconPack(pack.id, !pack.added)).collection.includes(pack.id) }))}
-              className={`w-full rounded-lg py-2.5 text-note font-semibold disabled:opacity-40 ${pack.added ? "border border-line text-ink" : "bg-platinum text-black hover:bg-platinum-hover"}`}
+              className={`w-full rounded-lg py-2.5 text-note font-semibold disabled:opacity-40 ${pack.added ? "border border-line text-ink" : "bg-act text-white hover:bg-act-hover"}`}
             >
               {pack.added ? t.collected : t.collect}
             </button>

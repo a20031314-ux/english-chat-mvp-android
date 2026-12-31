@@ -88,7 +88,7 @@ export function CallHost({
         />
       ) : null}
       {listing ? (
-        <CallList ui={ui} locale={nativeLanguage} language={targetLanguage} canCall={enabled && Boolean(openTalk)} onClose={() => setListing(false)} />
+        <CallList ui={ui} locale={nativeLanguage} language={targetLanguage} onClose={() => setListing(false)} />
       ) : null}
       {reading ? (
         <RoleplayPast

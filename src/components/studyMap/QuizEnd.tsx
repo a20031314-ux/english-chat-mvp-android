@@ -74,7 +74,7 @@ export function QuizEnd({
         <button type="button" data-quiz-end-close onClick={onClose} className="min-h-11 flex-1 rounded-xl border border-line px-4 text-note text-slate-200 hover:bg-white/5">
           {ui.billingClose}
         </button>
-        <button type="button" data-quiz-continue onClick={end.onContinue} className="min-h-11 flex-1 rounded-xl bg-platinum px-4 text-note font-semibold text-canvas hover:bg-platinum-hover">
+        <button type="button" data-quiz-continue onClick={end.onContinue} className="min-h-11 flex-1 rounded-xl bg-act px-4 text-note font-semibold text-white hover:bg-act-hover">
           {ui.mapContinue}
         </button>
       </div>

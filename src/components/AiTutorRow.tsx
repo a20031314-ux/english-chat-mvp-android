@@ -1,5 +1,6 @@
 "use client";
 
+import { INLINE_BUTTON } from "@/components/Controls";
 import { useState } from "react";
 import type { UICopy } from "@/lib/copy";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
@@ -42,7 +43,7 @@ export function AiTutorRows({
   const sessions = onChat ? savedSessions() : [];
   const code = getLearningLanguage(targetLanguage).code;
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       {tutorChatRows(chosen, followed, (["f", "m"] as const).filter((gender) => lastLineFor(sessions, code, gender, chosen))).map((gender) => (
         <AiTutorRow
           key={gender}
@@ -95,11 +96,11 @@ export function AiTutorRow({
   const open = Boolean(homework && !homework.done);
   const [profile, setProfile] = useState(false);
   return (
-    <div data-tutor-row={main ? "main" : "other"} className="rounded-xl border border-line bg-surface p-2">
+    <div data-tutor-row={main ? "main" : "other"} className={`rounded-2xl bg-surface-raised ${main ? "flex min-h-80 flex-col justify-between p-4" : "p-2"}`}>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={onChat ?? (() => setProfile(true))} className="flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-2 py-1 text-start hover:bg-white/5">
           <span className="min-w-0">
-            <span className="flex items-center gap-1.5 text-body font-semibold text-ink">
+            <span className={`flex items-center gap-2 text-ink ${main ? "text-focus font-bold" : "text-body font-semibold"}`}>
               <bdi className="truncate">{partner.givenName}</bdi>
               {partner.flagCountry ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -111,9 +112,7 @@ export function AiTutorRow({
               <span className="block truncate text-meta text-slate-400" dir="auto">
                 {last}
               </span>
-            ) : (
-              <span className="block truncate text-meta text-info">{ui.talkAiTutor}</span>
-            )}
+            ) : null}
           </span>
         </button>
         {canCall && !main ? (
@@ -129,15 +128,14 @@ export function AiTutorRow({
             type="button"
             data-chat-door
             onClick={onChat}
-            className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/20 px-2 text-note font-medium text-ink hover:bg-white/10"
+            className={`justify-center px-4 ${INLINE_BUTTON}`}
           >
-            <span aria-hidden>💬</span>
-            <span className="truncate">{ui.homeTabChat}</span>
+            {ui.homeTabChat}
           </button> : null}
         </div>
       ) : null}
       {main && homework ? <TutorHomework ui={ui} homework={homework} className="mt-2" /> : null}
-      {profile ? <AiTutorSheet ui={ui} targetLanguage={targetLanguage} canCall={canCall} gender={main ? undefined : gender} onClose={() => setProfile(false)} /> : null}
+      {profile ? <AiTutorSheet ui={ui} targetLanguage={targetLanguage} canCall={false} gender={main ? undefined : gender} onClose={() => setProfile(false)} /> : null}
     </div>
   );
 }

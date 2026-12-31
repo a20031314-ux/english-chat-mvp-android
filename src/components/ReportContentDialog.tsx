@@ -93,7 +93,7 @@ export function ReportContentDialog({
             type="button"
             onClick={() => void send()}
             disabled={sending}
-            className="rounded-lg bg-[#e8e8e4] px-3 py-1.5 text-xs font-medium text-neutral-900 hover:bg-white disabled:opacity-60"
+            className="rounded-xl bg-act px-3 py-1.5 text-xs font-medium text-white hover:bg-act-hover disabled:opacity-60"
           >
             {ui.reportSubmit}
           </button>

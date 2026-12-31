@@ -25,6 +25,7 @@
   "assign": {
     "components/AppHome": "shell",
     "components/TabIcons": "shell",
+    "components/Controls": "shell",
     "components/LearningLanguageFlag": "shell",
     "components/LanguagePick": "shell",
     "components/UpdateNotice": "shell",

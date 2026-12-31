@@ -66,7 +66,7 @@ function SlideDeck({ groups, ui, locale, section }: { groups: GuideSlideGroup[];
               setAt(0);
               track.current?.scrollTo({ left: 0 });
             }}
-            className={`rounded-full px-3 py-1 text-caption ${one.id === group.id ? "bg-platinum text-canvas" : "border border-line text-slate-300 hover:bg-white/10"}`}
+            className={`rounded-full px-3 py-1 text-caption ${one.id === group.id ? "font-semibold text-pick underline decoration-2 underline-offset-8" : "border border-line text-slate-300 hover:bg-white/10"}`}
           >
             {fillGuideLabels(one.title, ui)}
           </button>
@@ -211,7 +211,7 @@ export function GuideButton({
                   jump(chapter.id);
                 }}
                 className={`shrink-0 rounded-full px-3 py-1 text-caption ${
-                  focusChapter === chapter.id ? "bg-platinum text-canvas" : "border border-line text-slate-300 hover:bg-white/10"
+                  focusChapter === chapter.id ? "font-semibold text-pick underline decoration-2 underline-offset-8" : "border border-line text-slate-300 hover:bg-white/10"
                 }`}
               >
                 {fillGuideLabels(chapter.title, ui)}

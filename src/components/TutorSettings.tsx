@@ -10,7 +10,7 @@ import { getLearningLanguage } from "@/lib/learningLanguages";
 import { useTutorGender, writeTutorGender } from "@/lib/tutorGender";
 import { bilingualPossible, readTutorLanguage, writeTutorLanguage, type TutorLanguage } from "@/lib/tutorLanguage";
 
-const chosenStyle = "bg-platinum text-slate-900";
+const chosenStyle = "font-semibold text-pick underline decoration-2 underline-offset-8";
 const otherStyle = "text-slate-200 hover:bg-white/10";
 
 /**
