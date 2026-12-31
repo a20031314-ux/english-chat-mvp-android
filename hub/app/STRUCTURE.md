@@ -10,7 +10,7 @@
 
 ## 화면 흐름 (손으로 씀)
 
-> **커뮤니티 숨김**(사용자 2026-12-29): 스위치 하나 `src/lib/community.ts` `COMMUNITY_OPEN`(지금 false) → `platform.ts` `socialFeaturesEnabled()`. 하단은 영어면 **시험 │ 회화 │ 영상 학습**, 시험이 없는 언어면 **홈 │ 회화 │ 영상 │ 기록**(사용자 2026-12-29).
+> **커뮤니티 숨김**(사용자 2026-12-29): 스위치 하나 `src/lib/community.ts` `COMMUNITY_OPEN`(지금 false) → `platform.ts` `socialFeaturesEnabled()`. 하단은 영어면 **시험 │ 회화**, 시험이 없는 언어면 **홈 │ 회화 │ 기록**(사용자 2026-12-29 · 12-31).
 > 아래 그림의 1:1·단체방·사람·Room·친구 초대·창구는 코드와 서버만 남아 있고 화면에는 없다(점검용으로 켠 빌드: `NEXT_PUBLIC_COMMUNITY=1`).
 > 옛 링크 `?screen=people·rooms·messages` → 회화, `vocab` → 기록, 영어면 홈·기록(`map`·`log`·`vocab`) → 시험. 창구 주소 첫 화면·`/door/…` → 본 앱(307, `next.config.ts`). 받은 초대 링크의 환영 시트("들어가기"만)와 초대 보상·소식은 이어 간다(`inviteRewardsActive`).
 
@@ -18,9 +18,10 @@
 앱 열기 ─ AI 동의(iOS만) ─ 튜터 고르기(처음 설치만 — 영어 튜터 이름 하나, 다른 언어를 열면(lib/otherLanguages.ts) 국기 여러 개 ✓가 앞에, LanguagePick·lib/firstLanguage.ts)
         ─ 새로워진 점(업데이트 뒤 한 번) ─ 초대 환영(초대 링크로 왔을 때)
 │
-상단바   내 배울 언어 국기 모두(누르면 그 언어로 · 지금 국기 → 언어 설정 시트 — 앱 언어, 다른 언어를 배우던 사람에게는 영어와 그 언어도, lib/myLanguages.ts) · 계정(AccountCard compact) · 플랜(남은 포인트가 있으면 포인트도) → 결제 화면 · ? 사용법(지금 탭의 장, GuideSheet — 장마다 칸 칩 + 넘겨 보기 SlideDeck만, lib/guide/slides.ts·/api/guide slides=1, 14개 앱 언어 · 장면 없는 장은 안 보임) · 💬 공지·제보 게시판(NoticeBoard — 공지 · 제보와 운영자 답변 · 제보하기 FeedbackSheet, /api/notice-board, 운영자는 /ops 게시판)
+상단바   (다른 언어를 배우던 사람만 — 내 배울 언어 국기, 누르면 그 언어로 · 지금 국기 → 배울 언어 고르기, LanguageSettingsButton·lib/myLanguages.ts) · 플랜(남은 포인트가 있으면 포인트도) → 결제 화면 · 💬 공지·제보 게시판(NoticeBoard — 공지 · 제보와 운영자 답변 · 제보하기 FeedbackSheet, /api/notice-board, 운영자는 /ops 게시판) · 계정(AccountCard compact — 창 맨 위에 앱 언어 줄 AppLanguageRow, 로그인하지 않아도)
+│        └ (숨김 lib/guideOpen.ts) ? 사용법 GuideSheet — 상단바·퀴즈·기록 머리의 ?, 새로워진 점 "자세히". 장마다 칸 칩 + 넘겨 보기 SlideDeck(lib/guide/slides.ts·/api/guide slides=1, 14개 앱 언어)
 │        └ 업데이트 배너
-하단 탭  영어 = 시험 │ 회화 │ 영상 학습 · 그 밖 = 홈 │ 회화 │ 영상 │ 기록   (아이콘만, features.ts bottomTabs — 맨 앞이 첫 화면, 영어인지는 exams.ts hasExams)
+하단 탭  영어 = 시험 │ 회화 · 그 밖 = 홈 │ 회화 │ 기록   (아이콘만, features.ts bottomTabs — 맨 앞이 첫 화면, 영어인지는 exams.ts hasExams. 새 탭은 bottomTabs에 id 하나 + AppHome labelOf·화면 한 칸)
 │
 ├ 홈 map(시험이 없는 언어만) ─ StudyMapTab view="home" · 🎁 초대 보상
 │          처음(서버에 단계 없음) → 첫 측정 studyMap/FirstCheck(글자 → 단계 문단 [어려워요 · 딱 맞아요 · 쉬워요] → 시작 단계, curriculum/firstCheck.ts·spotLoad loadParas — 다시 재지 않고 퀴즈로 고쳐 감. 기록 탭도 같음)
@@ -30,13 +31,13 @@
 │          │    다른 화면이 맡긴 열쇠(quizFocus.ts focusQuiz — 배운 것 부족한 칩·넘겨 보기 끝)면 홈으로 와서 바로 열림
 │          ├ 오늘의 학습 studyMap/TodayCards: 넘겨 보기(BankFlip, 낱말은 useHomeFlipWords 퀴즈 구간) · 숙제(→ openCall replay)
 │          │    · 글자부터(lettersFirst.ts)면 오늘의 글자 묶음 → 기록 탭 사전 글자 칸(lettersOpen.ts) · 고른 튜터와 통화(→ 튜터 프로필, 오늘 통화하면 빠짐)
-│          └ 이어 보기(마지막 저장 영상 videoStudySessions → 영상 탭 openVideo)
+│          └ 이어 보기(영상 학습 탭이 남은 사람만 — 마지막 저장 영상 videoStudySessions → 영상 탭 openVideo)
 │
 ├ 시험 exam(영어만) ─ exam/ExamTab — 위에서 시험 고르기(lib/exams.ts 목록·이름·열림, lastExam.v1) → 고른 시험의 ExamKit(lib/exam/kit.ts, ExamTab KITS에 등록 — 토익·토플은 lib/exam/items.ts 문제, 오픽은 opic/OpicExam)
 │          ├ 지금 풀 문제 카드(kit.next) → Practice 전체 화면(exam/ItemPractice → InlineQuiz round 5 → 끝 화면 ✓·✗)
 │          ├ 유형 골라 풀기 → exam/TypeMap 유형 구조도(kit.groups) → 그 유형만 Practice
 │          ├ 스크립트 공부(kit.Study — 오픽만)
-│          ├ 실전 모의고사(kit.Mock, 없으면 준비 중 · kit.locks면 무료에는 🔒 → 결제 화면)
+│          ├ 실전 모의고사(kit.Mock이 있는 시험만 · kit.locks면 무료에는 🔒 → 결제 화면)
 │          └ 지난 결과(kit.Past — ItemPast [전체 | 틀린 문제] → 그 문제 다시, examSolved.v1.<시험> 이 폰)
 │          오픽 = opic/OpicExam opicKit(유형 묶음·지금 풀 문제 lib/exam/opic/kit.ts) — 같은 화면이 들어온 곳만 다름
 │              한 문제(카드·유형 하나): opic/QuestionScreen → 저절로 분석 → opic/Result QuestionDetail → 이어서 하기 · 유형 구조도 끝 "유형·주제 여러 개 고르기"(kit.Pick): opic/Drill DrillSetup → 말하기 수준 → 3·5·10문항(drill.ts pickDrill)
@@ -52,8 +53,8 @@
 │           │   ├ 튜터 프로필 맨 아래 TutorSettings — 쓰는 말 · 목소리 · 말 빠르기 · 내 말 기다리기 · 퀴즈 예문 나누기(채팅 ⋮과 같은 부품)
 │           │   └ (숨기기 전부터 구독 중인 사람에게만 — `lib/aiChat.ts` useAiChatOpen, 튜터 줄에 💬. 그 밖에는 숨김, 점검용 빌드 `NEXT_PUBLIC_AI_CHAT=1` — 옛 링크 ?screen=chat·openTab chat은 회화로) 채팅 → ChatWindow(튜터별 대화방 — ⋮ 튜터 목소리·말 빠르기·튜터가 쓰는 말·고친 문장 보기·채팅 기록 · 편한 말 줄 → 표현 보기 ExpressionPeek → 같이 배우기 studyMap/StudyChips), 위에 ‹ 회화
 │           (숨김 — 커뮤니티를 열면 이 자리에 rooms/MessagesTab: 튜터 카드 + 단체방(팀이면 "대화 | 워크스페이스", 📞 비공개 Room) + 1:1 메시지(📞 rooms/RoomCall))
-├ 영상 video ─ [영상 | 읽기(준비 중)] · 이달의 영상 · 링크 넣기 · 학습 언어 자막 · 문장 바 → 문장분석 시트
-├ 기록 log(시험이 없는 언어만) ─ StudyMapTab view="log" → NotebookSection LogBody [배운 것 | 단어 사전] · ? 사용법 My 장의 그 칸(lib/guide/slides.ts covers)
+├ 영상 video(숨기기 전부터 구독 중인 사람만 — lib/videoOpen.ts, 무료·새 구독에는 탭이 없음) ─ 이달의 영상 · 링크 넣기 · 학습 언어 자막 · 문장 바 → 문장분석 시트
+├ 기록 log(시험이 없는 언어만) ─ StudyMapTab view="log" → NotebookSection LogBody [배운 것 | 단어 사전]
 │          [배운 것 하늘] 오늘 학습 시간(Logbank TodayTimeline) → studyMap/Logbank
 │              [주 | 월] ‹기간› → 배운 것 표(Learned — 단어 · 문법 · 표현 · 문장구조 요소 색 bankTone PartMark × 학습 · 활용, curriculum/growthView.ts)
 │                → 쌓기 기둥(DayStacks, curriculum/learnedView.ts stacksOf) → 블록 누르면 그 카드 작은 창(낱말 DictionarySheet · 그 밖 openLesson peek → PeekLayer) · 누른 날 비율 막대(PartSplit)·요소 칩·↺ 다시 맞힘·✎✓ 고쳐 씀 칩
@@ -63,7 +64,7 @@
 │          [단어 사전 노랑] studyMap/LanguageBank — 찾기(Dictionary DictionaryBody) · 자주 쓴 말(대화 수) · 종류(칠하기 = 첫 측정에서 시작해 퀴즈로 고쳐 감 firstCheck.ts measuredNow·quizShade, 숫자 = 개수) → 묶음([퀴즈 | 대화] 순서, ▶ 넘겨 보기) → 단어 화면(마지막 틀림 ✗ · 대화 수, 같이 배우기 칩 → openLesson, curriculum/wordUse.ts) · 표현·문법 → openLesson
 │              · 글자가 다른 언어면 첫 줄 글자·소리 칸(ScriptPractice LettersRow·LettersBank)
 │
-├ (숨김) 사람 people ─ 맨 위 AI 튜터 둘(AiTutorPeople — 💬 · 📞) → 튜터 프로필(AiTutorProfile — ProfileFrame · 📞 통화 · 숙제 · 마지막 메모(누르면 그 통화 돌아보기) · 팔로우·메시지·통화 기록)
+├ (숨김) 사람 people ─ 맨 위 AI 튜터 둘(AiTutorPeople — 💬 · 📞) → 튜터 프로필(AiTutorProfile — ProfileFrame · 📞 통화 · 숙제 · 마지막 메모(누르면 그 통화 돌아보기) · 팔로우·메시지)
 │             · [👤 사람 | 📋 게시판] · 프로필 시트(팔로우·메시지·메이트·차단·신고) · 처음 "나를 소개해요" · ➕ 친구 초대
 └ (숨김) Room room ─ 로비("열린 방" · + 새 방) → 방(자리 8칸·듣는 줄·자막·댓글) · 👥 이 방 사람들과 단체방 · 🎭 게임(라이어·마피아)
 
@@ -74,24 +75,22 @@
        교정 = 코치 띠(CallParts CoachCardView — 카드만, 얼굴 없음·소리 없음, 뜨면 아래 반을 넓히고 내 얼굴을 줄임): 따라 말하면 앱 채점 transcriptMarks.ts gradeRedo(✓·한 번 더), 튜터에겐 redo만(맞장구)
      끝: CallSummary · 튜터 메모 · 이렇게도 말할 수 있었어요(roleplay/CallReplay — 장면 ReplayPlayer) · 대본(CallPages) · 통화 정리(roleplay/CallRecap — 줄마다 같이 배우기 studyMap/StudyChips → openLesson · 🔎 사전에서 찾기)
          · 이번 통화의 고쳐 씀(CallGrowthPairs) · 고친 게 있으면 숙제 [퀴즈 | 대화](숙제 줄로 열면 HomeworkSheet — 큰 칸 둘, 안 한 쪽 바로 시작·퀴즈 뒤 대화로 이어 감, roleplay/homeworkQuiz.ts — 짚은 말·장면 조각) · 글자부터면 📝 글자·소리 숙제(openLettersBank)
-     통화 기록 CallList(튜터 프로필, 한 목록, lib/roleplay/callStore.ts 이 폰)
+     통화 기록 CallList(회화 탭 지난 통화 → 전체, 한 목록, lib/roleplay/callStore.ts 이 폰)
   소재 수업 studyMap/LessonHost(openLesson) → FrameLesson [설명 › 퀴즈 › 대화] · GrammarExplain(문법 한 장) · ExpressionCard(표현 카드) · FixedExplain(고정 수업)
   사전 시트 Dictionary DictionarySheet · 사전 주석 studyMap/DictNotes(대화 줄 LineTools · 영상 자막 · 퀴즈 답 뒤 · 예문 옆 📕)
-  문장분석 시트 · 표현 시트 · 🔎 사전에서 찾기(FindInMy → openLesson, 없으면 사전 시트) · 결제 화면
+  문장분석 시트 · 표현 시트 · 🔎 사전에서 찾기(통화 정리에서만 — FindInMy → openLesson, 없으면 사전 시트) · 결제 화면
 ```
 
 - **사람 기능이 꺼지면**(지금 전체 — 커뮤니티 숨김, 열어도 iOS 1차는 꺼짐, `src/lib/platform.ts` `socialFeaturesEnabled`): 회화 탭은 AI 튜터와 지난 통화만, 사람·Room 탭·메시지·단체방 없음.
   플랫폼마다 다른 것은 `platform.ts`에만 둔다(광고 `adsAvailable`, Google 로그인, 영상 받기 등).
-- **쓸 기능 고르기**(`src/lib/features.ts`): 사용자가 통화·영상·사람·Room을 숨기면 `AppHome`이 탭에서 빼고(`tabHidden`), 숨긴 탭으로 가는 `openTab`은 사용법의 그 장을 연다(`openGuide` hidden). 스위치는 사용법 창(`GuideSheet`)에만, 장 ↔ 기능은 `featureOfGo`.
-  새 탭이나 새 사용법 장을 만들면 `featureOfTab`·`featureOfGo`·`FEATURE_CHAPTER`(AppHome)·`FeatureMap`(구조도 칸)을 같이 본다. 하단 탭 목록은 `features.ts` `bottomTabs` 하나. 창구 모드에서는 쓰지 않는다.
 - **영어에서 옛 학습 기능을 가리는 곳은 `src/lib/exams.ts` `wordQuizOpen(언어)` 하나**: 퀴즈·첫 측정·기록·같이 배우기·수업의 문제 풀기·사전의 ✗/n번 씀/단계·통화의 배운 말 화제와 요약 숫자·퀴즈 예문 나누기. 새 화면에 퀴즈나 학습 수를 붙일 때 이것을 묻는다.
 - **대화 화면 하나의 문법:** AI 대화·AI 통화·1:1·단체방·Room 줄은 **누르면** 할 일 한 줄(`conversation/LineTools` — 듣기·번역·분석·📕 + 화면마다 `extra`). 내 줄 교정은 어디서나 `CorrectionChip`/`CorrectionCard`. 줄에 버튼을 늘 달지 않는다.
   통화 화면 파일: `RoleplayScreen`은 차례 흐름만 — 튜터 줄 소리 `lib/roleplay/linePlayer.ts`, 대본 표시 `lib/roleplay/transcriptMarks.ts`, 남은 시간·통화 정리 저장 `roleplay/callHooks.ts`, 머리·바닥 `roleplay/CallParts.tsx`. 한 줄 말해 보기(`sayLine`·`Attempt`)는 `lib/speech/sayLine.ts`·`components/speech/Attempt.tsx`(영역 speech).
 - **안에서 쓰는 이름과 화면 이름이 다르다:** 홈 = `map`, 회화 = `talk`(AI 채팅 `chat`·옛 `messages`도 이 탭 안), 통화 = `roleplay`, Room = `rooms`, 기록 = `log`, 퀴즈 코드 = `Quizbank`, 배운 것 = `Logbank`, 단어 사전 = `LanguageBank`.
-  옛 링크 `?screen=…`는 `AppHome.tsx` `resolveTab`이 새 자리로 보낸다 — 탭을 바꾸면 여기와 사용법(`GUIDE_CHAPTERS`)·새로워진 점 `guide` 칸·캡처 스크립트를 같이 본다.
+  옛 링크 `?screen=…`는 `AppHome.tsx` `resolveTab`이 새 자리로 보낸다 — 탭을 바꾸면 여기와 새로워진 점 `guide` 칸·캡처 스크립트를 같이 본다.
 - **탭끼리는 서로를 직접 부르지 않는다.** 이동은 `appIntents` 신호(아래 자동 표)로 하고, 받는 쪽이 처리한다. 퀴즈를 그 열쇠로 열기(`quizFocus.ts` focusQuiz → 홈)와 글자 칸 열기(`lettersOpen.ts` openLettersBank → 기록)는 탭 이동과 신호를 함께 보낸다.
 - **표현 장부(`learner`)는 채팅·통화·문장분석이 같이 쓴다.** 바꾸면 그 화면들을 다 본다. 채팅·통화 빈 화면에 할 것 카드는 두지 않는다 — 할 것은 홈 오늘의 학습 한 곳.
-- **광고**(무료·안드로이드만, 자리·설정·손익 전체는 `hub/app/ADS.md` — 자동): 네이티브는 시험 유형 구조도 끝·홈 아래·퀴즈 문제 아래·끝 화면·영상 목록·기록 끝(`NativeAdSlot`, 층이 맨 위일 때만), 전면은 끝 화면을 닫을 때만 하루 한 번. 배너와 앱을 열 때 광고는 없고, 시험 문제를 푸는 화면·모의고사·통화 중·채팅에는 두지 않는다. 웹은 같은 자리에 AdSense만(`WebAdSlot`).
+- **광고**(무료·안드로이드만, 자리·설정·손익 전체는 `hub/app/ADS.md` — 자동): 네이티브는 시험 유형 구조도 끝·홈 아래·퀴즈 문제 아래·끝 화면·기록 끝(`NativeAdSlot`, 층이 맨 위일 때만), 전면은 끝 화면을 닫을 때만 하루 한 번. 배너와 앱을 열 때 광고는 없고, 시험 문제를 푸는 화면·모의고사·통화 중·채팅에는 두지 않는다. 웹은 같은 자리에 AdSense만(`WebAdSlot`).
 - **창구(웹, `src/lib/doors.ts`):** 겉은 다른 서비스, 속은 같은 앱. `call.` = Moyeo(첫 화면 Room), `talk.` = Pingo(첫 화면 사람 "🟢 지금 접속 중"), `spin.` = Spin(🎲 랜덤 탭 `random`, 웹만, 서버 스위치 `RANDOM_ENABLED`). 창구 주소의 `/`·`/<언어>` → 소개 페이지(`app/door/…`), `?screen=`이 붙으면 창구 모드.
 - **다시 켤 때 하던 자리로**(`lib/resumeSpot.ts` resumeSpot.v1 이 폰): 하단 탭·퀴즈 화면·기록의 보던 칸·열어 둔 소재 수업을 남겨, 1시간 안이면 그 자리로. 주소 ?screen·창구가 앞선다.
 - **로그인:** AI 기능(채팅·통화·영상·My)은 로그인 없이, 사람·Room·메시지·게시판은 로그인해야(안 했으면 계정 카드).
@@ -118,7 +117,7 @@
 > "다른 영역이 씀"은 이 영역 화면 코드를 가져다 쓰는 다른 영역. 고치기 전에 여기서 영향 범위를 본다.
 
 ### 앱 틀 — 상단바·하단 탭·업데이트·새로워진 점·사용법 `shell`
-- 화면: `AiConsentGate` · `AppHome` · `FeatureMap` · `FullScreenLayer` · `GuideSheet` · `LanguagePick` · `LearningLanguageFlag` · `Providers` · `ShellUpdate` · `TabIcons` · `UpdateNotice` · `WhatsNewSheet`
+- 화면: `AiConsentGate` · `AppHome` · `FullScreenLayer` · `GuideSheet` · `LanguagePick` · `LearningLanguageFlag` · `Providers` · `ShellUpdate` · `TabIcons` · `UpdateNotice` · `WhatsNewSheet`
 - API: `guide` · `whats-new`
 - 웹 페이지: `/`
 - 다른 영역이 씀: `AppHome` ← 사람 탭, 웹 전용 페이지 · `FullScreenLayer` ← 여러 영역 10곳 · `TabIcons` ← 여러 영역 7곳
@@ -189,7 +188,7 @@
 - 화면: `BillingScreen` · `NativeAdSlot` · `PointStore` · `PointsIcon` · `WebAdSlot`
 - API: `ads/config`(여러 영역 6곳) · `ads/ssv` · `ads/txt` · `entitlement`(여러 영역 14곳) · `points/sync`(여러 영역 14곳)
 - 웹 페이지: `/subscribe`
-- 다른 영역이 씀: `BillingScreen` ← 여러 영역 6곳 · `NativeAdSlot` ← 여러 영역 7곳 · `PointsIcon` ← 영상 학습 탭, 공지·제보 게시판·반영 소식
+- 다른 영역이 씀: `BillingScreen` ← 여러 영역 6곳 · `NativeAdSlot` ← 여러 영역 6곳 · `PointsIcon` ← 영상 학습 탭, 공지·제보 게시판·반영 소식
 
 ### 친구 초대·보상 `invite`
 - 화면: `invite/InviteButton` · `invite/InviteRewards` · `invite/InviteWelcome`

@@ -90,7 +90,7 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
   const [next, setNext] = useState<ExamNext | null>(null);
   // 처음과 전체 화면을 닫을 때마다 다음 문제를 다시 고른다.
   const home = screen === null;
-  // iOS는 준비 중인 유형과 모의고사 줄을 보이지 않는다(platform.ts upcomingShown).
+  // iOS는 준비 중인 유형을 보이지 않는다(platform.ts upcomingShown).
   const upcoming = useSyncExternalStore(noSubscribe, upcomingShown, () => true);
   useEffect(() => {
     if (!home) return;
@@ -125,7 +125,8 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
       <div className="flex flex-col gap-2">
         <Row mark="types" label={ui.examTypes} onClick={() => setScreen({ at: "types" })} />
         {Study ? <Row mark="study" label={ui.examStudy} onClick={() => setScreen({ at: "study" })} /> : null}
-        {Mock || upcoming ? <Row mark="mock" label={ui.examMock} soon={Mock ? undefined : ui.examSoon} locked={locked} onClick={() => setScreen({ at: "mock" })} /> : null}
+        {/* 모의고사 화면이 있는 시험에만 줄이 생긴다. */}
+        {Mock ? <Row mark="mock" label={ui.examMock} locked={locked} onClick={() => setScreen({ at: "mock" })} /> : null}
         <Row mark="past" label={ui.examPast} onClick={() => setScreen({ at: "past" })} />
       </div>
       {screen?.at === "types" ? <TypeMap {...props} groups={upcoming ? kit.groups : readyGroups(kit.groups)} onPick={(typeId) => setScreen({ at: "practice", typeId })} onMany={Pick ? () => setScreen({ at: "many" }) : undefined} locked={locked} /> : null}
@@ -138,17 +139,16 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
   );
 }
 
-function Row({ mark, label, soon, locked = false, onClick }: { mark: string; label: string; soon?: string; /** 유료 — ›자리에 자물쇠. */ locked?: boolean; onClick: () => void }) {
+function Row({ mark, label, locked = false, onClick }: { mark: string; label: string; /** 유료 — ›자리에 자물쇠. */ locked?: boolean; onClick: () => void }) {
   return (
     <button
       type="button"
       data-exam-row={mark}
-      disabled={Boolean(soon)}
       onClick={onClick}
-      className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border border-line px-5 text-start ${soon ? "border-dashed text-slate-400" : "bg-surface text-ink hover:bg-white/5"}`}
+      className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-line bg-surface px-5 text-start text-ink hover:bg-white/5"
     >
       <span className="min-w-0 flex-1 truncate text-chat font-semibold">{label}</span>
-      {soon ? <span className="shrink-0 text-caption">{soon}</span> : locked ? <span aria-hidden className="shrink-0 text-body">🔒</span> : <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>}
+      {locked ? <span aria-hidden className="shrink-0 text-body">🔒</span> : <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>}
     </button>
   );
 }

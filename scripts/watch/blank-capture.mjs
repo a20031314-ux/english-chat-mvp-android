@@ -178,7 +178,7 @@ const SCENES = [
       await wait(2500);
     }
   } },
-  { id: "video", label: "영상 학습 탭", run: async ({ page, wait, shot }) => {
+  { id: "video", label: "영상 학습 탭 — NEXT_PUBLIC_VIDEO=1 빌드에서만", run: async ({ page, wait, shot }) => {
     await page.goto(`${BASE}/?screen=video`, { waitUntil: "domcontentloaded" });
     await wait(5000);
     await shot("top");
@@ -193,7 +193,7 @@ const SCENES = [
     await page.goto(`${BASE}/?screen=rooms`, { waitUntil: "domcontentloaded" });
     await wait(5000);
   } },
-  { id: "guide", label: "사용법(?)", run: async ({ page, wait, ui }) => {
+  { id: "guide", label: "사용법(?) — NEXT_PUBLIC_GUIDE=1 빌드에서만", run: async ({ page, wait, ui }) => {
     await openMy(page, wait, ui);
     await page.getByRole("button", { name: exactly(ui.guideOpen) }).first().click();
     await wait(3000);
@@ -205,9 +205,10 @@ const SCENES = [
     await page.getByRole("button", { name: exactly(ui.talkAiTutor) }).first().click();
     await wait(2000);
   } },
-  { id: "lang-sheet", label: "언어 설정 시트(상단 국기)", run: async ({ page, wait, ui }) => {
+  { id: "lang-sheet", label: "앱 언어 고르기(계정 창)", run: async ({ page, wait, ui }) => {
     await openMy(page, wait, ui);
-    await page.locator("[data-language-settings]").first().click();
+    await page.locator("[data-app-chrome] button").last().click();
+    await page.locator("[data-app-language]").first().click();
     await wait(2000);
   } },
   { id: "feedback-sheet", label: "공지·제보 게시판 → 제보하기", run: async ({ page, wait, ui }) => {
@@ -216,7 +217,7 @@ const SCENES = [
     await page.getByRole("button", { name: exactly(ui.feedbackOpen) }).first().click();
     await wait(2000);
   } },
-  { id: "guide-bottom", label: "사용법(?) — 맨 아래", run: async ({ page, wait, ui }) => {
+  { id: "guide-bottom", label: "사용법(?) — 맨 아래, NEXT_PUBLIC_GUIDE=1 빌드에서만", run: async ({ page, wait, ui }) => {
     await openMy(page, wait, ui);
     await page.getByRole("button", { name: exactly(ui.guideOpen) }).first().click();
     await wait(3000);

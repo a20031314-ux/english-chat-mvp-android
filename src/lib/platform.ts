@@ -95,6 +95,11 @@ export function adsAvailable(): boolean {
   return appPlatform() === "android";
 }
 
+/** 결제 화면의 "광고 없음" 줄. iOS는 무료에도 광고가 없어 구독의 이점으로 적지 않는다(웹은 AdSense가 있음). */
+export function noAdsIsPerk(platform: AppPlatform = appPlatform()): boolean {
+  return platform !== "ios";
+}
+
 /**
  * 다른 스토어에서 이미 구독 중인지(사용자 결정 2026-10-20: 안드로이드 구독자는 아이폰에서 결제를 막는다,
  * 거꾸로도 같게). RevenueCat 권한의 `store`("PLAY_STORE"·"APP_STORE"…)를 보고, 이 기기와 다른 스토어면
@@ -136,7 +141,7 @@ export function videoImportAvailable(platform: AppPlatform = appPlatform()): boo
 }
 
 /**
- * "준비 중"으로만 보이는 것(문제 없는 시험 유형·없는 모의고사·읽기)을 보여 줄지. 애플은 아직 안 되는 것이 보이는 앱을 미완성으로 본다
+ * "준비 중"으로만 보이는 것(문제 없는 시험 유형)을 보여 줄지. 애플은 아직 안 되는 것이 보이는 앱을 미완성으로 본다
  * (심사 지침 2.1(a) 임시 내용 금지) — iOS는 열린 것만 보인다.
  */
 export function upcomingShown(platform: AppPlatform = appPlatform()): boolean {

@@ -26,7 +26,7 @@ await api("/api/learner/self-check", { language: LEARN, stage: `${LEARN}-1` });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: "dark", permissions: ["microphone"] });
 await ctx.addInitScript(([learn, locale]) => {
   localStorage.setItem("appTargetLanguage", learn); localStorage.setItem("appUiLocale", locale); localStorage.setItem("whatsNewSeenVersion", "9.99");
-  localStorage.setItem("appFeatures", JSON.stringify({ off: [], chosen: true })); localStorage.setItem("roleplayCaptions", "1");
+  localStorage.setItem("roleplayCaptions", "1");
   localStorage.setItem("callInfoSeen.v1", "1");
 }, [LEARN, LOCALE]);
 const page = await ctx.newPage();

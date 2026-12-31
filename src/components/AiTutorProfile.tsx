@@ -274,8 +274,9 @@ export function AiTutorSheet({
       {desk.memo?.summary ? (
         <MemoCard memo={desk.memo} locale={locale} label={ui.packSeeRetro} onLeave={onClose} />
       ) : null}
-      {/* 사람 프로필처럼: 팔로우(대화 탭에 그 튜터 줄) · 메시지(그 튜터와의 AI 대화) · 통화 기록 — 차단·신고는 기본 튜터라 없음. */}
-      <div className={`mt-4 grid gap-2 border-t border-white/10 pt-3 ${["grid-cols-1", "grid-cols-2", "grid-cols-3"][Number(canFollow) + Number(chatOpen)]}`}>
+      {/* 사람 프로필처럼: 팔로우(대화 탭에 그 튜터 줄) · 메시지(그 튜터와의 AI 대화). 통화 기록은 회화 탭 — 차단·신고는 기본 튜터라 없음. */}
+      {canFollow || chatOpen ? (
+      <div className={`mt-4 grid gap-2 border-t border-white/10 pt-3 ${canFollow && chatOpen ? "grid-cols-2" : "grid-cols-1"}`}>
         {canFollow ? (
         <button
           type="button"
@@ -291,12 +292,8 @@ export function AiTutorSheet({
             💬 {ui.homeTabChat}
           </button>
         ) : null}
-        {canCall ? (
-          <button type="button" onClick={go(() => sendAppIntent("openCall", {}))} className={small}>
-            {ui.callRecordsTitle}
-          </button>
-        ) : null}
       </div>
+      ) : null}
       {/* 채팅 ⋮에 있는 것과 같은 튜터 설정 — 채팅을 숨긴 동안은 여기서만. */}
       <TutorSettings ui={ui} locale={locale} targetLanguage={targetLanguage} className="mt-3 border-b border-line" />
     </ProfileFrame>

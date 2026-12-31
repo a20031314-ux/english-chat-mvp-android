@@ -64,7 +64,6 @@
     "unused": [],
     "duplicate": [
       "dictionaryStage+stageNumber",
-      "featurePickSkip+quizSkip",
       "myViewMap+vocabByStage",
       "partVocab+vocabFilterWords",
       "homeTabTalk+homeworkTalk",
@@ -76,7 +75,6 @@
       "amountFrames+framesTitle",
       "chatReading+roleplayTranslations+translate+translation",
       "homeTabPeople+topicPeople",
-      "explanation+featureViewList",
       "replayType+tlWrite",
       "discoverTopicTravel+selfUseTravel",
       "dictionaryExample+example",

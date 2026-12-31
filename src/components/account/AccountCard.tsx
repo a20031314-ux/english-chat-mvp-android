@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { UICopy } from "@/lib/copy";
 import { CountryMark, FactsEditor, ShowToggles } from "./ProfileFacts";
 import { factsOf, showOf, type ProfileFacts, type ProfileShow } from "@/lib/account/profileFacts";
@@ -236,7 +236,8 @@ function AvatarFace({ account, size }: { account: PublicAccount | null; size: nu
   );
 }
 
-export function AccountCard({ ui, locale, compact = false }: { ui: UICopy; locale: string; compact?: boolean }) {
+/** `settings`: 계정 창 맨 위에 두는 앱 설정 줄(상단바의 카드만 — 앱 언어). 로그인하지 않아도 열린다. */
+export function AccountCard({ ui, locale, compact = false, settings }: { ui: UICopy; locale: string; compact?: boolean; settings?: ReactNode }) {
   const account = useAccount();
   const [open, setOpen] = useState(false);
   const [config, setConfig] = useState<AuthConfig | null>(null);
@@ -267,8 +268,8 @@ export function AccountCard({ ui, locale, compact = false }: { ui: UICopy; local
   };
 
   const canSignIn = Boolean(config && (config.password || config.googleClientId || config.email));
-  // 로그인 방식이 하나도 켜지지 않았으면(서버 설정 전) 카드를 숨긴다.
-  if (!account && !canSignIn) return null;
+  // 로그인 방식이 하나도 켜지지 않았고(서버 설정 전) 보여 줄 설정도 없으면 카드를 숨긴다.
+  if (!account && !canSignIn && !settings) return null;
 
   const openSheet = () => {
     setOpenedSignedOut(!account);
@@ -299,7 +300,7 @@ export function AccountCard({ ui, locale, compact = false }: { ui: UICopy; local
                 {account.profile.nickname || ui.accountNoNickname}
               </span>
               {/* No bio: leave it empty — no prompt text in its place (hub/app/DESIGN.md, 2026-10-23). */}
-              {account.profile.bio ? (
+              {account.profile.bio && socialFeaturesEnabled() ? (
                 <span dir="auto" className="mt-0.5 line-clamp-2 block whitespace-pre-line text-[12px] leading-relaxed text-slate-400">
                   {account.profile.bio}
                 </span>
@@ -333,10 +334,10 @@ export function AccountCard({ ui, locale, compact = false }: { ui: UICopy; local
                 setup ? (
                   <FactsSetup locale={locale} account={account} onDone={() => setSetup(false)} />
                 ) : (
-                  <ProfileEditor ui={ui} locale={locale} account={account} onClose={() => setOpen(false)} />
+                  <ProfileEditor ui={ui} locale={locale} account={account} settings={settings} onClose={() => setOpen(false)} />
                 )
               ) : (
-                <LoginPanel ui={ui} locale={locale} config={config} onClose={() => setOpen(false)} />
+                <LoginPanel ui={ui} locale={locale} config={config} settings={settings} onClose={() => setOpen(false)} />
               )}
             </div>
           </div>
@@ -372,10 +373,11 @@ const inputClass =
 const primaryClass =
   "w-full rounded-lg bg-[#e8e8e4] px-3 py-2.5 text-[14px] font-medium text-neutral-900 hover:bg-white disabled:opacity-50";
 
-function LoginPanel({ ui, locale, config, onClose }: {
+function LoginPanel({ ui, locale, config, settings, onClose }: {
   ui: UICopy;
   locale: string;
   config: AuthConfig | null;
+  settings?: ReactNode;
   onClose: () => void;
 }) {
   const [mode, setMode] = useState<"login" | "signup">("login");
@@ -434,6 +436,7 @@ function LoginPanel({ ui, locale, config, onClose }: {
     <>
       <SheetHeader title={ui.accountLoginTitle} onClose={onClose} closeLabel={ui.accountClose} />
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
+        {settings ? <div className="mb-4">{settings}</div> : null}
         <p className="text-[12px] leading-relaxed text-slate-400">{ui.accountLoginHint}</p>
         {nothing ? <p className="mt-4 text-[13px] text-amber-200">{ui.accountUnavailable}</p> : null}
 
@@ -642,7 +645,7 @@ async function shrinkPhoto(file: File): Promise<string | null> {
   }
 }
 
-function ProfileEditor({ ui, locale, account, onClose }: { ui: UICopy; locale: string; account: PublicAccount; onClose: () => void }) {
+function ProfileEditor({ ui, locale, account, settings, onClose }: { ui: UICopy; locale: string; account: PublicAccount; settings?: ReactNode; onClose: () => void }) {
   const [nickname, setNickname] = useState(account.profile.nickname);
   const [facts, setFacts] = useState<ProfileFacts>(() => factsOf(account.profile.facts));
   const [show, setShow] = useState<ProfileShow>(() => showOf(account.profile.show));
@@ -716,6 +719,7 @@ function ProfileEditor({ ui, locale, account, onClose }: { ui: UICopy; locale: s
         }
       />
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
+        {settings ? <div className="mb-5">{settings}</div> : null}
         <div className="flex items-center gap-4">
           <Avatar account={preview} size={72} locale={locale} />
           <div className="flex flex-col items-start gap-2">
@@ -765,6 +769,8 @@ function ProfileEditor({ ui, locale, account, onClose }: { ui: UICopy; locale: s
           />
         </label>
 
+        {/* 자기소개와 아래 보일 칸은 다른 사람에게 보이는 것 — 커뮤니티가 숨어 있으면 없다(적어 둔 것은 그대로 남는다). */}
+        {socialFeaturesEnabled() ? (
         <label className="mt-4 block">
           <span className="flex justify-between text-[12px] text-slate-400">
             {ui.accountBio}
@@ -779,19 +785,25 @@ function ProfileEditor({ ui, locale, account, onClose }: { ui: UICopy; locale: s
             className={`${inputClass} mt-1.5 resize-none leading-relaxed`}
           />
         </label>
+        ) : null}
 
         <p className="mt-5 text-note font-semibold text-slate-200">{profileCopy(locale).aboutMe}</p>
         <FactsEditor locale={locale} facts={facts} onChange={setFacts} />
 
-        {/* 프로필에 보일 칸 + 사람 목록에서 숨기기(있던 스위치를 이 묶음으로 옮김). 사람 기능이 없으면 숨기기 줄은 없다. */}
-        <ShowToggles
-          locale={locale}
-          show={show}
-          onShow={setShow}
-          {...(socialFeaturesEnabled()
-            ? { hidden, onHidden: setHidden, hiddenLabel: ui.accountHideFromPeople, receipts, onReceipts: setReceipts, receiptsLabel: ui.accountReadReceipts }
-            : {})}
-        />
+        {/* 프로필에 보일 칸 + 사람 목록에서 숨기기 · 읽음 표시. */}
+        {socialFeaturesEnabled() ? (
+          <ShowToggles
+            locale={locale}
+            show={show}
+            onShow={setShow}
+            hidden={hidden}
+            onHidden={setHidden}
+            hiddenLabel={ui.accountHideFromPeople}
+            receipts={receipts}
+            onReceipts={setReceipts}
+            receiptsLabel={ui.accountReadReceipts}
+          />
+        ) : null}
 
         {message ? <p className="mt-3 text-[12px] text-rose-300">{message}</p> : null}
 
