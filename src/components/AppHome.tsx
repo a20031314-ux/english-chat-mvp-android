@@ -7,7 +7,7 @@ import { aiChatOpen } from "@/lib/aiChat";
 import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { warmUpAds } from "@/lib/ads";
 import { ChatWindow } from "@/components/ChatWindow";
-import { FirstLanguagePick, LanguageSettingsButton } from "@/components/LanguagePick";
+import { AppLanguageRow, FirstLanguagePick, LanguageSettingsButton } from "@/components/LanguagePick";
 import { AccountCard, LearnsSync } from "@/components/account/AccountCard";
 import { EnglishAnalysisProvider } from "@/components/EnglishAnalysisProvider";
 import { ExpressionInsightProvider } from "@/components/ExpressionInsightProvider";
@@ -47,7 +47,9 @@ import { useGroups } from "@/components/rooms/RoomGroups";
 import { readCachedAccount, subscribeSession } from "@/lib/account/session";
 import { readMiniRoom, subscribeMiniRoom } from "@/lib/rooms/miniRoom";
 import { inviteRewardsActive, isIosApp, socialFeaturesEnabled } from "@/lib/platform";
-import { bottomTabs, featureOfTab, isFeatureOn, readFeatures, readFeaturesOnServer, subscribeFeatures, type FeatureId } from "@/lib/features";
+import { bottomTabs } from "@/lib/features";
+import { guideOpen } from "@/lib/guideOpen";
+import { useVideoOpen, videoOpen } from "@/lib/videoOpen";
 import { LearningLanguageProvider, useLearningLanguage } from "@/contexts/LearningLanguageContext";
 import { useUiCopy } from "@/hooks/useUiCopy";
 import { APP_LOCALE_STORAGE_KEY, isLocale, readAppLocale, type Locale } from "@/lib/copy";
@@ -61,14 +63,13 @@ import {
 const noSubscribe = () => () => {};
 
 /**
- * 화면 id. `roleplay`(통화)는 2026-10-23부터 탭이 아니다 — 여기 남은 것은 옛 링크(`?screen=roleplay`)·사용법 장·
- * 쓸 기능 고르기의 이름이라서다. `openTab("roleplay")`는 탭을 바꾸지 않고 `startCall`을 보내고, 통화는 `CallHost`가 띄운다.
+ * 화면 id. `roleplay`(통화)는 2026-10-23부터 탭이 아니다 — 여기 남은 것은 옛 링크(`?screen=roleplay`)·사용법 장의 이름이라서다. `openTab("roleplay")`는 탭을 바꾸지 않고 `startCall`을 보내고, 통화는 `CallHost`가 띄운다.
  */
 export type AppTab = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random" | "exam" | "log";
 
 const TABS: AppTab[] = ["map", "chat", "roleplay", "video", "vocab", "rooms", "people", "messages", "talk", "random", "exam", "log"];
 /**
- * 하단 탭(사용자 2026-12-29): 영어는 시험(exam) · 회화(talk) · 영상(video), 시험이 없는 언어는 홈(map) · 회화 · 영상 · 기록(log) — lib/features.ts bottomTabs.
+ * 하단 탭(사용자 2026-12-29): 영어는 시험(exam) · 회화(talk), 시험이 없는 언어는 홈(map) · 회화 · 기록(log) — lib/features.ts bottomTabs. 옛 영상 학습(video)은 남은 사람만(lib/videoOpen.ts).
  * 회화는 AI 튜터 카드·숙제·지난 통화(SoloTalkTab), 커뮤니티를 다시 열면 1:1·단체방까지 있는 대화 목록(MessagesTab).
  * AI 채팅은 회화 안에서 열리는 화면이라 하단에서는 회화가 켜져 보이고, 위에 "‹ 회화"가 생긴다.
  */
@@ -106,14 +107,6 @@ function tabOfLink(raw: string | null | undefined): AppTab {
 
 type HistoryState = { talkbankScreen?: AppTab };
 
-/** 숨긴 기능 → 사용법에서 그 기능의 장(guide/content.ts GUIDE_CHAPTERS). */
-const FEATURE_CHAPTER: Record<FeatureId, string> = {
-  call: "ai-call",
-  video: "video",
-  people: "people",
-  rooms: "rooms",
-};
-
 function AppHomeInner({
   locale,
   setLocale,
@@ -127,14 +120,9 @@ function AppHomeInner({
   // Hidden rather than shown empty: only English has scenarios written, so a
   // learner of anything else would get a tab with nothing behind it.
   const roleplayAvailable = hasRoleplay(targetLanguage);
-  // 쓸 기능 고르기(lib/features.ts): 숨긴 기능은 탭·버튼에서 빠진다. 창구 모드는 창구 탭 그대로(고르기 없음).
   const door = useSyncExternalStore(noSubscribe, readEntryDoor, () => null);
-  const features = useSyncExternalStore(subscribeFeatures, readFeatures, readFeaturesOnServer);
   // 처음 설치: 배울 언어를 고르기 전에는 앱 화면을 그리지 않는다(영어로 미리 불러오지 않게, lib/firstLanguage.ts).
   const pickPending = useSyncExternalStore(subscribeLanguagePick, languagePickPending, () => false);
-  const featureOff: FeatureId[] = door ? [] : features.off;
-  const featureOn = (feature: FeatureId) => isFeatureOn(featureOff, feature);
-  const callOn = roleplayAvailable && featureOn("call");
 
   // Derived rather than synced back into state. Switching the target language
   // can pull the tab out from under the person standing on it — including via
@@ -144,30 +132,28 @@ function AppHomeInner({
   // 말하는 방: 하단 탭. 커뮤니티를 숨긴 동안(`lib/community.ts`)과 iOS 1차엔 방·메시지를 통째로 끈다
   // (`lib/platform.ts`) — 그때는 탭도 ?screen=rooms도 채팅으로.
   const socialOn = useSyncExternalStore(noSubscribe, socialFeaturesEnabled, () => false);
-  // 하단을 대화·사람·Room 모양으로 둘지: 플랫폼에 사람 기능이 있고, 사용자가 사람을 숨기지 않았을 때.
-  // 사람을 숨기면 iOS 1차처럼 채팅 · 통화 · 영상 · My(숨긴 것 빼고).
   const inviteOn = useSyncExternalStore(noSubscribe, inviteRewardsActive, () => false);
-  const socialLayout = socialOn && (Boolean(door) || featureOn("people"));
   const examOn = hasExams(targetLanguage);
   const chatOpen = useAiChatOpen();
+  const videoTab = useVideoOpen();
   const tabHidden = (value: AppTab): boolean => {
     if (value === "roleplay" && !roleplayAvailable) return true;
     if (PEOPLE_TABS.includes(value) && !socialFeaturesEnabled()) return true;
     if (value === "exam" && !examOn) return true;
     if (value === "chat" && !chatOpen) return true;
+    if (value === "video" && !videoTab) return true;
     // 시험이 있는 언어에는 홈·기록이 없다(lib/exams.ts wordQuizOpen).
     if ((value === "map" || value === "log") && examOn) return true;
-    const feature = featureOfTab(value);
-    return feature !== null && !featureOn(feature);
+    return false;
   };
   const shownTab: AppTab = tabHidden(tab) ? (tab === "exam" ? "map" : tab === "map" || tab === "log" ? "exam" : "talk") : tab === "messages" ? "talk" : tab;
 
   const miniRoom = useSyncExternalStore(subscribeMiniRoom, readMiniRoom, () => null);
   const signedIn = useSyncExternalStore(subscribeSession, () => readCachedAccount() !== null, () => false);
   // 메시지 목록과 안 읽음 수: 메시지 탭을 보는 동안은 8초, 아니면 30초마다(로그인했을 때만).
-  const inbox = useInbox(socialLayout && signedIn, shownTab === "talk" ? 8_000 : 30_000);
+  const inbox = useInbox(socialOn && signedIn, shownTab === "talk" ? 8_000 : 30_000);
   // 단체방(받은 초대·안 읽음 포함)도 같은 배지에.
-  const groups = useGroups(socialLayout && signedIn, shownTab === "talk" ? 8_000 : 30_000);
+  const groups = useGroups(socialOn && signedIn, shownTab === "talk" ? 8_000 : 30_000);
   const messagesUnread = inbox.unread + groups.unread;
   // 하단에서 켜져 보일 칸: 채팅·통화는 대화 안의 화면.
   const bottomTab: AppTab = TALK_SCREENS.includes(shownTab) ? "talk" : shownTab;
@@ -178,7 +164,7 @@ function AppHomeInner({
     return () => window.clearTimeout(timer);
   }, []);
   const insideTalk = shownTab === "chat";
-  const talkLabel = socialLayout ? ui.homeTabTalk : ui.homeTabSpeak;
+  const talkLabel = socialOn ? ui.homeTabTalk : ui.homeTabSpeak;
 
   useEffect(() => {
     // iOS: 화면은 1배로 고정 — 글자가 16px보다 작은 입력칸을 누르면 WebKit이 확대하고
@@ -246,19 +232,11 @@ function AppHomeInner({
     }
   }, []);
 
-  // 숨긴 기능으로 가려 하면(지도의 "영상에서 보기" 등) 탭을 바꾸지 않고 사용법의 그 장을 연다 — 거기서 다시 켤 수 있다.
-  const offList = door ? "" : features.off.join(",");
   const openTab = useCallback(
     (asked: AppTab) => {
       // 사람 기능이 없는 앱에서 옛 버튼·링크가 그 탭을 부르면 회화로(사용법에도 그 장이 없다).
-      const closed = (PEOPLE_TABS.includes(asked) && !socialFeaturesEnabled()) || (asked === "chat" && !aiChatOpen());
+      const closed = (PEOPLE_TABS.includes(asked) && !socialFeaturesEnabled()) || (asked === "chat" && !aiChatOpen()) || (asked === "video" && !videoOpen());
       const requested: AppTab = closed ? "talk" : asked;
-      const feature = featureOfTab(requested);
-      const hidden = feature !== null && !isFeatureOn(offList ? (offList.split(",") as FeatureId[]) : [], feature) ? feature : null;
-      if (hidden) {
-        sendAppIntent("openGuide", { chapter: FEATURE_CHAPTER[hidden], hidden: true });
-        return;
-      }
       // AI 통화는 탭이 아니다(2026-10-23): 📞·"통화 해보기"는 바로 통화(CallHost), 화면은 그대로.
       if (requested === "roleplay") {
         sendAppIntent("startCall", {});
@@ -270,7 +248,7 @@ function AppHomeInner({
       setTab(next);
       syncUrl(next);
     },
-    [syncUrl, offList],
+    [syncUrl],
   );
 
   // The study map sends learners to the tab a topic is practised in.
@@ -297,8 +275,8 @@ function AppHomeInner({
     rooms: ui.homeTabRooms,
     random: ui.homeTabRandom,
   };
-  // 창구 모드(lib/doors.ts, 웹의 창구 주소): 하단은 그 창구의 탭만, 그 순서로. 아니면 쓸 기능 고르기의 하단 탭(구조도 미리보기와 같은 계산).
-  const tabIds: AppTab[] = door ? door.tabs : bottomTabs(featureOff, { social: socialOn, exam: examOn });
+  // 창구 모드(lib/doors.ts, 웹의 창구 주소): 하단은 그 창구의 탭만, 그 순서로. 아니면 lib/features.ts bottomTabs.
+  const tabIds: AppTab[] = door ? door.tabs : bottomTabs({ social: socialOn, exam: examOn, video: videoTab });
   const shownItems = tabIds.filter((id) => !tabHidden(id)).map((id) => ({ id, label: labelOf[id] ?? "" }));
   // 창구 모드면 브라우저 탭·홈 화면 이름도 그 창구. Next가 머리말 제목을 다시 쓰면 다시 맞춘다.
   useEffect(() => {
@@ -316,7 +294,7 @@ function AppHomeInner({
   const guideGo: GuideGo[] = [
     ...(chatOpen ? (["chat"] as const) : []),
     ...(roleplayAvailable ? (["roleplay"] as const) : []),
-    "video",
+    ...(videoTab ? (["video"] as const) : []),
     ...(examOn ? [] : (["map"] as const)),
     ...(socialOn ? (["talk", "people", "rooms"] as const) : []),
   ];
@@ -357,22 +335,14 @@ function AppHomeInner({
                   {door.name}
                 </span>
               ) : null}
-              {/* 언어는 여기서만 바꾼다: 지금 배우는 언어 국기 → 언어 설정(2026-10-31). */}
-              <LanguageSettingsButton ui={ui} locale={locale} onLocale={setLocale} />
+              {/* 배울 언어 국기 — 고를 언어가 둘 이상인 사람에게만. 앱 언어는 계정 창(AppLanguageRow). */}
+              <LanguageSettingsButton ui={ui} locale={locale} />
               <BillingOpenButton ui={ui} />
               {/* 사람 탭은 말하는 방의 일부라 사용법도 말하는 방 것을 연다. */}
-              <GuideButton
-                ui={ui}
-                locale={locale}
-                tab={shownTab}
-                availableGo={guideGo}
-                onGo={goFromGuide}
-                features={door ? null : features}
-                onChosen={() => openTab("map")}
-              />
+              {guideOpen() ? <GuideButton ui={ui} locale={locale} tab={shownTab} availableGo={guideGo} onGo={goFromGuide} /> : null}
               <NoticeBoardButton ui={ui} locale={locale} tab={shownTab} />
               <span className="ms-auto flex">
-                <AccountCard ui={ui} locale={locale} compact />
+                <AccountCard ui={ui} locale={locale} compact settings={<AppLanguageRow ui={ui} locale={locale} onLocale={setLocale} />} />
               </span>
             </div>
             {/* Above everything, because it is about everything: this is the
@@ -401,12 +371,12 @@ function AppHomeInner({
                   tabMode
                   locale={locale}
                   back={insideTalk ? { label: talkLabel, unread: messagesUnread, onBack: () => openTab("talk") } : null}
-                  onCall={callOn ? () => openTab("roleplay") : null}
+                  onCall={roleplayAvailable ? () => openTab("roleplay") : null}
                   callLabel={ui.talkAiCall}
                 />
               </div> : null}
 
-              <div
+              {videoTab ? <div
                 className={
                   shownTab === "video"
                     ? "h-full"
@@ -420,7 +390,7 @@ function AppHomeInner({
                   ui={ui}
                   active={shownTab === "video"}
                 />
-              </div>
+              </div> : null}
 
               {shownTab === "map" ? (
                 <StudyMapTab
@@ -438,18 +408,18 @@ function AppHomeInner({
 
               {shownTab === "exam" ? <ExamTab ui={ui} locale={locale} /> : null}
 
-              {shownTab === "talk" && !socialLayout ? (
+              {shownTab === "talk" && !socialOn ? (
                 <SoloTalkTab
                   key={targetLanguage}
                   ui={ui}
                   locale={locale}
                   targetLanguage={targetLanguage}
-                  canCall={callOn}
+                  canCall={roleplayAvailable}
                   onChat={chatWith}
                 />
               ) : null}
 
-              {shownTab === "talk" && socialLayout ? (
+              {shownTab === "talk" && socialOn ? (
                 <MessagesTab
                   ui={ui}
                   locale={locale}
@@ -463,7 +433,7 @@ function AppHomeInner({
                     <>
                       <AiTutorRows
                         ui={ui}
-                        canCall={callOn}
+                        canCall={roleplayAvailable}
                         onChat={chatWith}
                         onCall={(gender) => callTutor(targetLanguage, gender)}
                         targetLanguage={targetLanguage}
@@ -473,13 +443,13 @@ function AppHomeInner({
                 />
               ) : null}
 
-              {shownTab === "people" && socialLayout ? (
+              {shownTab === "people" && socialOn ? (
                 <PeopleTab
                   ui={ui}
                   locale={locale}
                   targetLanguage={targetLanguage}
                   teams={groups.groups.filter((row) => row.group.team && !row.invite)}
-                  canCall={callOn}
+                  canCall={roleplayAvailable}
                   onOpenGroup={(groupId) => {
                     openTab("talk");
                     requestGroup(groupId);
@@ -500,11 +470,11 @@ function AppHomeInner({
                 targetLanguage={targetLanguage}
                 nativeLanguage={isLearningLanguageCode(locale) ? locale : DEFAULT_LEARNING_LANGUAGE_CODE}
                 ui={ui}
-                enabled={Boolean(door) ? roleplayAvailable : callOn}
+                enabled={roleplayAvailable}
               />
               {/* 초대 링크로 열었을 때 한 번(설치 직후 첫 실행 포함). */}
               {/* 처음 설치면 기능 고르기를 마친 뒤에. */}
-              {inviteOn && (door || features.chosen) ? <InviteWelcome ui={ui} locale={locale} social={socialOn} onOpenTab={openTab} /> : null}
+              {inviteOn ? <InviteWelcome ui={ui} locale={locale} social={socialOn} onOpenTab={openTab} /> : null}
               {/* 친구 초대 보상 소식(지급·단계 보상)을 앱을 열 때 한 번. 이때 서버가 사용한 날도 센다. */}
               {inviteOn && signedIn ? <InviteNewsSheet ui={ui} locale={locale} /> : null}
             </div>

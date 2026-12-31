@@ -15,7 +15,11 @@ const CHAT_KEPT_KEY = "ec_chat_kept";
 const listeners = new Set<() => void>();
 
 export function aiChatOpen(): boolean {
-  if (AI_CHAT_OPEN || process.env.NEXT_PUBLIC_AI_CHAT?.trim() === "1") return true;
+  return AI_CHAT_OPEN || process.env.NEXT_PUBLIC_AI_CHAT?.trim() === "1" || keptSubscriber();
+}
+
+/** 숨기기 전부터 구독 중인 사람인지(이 폰에 적어 둔 값) — 영상 학습 탭도 같은 값을 본다(lib/videoOpen.ts). */
+export function keptSubscriber(): boolean {
   if (typeof window === "undefined") return false;
   try {
     return window.localStorage.getItem(CHAT_KEPT_KEY) === "1";

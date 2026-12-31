@@ -153,7 +153,7 @@ export function simulate(type, terms, o) {
     let limit = chatCap;
     const perSession = Math.ceil(type.chats / type.sessions);
     for (let s = 0; s < type.sessions; s += 1) {
-      // 홈 아래·영상 목록(economics.json native) — 세션마다.
+      // 홈 아래(economics.json native) — 세션마다.
       if (ads && o.ads.nativeEnabled) n.native += o.assume.native.perSession;
       let sent = 0;
       while (sent < perSession && today < type.chats) {

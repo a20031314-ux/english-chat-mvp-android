@@ -392,7 +392,7 @@ const SCENES = [
   },
   {
     id: "video-library",
-    label: "영상 — 이달의 영상 목록",
+    label: "영상 — 이달의 영상 목록, NEXT_PUBLIC_VIDEO=1 빌드에서만",
     async run({ page, ui, wait }) {
       await page.goto(`${BASE}/?screen=video`, { waitUntil: "domcontentloaded" });
       await wait(4000);
@@ -403,7 +403,7 @@ const SCENES = [
   },
   {
     id: "guide",
-    label: "사용법(?) 시트",
+    label: "사용법(?) 시트 — NEXT_PUBLIC_GUIDE=1 빌드에서만",
     async run({ page, ui, wait }) {
       await page.goto(`${BASE}/?screen=chat`, { waitUntil: "domcontentloaded" });
       await wait(3000);

@@ -7,7 +7,7 @@ export function VideoUrlInput({
   ui,
   value,
   error,
-  hint,
+  left,
   onChange,
   onSubmit,
   library,
@@ -17,12 +17,13 @@ export function VideoUrlInput({
   ui: UICopy;
   value: string;
   error: string | null;
-  hint?: string | null;
+  /** 남은 가져오기 포인트 한 줄(가져오기가 요금제에 든 사람만). */
+  left?: string | null;
   onChange: (value: string) => void;
   onSubmit: () => void;
   library?: ReactNode;
   children?: ReactNode;
-  /** false면 링크 붙여 가져오기(입력창·설명·차감 안내)를 빼고 라이브러리만(iOS 1차, platform.ts videoImportAvailable). */
+  /** false면 링크 붙여 가져오기(입력창·남은 포인트)를 빼고 라이브러리만(iOS 1차, platform.ts videoImportAvailable). */
   allowImport?: boolean;
 }) {
   const handleSubmit = (event: FormEvent) => {
@@ -35,16 +36,6 @@ export function VideoUrlInput({
       <p className="text-center text-lg font-semibold text-white">
         {ui.videoLearnHeadline}
       </p>
-      {allowImport ? (
-        <p className="mt-2 text-center text-sm leading-relaxed text-slate-400">
-          {ui.videoLearnBody}
-        </p>
-      ) : null}
-      {allowImport && hint ? (
-        <p className="mt-2 text-center text-xs leading-relaxed text-slate-500">
-          {hint}
-        </p>
-      ) : null}
       {library}
       {allowImport ? (
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-3">
@@ -63,6 +54,7 @@ export function VideoUrlInput({
         >
           {ui.videoLearnLoad}
         </button>
+        {left ? <p className="text-center text-caption text-slate-400">{left}</p> : null}
       </form>
       ) : null}
       {error ? (

@@ -764,13 +764,6 @@ export function VideoLearningTab({
           ) : null}
           <TabTitle tab="video" label={ui.homeTabVideo} />
         </div>
-        {/* 영상 · 읽기 — 읽기는 아직 자료가 없어 눌리지 않는다. */}
-        {phase === "input" ? (
-          <div role="group" className="flex gap-1.5 text-caption">
-            <span aria-current="true" className="rounded-full bg-platinum px-3 py-1 font-semibold text-canvas">{ui.discoverTypeVideo}</span>
-            <span data-reading-soon className="rounded-full border border-line px-3 py-1 text-slate-500">{`${ui.discoverTypeReading} · ${ui.examSoon}`}</span>
-          </div>
-        ) : null}
       </header>
 
       {phase === "input" || phase === "extracting" ? (
@@ -789,21 +782,7 @@ export function VideoLearningTab({
             allowImport={importOn}
             value={draftUrl}
             error={urlError}
-            hint={
-              libraryOpen
-                ? ui.videoLearnQuotaHint
-                    .replace("{used}", String(getImportPointsUsed()))
-                    .replace(
-                      "{limit}",
-                      String(monthlyImportPoints(true)),
-                    )
-                : ui.videoLearnQuotaHint
-                    .replace(
-                      "{used}",
-                      String(getCatalogTrialVideoIds().length),
-                    )
-                    .replace("{limit}", String(FREE_CATALOG_TRIAL_COUNT))
-            }
+            left={libraryOpen ? ui.videoLearnQuotaHint.replace("{left}", String(Math.max(0, monthlyImportPoints(true) - getImportPointsUsed()))) : null}
             onChange={(value) => {
               setDraftUrl(value);
               setUrlError(null);
@@ -819,7 +798,6 @@ export function VideoLearningTab({
                 isPremium={libraryOpen}
                 preparingVideoId={phase === "extracting" ? videoId : null}
                 progressPercent={progressPercent}
-                adsActive={active}
                 onOpen={(url, durationSeconds) => loadVideo(url, durationSeconds)}
                 onLocked={() => {
                   setUrlError(ui.videoLearnCatalogLocked);
