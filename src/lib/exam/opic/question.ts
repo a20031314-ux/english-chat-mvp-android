@@ -3,6 +3,9 @@
 export type Kind = "describe" | "past" | "compare" | "solve" | "intro" | "routine" | "ask" | "issue";
 export type Question = { id: string; kind: Kind; text: string };
 
+/** 롤플레이처럼 상황을 주는 문항인가(mock.ts·drill.ts·study.json의 첫마디). */
+export const isSituation = (text: string): boolean => text.startsWith("Here is a situation");
+
 /** 스스로 고른 말하기 수준 1~6. 1~2는 쉬운 질문. */
 export type Level = 1 | 2 | 3 | 4 | 5 | 6;
 export const LEVELS: readonly Level[] = [1, 2, 3, 4, 5, 6];
