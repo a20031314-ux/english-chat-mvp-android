@@ -205,7 +205,7 @@ export function RoleplayScreen({
   // 자막 해석 켬/끔(2026-11-06) — 자막 줄을 누르면 바뀌고 다음 줄·다음 통화도 그대로.
   const [showMeaning, toggleMeaning] = useStoredToggle(CALL_MEANING_KEY, lettersBeginner);
   // 통화는 하나(2026-11-19 사용자 "통화탭을 한 구조로 … 수업모드는 제3튜터로 자막으로" · "게임, 가르치기도 그냥 합치고"):
-  // 튜터는 대화만, 고친 말은 코치(짝 튜터) 띠가 화면에 — 따라 말하면 앱이 낱말 대조로 채점(transcriptMarks.ts gradeRedo).
+  // 튜터는 대화만, 고친 말은 코치 띠가 화면에 — 따라 말하면 앱이 낱말 대조로 채점(transcriptMarks.ts gradeRedo).
   /** 코치 띠의 바른 문장 — 다음 차례에 따라 말하면 채점. tries = 따라 말해 본 횟수. */
   const [redo, setRedo] = useState<{ line: string; tries: number }>({ line: "", tries: 0 });
   /** 코치 띠 — 고친 말·더 자연스러운 말(lib/roleplay/transcriptMarks.ts nextCoachCard). */
@@ -1189,7 +1189,7 @@ export function RoleplayScreen({
         <CallHeader
           ui={ui}
           title={headTitle}
-          subtitle={timeLine ?? scenario.tutorRole}
+          subtitle={timeLine ?? cast?.role ?? scenario.tutorRole}
           onClose={closeEnd}
         />
         {/* The end screen scrolls as a whole between header and close — summary and homework used up the height and clipped the transcript pages (2026-11-18). */}
@@ -1215,7 +1215,6 @@ export function RoleplayScreen({
             level={state?.difficulty.level ?? 2}
             isPremium={isPremium}
             gender={tutorGender}
-            name={cast?.name}
             voice={voice || undefined}
             justEnded
           />

@@ -64,12 +64,6 @@ export function serverTutorGender(code: LearningLanguageCode | string | null | u
   return isTutorGender(raw) ? raw : PARTNERS[getLearningLanguage(code).code].legacy;
 }
 
-/** 이 언어의 여자·남자 튜터 — 고르는 칸에 이름을 보여 줄 때. */
-export function tutorChoices(code: LearningLanguageCode | string | null | undefined): Record<TutorGender, string> {
-  const profile = PARTNERS[getLearningLanguage(code).code];
-  return { f: profile.f.givenName, m: profile.m.givenName };
-}
-
 /**
  * 이 목소리가 그 언어 튜터 중 누구 것인가(여자·남자) — 튜터 목소리가 아니면 null.
  * /api/tts가 튜터 목소리로 읽을 때 그 사람의 목소리 지시(tutorPersona.ts)를 붙이려고(2026-11-02).

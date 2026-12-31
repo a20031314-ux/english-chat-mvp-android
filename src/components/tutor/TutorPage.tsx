@@ -72,12 +72,12 @@ function Page({ ui, locale, language, tutor, canCall, onClose }: { ui: UICopy; l
   const voice = voiceLabels(t, language).find((one) => one.id === tutor.voice)?.name ?? "";
   const rows: [MakerStep, string, string][] = [
     ["name", t.name, tutor.name],
-    ["type", t.who, tutor.role || t.none],
+    ["type", t.who, tutor.role || ui.talkAiTutor],
     ...(tutor.job ? [["job", tutor.type === "interview" ? t.applyJob : t.job, tutor.job] as [MakerStep, string, string]] : tutor.me ? [["own", t.me, tutor.me] as [MakerStep, string, string]] : []),
-    ["traits", t.traits, tutor.traits.map((id) => t[`trait_${id}`]).join(", ") || t.none],
-    ["manner", t.manner, tutor.manner ? t[`manner_${tutor.manner}`] : t.none],
+    ["traits", t.traits, tutor.traits.map((id) => t[`trait_${id}`]).join(", ") || t.twistNone],
+    ["manner", t.manner, tutor.manner ? t[`manner_${tutor.manner}`] : t.twistNone],
     ["voice", t.voice, [language === "en" ? (voiceGender(tutor) === "f" ? t.female : t.male) : "", voice, tutor.mood && language === "en" ? t[`mood_${tutor.mood}`] : ""].filter(Boolean).join(" · ")],
-    ["about", t.about, tutor.about || (base ? tutorAbout(language, voiceGender(tutor), locale) : "") || t.none],
+    ["about", t.about, tutor.about || (base ? tutorAbout(language, voiceGender(tutor), locale) : "") || t.twistNone],
   ];
   return (
     <FullScreenLayer>
@@ -94,7 +94,7 @@ function Page({ ui, locale, language, tutor, canCall, onClose }: { ui: UICopy; l
             <div key={step} className="flex items-center gap-3 border-b border-line py-2">
               <div className="min-w-0 flex-1">
                 <dt className="text-note text-slate-400">{name}</dt>
-                <dd dir="auto" className="mt-0.5 text-chat text-ink">{value}</dd>
+                <dd className="mt-0.5 text-chat text-ink"><bdi>{value}</bdi></dd>
               </div>
               <button type="button" data-tutor-edit={step} aria-label={`${name} ${t.edit}`} onClick={() => setEdit(step)} className={ICON_BUTTON}>
                 <LineIcon name="edit" />

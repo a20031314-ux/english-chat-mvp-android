@@ -49,7 +49,7 @@ export type Twist = keyof typeof TWISTS;
 export type VoiceInfo = { id: string; gender: "f" | "m"; place: "us" | "uk"; pitch: "high" | "low"; slug?: string };
 
 /**
- * 영어 목소리 열셋 — 기본 튜터 둘의 목소리(marin·ash)와 Voxtral이 미리 갖춘 열하나.
+ * 영어 목소리 열셋 — 실시간 튜터 목소리 둘(marin·ash)와 Voxtral이 미리 갖춘 열하나.
  * 높음·낮음은 같은 문장을 읽혀 잰 높이(2026-12-31)를 같은 성별 안에서 가른 것.
  */
 export const ENGLISH_VOICES: readonly VoiceInfo[] = [

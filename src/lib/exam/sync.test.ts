@@ -8,6 +8,7 @@ import { forAccount, KEEP, loadAttempts, removeAttempt, saveAttempt, withAudioOf
 import type { MyScript } from "./opic/study.ts";
 import { addAgain, dropAgain, EPISODES, markSeen, readAgain, readPlace, saveScene } from "../scenes/scenes.ts";
 import { keepVocabulary, loadVocabulary, saveVocabularyWords } from "../vocabulary.ts";
+import { loadTutors, removeTutor, saveTutor, tutorVoices } from "../tutors/myTutors.ts";
 import { clearExamRecords, flushExamRecords } from "./sync.ts";
 
 /** 폰 하나 = localStorage 하나. 서버는 메모리 저장소(kv.ts). */
@@ -93,6 +94,24 @@ test("두 기기의 기록이 합쳐지고, 고친 것과 지운 것이 따라�
   assert.equal(await sync(), "done");
   assert.deepEqual(loadScripts().map((row) => [row.id, row.lines[0]!.en]), [["s1", "edited"], ["s3", "three"]]);
   assert.deepEqual(readSolved("toeic"), [{ id: "x", right: true, at: 20 }]);
+});
+
+test("만든 튜터가 다른 기기로 따라가고, 바꾼 것과 지운 것도 따라간다", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  const made = (id: string, name: string, role: string) => ({ id, lang: "ja", at: 1000, name, role, me: "", traits: [], voice: tutorVoices("ja")[0]!.id, about: "" });
+  use(one, "A");
+  saveTutor(made("t1", "Aoi", "隣に住む人"));
+  saveTutor(made("t2", "Ren", "un compañero de clase"));
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadTutors().map((row) => row.role).sort(), ["un compañero de clase", "隣に住む人"].sort());
+  saveTutor({ ...loadTutors().find((row) => row.id === "t1")!, name: "Mio" });
+  removeTutor("t2");
+  assert.equal(await sync(), "done");
+  use(one, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadTutors().map((row) => [row.id, row.name]), [["t1", "Mio"]]);
 });
 
 test("로그인하지 않으면 보내지 않고, 로그인 전 기록은 첫 계정으로만 간다", async () => {

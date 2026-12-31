@@ -92,7 +92,6 @@ export function CallReplay({
   level,
   isPremium,
   gender,
-  name,
   voice: ownVoice,
   openFirst = false,
   justEnded = false,
@@ -108,7 +107,6 @@ export function CallReplay({
   level: number;
   isPremium: boolean;
   gender?: TutorGender;
-  name?: string;
   voice?: string;
   /** 숙제 줄에서 열었을 때 — 숙제 화면을 바로 연다. */
   openFirst?: boolean;
@@ -155,9 +153,9 @@ export function CallReplay({
 
   const body = stored ? (
     homework ? (
-      <HomeworkTabs ui={ui} language={language} locale={locale} stored={stored} quiz={quiz} gender={gender} name={name} voice={ownVoice} isPremium={isPremium} onStored={setStored} />
+      <HomeworkTabs ui={ui} language={language} locale={locale} stored={stored} quiz={quiz} gender={gender} voice={ownVoice} isPremium={isPremium} onStored={setStored} />
     ) : (
-      <SceneChips ui={ui} language={language} locale={locale} stored={stored} hasQuiz={false} gender={gender} name={name} voice={ownVoice} isPremium={isPremium} onStored={setStored} />
+      <SceneChips ui={ui} language={language} locale={locale} stored={stored} hasQuiz={false} gender={gender} voice={ownVoice} isPremium={isPremium} onStored={setStored} />
     )
   ) : loading ? (
     <p className="mt-2 text-meta text-slate-400">{ui.replayMaking}</p>
@@ -179,9 +177,9 @@ export function CallReplay({
       {sheet && stored ? (
         <HomeworkSheet ui={ui} onClose={() => setSheet(false)}>
           {homework ? (
-            <HomeworkTabs ui={ui} language={language} locale={locale} stored={stored} quiz={quiz} gender={gender} name={name} voice={ownVoice} isPremium={isPremium} onStored={setStored} sheet />
+            <HomeworkTabs ui={ui} language={language} locale={locale} stored={stored} quiz={quiz} gender={gender} voice={ownVoice} isPremium={isPremium} onStored={setStored} sheet />
           ) : (
-            <SceneChips ui={ui} language={language} locale={locale} stored={stored} hasQuiz={false} gender={gender} name={name} voice={ownVoice} isPremium={isPremium} onStored={setStored} big />
+            <SceneChips ui={ui} language={language} locale={locale} stored={stored} hasQuiz={false} gender={gender} voice={ownVoice} isPremium={isPremium} onStored={setStored} big />
           )}
         </HomeworkSheet>
       ) : null}
@@ -213,7 +211,6 @@ type Shared = {
   locale: LearningLanguageCode;
   stored: StoredReplay;
   gender?: TutorGender;
-  name?: string;
   voice?: string;
   isPremium: boolean;
   onStored: (row: StoredReplay) => void;
@@ -319,7 +316,6 @@ function SceneChips({
   locale,
   stored,
   gender,
-  name,
   voice: ownVoice,
   isPremium,
   onStored,
@@ -383,7 +379,7 @@ function SceneChips({
           language={language}
           locale={locale}
           scene={sceneAfterQuiz(playing, quiz, language)}
-          gender={gender} name={name} voice={ownVoice}
+          gender={gender} voice={ownVoice}
           isPremium={isPremium}
           onDone={(result) => {
             finishedScene.current = true;
@@ -409,7 +405,6 @@ function ReplayPlayer({
   locale,
   scene,
   gender,
-  name,
   voice: ownVoice,
   isPremium,
   onDone,
@@ -420,7 +415,6 @@ function ReplayPlayer({
   locale: LearningLanguageCode;
   scene: ReplayScene;
   gender?: TutorGender;
-  name?: string;
   voice?: string;
   isPremium: boolean;
   onDone: (result: { ok: number; of: number; whole: boolean }) => void;

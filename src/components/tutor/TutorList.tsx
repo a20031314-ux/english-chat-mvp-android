@@ -23,8 +23,8 @@ export function TutorList({ ui, locale, language, canCall }: { ui: UICopy; local
       <div className="grid auto-rows-fr grid-cols-2 gap-3" data-tutor-list>
         {tutors.map((tutor) => (
           <button key={tutor.id} type="button" data-tutor-card={tutor.id} onClick={() => setOpen(tutor.id)} className={`${CARD} justify-end gap-1`}>
-            <span dir="auto" className="line-clamp-2 text-heading font-bold text-ink">{tutor.name}</span>
-            <span dir="auto" className="line-clamp-2 text-note text-slate-400">{tutor.role || (isBase(tutor) ? ui.talkAiTutor : "")}</span>
+            <span className="line-clamp-2 text-heading font-bold text-ink"><bdi>{tutor.name}</bdi></span>
+            <span className="line-clamp-2 text-note text-slate-400"><bdi>{tutor.role || (isBase(tutor) ? ui.talkAiTutor : "")}</bdi></span>
           </button>
         ))}
         {tutors.length <= TUTORS_MAX ? (

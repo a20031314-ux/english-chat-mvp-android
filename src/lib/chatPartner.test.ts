@@ -25,10 +25,10 @@ test("prompt identity is a native speaker, not a tutor", () => {
 test("every language has a woman and a man tutor; the default is the pictured one, old apps keep the old name", async () => {
   const { TTS_VOICES } = await import("./roleplay/voices.ts");
   const { SUPPORTED_LEARNING_LANGUAGES: LEARNING_LANGUAGES } = await import("./learningLanguages.ts");
-  const { tutorChoices, defaultTutorGender, tutorVoice, serverTutorGender } = await import("./chatPartner.ts");
+  const { defaultTutorGender, tutorVoice, serverTutorGender } = await import("./chatPartner.ts");
   const before: Record<string, string> = { en: "Alex", ko: "Minjun", ja: "Yuki", zh: "Chen", es: "Sofía", fr: "Camille", it: "Luca", pt: "Maria", ru: "Anya", ar: "Omar", id: "Raka", vi: "Linh", th: "Niran", hi: "Arjun" };
   for (const { code } of LEARNING_LANGUAGES) {
-    const names = tutorChoices(code);
+    const names = { f: chatPartnerForLanguage(code, "f").givenName, m: chatPartnerForLanguage(code, "m").givenName };
     assert.notEqual(names.f, names.m, code);
     // 옛 앱(튜터를 안 보냄)에 서버가 쓰는 튜터는 예전 이름 그대로.
     assert.equal(chatPartnerForLanguage(code, serverTutorGender(code, undefined)).givenName, before[code], `${code} old apps unchanged`);

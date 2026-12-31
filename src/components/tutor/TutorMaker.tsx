@@ -156,7 +156,7 @@ export function TutorMaker({ locale, lang, tutor, only, onClose, onSaved }: { lo
         {step === "job" ? <JobStep key={draft.type} t={t} ready={ready} job={draft.job} onPick={pickJob} /> : null}
         {step === "who" ? (
           <>
-            {groupsOf(draft).map(({ group, people }) => {
+            <div>{groupsOf(draft).map(({ group, people }) => {
               const rows = (
                 <div role="radiogroup" aria-label={group || t.who}>
                   {people.map((role) => (
@@ -165,7 +165,7 @@ export function TutorMaker({ locale, lang, tutor, only, onClose, onSaved }: { lo
                 </div>
               );
               return group ? <Fold key={group} title={group} open={people.includes(draft.role)}>{rows}</Fold> : <div key="all">{rows}</div>;
-            })}
+            })}</div>
             {write}
           </>
         ) : null}
@@ -261,10 +261,10 @@ function JobStep({ t, ready, job, onPick }: { t: TutorCopy; ready: Ready | null;
       <Field label={ready ? t.jobSearch : t.job}>
         <input data-tutor-job-text type={ready ? "search" : "text"} dir="auto" value={text} maxLength={CAST_LIMITS.me} onChange={(event) => setText(event.target.value)} className={FIELD} />
       </Field>
-      {ready && !find ? ready.groups.map((group, index) => {
+      {ready && !find ? <div>{ready.groups.map((group, index) => {
         const names = ready.jobs.filter((one) => one.group === index).map((one) => one.name);
         return <Fold key={group} title={group} open={Boolean(job && names.includes(job))}>{names.map(row)}</Fold>;
-      }) : <div>{hits.map((one) => row(one.name))}</div>}
+      })}</div> : <div>{hits.map((one) => row(one.name))}</div>}
       <button type="button" data-tutor-no-job onClick={() => onPick(undefined)} className={INLINE_BUTTON}>
         {t.none}
       </button>

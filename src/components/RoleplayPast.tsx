@@ -143,7 +143,6 @@ export function RoleplayPast({
           said={saved.said}
           level={saved.state.difficulty?.level ?? 2}
           isPremium={isPremium}
-          name={saved.cast?.name}
           gender={gender}
           voice={saved.voice}
           openFirst={openReplay}

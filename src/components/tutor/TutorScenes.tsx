@@ -39,9 +39,9 @@ export function TutorScenes({ locale, tutor, onClose, onCall }: { locale: string
       <FullScreenLayer>
         <Plain title={picked.title} back={t.back} inner onBack={() => setPicked(null)}>
           <dl className="flex flex-col gap-6" data-tutor-scene-card>
-            <Part name={t.place}><p dir="auto">{picked.scene}</p></Part>
-            <Part name={t.goals}>{picked.goals.map((goal) => <p key={goal} dir="auto">{goal}</p>)}</Part>
-            {picked.facts ? <Part name={t.facts}><p dir="auto">{picked.facts}</p></Part> : null}
+            <Part name={t.place}><p><bdi>{picked.scene}</bdi></p></Part>
+            <Part name={t.goals}>{picked.goals.map((goal) => <p key={goal}><bdi>{goal}</bdi></p>)}</Part>
+            {picked.facts ? <Part name={t.facts}><p><bdi>{picked.facts}</bdi></p></Part> : null}
             <div className="flex items-center">
               <div className="min-w-0 flex-1"><Part name={t.twist}><p>{twistName(twist)}</p></Part></div>
               <button type="button" data-tutor-twist aria-label={`${t.twist} ${t.edit}`} aria-expanded={choosing} onClick={() => setChoosing(!choosing)} className={ICON_BUTTON}><LineIcon name="edit" /></button>

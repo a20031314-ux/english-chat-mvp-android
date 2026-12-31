@@ -84,7 +84,7 @@ export function readTutor(raw: unknown): MyTutor | null {
   };
 }
 
-/** 고를 수 있는 목소리 — 영어 열셋, 다른 언어는 그 언어 튜터 둘의 목소리. */
+/** 고를 수 있는 목소리 — 영어 열셋, 다른 언어는 여자·남자 목소리 하나씩. */
 export function tutorVoices(lang: string): readonly { id: string; gender: "f" | "m"; place?: "us" | "uk"; pitch?: "high" | "low" }[] {
   if (lang === "en") return ENGLISH_VOICES;
   return (["f", "m"] as const).map((gender) => ({ id: chatPartnerForLanguage(lang, gender).voice, gender }));

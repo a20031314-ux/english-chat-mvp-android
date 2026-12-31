@@ -80,7 +80,7 @@ const TEXT = {
 
   manner_kind: ["친절함", "Friendly", "Amable", "親切", "亲切", "Thân thiện", "Aimable", "Gentile", "Gentil", "Дружелюбно", "Ramah", "لطيف", "เป็นมิตร", "मिलनसार"],
   manner_blunt: ["무뚝뚝함", "Blunt", "Seco", "ぶっきらぼう", "冷淡", "Cộc lốc", "Sec", "Brusco", "Seco", "Сухо", "Ketus", "جاف", "ห้วน", "रूखा"],
-  manner_formal: ["정중하고 사무적임", "Polite, businesslike", "Formal", "丁寧で事務的", "礼貌而公事化", "Lịch sự, công việc", "Poli et formel", "Formale", "Formal", "Вежливо-деловой", "Sopan dan formal", "رسمي ومهذب", "สุภาพเป็นทางการ", "विनम्र, औपचारिक"],
+  manner_formal: ["정중·사무적", "Polite, businesslike", "Formal", "丁寧で事務的", "礼貌而公事化", "Lịch sự, công việc", "Poli et formel", "Formale", "Formal", "Вежливо-деловой", "Sopan dan formal", "رسمي ومهذب", "สุภาพเป็นทางการ", "विनम्र, औपचारिक"],
   mood_happy: ["발랄함", "Cheerful", "Alegre", "明るい", "活泼", "Vui tươi", "Enjoué", "Allegro", "Animado", "Весело", "Ceria", "مرح", "ร่าเริง", "ख़ुशमिज़ाज"],
   mood_calm: ["차분함", "Calm", "Tranquilo", "落ち着き", "沉稳", "Điềm tĩnh", "Posé", "Calmo", "Calmo", "Спокойно", "Tenang", "هادئ", "สงบ", "शांत"],
   mood_cross: ["짜증 섞임", "Irritated", "Irritado", "いらいら", "不耐烦", "Bực bội", "Agacé", "Irritato", "Irritado", "Раздражённо", "Kesal", "منزعج", "หงุดหงิด", "चिढ़ा हुआ"],
