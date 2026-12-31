@@ -66,6 +66,9 @@
   --color-exam-next: #b84a0c;
   --color-exam-level: #2b7a4b;
 
+  /* 카카오 로그인 버튼만 — 카카오가 정한 색 */
+  --color-kakao: #fee500;
+
   /* 글자 크기 — 줄 높이는 정하지 않음(text-[12px]처럼 물려받음) */
   --text-meta: 11px; /* 시각·개수·작은 표시 */
   --text-caption: 12px; /* 보조 설명, 칩 */

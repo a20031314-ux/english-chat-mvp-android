@@ -22,8 +22,8 @@ export const metadata: Metadata = {
  * LEARNER_TEXT_STORE is on, and it is off.
  */
 
-const LAST_UPDATED_EN = "December 29, 2026";
-const LAST_UPDATED_KO = "2026년 12월 29일";
+const LAST_UPDATED_EN = "December 31, 2026";
+const LAST_UPDATED_KO = "2026년 12월 31일";
 
 type Section = { title: string; body: string[] };
 
@@ -41,7 +41,7 @@ const en: Section[] = [
     body: [
       "• Chat messages and photos you send in the chat tab, and sentences you write to have them fixed, so the app can reply, correct your sentences and explain them.",
       "• Practice calls. When you start a call and allow microphone access, the app records each of your turns as a short audio clip on your device and sends it to our server, which has it transcribed into text. The transcript, together with the recent conversation, is used to write the character's reply, which is then turned into speech. We do not store the audio clips: each one is discarded once it has been transcribed. The microphone is used only while a call is open.",
-      "• Speaking test practice (OPIc). When you start a test and allow microphone access, the app records each answer on your device and sends it to our server, which has it transcribed into text by an AI provider. The text of your answers and the questions are then sent to an AI provider to estimate a level range and write corrections. We do not store the recordings or the text of your answers on our servers. Your results and your most recent recordings are kept only on your device, and you can delete each result.",
+      "• Speaking test practice (OPIc). When you start a test and allow microphone access, the app records each answer on your device and sends it to our server, which has it transcribed into text by an AI provider. The text of your answers and the questions are then sent to an AI provider to estimate a level range and write corrections. We do not store the recordings on our servers; your most recent recordings are kept only on your device. The text of your answers and your results are kept on your device and, only if you sign in, also in your account (see “Test records and scripts”). You can delete each result.",
       "• Video learning. Links or video IDs you open, and the video's captions or audio, so the app can prepare subtitles, translations and explanations. Video audio may be transcribed on your device or by our AI provider.",
       "• Searches you make when looking for videos or channels, which are sent to search providers to return results.",
       "• Sentences or words you ask to have analysed, translated or looked up, and questions you type about them.",
@@ -50,7 +50,8 @@ const en: Section[] = [
       "• Study maps. The goal you write and the level you choose are sent to our AI provider to draw a study map; the map, the goal and which topics you mark as started or done are kept on our server, linked to the anonymous app identifier, so the map is there when you come back.",
       "• Reports you send about AI-generated content, including any note you add.",
       "• An anonymous app identifier, created by our billing provider for your installation, and usage counts tied to it — for example how many chat messages you sent today, how many points or call minutes you have used, and which app version you are on. These are used for free limits, points and premium access.",
-      "• An account, only if you choose to sign in (signing in is optional). With a username and password, we keep the username and a one-way hash of the password, never the password itself. With Google sign-in we receive your Google account ID, email address and name from Google; with email sign-in, your email address, to which we send a one-time code. You may add a nickname, a profile photo and a short self-introduction. Once you sign in, the records above that were linked to this installation's anonymous app identifier are linked to your account instead, so they follow you to another device.",
+      "• An account, only if you choose to sign in (signing in is optional). With a username and password, we keep the username and a one-way hash of the password, never the password itself. With Google sign-in we receive your Google account ID, email address and name from Google; with Kakao sign-in, your Kakao member number, nickname and, if you agree to share it, email address from Kakao; with Sign in with Apple, your Apple user ID, name and email address (or the private relay address you choose) from Apple, and a token we use only to disconnect Apple when you delete your account; with email sign-in, your email address, to which we send a one-time code. You may add a nickname, a profile photo and a short self-introduction. Once you sign in, the records above that were linked to this installation's anonymous app identifier are linked to your account instead, so they follow you to another device.",
+      "• Test records and scripts, only if you sign in: the test questions you solved and whether you were right, your speaking test results (the questions, the text of your answers, the level estimate and corrections, and the topics you chose) and the scripts you write for speaking practice are kept on our servers with your account, so they follow you to another device. Records made on your device before you sign in are added to the account when you sign in. Recordings are not included. Deleting a result or script in the app also deletes it from your account.",
       "• Messages between members (test feature, signed-in users only): when you send a message to another member, its text, the time and who sent it are kept on our servers so the other person can read it, together with a short record of calls between you (the words each of you said, as captions). They are kept for 30 days after the last message in that conversation and then deleted. Deleting a conversation from your list hides it only for you (the other person keeps theirs); the server copy is deleted on the same schedule. Deleting a message you sent (including a photo or a call record) removes it for everyone and deletes it from the server at once. Group chats (up to 20 members who joined by invitation) work the same way: the members' messages, who is in the group and who was invited are kept for 30 days after the last message. If either of you blocks the other, no new messages can be sent and neither can invite the other to a group. A group can be made a team, and two members can become study mates (a team of two). For a team, its messages, members, the phrases members asked about in it, the captions of its calls and what members share in its workspace, together with the days the team was active, are kept while the team exists — up to one year after its last activity — instead of 30 days. When you leave a team, or are removed, what you added to its workspace (including your lines in its call records) is deleted. A signed-in member's nickname, photo, self-introduction, when they last used the app, and their app and learning languages are shown to other members in the “People” list (last 2 weeks) so they can find partners; you can hide yourself in the profile editor. The last-used time and languages are kept for 60 days. If you share an invite link, anyone who opens it sees your nickname, photo, self-introduction and languages; we keep your invite code and, when someone joins through it, a record that you invited them (until your account is deleted). When the app is installed from an invite link, it reads the invite code from Google Play’s install referrer once, on first launch. Invite rewards: if someone who joined through your link signs in within 48 hours of creating their account and uses the app on two different days within seven days, both of you receive points (and inviters can unlock time-limited plans at 3 and 10 friends). To decide this we keep, for each invited account, who invited it, when, and the days it used the app; we keep the number of friends and points each inviter received. These are deleted with the account. Reports you make about a member (the reason and up to five of their recent lines) are kept for 90 days for review. Profile details and contribution: you can add to your profile your nationality, native language, other languages you speak, interests, what you do and how you like to talk (chosen from fixed lists); these are shown to other members with your profile and are kept until you change them or delete your account. If you allow it, your interests and what you do are also given to the AI tutor as conversation topics (you can turn this off). When someone thanks you for answering their question (only the person who asked can), and when feedback you sent is adopted, we keep counts and the times of the last 30 days; we keep the days you chatted or called with the tutor (last 60 days); and, to stop repeat thanks, whom you thanked and when. Counts of thanks, adopted feedback and study days are shown on your profile unless you hide them, and recent contribution can move your profile and new board posts higher in lists. Your mistakes, weak points, levels and sentences are never shown to other members. These are deleted with the account.",
       "• Notices & reports board: a report you choose to post on the board (signed-in members only) is shown to everyone who opens the app, without your name or profile. Before it is posted, the text is checked automatically by OpenAI’s moderation model. It stays until you or the operator deletes it, or you delete your account. The picture attached to a report, and any report sent only to the team, is seen only by the operator and deleted after 90 days. If you report or block a post, we keep that so it stays hidden from you.",
       "• Board posts (signed-in members only): posts and comments you write on the board in the People tab, with the time and the language you were learning, are shown to other signed-in members and kept until you delete them. Only the writer can edit or delete a post or comment, and the writer of a post can also delete comments on it. When you delete your account, your posts and comments are deleted with it. Posts from members who blocked you, or whom you blocked, are not shown. Likes: when you like a post we keep that you liked it and the post's like count; other members see the count. Your recent posts are also shown on your profile, which you can turn off. When you delete your account, your likes are removed.",
@@ -75,8 +76,8 @@ const en: Section[] = [
   {
     title: "Information Stored on Your Device",
     body: [
-      "Some information is kept only on your device and is not sent to us for storage: your chat history, saved call conversations (up to 20), speaking test results (up to 20, with recordings of the latest 3), saved videos and study sessions, your vocabulary, and your language and app settings.",
-      "You can remove it by deleting conversations in the app, clearing the app's data, or uninstalling the app.",
+      "Some information is kept only on your device and is not sent to us for storage: your chat history, saved call conversations (up to 20), recordings of your speaking test answers (the most recent ones), saved videos and study sessions, your vocabulary, and your language and app settings. If you are not signed in, your test records, speaking test results and scripts are also kept only on your device.",
+      "You can remove it by deleting conversations in the app, clearing the app's data, or uninstalling the app. When you sign out, your test records, speaking test results, recordings and scripts are removed from the device; the copy in your account stays.",
     ],
   },
   {
@@ -103,7 +104,8 @@ const en: Section[] = [
       "• Upstash (via Vercel) — storing usage counts, points and the conversation records described above.",
       "• RevenueCat (United States) — subscription and purchase status (and your account ID, if you sign in, so a subscription follows your account).",
       "• Resend (United States) — sending the one-time sign-in code to your email address.",
-      "• Apple (United States) — In-App Purchase for purchases in the iOS app.",
+      "• Apple (United States) — In-App Purchase for purchases in the iOS app; Sign in with Apple, if you choose it.",
+      "• Kakao (Republic of Korea) — Kakao sign-in, if you choose it.",
       "• Google — Google Play Billing for purchases; YouTube and Google APIs for playing videos, reading captions and searching videos and channels.",
       "• Brave Search — web search when finding learning content.",
       "• Google AdMob (United States) — showing ads in the Android app to people without a subscription (see “Advertising”).",
@@ -131,7 +133,8 @@ const en: Section[] = [
       "• Information about conversations that does not contain your words (such as response time, length and recognition confidence): up to 14 months.",
       "• Daily and monthly usage counts: up to about 70 days. Free trial usage and purchased points: for as long as they are needed to provide what you were given or bought.",
       "• Server logs: for a limited period set by our hosting provider.",
-      "• Account (username and password hash, email address, Google account ID, nickname, photo and self-introduction): until you delete the account. When you delete it in the app (Profile → Edit → Delete account), the account and profile are deleted at once and the learning records linked to it within 30 days.",
+      "• Account (username and password hash, email address, Google, Kakao or Apple user ID, nickname, photo and self-introduction): until you delete the account. When you delete it in the app (Profile → Edit → Delete account), the account and profile are deleted at once, the connection with Kakao or Apple is ended, and the learning records linked to it within 30 days.",
+      "• Test records, speaking test results and scripts saved to your account: until you delete them in the app or delete your account, when they are deleted at once. For speaking tests, the latest 20 mock tests and 50 practice results are kept.",
       "• Information on your device: until you delete it.",
     ],
   },
@@ -191,7 +194,7 @@ const ko: Section[] = [
     body: [
       "• 채팅 탭에서 보내는 메시지와 사진, 문장 고치기에 쓴 문장: 답변, 문장 교정, 설명을 제공하기 위해 처리합니다.",
       "• 말하기 통화: 통화를 시작하고 마이크 권한을 허용하면, 앱이 이용자의 발화를 턴마다 짧은 음성으로 기기에서 녹음해 서버로 보내고, 서버가 이를 글자로 변환합니다. 변환된 글자와 최근 대화는 캐릭터의 답변을 만드는 데 쓰이고, 답변은 음성으로 합성됩니다. 녹음된 음성은 저장하지 않으며 글자 변환 후 즉시 폐기합니다. 마이크는 통화가 열려 있는 동안에만 사용됩니다.",
-      "• 말하기 시험 연습(오픽): 시험을 시작하고 마이크 권한을 허용하면, 앱이 문항마다 답변을 기기에서 녹음해 서버로 보내고, 서버가 AI 제공자를 통해 글자로 변환합니다. 변환된 답변 글과 질문은 예상 등급 범위와 교정을 만들기 위해 AI 제공자에게 전송합니다. 녹음과 답변 글은 서버에 저장하지 않습니다. 결과와 최근 녹음은 이용자의 기기에만 저장되며, 결과마다 지울 수 있습니다.",
+      "• 말하기 시험 연습(오픽): 시험을 시작하고 마이크 권한을 허용하면, 앱이 문항마다 답변을 기기에서 녹음해 서버로 보내고, 서버가 AI 제공자를 통해 글자로 변환합니다. 변환된 답변 글과 질문은 예상 등급 범위와 교정을 만들기 위해 AI 제공자에게 전송합니다. 녹음은 서버에 저장하지 않으며 최근 녹음은 이용자의 기기에만 저장됩니다. 답변 글과 결과는 이용자의 기기에 저장되고, 로그인한 경우에만 계정에도 저장됩니다(“시험 기록과 스크립트” 참고). 결과마다 지울 수 있습니다.",
       "• 영상 학습: 이용자가 연 영상 링크나 영상 ID, 영상의 자막 또는 음성. 자막·번역·설명을 만들기 위해 처리하며, 영상 음성은 기기에서 또는 AI 제공자를 통해 글자로 변환될 수 있습니다.",
       "• 영상이나 채널을 찾을 때 입력한 검색어: 결과를 받기 위해 검색 제공자에게 전송됩니다.",
       "• 분석·번역·뜻 찾기를 요청한 문장이나 단어, 그리고 그에 대해 입력한 질문.",
@@ -200,7 +203,8 @@ const ko: Section[] = [
       "• 학습 지도: 이용자가 적은 학습 목표와 고른 수준은 학습 지도를 만들기 위해 AI 제공자에게 전송됩니다. 만들어진 지도, 목표, 시작하거나 완료로 표시한 주제는 다시 열었을 때 이어서 볼 수 있도록 익명 앱 식별자에 연결해 서버에 보관합니다.",
       "• AI 생성 내용에 대한 신고와, 신고 시 함께 적은 메모.",
       "• 익명 앱 식별자(결제 제공자가 설치마다 만드는 식별값)와 이에 연결된 이용 횟수: 예를 들어 오늘 보낸 채팅 수, 사용한 포인트와 통화 시간, 앱 버전. 무료 이용 한도, 포인트, 프리미엄 이용에 사용합니다.",
-      "• 계정(로그인을 선택한 경우에만, 로그인은 선택 사항): 아이디·비밀번호 로그인은 아이디와 비밀번호를 되돌릴 수 없게 변환한 값(해시)만 보관하며 비밀번호 원문은 보관하지 않습니다. Google 로그인은 Google로부터 Google 계정 ID, 이메일 주소, 이름을 받고, 이메일 로그인은 일회용 코드를 보낼 이메일 주소를 받습니다. 이용자가 닉네임, 프로필 사진, 자기소개를 추가할 수 있습니다. 로그인하면 이 설치의 익명 앱 식별자에 연결돼 있던 위 기록이 계정에 연결되어 다른 기기에서도 이어집니다.",
+      "• 계정(로그인을 선택한 경우에만, 로그인은 선택 사항): 아이디·비밀번호 로그인은 아이디와 비밀번호를 되돌릴 수 없게 변환한 값(해시)만 보관하며 비밀번호 원문은 보관하지 않습니다. Google 로그인은 Google로부터 Google 계정 ID, 이메일 주소, 이름을 받습니다. 카카오 로그인은 카카오로부터 회원번호, 닉네임, 이용자가 동의한 경우 이메일 주소를 받습니다. Apple 로그인은 Apple로부터 Apple 사용자 ID, 이름, 이메일 주소(이용자가 고른 경우 가림 주소)와 계정을 삭제할 때 Apple 연결을 끊는 데에만 쓰는 토큰을 받습니다. 이메일 로그인은 일회용 코드를 보낼 이메일 주소를 받습니다. 이용자가 닉네임, 프로필 사진, 자기소개를 추가할 수 있습니다. 로그인하면 이 설치의 익명 앱 식별자에 연결돼 있던 위 기록이 계정에 연결되어 다른 기기에서도 이어집니다.",
+      "• 시험 기록과 스크립트(로그인한 경우에만): 푼 시험 문제와 맞고 틀림, 말하기 시험 결과(질문, 답변 글, 예상 등급과 교정, 고른 주제), 말하기 연습을 위해 직접 쓴 스크립트를 다른 기기에서도 이어 쓸 수 있도록 계정과 함께 서버에 보관합니다. 로그인하기 전에 기기에 남긴 기록은 로그인할 때 계정에 더해집니다. 녹음은 포함하지 않습니다. 앱에서 결과나 스크립트를 지우면 계정에서도 지워집니다.",
       "• 회원 사이의 메시지(시험 기능, 로그인한 경우에만): 다른 회원에게 메시지를 보내면 상대가 읽을 수 있도록 메시지 글자·보낸 시각·보낸 사람을 서버에 보관하고, 두 사람 사이 통화의 짧은 기록(각자 말한 내용의 자막)도 함께 보관합니다. 그 대화의 마지막 메시지로부터 30일 동안 보관한 뒤 삭제합니다. 대화를 내 목록에서 지우면 나에게만 안 보이고(상대의 대화는 그대로), 서버의 기록은 위 기간에 따라 삭제됩니다. 보낸 메시지(사진·통화 기록 포함)를 지우면 그 줄은 모두에게서 사라지고 서버에서도 바로 삭제됩니다. 단체방(초대로 들어온 최대 20명)도 같아서, 참여한 사람들의 메시지·참여자·초대받은 사람을 마지막 메시지로부터 30일 보관합니다. 한쪽이 차단하면 새 메시지를 보낼 수 없고 서로 단체방에 초대할 수도 없습니다. 단체방은 팀으로 만들 수 있고, 두 회원은 러닝메이트(둘만의 팀)가 될 수 있습니다. 팀의 메시지·참여자, 팀에서 물어본 표현, 팀 통화의 자막, 워크스페이스에 공유한 것과 함께 활동한 날짜는 30일이 아니라 팀이 있는 동안(마지막 활동 뒤 최대 1년) 보관합니다. 팀에서 나가거나 내보내지면 내가 워크스페이스에 남긴 것(통화 기록 속 내 말 포함)은 삭제합니다. 로그인한 회원의 닉네임·사진·자기소개, 마지막으로 앱을 쓴 시각, 앱 언어와 학습 언어는 다른 회원이 친구를 찾을 수 있도록 “사람” 목록에 보이며(최근 2주), 프로필 편집에서 숨길 수 있습니다. 마지막 사용 시각과 언어는 60일 보관합니다. 초대 링크를 보내면 링크를 연 사람은 내 닉네임·사진·자기소개·언어를 볼 수 있고, 내 초대 코드와 그 링크로 들어온 사람을 내가 초대했다는 기록을 보관합니다(내 계정을 지울 때까지). 초대 링크로 앱을 설치하면 첫 실행 때 한 번 Google Play의 설치 경로에서 초대 코드를 읽습니다. 초대 보상: 내 링크로 들어온 사람이 가입 후 48시간 안에 로그인하고 7일 안에 서로 다른 이틀 앱을 쓰면 두 사람 모두 포인트를 받습니다(초대한 사람은 3명·10명에서 기간제 요금이 열림). 이를 위해 초대받은 계정마다 누가 언제 초대했는지와 앱을 쓴 날짜를, 초대한 사람마다 데려온 친구 수와 받은 포인트를 보관하며, 계정을 지우면 함께 삭제합니다. 회원을 신고하면 신고 이유와 그 회원의 최근 줄(최대 5개)을 검토를 위해 90일 보관합니다. 프로필 사실과 기여: 프로필에 국적, 모국어, 할 수 있는 언어, 관심사, 하는 일, 대화 방식(정해진 목록에서 고름)을 더할 수 있고, 이는 프로필과 함께 다른 회원에게 보이며 바꾸거나 계정을 지울 때까지 보관합니다. 허용하면 관심사와 하는 일을 AI 튜터에게 대화 소재로도 전달합니다(끌 수 있음). 내 답에 질문한 사람이 \"도움됐어요\"를 누르거나(질문한 사람만 누를 수 있음) 내가 보낸 의견이 반영되면 그 수와 최근 30일의 시각을, 튜터와 채팅·통화한 날짜(최근 60일)를, 같은 사람에게 거듭 누르지 못하게 누구에게 언제 눌렀는지를 보관합니다. 도움됐어요·반영된 의견·공부한 날 수는 숨기지 않으면 프로필에 보이고, 최근 기여는 목록에서 내 프로필과 새 게시글을 위쪽에 보이게 할 수 있습니다. 실수·약점·수준·문장은 다른 회원에게 보이지 않습니다. 계정을 지우면 함께 삭제합니다.",
       "• 공지·제보 게시판: 로그인한 회원이 게시판에 올리기로 고른 제보 글은 이름과 프로필 없이 앱을 여는 모든 사람에게 보입니다. 올리기 전에 OpenAI의 검사 모델로 글을 자동 검사합니다. 글은 직접 지우거나 운영자가 지우거나 계정을 삭제할 때까지 보관합니다. 제보에 붙인 사진과 운영자에게만 보낸 제보는 운영자만 보고 90일 뒤 삭제합니다. 글을 신고하거나 차단하면 나에게 계속 보이지 않도록 그 사실을 보관합니다.",
       "• 게시판 글(로그인한 회원만): “사람” 탭 게시판에 쓴 글과 댓글은 쓴 시각·그때의 학습 언어와 함께 로그인한 다른 회원에게 보이며, 직접 지울 때까지 보관합니다. 글과 댓글은 쓴 사람만 고치거나 지울 수 있고, 글쓴이는 자기 글의 댓글도 지울 수 있습니다. 계정을 삭제하면 그 사람의 글과 댓글도 함께 삭제합니다. 나를 차단했거나 내가 차단한 회원의 글은 보이지 않습니다. 좋아요: 글에 좋아요를 누르면 누른 사실과 그 글의 좋아요 수를 보관하고, 다른 회원에게는 수가 보입니다. 내가 올린 최근 글은 내 프로필에도 보이며 끌 수 있습니다. 계정을 지우면 내가 누른 좋아요는 취소됩니다.",
@@ -225,8 +229,8 @@ const ko: Section[] = [
   {
     title: "기기에만 저장되는 정보",
     body: [
-      "채팅 기록, 저장된 통화 대화(최대 20개), 말하기 시험 결과(최대 20개, 녹음은 최근 3회), 저장한 영상과 학습 기록, 단어장, 언어·앱 설정은 이용자의 기기에만 저장되며 서버에 보관하지 않습니다.",
-      "앱에서 대화를 삭제하거나, 앱 데이터를 지우거나, 앱을 삭제하면 지워집니다.",
+      "채팅 기록, 저장된 통화 대화(최대 20개), 말하기 시험의 최근 녹음, 저장한 영상과 학습 기록, 단어장, 언어·앱 설정은 이용자의 기기에만 저장되며 서버에 보관하지 않습니다. 로그인하지 않은 경우 시험 기록, 말하기 시험 결과, 스크립트도 기기에만 저장됩니다.",
+      "앱에서 대화를 삭제하거나, 앱 데이터를 지우거나, 앱을 삭제하면 지워집니다. 로그아웃하면 시험 기록, 말하기 시험 결과와 녹음, 스크립트가 기기에서 지워지고 계정에 저장된 것은 남습니다.",
     ],
   },
   {
@@ -253,7 +257,7 @@ const ko: Section[] = [
       "• Upstash (Vercel을 통해 이용): 익명 앱 식별자, 이용 횟수, 포인트, “보관하는 대화 내용”의 기록과 대화 정보 / 데이터 저장 / 이 방침의 보관 기간",
       "• RevenueCat (미국): 익명 앱 식별자(로그인한 경우 계정 ID), 구독·구매 상태 / 결제 상태 확인, 구독을 계정에 연결 / 구독 관리에 필요한 기간",
       "• Resend (미국): 이메일 주소 / 로그인 일회용 코드 메일 발송 / 발송에 필요한 기간",
-      "• Apple (미국): 구매 정보 / iOS 앱의 앱 내 결제 / Apple 정책에 따름",
+      "• Apple (미국): 구매 정보, Apple 로그인을 고른 경우 로그인 요청 / iOS 앱의 앱 내 결제, 로그인 / Apple 정책에 따름",
       "• Google (미국): 구매 정보, 영상 ID, 검색어 / Google Play 결제, YouTube 영상 재생·자막·검색 / 각 서비스 정책에 따름",
       "• Brave Search (미국): 검색어 / 학습 콘텐츠 검색 / 각 서비스 정책에 따름",
       "• Google AdMob (미국): 광고 ID, IP 주소, 기기·앱 정보, 광고 반응 / 구독하지 않은 이용자에게 안드로이드 앱 광고 표시·측정 / Google 정책에 따름",
@@ -282,7 +286,8 @@ const ko: Section[] = [
       "• 발화 내용이 포함되지 않은 대화 정보(답하기까지 걸린 시간, 발화 길이, 인식 신뢰도 등): 최대 14개월",
       "• 일별·월별 이용 횟수: 약 70일 이내. 무료 체험 사용량과 구매한 포인트: 제공하거나 구매한 내용을 이행하는 데 필요한 기간",
       "• 서버 로그: 호스팅 제공자가 정한 제한된 기간",
-      "• 계정(아이디·비밀번호 해시, 이메일 주소, Google 계정 ID, 닉네임, 사진, 자기소개): 계정을 삭제할 때까지. 앱에서 삭제하면(프로필 → 편집 → 계정 삭제) 계정과 프로필은 바로, 계정에 연결된 학습 기록은 30일 안에 삭제",
+      "• 계정(아이디·비밀번호 해시, 이메일 주소, Google·카카오·Apple 사용자 ID, 닉네임, 사진, 자기소개): 계정을 삭제할 때까지. 앱에서 삭제하면(프로필 → 편집 → 계정 삭제) 계정과 프로필은 바로 삭제하고 카카오·Apple과의 연결도 끊으며, 계정에 연결된 학습 기록은 30일 안에 삭제",
+      "• 계정에 저장한 시험 기록, 말하기 시험 결과, 스크립트: 앱에서 지우거나 계정을 삭제할 때까지(계정을 삭제하면 바로 삭제). 말하기 시험은 최근 모의고사 20회와 연습 50회까지 보관",
       "• 기기에 저장된 정보: 이용자가 삭제할 때까지",
     ],
   },
