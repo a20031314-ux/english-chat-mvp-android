@@ -10,7 +10,8 @@
 
 ## 화면 흐름 (손으로 씀)
 
-> **커뮤니티 숨김**(사용자 2026-12-29): 스위치 하나 `src/lib/community.ts` `COMMUNITY_OPEN`(지금 false) → `platform.ts` `socialFeaturesEnabled()`. 하단은 영어면 **시험 │ 회화 │ 영상 회화**, 시험이 없는 언어면 **홈 │ 회화 │ 기록**(사용자 2026-12-29 · 12-31).
+> **커뮤니티 숨김**(사용자 2026-12-29): 스위치 하나 `src/lib/community.ts` `COMMUNITY_OPEN`(지금 false) → `platform.ts` `socialFeaturesEnabled()`. 하단은 **시험 │ 회화 │ 영상 회화**(사용자 2026-12-29 · 12-31).
+> **영어 밖의 언어 배우기도 숨김**(사용자 2026-12-31): 스위치 `src/lib/otherLanguages.ts` → 배우는 언어는 누구나 영어(`learningLanguages.ts` readStoredTargetLanguage). 아래에서 "시험이 없는 언어만"인 **홈 │ 기록**은 켠 빌드(`NEXT_PUBLIC_ALL_LANGUAGES=1`)에서만 보인다.
 > 아래 그림의 1:1·단체방·사람·Room·친구 초대·창구는 코드와 서버만 남아 있고 화면에는 없다(점검용으로 켠 빌드: `NEXT_PUBLIC_COMMUNITY=1`).
 > 옛 링크 `?screen=people·rooms·messages` → 회화, `vocab` → 기록, 영어면 홈·기록(`map`·`log`·`vocab`) → 시험. 창구 주소 첫 화면·`/door/…` → 본 앱(307, `next.config.ts`). 받은 초대 링크의 환영 시트("들어가기"만)와 초대 보상·소식은 이어 간다(`inviteRewardsActive`).
 
@@ -18,7 +19,7 @@
 앱 열기 ─ AI 동의(iOS만) ─ 튜터 고르기(처음 설치만 — 영어 튜터 이름 하나, 다른 언어를 열면(lib/otherLanguages.ts) 국기 여러 개 ✓가 앞에, LanguagePick·lib/firstLanguage.ts)
         ─ 새로워진 점(업데이트 뒤 한 번) ─ 초대 환영(초대 링크로 왔을 때)
 │
-상단바   (다른 언어를 배우던 사람만 — 내 배울 언어 국기, 누르면 그 언어로 · 지금 국기 → 배울 언어 고르기, LanguageSettingsButton·lib/myLanguages.ts) · 플랜(남은 포인트가 있으면 포인트도) → 결제 화면 · 💬 공지·제보 게시판(NoticeBoard — 공지 · 제보와 운영자 답변 · 제보하기 FeedbackSheet, /api/notice-board, 운영자는 /ops 게시판) · 계정(AccountCard compact — 창 맨 위에 앱 언어 줄 AppLanguageRow, 로그인하지 않아도)
+상단바   (다른 언어를 열었을 때만 — 내 배울 언어 국기, 누르면 그 언어로 · 지금 국기 → 배울 언어 고르기, LanguageSettingsButton·lib/myLanguages.ts) · 플랜(남은 포인트가 있으면 포인트도) → 결제 화면 · 💬 공지·제보 게시판(NoticeBoard — 공지 · 제보와 운영자 답변 · 제보하기 FeedbackSheet, /api/notice-board, 운영자는 /ops 게시판) · 계정(AccountCard compact — 창 맨 위에 앱 언어 줄 AppLanguageRow, 로그인하지 않아도)
 │        └ (숨김 lib/guideOpen.ts) ? 사용법 GuideSheet — 상단바·퀴즈·기록 머리의 ?, 새로워진 점 "자세히". 장마다 칸 칩 + 넘겨 보기 SlideDeck(lib/guide/slides.ts·/api/guide slides=1, 14개 앱 언어)
 │        └ 업데이트 배너
 하단 탭  영어 = 시험 │ 회화 │ 영상 회화 · 그 밖 = 홈 │ 회화 │ 기록   (아이콘만, features.ts bottomTabs — 맨 앞이 첫 화면, 영어인지는 exams.ts hasExams. 새 탭은 bottomTabs에 id 하나 + AppHome labelOf·화면 한 칸)

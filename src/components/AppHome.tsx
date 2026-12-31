@@ -337,7 +337,7 @@ function AppHomeInner({
                   {door.name}
                 </span>
               ) : null}
-              {/* 배울 언어 국기 — 고를 언어가 둘 이상인 사람에게만. 앱 언어는 계정 창(AppLanguageRow). */}
+              {/* 배울 언어 국기 — 다른 언어를 숨긴 동안(lib/otherLanguages.ts)은 없다. 앱 언어는 계정 창(AppLanguageRow). */}
               <LanguageSettingsButton ui={ui} locale={locale} />
               <BillingOpenButton ui={ui} />
               {/* 사람 탭은 말하는 방의 일부라 사용법도 말하는 방 것을 연다. */}
