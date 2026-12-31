@@ -99,17 +99,25 @@ export type PlanTerms = {
   packDaysPerWeek: number | null;
   /** My 단계 대본에서 하루에 확인받을 수 있는 내 줄 수(받아쓰기 + 확인 한마디, 줄당 약 1원). 하루 대본 하나는 다시 하기까지 넉넉히. */
   dailyScriptLines: number;
+  /**
+   * 오픽에서 말한 답을 한 달에 몇 개까지 분석받나 — 모의고사·연습·다시 말하기가 같은 몫을 쓴다(모의고사 1회 = 15).
+   * 0이면 모의고사와 분석이 없다.
+   */
+  monthlyOpicAnswers: number;
 };
+
+/** 모의고사 한 번의 질문 수. */
+export const OPIC_MOCK_ANSWERS = 15;
 
 /**
  * 요금별 AI 도움·방 자막 한도(흑자 구조 2026-10-20). 듣기(TTS)는 통화가 같은 길로 소리를 내서 한도를 두지 않는다.
  */
 const HELP_LIMITS = {
-  free: { dailyAiHelp: 20, dailyCaptionLines: 100, dailyScriptLines: 25 },
-  script: { dailyAiHelp: 60, dailyCaptionLines: 100, dailyScriptLines: 25 },
-  lite: { dailyAiHelp: 100, dailyCaptionLines: 300, dailyScriptLines: 25 },
-  plus: { dailyAiHelp: 150, dailyCaptionLines: 600, dailyScriptLines: 25 },
-  premium: { dailyAiHelp: 300, dailyCaptionLines: 1200, dailyScriptLines: 40 },
+  free: { dailyAiHelp: 20, dailyCaptionLines: 100, dailyScriptLines: 25, monthlyOpicAnswers: 0 },
+  script: { dailyAiHelp: 60, dailyCaptionLines: 100, dailyScriptLines: 25, monthlyOpicAnswers: 15 },
+  lite: { dailyAiHelp: 100, dailyCaptionLines: 300, dailyScriptLines: 25, monthlyOpicAnswers: 60 },
+  plus: { dailyAiHelp: 150, dailyCaptionLines: 600, dailyScriptLines: 25, monthlyOpicAnswers: 120 },
+  premium: { dailyAiHelp: 300, dailyCaptionLines: 1200, dailyScriptLines: 40, monthlyOpicAnswers: 300 },
 } as const;
 
 /**
@@ -187,6 +195,28 @@ export function planFromSubscriber(body: SubscriberEntitlements, now = Date.now(
     if (!Number.isFinite(expiresAt) || expiresAt <= now) return "free";
   }
   return tierForProduct(entitlement.product_identifier) ?? "premium";
+}
+
+/**
+ * AI 채팅을 숨긴 때(한국 시각 2027-01-01 0시). 이때 구독 중이던 사람에게는 채팅을 남긴다(사용자 2026-12-30, lib/aiChat.ts).
+ * 채팅 횟수가 적힌 요금제를 보고 결제한 사람들이라서다.
+ */
+export const CHAT_HIDDEN_FROM = Date.parse("2026-12-31T15:00:00Z");
+
+/** 구독 하나가 언제 시작해 언제 끝나는지(끝이 null이면 끝나지 않음). */
+export type SubscriptionSpan = { startedAt: string | null | undefined; expiresAt: string | null | undefined };
+
+/**
+ * 채팅을 숨기기 전부터 구독 중이었는지. 구독마다 그때를 품고 있었는지만 본다 —
+ * 요금제를 바꾸면 스토어에 새 구독이 생기므로, 지금 구독의 시작일만 보면 오래된 구독자를 놓친다.
+ * 지금도 구독 중인지는 부르는 쪽이 따로 확인한다.
+ */
+export function subscribedBeforeChatHidden(spans: SubscriptionSpan[]): boolean {
+  return spans.some(({ startedAt, expiresAt }) => {
+    const start = Date.parse(startedAt ?? "");
+    if (!Number.isFinite(start) || start >= CHAT_HIDDEN_FROM) return false;
+    return expiresAt === null || Date.parse(expiresAt ?? "") > CHAT_HIDDEN_FROM;
+  });
 }
 
 /** The highest of several plans, for someone who somehow holds two. */

@@ -1,4 +1,5 @@
 import { Capacitor } from "@capacitor/core";
+import { communityOpen } from "./community.ts";
 
 /**
  * 어느 앱(플랫폼)에서 돌고 있는지와, 플랫폼마다 다르게 켜고 끄는 기능.
@@ -35,10 +36,19 @@ export function isIosApp(): boolean {
   return appPlatform() === "ios";
 }
 
-/** 말하는 방과 그 안의 프로필·팔로우·1:1 메시지. */
+/** 사람 사이 기능(말하는 방·프로필·팔로우·1:1·단체방·게시판). 전체 스위치는 `community.ts`, 열려 있어도 iOS는 따로 켠다. */
 export function socialFeaturesEnabled(): boolean {
+  if (!communityOpen()) return false;
   if (!isIosApp()) return true;
   return process.env.NEXT_PUBLIC_IOS_SOCIAL?.trim() === "1";
+}
+
+/**
+ * 이미 받은 초대 링크와 쌓인 초대 보상(포인트·기간제 요금)은 사람 기능을 숨겨도 이어 간다 — 약속한 보상이라서.
+ * 새로 초대하는 버튼은 사람 기능 안에만 있다. iOS는 사람 기능과 같이(1차에 없음).
+ */
+export function inviteRewardsActive(): boolean {
+  return !isIosApp() || socialFeaturesEnabled();
 }
 
 /**
@@ -85,6 +95,11 @@ export function adsAvailable(): boolean {
   return appPlatform() === "android";
 }
 
+/** 결제 화면의 "광고 없음" 줄. iOS는 무료에도 광고가 없어 구독의 이점으로 적지 않는다(웹은 AdSense가 있음). */
+export function noAdsIsPerk(platform: AppPlatform = appPlatform()): boolean {
+  return platform !== "ios";
+}
+
 /**
  * 다른 스토어에서 이미 구독 중인지(사용자 결정 2026-10-20: 안드로이드 구독자는 아이폰에서 결제를 막는다,
  * 거꾸로도 같게). RevenueCat 권한의 `store`("PLAY_STORE"·"APP_STORE"…)를 보고, 이 기기와 다른 스토어면
@@ -125,14 +140,44 @@ export function videoImportAvailable(platform: AppPlatform = appPlatform()): boo
   return platform !== "ios";
 }
 
+/**
+ * "준비 중"으로만 보이는 것(문제 없는 시험 유형)을 보여 줄지. 애플은 아직 안 되는 것이 보이는 앱을 미완성으로 본다
+ * (심사 지침 2.1(a) 임시 내용 금지) — iOS는 열린 것만 보인다.
+ */
+export function upcomingShown(platform: AppPlatform = appPlatform()): boolean {
+  return platform !== "ios";
+}
+
+/** App Store Connect 앱 ID(2026-10-23 첫 제출). */
+const APP_STORE_ID = "6824542951";
+
+/**
+ * App Store에 지금 올라가 있는 버전을 애플의 공개 조회에 묻는 주소. 한국 스토어를 먼저, 없으면 기본(미국).
+ * 출시 전에는 결과가 비어 있다.
+ */
+export const APP_STORE_LOOKUP_URLS = [
+  `https://itunes.apple.com/lookup?id=${APP_STORE_ID}&country=kr`,
+  `https://itunes.apple.com/lookup?id=${APP_STORE_ID}`,
+] as const;
+
+/** 조회 답에서 버전 이름만("2.81"). 앱이 없거나 모양이 다르면 null. */
+export function appStoreVersionIn(body: string): string | null {
+  try {
+    const version = (JSON.parse(body) as { results?: { version?: unknown }[] }).results?.[0]?.version;
+    return typeof version === "string" && /^\d+(\.\d+){0,2}$/.test(version) ? version : null;
+  } catch {
+    return null;
+  }
+}
+
 /** 앱 바깥(스토어)으로 보내는 업데이트 링크. */
 const PLAY_LISTING = "https://play.google.com/store/apps/details?id=com.yourname.englishchat";
 
 export function storeListingUrl(): string {
   if (isIosApp()) {
-    // App Store Connect 앱 ID 6824542951(2026-10-23 첫 제출). 바꿀 일이 있으면 NEXT_PUBLIC_APP_STORE_URL.
+    // 바꿀 일이 있으면 NEXT_PUBLIC_APP_STORE_URL.
     const fromEnv = process.env.NEXT_PUBLIC_APP_STORE_URL?.trim();
-    return fromEnv || "https://apps.apple.com/app/id6824542951";
+    return fromEnv || `https://apps.apple.com/app/id${APP_STORE_ID}`;
   }
   return PLAY_LISTING;
 }

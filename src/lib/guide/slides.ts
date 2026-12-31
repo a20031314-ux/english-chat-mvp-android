@@ -108,20 +108,20 @@ const LAYOUT: Record<string, Group[]> = {
   my: [
     {
       id: "keep",
-      title: "{ui:keepTitle}",
+      title: "{ui:quizTag}",
       covers: ["my.start", "my.next", "my.map"],
       slides: ["my-keep-1", "my-keep-2", "my-keep-3"],
     },
     {
       id: "lang",
-      title: "{ui:languagebankTitle}",
-      // 칸 머리 ?가 이 칸으로 연다(My 칸 셋의 ?, notes/NotebookSection).
+      title: "{ui:dictionaryTitle}",
+      // 칸 머리 ?가 이 칸으로 연다(notes/NotebookSection).
       covers: ["my.lang"],
       slides: ["my-lang-1", "my-lang-2", "my-lang-3"],
     },
     {
       id: "log",
-      title: "{ui:logbankTitle}",
+      title: "{ui:itemsLearned}",
       covers: ["my.growth", "my.graph", "my.element"],
       slides: ["my-log-1", "my-log-2", "my-log-3"],
     },

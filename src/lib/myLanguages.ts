@@ -4,7 +4,8 @@
  * 지금 배우는 언어는 예전처럼 `appTargetLanguage` 하나 — 학습 기록은 원래 언어마다 따로라 목록은 고르기 화면에만 쓴다.
  * 이 폰에만(localStorage), 서버에는 없음.
  */
-import { isLearningLanguageCode, type LearningLanguageCode } from "./learningLanguages.ts";
+import { DEFAULT_LEARNING_LANGUAGE_CODE, isLearningLanguageCode, SUPPORTED_LEARNING_LANGUAGES, type LearningLanguageCode } from "./learningLanguages.ts";
+import { otherLanguagesOpen } from "./otherLanguages.ts";
 
 export const MY_LANGUAGES_KEY = "appLearningLanguages";
 
@@ -19,6 +20,38 @@ export function parseMyLanguages(raw: string | null, current: LearningLanguageCo
   const codes = (Array.isArray(list) ? list : []).filter(isLearningLanguageCode);
   const unique = [...new Set(codes)];
   return unique.includes(current) ? unique : [current, ...unique];
+}
+
+/** 언어마다 따로 남는 학습 기록의 열쇠(이 폰) — 하나라도 있으면 그 언어를 배우던 사람. */
+const RECORD_KEY = /^(?:logbank|quizCircle|quizDays|dayLog|callDays|callNotes|qbank|fixedLines)\.v\d+\.([a-z]{2})$/;
+
+/**
+ * 고를 수 있는 배울 언어. 다른 언어를 숨긴 동안(lib/otherLanguages.ts)은 영어 + 이미 배우던 언어만 —
+ * 내 목록·지금 언어, 이 폰의 학습 기록, 계정 프로필의 배우는 언어(폰을 바꾼 사람)에서 찾는다.
+ */
+export function offeredLanguages(
+  mine: readonly LearningLanguageCode[],
+  recordKeys: readonly string[] = [],
+  accountLearns: readonly string[] = [],
+  allOpen: boolean = otherLanguagesOpen(),
+): LearningLanguageCode[] {
+  const all = SUPPORTED_LEARNING_LANGUAGES.map((language) => language.code);
+  if (allOpen) return all;
+  const kept = new Set<string>([DEFAULT_LEARNING_LANGUAGE_CODE, ...mine, ...accountLearns]);
+  for (const key of recordKeys) {
+    const code = RECORD_KEY.exec(key)?.[1];
+    if (code) kept.add(code);
+  }
+  return all.filter((code) => kept.has(code));
+}
+
+/** 이 폰 저장소의 열쇠 이름들(offeredLanguages에 넘긴다). */
+export function storedKeys(): string[] {
+  try {
+    return Object.keys(window.localStorage);
+  } catch {
+    return [];
+  }
 }
 
 /** 목록에서 하나를 더하거나 뺀다. 지금 언어는 빼지 않는다(마지막 하나도). */

@@ -1,11 +1,14 @@
 "use client";
 
+import { guideOpen } from "@/lib/guideOpen";
 import { useEffect, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { apiUrl } from "@/lib/apiBase";
 import { appVersion } from "@/lib/appVersion";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
+import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
+import { wordQuizOpen } from "@/lib/exams";
 import {
   USE_SIGNAL_KEYS,
   WHATS_NEW_SEEN_KEY,
@@ -76,8 +79,11 @@ export function WhatsNewSheet({
   locale: Locale;
   onOpenTab: (tab: WhatsNewTab) => void;
 }) {
+  const { targetLanguage } = useLearningLanguage();
   // 여러 버전을 건너뛰어도 카드는 최근 것부터 MAX_CARDS장(2026-10-29 사용자 "바뀐 점 첫 화면에 텍스트가 너무 많아").
-  const [items, setItems] = useState<WhatsNewItem[]>(() => readPending().slice(0, MAX_CARDS));
+  const [pending, setItems] = useState<WhatsNewItem[]>(readPending);
+  // 홈·기록 화면 카드(tab map)는 그 화면이 있는 학습 언어에만.
+  const items = pending.filter((item) => item.tab !== "map" || wordQuizOpen(targetLanguage)).slice(0, MAX_CARDS);
 
   // Nothing to show still records the version, so a fresh install is not
   // mistaken for an update next time.
@@ -109,7 +115,7 @@ export function WhatsNewSheet({
               <Shot item={item} locale={locale} alt={titleOf(item)} />
               <div className="mt-3 flex flex-wrap gap-2">
                 {/* whatsNewTry(그 탭으로 옮기기만)는 뺐다 — 기능 없이 다른 탭으로만 가는 버튼 정리(사용자 2026-10-30). */}
-                {item.guide ? (
+                {item.guide && guideOpen() ? (
                   <button
                     type="button"
                     onClick={() => {

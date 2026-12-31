@@ -38,6 +38,8 @@ export const MODEL_CALLS_PER_REQUEST = {
   howToSayCard: 1,
   // 사람 사이 사진 한 장: 자동 검사 한 번(omni-moderation, 무료) + 저장.
   mediaUpload: 1,
+  // 게시판에 올리는 제보 글 검사 한 번(omni-moderation, 무료).
+  boardCheck: 1,
   /** 아이콘 하나 올리기: 검사 모델 프레임 1~3장(무료 모델, 호출 수만). */
   iconUpload: 3,
   // 랜덤 영상(창구 Spin) 화면 한 장 검사(omni-moderation, 무료) — 3초에 한 번까지.
@@ -190,6 +192,12 @@ export const MODEL_CALLS_PER_REQUEST = {
   // learning language, and the ranking of candidates — up to three calls.
   // Uncounted until 2026-10-18 (scripts/cost-coverage.mjs found it).
   contentDiscovery: 3,
+  // 오픽 분석(api/exam/opic): 답 하나 받아쓰기 · 답 하나 교정(둘 다 문항마다) · 모든 답을 함께 본 등급 · 한 문제 연습의 판단 · 다시 말한 답 견주기.
+  opicListen: 1,
+  opicAnswer: 1,
+  opicReport: 1,
+  opicOne: 1,
+  opicAgain: 1,
 } as const;
 
 export type MeteredOp = keyof typeof MODEL_CALLS_PER_REQUEST;

@@ -11,6 +11,7 @@ import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext"
 import { useUiCopy } from "@/hooks/useUiCopy";
 import { openLesson } from "@/lib/appIntents";
 import { APP_LOCALE_STORAGE_KEY, isLocale, type Locale } from "@/lib/copy";
+import { wordQuizOpen } from "@/lib/exams";
 import { checkStates } from "@/lib/curriculum/checkState";
 import { dictNotes, irregularForms, type DictNote } from "@/lib/curriculum/dictNotes";
 import { noteLedger, readLedger } from "@/lib/curriculum/logLedger";
@@ -62,6 +63,8 @@ export function DictNotes({ text, language, locale, className = "", tone = "dark
   const notes = useMemo(() => (lang && bank ? dictNotes(lang, text, bank, irregular).filter((one) => one.key !== skip) : []), [lang, text, bank, irregular, skip]);
   const ordered = useMemo(() => {
     if (!lang || !notes.length) return [] as (DictNote & { known: boolean })[];
+    // 아는 말을 흐리게 하는 것은 단어 퀴즈가 있는 언어만.
+    if (!wordQuizOpen(lang)) return notes.map((one) => ({ ...one, known: false }));
     const states = checkStates(readLedger(lang));
     const known = (note: DictNote) => states.get(note.key)?.level === "known";
     return [...notes.filter((one) => !known(one)).map((one) => ({ ...one, known: false })), ...notes.filter(known).map((one) => ({ ...one, known: true }))];
@@ -89,7 +92,7 @@ export function DictNotes({ text, language, locale, className = "", tone = "dark
           <bdi dir="auto">{note.label}</bdi>
         </button>
       ))}
-      {word ? <DictionarySheet ui={ui} language={lang} locale={loc} word={word} title={ui.languagebankTitle} above onClose={() => setWord(null)} /> : null}
+      {word ? <DictionarySheet ui={ui} language={lang} locale={loc} word={word} title={ui.dictionaryTitle} above onClose={() => setWord(null)} /> : null}
     </div>
   );
 }

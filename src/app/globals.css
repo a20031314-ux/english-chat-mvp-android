@@ -54,6 +54,18 @@
   --color-part-expression: oklch(83.7% 0.128 66.29); /* orange-300 */
   --color-part-frame: oklch(82.3% 0.12 346.018); /* pink-300 */
 
+  /* 시험 화면(components/exam/opic 문항·점검)만 — 실제 시험처럼 밝은 바탕 */
+  --color-exam: #eef2f6;
+  --color-exam-paper: #ffffff;
+  --color-exam-ink: #16202e;
+  --color-exam-sub: #4b5768;
+  --color-exam-line: #cbd3dd;
+  --color-exam-edge: #8794a6;
+  --color-exam-navy: #1d3f72;
+  --color-exam-pick: #e6edf7;
+  --color-exam-next: #b84a0c;
+  --color-exam-level: #2b7a4b;
+
   /* 글자 크기 — 줄 높이는 정하지 않음(text-[12px]처럼 물려받음) */
   --text-meta: 11px; /* 시각·개수·작은 표시 */
   --text-caption: 12px; /* 보조 설명, 칩 */

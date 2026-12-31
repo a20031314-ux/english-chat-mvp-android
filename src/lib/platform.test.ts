@@ -4,11 +4,15 @@ import test from "node:test";
 import {
   aiConsentRequired,
   appPlatform,
+  appStoreVersionIn,
   iosStoreWording,
   otherStoreName,
+  inviteRewardsActive,
   socialFeaturesEnabled,
   STORE_WORDING_KEYS,
   subscriptionTermsUrl,
+  noAdsIsPerk,
+  upcomingShown,
   videoImportAvailable,
 } from "./platform.ts";
 
@@ -47,9 +51,16 @@ test("iOS 문구: 한국어·일본어·러시아어·아랍어 표기", () => {
   assert.equal(iosStoreWording("Play ConsoleとRevenueCat"), "App Store ConnectとRevenueCat");
 });
 
-test("플랫폼: 앱 밖(노드·웹)에서는 웹, 방·메시지는 켜짐", () => {
+test("플랫폼: 앱 밖(노드·웹)에서는 웹, 커뮤니티는 숨김 — 초대 보상은 이어 감, 스위치를 켜면 방·메시지가 돌아옴", () => {
   assert.equal(appPlatform(), "web");
-  assert.equal(socialFeaturesEnabled(), true);
+  assert.equal(socialFeaturesEnabled(), false);
+  assert.equal(inviteRewardsActive(), true);
+  process.env.NEXT_PUBLIC_COMMUNITY = "1";
+  try {
+    assert.equal(socialFeaturesEnabled(), true);
+  } finally {
+    delete process.env.NEXT_PUBLIC_COMMUNITY;
+  }
 });
 
 test("다른 스토어 구독: 아이폰에서 Play 구독, 안드로이드에서 App Store 구독만 막는다", () => {
@@ -68,5 +79,39 @@ test("iOS 심사 항목: 약관 링크·AI 동의·영상 가져오기", () => {
   assert.equal(aiConsentRequired("android"), false);
   assert.equal(videoImportAvailable("ios"), false);
   assert.equal(videoImportAvailable("android"), true);
+  assert.equal(noAdsIsPerk("ios"), false);
+  assert.equal(noAdsIsPerk("web"), true);
+  assert.equal(upcomingShown("ios"), false);
+  assert.equal(upcomingShown("android"), true);
 });
 
+
+test("ETS 상표 안내는 토익·토플이 열렸을 때만", async () => {
+  const { EXAMS, etsNoticeShown } = await import("./exams.ts");
+  const open = (id: string) => EXAMS.map((exam) => ({ ...exam, ready: exam.id === id }));
+  assert.equal(etsNoticeShown(open("opic")), false);
+  assert.equal(etsNoticeShown(open("toeic")), true);
+  assert.equal(etsNoticeShown(open("toefl")), true);
+});
+
+test("App Store 조회 답에서 버전만 읽고, 출시 전(빈 답)·깨진 답은 null", () => {
+  assert.equal(appStoreVersionIn('\n\n{"resultCount":1,"results":[{"version":"2.81","trackName":"languagebank"}]}'), "2.81");
+  assert.equal(appStoreVersionIn('{"resultCount":0,"results":[]}'), null);
+  assert.equal(appStoreVersionIn('{"results":[{"version":"beta"}]}'), null);
+  assert.equal(appStoreVersionIn("<html>"), null);
+});
+
+test("AI 동의 글: 보내는 AI 회사 넷이 모든 언어에 이름으로 있음(애플 5.1.2)", () => {
+  const texts = Object.values(overlays as Record<string, Record<string, string>>).map((table) => table.aiConsentBody);
+  for (const match of copySource.matchAll(/aiConsentBody:\s*\n?\s*"([^"]+)"/g)) texts.push(match[1]!);
+  assert.ok(texts.length >= 14, `${texts.length}개`);
+  for (const text of texts) for (const name of ["OpenAI", "Anthropic", "ElevenLabs", "Mistral"]) assert.ok(text?.includes(name), `${name}: ${text}`);
+});
+
+test("아이폰 권한 글: 14개 언어 모두 마이크·카메라·사진", () => {
+  const strings = JSON.parse(readFileSync(new URL("../../scripts/ios-permission-strings.json", import.meta.url), "utf8"));
+  const languages = Object.keys(strings).filter((key) => !key.startsWith("_"));
+  assert.equal(languages.length, 14);
+  for (const lang of languages)
+    for (const key of ["NSMicrophoneUsageDescription", "NSCameraUsageDescription", "NSPhotoLibraryUsageDescription"]) assert.ok(strings[lang][key], `${lang} ${key}`);
+});

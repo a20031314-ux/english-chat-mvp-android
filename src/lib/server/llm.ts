@@ -68,6 +68,8 @@ export const TASKS = {
   wordSenses: { tier: "high", openai: () => D.wordSenses, about: "단어 사전 단어의 여러 뜻(단어 × 앱 언어마다 한 번·공유)" },
   spotMake: { tier: "basic", openai: () => D.spotMake, about: "틀린 곳 고르기 문항 만들기(사전 예문 칸 하나 바꾸기, 문장마다 한 번·공유)" },
   spotJudge: { tier: "high", openai: () => D.spotJudge, about: "퀴즈 문항 판정 — 틀린 곳 고르기·문제은행 문법 칸 빈칸(답이 둘로 읽히나·오답이 정말 틀리나, 통과만 저장)" },
+  opicAnswer: { tier: "basic", openai: () => D.opicAnswer, about: "오픽 답 하나 — 문장 교정·다듬은 답·말할 거리" },
+  opicReport: { tier: "high", openai: () => D.opicReport, about: "오픽 한 시험의 답을 함께 — 예상 등급·다음 등급에 필요한 것, 다시 말한 답 견주기" },
 } satisfies Record<TextTask, { tier: Tier; openai: () => string; about: string }>;
 
 export type Task = keyof typeof TASKS;

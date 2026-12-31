@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { KRW_PER_USD, STORE_FEE_SHARE, roleplayMinuteUsd } from "../../src/lib/billing/cost.ts";
 import { termsFor } from "../../src/lib/billing/plans.ts";
 import { AD_REVENUE_USD, adsApply, adsSettings } from "../../src/lib/billing/ads.ts";
+import { communityOpen } from "../../src/lib/community.ts";
 import { chatMessageUsd, opUsd, packUsd } from "../../src/lib/billing/opCost.ts";
 import { scriptLineUsd } from "../plan-cost.mjs";
 
@@ -38,11 +39,11 @@ const AI_HELP_OPS = ["translate", "howToSay", "howToSayCard", "analysisInput", "
 /**
  * 이 계산이 세는 전면 광고 순간(hub/app/ADS.md 표의 이름). 변경 감시(scripts/watch/ads.mjs)가 코드의 순간과 맞춰 보고,
  * 여기 없는 순간은 "손익에 안 들어간 광고"로 알린다 — 새 순간을 simulate에 넣으면 여기에도 더한다.
- * (팩 끝 전면은 2.75 이하 앱만 — 화면 코드는 2026-11-01에 지움. 새 무료·유료는 팩이 0이라 계산에 안 나옴.)
- * My 끝 순간(2026-11-09 개편에 맞춤): Quizbank 10문제 묶음 경계(quizBreak) · 넘겨 보기 끝(flipEnd) — economics.json "my".
- * 영상 보고 나옴(videoLeave)·AI 통화 끝(callEnd)·숙제 끝(homeworkEnd)·채팅 맛보기 나옴(chatLeave 덤)은 extraAds의 interstitial 줄로 셈(쓰는 날 어림). 빈 공간 네이티브도 extraAds.
+ * 전면은 끝 화면을 닫는 횟수를 모두 더한 뒤 하루 횟수(ads.ts interstitialDailyMax)로 자른다:
+ * 퀴즈 끝(quizEnd)·넘겨 보기 끝(flipEnd)은 economics.json "my", 통화 끝(callEnd)·숙제 끝(homeworkEnd)은 extraAds. roomLeave는 커뮤니티가 열렸을 때만.
+ * 앱을 열 때 광고와 배너는 새 앱에 없어 세지 않는다.
  */
-export const MODELED_MOMENTS = ["chatLeave", "roomLeave", "quizBreak", "flipEnd", "homeworkEnd", "videoLeave", "callEnd"];
+export const MODELED_MOMENTS = ["roomLeave", "quizEnd", "flipEnd", "homeworkEnd", "callEnd"];
 
 export const PLANS = [
   // 무료 = 2.76부터의 대본 앱 무료(채팅·통화·팩 없음, My 대본만 — 2026-11-01 변경 감시 광고 안 1). 2.75 이하 앱 무료는 5절 민감도 "옛 무료"로만.
@@ -71,7 +72,7 @@ export function options(argv = [], env = process.env) {
   const num = (name, fallback) => (arg(name) !== undefined && Number.isFinite(Number(arg(name))) ? Number(arg(name)) : fallback);
   // 광고 설정: 운영과 같은 ADS_* 환경 변수, 그 위에 --ads-reward-chats 같은 옵션.
   const adEnv = { ...env };
-  for (const [flag, key] of [["ads-native", "ADS_NATIVE"], ["ads-reward-chats", "ADS_REWARD_CHATS"], ["ads-rewarded-max", "ADS_REWARDED_DAILY_MAX"], ["ads-gap", "ADS_INTERSTITIAL_GAP_SECONDS"], ["ads-after-chats", "ADS_INTERSTITIAL_AFTER_CHATS"], ["ads-banner", "ADS_BANNER"], ["ads-app-open", "ADS_APP_OPEN"]]) {
+  for (const [flag, key] of [["ads-native", "ADS_NATIVE"], ["ads-reward-chats", "ADS_REWARD_CHATS"], ["ads-rewarded-max", "ADS_REWARDED_DAILY_MAX"], ["ads-gap", "ADS_INTERSTITIAL_GAP_SECONDS"], ["ads-daily", "ADS_INTERSTITIAL_DAILY_MAX"]]) {
     if (arg(flag) !== undefined) adEnv[key] = arg(flag);
   }
   return {
@@ -101,16 +102,15 @@ function active(type, d) {
 }
 
 /**
- * 한 사람 한 달. 요금 한도로 자르고, 무료면 ads.ts 규칙(간격·채팅 몇 번 뒤·설치 며칠 뒤·하루 상한)으로 광고를 센다.
+ * 한 사람 한 달. 요금 한도로 자르고, 무료면 ads.ts 규칙(전면 하루 횟수·보상형 하루 상한)으로 광고를 센다.
  * 확률은 기대값으로 쌓아(rewardWill 누적) 결과가 늘 같다.
  */
 export function simulate(type, terms, o) {
   const ads = adsApply(terms.tier, o.ads);
-  const n = { chats: 0, callMinutes: 0, packs: 0, roomMinutes: 0, scriptLines: 0, ops: {}, interstitial: 0, appOpen: 0, banner: 0, native: 0, rewarded: 0, blockedChats: 0 };
+  const n = { chats: 0, callMinutes: 0, packs: 0, roomMinutes: 0, scriptLines: 0, ops: {}, interstitial: 0, native: 0, rewarded: 0, blockedChats: 0 };
   let callPool = terms.monthlyGrantPoints ? terms.monthlyGrantPoints * 5 : Infinity; // 옛 프리미엄: 포인트 1개 = 통화 5분
-  let lastAppOpen = -1e9;
-  let lastInter = -1e9;
   let will = 0;
+  const roomMinutes = communityOpen() ? type.roomMinutes : 0; // 커뮤니티를 숨긴 동안 방 없음
   for (let d = 0; d < DAYS; d += 1) {
     if (!active(type, d)) continue;
     const chatCap = terms.dailyChat ?? 100; // 제한 없음은 비용 표처럼 100번
@@ -123,43 +123,38 @@ export function simulate(type, terms, o) {
     // packDaysPerWeek 0(대본 앱 무료·대본 플랜)은 팩 없음, null은 매일 1번 + 추가.
     const packCap = typeof terms.packDaysPerWeek === "number" ? terms.packDaysPerWeek / 7 : 1 + terms.extraPacks;
     n.packs += Math.min(type.packs, packCap);
-    // My를 쓰는 날(scriptLines > 0, 하루 한도 dailyScriptLines) + My 끝 순간 전면(무료만, economics.json "my"):
-    // Quizbank 묶음 경계 · 넘겨 보기 끝.
+    // 홈·퀴즈를 쓰는 날(scriptLines > 0, 하루 한도 dailyScriptLines).
     const lines = Math.min(type.scriptLines ?? 0, terms.dailyScriptLines ?? 0);
     n.scriptLines += lines;
-    if (ads && lines > 0) {
-      const my = o.assume.my;
-      n.interstitial += (my.quizBreaksPerDay ?? 0) + (my.flipEndsPerDay ?? 0);
-      lastInter = d * 1440 + 9 * 60; // 그날 첫 세션 전에 My를 한 것으로 — 채팅 나갈 때 전면과 간격
-    }
-    // 광고 안(새 자리·옮김)으로 더하거나 빼는 노출 — 무료만, 없으면 0.
-    // 설명 줄(format 없음)은 건너뛰고, 네이티브를 끈 설정이면 네이티브 자리도 뺀다.
+    // 이날 끝 화면을 닫은 횟수(기대값) — 아래에서 하루 횟수로 자른다.
+    let endings = ads && lines > 0 ? (o.assume.my.quizEndsPerDay ?? 0) + (o.assume.my.flipEndsPerDay ?? 0) : 0;
+    // 그 밖의 자리. 설명 줄(format 없음)은 건너뛰고, 네이티브를 끈 설정이면 네이티브 자리도 뺀다.
     if (ads)
-      for (const extra of o.assume.extraAds ?? [])
-        if (extra.format && (extra.format !== "native" || o.ads.nativeEnabled) && (extra.when !== "my" || lines > 0) && (extra.when !== "room" || type.roomMinutes > 0))
-          n[extra.format] = Math.max(0, n[extra.format] + extra.perActiveDay);
+      for (const extra of o.assume.extraAds ?? []) {
+        if (!extra.format || (extra.format === "native" && !o.ads.nativeEnabled) || (extra.when === "my" && lines <= 0) || (extra.when === "room" && roomMinutes <= 0)) continue;
+        if (extra.format === "interstitial") endings += extra.perActiveDay;
+        else n[extra.format] = Math.max(0, n[extra.format] + extra.perActiveDay);
+      }
+    if (ads && roomMinutes > 0) {
+      if (o.ads.nativeEnabled) n.native += 1; // 방 로비
+      if (o.ads.roomLeaveMinutes > 0 && roomMinutes >= o.ads.roomLeaveMinutes) endings += 1;
+    }
+    n.interstitial += Math.min(Math.max(0, endings), o.ads.interstitialDailyMax);
     // 방 자막은 하루 줄 수 한도(한 줄 ≈ 6초 → 분당 10줄).
-    n.roomMinutes += terms.dailyCaptionLines ? Math.min(type.roomMinutes, terms.dailyCaptionLines / 10) : type.roomMinutes;
+    n.roomMinutes += terms.dailyCaptionLines ? Math.min(roomMinutes, terms.dailyCaptionLines / 10) : roomMinutes;
     // 누를 때만 도는 AI 도움은 하루 한도(plans.ts dailyAiHelp)까지 — 넘는 만큼은 같은 비율로 줄인다.
     const extras = Object.entries(type.extras ?? {});
     const helpSum = extras.filter(([op]) => AI_HELP_OPS.includes(op)).reduce((sum, [, times]) => sum + times, 0);
     const helpScale = terms.dailyAiHelp && helpSum > terms.dailyAiHelp ? terms.dailyAiHelp / helpSum : 1;
     for (const [op, times] of extras) n.ops[op] = (n.ops[op] ?? 0) + times * (AI_HELP_OPS.includes(op) ? helpScale : 1);
 
-    let clock = d * 1440 + 9 * 60;
     let today = 0;
     let rewardsToday = 0;
     let limit = chatCap;
     const perSession = Math.ceil(type.chats / type.sessions);
     for (let s = 0; s < type.sessions; s += 1) {
-      if (ads && o.ads.appOpenEnabled && d >= o.ads.appOpenAfterDays && clock - lastAppOpen >= o.ads.appOpenGapHours * 60) {
-        n.appOpen += 1;
-        lastAppOpen = clock;
-      }
-      const browse = type.browseMinutes / type.sessions;
-      if (ads && o.ads.bannerEnabled) n.banner += browse; // 배너 새로고침 약 60초
-      // 네이티브는 목록(대화·영상)을 열 때 한 번씩, 자동 새로고침 없음(lib/ads.ts).
-      if (ads && o.ads.nativeEnabled) n.native += o.assume.native.perSession + o.assume.native.peopleBoardPerSession;
+      // 홈 아래(economics.json native) — 세션마다.
+      if (ads && o.ads.nativeEnabled) n.native += o.assume.native.perSession;
       let sent = 0;
       while (sent < perSession && today < type.chats) {
         if (today >= limit) {
@@ -179,30 +174,7 @@ export function simulate(type, terms, o) {
         today += 1;
         sent += 1;
         n.chats += 1;
-        clock += 1.5;
       }
-      if (ads && sent >= o.ads.interstitialAfterChats && clock - lastInter >= o.ads.interstitialMinGapSeconds / 60) {
-        n.interstitial += 1;
-        lastInter = clock;
-      }
-      if (s === 0 && Math.min(type.packs, 1) > 0) {
-        clock += 7;
-        // 팩을 마치고 나올 때도 전면(간격만 지키면) — 팩을 일부 날만 하면 그 비율만큼.
-        if (ads && clock - lastInter >= o.ads.interstitialMinGapSeconds / 60) {
-          n.interstitial += Math.min(type.packs, 1);
-          lastInter = clock;
-        }
-      }
-      // 공개 말하는 방: 쓰는 날 첫 세션에 방 로비(네이티브) → 방 → 몇 분 넘게 있다 나오면 전면(간격만 지키면).
-      if (s === 0 && type.roomMinutes > 0) {
-        if (ads && o.ads.nativeEnabled) n.native += 1;
-        clock += type.roomMinutes;
-        if (ads && o.ads.roomLeaveMinutes > 0 && type.roomMinutes >= o.ads.roomLeaveMinutes && clock - lastInter >= o.ads.interstitialMinGapSeconds / 60) {
-          n.interstitial += 1;
-          lastInter = clock;
-        }
-      }
-      clock += browse + 31;
     }
   }
   const cost = {
@@ -221,7 +193,7 @@ export function simulate(type, terms, o) {
   };
   const costKrw = Object.values(cost).reduce((a, b) => a + b, 0);
   const shown = (k) => (k === "rewarded" ? n.rewarded : n[k] * o.fill); // 보상형은 채워진 것만 셌음
-  const adKrw = (scenario) => ["interstitial", "appOpen", "banner", "native", "rewarded"].reduce((sum, k) => sum + shown(k) * adWon(k, scenario), 0);
+  const adKrw = (scenario) => ["interstitial", "native", "rewarded"].reduce((sum, k) => sum + shown(k) * adWon(k, scenario), 0);
   const subKrw = terms.priceKrw ? (terms.priceKrw / (1 + o.vat)) * (1 - STORE_FEE_SHARE) : 0;
   return { n, cost, costKrw, subKrw, adKrw, net: (scenario = o.ecpm) => subKrw + adKrw(scenario) - costKrw };
 }
@@ -263,7 +235,7 @@ export function render(o) {
     "> 모두 **추정**입니다. 행동 유형과 비율, 광고 단가, 채움률은 가정입니다. 실측이 생기면 `economics.json`과 `ads.ts`의 숫자를 고치고 다시 돌립니다.",
     "",
     `이번 계산: 광고 단가 **${label}** · 채움률 ${pct(o.fill)} · 결제 전환율 ${pct(o.conv)} · 채팅 1통 ${Math.round(o.chatWon * 100) / 100}원 · Play 수수료 ${pct(STORE_FEE_SHARE)} · 부가세 ${pct(o.vat)}` +
-      ` · 광고 설정: ${o.ads.rewardedDailyMax > 0 ? `보상형 1회 = 채팅 ${o.ads.rewardChats}번·하루 ${o.ads.rewardedDailyMax}번` : "보상형 끔"}, 무료 채팅 하루 ${PLANS[0].terms.dailyChat}번, 전면 ${o.ads.interstitialMinGapSeconds / 60}분 간격·채팅 ${o.ads.interstitialAfterChats}번 뒤, 앱 오프닝 설치 ${o.ads.appOpenAfterDays}일 뒤·${o.ads.appOpenGapHours}시간 간격${o.ads.bannerEnabled ? ", 배너 켬" : ", 배너 끔"}${o.ads.nativeEnabled ? `, 네이티브 켬(세션당 ${o.assume.native.perSession + o.assume.native.peopleBoardPerSession}번 + 방 로비), 방 ${o.ads.roomLeaveMinutes}분 넘게 있다 나오면 전면` : ", 네이티브 끔"}.`,
+      ` · 광고 설정: ${o.ads.rewardedDailyMax > 0 ? `보상형 1회 = 채팅 ${o.ads.rewardChats}번·하루 ${o.ads.rewardedDailyMax}번` : "보상형 끔"}, 무료 채팅 하루 ${PLANS[0].terms.dailyChat}번, 전면 하루 ${o.ads.interstitialDailyMax}번까지(끝 화면을 닫을 때), ${o.ads.nativeEnabled ? "네이티브 켬" : "네이티브 끔"}, 배너·앱을 열 때 광고 없음${communityOpen() ? "" : ", 커뮤니티 숨김"}.`,
     "",
   );
 
@@ -297,12 +269,12 @@ export function render(o) {
   push("", "사용률 = 매일 모든 한도(채팅·통화·팩·그 밖의 기능)를 같은 비율로 쓴다고 볼 때. 평균 사용자가 이 비율 아래면 그 요금은 남습니다.", "");
 
   // 3. 무료 + 광고
-  push("## 3. 무료 + 광고 손익분기점", "", "| 유형 | 원가 | 광고 수입 낮음 / 중간 / 높음 | 본전에 필요한 광고 단가 | 광고 노출(전면·앱 오프닝·배너·네이티브·보상형) |", "|---|---|---|---|---|");
+  push("## 3. 무료 + 광고 손익분기점", "", "| 유형 | 원가 | 광고 수입 낮음 / 중간 / 높음 | 본전에 필요한 광고 단가 | 광고 노출(전면·네이티브·보상형) |", "|---|---|---|---|---|");
   const freePlan = PLANS[0];
   for (const id of typeIds) {
     const r = simulate(o.assume.types[id], freePlan.terms, o);
     const need = r.adKrw("mid") > 0 ? r.costKrw / r.adKrw("mid") : Infinity;
-    push(`| ${id} | ${won(r.costKrw)} | ${won(r.adKrw("low"))} / ${won(r.adKrw("mid"))} / ${won(r.adKrw("high"))} | ${need === Infinity ? "광고 없음" : need <= 1 ? `중간의 ${Math.round(need * 100)}%면 됨` : `중간의 **${Math.round(need * 10) / 10}배**`} | ${Math.round(r.n.interstitial * o.fill)} · ${Math.round(r.n.appOpen * o.fill)} · ${Math.round(r.n.banner * o.fill)} · ${Math.round(r.n.native * o.fill)} · ${r.n.rewarded} |`);
+    push(`| ${id} | ${won(r.costKrw)} | ${won(r.adKrw("low"))} / ${won(r.adKrw("mid"))} / ${won(r.adKrw("high"))} | ${need === Infinity ? "광고 없음" : need <= 1 ? `중간의 ${Math.round(need * 100)}%면 됨` : `중간의 **${Math.round(need * 10) / 10}배**`} | ${Math.round(r.n.interstitial * o.fill)} · ${Math.round(r.n.native * o.fill)} · ${r.n.rewarded} |`);
   }
   const fm = blended(freePlan, o.assume.mix.free, o);
   push("", `무료 사용자 평균(유형 비율대로): 원가 ${won(fm.costKrw)}, 광고 ${won(fm.ad.low)} / ${won(fm.ad.mid)} / ${won(fm.ad.high)} → 남는 돈 ${signed(fm.net("low"))} / ${signed(fm.net("mid"))} / ${signed(fm.net("high"))}.`, "");
@@ -334,15 +306,12 @@ export function render(o) {
     ["채팅 1통 원가 두 배", { chatWon: o.chatWon * 2 }],
     ["광고 채움률 60%", { fill: 0.6 }],
     ["부가세 없음(비용 표 기준)", { vat: 0 }],
-    // 보상형(채팅 더 받기)·채팅 나갈 때 전면은 2.76~ 무료에 채팅이 없어 의미가 없어 뺌(2026-11-01).
     ["네이티브 끔", { ads: { ...o.ads, nativeEnabled: false } }],
-    ["방 퇴장 전면 끔", { ads: { ...o.ads, roomLeaveMinutes: 0 } }],
-    ["배너 끔", { ads: { ...o.ads, bannerEnabled: false } }],
-    // 오늘 할 것을 다 끝내는 날이 열흘 중 여섯 날뿐이면(오늘 할 것 끝 전면 1 → 0.6, hub/app/ads-plan.json 근거의 어림).
-    // Quizbank를 10문제 넘게 푸는 날이 절반뿐이면(묶음 경계 전면 0.8 → 0.4, 어림).
-    ["Quizbank 묶음 경계 전면 절반", { assume: { ...o.assume, my: { ...o.assume.my, quizBreaksPerDay: (o.assume.my.quizBreaksPerDay ?? 0) * 0.5 } } }],
-    // 2026-11-01 넣은 빈 공간 네이티브(economics.json extraAds)를 빼면.
-    ["빈 공간 네이티브 없음", { assume: { ...o.assume, extraAds: [] } }],
+    ["전면 끔", { ads: { ...o.ads, interstitialDailyMax: 0 } }],
+    ["전면 하루 세 번까지", { ads: { ...o.ads, interstitialDailyMax: 3 } }],
+    // 퀴즈를 10문제까지 푸는 날이 절반뿐이면(어림).
+    ["퀴즈를 끝까지 푸는 날이 절반", { assume: { ...o.assume, my: { ...o.assume.my, quizEndsPerDay: (o.assume.my.quizEndsPerDay ?? 0) * 0.5 } } }],
+    ["퀴즈 문제 아래 광고 없음", { assume: { ...o.assume, extraAds: o.assume.extraAds.filter((one) => one.id !== "quiz-inline") } }],
     ["무료가 대본을 두 배로 씀", { assume: { ...o.assume, types: Object.fromEntries(Object.entries(o.assume.types).map(([k, t]) => [k, typeof t === "object" ? { ...t, scriptLines: (t.scriptLines ?? 0) * 2 } : t])) } }],
   ];
   for (const [name, change] of variants) {
@@ -357,7 +326,7 @@ export function render(o) {
     "- 광고 단가·채움률은 AdMob 보고서가 쌓이기 전까지 가정입니다(`ads.ts` `AD_REVENUE_USD`).",
     "- **무료는 2.76부터의 대본 앱 무료**(채팅·자유 통화·팩 없음, My 대본만 — 하루 내 줄 25줄까지)로 계산합니다(2026-11-01부터). 2.75 이하 앱 무료(채팅 7번·팩)는 옛 앱이 줄어들면 사라져 넣지 않았습니다. 대본 한 줄 원가·틀림 다시 보기 비율은 `plan-cost.mjs`(`hub/app/costs.md`)와 같은 값.",
     "- 대본 플랜 2,900원은 1절·2절에만 — 결제한 사람 비율(`planShare`)에는 아직 없습니다(실측 전).",
-    "- My 끝 광고 횟수(`economics.json` `my`: Quizbank 묶음 경계 하루 0.8번, 넘겨 보기 끝 0.15번, 실력 확인 한 달 1번)와 빈 공간 네이티브 횟수(`extraAds`)는 어림입니다.",
+    "- 끝 화면을 닫는 횟수(`economics.json` `my`: 퀴즈 10문제 끝 하루 0.8번, 넘겨 보기 끝 0.15번)와 네이티브 횟수(`native`·`extraAds`)는 어림입니다.",
     "- 무료 첫 달의 처음 20포인트(통화 100분)는 한 번뿐이라 뺐습니다. 구매 포인트 수입, 환불, 무료 체험도 넣지 않았습니다.",
     "- 광고는 안드로이드만입니다. iOS 무료 사용자는 광고 수입 0으로 봐야 합니다(아직 iOS 사용자 없음).",
     "- 부가세 10%는 Play가 한국 부가세를 떼고 정산한다고 본 값으로, Play 정산 보고서로 확인이 필요합니다.",

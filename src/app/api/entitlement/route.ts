@@ -28,7 +28,7 @@ export async function OPTIONS(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
-  const { userId, isPremium, verified, tier, terms, staff } = await resolveRequestEntitlement(request);
+  const { userId, isPremium, verified, tier, terms, staff, keepsChat } = await resolveRequestEntitlement(request);
   const dailyUsed = await getDailyUsed(userId);
   // 보상형 광고로 오늘 늘어난 채팅(무료만, billing/ads.ts). 옛 빌드도 한도 숫자로 그대로 받는다.
   const adChatBonus = await chatBonusToday(userId, tier);
@@ -65,7 +65,7 @@ export async function GET(request: NextRequest) {
     plans: Object.fromEntries(
       PAID_TIERS.map((one) => {
         const t = termsFor(one);
-        return [one, { dailyCallMinutes: t.dailyCallMinutes, callWindowDays: t.callWindowDays, dailyChat: t.dailyChat, libraryOpen: t.libraryOpen, extraPacks: t.extraPacks, monthlyGrantPoints: t.monthlyGrantPoints }];
+        return [one, { dailyCallMinutes: t.dailyCallMinutes, callWindowDays: t.callWindowDays, dailyChat: t.dailyChat, libraryOpen: t.libraryOpen, extraPacks: t.extraPacks, monthlyGrantPoints: t.monthlyGrantPoints, monthlyOpicAnswers: t.monthlyOpicAnswers }];
       }),
     ),
     videoPrepUsedMinutes: videoPrepMinutes(
@@ -93,6 +93,8 @@ export async function GET(request: NextRequest) {
     storage: kvConfigured() ? ("kv" as const) : ("memory" as const),
     // 운영자·점검 계정이라 연 프리미엄(server/staffGrant.ts) — 앱은 RevenueCat이 무료라고 해도 이걸로 프리미엄 화면.
     grant: staff ? ("staff" as const) : null,
+    // 숨기기 전부터 구독 중이라 AI 채팅이 남는 사람(lib/aiChat.ts) — 웹이 이 값으로 채팅을 보인다.
+    keepsChat: keepsChat === true,
     premiumSource: verified
       ? ("revenuecat" as const)
       : revenueCatConfigured()

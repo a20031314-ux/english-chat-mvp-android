@@ -7,11 +7,11 @@ import type { UICopy } from "@/lib/copy";
 
 /**
  * AI 데이터 동의(애플 심사 5.1.2(i), 2025-11 — 개인 데이터를 제3자 AI로 보내기 전에 밝히고 동의받기).
- * iOS 앱에서 처음 열 때 한 번, 무엇을(글·사진·목소리) 누구에게(OpenAI, 미국) 보내는지 보여 주고
+ * iOS 앱에서 처음 열 때 한 번, 무엇을(글·사진·목소리) 누구에게(OpenAI·Anthropic·ElevenLabs·Mistral — 처리방침의 AI 제공사와 같게) 보내는지 보여 주고
  * 동의를 받는다. 동의는 이 기기에 저장되고 서버로 가지 않는다. 동의 전에는 앱 화면을 가린다 —
  * 앱의 대부분이 AI 대화라 동의 없이 쓸 수 있는 부분이 거의 없다.
  */
-const CONSENT_KEY = "aiDataConsent";
+const CONSENT_KEY = "aiDataConsent.v2"; // 보내는 곳이 늘면 숫자를 올려 다시 동의받는다.
 
 function readConsent(): boolean {
   try {

@@ -15,6 +15,7 @@ import {
 import { chipLabel, fillCount, profileCopy, seeInLanguage, type ProfileCopy } from "@/lib/account/profileCopy";
 import type { ProfileBadges } from "@/lib/rooms/contribution";
 import { SUPPORTED_LEARNING_LANGUAGES, isLearningLanguageCode, learningLanguageUiLabel } from "@/lib/learningLanguages";
+import { offeredLanguages } from "@/lib/myLanguages";
 import { COUNTRY_CODES, countryFlag, countryName } from "@/lib/account/countries";
 import { RoomApiError, aiFailText, boardLike, sendThank, translateLine, type ThankTarget } from "@/lib/rooms/client";
 import type { RoomCopy } from "@/lib/rooms/copy";
@@ -73,6 +74,8 @@ export function FactsEditor({
 }) {
   const t = profileCopy(locale);
   const langs = SUPPORTED_LEARNING_LANGUAGES.map((language) => language.code);
+  // 배우는 언어 칩은 고를 수 있는 언어만(다른 언어를 숨긴 동안 영어 + 이미 고른 것, lib/otherLanguages.ts).
+  const [learnable] = useState(() => offeredLanguages([], [], facts.learns));
   // 나라 이름은 앱 언어로, 그 언어의 가나다(알파벳) 순.
   const countries = useMemo(() => {
     const collator = new Intl.Collator(locale);
@@ -128,7 +131,7 @@ export function FactsEditor({
       {/* 배우는 언어는 처음 실행에서 이미 골랐고 저절로 쌓인다(LearnsSync) — 소개 화면에서는 다시 묻지 않고 편집 시트에서만(2026-10-31). */}
       {!compact ? (
         <Section title={t.learns}>
-          {langs
+          {learnable
             .filter((code) => code !== facts.native)
             .map((code) => (
               <Chip
@@ -213,7 +216,9 @@ export function ShowToggles({
   receiptsLabel?: string;
 }) {
   const t = profileCopy(locale);
-  const rows: [ShowKey, string][] = [
+  // 사람 기능이 없으면(onHidden 없음) 남에게 보이는 칸은 뜻이 없다 — 튜터가 관심사를 쓰는 것만 남긴다.
+  const social = Boolean(onHidden);
+  const all: [ShowKey, string][] = [
     ["help", t.showHelp],
     ["streak", t.showStreak],
     ["study", t.showStudy],
@@ -223,9 +228,10 @@ export function ShowToggles({
     ["follows", t.showFollows],
     ["tutor", t.showTutor],
   ];
+  const rows = social ? all : all.filter(([key]) => key === "tutor");
   return (
     <div className="mt-5">
-      <p className="text-caption text-slate-400">{t.showTitle}</p>
+      {social ? <p className="text-caption text-slate-400">{t.showTitle}</p> : null}
       <div className="mt-1.5 divide-y divide-white/[0.06] rounded-xl border border-line">
         {rows.map(([key, label]) => (
           <label key={key} className="flex items-center gap-2 px-3 py-2.5 text-note text-slate-200">

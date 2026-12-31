@@ -1,6 +1,11 @@
 import { NextRequest } from "next/server";
 import { corsPreflightResponse, jsonWithCors } from "@/lib/server/cors";
-import { requestUserId } from "@/lib/server/premiumRequest";
+import { requestAuth, requestUserId } from "@/lib/server/premiumRequest";
+import { meterRequest } from "@/lib/server/meterRequest";
+import { writeReport } from "@/lib/server/noticeBoardStore";
+import { readBan } from "@/lib/server/opsStore";
+import { textAllowed } from "@/lib/server/textCheck";
+import { cleanBoardText } from "@/lib/rooms/board";
 import { canReadFeedback, listFeedback, saveFeedback } from "@/lib/server/feedbackStore";
 import {
   acceptableImage,
@@ -19,11 +24,24 @@ export async function OPTIONS(request: NextRequest) {
 }
 
 /**
+ * 게시판에도 올리기(body.public): 글만, 로그인한 사람만, 자동 검사를 통과하면. 사진은 운영자에게만.
+ * 못 올려도 의견은 이미 운영자에게 갔다 — 그래서 실패가 아니라 posted: false.
+ */
+async function postToBoard(request: NextRequest, note: string): Promise<boolean> {
+  const text = cleanBoardText(note, FEEDBACK_NOTE_MAX);
+  const me = requestAuth(request)?.accountId;
+  if (!me || !text || (await readBan(me))) return false;
+  void meterRequest(request, "boardCheck");
+  if (!(await textAllowed(text))) return false;
+  return (await writeReport(me, text)) !== null;
+}
+
+/**
  * POST — a learner's feedback from the sheet: a note, a screenshot, or both.
  * GET  — the feedback since `?since=` (ms), for the person who runs the app
  *        (header x-feedback-key). Pictures come from /api/feedback/image.
  *
- * No model is called.
+ * Only the free moderation check is called, and only for a note that also goes on the board.
  */
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>;
@@ -44,12 +62,13 @@ export async function POST(request: NextRequest) {
     uiLocale: asText(body.uiLocale, 10),
     learningLanguage: asText(body.learningLanguage, 10),
     appVersion: asText(body.appVersion, 20) || request.headers.get("x-app-version")?.slice(0, 20) || "",
-    platform: body.platform === "android" ? "android" : "web",
+    platform: body.platform === "android" || body.platform === "ios" ? body.platform : "web",
   });
   if (!saved.ok) {
     return jsonWithCors(request, { error: saved.error }, { status: 429 });
   }
-  return jsonWithCors(request, { ok: true, id: saved.id });
+  const posted = body.public === true ? await postToBoard(request, note) : false;
+  return jsonWithCors(request, { ok: true, id: saved.id, posted });
 }
 
 export async function GET(request: NextRequest) {

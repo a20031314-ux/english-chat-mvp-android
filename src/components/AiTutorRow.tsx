@@ -1,12 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import type { UICopy } from "@/lib/copy";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { CONVERSATION_SESSIONS_KEY, lastLineFor, normalizeConversationSession, type ConversationSession } from "@/lib/chatArchive";
 import { getLearningLanguage } from "@/lib/learningLanguages";
 import { useTutorGender } from "@/lib/tutorGender";
 import { tutorChatRows, useFollowedTutors } from "@/lib/tutorFollows";
-import { AiAvatar, CallDoor, HomeworkDot, TutorHomework, useTutorDesk } from "@/components/AiTutorProfile";
+import { AiTutorSheet, CallDoor, HomeworkDot, TutorHomework, useTutorDesk } from "@/components/AiTutorProfile";
 
 function savedSessions(): ConversationSession[] {
   try {
@@ -31,12 +32,13 @@ export function AiTutorRows({
   ui: UICopy;
   targetLanguage: string;
   canCall: boolean;
-  onChat: (gender: TutorGender) => void;
+  /** 채팅을 숨긴 동안(lib/aiChat.ts)은 null — 줄을 누르면 튜터 프로필. */
+  onChat: ((gender: TutorGender) => void) | null;
   onCall: (gender: TutorGender) => void;
 }) {
   const chosen = useTutorGender(targetLanguage);
   const followed = useFollowedTutors(targetLanguage);
-  const sessions = savedSessions();
+  const sessions = onChat ? savedSessions() : [];
   const code = getLearningLanguage(targetLanguage).code;
   return (
     <div className="flex flex-col gap-2">
@@ -49,7 +51,7 @@ export function AiTutorRows({
           last={lastLineFor(sessions, code, gender, chosen)}
           canCall={canCall}
           main={gender === chosen}
-          onChat={() => onChat(gender)}
+          onChat={onChat ? () => onChat(gender) : null}
           onCall={() => onCall(gender)}
         />
       ))}
@@ -60,9 +62,9 @@ export function AiTutorRows({
 /**
  * 대화 목록의 AI 튜터 한 줄(2026-10-20, `hub/work/drafts/one-list-tabs.md`).
  * 2026-10-27 사용자 "AI 튜터를 아예 사람들과 통합": 사람 탭에 프로필(AiTutorProfile)이 있고, 대화 목록에는 다른 대화처럼
- * 그 사람(이름·국기)과의 대화 한 줄 — 줄을 누르면 채팅. 통화 기록 목록은 사람 탭 프로필 시트(CallList). 사람 탭이 없을 때만 채팅 ⋮.
- * 통화 문 하나(CallDoor, 2026-11-19) — 지금 고른 튜터(main)는 이름 버튼 + 그 튜터 숙제 줄, 다른 튜터는 📞 아이콘.
- * 숙제가 남았으면 얼굴 모서리에 점. 숫자(통화 수·고친 말)는 Logbank 몫이라 없다.
+ * 그 사람(이름·국기)과의 대화 한 줄 — 줄을 누르면 채팅. 통화 기록 목록은 튜터 프로필과 회화 탭의 지난 통화(CallList).
+ * 통화 문 하나(CallDoor, 2026-11-19) — 지금 고른 튜터(main)는 📞 통화 · 💬 채팅 버튼 + 그 튜터 숙제 줄, 다른 튜터는 📞 아이콘.
+ * 숙제가 남았으면 이름 옆에 점. 숫자(통화 수·고친 말)는 Logbank 몫이라 없다.
  */
 export function AiTutorRow({
   ui,
@@ -83,20 +85,17 @@ export function AiTutorRow({
   canCall: boolean;
   /** 지금 고른 튜터 — 넓은 문 + 숙제 줄. */
   main: boolean;
-  onChat: () => void;
+  onChat: (() => void) | null;
   onCall: () => void;
 }) {
   const partner = chatPartnerForLanguage(targetLanguage, gender);
   const { homework } = useTutorDesk(targetLanguage, gender);
   const open = Boolean(homework && !homework.done);
+  const [profile, setProfile] = useState(false);
   return (
     <div data-tutor-row={main ? "main" : "other"} className="rounded-xl border border-line bg-surface p-2">
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={onChat} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 text-start hover:bg-white/5">
-          <span className="relative shrink-0">
-            <AiAvatar size={main ? 48 : 44} language={targetLanguage} gender={gender} />
-            {open ? <HomeworkDot /> : null}
-          </span>
+        <button type="button" onClick={onChat ?? (() => setProfile(true))} className="flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-2 py-1 text-start hover:bg-white/5">
           <span className="min-w-0">
             <span className="flex items-center gap-1.5 text-body font-semibold text-ink">
               <bdi className="truncate">{partner.givenName}</bdi>
@@ -104,6 +103,7 @@ export function AiTutorRow({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={`/flags/${partner.flagCountry}.png`} alt="" className="h-3.5 w-5 shrink-0 object-cover" />
               ) : null}
+              {open ? <HomeworkDot /> : null}
             </span>
             {last ? (
               <span className="block truncate text-meta text-slate-400" dir="auto">
@@ -120,8 +120,22 @@ export function AiTutorRow({
           </div>
         ) : null}
       </div>
-      {canCall && main ? <div className="mt-2 px-1"><CallDoor ui={ui} onPick={onCall} /></div> : null}
+      {main ? (
+        <div className="mt-2 flex gap-2 px-1">
+          {canCall ? <CallDoor ui={ui} onPick={onCall} className="flex-1" /> : null}
+          {onChat ? <button
+            type="button"
+            data-chat-door
+            onClick={onChat}
+            className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/20 px-2 text-note font-medium text-ink hover:bg-white/10"
+          >
+            <span aria-hidden>💬</span>
+            <span className="truncate">{ui.homeTabChat}</span>
+          </button> : null}
+        </div>
+      ) : null}
       {main && homework ? <TutorHomework ui={ui} homework={homework} className="mt-2" /> : null}
+      {profile ? <AiTutorSheet ui={ui} targetLanguage={targetLanguage} canCall={canCall} gender={main ? undefined : gender} onClose={() => setProfile(false)} /> : null}
     </div>
   );
 }

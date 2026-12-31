@@ -59,7 +59,7 @@ export type QuizCard = { wrong: string; right: string; note?: string };
 export type QuizQuestion =
   | { kind: "fix"; wrong: string; right: string; note?: string; words: string[]; bad: number[]; options?: string[]; answer?: number }
   | { kind: "choose"; text: string; before: string; after: string; options: string[]; answer: number; gloss: ScriptGloss; from: string; mine?: boolean; /** 문맥 고르기: 답을 정하는 앞 줄(학습 언어, ladderQuiz.ts choiceQuestion). */ lead?: string; /** 넣어 둔 표현·문법 문제. 뜻을 먼저 보여주고(meaningLater면 답한 뒤에), 보기 재채점 없이 이 정답만 맞다. 틀리면 why. */ prepared?: { why: string; meaningLater?: true } }
-  | { kind: "order"; text: string; words: string[]; tiles: number[]; spaced: boolean; gloss: ScriptGloss; from: string }
+  | { kind: "order"; text: string; words: string[]; tiles: number[]; spaced: boolean; gloss: ScriptGloss; from: string; /** 앞사람의 줄(시험 문장 만들기) — 있으면 뜻·듣기는 답한 뒤에만. */ lead?: string }
   | { kind: "say"; text: string; gloss: ScriptGloss; from: string; mark?: string }
   /** 대화 응답(정기 시험, curriculum/exam.ts): 상대 줄을 듣고 알맞은 내 대답 고르기 — 상대 줄 글은 답한 뒤에. */
   | { kind: "reply"; them: string; themGloss: ScriptGloss; text: string; options: string[]; answer: number; gloss: ScriptGloss; from: string; /** 상대 줄을 처음부터 보임(읽고 대답 고르기 — 문법 칸 대답 고르기, ladderQuiz.ts choiceQuestion). 없으면 듣고 고르기. */ shown?: true; /** 답한 뒤 까닭(앱 언어). */ why?: string }

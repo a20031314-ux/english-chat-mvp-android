@@ -9,6 +9,7 @@ import { allFramesFor } from "@/lib/curriculum/frames";
 import { isFrameExpression } from "@/lib/curriculum/expressionDeck";
 import { onAppIntent, takeAppIntent, type AppIntents } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
+import { wordQuizOpen } from "@/lib/exams";
 import { frameById } from "@/lib/curriculum/frames";
 import { streakOf } from "@/lib/curriculum/nextStudy";
 import { readQuizLog } from "@/lib/curriculum/quizLogStore";
@@ -37,7 +38,10 @@ export function LessonHost({ ui, locale }: { ui: UICopy; locale: string }) {
   const missing = useCallback(() => setNoCard(open?.key ?? null), [open?.key]);
   if (!open) return null;
   const { language, key } = open;
-  const passed = streakOf(readQuizLog(language)[key]) > 0;
+  // 시험이 있는 언어는 설명 창만 — 문제 풀기와 통과 표시가 없다.
+  const quizzes = wordQuizOpen(language);
+  const peek = open.peek || !quizzes;
+  const passed = quizzes && streakOf(readQuizLog(language)[key]) > 0;
   const close = () => {
     setOpen(null);
     setNoCard(null);
@@ -45,18 +49,18 @@ export function LessonHost({ ui, locale }: { ui: UICopy; locale: string }) {
   const shown = (() => {
     if (key.startsWith("f|")) {
       const frame = frameById(language, key.slice(2));
-      return frame ? <FrameLesson key={key} ui={ui} locale={locale} language={language} frame={frame} scene={open.scene} passed={passed} peek={open.peek} onClose={close} /> : null;
+      return frame ? <FrameLesson key={key} ui={ui} locale={locale} language={language} frame={frame} scene={open.scene} passed={passed} peek={peek} onClose={close} /> : null;
     }
     // 🔤 표현(2026-11-03 사용자 "Abc 칩은 표현 카드로"): 문장구조와 같은 표현이면 그 문장구조 수업, 아니면 표현 카드.
     if (key.startsWith("e|")) {
       const expression = key.slice(2);
       if (isFrameExpression(language, expression)) {
         const frame = allFramesFor(language).find((one) => one.expressions?.includes(expression));
-        if (frame) return <FrameLesson key={key} ui={ui} locale={locale} language={language} frame={frame} scene={open.scene} passed={passed} peek={open.peek} onClose={close} />;
+        if (frame) return <FrameLesson key={key} ui={ui} locale={locale} language={language} frame={frame} scene={open.scene} passed={passed} peek={peek} onClose={close} />;
       }
       if (noCard !== key) {
         const at = ladderFor(language)?.stages.find((one) => one.expressions.includes(expression))?.order ?? 1;
-        return <ExpressionCard key={key} ui={ui} locale={locale} language={language} expression={expression} stage={at} scene={open.scene} peek={open.peek} onMissing={missing} onClose={close} />;
+        return <ExpressionCard key={key} ui={ui} locale={locale} language={language} expression={expression} stage={at} scene={open.scene} peek={peek} onMissing={missing} onClose={close} />;
       }
     }
     const stage = key.startsWith("g|")
@@ -66,7 +70,7 @@ export function LessonHost({ ui, locale }: { ui: UICopy; locale: string }) {
     // 문법 칸 이름(앱 언어 — 수업이 오기 전 머리에).
     const grammar = key.startsWith("g|") ? ladderFor(language)?.stages.find((one) => one.order === stage)?.grammar[Number(key.split(":")[1])] : undefined;
     const title = grammar ? glossFor(grammar.name, locale) : undefined;
-    return <FrameLesson key={key} ui={ui} locale={locale} language={language} subject={{ key, kind: key.startsWith("e|") ? "expression" : "grammar", stage, ...(title ? { title } : {}) }} scene={open.scene} passed={passed} peek={open.peek} onClose={close} />;
+    return <FrameLesson key={key} ui={ui} locale={locale} language={language} subject={{ key, kind: key.startsWith("e|") ? "expression" : "grammar", stage, ...(title ? { title } : {}) }} scene={open.scene} passed={passed} peek={peek} onClose={close} />;
   })();
   return <LayerAboveContext.Provider value={Boolean(open.above)}>{shown}</LayerAboveContext.Provider>;
 }

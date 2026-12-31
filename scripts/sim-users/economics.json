@@ -139,10 +139,8 @@
     "rate": 0.1
   },
   "native": {
-    "_설명": "세션 한 번에 보이는 네이티브 광고 수. 대화 목록은 거의 매번 열고 영상 목록은 가끔이라 1.3번으로 가정(2026-10-20).",
-    "perSession": 1.3,
-    "peopleBoardPerSession": 0.3,
-    "_설명2": "peopleBoardPerSession: 사람 목록·게시판(네 번째 사람·세 번째 글 뒤)을 세션당 0.3번 연다고 가정. 방 로비 네이티브는 말하는 방을 쓰는 날 1번(economics.mjs). 영상을 보고 나올 때 전면은 유형에 영상 시간이 없어 빼고 계산(덤)."
+    "_설명": "세션 한 번에 보이는 네이티브 광고 수 — 홈 아래(거의 매번, 0.9). 커뮤니티 목록은 숨긴 동안 없음.",
+    "perSession": 0.9
   },
   "adFillRate": {
     "_설명": "광고 요청 중 실제로 광고가 채워지는 비율. AdMob 보고서의 '일치율'.",
@@ -157,55 +155,38 @@
     "value": 0
   },
   "my": {
-    "_설명": "My 끝 전면 광고 어림(2026-11-09 개편에 맞춤 — hub/app/ADS.md): Quizbank 10문제 묶음 경계 quizBreaksPerDay번(쓰는 날 0.8), 넘겨 보기 묶음 끝을 닫을 때 flipEndsPerDay번(0.15). My를 안 쓰는 날(scriptLines 0)은 셈하지 않음.",
-    "quizBreaksPerDay": 0.8,
+    "_설명": "끝 화면을 닫는 횟수 어림(쓰는 날 하루): 퀴즈 10문제 끝 quizEndsPerDay, 넘겨 보기 끝 flipEndsPerDay. 퀴즈를 안 쓰는 날(scriptLines 0)은 셈하지 않음. 모두 더한 뒤 하루 전면 횟수(ads.ts interstitialDailyMax)로 자른다.",
+    "quizEndsPerDay": 0.8,
     "flipEndsPerDay": 0.15
   },
   "extraAds": [
     {
-      "_설명": "무료에 더하는(음수면 빼는) 광고 노출 — 쓰는 날 하루 어림(2026-11-09 개편에 맞춰 다시 짬: 지워진 Stagebank·시험·대본 자리를 빼고, 넣었지만 안 세던 자리·새 자리를 넣음). when my = My를 쓰는 날만 · any = 쓰는 날 모두 · room = 말하는 방을 쓰는 날만. 근거는 hub/app/ads-plan.md·hub/work/drafts/ads-2026-11-09.md."
+      "_설명": "세션마다 보이는 것(native) 밖의 광고 노출 — 쓰는 날 하루 어림. when my = 퀴즈를 쓰는 날만 · any = 쓰는 날 모두 · room = 말하는 방을 쓰는 날만. 코드에 있는 자리만(hub/app/ADS.md). interstitial은 끝 화면을 닫는 횟수로, 하루 횟수에서 함께 잘린다."
     },
     {
+      "id": "quiz-inline",
       "format": "native",
       "perActiveDay": 5,
       "when": "my",
-      "what": "Quizbank 문제 아래(quiz-inline) — 바닥 칸·전체 화면 모두, 문제가 바뀔 때 60초 넘었으면 새 광고. 퀴즈를 쓰는 날 약 5분 → 5번(어림)"
+      "what": "퀴즈·수업 문제 아래(quiz-inline) — 문제가 바뀔 때 60초 넘었으면 새 광고. 퀴즈를 쓰는 날 약 5분 → 5번(어림)"
     },
     {
       "format": "native",
-      "perActiveDay": 1.0,
+      "perActiveDay": 0.8,
       "when": "my",
-      "what": "Logbank 끝(my-full logbank-list) — 바닥 칸·전체 화면 모두. My를 열면 첫 칸이라 쓰는 날 1번"
+      "what": "퀴즈 끝 화면(results quizbank-end) — 10문제를 다 푼 날"
     },
     {
       "format": "native",
-      "perActiveDay": 0.3,
-      "when": "my",
-      "what": "Languagebank 끝(my-full langbank-list) — 색인·묶음·낱말 화면 아래"
-    },
-    {
-      "format": "banner",
-      "perActiveDay": -2,
-      "when": "my",
-      "what": "배너 빼기 — My 탭 배너 없앰(바닥 칸 네이티브로, 한 화면에 광고 하나). My 바닥 화면 머무름 약 2분"
+      "perActiveDay": 0.6,
+      "when": "any",
+      "what": "기록 끝(log log-end) — 배운 것·단어 사전. 탭이 따로라 예전 첫 칸보다 덜 엶(어림)"
     },
     {
       "format": "native",
       "perActiveDay": 0.3,
       "when": "my",
-      "what": "끝 화면 점수 아래(results) — 소재 수업 lesson-end·숙제 퀴즈 quiz-end"
-    },
-    {
-      "format": "native",
-      "perActiveDay": 0.3,
-      "when": "my",
-      "what": "사전 시트 끝(sheets dictionary-sheet) — My·Quizbank에서 열 때만"
-    },
-    {
-      "format": "native",
-      "perActiveDay": 0.1,
-      "when": "my",
-      "what": "표현 카드 예문 아래(sheets expression-card) — 대화·통화 위에서 연 카드는 없음"
+      "what": "끝 화면(results) — 소재 수업 lesson-end·숙제 퀴즈 quiz-end"
     },
     {
       "format": "native",
@@ -217,25 +198,7 @@
       "format": "native",
       "perActiveDay": 0.05,
       "when": "my",
-      "what": "글자 퀴즈 끝 화면(results letters-end) — 0단계·글자가 다른 언어만"
-    },
-    {
-      "format": "native",
-      "perActiveDay": 0.4,
-      "when": "my",
-      "what": "Logbank 그날·배운 것 세부 시트 끝(sheets log-sheet)"
-    },
-    {
-      "format": "native",
-      "perActiveDay": 0.05,
-      "when": "my",
-      "what": "칸 ? 설명 시트 끝(sheets bank-help)"
-    },
-    {
-      "format": "native",
-      "perActiveDay": 0.05,
-      "when": "any",
-      "what": "사용법(?) 창 끝(sheets guide-end)"
+      "what": "글자 퀴즈 끝 화면(results letters-end) — 글자가 다른 언어만"
     },
     {
       "format": "native",
@@ -251,69 +214,21 @@
     },
     {
       "format": "native",
-      "perActiveDay": 0.01,
-      "when": "any",
-      "what": "숙제 화면 끝(sheets homework-sheet) — Logbank 숙제 줄에서 연 것"
-    },
-    {
-      "format": "native",
-      "perActiveDay": 0.02,
-      "when": "any",
-      "what": "통화 기록 목록 끝(sheets call-records)"
-    },
-    {
-      "format": "native",
-      "perActiveDay": 0.1,
-      "when": "any",
-      "what": "AI 채팅 잠김 화면(chat-locked)"
-    },
-    {
-      "format": "native",
-      "perActiveDay": 0.2,
-      "when": "any",
-      "what": "Room 로비 로그인 카드 아래(room-lobby)"
-    },
-    {
-      "format": "native",
-      "perActiveDay": 0.3,
-      "when": "any",
-      "what": "사람 탭 로그인 카드 아래(people-tab)"
-    },
-    {
-      "format": "native",
       "perActiveDay": 0.5,
       "when": "room",
-      "what": "Room 로비 다섯 번째 방 뒤(room-lobby)"
-    },
-    {
-      "format": "native",
-      "perActiveDay": 0.1,
-      "when": "any",
-      "what": "영상 목록 여덟 번째 뒤(video-library 두 번째)"
-    },
-    {
-      "format": "interstitial",
-      "perActiveDay": 0.05,
-      "when": "any",
-      "what": "videoLeave — 영상을 2분 넘게 보고 나올 때 전면(2.76~ 무료는 영상 대부분 잠김)"
+      "what": "Room 로비 다섯 번째 방 뒤(room-lobby) — 커뮤니티가 열렸을 때만"
     },
     {
       "format": "interstitial",
       "perActiveDay": 0.03,
       "when": "any",
-      "what": "callEnd — 끝까지 간 AI 통화의 끝 화면을 닫을 때 전면(무료는 포인트로 한 통화만)"
+      "what": "callEnd — 끝까지 간 AI 통화의 끝 화면을 닫을 때(무료는 포인트로 한 통화만)"
     },
     {
       "format": "interstitial",
       "perActiveDay": 0.007,
       "when": "any",
-      "what": "homeworkEnd — 수업 숙제 둘 다 끝내고 닫을 때 전면"
-    },
-    {
-      "format": "interstitial",
-      "perActiveDay": 0.02,
-      "when": "any",
-      "what": "chatLeave — 채팅 맛보기(평생 10통)를 2통 넘게 보내고 나올 때 전면"
+      "what": "homeworkEnd — 숙제 둘 다 끝내고 닫을 때"
     }
   ]
 }
