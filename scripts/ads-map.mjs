@@ -127,7 +127,8 @@ out.push("", `피드 ${feeds.size}개, 자리 ${native.length}개. 플러그인 
 
 out.push("### 배너 · 앱을 열 때 · 보상형", "");
 out.push("- **배너 · 앱을 열 때 광고**: 없음. 설정과 단위는 Play의 옛 앱(2.80 이하)만 읽는다.");
-out.push(`- **보상형**: ${DEFAULT_ADS_SETTINGS.rewardedDailyMax > 0 ? `채팅 한도 안내의 "광고 보고 채팅 ${DEFAULT_ADS_SETTINGS.rewardChats}번 더", 하루 ${DEFAULT_ADS_SETTINGS.rewardedDailyMax}번(AdMob 서버 확인 \`/api/ads/ssv\`).` : `**꺼짐**(기본 하루 0번). 켜면 채팅 한도 안내에 "광고 보고 채팅 ${DEFAULT_ADS_SETTINGS.rewardChats}번 더"(AdMob 서버 확인 \`/api/ads/ssv\`).`}`, "");
+out.push(`- **보상형 — 채팅**: ${DEFAULT_ADS_SETTINGS.rewardedDailyMax > 0 ? `채팅 한도 안내의 "광고 보고 채팅 ${DEFAULT_ADS_SETTINGS.rewardChats}번 더", 하루 ${DEFAULT_ADS_SETTINGS.rewardedDailyMax}번(AdMob 서버 확인 \`/api/ads/ssv\`).` : `**꺼짐**(기본 하루 0번). 켜면 채팅 한도 안내에 "광고 보고 채팅 ${DEFAULT_ADS_SETTINGS.rewardChats}번 더"(AdMob 서버 확인 \`/api/ads/ssv\`).`}`);
+out.push(`- **보상형 — 오픽 답변 분석**: ${DEFAULT_ADS_SETTINGS.opicDailyMax > 0 ? `광고 ${DEFAULT_ADS_SETTINGS.opicAdsPerAnswer}편 = 답 하나, 하루 ${DEFAULT_ADS_SETTINGS.opicDailyMax}개까지. 시험 탭 · \`exam/opic/Doors.tsx\`, 서버 \`lib/server/opicAccess.ts\`.` : "**꺼짐**."}`, "");
 
 out.push("## 자동: 설정 (서버 `/api/ads/config`, 앱 빌드 없이 Vercel 환경 변수로)", "", "| 설정 | 기본값 | 환경 변수 | 뜻 |", "|---|---|---|---|");
 for (const [key, value] of Object.entries(DEFAULT_ADS_SETTINGS)) {

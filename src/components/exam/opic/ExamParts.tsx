@@ -68,3 +68,20 @@ export function Choice({ id, on, many = false, onPick, children }: { id: string 
     </button>
   );
 }
+
+/** 시험 밖 화면(시작·결과) — 앱의 어두운 바탕. */
+export function Plain({ title, back, onBack, inner = false, children }: { title: string; back: string; onBack: () => void; /** 한 겹 안 — ✕ 대신 ‹. */ inner?: boolean; children: ReactNode }) {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col bg-canvas">
+      <header className="flex min-h-13 shrink-0 items-center gap-2 border-b border-line px-2 pt-[env(safe-area-inset-top)]">
+        <button type="button" aria-label={back} title={back} onClick={onBack} className="flex size-11 items-center justify-center text-title text-ink">
+          <span aria-hidden className={inner ? "rtl:rotate-180" : ""}>{inner ? "‹" : "✕"}</span>
+        </button>
+        <h1 className="min-w-0 flex-1 truncate text-title font-semibold text-ink">{title}</h1>
+      </header>
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">{children}</div>
+      </div>
+    </div>
+  );
+}

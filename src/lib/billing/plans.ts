@@ -99,17 +99,25 @@ export type PlanTerms = {
   packDaysPerWeek: number | null;
   /** My 단계 대본에서 하루에 확인받을 수 있는 내 줄 수(받아쓰기 + 확인 한마디, 줄당 약 1원). 하루 대본 하나는 다시 하기까지 넉넉히. */
   dailyScriptLines: number;
+  /**
+   * 오픽에서 말한 답을 한 달에 몇 개까지 분석받나 — 모의고사·연습·다시 말하기가 같은 몫을 쓴다(모의고사 1회 = 15).
+   * 0이면 모의고사는 없고, 무료는 광고로 받은 것만(billing/ads.ts opicAdsPerAnswer).
+   */
+  monthlyOpicAnswers: number;
 };
+
+/** 모의고사 한 번의 질문 수. */
+export const OPIC_MOCK_ANSWERS = 15;
 
 /**
  * 요금별 AI 도움·방 자막 한도(흑자 구조 2026-10-20). 듣기(TTS)는 통화가 같은 길로 소리를 내서 한도를 두지 않는다.
  */
 const HELP_LIMITS = {
-  free: { dailyAiHelp: 20, dailyCaptionLines: 100, dailyScriptLines: 25 },
-  script: { dailyAiHelp: 60, dailyCaptionLines: 100, dailyScriptLines: 25 },
-  lite: { dailyAiHelp: 100, dailyCaptionLines: 300, dailyScriptLines: 25 },
-  plus: { dailyAiHelp: 150, dailyCaptionLines: 600, dailyScriptLines: 25 },
-  premium: { dailyAiHelp: 300, dailyCaptionLines: 1200, dailyScriptLines: 40 },
+  free: { dailyAiHelp: 20, dailyCaptionLines: 100, dailyScriptLines: 25, monthlyOpicAnswers: 0 },
+  script: { dailyAiHelp: 60, dailyCaptionLines: 100, dailyScriptLines: 25, monthlyOpicAnswers: 15 },
+  lite: { dailyAiHelp: 100, dailyCaptionLines: 300, dailyScriptLines: 25, monthlyOpicAnswers: 60 },
+  plus: { dailyAiHelp: 150, dailyCaptionLines: 600, dailyScriptLines: 25, monthlyOpicAnswers: 120 },
+  premium: { dailyAiHelp: 300, dailyCaptionLines: 1200, dailyScriptLines: 40, monthlyOpicAnswers: 300 },
 } as const;
 
 /**

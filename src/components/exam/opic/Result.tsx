@@ -141,7 +141,7 @@ export function QuestionRows({ ui, attempt, onOpen }: { ui: UICopy; attempt: Att
   );
 }
 
-function PlayMine({ ui, recording }: { ui: UICopy; recording: Recording }) {
+export function PlayMine({ ui, recording }: { ui: UICopy; recording: Recording }) {
   const [playing, setPlaying] = useState(false);
   const stop = useRef<(() => void) | null>(null);
   useEffect(() => () => stop.current?.(), []);
@@ -167,7 +167,7 @@ function flow(ui: UICopy, heard: Heard): string {
   return heard.pauses === null ? base : `${base} · ${ui.opicPauses.replace("{n}", String(heard.pauses))}`;
 }
 
-export function QuestionDetail({ ui, attempt, index, comparing, onRetry, onStuck, onAgain }: { ui: UICopy; attempt: Attempt; index: number; /** 다시 말한 답을 견주는 중. */ comparing: "busy" | "failed" | "limit" | null; onRetry: () => void; onStuck: (stuck: Stuck) => void; onAgain: () => void }) {
+export function QuestionDetail({ ui, attempt, index, comparing, locked, onRetry, onStuck, onAgain }: { ui: UICopy; attempt: Attempt; index: number; /** 다시 말한 답을 견주는 중. */ comparing: "busy" | "failed" | "limit" | "paid" | null; /** 다시 말하기는 유료 — 누르면 요금제 화면. */ locked: boolean; onRetry: () => void; onStuck: (stuck: Stuck) => void; onAgain: () => void }) {
   const answer: Answer = attempt.answers[index]!;
   const row = attempt.report?.answers[index];
   const { heard, notes, again } = answer;
@@ -266,7 +266,7 @@ export function QuestionDetail({ ui, attempt, index, comparing, onRetry, onStuck
           </div>
           {comparing ? (
             <>
-              <p role="status" className="text-body text-slate-300">{comparing === "busy" ? ui.opicAnalyzing : comparing === "limit" ? ui.opicLimit : ui.opicFailed}</p>
+              <p role="status" className="text-body text-slate-300">{comparing === "busy" ? ui.opicAnalyzing : comparing === "limit" ? ui.opicLimit : comparing === "paid" ? ui.opicLeft.replace("{n}", "0") : ui.opicFailed}</p>
               {comparing === "failed" ? (
                 <button type="button" onClick={onRetry} className="min-h-11 self-start rounded-full border border-line px-4 text-note text-ink hover:bg-white/5">
                   {ui.opicRetry}
@@ -290,6 +290,7 @@ export function QuestionDetail({ ui, attempt, index, comparing, onRetry, onStuck
       ) : null}
 
       <button type="button" data-opic-again disabled={comparing === "busy"} onClick={onAgain} className="min-h-12 rounded-full bg-platinum px-5 text-chat font-semibold text-canvas hover:bg-platinum-hover disabled:opacity-60">
+        {locked ? <span aria-hidden>🔒 </span> : null}
         {ui.opicAgain}
       </button>
     </div>

@@ -35,12 +35,15 @@
 ├ 시험 exam(영어만) ─ exam/ExamTab — 위에서 시험 고르기(lib/exams.ts 목록·이름·열림, lastExam.v1) → 고른 시험의 ExamKit(lib/exam/kit.ts, ExamTab KITS에 등록 — 토익·토플은 lib/exam/items.ts 문제, 오픽은 opic/OpicExam)
 │          ├ 지금 풀 문제 카드(kit.next) → Practice 전체 화면(exam/ItemPractice → InlineQuiz round 5 → 끝 화면 ✓·✗)
 │          ├ 유형 골라 풀기 → exam/TypeMap 유형 구조도(kit.groups) → 그 유형만 Practice
-│          ├ 실전 모의고사(kit.Mock, 없으면 준비 중)
+│          ├ 스크립트 공부(kit.Study — 오픽만)
+│          ├ 실전 모의고사(kit.Mock, 없으면 준비 중 · kit.locks면 무료에는 🔒 → 결제 화면)
 │          └ 지난 결과(kit.Past — ItemPast [전체 | 틀린 문제] → 그 문제 다시, examSolved.v1.<시험> 이 폰)
 │          오픽 = opic/OpicExam opicKit(유형 묶음·지금 풀 문제 lib/exam/opic/kit.ts) — 같은 화면이 들어온 곳만 다름
 │              한 문제(카드·유형 하나): opic/QuestionScreen → 저절로 분석 → opic/Result QuestionDetail → 이어서 하기 · 유형 구조도 끝 "유형·주제 여러 개 고르기"(kit.Pick): opic/Drill DrillSetup → 말하기 수준 → 3·5·10문항(drill.ts pickDrill)
 │              실전 모의고사: 설문 opic/Mock SurveyScreen(survey.ts) → 말하기 수준·기기 점검 opic/Setup → 연습 문항 → 시작 안내 BeginScreen → 12·15문항(mock.ts planMock — 비중은 /api/exam/opic/weights, 못 받으면 앱에 든 weights.json) · 7번 뒤 RelevelScreen → replanMock · 40분이면 끝
 │              분석: client.ts → /api/exam/opic/listen 글로 옮기기 · analyze 문항마다 answer → report → opic/Result(등급·답한 정도·[약한 유형 연습]은 모의고사만) · 다시 말하기 again. 질문은 bank.ts
+│              무료·유료: /api/exam/opic/access(서버 lib/server/opicAccess.ts — 한 달 몫·본 광고). 무료는 한 문제만 풀고 끝나면 opic/Doors AdDoor([광고 보기 n/2] 안드로이드만 → 서버가 /api/ads/ssv로 셈 → [답안 분석] · 스크립트 공부 · 요금제 보기), 모의고사·여러 개 고르기·다시 말하기 → 결제 화면. 유료 몫이 모자라면 UsedUp
+│              스크립트 공부 opic/Study: 유형 일곱 → [문장 틀 | 모범답안](study.json) → 내 스크립트(scripts.ts opicScripts.v1 이 폰) → 이 유형 풀기
 │              지난 결과: 모의고사 · 연습 목록 → 그 결과. 이 폰 IndexedDB opicExam(store.ts), 서버에는 안 남김
 │          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(모의고사 결과만)
 │
@@ -173,8 +176,8 @@
 - 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, 영상 학습 탭 · `studyMap/Dictionary` ← 문장분석·표현 시트 · `studyMap/Growth` ← AI 통화 · `studyMap/InlineQuiz` ← 시험 탭 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화 · `studyMap/QuizPlayer` ← AI 통화 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀
 
 ### 시험 탭 — 시험 목록과 시험 화면 `exam`
-- 화면: `exam/ExamTab` · `exam/ItemPractice` · `exam/TypeMap` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup`
-- API: `exam/opic/analyze` · `exam/opic/listen` · `exam/opic/weights`
+- 화면: `exam/ExamTab` · `exam/ItemPractice` · `exam/TypeMap` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study`
+- API: `exam/opic/access` · `exam/opic/analyze` · `exam/opic/listen` · `exam/opic/weights`
 - 다른 영역이 씀: `exam/ExamTab` ← 앱 틀
 
 ### 계정·로그인 `account`
@@ -186,7 +189,7 @@
 - 화면: `BillingScreen` · `NativeAdSlot` · `PointStore` · `PointsIcon` · `WebAdSlot`
 - API: `ads/config`(여러 영역 6곳) · `ads/ssv` · `ads/txt` · `entitlement`(여러 영역 14곳) · `points/sync`(여러 영역 14곳)
 - 웹 페이지: `/subscribe`
-- 다른 영역이 씀: `BillingScreen` ← 앱 틀, 회화 탭, AI 채팅, 영상 학습 탭, 사람 탭 · `NativeAdSlot` ← 여러 영역 7곳 · `PointsIcon` ← 영상 학습 탭, 공지·제보 게시판·반영 소식
+- 다른 영역이 씀: `BillingScreen` ← 여러 영역 6곳 · `NativeAdSlot` ← 여러 영역 7곳 · `PointsIcon` ← 영상 학습 탭, 공지·제보 게시판·반영 소식
 
 ### 친구 초대·보상 `invite`
 - 화면: `invite/InviteButton` · `invite/InviteRewards` · `invite/InviteWelcome`

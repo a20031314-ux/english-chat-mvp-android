@@ -5,7 +5,7 @@
 > **쓰는 탭**은 코드에서 자동(`node scripts/scope.mjs <기능 id>`로 파일까지) — 둘 이상인 기능을 고치면 끝내기 훅이 그 탭들에 확인 요청을 만들게 한다(`hub/chat/ASKS.md`).
 > 기능을 빼면 줄을 지우고 코드·문구 14개 언어·사용법·문서를 같은 커밋에서 지운다. 옛 앱이 쓰는 서버만 "옛 앱 전용"으로 남기고 지울 조건을 적는다.
 
-## 지금 앱 (52)
+## 지금 앱 (54)
 
 ### 앱 틀 — 상단바·하단 탭·업데이트·새로워진 점·사용법
 
@@ -84,8 +84,10 @@
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
 | 시험 `examTitle` | 영어를 배울 때만 첫 탭 — 위에서 시험 고르기(오픽·토익·토플, 화면이 없으면 준비 중) → 지금 풀 문제 카드(실제 문제, 누르면 전체 화면으로 풀기 — 토익·토플은 다섯 문제 한 판, 오픽은 말하고 바로 교정) · 유형 골라 풀기(유형 구조도, 오픽은 여러 개 고르기·빼기도) · 실전 모의고사 · 지난 결과. 잘함·개수·막대 같은 측정 표시 없음(모의고사 결과만 예외) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/exam/ExamTab.tsx` · `components/exam/TypeMap.tsx` · `components/exam/ItemPractice.tsx` · `lib/exams.ts` · `lib/exam/kit.ts` · `lib/exam/items.ts` |  |
-| 오픽 실전 모의고사 `examMock` (화면: 실전 모의고사) | 배경 설문 → 말하기 수준 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(난이도 1~2는 12문항, 3~6은 15문항, 7번 뒤 난이도 다시 고르기, 40분이 되면 끝) → 예상 등급 범위·넘긴 문항 번호 · 문항마다 답한 정도·빠뜨린 것·교정·내 답안 다듬기 · 어디서 막혔나 · 다시 말하기. 문항은 최근 출제 비중(weights.json, 서버가 내줌)대로, 지난 두 번의 주제는 피함. 기록 20개·녹음 최근 3회는 이 폰 | 1 메인 | `components/exam/opic/OpicExam.tsx` · `components/exam/opic/Mock.tsx` · `lib/exam/opic/mock.ts` · `lib/exam/opic/survey.ts` · `lib/exam/opic/question.ts` · `lib/exam/opic/analysis.ts` · `lib/exam/opic/rules.ts` · `lib/exam/opic/store.ts` | 오픽 짧은 진단(5문항) |
-| 오픽 유형 연습 `examPickMany` (화면: 유형·주제 여러 개 고르기) | 문제 카드·유형 하나 = 한 문제 말하고 바로 분석 → 고칠 문장·다듬은 답 → 이어서 하기. 유형·주제 여러 개 고르기 = [고른 것만 \| 고른 것 빼고] 유형 일곱·설문 주제·돌발 주제 → 3·5·10문항 → 말하기 수준 → 모의고사와 같은 문항 화면·분석. 등급·답한 정도·말한 시간 같은 재는 표시 없음. 모의고사 결과의 [약한 유형 연습]에서도 열림. 기록 50개·녹음 최근 5회는 이 폰 | 1 메인 | `components/exam/opic/Drill.tsx` · `lib/exam/opic/drill.ts` · `lib/exam/opic/kit.ts` | 오픽 골라 연습 시작 칸 |
+| 오픽 실전 모의고사 `examMock` (화면: 실전 모의고사) | 유료(무료는 🔒 → 결제 화면) — 배경 설문 → 말하기 수준 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(난이도 1~2는 12문항, 3~6은 15문항, 7번 뒤 난이도 다시 고르기, 40분이 되면 끝) → 예상 등급 범위·넘긴 문항 번호 · 문항마다 답한 정도·빠뜨린 것·교정·내 답안 다듬기 · 어디서 막혔나 · 다시 말하기. 문항은 최근 출제 비중(weights.json, 서버가 내줌)대로, 지난 두 번의 주제는 피함. 기록 20개·녹음 최근 3회는 이 폰 | 1 메인 | `components/exam/opic/OpicExam.tsx` · `components/exam/opic/Mock.tsx` · `lib/exam/opic/mock.ts` · `lib/exam/opic/survey.ts` · `lib/exam/opic/question.ts` · `lib/exam/opic/analysis.ts` · `lib/exam/opic/rules.ts` · `lib/exam/opic/store.ts` | 오픽 짧은 진단(5문항) |
+| 오픽 유형 연습 `examPickMany` (화면: 유형·주제 여러 개 고르기) | 여러 개 고르기와 바로 분석은 유료, 무료는 한 문제를 풀고 광고로 분석(광고 보고 답 분석받기) — 문제 카드·유형 하나 = 한 문제 말하고 바로 분석 → 고칠 문장·다듬은 답 → 이어서 하기. 유형·주제 여러 개 고르기 = [고른 것만 \| 고른 것 빼고] 유형 일곱·설문 주제·돌발 주제 → 3·5·10문항 → 말하기 수준 → 모의고사와 같은 문항 화면·분석. 등급·답한 정도·말한 시간 같은 재는 표시 없음. 모의고사 결과의 [약한 유형 연습]에서도 열림. 기록 50개·녹음 최근 5회는 이 폰 | 1 메인 | `components/exam/opic/Drill.tsx` · `lib/exam/opic/drill.ts` · `lib/exam/opic/kit.ts` | 오픽 골라 연습 시작 칸 |
+| 스크립트 공부 `examStudy` | 무료 — 오픽 유형 일곱마다 [문장 틀 \| 모범답안]: 자리를 다른 말이나 내 말로 바꿔 듣고 내 스크립트에 넣기 → 고치기·순서·뼈대만 보기 → 이 유형 풀기. 서버·AI 안 씀, 내 스크립트는 이 폰에만 | 1 메인 | `components/exam/opic/Study.tsx` · `lib/exam/opic/study.ts` · `lib/exam/opic/scripts.ts` |  |
+| 광고 보고 답 분석받기 `opicAdOffer` (화면: 광고 {n}편 보고 이 답 분석받기) | 무료·안드로이드 — 오픽 한 문제를 말한 뒤 광고 2편을 끝까지 보면 그 답 분석 하나, 하루 2개(서버가 AdMob 확인을 받아 셈, 실패하면 돌려줌). 유료 한 달 몫도 같은 서버 문 | 1 메인 | `components/exam/opic/Doors.tsx` · `lib/exam/opic/access.ts` · `lib/server/opicAccess.ts` |  |
 
 ### 홈·기록 탭 — 계정 카드·퀴즈·오늘의 학습·배운 것·단어 사전·첫 측정·소재 수업
 

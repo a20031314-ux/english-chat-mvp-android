@@ -19,7 +19,10 @@ import { corsPreflightResponse, jsonWithCors } from "@/lib/server/cors";
 import { completeChat } from "@/lib/server/llm";
 import { meterRequest, recordTokens } from "@/lib/server/meterRequest";
 import { getOpenAIClient } from "@/lib/server/openai";
-import { opicAllowed } from "@/lib/server/opicLimit";
+import { heardIsOurs } from "@/lib/server/opicAccess";
+import { opicAllowed, opicCheckAllowed } from "@/lib/server/opicLimit";
+import { resolveRequestEntitlement } from "@/lib/server/premiumRequest";
+import { isSimRequest } from "@/lib/server/simData";
 
 export const runtime = "nodejs";
 /** 열다섯 문항을 함께 보는 report가 가장 길다. */
@@ -76,12 +79,23 @@ export async function POST(request: NextRequest) {
   } catch {
     return jsonWithCors(request, { error: "Invalid JSON" }, { status: 400 });
   }
-  const items = (Array.isArray(body.items) ? body.items : []).slice(0, MAX_ITEMS).map(readItem);
+  const raw: unknown[] = (Array.isArray(body.items) ? body.items : []).slice(0, MAX_ITEMS);
+  const items = raw.map(readItem);
   if (!items.length || items.some((item) => !item)) return jsonWithCors(request, { error: "BAD_ITEMS" }, { status: 400 });
   const list = items as Item[];
   const ui = interfaceLanguagePromptLabel(coerceLanguageCode(body.nativeLanguage));
   const limited = () => jsonWithCors(request, { error: "OPIC_LIMIT" }, { status: 429 });
   const failed = () => jsonWithCors(request, { error: "ANALYSIS_FAILED" }, { status: 502 });
+
+  // 유료는 받아쓸 때 이미 몫을 썼다. 무료는 광고 몫으로 받아쓴 답 하나만 — 여러 답을 함께 본 등급과 다시 말하기는 유료.
+  const who = await resolveRequestEntitlement(request);
+  if (who.terms.monthlyOpicAnswers === 0) {
+    const part = body.part === "answer" || body.part === "report" ? body.part : null;
+    const allowed = isSimRequest(request)
+      ? part !== null && (await opicCheckAllowed(part))
+      : part !== null && raw.length === 1 && isAnswered(list[0]) && (await heardIsOurs(who.userId, list[0]!.answer, (raw[0] as { ticket?: unknown } | null)?.ticket, part));
+    if (!allowed) return jsonWithCors(request, { error: "OPIC_PAID" }, { status: 402 });
+  }
 
   try {
     if (body.part === "answer") {
@@ -100,10 +114,10 @@ export async function POST(request: NextRequest) {
         max_tokens: 2000,
       });
       void recordTokens("opicAnswer", completion.usage);
-      const raw = completion.choices[0]?.message?.content ?? "";
-      const notes = parseAnswer(raw, { text: item.answer, unsure: item.unsure });
+      const said = completion.choices[0]?.message?.content ?? "";
+      const notes = parseAnswer(said, { text: item.answer, unsure: item.unsure });
       if (!notes) return failed();
-      return jsonWithCors(request, asked ? { ...notes, verdict: parseVerdict(raw, asked.length, slips.length) } : notes);
+      return jsonWithCors(request, asked ? { ...notes, verdict: parseVerdict(said, asked.length, slips.length) } : notes);
     }
     if (body.part === "report") {
       // 한 문제씩 푸는 연습은 모의고사와 따로 센다.

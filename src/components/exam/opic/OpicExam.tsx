@@ -1,17 +1,21 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
+import { useBillingUi } from "@/components/BillingScreen";
+import { AdDoor, UsedUp } from "@/components/exam/opic/Doors";
 import { DrillSetup } from "@/components/exam/opic/Drill";
-import { ExamFrame, NextButton, PlainButton } from "@/components/exam/opic/ExamParts";
+import { ExamFrame, NextButton, Plain, PlainButton } from "@/components/exam/opic/ExamParts";
 import { Announce, BeginScreen, RelevelScreen, SurveyScreen } from "@/components/exam/opic/Mock";
 import { QuestionScreen } from "@/components/exam/opic/QuestionScreen";
 import { QuestionDetail, QuestionRows, RangeCard, baseKindName, kindName } from "@/components/exam/opic/Result";
 import { DeviceScreen, LevelScreen } from "@/components/exam/opic/Setup";
+import { Study } from "@/components/exam/opic/Study";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { usePremium } from "@/contexts/PremiumContext";
 import type { UICopy } from "@/lib/copy";
-import { gradeRange } from "@/lib/exam/opic/analysis";
-import { OpicLimit, analyzeAttempt, compareAgain, hear, loadWeights, weightsNow } from "@/lib/exam/opic/client";
+import type { OpicAccess } from "@/lib/exam/opic/access";
+import { gradeRange, isAnswered } from "@/lib/exam/opic/analysis";
+import { OpicLimit, OpicPaid, analyzeAttempt, compareAgain, hear, loadAccess, loadWeights, weightsNow } from "@/lib/exam/opic/client";
 import { isDrillKind, levelOf, OPIC_GROUPS, oneOf, pickMany, pickOne } from "@/lib/exam/opic/kit";
 import type { Level, Question } from "@/lib/exam/opic/question";
 import type { ExamKit, ExamNext, ExamScreen } from "@/lib/exam/kit";
@@ -20,12 +24,14 @@ import { EXAM_MS, RELEVEL_AFTER, SAMPLE_QUESTION, mockQuestions, planMock, relev
 import { loadAttempts, removeAttempt, saveAttempt, type Attempt } from "@/lib/exam/opic/store";
 import type { Recording } from "@/lib/exam/opic/recorder";
 import { surveyTopics } from "@/lib/exam/opic/survey";
+import { OPIC_MOCK_ANSWERS } from "@/lib/billing/plans";
 
 /**
  * 오픽 — 시험 탭(ExamTab)이 여는 전체 화면 넷. 시작하는 곳만 다르고 문항 화면·분석·기록은 하나다.
  * 실전 모의고사: 설문 → 난이도 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(7번 뒤 난이도 다시 고르기) → 답안 분석.
  * 한 문제 연습(문제 카드·유형 하나): 바로 그 문항 → 분석 → 고친 문장 → 이어서 하기. 여럿 고르기: 유형·주제 → 난이도 → 3·5·10문항 → 분석.
- * 녹음·답·분석은 이 폰에만(lib/exam/opic/store.ts). 이 화면들에는 광고가 없다.
+ * 분석은 유료다(server/opicAccess.ts). 무료는 한 문제를 말해 본 뒤 광고를 끝까지 보면 그 답을 분석받고(AdDoor), 모의고사·여럿 고르기·다시 말하기는 요금제 화면으로.
+ * 녹음·답·분석은 이 폰에만(lib/exam/opic/store.ts). 저절로 뜨는 광고는 없다.
  */
 
 /** 어디로 들어왔나 — 닫으면 past는 목록으로, 나머지는 시험 탭으로. */
@@ -35,6 +41,8 @@ type Screen =
   /** 지난 기록을 읽는 동안. */
   | { at: "wait" }
   | { at: "past" }
+  /** 이번 달 몫이 모자랄 때. */
+  | { at: "used"; left: number }
   | { at: "survey" }
   | { at: "drill"; start: DrillPick; weights: Weights }
   /** survey가 있으면 모의고사, drill이 있으면 연습. */
@@ -51,7 +59,7 @@ type Screen =
   | { at: "detail"; index: number }
   | { at: "again"; index: number };
 
-type Work = null | "busy" | "failed" | "limit";
+type Work = null | "busy" | "failed" | "limit" | "paid" | "quiet";
 
 /** 카드에 보인 문항 — 풀기 전까지 바뀌지 않고, 누르면 이 문항이 나온다. */
 let held: Question | null = null;
@@ -64,12 +72,18 @@ async function opicNext(): Promise<ExamNext> {
 
 function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry }) {
   const { isPremium } = usePremium();
+  const { openBilling } = useBillingUi();
+  const [access, setAccess] = useState<OpicAccess | null>(null);
+  // 서버가 아는 요금이 먼저 — 답을 못 받았으면 이 기기가 아는 요금.
+  const paid = access?.paid ?? isPremium;
   const [screen, setScreen] = useState<Screen>({ at: "wait" });
   const [attempts, setAttempts] = useState<Attempt[] | null>(null);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [work, setWork] = useState<Work>(null);
-  const [comparing, setComparing] = useState<{ index: number; state: "busy" | "failed" | "limit"; recording: Recording } | null>(null);
+  const [comparing, setComparing] = useState<{ index: number; state: "busy" | "failed" | "limit" | "paid"; recording: Recording } | null>(null);
   const [asking, setAsking] = useState(false);
+  /** 무료의 끝 화면에서 연 스크립트 공부. */
+  const [studying, setStudying] = useState<DrillKind | null>(null);
   /** 지금 보는 것의 최신 값 — 문항을 넘기는 동안 뒤에서 받아쓴 결과가 서로 덮지 않게. */
   const latest = useRef<Attempt | null>(null);
   const hearing = useRef<Promise<void>[]>([]);
@@ -81,7 +95,18 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   const [starting, setStarting] = useState(false);
   useKeepAwake(screen.at === "question" || screen.at === "relevel" || screen.at === "again");
 
-  const enter = useEffectEvent((list: Attempt[]) => {
+  const askAccess = async () => {
+    const now = await loadAccess(isPremium);
+    if (now) setAccess(now);
+    return now;
+  };
+  const askAccessNow = useEffectEvent(askAccess);
+  const enter = useEffectEvent((list: Attempt[], now: OpicAccess | null) => {
+    if ((entry.at === "mock" || entry.at === "many") && !(now?.paid ?? isPremium)) {
+      openBilling();
+      return onClose();
+    }
+    if (now?.paid && (entry.at === "mock" ? now.left < OPIC_MOCK_ANSWERS : entry.at === "many" && !now.left)) return setScreen({ at: "used", left: now.left });
     if (entry.at === "one") return beginOne(list, held?.id === entry.itemId ? held : null);
     if (entry.at === "many") return void openDrill(null, list);
     if (entry.at === "mock") weights.current = loadWeights();
@@ -89,15 +114,25 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   });
   useEffect(() => {
     let gone = false;
-    void loadAttempts().then((list) => {
+    const asked = askAccessNow();
+    // 한 문제와 지난 결과는 기다리지 않는다 — 몫은 분석할 때 본다.
+    void Promise.all([loadAttempts(), entry.at === "mock" || entry.at === "many" ? asked : null]).then(([list, now]) => {
       if (gone) return;
       setAttempts(list);
-      enter(list);
+      enter(list, now);
     });
     return () => {
       gone = true;
     };
-  }, []);
+  }, [entry.at]);
+
+  // 요금제 화면에서 사고 돌아오면 바로 열린다.
+  const wasPremium = useRef(isPremium);
+  useEffect(() => {
+    if (wasPremium.current === isPremium) return;
+    wasPremium.current = isPremium;
+    void askAccessNow();
+  }, [isPremium]);
 
   const keep = (next: Attempt, save = true) => {
     // 지운 기록이나 다른 기록을 연 뒤에 늦게 온 결과는 화면을 바꾸지 않는다.
@@ -187,6 +222,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   }, [screen.at, endAt]);
 
   const openDrill = async (kinds: DrillPick["kinds"] | null, list: readonly Attempt[]) => {
+    if (!paid) return openBilling();
     if (starting) return;
     setStarting(true);
     const table = await (weights.current ??= loadWeights());
@@ -202,7 +238,8 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     // 말하기 전에 시간이 끝난 문항은 넘긴 것이 아니다.
     change(index, { recording, ...(timeUp && !recording ? {} : { reached: true as const }) }, last);
     // 다음 문항을 듣는 동안 앞 답을 받아쓴다. 실패는 분석할 때 다시.
-    hearing.current.push(
+    // 무료는 광고로 몫을 받은 뒤에 받아쓴다.
+    if (paid) hearing.current.push(
       hear(recording, isPremium).then(
         (heard) => {
           if (latest.current?.id === id) change(index, { heard }, latest.current!.answers.every((one, at) => at === index || one.recording || one.heard));
@@ -213,7 +250,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     if (last) {
       finish(timeUp ? "time" : "done");
       // 한 문제는 누를 것 없이 바로 분석한다.
-      if (isOne(latest.current)) void analyze();
+      if (isOne(latest.current) && paid) void analyze();
     }
     else setScreen(latest.current?.mock && index + 1 === RELEVEL_AFTER ? { at: "relevel" } : { at: "question", index: index + 1 });
   };
@@ -227,13 +264,20 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     try {
       await Promise.all(hearing.current);
       if (latest.current?.id !== id) return;
-      await analyzeAttempt(latest.current, { nativeLanguage: locale, isPremium, save: (next) => keep(next) });
+      if (!paid) {
+        const heard = latest.current.answers[0]!.heard ?? (await hear(latest.current.answers[0]!.recording, isPremium));
+        if (latest.current?.id !== id) return;
+        change(0, { heard }, true);
+        if (!isAnswered(heard)) outcome = "quiet";
+      }
+      if (!outcome) await analyzeAttempt(latest.current, { nativeLanguage: locale, isPremium, save: (next) => keep(next) });
     } catch (error) {
-      outcome = error instanceof OpicLimit ? "limit" : "failed";
+      outcome = why(error);
     } finally {
       running.current = false;
     }
     if (latest.current?.id !== id) return;
+    void askAccess();
     setWork(outcome);
     if (!outcome) setScreen(opened(latest.current));
   };
@@ -252,7 +296,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
       change(index, { again: { recording, heard, notes } }, true);
       setComparing(null);
     } catch (error) {
-      if (same()) setComparing({ index, state: error instanceof OpicLimit ? "limit" : "failed", recording });
+      if (same()) setComparing({ index, state: why(error), recording });
     }
   };
 
@@ -272,6 +316,11 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     goHome();
   };
 
+  const pickLevel = (level: Level, drill: { pick: DrillPick; weights: Weights }) => {
+    if (access?.paid && access.left < drill.pick.count) return setScreen({ at: "used", left: access.left });
+    beginDrill(level, drill.pick, pickMany(drill.pick, level, attempts ?? [], drill.weights));
+  };
+
   const total = attempt?.answers.length ?? 0;
   const one = isOne(attempt);
   let body: ReactNode;
@@ -282,10 +331,16 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
         <DrillSetup ui={ui} start={start} level={levelOf(attempts ?? [])} weights={table} onNext={(pick) => setScreen({ at: "level", drill: { pick, weights: table } })} />
       </Plain>
     );
+  } else if (screen.at === "used") {
+    body = (
+      <Plain title={entry.at === "mock" ? ui.examMock : ui.examPickMany} back={ui.guideClose} onBack={goHome}>
+        <UsedUp ui={ui} left={screen.left} onPlans={openBilling} />
+      </Plain>
+    );
   } else if (screen.at === "survey") {
     body = <SurveyScreen ui={ui} start={attempts?.find((one) => one.mock)?.mock?.survey ?? []} onDone={(survey) => setScreen({ at: "level", survey })} onClose={goHome} />;
   } else if (screen.at === "level") {
-    body = <LevelScreen ui={ui} start={attempts?.[0]?.level ?? null} onPick={(level) => ("drill" in screen ? beginDrill(level, screen.drill.pick, pickMany(screen.drill.pick, level, attempts ?? [], screen.drill.weights)) : setScreen({ at: "device", level, survey: screen.survey }))} onClose={goHome} />;
+    body = <LevelScreen ui={ui} start={attempts?.[0]?.level ?? null} onPick={(level) => ("drill" in screen ? pickLevel(level, screen.drill) : setScreen({ at: "device", level, survey: screen.survey }))} onClose={goHome} />;
   } else if (screen.at === "device") {
     const { level, survey } = screen;
     body = <DeviceScreen ui={ui} onReady={() => setScreen({ at: "sample", level, survey })} onClose={goHome} />;
@@ -332,16 +387,33 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
         onClose={() => setScreen({ at: "detail", index: screen.index })}
       />
     );
+  } else if (screen.at === "end" && attempt && !paid) {
+    // 무료 — 말해 본 답과, 그 답을 분석받는 길.
+    body = (
+      <Plain title={attemptName(ui, attempt)} back={ui.guideClose} onBack={goHome}>
+        <AdDoor
+          ui={ui}
+          attempt={attempt}
+          access={access}
+          work={work}
+          onAccess={askAccess}
+          onAnalyze={() => void analyze()}
+          onStudy={() => setStudying(drillKindOf(attempt.answers[0]!.question.id))}
+          onPlans={openBilling}
+        />
+        {entry.at === "one" ? <button type="button" data-opic-continue disabled={work === "busy"} onClick={() => beginOne(attempts ?? [])} className="min-h-12 rounded-full border border-line px-5 text-chat font-semibold text-ink hover:bg-white/5 disabled:opacity-60">{ui.mapContinue}</button> : null}
+      </Plain>
+    );
   } else if (screen.at === "end" && attempt) {
     const heardCount = attempt.answers.filter((answer) => answer.heard).length;
-    const label = work === "failed" ? ui.opicFailed : work === "limit" ? ui.opicLimit : heardCount < total ? ui.opicHearing.replace("{n}", String(heardCount)).replace("{m}", String(total)) : ui.opicAnalyzing;
+    const label = work === "failed" ? ui.opicFailed : work === "limit" ? ui.opicLimit : work === "paid" ? ui.opicLeft.replace("{n}", String(access?.left ?? 0)) : heardCount < total ? ui.opicHearing.replace("{n}", String(heardCount)).replace("{m}", String(total)) : ui.opicAnalyzing;
     body = (
       <ExamFrame
         title={attemptName(ui, attempt)}
         footer={
           <>
             <PlainButton disabled={work === "busy"} onClick={goHome}>{ui.guideClose}</PlainButton>
-            <NextButton label={work === "failed" ? ui.opicRetry : ui.opicAnalyze} disabled={work === "busy" || work === "limit"} onClick={() => void analyze()} />
+            {work === "paid" ? <NextButton label={ui.opicPlans} onClick={openBilling} /> : <NextButton label={work === "failed" ? ui.opicRetry : ui.opicAnalyze} disabled={work === "busy" || work === "limit"} onClick={() => void analyze()} />}
           </>
         }
       >
@@ -377,7 +449,8 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
             comparing={comparing?.index === detail ? comparing.state : null}
             onRetry={() => void (comparing && againDone(comparing.index, comparing.recording))}
             onStuck={(stuck) => change(detail, { stuck }, true)}
-            onAgain={() => setScreen({ at: "again", index: detail })}
+            locked={!paid}
+            onAgain={() => (paid ? setScreen({ at: "again", index: detail }) : openBilling())}
           />
         )}
         {one && entry.at === "one" ? (
@@ -432,6 +505,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   return (
     <FullScreenLayer>
       {body}
+      {studying ? <Study ui={ui} locale={locale} start={studying} onClose={() => setStudying(null)} /> : null}
       {asking ? (
         <div className="absolute inset-0 z-10 flex items-end justify-center bg-black/60 p-4 sm:items-center">
           <div role="alertdialog" aria-modal="true" aria-labelledby="opic-quit" className="flex w-full max-w-sm flex-col gap-4 rounded-2xl bg-exam-paper p-5 text-exam-ink">
@@ -462,8 +536,11 @@ function attemptName(ui: UICopy, attempt: Attempt): string {
   return [...new Set(attempt.answers.map((answer) => baseKindName(ui, answer.question.kind)))].join(" · ");
 }
 
+const why = (error: unknown): "failed" | "limit" | "paid" => (error instanceof OpicPaid ? "paid" : error instanceof OpicLimit ? "limit" : "failed");
+
 /** 시험 탭에 내주는 오픽 하나. */
 export const opicKit: ExamKit = {
+  locks: true,
   groups: OPIC_GROUPS,
   next: opicNext,
   Practice: function Practice({ itemId, typeId, ...props }) {
@@ -474,6 +551,9 @@ export const opicKit: ExamKit = {
   },
   Mock: function Mock(props) {
     return <OpicExam {...props} entry={{ at: "mock" }} />;
+  },
+  Study: function StudyScreen({ onPractice, ...props }) {
+    return <Study {...props} onPractice={onPractice} />;
   },
   Past: function Past(props) {
     return <OpicExam {...props} entry={{ at: "past" }} />;
@@ -504,21 +584,4 @@ function useKeepAwake(on: boolean) {
       void lock?.release().catch(() => undefined);
     };
   }, [on]);
-}
-
-/** 시험 밖 화면(시작·결과) — 앱의 어두운 바탕. */
-function Plain({ title, back, onBack, inner = false, children }: { title: string; back: string; onBack: () => void; /** 한 겹 안 — ✕ 대신 ‹. */ inner?: boolean; children: ReactNode }) {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col bg-canvas">
-      <header className="flex min-h-13 shrink-0 items-center gap-2 border-b border-line px-2 pt-[env(safe-area-inset-top)]">
-        <button type="button" aria-label={back} title={back} onClick={onBack} className="flex size-11 items-center justify-center text-title text-ink">
-          <span aria-hidden className={inner ? "rtl:rotate-180" : ""}>{inner ? "‹" : "✕"}</span>
-        </button>
-        <h1 className="min-w-0 flex-1 truncate text-title font-semibold text-ink">{title}</h1>
-      </header>
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">{children}</div>
-      </div>
-    </div>
-  );
 }
