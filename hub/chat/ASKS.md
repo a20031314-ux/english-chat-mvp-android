@@ -9,10 +9,14 @@
 
 없음
 
-## 탭이 확인할 것 (326)
+## 탭이 확인할 것 (328)
 
 ### 탭 1 메인
 
+- **a261231-watch-4** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/account/client.ts:287 — 로그아웃 때 동기화가 401(signedOut)이면 clearExamRecords를 건너뛰어 시험 기록·오픽 답의 글·스크립트가 폰에 남음(refreshAccount SIGNED_OUT 243~247줄도 같음, 처리방침과 어긋남) (failed가 아니면 지우고 SIGNED_OUT 갈래에도 clearExamRecords)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-watch-5** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/exam/records.ts:15 — 계정 하나가 줄 5000개×400KB까지 Upstash에 쌓을 수 있고 계정 전체 상한이 없음(종량제 저장 비용이 샐 길) (examRecordStore.syncRecords에 계정 전체 크기 상한)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-5 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-3** 🔧 고칠 것 (2026-12-31 17:31, 변경 감시) src/components/scenes/ScenePlayer.tsx:216 — 자막 켜짐 값을 localStorage.getItem으로 try/catch 없이 읽어 저장소가 막힌 웹뷰에서 장면 보기가 깨짐 (scenes.ts read()처럼 감싸고 실패하면 false)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-3 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261128-watch-11** 🔧 고칠 것 (2026-11-28 15:29, 변경 감시) hub/app/STRUCTURE.md:30 — 학습 시간 줄에서 비율 막대를 지웠는데 'PartSplit — 학습 시간 줄과 같이 씀'이 남음, 오늘의 학습 '이전 학습 n' 접기도 23줄에 없음 (문서는 지금만 — 두 줄 고치기)
