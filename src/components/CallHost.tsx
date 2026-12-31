@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { CallList } from "@/components/CallList";
 import { RoleplayPast } from "@/components/RoleplayPast";
-import { RoleplayScreen } from "@/components/RoleplayScreen";
+import { baseId, findTutor, isBase, readTalk } from "@/lib/tutors/myTutors";
+import { helloOf } from "@/lib/tutors/ready";
+import { RoleplayScreen, type CallWho } from "@/components/RoleplayScreen";
 import { usePremium } from "@/contexts/PremiumContext";
 import { onAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
@@ -38,6 +40,7 @@ export function CallHost({
 }) {
   const openTalk = scenariosForLanguage(targetLanguage).find((scenario) => scenario.openEnded)?.id ?? null;
   const [playing, setPlaying] = useState<string | null>(null);
+  const [who, setWho] = useState<CallWho | null>(null);
   const [resuming, setResuming] = useState<SavedConversation | null>(null);
   const [reading, setReading] = useState<SavedConversation | null>(null);
   const [replayOpen, setReplayOpen] = useState(false);
@@ -47,13 +50,22 @@ export function CallHost({
 
   useEffect(
     () =>
-      onAppIntent("startCall", ({ resumeId }) => {
+      onAppIntent("startCall", ({ resumeId, tutorId, scene, twist, again }) => {
         if (!enabled || !openTalk) return;
         const carry = resumeId ? (readCalls().find((row) => row.id === resumeId) ?? null) : null;
+        // 이어서 하는 통화는 그때의 사람과 상황 그대로 — 지운 튜터여도 이어진다.
+        const id = carry ? carry.tutorId : tutorId;
+        const tutor = (id ? findTutor(targetLanguage, id) : null) ?? (carry?.cast && carry.tutorId ? null : findTutor(targetLanguage, baseId(targetLanguage)));
+        const talk = again && tutor ? readTalk(tutor.id) : null;
+        setWho(
+          carry
+            ? { tutor, tutorId: carry.tutorId, cast: carry.cast, voice: carry.voice, open: carry.open }
+            : { tutor, tutorId: tutor && !isBase(tutor) ? tutor.id : undefined, scene, twist, last: talk?.summary, open: scene?.open ?? (talk?.open || (tutor ? helloOf(tutor) : undefined)) },
+        );
         setResuming(carry);
         setPlaying(carry?.scenarioId ?? openTalk);
       }),
-    [enabled, openTalk],
+    [enabled, openTalk, targetLanguage],
   );
   useEffect(
     () =>
@@ -77,6 +89,7 @@ export function CallHost({
       {playing ? (
         <RoleplayScreen
           scenarioId={playing}
+          who={who}
           nativeLanguage={nativeLanguage}
           ui={ui}
           resume={resuming}

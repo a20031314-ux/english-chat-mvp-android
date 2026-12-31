@@ -17,7 +17,9 @@ export function homeworkOf(
   chosen: TutorGender,
 ): Homework | null {
   if (!homework || !callIds.includes(homework.callId)) return null;
-  const owner = notes.find((note) => note.id === homework.callId)?.gender ?? chosen;
+  const call = notes.find((note) => note.id === homework.callId);
+  if (call?.tutorId) return null;
+  const owner = call?.gender ?? chosen;
   return owner === gender ? homework : null;
 }
 
@@ -25,7 +27,7 @@ export function homeworkOf(
 export function lastMemoOf(notes: readonly CallNote[], gender: TutorGender, chosen: TutorGender): CallNote | null {
   let best: CallNote | null = null;
   for (const note of notes) {
-    if (!note.summary?.trim()) continue;
+    if (!note.summary?.trim() || note.tutorId) continue;
     if ((note.gender ?? chosen) !== gender) continue;
     if (!best || note.at > best.at) best = note;
   }

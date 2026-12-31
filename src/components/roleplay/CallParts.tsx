@@ -50,6 +50,7 @@ export function CallStage({
   goal,
   coach,
   gender,
+  name,
   onCaptionTap,
   mode,
   paused = false,
@@ -63,6 +64,8 @@ export function CallStage({
   language: string;
   /** 이 통화의 튜터(통화를 열 때 고정). 없으면 지금 고른 튜터. */
   gender?: TutorGender;
+  /** 만든 튜터의 이름 — 있으면 국기 없이 이 이름. */
+  name?: string;
   speaker: CallSpeaker;
   /** 오늘 남은 통화 시간 한 줄(서버가 답을 못 하면 null). */
   timeLeft: string | null;
@@ -95,8 +98,8 @@ export function CallStage({
       {/* 코치 띠가 뜨면 위 반이 줄어드니 틈·자막 칸 높이도 줄인다(작은 폰에서 긴 자막이 덜 밀리게). */}
       <section className={`flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-6 py-2 text-center [&>*]:shrink-0 ${coach ? "gap-1.5" : "gap-3"}`} data-call-tutor>
         <p className="flex items-center gap-2 text-heading font-semibold text-ink">
-          <bdi>{partner.givenName}</bdi>
-          {partner.flagCountry ? (
+          <bdi>{name ?? partner.givenName}</bdi>
+          {!name && partner.flagCountry ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={`/flags/${partner.flagCountry}.png`} alt="" className="h-4 w-6 object-cover" />
           ) : null}
@@ -229,16 +232,17 @@ function PauseIcon() {
  * 일시정지 화면(사용자 2026-12-31): 마이크·튜터 소리·통화 시간이 멈춘 동안 말 빠르기와 내 말 기다리기를 바꾸고 이어서 하기.
  * 통화를 통째로 덮는다 — 멈춘 것인지 한눈에 보이게. 이어서 하면 튜터가 말하던 줄은 처음부터 다시 말한다.
  */
-export function CallPauseScreen({ ui, onResume, onEnd }: { ui: UICopy; onResume: () => void; onEnd: () => void }) {
+export function CallPauseScreen({ ui, locale, tutor, onTutor, onResume, onEnd }: { ui: UICopy; locale: string; tutor: MyTutor | null; onTutor: (next: MyTutor) => void; onResume: () => void; onEnd: () => void }) {
   return (
     <BodyLayer>
       <div data-call-paused role="dialog" aria-modal="true" aria-label={ui.callPause} className="fixed inset-0 z-[140] flex flex-col overflow-y-auto bg-surface px-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(2.5rem+env(safe-area-inset-top))]">
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
           <h2 className="text-heading font-semibold text-ink">{ui.callPause}</h2>
-          <TutorSpeedPicker ui={ui} className="mt-8" />
+          {tutor ? <TutorPace ui={ui} locale={locale} tutor={tutor} onTutor={onTutor} className="mt-8" /> : <TutorSpeedPicker ui={ui} className="mt-8" />}
+          {tutor ? <TutorTone locale={locale} tutor={tutor} onTutor={onTutor} className="mt-8" /> : null}
           <TurnWaitPicker ui={ui} className="mt-8" />
           <div className="mt-auto flex flex-col gap-2 pt-10">
-            <button type="button" autoFocus onClick={onResume} className="min-h-12 w-full rounded-xl bg-platinum px-4 text-body font-semibold text-slate-900">
+            <button type="button" autoFocus onClick={onResume} className={CALL_BUTTON}>
               {ui.roleplayResume}
             </button>
             <button type="button" onClick={onEnd} className="min-h-12 w-full px-4 text-note text-bad">
@@ -286,10 +290,12 @@ export function CallSummary({
   seconds,
   tally,
   gender,
+  name,
 }: {
   ui: UICopy;
   language: string;
   gender?: TutorGender;
+  name?: string;
   seconds: number;
   tally: { fixed: number; hints: number; missed: number; redone?: number };
 }) {
@@ -307,8 +313,8 @@ export function CallSummary({
     <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3" data-call-summary>
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-1.5 text-body font-semibold text-ink">
-          <bdi className="truncate">{partner.givenName}</bdi>
-          {partner.flagCountry ? (
+          <bdi className="truncate">{name ?? partner.givenName}</bdi>
+          {!name && partner.flagCountry ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={`/flags/${partner.flagCountry}.png`} alt="" className="h-3.5 w-5 shrink-0 object-cover" />
           ) : null}

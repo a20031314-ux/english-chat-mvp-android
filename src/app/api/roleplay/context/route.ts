@@ -3,6 +3,8 @@ import { readOpening, readTags } from "@/lib/roleplay/talkTags";
 import { NextRequest } from "next/server";
 import { findScenario } from "@/lib/roleplay/catalog";
 import { readSpokenLines } from "@/lib/roleplay/director";
+import { castBrief, castWriting, readCast } from "@/lib/roleplay/cast";
+import { castAllowed } from "@/lib/server/castCheck";
 import { MAX_CONTEXT_CHARS, contextPrompt, parseMemory } from "@/lib/roleplay/memory";
 import { corsPreflightResponse, jsonWithCors } from "@/lib/server/cors";
 import { meterRequest } from "@/lib/server/meterRequest";
@@ -58,10 +60,16 @@ export async function POST(request: NextRequest) {
     return jsonWithCors(request, { error: "lines required" }, { status: 400 });
   }
 
+  // 만든 튜터와의 통화면 그 사람으로 적고, 끝에는 메모 대신 이어서 통화할 때 쓸 줄거리와 첫마디를 받는다.
+  const cast = scenario.openEnded ? readCast(body.cast) : null;
+  if (cast && !(await castAllowed(castWriting(cast)))) return jsonWithCors(request, { error: "CAST_REFUSED" }, { status: 422 });
+  const over = body.final === true && typeof body.locale === "string" && isLearningLanguageCode(body.locale) ? body.locale : null;
+  const recall = cast && over ? { language: interfaceLanguagePromptLabel(over), target: learningLanguageName(scenario.language) } : null;
+
   // 통화가 끝난 접기(final)면 튜터 요약도 — 앱 언어로, 고른 튜터의 이름·말투로(2026-11-06).
   const summary =
-    body.final === true && typeof body.locale === "string" && isLearningLanguageCode(body.locale)
-      ? summaryVoice(scenario.language, body.locale, serverTutorGender(scenario.language, body.tutorGender))
+    over && !cast
+      ? summaryVoice(scenario.language, over, serverTutorGender(scenario.language, body.tutorGender))
       : null;
 
   // 끝난 접기면 그 통화 처음 줄도(내 줄 문법·튜터 질문 종류 표시, talkTags.ts — 2026-11-07 밤).
@@ -76,20 +84,21 @@ export async function POST(request: NextRequest) {
         {
           role: "system",
           content: contextPrompt({
-            tutorRole: scenario.tutorRole,
-            setting: scenario.setting,
+            tutorRole: cast ? "other person" : scenario.tutorRole,
+            setting: cast ? castBrief(cast, { target: learningLanguageName(scenario.language), native: "" }) : scenario.setting,
             previous:
               typeof body.previous === "string" ? body.previous.slice(0, MAX_CONTEXT_CHARS) : "",
             lines,
             today: typeof body.today === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.today) ? body.today : new Date().toISOString().slice(0, 10),
             ...(summary ? { summary } : {}),
+            ...(recall ? { recall } : {}),
             ...(opening.length ? { opening: { language: scenario.language, lines: opening } } : {}),
           }),
         },
         ...(strict && summary ? [{ role: "system" as const, content: `The last "summary" was in the wrong language. Write "summary" in ${summary.language}, quoting ${summary.target} only where needed.` }] : []),
       ],
       response_format: { type: "json_object" },
-      max_tokens: summary ? (opening.length ? 1200 : 800) : 500, // Claude 여유(2026-10-22). 노트와 사실 목록(+ 끝이면 튜터 요약).
+      max_tokens: recall ? 700 : summary ? (opening.length ? 1200 : 800) : 500, // Claude 여유(2026-10-22). 노트와 사실 목록(+ 끝이면 튜터 요약).
     });
 
   try {
@@ -106,7 +115,7 @@ export async function POST(request: NextRequest) {
       return jsonWithCors(request, { error: "NO_CONTEXT" }, { status: 502 });
     }
     const tags = opening.length ? readTags(scenario.language, opening, { uses: folded.uses, asks: folded.asks }) : null;
-    return jsonWithCors(request, { notes: folded.notes, facts: folded.facts, ...(summary && folded.summary && writtenIn(locale, folded.summary) ? { summary: folded.summary } : {}), ...(summary && folded.topics?.length ? { topics: folded.topics } : {}), ...(tags ? { uses: tags.uses, asks: tags.asks } : {}) });
+    return jsonWithCors(request, { notes: folded.notes, facts: folded.facts, ...(recall && folded.summary ? { summary: folded.summary, ...(folded.opener ? { opener: folded.opener } : {}) } : {}), ...(summary && folded.summary && writtenIn(locale, folded.summary) ? { summary: folded.summary } : {}), ...(summary && folded.topics?.length ? { topics: folded.topics } : {}), ...(tags ? { uses: tags.uses, asks: tags.asks } : {}) });
   } catch (error) {
     console.error("[roleplay/context]", error);
     return jsonWithCors(request, { error: "CONTEXT_FAILED" }, { status: 502 });

@@ -74,6 +74,8 @@ export function contextPrompt(input: {
   summary?: { language: string; target: string; name: string; manner: string };
   /** 통화가 끝난 접기에만: 그 통화 처음 줄 — 내 줄 문법·튜터 질문 종류 표시(talkTags.ts, 2026-11-07 밤). */
   opening?: { language: string; lines: readonly OpeningLine[] };
+  /** 만든 튜터와의 통화 — 배우려는 사람에게 주는 메모가 아니라, 이어서 통화할 때 쓸 줄거리와 첫마디. */
+  recall?: { language: string; target: string };
 }): string {
   const transcript = input.lines
     .map((line) => `${line.who === "tutor" ? "You" : "Them"}: ${line.text}`)
@@ -107,10 +109,13 @@ Also write "topics": the one or two things this call was mostly about, from this
 ${input.opening ? tagPrompt(input.opening.language, input.opening.lines) : ""}
 They are learning ${input.summary.target}: every word, form or example from it stays in ${input.summary.target}. Never give an example in ${input.summary.language} or show how to say it in ${input.summary.language}. No levels, scores, grades, percentages or praise for being a learner.
 ` : ""}
-Reply as JSON only: {"notes": "<your notes>", "facts": ["<a fact>"]${input.summary ? `, "summary": "<your note to them>", "topics": ["<topic>"]${input.opening && tagPrompt(input.opening.language, input.opening.lines) ? `, "uses": {}, "asks": {}` : ""}` : ""}}`;
+${input.recall ? `
+The call is over. Also write "summary": what happened between you two in this call and what is still open, in ${input.recall.language}, at most two short plain sentences. Nothing about language learning, mistakes or practice.
+Also write "opener": the one or two short sentences you would say, in ${input.recall.target}, when you pick up the phone with them next time, going on from where this ended.
+` : ""}Reply as JSON only: {"notes": "<your notes>", "facts": ["<a fact>"]${input.recall ? `, "summary": "<what happened>", "opener": "<your first words next time>"` : ""}${input.summary ? `, "summary": "<your note to them>", "topics": ["<topic>"]${input.opening && tagPrompt(input.opening.language, input.opening.lines) ? `, "uses": {}, "asks": {}` : ""}` : ""}}`;
 }
 
-export type FoldedMemory = { notes: string; facts: string[]; summary?: string; topics?: string[]; uses?: unknown; asks?: unknown };
+export type FoldedMemory = { notes: string; facts: string[]; summary?: string; opener?: string; topics?: string[]; uses?: unknown; asks?: unknown };
 
 /** 튜터 요약 글 상한(서버가 자름). */
 export const SUMMARY_MAX_CHARS = 400;
@@ -124,7 +129,7 @@ export function parseMemory(raw: string): FoldedMemory | null {
     return null;
   }
   if (typeof parsed !== "object" || parsed === null) return null;
-  const record = parsed as { notes?: unknown; facts?: unknown; summary?: unknown; topics?: unknown; uses?: unknown; asks?: unknown };
+  const record = parsed as { notes?: unknown; facts?: unknown; summary?: unknown; opener?: unknown; topics?: unknown; uses?: unknown; asks?: unknown };
   const notes = typeof record.notes === "string" ? record.notes.trim().slice(0, MAX_CONTEXT_CHARS) : "";
   const facts = Array.isArray(record.facts)
     ? record.facts
@@ -135,6 +140,7 @@ export function parseMemory(raw: string): FoldedMemory | null {
     : [];
   const summary = typeof record.summary === "string" ? record.summary.trim().slice(0, SUMMARY_MAX_CHARS) : "";
   if (!notes && facts.length === 0 && !summary) return null;
+  const opener = typeof record.opener === "string" ? record.opener.trim().slice(0, 240) : "";
   const topics = readTopics(record.topics);
-  return { notes, facts, ...(summary ? { summary } : {}), ...(topics.length ? { topics } : {}), ...(record.uses !== undefined ? { uses: record.uses } : {}), ...(record.asks !== undefined ? { asks: record.asks } : {}) };
+  return { notes, facts, ...(summary ? { summary } : {}), ...(opener ? { opener } : {}), ...(topics.length ? { topics } : {}), ...(record.uses !== undefined ? { uses: record.uses } : {}), ...(record.asks !== undefined ? { asks: record.asks } : {}) };
 }

@@ -6,10 +6,11 @@ import { clearScripts, loadScripts, mergeScripts } from "./opic/scripts.ts";
 import { clearAttempts, forAccount, loadAttempts, mergeAttempts } from "./opic/store.ts";
 import { againRows, clearScenes, mergeAgain, mergePlace, placeRows } from "../scenes/scenes.ts";
 import { clearVocabulary, mergeVocabulary, vocabularyRows } from "../vocabulary.ts";
+import { clearTutors, loadTutors, mergeTutors } from "../tutors/myTutors.ts";
 import { RECORD_LIMITS, type RecordIndex, type RecordRow, type RecordsAnswer, type RecordsRequest } from "./records.ts";
 
 /**
- * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 회화에서 본 장면과 표현 복습, 저장한 단어.
+ * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 회화에서 본 장면과 표현 복습, 저장한 단어, 내 튜터.
  * 녹음은 보내지 않는다. 로그인하지 않으면 아무것도 보내지 않는다.
  */
 const EXAMS: readonly ItemExam[] = ["toeic", "toefl"];
@@ -29,6 +30,7 @@ async function localRows(): Promise<Map<string, RecordRow>> {
   // 때를 스스로 갖지 않는 것 — 표시가 생기기 전에 남긴 것은 가장 오래된 것으로.
   for (const [key, value] of [...placeRows(), ...againRows()]) add(key, markOf(key, 1), value);
   for (const [key, one] of vocabularyRows()) add(key, markOf(key, one.createdAt), one);
+  for (const one of loadTutors()) add(`t:${one.id}`, markOf(`t:${one.id}`, one.at), one);
   return rows;
 }
 
@@ -53,6 +55,7 @@ async function apply(all: readonly RecordRow[]): Promise<void> {
   await mergeAttempts(values("a:"), ids("a:"));
   mergePlace(alive.filter((row) => row.key.startsWith("v:")).map((row) => [row.key, row.value]));
   mergeAgain(values("x:"), ids("x:"));
+  mergeTutors(values("t:"), ids("t:"));
   mergeVocabulary(values("w:"), gone.filter((key) => key.startsWith("w:")));
 }
 
@@ -63,6 +66,7 @@ export async function clearExamRecords(): Promise<void> {
   await clearAttempts();
   clearScenes();
   clearVocabulary();
+  clearTutors();
   writeMarks({ owner: null, rows: {} });
 }
 

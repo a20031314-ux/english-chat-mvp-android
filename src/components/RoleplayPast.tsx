@@ -120,6 +120,7 @@ export function RoleplayPast({
       {/* Scrolls as a whole like the end screen, so the transcript pages are not squeezed (2026-11-18). */}
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto [&>*]:shrink-0">
       <CallSummary
+        name={saved.cast?.name}
         ui={ui}
         language={saved.language}
         seconds={callSeconds(saved)}
@@ -136,6 +137,8 @@ export function RoleplayPast({
           said={saved.said}
           level={saved.state.difficulty?.level ?? 2}
           isPremium={isPremium}
+          name={saved.cast?.name}
+          voice={saved.voice}
           openFirst={openReplay}
         />
       ) : null}

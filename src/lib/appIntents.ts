@@ -8,6 +8,9 @@
  * input, VideoLearningTab loads a video and seeks to the scene.
  */
 
+import type { Twist } from "./roleplay/cast.ts";
+import type { TutorScene } from "./tutors/scenes.ts";
+
 export type AppIntents = {
   /** Switch to a bottom tab. */
   openTab: { tab: "map" | "log" | "my" | "chat" | "roleplay" | "video" | "vocab" };
@@ -17,8 +20,8 @@ export type AppIntents = {
    * AI 튜터와 통화(2026-10-23, conversation-unify 3단계 — 통화 첫 화면 없이 📞로 바로). `resumeId`면 멈춘 그 통화를 이어서.
    * CallHost가 받는다(앱 어디서나 떠 있는 통화 화면).
    */
-  /** 통화는 하나(2026-11-19) — resumeId면 그 통화를 이어서. */
-  startCall: { resumeId?: string };
+  /** 통화는 하나(2026-11-19) — resumeId면 그 통화를 이어서. tutorId = 내 튜터(없으면 기본 튜터), scene = 상황별 통화, again = 지난 이야기에 이어서. */
+  startCall: { resumeId?: string; tutorId?: string; scene?: TutorScene; twist?: Twist; again?: boolean };
   /** 저장된 통화 하나를 돌아보기로 연다(대화 안 🗒 통화 기록 카드·지난 대화 서랍에서). */
   /** id 없음 = 통화 기록 목록(CallList, 2026-10-27 채팅과 통화 기록 분리). */
   /** replay = 그 통화의 🎭 장면을 바로(숙제 줄, 2026-11-08). */

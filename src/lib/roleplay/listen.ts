@@ -1,3 +1,4 @@
+import type { Cast } from "@/lib/roleplay/cast";
 import { readTopics } from "./talkStats.ts";
 import { readTags, type OpeningLine, type TalkTags } from "./talkTags.ts";
 import { findScenario } from "./catalog.ts";
@@ -827,7 +828,9 @@ export async function fetchContext(input: {
   today: string;
   /** 통화가 끝난 접기 — 튜터 요약(summary)도 받는다(2026-11-06). */
   final?: { locale: string; tutorGender?: string; opening?: readonly OpeningLine[] };
-}): Promise<{ notes: string; facts: string[]; summary?: string; topics?: string[]; tags?: TalkTags } | null> {
+  /** 만든 튜터·상황별 통화의 상대(cast.ts). */
+  cast?: Cast;
+}): Promise<{ notes: string; facts: string[]; summary?: string; opener?: string; topics?: string[]; tags?: TalkTags } | null> {
   try {
     const response = await fetch(apiUrl("/api/roleplay/context"), {
       method: "POST",
@@ -840,6 +843,7 @@ export async function fetchContext(input: {
         previous: input.previous,
         lines: input.lines,
         today: input.today,
+        ...(input.cast ? { cast: input.cast } : {}),
         ...(input.final ? { final: true, locale: input.final.locale, ...(input.final.tutorGender ? { tutorGender: input.final.tutorGender } : {}), ...(input.final.opening?.length ? { opening: input.final.opening } : {}) } : {}),
       }),
     });
@@ -847,7 +851,8 @@ export async function fetchContext(input: {
       console.error("[roleplay] context failed with", response.status);
       return null;
     }
-    const body = (await response.json()) as { notes?: unknown; facts?: unknown; summary?: unknown; topics?: unknown; uses?: unknown; asks?: unknown };
+    const body = (await response.json()) as { notes?: unknown; facts?: unknown; summary?: unknown; opener?: unknown; topics?: unknown; uses?: unknown; asks?: unknown };
+    const opener = typeof body.opener === "string" ? body.opener.trim() : "";
     const notes = typeof body.notes === "string" ? body.notes.trim() : "";
     const facts = Array.isArray(body.facts) ? body.facts.filter((fact): fact is string => typeof fact === "string" && fact.trim() !== "") : [];
     const summary = typeof body.summary === "string" ? body.summary.trim() : "";
@@ -856,7 +861,7 @@ export async function fetchContext(input: {
     // 표시는 서버가 이미 걸렀지만 앱도 같은 규칙으로 한 번 더(옛 서버·이상한 답).
     const opening = input.final?.opening ?? [];
     const tags = opening.length && (body.uses || body.asks) ? readTags(findScenario(input.scenarioId)?.language ?? "en", opening, { uses: body.uses, asks: body.asks }) : null;
-    return { notes, facts, ...(summary ? { summary } : {}), ...(topics.length ? { topics } : {}), ...(tags ? { tags } : {}) };
+    return { notes, facts, ...(summary ? { summary } : {}), ...(opener ? { opener } : {}), ...(topics.length ? { topics } : {}), ...(tags ? { tags } : {}) };
   } catch (error) {
     console.error("[roleplay] context threw", error);
     return null;

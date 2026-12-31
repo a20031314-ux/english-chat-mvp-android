@@ -69,8 +69,12 @@ import { soundsUnfinished } from "@/lib/roleplay/unfinished";
 import { sayLine } from "@/lib/speech/sayLine";
 import { translateUtterance } from "@/lib/translateUtterance";
 import { tutorIsBilingual } from "@/lib/tutorLanguage";
-import { readTutorGender } from "@/lib/tutorGender";
-import { withTutorGender } from "@/lib/roleplay/justTalk";
+import { defaultTutorGender } from "@/lib/chatPartner";
+import { CAST_HELLO, withCastVoice, withTutorGender } from "@/lib/roleplay/justTalk";
+import type { Cast, Twist } from "@/lib/roleplay/cast";
+import type { TutorScene } from "@/lib/tutors/scenes";
+import { castOf, isBase, levelFor, saveTalk, saveTutor, spokenVoice, voiceGender, type MyTutor } from "@/lib/tutors/myTutors";
+import { setCallSpeed } from "@/lib/tutorSpeed";
 
 /** How long to wait for the rest of a sentence the pause cut off. */
 const REST_OF_SENTENCE_MS = 3500;
@@ -115,8 +119,25 @@ const HELP_AFTER_MS = 3000;
  */
 const TALK_NO_SPEECH_MS = 18000;
 
+/** 이 통화의 상대(CallHost가 통화를 걸 때 정함). */
+export type CallWho = {
+  /** 내 튜터의 지금 설정. 지운 튜터와의 통화를 이어서 하면 null이고 cast만 있다. */
+  tutor: MyTutor | null;
+  /** 기본 튜터가 아닐 때만. */
+  tutorId?: string;
+  scene?: TutorScene;
+  twist?: Twist;
+  /** 이어서 통화 — 지난 통화의 줄거리. */
+  last?: string;
+  open?: string;
+  /** 이어서 하는 통화(기록)의 그때 설정. */
+  cast?: Cast;
+  voice?: string;
+};
+
 export function RoleplayScreen({
   scenarioId,
+  who = null,
   nativeLanguage,
   ui,
   onClose,
@@ -124,6 +145,7 @@ export function RoleplayScreen({
   onSaved,
 }: {
   scenarioId: string;
+  who?: CallWho | null;
   /** What the learner speaks, so the director's notes are written in it. */
   nativeLanguage: LearningLanguageCode;
   ui: UICopy;
@@ -145,8 +167,30 @@ export function RoleplayScreen({
   const { isPremium } = usePremium();
   // 그냥 대화는 고른 튜터(여자·남자)의 목소리로 — 통화 동안은 처음 값 그대로(lib/tutorGender.ts, 2026-11-01).
   const catalogScene = findScenario(scenarioId);
-  const [tutorGender] = useState(() => readTutorGender(catalogScene?.language));
-  const scenario = useMemo(() => (catalogScene ? withTutorGender(catalogScene, tutorGender) : null), [catalogScene, tutorGender]);
+  // 통화 중 일시정지에서 바꾼 말투·분위기·난이도는 이 튜터에 저장되고 다음 차례부터 쓰인다.
+  const [tutor, setTutor] = useState(who?.tutor ?? null);
+  const [tutorGender] = useState(() => (tutor ? voiceGender(tutor) : defaultTutorGender(catalogScene?.language)));
+  const voice = (tutor ? spokenVoice(tutor) : who?.voice) ?? "";
+  const open = who?.open ?? "";
+  const cast = useMemo((): Cast | null => {
+    if (!catalogScene?.openEnded || !who) return null;
+    if (who.cast) return tutor ? { ...who.cast, manner: tutor.manner, mood: tutor.mood } : who.cast;
+    return tutor ? castOf(tutor, { scene: who.scene, twist: who.twist, last: who.last }) : null;
+  }, [catalogScene, who, tutor]);
+  const scenario = useMemo(() => {
+    if (!catalogScene) return null;
+    const base = withTutorGender(catalogScene, tutorGender);
+    return catalogScene.openEnded && voice ? withCastVoice(base, voice, Boolean(open)) : base;
+  }, [catalogScene, tutorGender, voice, open]);
+  const ownSpeed = tutor && !isBase(tutor) ? (tutor.speed ?? null) : null;
+  useEffect(() => {
+    setCallSpeed(ownSpeed);
+    return () => setCallSpeed(null);
+  }, [ownSpeed]);
+  const changeTutor = (next: MyTutor) => {
+    setTutor(next);
+    saveTutor(next);
+  };
   const analysis = useEnglishAnalysisOptional();
   const [state, setState] = useState<SessionState | null>(null);
   const [instruction, setInstruction] = useState<Instruction | null>(null);
@@ -253,7 +297,7 @@ export function RoleplayScreen({
   // dropped rather than applied to the wrong conversation.
   const sessionRef = useRef(0);
 
-  const bank = scenario ? sentencesFor(scenario.language) : {};
+  const bank = scenario ? { ...sentencesFor(scenario.language), ...(open ? { [CAST_HELLO]: { text: open } } : {}) } : {};
 
   // Which saved conversation this is, kept so that every write replaces the
   // same row instead of leaving a trail of one row per turn.
@@ -356,6 +400,10 @@ export function RoleplayScreen({
       updatedAt: now,
       ...(state.finished ? { finishedAt: now } : {}),
       activeSecs: activeBefore.current + talkedSecs(now),
+      ...(who?.tutorId ? { tutorId: who.tutorId } : {}),
+      ...(cast ? { cast } : {}),
+      ...(voice ? { voice } : {}),
+      ...(open ? { open } : {}),
       state,
       said,
       memory,
@@ -439,7 +487,7 @@ export function RoleplayScreen({
     let cancelled = false;
     setDirecting(true);
     // 요즘 퀴즈로 배운 낱말·표현을 튜터에게(대화에 녹이기만 — director.ts recent).
-    const recent = scenario.openEnded && wordQuizOpen(scenario.language) ? recentLearned(readLedger(scenario.language), Date.now() / 1000) : [];
+    const recent = scenario.openEnded && !cast && wordQuizOpen(scenario.language) ? recentLearned(readLedger(scenario.language), Date.now() / 1000) : [];
     // 코치 띠의 바른 문장을 따라 말한 차례인가 → 앱이 채점하고(gradeRedo), 튜터에겐 띠 문장을 실어 맞장구만.
     // 일본어·중국어는 받아쓰기가 가나·한자를 바꿔 써 낱말 대조가 못 알아봄(점검 2026-11-19 준호 ✓ 한 번도 없음) — 감독 판단(saidAgain)을 같이 본다.
     const heardNow = instruction.request.heard;
@@ -453,10 +501,12 @@ export function RoleplayScreen({
         ...instruction.request,
         history: rawLines(instruction.request.history, memory),
         context: memory.text,
-        ...(prior ? { prior } : {}),
+        level: levelFor(instruction.request.level, tutor?.level),
+        ...(cast ? { cast } : {}),
+        ...(prior && !cast ? { prior } : {}),
         ...(recent.length ? { recent } : {}),
         ...(lettersBeginner ? { newToScript: true } : {}),
-        ...(fixesText ? { fixes: fixesText } : {}),
+        ...(fixesText && !cast ? { fixes: fixesText } : {}),
         ...(tutorIsBilingual(scenario.language, nativeLanguage) ? { bilingual: true } : {}),
         ...(scenario.openEnded ? { tutorGender } : {}),
         ...(askRedo ? { redo: redo.line } : {}),
@@ -601,6 +651,7 @@ export function RoleplayScreen({
       lines: due.lines,
       isPremium,
       today: lifeDay(),
+      ...(cast ? { cast } : {}),
     }).then((folded) => {
       if (session !== sessionRef.current) return;
       folding.current = false;
@@ -1086,6 +1137,7 @@ export function RoleplayScreen({
         hints: tally.hints,
         redone: tally.redone ?? 0,
         gender: tutorGender,
+        ...(who?.tutorId ? { tutorId: who.tutorId } : {}),
       });
     }
     void fetchContext({
@@ -1094,14 +1146,17 @@ export function RoleplayScreen({
       lines: lines.slice(-40),
       isPremium,
       today: lifeDay(),
+      ...(cast ? { cast } : {}),
       // 그냥 대화가 끝나면 튜터가 앱 언어로 두세 문장 메모를 남긴다(같은 호출에 붙음 — 호출 수 그대로).
       // 처음 줄도 보내 내 줄 문법·튜터 질문 종류를 같이 표시받는다(talkTags.ts — 대화 비교, 2026-11-07 밤).
       ...(openTalk ? { final: { locale: nativeLanguage, tutorGender, opening: said.slice(0, OPENING_LINES).map((line) => ({ who: line.who, text: line.text })) } } : {}),
     }).then((folded) => {
       if (openTalk && callId && folded?.tags) applyTalkTags({ language, callId, said, tags: folded.tags, at: startedAt.current || Date.now() });
-      if (folded?.facts.length) mergeLifeFacts(language, folded.facts, Date.now(), callId);
+      // 맡은 역할로 한 말은 학습자의 삶이 아니다.
+      if (folded?.facts.length && !cast) mergeLifeFacts(language, folded.facts, Date.now(), callId);
       if (folded?.summary) {
         setTutorNote(folded.summary);
+        if (who?.tutorId && tutor) saveTalk(who.tutorId, { callId, at: Date.now(), summary: folded.summary, open: folded.opener ?? "" });
         if (callId) setCallSummary(language, callId, folded.summary);
       }
       if (folded?.topics?.length && callId) setCallExtra(language, callId, { topics: folded.topics });
@@ -1141,6 +1196,7 @@ export function RoleplayScreen({
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto [&>*]:shrink-0" data-call-end-body>
         <CallSummary
           gender={tutorGender}
+          name={cast?.name}
           ui={ui}
           language={scenario.language}
           seconds={activeBefore.current + (overAt ? talkedSecs(overAt) : 0)}
@@ -1159,6 +1215,8 @@ export function RoleplayScreen({
             level={state?.difficulty.level ?? 2}
             isPremium={isPremium}
             gender={tutorGender}
+            name={cast?.name}
+            voice={voice || undefined}
             justEnded
           />
         ) : null}
@@ -1256,6 +1314,7 @@ export function RoleplayScreen({
       <CallStage
         mode={scenario.openEnded ? { icon: "📞", name: headTitle, onInfo: () => setModeInfo(true) } : undefined}
         gender={tutorGender}
+        name={cast?.name}
         language={scenario.language}
         speaker={speaker}
         timeLeft={timeLine}
@@ -1268,7 +1327,7 @@ export function RoleplayScreen({
               }
             : undefined
         }
-        goal={instruction?.do === "listen" && instruction.goal ? instruction.goal : undefined}
+        goal={instruction?.do === "listen" && instruction.goal ? instruction.goal : cast?.goals?.length ? cast.goals.join(" · ") : undefined}
         coach={coachCard}
         paused={paused}
       />
@@ -1284,7 +1343,7 @@ export function RoleplayScreen({
         onEnd={hangUp}
         leaving={leaving}
       />
-      {paused ? <CallPauseScreen ui={ui} onResume={resumeCall} onEnd={hangUp} /> : null}
+      {paused ? <CallPauseScreen ui={ui} locale={nativeLanguage} tutor={scenario.openEnded ? tutor : null} onTutor={changeTutor} onResume={resumeCall} onEnd={hangUp} /> : null}
 
       {reviewing ? (
         <RoleplayReviewPanel
