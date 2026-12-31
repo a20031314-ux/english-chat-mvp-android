@@ -38,6 +38,10 @@ const PATHS = {
   record: "M4.500 12a7.500 7.500 0 1 0 2.300-5.400L4.500 9M4.500 4.500V9H9M12 8v4.300l2.800 1.700",
   mic: "M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3ZM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3",
   work: "M6 8h12a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 18 19H6a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 6 8ZM9 8V5h6v3M4.500 12.500h15",
+  flag: "M6 20.500V4.500M6 5h11.500l-2.500 4 2.500 4H6",
+  plus: "M12 5v14M5 12h14",
+  edit: "M4.500 19.500l1-4.500L16 4.500l3.500 3.500L9 18.500l-4.500 1ZM13.500 7l3.500 3.500",
+  trash: "M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 12.500h9l1-12.500M10 11v5M14 11v5",
 } as const;
 export type LineIconName = keyof typeof PATHS;
 
@@ -95,6 +99,19 @@ export function CheckRow({ label, on, onClick, ...data }: { label: ReactNode; on
       <span dir="auto" className="min-w-0 flex-1">{label}</span>
       <span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-lg ${on ? "bg-pick text-canvas" : "bg-white/15"}`}>{on ? <LineIcon name="check" className="size-5" /> : null}</span>
     </button>
+  );
+}
+
+/** 하나 고르는 줄 — 고른 줄 끝에만 라임 ✓. extra는 그 줄의 다른 동작(목소리 미리 듣기). */
+export function ChoiceRow({ label, on, onClick, extra, ...data }: { label: ReactNode; on: boolean; onClick: () => void; extra?: ReactNode; [key: `data-${string}`]: string | number | boolean | undefined }) {
+  return (
+    <div className="flex items-center border-b border-line last:border-b-0">
+      <button type="button" role="radio" aria-checked={on} {...data} onClick={onClick} className="flex min-h-13 min-w-0 flex-1 items-center gap-3 text-start text-chat font-semibold text-ink">
+        <span dir="auto" className="min-w-0 flex-1">{label}</span>
+        {on ? <LineIcon name="check" className="size-5 text-pick" /> : null}
+      </button>
+      {extra}
+    </div>
   );
 }
 

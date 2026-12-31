@@ -41,10 +41,7 @@ import { InviteWelcome } from "@/components/invite/InviteWelcome";
 import { InviteNewsSheet } from "@/components/invite/InviteRewards";
 import { requestGroup } from "@/lib/rooms/openDm";
 import { MessagesTab } from "@/components/rooms/MessagesTab";
-import { AiTutorRows } from "@/components/AiTutorRow";
-import { callTutor } from "@/components/AiTutorProfile";
-import type { TutorGender } from "@/lib/chatPartner";
-import { writeTutorGender } from "@/lib/tutorGender";
+import { TutorList } from "@/components/tutor/TutorList";
 import { useInbox } from "@/components/rooms/RoomDm";
 import { useGroups } from "@/components/rooms/RoomGroups";
 import { readCachedAccount, subscribeSession } from "@/lib/account/session";
@@ -317,14 +314,6 @@ function AppHomeInner({
   ];
   const goFromGuide = (go: GuideGo) => openTab(go === "notes" ? "log" : go);
 
-  // 튜터 줄 → 그 튜터와의 채팅. 숨긴 동안은 문이 없다.
-  const chatWith = chatOpen
-    ? (gender: TutorGender) => {
-        writeTutorGender(targetLanguage, gender);
-        openTab("chat");
-      }
-    : null;
-
   if (pickPending) {
     return (
       <>
@@ -436,7 +425,6 @@ function AppHomeInner({
                   locale={locale}
                   targetLanguage={targetLanguage}
                   canCall={roleplayAvailable}
-                  onChat={chatWith}
                 />
               ) : null}
 
@@ -451,15 +439,7 @@ function AppHomeInner({
                   onThreadsChanged={inbox.refresh}
                   title={ui.homeTabTalk}
                   top={
-                    <>
-                      <AiTutorRows
-                        ui={ui}
-                        canCall={roleplayAvailable}
-                        onChat={chatWith}
-                        onCall={(gender) => callTutor(targetLanguage, gender)}
-                        targetLanguage={targetLanguage}
-                      />
-                    </>
+                    <TutorList ui={ui} locale={locale} language={targetLanguage} canCall={roleplayAvailable} />
                   }
                 />
               ) : null}

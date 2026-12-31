@@ -297,7 +297,7 @@ export function RoleplayScreen({
   // dropped rather than applied to the wrong conversation.
   const sessionRef = useRef(0);
 
-  const bank = scenario ? { ...sentencesFor(scenario.language), ...(open ? { [CAST_HELLO]: { text: open } } : {}) } : {};
+  const bank: ReturnType<typeof sentencesFor> = scenario ? { ...sentencesFor(scenario.language), ...(open ? { [CAST_HELLO]: { text: open } } : {}) } : {};
 
   // Which saved conversation this is, kept so that every write replaces the
   // same row instead of leaving a trail of one row per turn.
@@ -1249,6 +1249,8 @@ export function RoleplayScreen({
             onTranslate={translateLine}
             showTranslation
             ledgerLanguage={scenario.language}
+            voice={voice || undefined}
+            report={{ locale: nativeLanguage, language: scenario.language }}
             onLooked={() =>
               setSaid((current) => current.map((one, at) => (at === index ? { ...one, looked: true } : one)))
             }

@@ -196,22 +196,22 @@ export const CALL_CAPTIONS_KEY = "roleplayCaptions";
 /** AI 통화 자막의 해석 켬/끔 — 자막 줄을 누르면 바뀌고 다음 통화도 그대로(2026-11-06 사용자 "자막 해석도 켜고 끌 수 있게", 예전엔 누른 그 줄만). */
 export const CALL_MEANING_KEY = "callMeaning.v1";
 
-/** 튜터 말 빠르기(lib/tutorSpeed.ts) — 튜터 설정과 통화 일시정지 화면이 같이 씀. 다음에 내는 소리부터 바뀐다. */
-export function TutorSpeedPicker({ ui, className = "" }: { ui: UICopy; className?: string }) {
-  const speed = useTutorSpeed();
+/** 한 줄에서 하나 고르기 — 말 빠르기·내 말 기다리기·난이도·말투·분위기. 고른 것만 라임 밑줄. */
+export function SegmentRow<T extends string | number>({ label, value, options, onPick, className = "", ...data }: { label: string; value: T | undefined; options: readonly { id: T; name: string }[]; onPick: (id: T) => void; className?: string; [key: `data-${string}`]: string | number | boolean | undefined }) {
   return (
-    <div data-tutor-speed className={className}>
-      <p className="text-meta text-slate-400">{ui.tutorSpeed} ×</p>
-      <div className="mt-1 flex gap-0.5" role="group" aria-label={ui.tutorSpeed}>
-        {TUTOR_SPEEDS.map((one) => (
+    <div {...data} className={className}>
+      <p className="text-note text-slate-400">{label}</p>
+      <div className="mt-1 flex gap-1" role="radiogroup" aria-label={label}>
+        {options.map((one) => (
           <button
-            key={one}
+            key={one.id}
             type="button"
-            aria-pressed={speed === one}
-            onClick={() => writeTutorSpeed(one)}
-            className={`min-w-0 flex-1 rounded-lg py-1 text-meta tabular-nums ${speed === one ? "bg-platinum text-slate-900" : "text-slate-200 hover:bg-white/10"}`}
+            role="radio"
+            aria-checked={value === one.id}
+            onClick={() => onPick(one.id)}
+            className={`min-h-11 min-w-0 flex-1 rounded-lg px-1 text-chat tabular-nums ${value === one.id ? "font-semibold text-pick underline decoration-2 underline-offset-8" : "text-slate-200 hover:bg-white/10"}`}
           >
-            {one}
+            {one.name}
           </button>
         ))}
       </div>
@@ -219,28 +219,16 @@ export function TutorSpeedPicker({ ui, className = "" }: { ui: UICopy; className
   );
 }
 
-/**
- * 내 말 기다리기(lib/turnWait.ts, 사용자 2026-11-23): 0.9~2초 다섯 칸 — 채팅 ⋮(말 빠르기 아래)와 통화 ⓘ 창이 같이 씀.
- * 말 빠르기 줄과 같은 모양.
- */
+const numbers = <T extends number>(list: readonly T[]) => list.map((id) => ({ id, name: String(id) }));
+export const SPEED_OPTIONS = numbers(TUTOR_SPEEDS);
+
+/** 튜터 말 빠르기(lib/tutorSpeed.ts) — 앱 전체의 값. 따로 정한 튜터는 tutor/TutorPickers. 다음에 내는 소리부터 바뀐다. */
+export function TutorSpeedPicker({ ui, className = "" }: { ui: UICopy; className?: string }) {
+  return <SegmentRow data-tutor-speed label={`${ui.tutorSpeed} ×`} value={useTutorSpeed()} options={SPEED_OPTIONS} onPick={writeTutorSpeed} className={className} />;
+}
+
+/** 내 말 기다리기(lib/turnWait.ts, 사용자 2026-11-23): 0.9~2초 다섯 칸 — 채팅 ⋮·튜터 화면·통화 ⓘ·일시정지가 같이 씀. */
 export function TurnWaitPicker({ ui, className = "" }: { ui: UICopy; className?: string }) {
   const wait = useTurnWait();
-  return (
-    <div data-turn-wait={wait} className={className}>
-      <p className="text-meta text-slate-400">{ui.turnWait}</p>
-      <div className="mt-1 flex gap-0.5" role="group" aria-label={ui.turnWait}>
-        {TURN_WAITS.map((one) => (
-          <button
-            key={one}
-            type="button"
-            aria-pressed={wait === one}
-            onClick={() => writeTurnWait(one)}
-            className={`min-w-0 flex-1 rounded-lg py-1 text-xs tabular-nums ${wait === one ? "font-semibold text-pick underline decoration-2 underline-offset-8" : "text-slate-200 hover:bg-white/10"}`}
-          >
-            {one}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
+  return <SegmentRow data-turn-wait={wait} label={ui.turnWait} value={wait} options={numbers(TURN_WAITS)} onPick={writeTurnWait} className={className} />;
 }

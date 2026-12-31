@@ -6,7 +6,9 @@
  * 통화 중 = 튜터 이름·통화 시간·누가 말하는지 + 자막 한 줄(켰을 때만) + 아래 버튼 넷.
  * 끝나면 = 머리(제목·번역·닫기) + 전체 대본 + 통화 정리 + 바닥(닫기).
  */
-import { LineIcon } from "@/components/Controls";
+import { CALL_BUTTON, LineIcon } from "@/components/Controls";
+import { TutorPace, TutorTone } from "@/components/tutor/TutorPickers";
+import type { MyTutor } from "@/lib/tutors/myTutors";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { MyAvatarFace } from "@/components/account/AccountCard";
 import { BodyLayer } from "@/components/FullScreenLayer";

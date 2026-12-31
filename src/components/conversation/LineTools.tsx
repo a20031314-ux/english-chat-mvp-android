@@ -21,10 +21,13 @@ export function LineTools({
   extra,
   tone = "dark",
   listen = true,
+  voice,
 }: {
   text: string;
   /** 듣기 버튼. 마이크가 열린 통화 중에는 끈다(소리가 내 말로 받아써지지 않게). */
   listen?: boolean;
+  /** 그 통화의 튜터 목소리(튜터 줄만). 없으면 지금 튜터. */
+  voice?: string;
   /** 줄의 언어(학습 언어). 없으면 지금 학습 언어. */
   language?: string;
   listenLabel: string;
@@ -59,6 +62,7 @@ export function LineTools({
     <div className="mt-2 flex flex-wrap items-center gap-1.5" onClick={(event) => event.stopPropagation()}>
       {listen ? <TTSButton
         text={clean}
+        voice={voice}
         ariaLabel={listenLabel}
         className={tone === "light" ? "border-slate-400 bg-transparent text-slate-800 hover:bg-black/5" : undefined}
       /> : null}

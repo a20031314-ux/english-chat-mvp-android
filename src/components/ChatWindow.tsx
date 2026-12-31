@@ -42,7 +42,7 @@ import {
   type LearningLanguageCode,
 } from "@/lib/learningLanguages";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
-import { readTutorGender, useTutorGender, writeTutorGender } from "@/lib/tutorGender";
+import { pastTutorGender, readTutorGender, useTutorGender, writeTutorGender } from "@/lib/tutorGender";
 import {
   detectConversationMode,
   type ConversationMode,
@@ -226,7 +226,7 @@ function loadConversationSessions(): ConversationSession[] {
     // 튜터별 대화방(2026-11-02) 전의 기록: 그때 고른 튜터의 방으로 한 번 붙여 둔다.
     if (sessions.some((session) => !session.tutorGender)) {
       const tagged = sessions.map((session) =>
-        session.tutorGender ? session : { ...session, tutorGender: readTutorGender(sessionLanguageOf(session)) },
+        session.tutorGender ? session : { ...session, tutorGender: pastTutorGender(sessionLanguageOf(session)) },
       );
       window.localStorage.setItem(CONVERSATION_SESSIONS_KEY, JSON.stringify(tagged));
       return tagged;
