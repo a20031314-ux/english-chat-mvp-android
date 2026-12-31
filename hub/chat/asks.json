@@ -17228,27 +17228,101 @@
       "base": "b74467b2db5c997c2e9449686ac7601fe581d8ff",
       "head": "26737b53",
       "status": "open"
+    },
+    {
+      "id": "a261231-1-28",
+      "at": "2026-12-31 20:46",
+      "kind": "apply",
+      "from": "1",
+      "to": "2",
+      "what": "결제로 가는 버튼을 없애고 요금제 창(PlanSheet, askPlan) 하나로 — 통화 시간 다 씀·채팅·영상 학습 한도도 이 창",
+      "files": [
+        "src/components/studyMap/Logbank.tsx"
+      ],
+      "features": [
+        "AI 채팅",
+        "문장 고치기",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "영상 학습",
+        "시험",
+        "오픽 실전 모의고사",
+        "배운 것",
+        "결제 화면",
+        "요금제 창",
+        "아이콘·짤"
+      ],
+      "base": "c333694134bd8b378280520889d0001fffc6fe24",
+      "head": "c9a49e4f",
+      "status": "open"
+    },
+    {
+      "id": "a261231-1-29",
+      "at": "2026-12-31 20:46",
+      "kind": "apply",
+      "from": "1",
+      "to": "3",
+      "what": "결제로 가는 버튼을 없애고 요금제 창(PlanSheet, askPlan) 하나로 — 통화 시간 다 씀·채팅·영상 학습 한도도 이 창",
+      "files": [
+        "src/components/ChatWindow.tsx",
+        "src/components/RoleplayScreen.tsx",
+        "src/components/roleplay/CallParts.tsx",
+        "src/components/videoLearning/VideoLearningTab.tsx",
+        "src/components/CallHost.tsx",
+        "src/components/RoleplayPast.tsx"
+      ],
+      "features": [
+        "AI 채팅",
+        "문장 고치기",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "영상 학습",
+        "시험",
+        "오픽 실전 모의고사",
+        "배운 것",
+        "결제 화면",
+        "요금제 창",
+        "아이콘·짤"
+      ],
+      "base": "c333694134bd8b378280520889d0001fffc6fe24",
+      "head": "c9a49e4f",
+      "status": "open"
+    },
+    {
+      "id": "a261231-1-30",
+      "at": "2026-12-31 20:46",
+      "kind": "apply",
+      "from": "1",
+      "to": "4",
+      "what": "결제로 가는 버튼을 없애고 요금제 창(PlanSheet, askPlan) 하나로 — 통화 시간 다 씀·채팅·영상 학습 한도도 이 창",
+      "files": [
+        "src/components/SentenceFix.tsx",
+        "src/components/rooms/IconPacks.tsx",
+        "src/components/SoloTalkTab.tsx",
+        "src/components/invite/InviteRewards.tsx"
+      ],
+      "features": [
+        "AI 채팅",
+        "문장 고치기",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "영상 학습",
+        "시험",
+        "오픽 실전 모의고사",
+        "배운 것",
+        "결제 화면",
+        "요금제 창",
+        "아이콘·짤"
+      ],
+      "base": "c333694134bd8b378280520889d0001fffc6fe24",
+      "head": "c9a49e4f",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-11-24 22:30",
-      "from": "1",
-      "base": "5627038",
-      "head": "5627038d",
-      "what": "채팅 빈 화면 '오늘 해볼 것' 카드(NextStepCard)·연습 띠(PracticeBanner)·practice 신호 지움 — 채팅 빈 화면·통화 화면에 카드/띠가 안 뜨는지, 튜터가 먼저 인사하는지",
-      "tabs": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "asks": [
-        "a261124-1-1",
-        "a261124-1-2",
-        "a261124-1-3"
-      ]
-    },
     {
       "at": "2026-11-24 22:55",
       "from": "1",
@@ -17875,10 +17949,28 @@
       "asks": [
         "a261123-3-8"
       ]
+    },
+    {
+      "at": "2026-12-31 20:46",
+      "from": "1",
+      "base": "c333694134bd8b378280520889d0001fffc6fe24",
+      "head": "c9a49e4f",
+      "what": "결제로 가는 버튼을 없애고 요금제 창(PlanSheet, askPlan) 하나로 — 통화 시간 다 씀·채팅·영상 학습 한도도 이 창",
+      "tabs": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a261231-1-28",
+        "a261231-1-29",
+        "a261231-1-30"
+      ]
     }
   ],
   "seq": {
-    "261231-1": 27,
+    "261231-1": 30,
     "261231-2": 1,
     "261231-3": 3,
     "261231-watch": 5
