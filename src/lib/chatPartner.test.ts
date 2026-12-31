@@ -7,7 +7,7 @@ import {
 
 test("partner follows the target language country", () => {
   const english = chatPartnerForLanguage("en");
-  assert.equal(english.givenName, "Alex");
+  assert.equal(english.givenName, "Emma");
   assert.equal(english.flagCountry, "us");
 
   const japanese = chatPartnerForLanguage("ja");
@@ -17,7 +17,7 @@ test("partner follows the target language country", () => {
 
 test("prompt identity is a native speaker, not a tutor", () => {
   const identity = conversationPartnerIdentity("en");
-  assert.match(identity, /Alex/);
+  assert.match(identity, /Emma/);
   assert.match(identity, /United States/);
   assert.match(identity, /not a language teacher/);
 });
