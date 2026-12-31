@@ -48,7 +48,7 @@
 │              지난 결과: 모의고사 · 연습 목록 → 그 결과. 이 폰 IndexedDB opicExam(store.ts), 서버에는 안 남김
 │          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(모의고사 결과만)
 │
-├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 장면(scenePlace.v1 이 폰) · 다시 볼 표현(sceneAgain.v1, 있을 때만 → AgainPlayer) · 목적별 그림 줄(lib/scenes/episodes.json)
+├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 장면(scenePlace.v1 이 폰) · 다시 볼 표현(sceneAgain.v1, 있을 때만 → AgainPlayer) · 분야 고르기 → 작은 묶음별 그림 줄(scenes.ts GROUPS·episodes.json, 배치·제목은 scripts/scenes/list.json, 다 본 편 ✓ = scenePlace.v1 seen)
 │          └ ScenePlayer 전체 화면(public/scenes/<편>.json, 영상은 VOA 서버) — 장면마다 [장면 보기(자막 켜고 끄기) → 표현 → 역할 맡기] → 다음 장면 → 다음 이야기
 │          자료는 scripts/scenes/build.py(장면 자르기)·stills.py(그림)로 만든다. 문장 하나 말하기는 listenOnce + compareToTarget(서버 판단 없음)
 │
