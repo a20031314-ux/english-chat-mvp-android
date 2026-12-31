@@ -38,7 +38,7 @@
 │          ├ 유형별 학습 → exam/TypeMap 유형 구조도(kit.groups) → 그 유형만 Practice · 오픽은 kit.Pick(opic/Drill DrillSetup)이 그 자리
 │          ├ 스크립트(kit.Study — 오픽만)
 │          ├ 실전 모의고사(kit.Mock이 있는 시험만 · kit.locks면 무료에는 🔒 → 결제 화면)
-│          └ 기록(kit.Past — ItemPast [전체 | 틀린 문제] → 그 문제 다시, examSolved.v1.<시험>)
+│          └ 기록(kit.Past — ItemPast [전체 | 틀린 문제] → 그 문제 다시 · 휴지통으로 삭제, examSolved.v1.<시험>)
 │          오픽 = opic/OpicExam opicKit(유형 묶음·지금 풀 문제 lib/exam/opic/kit.ts) — 같은 화면이 들어온 곳만 다름
 │              한 문제(카드·유형 하나): opic/QuestionScreen → 저절로 분석 → opic/Result QuestionDetail → 다음 문제 · 유형별 학습 opic/Drill DrillSetup: 유형 하나 한 문항이면 바로, 그 밖은(유료) 말하기 수준 → 1·3·5·10문항(drill.ts pickDrill)
 │              실전 모의고사: 설문 opic/Mock SurveyScreen(survey.ts) → 말하기 수준·기기 점검 opic/Setup → 연습 문항 → 시작 안내 BeginScreen → 12·15문항(mock.ts planMock — 비중은 /api/exam/opic/weights, 못 받으면 앱에 든 weights.json) · 7번 뒤 RelevelScreen → replanMock · 40분이면 끝

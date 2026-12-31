@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test, { beforeEach } from "node:test";
 import { forgetExamRecords, syncRecords } from "../server/examRecordStore.ts";
-import { noteSolved, readSolved } from "./items.ts";
+import { dropSolved, noteSolved, readSolved } from "./items.ts";
 import { compareRecords, RECORD_LIMITS, type RecordsRequest } from "./records.ts";
 import { loadScripts, saveScripts, withScript } from "./opic/scripts.ts";
 import { forAccount, KEEP, loadAttempts, removeAttempt, saveAttempt, withAudioOf, type Attempt } from "./opic/store.ts";
@@ -279,4 +279,28 @@ test("그 종류를 모르던 옛 화면이 표시만 남긴 줄은 업데이트
   phone.setItem("examMarks.v1", JSON.stringify({ owner: "A", rows: { "s:late": 7 } }));
   assert.equal(await sync(), "done");
   assert.deepEqual(loadScripts().map((row) => row.id), ["late"]);
+});
+
+test("푼 문제를 지우면 다른 기기에서도 없어지고, 다시 풀면 돌아온다", async () => {
+  const [phone, tablet] = [new Phone(), new Phone()];
+  useDb(new FakeDb());
+  use(phone, "solvedgone");
+  noteSolved("toeic", "p5-1", false, 1000);
+  noteSolved("toeic", "p5-2", true, 1000);
+  await sync();
+  use(tablet, "solvedgone");
+  await sync();
+  assert.equal(readSolved("toeic").length, 2);
+  dropSolved("toeic", "p5-1");
+  await sync();
+  use(phone, "solvedgone");
+  await sync();
+  assert.deepEqual(readSolved("toeic").map((one) => one.id), ["p5-2"]);
+  await sync();
+  assert.deepEqual(readSolved("toeic").map((one) => one.id), ["p5-2"]);
+  noteSolved("toeic", "p5-1", true, Date.now() + 1000);
+  await sync();
+  use(tablet, "solvedgone");
+  await sync();
+  assert.deepEqual(readSolved("toeic").find((one) => one.id === "p5-1")?.right, true);
 });

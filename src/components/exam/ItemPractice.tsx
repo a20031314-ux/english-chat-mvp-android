@@ -1,14 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ACT_BUTTON, GoRow, LineIcon, ViewTabs } from "@/components/Controls";
+import { ACT_BUTTON, GoRow, IconButton, LineIcon, ViewTabs } from "@/components/Controls";
 import { ExamLayer } from "@/components/exam/TypeMap";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { InlineQuiz } from "@/components/studyMap/InlineQuiz";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
 import { byDay } from "@/lib/exam/days";
-import { ITEM_GROUPS, itemsOf, lastSolved, lineOf, noteSolved, pickItem, questionOf, readSolved, type ItemExam } from "@/lib/exam/items";
+import { dropSolved, ITEM_GROUPS, itemsOf, lastSolved, lineOf, noteSolved, pickItem, questionOf, readSolved, type ItemExam } from "@/lib/exam/items";
 import { typeName, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 
 /** 고르기·순서 맞추기로 푸는 시험의 전체 화면 풀기와 기록. 문제 화면은 퀴즈와 같은 것(InlineQuiz). */
@@ -22,10 +22,12 @@ export function itemNext(exam: ItemExam): ExamNext | null {
   return item ? { itemId: item.id, typeId: item.type, text: lineOf(item) } : null;
 }
 
-export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string }) {
+/** onDelete — 기록에서 연 문제를 답하기 전에만 지울 수 있다(답하면 새 기록). */
+export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDelete }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string; onDelete?: () => void }) {
   const items = itemsOf(exam);
   const first = useRef(itemId);
   const [done, setDone] = useState<Done[]>([]);
+  const [answered, setAnswered] = useState(false);
   const ended = useRef(false);
   const make = () => {
     const item = items.find((one) => one.id === first.current) ?? pickItem(items, readSolved(exam), typeId);
@@ -49,6 +51,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose }: Exam
         plain
         onResult={({ key, correct }) => {
           noteSolved(exam, key, correct);
+          setAnswered(true);
           setDone((now) => [...now, { id: key, right: correct }]);
         }}
         empty={null}
@@ -69,6 +72,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose }: Exam
           />
         )}
       />
+      {onDelete && !answered ? <IconButton name="trash" data-exam-solved-delete label={ui.delete} onClick={onDelete} className="mt-8 self-end" /> : null}
     </ExamLayer>
   );
 }
@@ -125,7 +129,7 @@ export function ItemPast({ exam, ui, locale, onClose }: ExamScreen & { exam: Ite
   const [open, setOpen] = useState<string | null>(null);
   const solved = lastSolved(readSolved(exam)).filter((one) => itemsOf(exam).some((item) => item.id === one.id));
   const shown = solved.filter((one) => !wrongOnly || !one.right);
-  if (open) return <ItemPractice exam={exam} ui={ui} locale={locale} itemId={open} onClose={() => setOpen(null)} />;
+  if (open) return <ItemPractice exam={exam} ui={ui} locale={locale} itemId={open} onClose={() => setOpen(null)} onDelete={() => { dropSolved(exam, open); setOpen(null); }} />;
   return (
     <ExamLayer title={ui.examPast} close={ui.billingClose} onClose={onClose}>
       <ViewTabs mark="exam-past" label={ui.examPast} value={wrongOnly ? "wrong" : "all"} tabs={[{ id: "all", name: ui.filterAll }, { id: "wrong", name: ui.examWrong }]} onPick={(id) => setWrongOnly(id === "wrong")} />
