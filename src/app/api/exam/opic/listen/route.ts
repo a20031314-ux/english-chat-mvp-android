@@ -3,7 +3,7 @@ import { countWords, isAnswered, measure, type Heard } from "@/lib/exam/opic/ana
 import { corsPreflightResponse, jsonWithCors } from "@/lib/server/cors";
 import { meterRequest } from "@/lib/server/meterRequest";
 import { getOpenAIClient } from "@/lib/server/openai";
-import { signHeard, takeOpicAnswer } from "@/lib/server/opicAccess";
+import { takeOpicAnswer } from "@/lib/server/opicAccess";
 import { opicAllowed } from "@/lib/server/opicLimit";
 import { resolveRequestEntitlement } from "@/lib/server/premiumRequest";
 import { transcribeOnce } from "@/lib/server/secondListen";
@@ -37,14 +37,13 @@ export async function POST(request: NextRequest) {
   if (bytes.byteLength < 1000) return jsonWithCors(request, { error: "NO_AUDIO" }, { status: 400 });
   if (bytes.byteLength > MAX_BYTES) return jsonWithCors(request, { error: "TOO_LONG" }, { status: 413 });
   if (!(await opicAllowed(request, "opicListen"))) return jsonWithCors(request, { error: "OPIC_LIMIT" }, { status: 429 });
-  // 말한 답 하나가 몫 하나 — 요금의 한 달 몫이나 광고로 받은 몫에서 쓰고, 분석할 말이 없으면 돌려준다.
+  // 말한 답 하나가 몫 하나 — 요금의 한 달 몫에서 쓰고, 분석할 말이 없으면 돌려준다.
   const who = await resolveRequestEntitlement(request);
   const giveBack = await takeOpicAnswer(who);
   if (!giveBack) return jsonWithCors(request, { error: "OPIC_PAID" }, { status: 402 });
   const answer = async (heard: Heard) => {
     if (!isAnswered(heard)) await giveBack();
-    const ticket = signHeard(who.userId, heard.text);
-    return jsonWithCors(request, ticket ? { ...heard, ticket } : heard);
+    return jsonWithCors(request, heard);
   };
   await meterRequest(request, "opicListen");
 

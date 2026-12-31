@@ -10,7 +10,7 @@ import type { UICopy } from "@/lib/copy";
 import { examText, type ExamScreen } from "@/lib/exam/kit";
 import { DRILL_KINDS, type DrillKind } from "@/lib/exam/opic/drill";
 import { loadScripts, saveScripts, withLine, withScript } from "@/lib/exam/opic/scripts";
-import { FRAME_LEVELS, STEPS, fill, filled, framesFor, pieces, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type Swap } from "@/lib/exam/opic/study";
+import { FRAME_LEVELS, PARTS, STEPS, cueOf, fill, filled, framesFor, partOf, pieces, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 
 /**
@@ -120,7 +120,7 @@ export function Study({ ui, locale, onClose, onPractice, start }: ExamScreen & {
     const script = scripts.find((one) => one.id === at.id);
     title = ui.opicMyScript;
     back = at.back;
-    body = script ? <ScriptScreen key={script.id} ui={ui} script={script} step={step} onChange={(lines) => keep(scripts.map((one) => (one.id === script.id ? { ...one, lines } : one)))} onDelete={() => { keep(scripts.filter((one) => one.id !== script.id)); setAt({ at: "home" }); }} onPractice={onPractice} /> : null;
+    body = script ? <ScriptScreen key={script.id} ui={ui} script={script} step={step} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onChange={(lines) => keep(scripts.map((one) => (one.id === script.id ? { ...one, lines } : one)))} onDelete={() => { keep(scripts.filter((one) => one.id !== script.id)); setAt({ at: "home" }); }} onPractice={onPractice} /> : null;
   }
   return (
     <FullScreenLayer>
@@ -164,10 +164,10 @@ function KindScreen({ ui, locale, data, kind, mine, onAdd, onModel, onScript, on
         <>
           <Tabs name={ui.opicFrames} value={level} onPick={setLevel} options={FRAME_LEVELS.map((one, id) => ({ id, name: examText(one, locale) }))} />
           {framesFor(data.frames, kind, level).map((group) => (
-            <section key={group.step} className="flex flex-col gap-2">
-              <h2 className="text-chat font-semibold text-ink">{examText(STEPS[group.step]!, locale)}</h2>
+            <section key={group.part} data-study-part={group.part} className="flex flex-col gap-2 pt-2">
+              <h2 className="text-title font-semibold text-ink">{examText(PARTS[group.part]!.pick, locale)}</h2>
               {group.frames.map((frame) => (
-                <FrameCard key={frame.id} ui={ui} ko={locale === "ko"} frame={frame} label={topicName(ui, frame.topic)} onAdd={(en) => onAdd({ en, step: frame.step })} />
+                <FrameCard key={frame.id} ui={ui} ko={locale === "ko"} frame={frame} label={[examText(STEPS[frame.step]!, locale), topicName(ui, frame.topic)].filter(Boolean).join(" · ")} onAdd={(en) => onAdd({ en, step: frame.step })} />
               ))}
             </section>
           ))}
@@ -332,36 +332,45 @@ function ModelBody({ ui, ko, answer, onMake }: { ui: UICopy; ko: boolean; model:
   );
 }
 
-function ScriptScreen({ ui, script, step, onChange, onDelete, onPractice }: { ui: UICopy; script: MyScript; step: (index?: number) => string; onChange: (lines: ScriptLine[]) => void; onDelete: () => void; onPractice?: (kind: DrillKind) => void }) {
+function ScriptScreen({ ui, script, step, part, onChange, onDelete, onPractice }: { ui: UICopy; script: MyScript; step: (index?: number) => string; part: (index: number) => string; onChange: (lines: ScriptLine[]) => void; onDelete: () => void; onPractice?: (kind: DrillKind) => void }) {
   const [outline, setOutline] = useState(false);
   /** 뼈대만 볼 때 눌러서 펴 본 줄. */
   const [shown, setShown] = useState<readonly number[]>([]);
+  /** 고치는 줄 — 그 줄에만 옮기기·지우기. */
+  const [editing, setEditing] = useState<number | null>(null);
   const { lines } = script;
+  const whole = lines.map((line) => line.en).join(" ");
+  /** 앞줄과 자리(시작·이어 가기…)가 달라지는 줄 앞에만 제목. */
+  const heading = (index: number) => (index && partOf(lines[index - 1]!.step) === partOf(lines[index]!.step) ? "" : part(partOf(lines[index]!.step)));
   const move = (from: number) => onChange(lines.map((line, index) => (index === from - 1 ? lines[from]! : index === from ? lines[from - 1]! : line)));
   return (
     <>
       {script.question ? <p lang="en" dir="ltr" className="text-body leading-relaxed text-slate-200">{script.question}</p> : null}
-      <button type="button" data-study-outline aria-pressed={outline} onClick={() => { setOutline(!outline); setShown([]); }} className={`min-h-11 self-start rounded-full border px-4 text-note ${outline ? "border-platinum bg-platinum text-canvas" : "border-line text-ink hover:bg-white/5"}`}>
-        {ui.opicOutline}
-      </button>
-      <ol className="flex flex-col gap-2">
+      <div className="flex items-center gap-2">
+        <TTSButton text={whole} lang={EXAM_SPEECH} ariaLabel={ui.listen} />
+        <button type="button" data-study-outline aria-pressed={outline} onClick={() => { setOutline(!outline); setShown([]); }} className={`min-h-11 rounded-full border px-4 text-note ${outline ? "border-platinum bg-platinum text-canvas" : "border-line text-ink hover:bg-white/5"}`}>
+          {ui.opicOutline}
+        </button>
+      </div>
+      {/* 위에서 아래로 이어 말하는 답 하나 — 줄마다 카드로 나누지 않는다. */}
+      <ol className="flex flex-col rounded-2xl border border-line bg-surface px-3 py-2">
         {lines.map((line, index) => (
-          <li key={index} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3">
+          <li key={index} className="flex flex-col">
+            {heading(index) ? <h2 className={`px-1 text-note font-semibold text-slate-300 ${index ? "mt-2 border-t border-line pt-4" : "pt-2"}`}>{heading(index)}</h2> : null}
             {outline ? (
-              <button type="button" data-study-cue={index} aria-expanded={shown.includes(index)} onClick={() => setShown(shown.includes(index) ? shown.filter((one) => one !== index) : [...shown, index])} className="flex min-h-11 flex-col items-start justify-center gap-1 text-start text-chat text-ink">
-                <span className="font-semibold">{step(line.step) || index + 1}</span>
-                {shown.includes(index) ? <span lang="en" dir="ltr" className="text-body leading-relaxed text-slate-200">{line.en}</span> : null}
+              <button type="button" data-study-cue={index} aria-expanded={shown.includes(index)} onClick={() => setShown(shown.includes(index) ? shown.filter((one) => one !== index) : [...shown, index])} className="flex min-h-11 items-center px-1 py-1.5 text-start text-chat text-ink">
+                <span lang="en" dir="ltr" className="leading-relaxed">{shown.includes(index) ? line.en : cueOf(line.en)}</span>
               </button>
             ) : (
-              <>
-                <div className="flex items-center gap-1">
-                  <span className="min-w-0 flex-1 text-meta text-slate-400">{step(line.step)}</span>
-                  <TTSButton text={line.en} lang={EXAM_SPEECH} ariaLabel={ui.listen} />
-                  {index ? <button type="button" aria-label={ui.opicMoveUp} title={ui.opicMoveUp} onClick={() => move(index)} className="flex size-11 items-center justify-center text-body text-slate-400"><span aria-hidden>↑</span></button> : null}
-                  {lines.length > 1 ? <button type="button" aria-label={ui.delete} title={ui.delete} onClick={() => onChange(lines.filter((_, one) => one !== index))} className="flex size-11 items-center justify-center text-body text-slate-400"><span aria-hidden>✕</span></button> : null}
-                </div>
-                <textarea lang="en" dir="ltr" aria-label={`${ui.opicMyScript} ${index + 1}`} value={line.en} rows={2} maxLength={400} onChange={(event) => onChange(lines.map((one, at) => (at === index ? { ...one, en: event.target.value } : one)))} className="field-sizing-content w-full resize-none rounded-xl border border-line bg-canvas px-3 py-2 text-chat leading-relaxed text-ink" />
-              </>
+              <div className="flex items-start gap-1">
+                <textarea lang="en" dir="ltr" aria-label={`${ui.opicMyScript} ${index + 1}${step(line.step) ? ` · ${step(line.step)}` : ""}`} value={line.en} rows={1} maxLength={400} onFocus={() => setEditing(index)} onChange={(event) => onChange(lines.map((one, at) => (at === index ? { ...one, en: event.target.value } : one)))} className="field-sizing-content min-h-11 min-w-0 flex-1 resize-none rounded-xl border border-transparent bg-transparent px-1 py-2 text-chat leading-relaxed text-ink focus:border-line focus:bg-canvas" />
+                {editing === index ? (
+                  <div className="flex shrink-0 items-center">
+                    {index ? <button type="button" data-study-up aria-label={ui.opicMoveUp} title={ui.opicMoveUp} onClick={() => { move(index); setEditing(index - 1); }} className="flex size-11 items-center justify-center text-body text-slate-400"><span aria-hidden>↑</span></button> : null}
+                    {lines.length > 1 ? <button type="button" data-study-drop aria-label={ui.delete} title={ui.delete} onClick={() => { setEditing(null); onChange(lines.filter((_, one) => one !== index)); }} className="flex size-11 items-center justify-center text-body text-slate-400"><span aria-hidden>✕</span></button> : null}
+                  </div>
+                ) : null}
+              </div>
             )}
           </li>
         ))}

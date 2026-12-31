@@ -14,7 +14,7 @@ export type ExamType = { id: string; name: ExamText; /** 낼 문제가 있는 �
 /** 유형 구조도의 한 묶음 — where는 시험에서의 자리(예: 11~13번 문제). */
 export type ExamGroup = { id: string; name: ExamText; where?: ExamText; types: readonly ExamType[] };
 
-export type ExamNext = { itemId: string; typeId: string; /** 카드에 보일 문제. */ text: string };
+export type ExamNext = { itemId: string; typeId: string; /** 카드에 보일 문제 — 소리로만 나오는 시험이면 없음. */ text?: string };
 export type ExamScreen = { ui: UICopy; locale: Locale; onClose: () => void };
 
 export type ExamKit = {

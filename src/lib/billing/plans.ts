@@ -101,7 +101,7 @@ export type PlanTerms = {
   dailyScriptLines: number;
   /**
    * 오픽에서 말한 답을 한 달에 몇 개까지 분석받나 — 모의고사·연습·다시 말하기가 같은 몫을 쓴다(모의고사 1회 = 15).
-   * 0이면 모의고사는 없고, 무료는 광고로 받은 것만(billing/ads.ts opicAdsPerAnswer).
+   * 0이면 모의고사와 분석이 없다.
    */
   monthlyOpicAnswers: number;
 };

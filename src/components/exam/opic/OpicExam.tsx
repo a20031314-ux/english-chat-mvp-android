@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { useBillingUi } from "@/components/BillingScreen";
-import { AdDoor, UsedUp } from "@/components/exam/opic/Doors";
+import { FreeEnd, UsedUp } from "@/components/exam/opic/Doors";
 import { DrillSetup } from "@/components/exam/opic/Drill";
 import { ExamFrame, NextButton, Plain, PlainButton } from "@/components/exam/opic/ExamParts";
 import { Announce, BeginScreen, RelevelScreen, SurveyScreen } from "@/components/exam/opic/Mock";
@@ -14,7 +14,7 @@ import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { usePremium } from "@/contexts/PremiumContext";
 import type { UICopy } from "@/lib/copy";
 import type { OpicAccess } from "@/lib/exam/opic/access";
-import { gradeRange, isAnswered } from "@/lib/exam/opic/analysis";
+import { gradeRange } from "@/lib/exam/opic/analysis";
 import { OpicLimit, OpicPaid, analyzeAttempt, compareAgain, hear, loadAccess, loadWeights, weightsNow } from "@/lib/exam/opic/client";
 import { isDrillKind, levelOf, OPIC_GROUPS, oneOf, pickMany, pickOne } from "@/lib/exam/opic/kit";
 import type { Level, Question } from "@/lib/exam/opic/question";
@@ -59,7 +59,7 @@ type Screen =
   | { at: "detail"; index: number }
   | { at: "again"; index: number };
 
-type Work = null | "busy" | "failed" | "limit" | "paid" | "quiet";
+type Work = null | "busy" | "failed" | "limit" | "paid";
 
 /** 카드에 보인 문항 — 풀기 전까지 바뀌지 않고, 누르면 이 문항이 나온다. */
 let held: Question | null = null;
@@ -67,7 +67,7 @@ let held: Question | null = null;
 async function opicNext(): Promise<ExamNext> {
   const attempts = await loadAttempts();
   if (!held || attempts.some((one) => one.answers.some((answer) => answer.question.id === held!.id))) held = pickOne(attempts, weightsNow());
-  return { itemId: held.id, typeId: drillKindOf(held.id)!, text: held.text };
+  return { itemId: held.id, typeId: drillKindOf(held.id)! };
 }
 
 function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry }) {
@@ -238,7 +238,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     // 말하기 전에 시간이 끝난 문항은 넘긴 것이 아니다.
     change(index, { recording, ...(timeUp && !recording ? {} : { reached: true as const }) }, last);
     // 다음 문항을 듣는 동안 앞 답을 받아쓴다. 실패는 분석할 때 다시.
-    // 무료는 광고로 몫을 받은 뒤에 받아쓴다.
+    // 무료는 받아쓰지 않는다 — 녹음은 이 폰에서 들어 본다.
     if (paid) hearing.current.push(
       hear(recording, isPremium).then(
         (heard) => {
@@ -264,13 +264,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     try {
       await Promise.all(hearing.current);
       if (latest.current?.id !== id) return;
-      if (!paid) {
-        const heard = latest.current.answers[0]!.heard ?? (await hear(latest.current.answers[0]!.recording, isPremium));
-        if (latest.current?.id !== id) return;
-        change(0, { heard }, true);
-        if (!isAnswered(heard)) outcome = "quiet";
-      }
-      if (!outcome) await analyzeAttempt(latest.current, { nativeLanguage: locale, isPremium, save: (next) => keep(next) });
+      await analyzeAttempt(latest.current, { nativeLanguage: locale, isPremium, save: (next) => keep(next) });
     } catch (error) {
       outcome = why(error);
     } finally {
@@ -388,20 +382,16 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
       />
     );
   } else if (screen.at === "end" && attempt && !paid) {
-    // 무료 — 말해 본 답과, 그 답을 분석받는 길.
+    // 무료 — 말해 본 답을 듣고, 분석(유료)·스크립트 공부·다음 문제로.
     body = (
       <Plain title={attemptName(ui, attempt)} back={ui.guideClose} onBack={goHome}>
-        <AdDoor
+        <FreeEnd
           ui={ui}
           attempt={attempt}
-          access={access}
-          work={work}
-          onAccess={askAccess}
-          onAnalyze={() => void analyze()}
           onStudy={() => setStudying(drillKindOf(attempt.answers[0]!.question.id))}
           onPlans={openBilling}
+          onNext={entry.at === "one" ? () => beginOne(attempts ?? []) : undefined}
         />
-        {entry.at === "one" ? <button type="button" data-opic-continue disabled={work === "busy"} onClick={() => beginOne(attempts ?? [])} className="min-h-12 rounded-full border border-line px-5 text-chat font-semibold text-ink hover:bg-white/5 disabled:opacity-60">{ui.mapContinue}</button> : null}
       </Plain>
     );
   } else if (screen.at === "end" && attempt) {

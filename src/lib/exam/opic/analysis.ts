@@ -22,8 +22,6 @@ export type Heard = {
   pauses: number | null;
   /** 받아쓰기가 확신하지 못한 낱말 — 교정에서 건드리지 않는다. */
   unsure: string[];
-  /** 서버가 받아쓴 글이라는 서명 — 광고로 받은 분석은 이것이 있어야 한다(server/opicAccess.ts). */
-  ticket?: string;
 };
 
 export type Fix = { said: string; right: string; why: string };

@@ -747,12 +747,11 @@
     "opicTryType": "このタイプを解く",
     "opicMyWords": "自分の言葉で書く",
     "opicMoveUp": "上へ移動",
-    "opicAdOffer": "広告を{n}本見てこの答えを分析",
-    "opicAdWatch": "広告を見る {n}/{m}",
-    "opicAdLate": "広告の確認に時間がかかっています",
     "opicPlans": "プランを見る",
     "opicLeft": "今月残りの回答分析 {n}件",
-    "planLineOpic": "OPIc模擬試験 月{n}回(回答分析{m}件)"
+    "planLineOpic": "OPIc模擬試験 月{n}回(回答分析{m}件)",
+    "examItemOf": "問題タイプ: {type}",
+    "examListen": "聞いて答える"
   },
   "zh": {
     "tutorDemoPlay": "体验 AI 导师",
@@ -1502,12 +1501,11 @@
     "opicTryType": "练这个题型",
     "opicMyWords": "写自己的话",
     "opicMoveUp": "上移",
-    "opicAdOffer": "看{n}个广告，分析这个回答",
-    "opicAdWatch": "看广告 {n}/{m}",
-    "opicAdLate": "广告确认有点慢",
     "opicPlans": "查看套餐",
     "opicLeft": "本月剩余回答分析 {n}个",
-    "planLineOpic": "OPIc模拟考试每月{n}次(回答分析{m}个)"
+    "planLineOpic": "OPIc模拟考试每月{n}次(回答分析{m}个)",
+    "examItemOf": "题型：{type}",
+    "examListen": "听题作答"
   },
   "vi": {
     "tutorDemoPlay": "Thử gia sư AI",
@@ -2260,12 +2258,11 @@
     "opicTryType": "Luyện dạng này",
     "opicMyWords": "Viết lời của tôi",
     "opicMoveUp": "Chuyển lên",
-    "opicAdOffer": "Xem {n} quảng cáo để được phân tích câu trả lời này",
-    "opicAdWatch": "Xem quảng cáo {n}/{m}",
-    "opicAdLate": "Việc xác nhận quảng cáo đang chậm",
     "opicPlans": "Xem các gói",
     "opicLeft": "Số lượt phân tích còn lại tháng này: {n}",
-    "planLineOpic": "Thi thử OPIc: {n} lần/tháng ({m} lượt phân tích)"
+    "planLineOpic": "Thi thử OPIc: {n} lần/tháng ({m} lượt phân tích)",
+    "examItemOf": "Dạng câu hỏi: {type}",
+    "examListen": "Nghe và trả lời"
   },
   "fr": {
     "tutorDemoPlay": "Essayer le tuteur IA",
@@ -3020,12 +3017,11 @@
     "opicTryType": "Faire ce type",
     "opicMyWords": "Écrire le mien",
     "opicMoveUp": "Monter",
-    "opicAdOffer": "Regarder {n} pubs pour faire analyser cette réponse",
-    "opicAdWatch": "Voir la pub {n}/{m}",
-    "opicAdLate": "La vérification de la pub prend du temps",
     "opicPlans": "Voir les forfaits",
     "opicLeft": "Analyses de réponses restantes ce mois-ci : {n}",
-    "planLineOpic": "Examens blancs OPIc : {n} par mois ({m} analyses de réponses)"
+    "planLineOpic": "Examens blancs OPIc : {n} par mois ({m} analyses de réponses)",
+    "examItemOf": "Type de question : {type}",
+    "examListen": "Écouter et répondre"
   },
   "it": {
     "tutorDemoPlay": "Prova il tutor IA",
@@ -3912,12 +3908,11 @@
     "opicTryType": "Prova questo tipo",
     "opicMyWords": "Scrivi il tuo",
     "opicMoveUp": "Sposta su",
-    "opicAdOffer": "Guarda {n} annunci per far analizzare questa risposta",
-    "opicAdWatch": "Guarda annuncio {n}/{m}",
-    "opicAdLate": "La conferma dell'annuncio sta tardando",
     "opicPlans": "Vedi i piani",
     "opicLeft": "Analisi delle risposte rimaste questo mese: {n}",
-    "planLineOpic": "Simulazioni OPIc: {n} al mese ({m} analisi delle risposte)"
+    "planLineOpic": "Simulazioni OPIc: {n} al mese ({m} analisi delle risposte)",
+    "examItemOf": "Tipo di domanda: {type}",
+    "examListen": "Ascolta e rispondi"
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -4671,12 +4666,11 @@
     "opicTryType": "Praticar este tipo",
     "opicMyWords": "Escrever o meu",
     "opicMoveUp": "Mover para cima",
-    "opicAdOffer": "Veja {n} anúncios para analisar esta resposta",
-    "opicAdWatch": "Ver anúncio {n}/{m}",
-    "opicAdLate": "A confirmação do anúncio está demorando",
     "opicPlans": "Ver planos",
     "opicLeft": "Análises de respostas restantes neste mês: {n}",
-    "planLineOpic": "Simulados OPIc: {n} por mês ({m} análises de respostas)"
+    "planLineOpic": "Simulados OPIc: {n} por mês ({m} análises de respostas)",
+    "examItemOf": "Tipo de questão: {type}",
+    "examListen": "Ouvir e responder"
   },
   "ru": {
     "tutorDemoPlay": "Попробовать ИИ-репетитора",
@@ -5561,12 +5555,11 @@
     "opicTryType": "Решать этот тип",
     "opicMyWords": "Написать своё",
     "opicMoveUp": "Переместить вверх",
-    "opicAdOffer": "{n} рекламы — и разбор этого ответа",
-    "opicAdWatch": "Смотреть рекламу {n}/{m}",
-    "opicAdLate": "Проверка рекламы затягивается",
     "opicPlans": "Посмотреть тарифы",
     "opicLeft": "Осталось разборов ответов в этом месяце: {n}",
-    "planLineOpic": "Пробные экзамены OPIc: {n} в месяц (разборов ответов: {m})"
+    "planLineOpic": "Пробные экзамены OPIc: {n} в месяц (разборов ответов: {m})",
+    "examItemOf": "Тип задания: {type}",
+    "examListen": "Прослушать и ответить"
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
@@ -6321,12 +6314,11 @@
     "opicTryType": "Kerjakan tipe ini",
     "opicMyWords": "Tulis sendiri",
     "opicMoveUp": "Pindah ke atas",
-    "opicAdOffer": "Tonton {n} iklan untuk analisis jawaban ini",
-    "opicAdWatch": "Tonton iklan {n}/{m}",
-    "opicAdLate": "Konfirmasi iklan agak lama",
     "opicPlans": "Lihat paket",
     "opicLeft": "Sisa analisis jawaban bulan ini: {n}",
-    "planLineOpic": "Simulasi OPIc: {n} kali/bulan ({m} analisis jawaban)"
+    "planLineOpic": "Simulasi OPIc: {n} kali/bulan ({m} analisis jawaban)",
+    "examItemOf": "Jenis soal: {type}",
+    "examListen": "Dengar dan jawab"
   },
   "ar": {
     "tutorDemoPlay": "جرّب المعلّم الذكي",
@@ -7076,12 +7068,11 @@
     "opicTryType": "جرّب هذا النوع",
     "opicMyWords": "اكتب بكلماتي",
     "opicMoveUp": "نقل إلى أعلى",
-    "opicAdOffer": "شاهد {n} إعلانات لتحليل هذه الإجابة",
-    "opicAdWatch": "شاهد الإعلان {n}/{m}",
-    "opicAdLate": "تأخر تأكيد الإعلان",
     "opicPlans": "عرض الخطط",
     "opicLeft": "تحليلات الإجابات المتبقية هذا الشهر: {n}",
-    "planLineOpic": "اختبارات OPIc التجريبية: {n} شهريًا ({m} تحليل إجابة)"
+    "planLineOpic": "اختبارات OPIc التجريبية: {n} شهريًا ({m} تحليل إجابة)",
+    "examItemOf": "نوع السؤال: {type}",
+    "examListen": "استمع وأجب"
   },
   "th": {
     "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
@@ -7831,12 +7822,11 @@
     "opicTryType": "ทำข้อประเภทนี้",
     "opicMyWords": "เขียนคำของฉันเอง",
     "opicMoveUp": "เลื่อนขึ้น",
-    "opicAdOffer": "ดูโฆษณา {n} ตัวเพื่อรับการวิเคราะห์คำตอบนี้",
-    "opicAdWatch": "ดูโฆษณา {n}/{m}",
-    "opicAdLate": "การยืนยันโฆษณาใช้เวลานาน",
     "opicPlans": "ดูแพ็กเกจ",
     "opicLeft": "วิเคราะห์คำตอบเดือนนี้เหลือ {n} ข้อ",
-    "planLineOpic": "สอบจำลอง OPIc เดือนละ {n} ครั้ง (วิเคราะห์ {m} คำตอบ)"
+    "planLineOpic": "สอบจำลอง OPIc เดือนละ {n} ครั้ง (วิเคราะห์ {m} คำตอบ)",
+    "examItemOf": "ประเภทข้อสอบ: {type}",
+    "examListen": "ฟังแล้วตอบ"
   },
   "hi": {
     "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
@@ -8586,11 +8576,10 @@
     "opicTryType": "यह प्रकार हल करें",
     "opicMyWords": "अपने शब्द लिखें",
     "opicMoveUp": "ऊपर ले जाएँ",
-    "opicAdOffer": "{n} विज्ञापन देखकर इस उत्तर का विश्लेषण पाएँ",
-    "opicAdWatch": "विज्ञापन देखें {n}/{m}",
-    "opicAdLate": "विज्ञापन की पुष्टि में देर हो रही है",
     "opicPlans": "प्लान देखें",
     "opicLeft": "इस महीने बचे उत्तर विश्लेषण: {n}",
-    "planLineOpic": "OPIc मॉक टेस्ट: महीने में {n} ({m} उत्तर विश्लेषण)"
+    "planLineOpic": "OPIc मॉक टेस्ट: महीने में {n} ({m} उत्तर विश्लेषण)",
+    "examItemOf": "प्रश्न प्रकार: {type}",
+    "examListen": "सुनकर उत्तर दें"
   }
 }

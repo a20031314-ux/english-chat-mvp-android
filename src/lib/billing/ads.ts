@@ -3,7 +3,7 @@
  *
  * - 전면 광고는 끝 화면을 닫을 때만, 하루 interstitialDailyMax번까지, 최소 간격을 두고.
  * - 앱 오프닝·배너·채팅/영상 나갈 때 값은 Play의 옛 앱(2.80 이하)만 읽는다 — 최소 지원 버전이 2.81 이상이면 지운다.
- * - 보상형 광고 둘은 설정과 횟수가 따로다: "광고 보고 채팅 더"(끔)와 오픽 답 하나 분석(opicAdsPerAnswer편에 하나, 사용자 2026-12-31).
+ * - 보상형 광고는 "광고 보고 채팅 더": 한 번 보면 채팅 몇 번, 하루 몇 번까지.
  * - 구독자에게는 어떤 광고도 띄우지 않는다.
  *
  * 비율·간격·상한은 앱이 서버(/api/ads/config)에서 받는다 — 실제 광고 단가와 채팅 원가를 보면서
@@ -34,10 +34,6 @@ export type AdsSettings = {
   rewardChats: number;
   /** 보상형 광고를 하루 몇 번까지. */
   rewardedDailyMax: number;
-  /** 오픽 답 하나를 분석받는 데 보는 보상형 광고 수. */
-  opicAdsPerAnswer: number;
-  /** 광고로 받는 오픽 답 분석을 하루 몇 번까지. 0이면 끔. */
-  opicDailyMax: number;
   /** 전면 광고 사이 최소 간격(초). */
   interstitialMinGapSeconds: number;
   /** 한 사람(이 폰)에게 하루 전면 몇 번까지. 0이면 전면 없음. */
@@ -71,8 +67,6 @@ export const DEFAULT_ADS_SETTINGS: AdsSettings = {
   enabled: true,
   rewardChats: 3,
   rewardedDailyMax: 0,
-  opicAdsPerAnswer: 2,
-  opicDailyMax: 2,
   interstitialMinGapSeconds: 180,
   interstitialDailyMax: 1,
   interstitialAfterChats: 2,
@@ -114,7 +108,7 @@ export const AD_REVENUE_USD = {
   source: "한국 AdMob eCPM 대략값(보상형 $8~20, 전면 $3~10), 가정 2026-10-18",
 } as const;
 
-/** 환경 변수(ADS_ENABLED, ADS_REWARD_CHATS, ADS_REWARDED_DAILY_MAX, ADS_OPIC_ADS_PER_ANSWER, ADS_OPIC_DAILY_MAX, ADS_INTERSTITIAL_GAP_SECONDS, ADS_INTERSTITIAL_DAILY_MAX, ADS_INTERSTITIAL_AFTER_CHATS, ADS_APP_OPEN, ADS_APP_OPEN_AFTER_DAYS, ADS_APP_OPEN_GAP_HOURS, ADS_APP_OPEN_AWAY_MINUTES, ADS_BANNER, ADS_NATIVE, ADS_ROOM_LEAVE_MINUTES, ADS_VIDEO_LEAVE_MINUTES)가 있으면 그것으로. */
+/** 환경 변수(ADS_ENABLED, ADS_REWARD_CHATS, ADS_REWARDED_DAILY_MAX, ADS_INTERSTITIAL_GAP_SECONDS, ADS_INTERSTITIAL_DAILY_MAX, ADS_INTERSTITIAL_AFTER_CHATS, ADS_APP_OPEN, ADS_APP_OPEN_AFTER_DAYS, ADS_APP_OPEN_GAP_HOURS, ADS_APP_OPEN_AWAY_MINUTES, ADS_BANNER, ADS_NATIVE, ADS_ROOM_LEAVE_MINUTES, ADS_VIDEO_LEAVE_MINUTES)가 있으면 그것으로. */
 export function adsSettings(env: Record<string, string | undefined> = process.env): AdsSettings {
   const d = DEFAULT_ADS_SETTINGS;
   const flag = env.ADS_ENABLED?.trim().toLowerCase();
@@ -122,8 +116,6 @@ export function adsSettings(env: Record<string, string | undefined> = process.en
     enabled: flagFrom(flag, d.enabled),
     rewardChats: intFrom(env.ADS_REWARD_CHATS, d.rewardChats, 1, 20),
     rewardedDailyMax: intFrom(env.ADS_REWARDED_DAILY_MAX, d.rewardedDailyMax, 0, 10),
-    opicAdsPerAnswer: intFrom(env.ADS_OPIC_ADS_PER_ANSWER, d.opicAdsPerAnswer, 1, 5),
-    opicDailyMax: intFrom(env.ADS_OPIC_DAILY_MAX, d.opicDailyMax, 0, 10),
     interstitialMinGapSeconds: intFrom(env.ADS_INTERSTITIAL_GAP_SECONDS, d.interstitialMinGapSeconds, 60, 3600),
     interstitialDailyMax: intFrom(env.ADS_INTERSTITIAL_DAILY_MAX, d.interstitialDailyMax, 0, 20),
     interstitialAfterChats: intFrom(env.ADS_INTERSTITIAL_AFTER_CHATS, d.interstitialAfterChats, 1, 50),

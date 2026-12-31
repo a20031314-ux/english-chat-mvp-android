@@ -7,18 +7,16 @@ import { purposeSecret } from "./authToken.ts";
  * 앱이 "광고 다 봤어요"라고 보내는 말은 믿지 않는다. 앱은 광고를 띄울 때 우리 서버가 서명한
  * 짧은 표(custom_data)를 AdMob에 넘기고, 광고를 끝까지 본 사람이 있으면 AdMob이 직접
  * /api/ads/ssv로 Google 키로 서명한 콜백을 보낸다. 서버는 ① Google 서명 ② 우리 표의 서명을
- * 둘 다 확인한 뒤에만 준다 — 채팅은 그날 한도에(entitlementStore grantAdReward), 오픽은 분석 몫에(opicAccess grantOpicAd).
+ * 둘 다 확인한 뒤에만 그날 채팅을 늘린다(entitlementStore grantAdReward).
  *
  * 표에는 사용자 id만 담는다 — 날짜를 넣지 않는 건, 자정 직전에 본 광고가 자정 뒤에 와도
  * 그 사람의 몫이 되게. 오래된 표의 재사용은 transaction_id 한 번만으로 막힌다.
  */
 
-/** 무엇을 받으려고 본 광고인가 — 용도마다 서명이 달라 채팅 표로 오픽 몫을, 오픽 표로 채팅을 받을 수 없다. */
-export type RewardFor = "chat" | "opic";
-const TOKEN_PURPOSE: Record<RewardFor, string> = { chat: "adReward", opic: "adRewardOpic" };
+const TOKEN_PURPOSE = "adReward";
 
-function tokenKey(purpose: RewardFor): string | null {
-  return purposeSecret(TOKEN_PURPOSE[purpose]);
+function tokenKey(): string | null {
+  return purposeSecret(TOKEN_PURPOSE);
 }
 
 function sign(body: string, key: string): string {
@@ -26,17 +24,17 @@ function sign(body: string, key: string): string {
 }
 
 /** 앱이 광고를 띄울 때 custom_data로 넘길 표. 서명할 비밀이 없으면 null(보상형을 띄우지 않음). */
-export function issueAdRewardToken(userId: string, purpose: RewardFor = "chat"): string | null {
-  const key = tokenKey(purpose);
+export function issueAdRewardToken(userId: string): string | null {
+  const key = tokenKey();
   if (!key) return null;
   const body = Buffer.from(userId, "utf8").toString("base64url");
   return `${body}.${sign(body, key)}`;
 }
 
 /** 표가 우리 것이면 사용자 id, 아니면 null. */
-export function readAdRewardToken(token: string | null | undefined, purpose: RewardFor = "chat"): string | null {
+export function readAdRewardToken(token: string | null | undefined): string | null {
   if (!token || token.length > 400) return null;
-  const key = tokenKey(purpose);
+  const key = tokenKey();
   if (!key) return null;
   const dot = token.indexOf(".");
   if (dot <= 0) return null;

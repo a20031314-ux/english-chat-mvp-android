@@ -9,7 +9,7 @@ import { adsAvailable, isRemoteShell } from "@/lib/platform";
  * - 네이티브: 홈 아래 · 퀴즈 문제 아래 · 끝 화면 · 영상 목록 · 기록 끝(아래 "네이티브 광고"). 한 화면에 하나, 맨 위 층 안의 자리만, 키보드가 올라오면 숨김.
  * - 전면: 끝 화면을 닫을 때만, 하루 한 번(서버 interstitialDailyMax). 학습 도중과 앱을 열자마자는 띄우지 않는다.
  * - 배너와 앱을 열 때 광고는 없다. 시험·통화 중·채팅에는 어떤 광고도 두지 않는다.
- * - 보상형: 오픽 한 문제의 답을 분석받을 때(광고 몇 편 = 답 하나, 누를 때만), 채팅 한도 안내의 "광고 보고 채팅 더"(지금 꺼짐). 보상은 앱이 아니라 서버가 AdMob 콜백으로 확인해서 준다.
+ * - 보상형: 채팅 한도 안내의 "광고 보고 채팅 더"(지금 꺼짐). 보상은 앱이 아니라 서버가 AdMob 콜백으로 확인해서 준다.
  *
  * 어떤 실패도 학습을 막지 않는다 — 광고가 없으면 그냥 지나간다. 구독자는 서버가 enabled=false로 답한다.
  */
@@ -210,8 +210,7 @@ export async function rewardOffer(): Promise<RewardOffer | null> {
   return { chats: cfg.rewarded.chats, left: cfg.rewarded.left };
 }
 
-/** closed = 끝까지 보지 않고 닫음. */
-export type RewardResult = "shown" | "closed" | "unavailable" | "failed";
+export type RewardResult = "shown" | "unavailable" | "failed";
 
 /**
  * 보상형 광고를 띄운다. 끝까지 보면 AdMob이 서버에 알리고, 서버가 그날 채팅을 늘린다(몇 초 걸림).
@@ -220,40 +219,19 @@ export type RewardResult = "shown" | "closed" | "unavailable" | "failed";
 export async function showRewardedForChats(): Promise<RewardResult> {
   const cfg = await loadAdsConfig(true);
   if (!cfg?.enabled || !cfg.rewarded.enabled || !cfg.rewarded.token || cfg.rewarded.left <= 0) return "unavailable";
-  return showRewarded(cfg, cfg.rewarded.token);
-}
-
-/** 오픽 답 분석을 받으려고 보는 광고 한 편. 표는 /api/exam/opic/access가 주고, 몫은 AdMob이 서버에 알린 뒤에 생긴다. */
-export async function showRewardedForOpic(token: string): Promise<RewardResult> {
-  const cfg = await loadAdsConfig();
-  return cfg?.enabled ? showRewarded(cfg, token) : "unavailable";
-}
-
-async function showRewarded(cfg: AdsConfig, token: string): Promise<RewardResult> {
   if (!(await startAds())) return "unavailable";
-  const listening: { remove: () => Promise<void> }[] = [];
   try {
-    const { AdMob, RewardAdPluginEvents } = await import("@capacitor-community/admob");
+    const { AdMob } = await import("@capacitor-community/admob");
     await AdMob.prepareRewardVideoAd({
       adId: unitFor("rewarded", cfg),
       isTesting: testAds(),
-      ssv: { customData: token },
+      ssv: { customData: cfg.rewarded.token },
     });
-    // showRewardVideoAd는 보상을 받을 때만 끝난다 — 중간에 닫으면 답이 오지 않아, 닫힘을 따로 듣는다.
-    let earned = false;
-    let finish: (result: RewardResult) => void = () => undefined;
-    const done = new Promise<RewardResult>((resolve) => (finish = resolve));
-    listening.push(await AdMob.addListener(RewardAdPluginEvents.Rewarded, () => (earned = true)));
-    listening.push(await AdMob.addListener(RewardAdPluginEvents.Dismissed, () => finish(earned ? "shown" : "closed")));
-    listening.push(await AdMob.addListener(RewardAdPluginEvents.FailedToShow, () => finish("failed")));
-    AdMob.showRewardVideoAd().then(() => (earned = true), () => finish("failed"));
-    const result = await done;
-    if (result === "shown") configAt = 0; // 남은 횟수가 바뀌었으니 다음에 다시 받는다.
-    return result;
+    await AdMob.showRewardVideoAd();
+    configAt = 0; // 남은 횟수가 바뀌었으니 다음에 다시 받는다.
+    return "shown";
   } catch {
     return "failed";
-  } finally {
-    for (const one of listening) void one.remove();
   }
 }
 
