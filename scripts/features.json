@@ -63,7 +63,7 @@
     { "id": "billing", "area": "billing", "name": "결제 화면", "copy": "billingScreenTitle", "does": "플랜(라이트·플러스·프리미엄)·포인트 상점", "code": ["src/components/BillingScreen.tsx", "src/components/PointStore.tsx"], "status": "live" },
     { "id": "ads", "area": "billing", "name": "광고", "copy": null, "does": "무료·안드로이드만 — 자리 전체는 hub/app/ADS.md", "code": ["src/components/NativeAdSlot.tsx", "src/lib/ads.ts"], "status": "live" },
 
-    { "id": "account", "area": "account", "name": "계정 카드·로그인", "copy": null, "does": "상단바·사람 기능 앞 — 로그인(Google·이메일 코드·아이디)·사진·닉네임·나에 대해·앱 언어(상단바 카드). 자기소개와 프로필에 보일 칸은 커뮤니티와 같이 숨김", "code": ["src/components/account/AccountCard.tsx", "src/components/account/ProfileFacts.tsx", "src/components/LanguagePick.tsx"], "status": "live" },
+    { "id": "account", "area": "account", "name": "계정 카드·로그인", "copy": null, "does": "상단바·사람 기능 앞 — 로그인(카카오·Google·Apple·이메일 코드·아이디 — 서버에 설정된 것만)·사진·닉네임·나에 대해·앱 언어(상단바 카드). 자기소개와 프로필에 보일 칸은 커뮤니티와 같이 숨김", "code": ["src/components/account/AccountCard.tsx", "src/components/account/ProfileFacts.tsx", "src/components/LanguagePick.tsx", "src/lib/server/socialLogin.ts"], "status": "live" },
 
     { "id": "update-notice", "area": "shell", "name": "업데이트 알림", "copy": null, "does": "새 빌드가 있으면 배너, 최소 지원 버전 밑이면 막는 화면 · 시험 앱 껍데기는 새 배포 줄", "code": ["src/components/UpdateNotice.tsx", "src/components/ShellUpdate.tsx"], "status": "live" },
     { "id": "ai-consent", "area": "shell", "name": "AI 데이터 동의", "copy": null, "does": "iOS 처음 열 때 한 번 — 무엇을 누구에게 보내는지·동의(이 기기)", "code": ["src/components/AiConsentGate.tsx"], "status": "live" },

@@ -133,7 +133,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 계정 카드·로그인 | 상단바·사람 기능 앞 — 로그인(Google·이메일 코드·아이디)·사진·닉네임·나에 대해·앱 언어(상단바 카드). 자기소개와 프로필에 보일 칸은 커뮤니티와 같이 숨김 | 1 메인 · 3 AI · 4 사람 | `components/account/AccountCard.tsx` · `components/account/ProfileFacts.tsx` · `components/LanguagePick.tsx` |  |
+| 계정 카드·로그인 | 상단바·사람 기능 앞 — 로그인(카카오·Google·Apple·이메일 코드·아이디 — 서버에 설정된 것만)·사진·닉네임·나에 대해·앱 언어(상단바 카드). 자기소개와 프로필에 보일 칸은 커뮤니티와 같이 숨김 | 1 메인 · 3 AI · 4 사람 | `components/account/AccountCard.tsx` · `components/account/ProfileFacts.tsx` · `components/LanguagePick.tsx` · `lib/server/socialLogin.ts` |  |
 
 ### 랜덤 연결 — 창구 Spin(성인인증·짝 맞추기, 웹만)
 
