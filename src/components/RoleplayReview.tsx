@@ -1,6 +1,6 @@
 "use client";
 
-import { IconButton } from "@/components/Controls";
+import { IconButton, INLINE_BUTTON } from "@/components/Controls";
 import { ChatFaceSlot } from "@/components/speech/CallKit";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { TTSButton } from "@/components/TTSButton";
@@ -310,7 +310,7 @@ export function RoleplayLine({
                 event.stopPropagation();
                 onReview(line.stuck!);
               }}
-              className="rounded-full border border-white/20 px-2.5 py-1 text-[11px] text-neutral-300 hover:bg-white/10"
+              className={INLINE_BUTTON}
             >
               {ui.roleplayWhyStuck}
             </button>

@@ -59,7 +59,7 @@
     "call.review": {
       "heading": "끝난 대화 돌아보기",
       "body": [
-        "‘{ui:packSeeRetro}’로 고친 문장을 보고, ‘{ui:roleplaySayAgain}’로 다시 말해요."
+        "‘다시보기’로 고친 문장을 보고, ‘{ui:roleplaySayAgain}’로 다시 말해요."
       ],
       "shot": "call-review"
     },
@@ -131,7 +131,7 @@
     "call.review": {
       "heading": "Look back at a finished call",
       "body": [
-        "‘{ui:packSeeRetro}’ shows the fixed lines; ‘{ui:roleplaySayAgain}’ to say them again."
+        "‘Look back’ shows the fixed lines; ‘{ui:roleplaySayAgain}’ to say them again."
       ],
       "shot": "call-review"
     },
@@ -203,7 +203,7 @@
     "call.review": {
       "heading": "Revisa una llamada terminada",
       "body": [
-        "‘{ui:packSeeRetro}’ muestra las frases corregidas; ‘{ui:roleplaySayAgain}’ para repetirlas."
+        "‘Repasar’ muestra las frases corregidas; ‘{ui:roleplaySayAgain}’ para repetirlas."
       ],
       "shot": "call-review"
     },
@@ -275,7 +275,7 @@
     "call.review": {
       "heading": "終わった通話を振り返る",
       "body": [
-        "「{ui:packSeeRetro}」で直した文を見て、「{ui:roleplaySayAgain}」で言い直します。"
+        "「振り返る」で直した文を見て、「{ui:roleplaySayAgain}」で言い直します。"
       ],
       "shot": "call-review"
     },
@@ -347,7 +347,7 @@
     "call.review": {
       "heading": "回顾结束的通话",
       "body": [
-        "“{ui:packSeeRetro}”看改好的句子，“{ui:roleplaySayAgain}”再说一遍。"
+        "“回顾”看改好的句子，“{ui:roleplaySayAgain}”再说一遍。"
       ],
       "shot": "call-review"
     },
@@ -419,7 +419,7 @@
     "call.review": {
       "heading": "Xem lại cuộc gọi đã xong",
       "body": [
-        "‘{ui:packSeeRetro}’ xem câu đã sửa, ‘{ui:roleplaySayAgain}’ để nói lại."
+        "‘Nhìn lại’ xem câu đã sửa, ‘{ui:roleplaySayAgain}’ để nói lại."
       ],
       "shot": "call-review"
     },
@@ -491,7 +491,7 @@
     "call.review": {
       "heading": "Revoir un appel terminé",
       "body": [
-        "‘{ui:packSeeRetro}’ montre les phrases corrigées ; ‘{ui:roleplaySayAgain}’ pour les redire."
+        "‘Faire le bilan’ montre les phrases corrigées ; ‘{ui:roleplaySayAgain}’ pour les redire."
       ],
       "shot": "call-review"
     },
@@ -563,7 +563,7 @@
     "call.review": {
       "heading": "Rivedi una chiamata finita",
       "body": [
-        "‘{ui:packSeeRetro}’ mostra le frasi corrette; ‘{ui:roleplaySayAgain}’ per ripeterle."
+        "‘Ripensaci’ mostra le frasi corrette; ‘{ui:roleplaySayAgain}’ per ripeterle."
       ],
       "shot": "call-review"
     },
@@ -635,7 +635,7 @@
     "call.review": {
       "heading": "Reveja uma chamada encerrada",
       "body": [
-        "‘{ui:packSeeRetro}’ mostra as frases corrigidas; ‘{ui:roleplaySayAgain}’ para repeti-las."
+        "‘Rever’ mostra as frases corrigidas; ‘{ui:roleplaySayAgain}’ para repeti-las."
       ],
       "shot": "call-review"
     },
@@ -707,7 +707,7 @@
     "call.review": {
       "heading": "Разбор законченного звонка",
       "body": [
-        "‘{ui:packSeeRetro}’ — исправленные фразы, ‘{ui:roleplaySayAgain}’ — сказать их снова."
+        "‘Оглянуться’ — исправленные фразы, ‘{ui:roleplaySayAgain}’ — сказать их снова."
       ],
       "shot": "call-review"
     },
@@ -779,7 +779,7 @@
     "call.review": {
       "heading": "Tinjau panggilan yang selesai",
       "body": [
-        "‘{ui:packSeeRetro}’ menampilkan kalimat yang dibetulkan; ‘{ui:roleplaySayAgain}’ untuk mengulang."
+        "‘Tinjau’ menampilkan kalimat yang dibetulkan; ‘{ui:roleplaySayAgain}’ untuk mengulang."
       ],
       "shot": "call-review"
     },
@@ -851,7 +851,7 @@
     "call.review": {
       "heading": "راجع مكالمة منتهية",
       "body": [
-        "‘{ui:packSeeRetro}’ يعرض الجمل المصحّحة، و‘{ui:roleplaySayAgain}’ لتقولها مجددًا."
+        "‘راجِع’ يعرض الجمل المصحّحة، و‘{ui:roleplaySayAgain}’ لتقولها مجددًا."
       ],
       "shot": "call-review"
     },
@@ -923,7 +923,7 @@
     "call.review": {
       "heading": "ทบทวนการโทรที่จบแล้ว",
       "body": [
-        "‘{ui:packSeeRetro}’ ดูประโยคที่แก้แล้ว ‘{ui:roleplaySayAgain}’ เพื่อพูดอีกครั้ง"
+        "‘ทบทวน’ ดูประโยคที่แก้แล้ว ‘{ui:roleplaySayAgain}’ เพื่อพูดอีกครั้ง"
       ],
       "shot": "call-review"
     },
@@ -995,7 +995,7 @@
     "call.review": {
       "heading": "खत्म हुई कॉल दोबारा देखें",
       "body": [
-        "‘{ui:packSeeRetro}’ से सुधरे वाक्य देखें, ‘{ui:roleplaySayAgain}’ से फिर बोलें।"
+        "‘पीछे देखें’ से सुधरे वाक्य देखें, ‘{ui:roleplaySayAgain}’ से फिर बोलें।"
       ],
       "shot": "call-review"
     },

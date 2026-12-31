@@ -28,7 +28,8 @@ async function board<T>(action: string, payload: Record<string, unknown> = {}): 
 
 /** 접었을 때 보이는 공지 수. */
 const NOTICES_SHOWN = 2;
-const smallButton = "rounded-full border border-line px-2.5 py-0.5 text-meta text-slate-400 hover:bg-white/10 disabled:opacity-50";
+/** 줄 안의 동작 — 테두리 없는 하늘색 글. */
+const smallButton = "inline-flex min-h-11 items-center px-1 text-note font-semibold text-info hover:text-white disabled:opacity-50";
 
 export function NoticeBoardButton({ ui, locale, tab }: { ui: UICopy; locale: string; tab: string }) {
   const [open, setOpen] = useState(false);
@@ -158,14 +159,7 @@ function Board({ ui, locale, tab, onClose }: { ui: UICopy; locale: string; tab: 
             <div className="flex shrink-0 items-center gap-2 border-b border-line px-3 py-2">
               <IconButton name="close" label={ui.feedbackCancel} onClick={onClose} />
               <h2 className="min-w-0 flex-1 truncate text-center text-body font-semibold text-ink">{ui.noticeBoardTitle}</h2>
-              <button
-                type="button"
-                onClick={() => void write()}
-                disabled={busy}
-                className="rounded-xl bg-act px-3 py-1.5 text-caption font-medium text-white hover:bg-act-hover disabled:opacity-50"
-              >
-                {ui.feedbackOpen}
-              </button>
+              <IconButton name="plus" label={ui.feedbackOpen} disabled={busy} onClick={() => void write()} />
             </div>
             {note ? (
               <p role="status" className="shrink-0 border-b border-line bg-surface-raised px-4 py-2 text-caption text-slate-200">
@@ -274,9 +268,7 @@ function Report({
       {asking === null && signedIn ? (
         <div className="mt-2 flex flex-wrap justify-end gap-2">
           {row.mine ? (
-            <button type="button" disabled={busy} onClick={() => setAsking("delete")} className={smallButton}>
-              {t.boardDelete}
-            </button>
+            <IconButton name="trash" label={t.boardDelete} disabled={busy} onClick={() => setAsking("delete")} />
           ) : (
             <>
               <button type="button" disabled={busy} onClick={() => setAsking("flag")} className={smallButton}>
@@ -292,7 +284,7 @@ function Report({
       {asking === "delete" ? (
         <div className="mt-2 flex justify-end gap-2">
           <IconButton name="close" label={ui.feedbackCancel} onClick={() => setAsking(null)} />
-          <button type="button" disabled={busy} onClick={() => void act("delete", { id: row.id })} className={`${smallButton} border-bad/40 text-bad`}>
+          <button type="button" disabled={busy} onClick={() => void act("delete", { id: row.id })} className="inline-flex min-h-11 items-center px-1 text-note font-semibold text-bad disabled:opacity-50">
             {t.boardDelete}
           </button>
         </div>

@@ -46,11 +46,11 @@ export function CallRow({ call, ui, locale, onLeave }: { call: SavedConversation
   const unfinished = isUnfinished(call);
   const when = new Date(call.updatedAt).toLocaleString(locale, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   return (
-    <li className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-slate-200">
-      <span className="min-w-0 flex-1">
+    <li className="flex items-center gap-2 border-b border-line text-chat text-ink last:border-b-0">
+      <button type="button" data-call-open onClick={() => sendAppIntent("openCall", { id: call.id })} className="min-h-14 min-w-0 flex-1 py-2.5 text-start hover:text-white">
         <bdi dir="auto" className="block truncate text-slate-100">{call.title}</bdi>
         <span className="block text-meta text-slate-500">{when}</span>
-      </span>
+      </button>
       {unfinished ? (
         <button
           type="button"
@@ -58,18 +58,11 @@ export function CallRow({ call, ui, locale, onLeave }: { call: SavedConversation
             onLeave();
             sendAppIntent("startCall", { resumeId: call.id });
           }}
-          className="shrink-0 rounded-lg bg-emerald-500 px-2.5 py-1 text-xs font-medium text-black"
+          className="min-h-11 shrink-0 rounded-full bg-call px-4 text-note font-semibold text-white hover:bg-call-hover"
         >
           {ui.roleplayResume}
         </button>
       ) : null}
-      <button
-        type="button"
-        onClick={() => sendAppIntent("openCall", { id: call.id })}
-        className="shrink-0 rounded-lg border border-white/15 px-2.5 py-1 text-xs text-slate-200 hover:bg-white/10"
-      >
-        {ui.packSeeRetro}
-      </button>
       <IconButton name="trash" label={ui.delete} onClick={() => discardCall(call.id)} className="-me-2" />
     </li>
   );

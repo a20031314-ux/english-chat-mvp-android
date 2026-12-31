@@ -1,6 +1,6 @@
 "use client";
 
-import { LineIcon } from "@/components/Controls";
+import { IconButton, INLINE_BUTTON, LineIcon } from "@/components/Controls";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { UICopy } from "@/lib/copy";
 import { CountryMark, FactsEditor, ShowToggles } from "./ProfileFacts";
@@ -791,18 +791,12 @@ function ProfileEditor({ ui, locale, account, settings, onClose }: { ui: UICopy;
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="rounded-full border border-white/15 px-3 py-1 text-[12px] text-slate-200 hover:bg-white/10"
+              className={INLINE_BUTTON}
             >
               {ui.accountPhotoChange}
             </button>
             {shownPhoto ? (
-              <button
-                type="button"
-                onClick={() => setPhoto(null)}
-                className="rounded-full border border-white/15 px-3 py-1 text-[12px] text-slate-400 hover:bg-white/10"
-              >
-                {ui.accountPhotoRemove}
-              </button>
+              <IconButton name="trash" label={ui.accountPhotoRemove} onClick={() => setPhoto(null)} className="-ms-2.5" />
             ) : null}
             <input
               ref={fileRef}

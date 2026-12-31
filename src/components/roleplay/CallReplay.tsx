@@ -1,5 +1,6 @@
 "use client";
 
+import { ACT_BUTTON, CALL_BUTTON, GoRow, IconButton, INLINE_BUTTON, LineIcon } from "@/components/Controls";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { RightWithChanges, SaidWithMistakes } from "@/components/RoleplayReview";
@@ -162,9 +163,8 @@ export function CallReplay({
       type="button"
       data-replay-make
       onClick={() => void make()}
-      className="mt-2 rounded-full border border-white/20 px-3 py-1.5 text-meta text-white hover:bg-white/10"
-    >
-      {failed ? "↻" : "▶"} {ui.replaySim}
+      className={`mt-2 ${INLINE_BUTTON}`}    >
+      {failed ? ui.roleplayPracticeRetry : ui.replaySim}
     </button>
   );
 
@@ -355,17 +355,7 @@ function SceneChips({
             );
           }
           return (
-            <button
-              key={scene.kind}
-              type="button"
-              data-replay-scene={scene.kind}
-              onClick={() => setPlaying(scene)}
-              className="flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-meta text-white hover:bg-white/10"
-            >
-              <span aria-hidden>{result ? "↻" : "▶"}</span>
-              <span>{ui.replaySim}</span>
-              {result ? <span className="tabular-nums text-slate-300">✓ {result.ok}/{result.of}</span> : null}
-            </button>
+            <GoRow key={scene.kind} label={ui.replaySim} mark={result ? <LineIcon name="check" className="size-5 text-good" /> : undefined} data-replay-scene={scene.kind} onClick={() => setPlaying(scene)} />
           );
         })}
       </div>
@@ -594,24 +584,15 @@ function ReplayPlayer({
                 data-replay-say
                 onClick={() => void speak()}
                 disabled={listening}
-                className="flex-1 rounded-xl bg-white/15 px-4 py-2.5 text-note font-semibold text-white disabled:opacity-60"
+                className={CALL_BUTTON}
               >
-                🎙 {listening ? ui.roleplayPracticeListening : ui.quizKindSay}
+                {listening ? ui.roleplayPracticeListening : ui.quizKindSay}
               </button>
-              <button
-                type="button"
-                data-replay-type
-                onClick={() => setTyping(true)}
-                aria-label={ui.replayType}
-                title={ui.replayType}
-                className="rounded-xl border border-white/20 px-3 text-note text-slate-200"
-              >
-                ⌨
-              </button>
+              <IconButton data-replay-type name="edit" label={ui.replayType} onClick={() => setTyping(true)} />
             </div>
           )
         ) : answer ? (
-          <button type="button" data-replay-next onClick={next} className="w-full rounded-xl bg-white/15 px-4 py-2.5 text-note font-semibold text-white">
+          <button type="button" data-replay-next onClick={next} className={ACT_BUTTON}>
             {ui.scriptNext}
           </button>
         ) : null}

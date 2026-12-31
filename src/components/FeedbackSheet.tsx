@@ -1,6 +1,6 @@
 "use client";
 
-import { IconButton } from "@/components/Controls";
+import { IconButton, INLINE_BUTTON } from "@/components/Controls";
 import { useRef, useState } from "react";
 import { apiUrl } from "@/lib/apiBase";
 import { appVersion } from "@/lib/appVersion";
@@ -219,18 +219,12 @@ export function FeedbackSheet({
                     </label>
                   ) : null}
                   {photo ? (
-                    <button
-                      type="button"
-                      onClick={() => setPhoto("")}
-                      className="w-fit rounded-full border border-white/15 px-3 py-1 text-[11px] text-slate-300 hover:bg-white/10"
-                    >
-                      {ui.feedbackRemovePhoto}
-                    </button>
+                    <IconButton name="trash" label={ui.feedbackRemovePhoto} onClick={() => setPhoto("")} className="-ms-2.5" />
                   ) : (
                     <button
                       type="button"
                       onClick={() => fileRef.current?.click()}
-                      className="w-fit rounded-full border border-white/15 px-3 py-1 text-[11px] text-slate-300 hover:bg-white/10"
+                      className={`w-fit ${INLINE_BUTTON}`}
                     >
                       {ui.feedbackAddPhoto}
                     </button>
