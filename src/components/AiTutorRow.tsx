@@ -43,7 +43,7 @@ export function AiTutorRows({
   const sessions = onChat ? savedSessions() : [];
   const code = getLearningLanguage(targetLanguage).code;
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       {tutorChatRows(chosen, followed, (["f", "m"] as const).filter((gender) => lastLineFor(sessions, code, gender, chosen))).map((gender) => (
         <AiTutorRow
           key={gender}
@@ -96,11 +96,11 @@ export function AiTutorRow({
   const open = Boolean(homework && !homework.done);
   const [profile, setProfile] = useState(false);
   return (
-    <div data-tutor-row={main ? "main" : "other"} className="rounded-xl border border-line bg-surface p-2">
+    <div data-tutor-row={main ? "main" : "other"} className={`rounded-2xl bg-surface-raised ${main ? "flex min-h-80 flex-col justify-between p-4" : "p-2"}`}>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={onChat ?? (() => setProfile(true))} className="flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-2 py-1 text-start hover:bg-white/5">
           <span className="min-w-0">
-            <span className="flex items-center gap-1.5 text-body font-semibold text-ink">
+            <span className={`flex items-center gap-2 text-ink ${main ? "text-focus font-bold" : "text-body font-semibold"}`}>
               <bdi className="truncate">{partner.givenName}</bdi>
               {partner.flagCountry ? (
                 // eslint-disable-next-line @next/next/no-img-element

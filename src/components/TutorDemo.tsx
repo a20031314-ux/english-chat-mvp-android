@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { INLINE_BUTTON } from "@/components/Controls";
+import { MenuCard } from "@/components/Controls";
 import type { UICopy } from "@/lib/copy";
 
 /** AI 튜터 체험하기 — 미리 녹음한 영어 예시와 교정(교정은 4초부터). 아직 통화한 적이 없을 때 회화 탭에. */
@@ -23,15 +23,9 @@ export function TutorDemo({ ui }: { ui: UICopy }) {
   }
 
   return (
-    <section className="px-1 pt-4">
-      <p className="text-note text-slate-400">{ui.tutorDemoSample}</p>
-      <button
-        type="button"
-        onClick={play}
-        className={INLINE_BUTTON}
-      >
-        {ui.tutorDemoPlay}
-      </button>
+    <section>
+      <MenuCard icon="sound" tone="sky" size="small" label={ui.tutorDemoPlay} onClick={play} />
+      {showSample ? <p className="mt-3 text-note text-slate-400">{ui.tutorDemoSample}</p> : null}
       <audio
         ref={audio}
         src="/audio/tutor-demo-en.mp3"

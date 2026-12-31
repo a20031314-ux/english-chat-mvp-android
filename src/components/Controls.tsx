@@ -27,6 +27,10 @@ const PATHS = {
   check: "m5.500 12.500 4.200 4.200L18.500 7.500",
   lock: "M7.500 10.500h9a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-5.500a2 2 0 0 1 2-2ZM8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500",
   phone: "M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 6.200 2 2 0 0 1 6.500 4Z",
+  types: "M5 5h5.500v5.500H5ZM13.500 5H19v5.500h-5.500ZM5 13.500h5.500V19H5ZM13.500 13.500H19V19h-5.500Z",
+  script: "M7 3.500h7l4 4V20.500H7a1.500 1.500 0 0 1-1.500-1.500V5A1.500 1.500 0 0 1 7 3.500ZM14 3.500v4h4M9 12h6M9 15.500h4",
+  mock: "M12 6.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM12 10v3.500l2.300 1.500M9.500 3.500h5M12 3.500v3",
+  record: "M4.500 12a7.500 7.500 0 1 0 2.300-5.400L4.500 9M4.500 4.500V9H9M12 8v4.300l2.800 1.700",
 } as const;
 export type LineIconName = keyof typeof PATHS;
 
@@ -47,6 +51,35 @@ export function GoRow({ label, locked = false, lang, onClick, ...data }: { label
       <LineIcon name={locked ? "lock" : "go"} className={`size-5 ${locked ? "text-warn" : "text-slate-400"}`} />
     </button>
   );
+}
+
+const CARD_TONE = {
+  sky: "bg-menu-sky/15 text-menu-sky",
+  violet: "bg-menu-violet/15 text-menu-violet",
+  orange: "bg-menu-orange/15 text-menu-orange",
+  gray: "bg-white/10 text-slate-300",
+} as const;
+
+/**
+ * 탭 첫 화면의 메뉴 — 가로로 긴 카드에 아이콘과 이름만(사용자 2026-12-31). 유료면 끝에 자물쇠.
+ * 자주 쓰는 것은 big(MenuCards 안에서 남는 높이를 나눠 채움), 덜 쓰는 것은 small. 첫 화면이 아닌 곳의 목록은 GoRow.
+ */
+export function MenuCard({ icon, tone, label, size = "big", locked = false, onClick, ...data }: { icon: LineIconName; tone: keyof typeof CARD_TONE; label: string; size?: "big" | "small"; locked?: boolean; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
+  const big = size === "big";
+  return (
+    <button type="button" {...data} onClick={onClick} className={`flex w-full items-center gap-4 rounded-2xl bg-surface-raised px-4 text-start text-ink hover:bg-white/10 ${big ? "min-h-18 max-h-36 flex-1 py-2" : "min-h-16 py-2.5"}`}>
+      <span className={`grid shrink-0 place-items-center rounded-xl ${CARD_TONE[tone]} ${big ? "size-14" : "size-11"}`}>
+        <LineIcon name={icon} className={big ? "size-8" : "size-6"} />
+      </span>
+      <span dir="auto" className={`min-w-0 flex-1 ${big ? "text-heading font-bold" : "text-chat font-semibold"}`}>{label}</span>
+      {locked ? <LineIcon name="lock" className="size-5 text-warn" /> : null}
+    </button>
+  );
+}
+
+/** 메뉴 카드 묶음 — 부모(세로 flex)의 남는 높이를 채운다. 맨 위의 내용 카드(지금 풀 문제)도 같이 넣으면 함께 늘어난다. */
+export function MenuCards({ children }: { children: ReactNode }) {
+  return <div className="flex flex-1 flex-col gap-3">{children}</div>;
 }
 
 /** 보기 전환 — 한 화면에 한 줄. 고른 쪽만 라임 밑줄. */

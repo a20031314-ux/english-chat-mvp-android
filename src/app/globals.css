@@ -56,6 +56,11 @@
   --color-status-pending: rgba(255, 255, 255, 0.25);
 
   /* 배우는 요소 넷 — 쌓는 자리도 이 순서(아래부터). 의미색(맞음·틀림)과 겹치지 않는 색 (DESIGN.md "요소 색") */
+  /* 첫 화면 메뉴 카드의 아이콘 색(Controls MenuCard) — 메뉴를 구별할 때만. */
+  --color-menu-sky: #7cc4ff;
+  --color-menu-violet: #b9a5ff;
+  --color-menu-orange: #ffb574;
+
   --color-part-word: oklch(85.5% 0.138 181.071); /* teal-300 */
   --color-part-grammar: oklch(81.1% 0.111 293.571); /* violet-300 */
   --color-part-expression: oklch(83.7% 0.128 66.29); /* orange-300 */

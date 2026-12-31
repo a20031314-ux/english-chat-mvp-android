@@ -89,7 +89,7 @@
 - **사람 기능이 꺼지면**(지금 전체 — 커뮤니티 숨김, 열어도 iOS 1차는 꺼짐, `src/lib/platform.ts` `socialFeaturesEnabled`): 회화 탭은 AI 튜터와 지난 통화만, 사람·Room 탭·메시지·단체방 없음.
   플랫폼마다 다른 것은 `platform.ts`에만 둔다(광고 `adsAvailable`, Google 로그인, 영상 받기 등).
 - **영어에서 옛 학습 기능을 가리는 곳은 `src/lib/exams.ts` `wordQuizOpen(언어)` 하나**: 퀴즈·첫 측정·기록·같이 배우기·수업의 문제 풀이·사전의 ✗/n번 씀/단계·통화의 배운 말 화제와 요약 숫자·퀴즈 예문 나누기. 새 화면에 퀴즈나 학습 수를 붙일 때 이것을 묻는다.
-- **버튼은 `components/Controls.tsx` 한 벌**(할 일 `ACT_BUTTON` · 마이크·전화 `CALL_BUTTON` · 그 자리의 동작 `INLINE_BUTTON`·`ICON_BUTTON` · 들어가는 줄 `GoRow` · 보기 전환 `ViewTabs` · 맨 아래 자리 `BottomBar` · 아이콘 `LineIcon`), 규칙은 `hub/app/DESIGN.md`.
+- **버튼은 `components/Controls.tsx` 한 벌**(할 일 `ACT_BUTTON` · 마이크·전화 `CALL_BUTTON` · 그 자리의 동작 `INLINE_BUTTON`·`ICON_BUTTON` · 첫 화면 메뉴 `MenuCard` · 들어가는 줄 `GoRow` · 보기 전환 `ViewTabs` · 맨 아래 자리 `BottomBar` · 아이콘 `LineIcon`), 규칙은 `hub/app/DESIGN.md`.
 - **대화 화면 하나의 문법:** AI 대화·AI 통화·1:1·단체방·Room 줄은 **누르면** 할 일 한 줄(`conversation/LineTools` — 듣기·번역·분석·📕 + 화면마다 `extra`). 내 줄 교정은 어디서나 `CorrectionChip`/`CorrectionCard`. 줄에 버튼을 늘 달지 않는다.
   통화 화면 파일: `RoleplayScreen`은 차례 흐름만 — 튜터 줄 소리 `lib/roleplay/linePlayer.ts`, 대본 표시 `lib/roleplay/transcriptMarks.ts`, 남은 시간·통화 정리 저장 `roleplay/callHooks.ts`, 머리·바닥 `roleplay/CallParts.tsx`. 한 줄 말해 보기(`sayLine`·`Attempt`)는 `lib/speech/sayLine.ts`·`components/speech/Attempt.tsx`(영역 speech).
 - **안에서 쓰는 이름과 화면 이름이 다르다:** 홈 = `map`, 회화 = `talk`(AI 채팅 `chat`·옛 `messages`도 이 탭 안), 통화 = `roleplay`, Room = `rooms`, 기록 = `log`, 퀴즈 코드 = `Quizbank`, 배운 것 = `Logbank`, 단어 사전 = `LanguageBank`.
