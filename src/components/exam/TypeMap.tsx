@@ -6,7 +6,7 @@ import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { examText, type ExamGroup, type ExamScreen } from "@/lib/exam/kit";
 
 /** 유형 구조도 — 시험의 묶음 순서대로 유형 칸, 누르면 그 유형만 푼다. 실력 표시는 두지 않는다. */
-export function TypeMap({ ui, locale, groups, onPick, onMany, onClose }: ExamScreen & { groups: readonly ExamGroup[]; onPick: (typeId: string) => void; /** 여럿 고르기(kit.Pick)가 있는 시험만. */ onMany?: () => void }) {
+export function TypeMap({ ui, locale, groups, onPick, onMany, locked = false, onClose }: ExamScreen & { groups: readonly ExamGroup[]; onPick: (typeId: string) => void; /** 여럿 고르기(kit.Pick)가 있는 시험만. */ onMany?: () => void; /** 여럿 고르기가 유료. */ locked?: boolean }) {
   return (
     <ExamLayer title={ui.examTypes} close={ui.billingClose} onClose={onClose}>
       <ol className="flex flex-col">
@@ -39,7 +39,7 @@ export function TypeMap({ ui, locale, groups, onPick, onMany, onClose }: ExamScr
       {onMany ? (
         <button type="button" data-exam-many onClick={onMany} className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-line bg-surface px-5 text-start text-ink hover:bg-white/5">
           <span className="min-w-0 flex-1 text-chat font-semibold">{ui.examPickMany}</span>
-          <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>
+          {locked ? <span aria-hidden className="shrink-0 text-body">🔒</span> : <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>}
         </button>
       ) : null}
       {/* 유형 구조도 맨 아래 네이티브 하나. */}

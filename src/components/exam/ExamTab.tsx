@@ -5,6 +5,7 @@ import { ItemPast, ItemPractice, itemNext } from "@/components/exam/ItemPractice
 import { opicKit } from "@/components/exam/opic/OpicExam";
 import { TypeMap } from "@/components/exam/TypeMap";
 import { TabTitle } from "@/components/TabIcons";
+import { usePremium } from "@/contexts/PremiumContext";
 import type { Locale, UICopy } from "@/lib/copy";
 import { ITEM_GROUPS, type ItemExam } from "@/lib/exam/items";
 import { readyGroups, typeName, type ExamKit, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
@@ -14,7 +15,7 @@ import { upcomingShown } from "@/lib/platform";
 const noSubscribe = () => () => {};
 
 /**
- * 시험 탭 — 위에서 시험을 고르고, 한 화면에 지금 풀 문제 · 유형 골라 풀기 · 실전 모의고사 · 지난 결과.
+ * 시험 탭 — 위에서 시험을 고르고, 한 화면에 지금 풀 문제 · 유형 골라 풀기 · 스크립트 공부(오픽) · 실전 모의고사 · 지난 결과.
  * 시험마다 다른 것은 lib/exam/kit.ts ExamKit 하나로 받는다. 이 첫 화면과 모의고사에는 광고가 없다.
  */
 
@@ -37,7 +38,7 @@ const KITS: Partial<Record<ExamId, ExamKit>> = {
 };
 const isOpen = (id: ExamId) => Boolean(KITS[id] && EXAMS.find((exam) => exam.id === id)?.ready);
 
-type Screen = { at: "practice"; itemId?: string; typeId?: string } | { at: "types" } | { at: "many" } | { at: "mock" } | { at: "past" };
+type Screen = { at: "practice"; itemId?: string; typeId?: string } | { at: "types" } | { at: "many" } | { at: "study" } | { at: "mock" } | { at: "past" };
 
 export function ExamTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
   const [exam, setExam] = useState<ExamId>(() => {
@@ -103,7 +104,9 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
   }, [kit, home]);
 
   const props: ExamScreen = { ui, locale, onClose: () => setScreen(null) };
-  const { Practice, Pick, Mock, Past } = kit;
+  const { Practice, Pick, Mock, Study, Past } = kit;
+  const { isPremium } = usePremium();
+  const locked = Boolean(kit.locks) && !isPremium;
   const back = screen?.at === "practice" && screen.typeId ? () => setScreen({ at: "types" }) : props.onClose;
   return (
     <>
@@ -123,19 +126,21 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
       ) : null}
       <div className="flex flex-col gap-2">
         <Row mark="types" label={ui.examTypes} onClick={() => setScreen({ at: "types" })} />
-        {Mock || upcoming ? <Row mark="mock" label={ui.examMock} soon={Mock ? undefined : ui.examSoon} onClick={() => setScreen({ at: "mock" })} /> : null}
+        {Study ? <Row mark="study" label={ui.examStudy} onClick={() => setScreen({ at: "study" })} /> : null}
+        {Mock || upcoming ? <Row mark="mock" label={ui.examMock} soon={Mock ? undefined : ui.examSoon} locked={locked} onClick={() => setScreen({ at: "mock" })} /> : null}
         <Row mark="past" label={ui.examPast} onClick={() => setScreen({ at: "past" })} />
       </div>
-      {screen?.at === "types" ? <TypeMap {...props} groups={upcoming ? kit.groups : readyGroups(kit.groups)} onPick={(typeId) => setScreen({ at: "practice", typeId })} onMany={Pick ? () => setScreen({ at: "many" }) : undefined} /> : null}
+      {screen?.at === "types" ? <TypeMap {...props} groups={upcoming ? kit.groups : readyGroups(kit.groups)} onPick={(typeId) => setScreen({ at: "practice", typeId })} onMany={Pick ? () => setScreen({ at: "many" }) : undefined} locked={locked} /> : null}
       {screen?.at === "many" && Pick ? <Pick {...props} onClose={() => setScreen({ at: "types" })} /> : null}
       {screen?.at === "practice" ? <Practice {...props} itemId={screen.itemId} typeId={screen.typeId} onClose={back} /> : null}
+      {screen?.at === "study" && Study ? <Study {...props} onPractice={(typeId) => setScreen({ at: "practice", typeId })} /> : null}
       {screen?.at === "mock" && Mock ? <Mock {...props} /> : null}
       {screen?.at === "past" ? <Past {...props} /> : null}
     </>
   );
 }
 
-function Row({ mark, label, soon, onClick }: { mark: string; label: string; soon?: string; onClick: () => void }) {
+function Row({ mark, label, soon, locked = false, onClick }: { mark: string; label: string; soon?: string; /** 유료 — ›자리에 자물쇠. */ locked?: boolean; onClick: () => void }) {
   return (
     <button
       type="button"
@@ -145,7 +150,7 @@ function Row({ mark, label, soon, onClick }: { mark: string; label: string; soon
       className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border border-line px-5 text-start ${soon ? "border-dashed text-slate-400" : "bg-surface text-ink hover:bg-white/5"}`}
     >
       <span className="min-w-0 flex-1 truncate text-chat font-semibold">{label}</span>
-      {soon ? <span className="shrink-0 text-caption">{soon}</span> : <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>}
+      {soon ? <span className="shrink-0 text-caption">{soon}</span> : locked ? <span aria-hidden className="shrink-0 text-body">🔒</span> : <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>}
     </button>
   );
 }

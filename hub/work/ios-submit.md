@@ -24,8 +24,8 @@
 
 1. 첫 실행: 검은 화면 없이 뜨나, AI 동의 창, 바로 영어 튜터 고르기(언어를 묻지 않음), 노치와 홈 표시줄 여백.
 2. 통화: 마이크 허용 **직후 바로** 듣고 말하나. 앱을 껐다 켠 뒤도 한 번. 틀리게 말하면 코치 카드가 뜨나.
-3. 오픽 문제 카드(기기 점검 없이 바로 문항): 재생을 눌러 질문 음성 → **질문이 끝난 뒤 뜨는 마이크 허용 창** → 허용하면 녹음이 시작되나 → 분석 결과 → 내 녹음 듣기 → 다시 말하기. 마이크를 처음 묻는 상태(새로 설치)에서 한 번. 아이폰에서 아직 한 번도 안 해 봄.
-4. 오픽 모의고사 40분: 화면이 안 꺼지는지, 다른 앱에 갔다 와도 이어지는지.
+3. 오픽 문제 카드(기기 점검 없이 바로 문항): 재생을 눌러 질문 음성 → **질문이 끝난 뒤 뜨는 마이크 허용 창** → 허용하면 녹음이 시작되나 → 무료는 내 녹음 듣기와 스크립트 공부·요금제 버튼만(광고 버튼 없음), 구독하면 분석 결과 → 다시 말하기. 마이크를 처음 묻는 상태(새로 설치)에서 한 번. 아이폰에서 아직 한 번도 안 해 봄.
+4. 오픽 모의고사 40분(샌드박스 구독 뒤): 화면이 안 꺼지는지, 다른 앱에 갔다 와도 이어지는지.
 5. 토익·토플 문제 다섯 개 한 판, 영상 재생과 소리.
 6. 상단 💬 게시판: 제보하기(사진 고르기·찍기), 게시판에 올리기, 신고, 차단, 내 글 삭제.
 7. 결제(샌드박스): 상품 이름·가격, 구독, 포인트, 복원.
@@ -52,7 +52,7 @@ AI 통화로 배우는 영어 회화
 
 프로모션 텍스트(170자):
 ```
-AI 튜터와 통화하고, 틀린 문장은 바로 고쳐 보세요. 오픽 말하기는 질문을 듣고 답하면 답변마다 분석을 받아 볼 수 있어요.
+AI 튜터와 통화하고, 틀린 문장은 바로 고쳐 보세요. 오픽 말하기는 스크립트로 준비하고, 질문을 듣고 답해 볼 수 있어요.
 ```
 
 키워드(100자, 쉼표로):
@@ -68,7 +68,7 @@ AI 튜터와 통화하고, 틀린 문장은 바로 고쳐 보세요. 오픽 말�
 주제를 고르지 않아도 튜터가 먼저 말을 겁니다. 틀린 문장은 통화가 끊기지 않게 화면에 조용히 고쳐 보여 주고, 따라 말하면 확인해 줍니다. 끝나면 고친 문장과 "이렇게도 말할 수 있었어요"를 다시 연습합니다.
 
 ■ 영어 시험 연습
-오픽은 한 문제씩 말하고 바로 고칠 문장을 봅니다. 원하는 유형만 고르거나 40분 모의고사로 예상 등급 범위를 볼 수도 있습니다. 토익은 단문 빈칸(Part 5), 토플은 문장 만들기를 풀고 까닭을 확인합니다. 문제는 모두 직접 만든 것입니다.
+오픽은 문장 틀과 모범답안으로 내 스크립트를 만들고, 질문을 듣고 한 문제씩 말해 봅니다. 구독하면 답변마다 고칠 문장을 분석해 주고, 40분 모의고사로 예상 등급 범위를 볼 수 있습니다. 토익은 단문 빈칸(Part 5), 토플은 문장 만들기를 풀고 까닭을 확인합니다. 문제는 모두 직접 만든 것입니다.
 
 ■ 영상으로 배우기
 매달 고른 영상을 영어 자막으로 보고, 문장마다 다시 듣고 분석합니다.
@@ -89,7 +89,7 @@ AI 튜터와 통화하고, 틀린 문장은 바로 고쳐 보세요. 오픽 말�
 
 프로모션 텍스트:
 ```
-Call an AI tutor and fix your sentences as you go. Practice OPIc-style speaking: hear the question, record your answer, and get feedback on each one.
+Call an AI tutor and fix your sentences as you go. Prepare OPIc-style answers with sentence patterns, then hear the question and record your own.
 ```
 
 키워드:
@@ -105,7 +105,7 @@ CALL AN AI TUTOR
 The tutor starts the conversation. When a sentence is wrong, the corrected version appears quietly on screen without stopping the call. Say it again and the app checks it.
 
 ENGLISH TEST PRACTICE
-OPIc: answer one question at a time and see the sentences to fix, choose only the question types you want, or take a 40-minute mock test for an estimated level range. TOEIC: incomplete sentences (Part 5). TOEFL: build a sentence. All questions are our own.
+OPIc: build your own script from sentence patterns and sample answers, then answer one question at a time. A subscription adds analysis of each answer and a 40-minute mock test with an estimated level range. TOEIC: incomplete sentences (Part 5). TOEFL: build a sentence. All questions are our own.
 
 LEARN WITH VIDEOS
 A monthly selection with English subtitles. Replay and analyze any sentence.
@@ -125,12 +125,12 @@ Privacy Policy: https://www.languagebank.net/privacy
 ### 심사 메모 (App Review Information → Notes)
 
 ```
-No login is required. Every learning feature works right after launch, once the AI data consent screen is accepted. Creating an account is optional.
+No login is required. The app opens right after the AI data consent screen is accepted. Creating an account is optional.
 
 How to review
 1. Launch: accept the consent screen (it names the AI providers that receive text and voice: OpenAI, Anthropic, ElevenLabs, Mistral AI), then pick one of two English tutors.
 2. AI call: second tab (speech bubble) > Call. Allow the microphone and speak. Corrections appear on screen during the call.
-3. Tests: first tab. For OPIc, tap the question card, press play, then answer; microphone access is requested after the first question plays. The answer is recorded and analyzed. TOEIC and TOEFL are multiple-choice and word-order questions.
+3. Tests: first tab. For OPIc, tap the question card, press play, then answer; microphone access is requested after the first question plays. The answer is recorded on the device. Analysis of answers and the 40-minute mock test (lock icon) require a subscription; without one, the app offers script practice and the plan screen. TOEIC and TOEFL are multiple-choice and word-order questions.
 4. Videos: third tab. Videos play in YouTube's official embedded player. Nothing is downloaded.
 5. Subscriptions: "Plan" at the top right. Terms of Use, Privacy Policy and Restore Purchases are on the same screen.
 6. Account deletion: profile icon in the top bar > Edit > Delete account.
@@ -163,7 +163,7 @@ Recordings are discarded by our server after transcription. The app does not tra
 
 ### 상품
 
-요금 구성이 정해지면 채운다. 지금 만들어져 있는 것: 구독 `lite_monthly` 4,900원 · `plus_monthly` 6,500원 · `premium_monthly` 12,900원, 소모품 `points_30` · `points_60` · `points_200` · `points_500`. App Store Connect의 실제 가격은 사람이 확인.
+요금 구성이 정해지면 채운다. 오픽 모의고사와 답변 분석이 구독에 들어 있어(한 달 답변 60 · 120 · 300개) 구독 상품 없이는 iOS에서 열 수 없다. 지금 만들어져 있는 것: 구독 `lite_monthly` 4,900원 · `plus_monthly` 6,500원 · `premium_monthly` 12,900원, 소모품 `points_30` · `points_60` · `points_200` · `points_500`. App Store Connect의 실제 가격은 사람이 확인.
 - 모의고사권(1회 구매)을 넣으면 새 소모품 id, 서버 지급, 결제 화면이 필요하다.
 - 첫 상품은 앱 버전과 **같이** 제출해야 한다. 빠지면 결제 화면이 비어 거절된다(지침 2.1(b)).
 - 쓰지 않을 상품은 제출에서 뺀다.

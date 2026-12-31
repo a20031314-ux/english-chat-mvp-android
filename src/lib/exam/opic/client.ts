@@ -2,12 +2,15 @@ import { apiUrl } from "@/lib/apiBase";
 import { entitlementHeaders } from "@/lib/billing/billingService";
 import { toBase64 } from "@/lib/roleplay/listen";
 import { isAnswered, type AgainNotes, type AnswerNotes, type Heard, type Report } from "./analysis";
+import type { OpicAccess } from "./access";
 import type { Question } from "./question";
 import type { Recording } from "./recorder";
 import { isWeights, relevelled, type Weights } from "./mock";
 import type { Attempt } from "./store";
 import bundled from "./weights.json";
 
+/** 받을 몫이 없을 때 — 무료이거나 이번 달 몫을 다 썼다. */
+export class OpicPaid extends Error {}
 /** 하루 상한에 걸렸을 때 — 다시 시도해도 같으므로 다른 실패와 나눈다. */
 export class OpicLimit extends Error {}
 
@@ -17,9 +20,20 @@ async function post<T>(path: string, body: unknown, isPremium: boolean): Promise
     headers: { "Content-Type": "application/json", ...entitlementHeaders(isPremium) },
     body: JSON.stringify(body),
   });
+  if (response.status === 402) throw new OpicPaid();
   if (response.status === 429) throw new OpicLimit();
   if (!response.ok) throw new Error(`opic ${path} ${response.status}`);
   return (await response.json()) as T;
+}
+
+/** 지금 분석받을 수 있는 몫. 못 물어보면 null — 그때는 서버가 분석할 때 정한다. */
+export async function loadAccess(isPremium: boolean): Promise<OpicAccess | null> {
+  try {
+    const response = await fetch(apiUrl("/api/exam/opic/access"), { headers: entitlementHeaders(isPremium), signal: AbortSignal.timeout(6000) });
+    return response.ok ? ((await response.json()) as OpicAccess) : null;
+  } catch {
+    return null;
+  }
 }
 
 let loaded: Weights | null = null;
@@ -58,6 +72,7 @@ const item = (question: Question, heard: Heard | null) => ({
   seconds: heard?.seconds ?? 0,
   pauses: heard?.pauses ?? null,
   unsure: heard?.unsure ?? [],
+  ...(heard?.ticket ? { ticket: heard.ticket } : {}),
 });
 
 /**
@@ -77,7 +92,7 @@ export async function analyzeAttempt(
     keep((from) => ({ ...from, answers: from.answers.map((answer, at) => (at === index ? { ...answer, ...change } : answer)) }));
   const all = async (work: Promise<void>[]) => {
     const failed = (await Promise.allSettled(work)).filter((result): result is PromiseRejectedResult => result.status === "rejected");
-    if (failed.length) throw failed.find((result) => result.reason instanceof OpicLimit)?.reason ?? failed[0]!.reason;
+    if (failed.length) throw failed.find((result) => result.reason instanceof OpicPaid || result.reason instanceof OpicLimit)?.reason ?? failed[0]!.reason;
   };
 
   await all(current.answers.map(async (answer, index) => {

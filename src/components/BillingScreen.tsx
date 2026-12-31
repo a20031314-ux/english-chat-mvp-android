@@ -28,7 +28,7 @@ import {
 } from "@/lib/billing/billingService";
 import { formatPoints } from "@/lib/billing/points";
 import { FREE_CATALOG_TRIAL_COUNT, FREE_DAILY_CHAT_LIMIT } from "@/lib/billing/config";
-import { PAID_TIERS, termsFor, type PlanTier } from "@/lib/billing/plans";
+import { OPIC_MOCK_ANSWERS, PAID_TIERS, termsFor, type PlanTier } from "@/lib/billing/plans";
 import { monthlyImportPoints } from "@/lib/billing/videoPrep";
 import { PointsIcon } from "@/components/PointsIcon";
 import { PointStore } from "@/components/PointStore";
@@ -63,6 +63,8 @@ type PlanSummary = {
   libraryOpen: boolean;
   extraPacks: number;
   monthlyGrantPoints: number;
+  /** 오픽 답 분석 한 달 몫. 옛 서버는 안 보냄. */
+  monthlyOpicAnswers?: number;
 };
 
 /** What a plan gives, one short line each, from the server's terms. */
@@ -75,6 +77,9 @@ function planLines(terms: PlanSummary, ui: UICopy, chatOpen: boolean): string[] 
         ? ui.planLineCallEvery.replace("{minutes}", String(terms.dailyCallMinutes)).replace("{days}", String(days))
         : ui.planLineCall.replace("{minutes}", String(terms.dailyCallMinutes)),
     );
+  }
+  if (terms.monthlyOpicAnswers) {
+    lines.push(ui.planLineOpic.replace("{n}", String(Math.floor(terms.monthlyOpicAnswers / OPIC_MOCK_ANSWERS))).replace("{m}", String(terms.monthlyOpicAnswers)));
   }
   if (terms.monthlyGrantPoints > 0) {
     lines.push(ui.planLinePoints.replace("{points}", String(terms.monthlyGrantPoints)));

@@ -773,10 +773,10 @@ export function ChatWindow({
     const before = entitlement.dailyLimit;
     const result = await showRewardedForChats();
     if (result !== "shown") {
-      setAdState("failed");
+      setAdState(result === "closed" ? "idle" : "failed");
       return;
     }
-    // 보상은 AdMob → 서버로 몇 초 뒤 도착한다. 중간에 닫았으면 늘지 않고 조용히 돌아온다.
+    // 보상은 AdMob → 서버로 몇 초 뒤 도착한다.
     const limit = await waitForChatBonus(before);
     await refreshEntitlement();
     if (limit === null) {

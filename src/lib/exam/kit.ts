@@ -3,7 +3,7 @@ import type { Locale, UICopy } from "../copy.ts";
 
 /**
  * 시험 하나가 시험 탭(components/exam/ExamTab.tsx)에 내주는 것. 시험을 열 때 ExamTab의 KITS에 한 줄.
- * 시험 화면 순서는 어느 시험이나 같다: 지금 풀 문제 · 유형 골라 풀기 · 실전 모의고사 · 지난 결과.
+ * 시험 화면 순서는 어느 시험이나 같다: 지금 풀 문제 · 유형 골라 풀기 · 스크립트 공부(있는 시험만) · 실전 모의고사 · 지난 결과.
  */
 
 /** 시험 자료의 이름(유형·묶음) — 앱 언어가 한국어면 ko, 아니면 en. 시험 용어라 문구 표가 아니라 자료에 둔다. */
@@ -27,6 +27,10 @@ export type ExamKit = {
   Pick?: (props: ExamScreen) => ReactNode;
   /** 실전 모의고사. 없으면 준비 중. */
   Mock?: (props: ExamScreen) => ReactNode;
+  /** 모의고사와 여럿 고르기가 유료인가 — 무료에게는 자물쇠를 보이고, 누르면 요금제 화면. */
+  locks?: true;
+  /** 스크립트 공부. onPractice = 그 유형 풀기로. */
+  Study?: (props: ExamScreen & { onPractice: (typeId: string) => void }) => ReactNode;
   /** 지난 결과. */
   Past: (props: ExamScreen) => ReactNode;
 };
