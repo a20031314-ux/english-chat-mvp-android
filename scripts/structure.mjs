@@ -227,7 +227,7 @@ lines.push("## 자동: 하단 탭 (`src/lib/features.ts` bottomTabs)", "");
 const tabs = bottomTabRow(source.get(path.join(SRC, "components", "AppHome.tsx")) || "");
 const fmtTabs = (list) => list.map((t) => `${t.label}\`${t.id}\``).join(" · ");
 const social = new Set(["people", "rooms"]);
-lines.push(`- 지금(커뮤니티 숨김 \`lib/community.ts\`): 시험이 없는 언어 ${fmtTabs(tabs.filter((t) => !social.has(t.id) && t.id !== "exam" && t.id !== "scenes"))} — 영어(\`lib/exams.ts\` hasExams) ${fmtTabs([{ id: "exam" }, { id: "talk" }, { id: "scenes" }, { id: "video" }].map((t) => tabs.find((x) => x.id === t.id) ?? t))}`);
+lines.push(`- 지금(커뮤니티 숨김 \`lib/community.ts\`): 시험이 없는 언어 ${fmtTabs(tabs.filter((t) => !social.has(t.id) && t.id !== "exam" && t.id !== "scenes" && t.id !== "my"))} — 영어(\`lib/exams.ts\` hasExams) ${fmtTabs([{ id: "exam" }, { id: "talk" }, { id: "scenes" }, { id: "video" }, { id: "my" }].map((t) => tabs.find((x) => x.id === t.id) ?? t))}`);
 lines.push(`- 커뮤니티를 열면 더해짐: ${fmtTabs(tabs.filter((t) => social.has(t.id)))}`);
 lines.push("");
 

@@ -4,10 +4,12 @@ import { clearSolved, lastSolved, mergeSolved, readSolved, type ItemExam } from 
 import { onExamRecords, readMarks, tellExamRecords, writeMarks } from "./marks.ts";
 import { clearScripts, loadScripts, mergeScripts } from "./opic/scripts.ts";
 import { clearAttempts, forAccount, loadAttempts, mergeAttempts } from "./opic/store.ts";
+import { againRows, clearScenes, mergeAgain, mergePlace, placeRows } from "../scenes/scenes.ts";
+import { clearVocabulary, mergeVocabulary, vocabularyRows } from "../vocabulary.ts";
 import { RECORD_LIMITS, type RecordIndex, type RecordRow, type RecordsAnswer, type RecordsRequest } from "./records.ts";
 
 /**
- * 로그인했으면 시험 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제, 오픽 결과(말한 답의 글과 분석), 내 스크립트.
+ * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 회화에서 본 장면과 표현 복습, 저장한 단어.
  * 녹음은 보내지 않는다. 로그인하지 않으면 아무것도 보내지 않는다.
  */
 const EXAMS: readonly ItemExam[] = ["toeic", "toefl"];
@@ -24,13 +26,19 @@ async function localRows(): Promise<Map<string, RecordRow>> {
     const value = forAccount(one);
     if (value) add(`a:${one.id}`, markOf(`a:${one.id}`, one.at), value);
   }
+  // 때를 스스로 갖지 않는 것 — 표시가 생기기 전에 남긴 것은 가장 오래된 것으로.
+  for (const [key, value] of [...placeRows(), ...againRows()]) add(key, markOf(key, 1), value);
+  for (const [key, one] of vocabularyRows()) add(key, markOf(key, one.createdAt), one);
   return rows;
 }
 
 async function apply(all: readonly RecordRow[]): Promise<void> {
   // 받는 사이 이 폰에서 다시 고친 줄은 덮지 않는다.
+  const held = await localRows();
   const before = readMarks().rows;
-  const give = all.filter((row) => Math.abs(before[row.key] ?? 0) < Math.abs(row.at));
+  // 표시만 있고 기록이 없는 줄은 그 종류를 모르던 옛 화면이 받은 것 — 다시 받는다.
+  const mineAt = (key: string) => ((before[key] ?? 0) > 0 && !held.has(key) ? 0 : Math.abs(before[key] ?? 0));
+  const give = all.filter((row) => mineAt(row.key) < Math.abs(row.at));
   const alive = give.filter((row) => row.at > 0);
   const gone = give.filter((row) => row.at < 0).map((row) => row.key);
   // 표시를 먼저 — 받은 것이 자리가 모자라 바로 정리되면 그 지움 표시가 남아야 한다.
@@ -43,13 +51,18 @@ async function apply(all: readonly RecordRow[]): Promise<void> {
   for (const exam of EXAMS) mergeSolved(exam, values(`q:${exam}:`));
   mergeScripts(values("s:"), ids("s:"));
   await mergeAttempts(values("a:"), ids("a:"));
+  mergePlace(alive.filter((row) => row.key.startsWith("v:")).map((row) => [row.key, row.value]));
+  mergeAgain(values("x:"), ids("x:"));
+  mergeVocabulary(values("w:"), gone.filter((key) => key.startsWith("w:")));
 }
 
-/** 이 폰의 시험 기록을 모두 지운다(녹음까지) — 로그아웃·계정 삭제·다른 계정으로 로그인. */
+/** 계정과 맞추는 이 폰의 기록을 모두 지운다(녹음까지) — 로그아웃·계정 삭제·다른 계정으로 로그인. */
 export async function clearExamRecords(): Promise<void> {
   for (const exam of EXAMS) clearSolved(exam);
   clearScripts();
   await clearAttempts();
+  clearScenes();
+  clearVocabulary();
   writeMarks({ owner: null, rows: {} });
 }
 

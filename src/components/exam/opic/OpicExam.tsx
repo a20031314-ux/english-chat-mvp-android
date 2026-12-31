@@ -37,8 +37,8 @@ import { OPIC_MOCK_ANSWERS } from "@/lib/billing/plans";
  * 녹음은 이 폰에만, 답·분석은 로그인했으면 계정에도(lib/exam/opic/store.ts). 저절로 뜨는 광고는 없다.
  */
 
-/** 어디로 들어왔나 — 닫으면 past는 목록으로, 나머지는 시험 탭으로. */
-type Entry = { at: "one"; itemId?: string; kind?: DrillKind } | { at: "many" } | { at: "mock" } | { at: "past" };
+/** 어디로 들어왔나 — 닫으면 past는 목록으로(결과 하나로 바로 왔으면 온 곳으로), 나머지는 시험 탭으로. */
+type Entry = { at: "one"; itemId?: string; kind?: DrillKind } | { at: "many" } | { at: "mock" } | { at: "past"; id?: string };
 
 type Screen =
   /** 지난 기록을 읽는 동안. */
@@ -112,6 +112,11 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     if (now?.paid && entry.at === "mock" && now.left < OPIC_MOCK_ANSWERS) return setScreen({ at: "used", left: now.left });
     if (entry.at === "one") return beginOne(list, held?.id === entry.itemId ? held : null);
     if (entry.at === "many") return void openDrill(null, list);
+    const asked = entry.at === "past" && entry.id ? list.find((one) => one.id === entry.id) : undefined;
+    if (asked) {
+      openAttempt(asked);
+      return setScreen(opened(asked));
+    }
     if (entry.at === "mock") weights.current = loadWeights();
     setScreen({ at: entry.at === "mock" ? "survey" : "past" });
   });
@@ -313,7 +318,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     setEndAt(null);
     setAttempt(null);
     setWork(null);
-    if (entry.at === "past") setScreen({ at: "past" });
+    if (entry.at === "past" && !entry.id) setScreen({ at: "past" });
     else onClose();
   };
   const remove = (id: string) => {
@@ -521,7 +526,7 @@ function opened(attempt: Attempt): Screen {
   return isOne(attempt) ? { at: "detail", index: 0 } : { at: "result" };
 }
 
-function attemptName(ui: UICopy, attempt: Attempt): string {
+export function attemptName(ui: UICopy, attempt: Attempt): string {
   if (attempt.mock) return ui.examMock;
   if (isOne(attempt)) return kindName(ui, attempt, 0);
   return [...new Set(attempt.answers.map((answer) => baseKindName(ui, answer.question.kind)))].join(" · ");
@@ -546,8 +551,8 @@ export const opicKit: ExamKit = {
   Study: function StudyScreen({ onPractice, ...props }) {
     return <Study {...props} onPractice={onPractice} />;
   },
-  Past: function Past(props) {
-    return <OpicExam {...props} entry={{ at: "past" }} />;
+  Past: function Past({ openId, ...props }) {
+    return <OpicExam {...props} entry={{ at: "past", id: openId }} />;
   },
 };
 

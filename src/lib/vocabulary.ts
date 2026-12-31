@@ -2,8 +2,9 @@ import {
   coerceLanguageCode,
   DEFAULT_LEARNING_LANGUAGE_CODE,
   type LearningLanguageCode,
-} from "@/lib/learningLanguages";
-import { listWordSpans } from "@/lib/textTokens";
+} from "./learningLanguages.ts";
+import { markRecords } from "./exam/marks.ts";
+import { listWordSpans } from "./textTokens.ts";
 
 export const VOCABULARY_STORAGE_KEY = "vocabularyEntries";
 export type VocabSense = {
@@ -183,12 +184,58 @@ function isLearningLanguageCodeField(value: unknown): boolean {
   return coerceLanguageCode(value) === value;
 }
 
-export function persistVocabulary(entries: VocabularyEntry[]) {
+function persistVocabulary(entries: readonly VocabularyEntry[]) {
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem(VOCABULARY_STORAGE_KEY, JSON.stringify(entries));
   } catch {
     // ignore quota / private mode
+  }
+}
+
+/** 이보다 많으면 오래된 것부터 지운다. */
+const VOCABULARY_MAX = 1000;
+
+/** 계정과 맞추는 줄 이름(exam/records.ts) — 같은 단어는 어느 폰에서 저장해도 한 줄(cyrb53). */
+export function vocabularyKey(entry: Pick<VocabularyEntry, "word" | "languageCode">): string {
+  let a = 0xdeadbeef;
+  let b = 0x41c6ce57;
+  for (const char of entry.word.trim().toLowerCase()) {
+    const code = char.codePointAt(0)!;
+    a = Math.imul(a ^ code, 2654435761);
+    b = Math.imul(b ^ code, 1597334677);
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return `w:${entry.languageCode}.${(4294967296 * (2097151 & b) + (a >>> 0)).toString(36)}`;
+}
+
+/** 새 목록(새것부터)을 남기고, 더하고 지운 단어를 표시한다. */
+export function keepVocabulary(entries: readonly VocabularyEntry[]): void {
+  const before = new Set(loadVocabulary().map(vocabularyKey));
+  const kept = entries.slice(0, VOCABULARY_MAX);
+  persistVocabulary(kept);
+  const keys = new Set(kept.map(vocabularyKey));
+  markRecords([...keys].filter((key) => !before.has(key)), [...before].filter((key) => !keys.has(key)));
+}
+
+export const vocabularyRows = (): [string, VocabularyEntry][] => loadVocabulary().map((one) => [vocabularyKey(one), one]);
+
+/** 계정에서 받은 단어를 합친다. */
+export function mergeVocabulary(values: readonly unknown[], gone: readonly string[]): void {
+  const theirs = values.map(normalizeEntry).filter((one): one is VocabularyEntry => one !== null);
+  if (!theirs.length && !gone.length) return;
+  const out = new Set([...theirs.map(vocabularyKey), ...gone]);
+  const all = [...theirs, ...loadVocabulary().filter((one) => !out.has(vocabularyKey(one)))].sort((a, b) => b.createdAt - a.createdAt);
+  persistVocabulary(all.slice(0, VOCABULARY_MAX));
+  markRecords([], all.slice(VOCABULARY_MAX).map(vocabularyKey));
+}
+
+export function clearVocabulary(): void {
+  try {
+    globalThis.localStorage?.removeItem(VOCABULARY_STORAGE_KEY);
+  } catch {
+    // 막혀 있으면 남긴 것도 없다.
   }
 }
 

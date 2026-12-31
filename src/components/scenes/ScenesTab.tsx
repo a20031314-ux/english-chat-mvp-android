@@ -1,16 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SeenMark } from "@/components/scenes/SceneParts";
 import { AgainPlayer, ScenePlayer } from "@/components/scenes/ScenePlayer";
 import { TabTitle } from "@/components/TabIcons";
 import type { Locale, UICopy } from "@/lib/copy";
+import { onExamRecords } from "@/lib/exam/marks";
 import { EPISODES, episodeOf, GROUPS, isSeen, PURPOSES, readAgain, readPlace, saveScene, stillOf, type Again, type Group, type Purpose } from "@/lib/scenes/scenes";
 
 /**
  * 영상 회화 탭(영어만) — 맨 위 큰 그림 하나가 지금 볼 장면(보던 자리, 없으면 첫 편), 아래로 분야를 고르면(처음엔 보던 편의 분야) 작은 묶음마다 그림 줄.
  * 제목은 그 편의 핵심 표현을 영어 그대로, 다 본 편은 그림에 ✓.
- * 역할에서 막힌 말이 있을 때만 "다시 볼 표현" 줄이 생긴다. 점수·개수·진척 표시는 두지 않는다.
+ * 역할에서 막힌 말이 있을 때만 "표현 복습" 줄이 생긴다. 점수·개수·진척 표시는 두지 않는다.
  */
 export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
   const [place, setPlace] = useState(readPlace);
@@ -48,6 +49,12 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     setPlace(readPlace());
     setAgain(readAgain());
   };
+  // 계정에서 받은 것이 들어오면 다시 읽는다.
+  useEffect(() => onExamRecords((event) => {
+    if (event !== "synced") return;
+    setPlace(readPlace());
+    setAgain(readAgain());
+  }), []);
   const now = episodeOf(place.ep)!;
   const scroller = useRef<HTMLDivElement>(null);
   const [purpose, setPurpose] = useState<Purpose>(now.purpose);
