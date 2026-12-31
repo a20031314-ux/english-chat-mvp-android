@@ -85,7 +85,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   const [work, setWork] = useState<Work>(null);
   const [comparing, setComparing] = useState<{ index: number; state: "busy" | "failed" | "limit" | "paid"; recording: Recording } | null>(null);
   const [asking, setAsking] = useState(false);
-  /** 무료의 끝 화면에서 연 스크립트 공부. */
+  /** 무료의 끝 화면에서 연 스크립트. */
   const [studying, setStudying] = useState<DrillKind | null>(null);
   /** 지금 보는 것의 최신 값 — 문항을 넘기는 동안 뒤에서 받아쓴 결과가 서로 덮지 않게. */
   const latest = useRef<Attempt | null>(null);
@@ -118,7 +118,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   useEffect(() => {
     let gone = false;
     const asked = askAccessNow();
-    // 한 문제와 지난 결과는 기다리지 않는다 — 몫은 분석할 때 본다.
+    // 한 문제와 기록는 기다리지 않는다 — 몫은 분석할 때 본다.
     void Promise.all([loadAttempts(), entry.at === "mock" || entry.at === "many" ? asked : null]).then(([list, now]) => {
       if (gone) return;
       setAttempts(list);
@@ -129,7 +129,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     };
   }, [entry.at]);
 
-  // 계정에서 기록이 들어오면 지난 결과를 다시 읽는다.
+  // 계정에서 기록이 들어오면 기록를 다시 읽는다.
   useEffect(() => onExamRecords((event) => (event === "synced" ? void loadAttempts().then(setAttempts) : undefined)), []);
 
   // 요금제 화면에서 사고 돌아오면 바로 열린다.
@@ -388,7 +388,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
       />
     );
   } else if (screen.at === "end" && attempt && !paid) {
-    // 무료 — 말해 본 답을 듣고, 분석(유료)·스크립트 공부·다음 문제로.
+    // 무료 — 말해 본 답을 듣고, 분석(유료)·스크립트·다음 문제로.
     body = (
       <Plain title={attemptName(ui, attempt)} back={ui.guideClose} onBack={goHome}>
         <FreeEnd

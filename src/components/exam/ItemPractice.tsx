@@ -11,7 +11,7 @@ import { byDay } from "@/lib/exam/days";
 import { ITEM_GROUPS, itemsOf, lastSolved, lineOf, noteSolved, pickItem, questionOf, readSolved, type ItemExam } from "@/lib/exam/items";
 import { typeName, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 
-/** 고르기·순서 맞추기로 푸는 시험의 전체 화면 풀기와 지난 결과. 문제 화면은 퀴즈와 같은 것(InlineQuiz). */
+/** 고르기·순서 맞추기로 푸는 시험의 전체 화면 풀기와 기록. 문제 화면은 퀴즈와 같은 것(InlineQuiz). */
 
 /** 한 번에 이만큼 풀면 끝 화면, 이어서 하기로 계속. */
 const ROUND = 5;
@@ -119,7 +119,7 @@ function Solved({ exam, id }: { exam: ItemExam; id: string }) {
   );
 }
 
-/** 지난 결과 — 푼 문제를 새것부터, [전체 | 틀린 문제]. 누르면 그 문제를 다시 푼다. */
+/** 기록 — 푼 문제를 새것부터, [전체 | 틀린 문제]. 누르면 그 문제를 다시 푼다. */
 export function ItemPast({ exam, ui, locale, onClose }: ExamScreen & { exam: ItemExam }) {
   const [wrongOnly, setWrongOnly] = useState(false);
   const [open, setOpen] = useState<string | null>(null);

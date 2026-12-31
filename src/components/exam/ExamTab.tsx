@@ -13,7 +13,7 @@ import { onExamRecords } from "@/lib/exam/marks";
 import { EXAMS, readExam, saveExam, type ExamId } from "@/lib/exams";
 
 /**
- * 시험 탭 — 위에서 시험을 고르고, 한 화면에 지금 풀 문제 · 유형 골라 풀기 · 스크립트 공부(오픽) · 실전 모의고사 · 지난 결과.
+ * 시험 탭 — 위에서 시험을 고르고, 한 화면에 지금 풀 문제 · 유형별 학습 · 스크립트(오픽) · 실전 모의고사 · 기록.
  * 시험마다 다른 것은 lib/exam/kit.ts ExamKit 하나로 받는다. 이 첫 화면과 모의고사에는 광고가 없다.
  */
 
@@ -72,7 +72,7 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
   const [next, setNext] = useState<ExamNext | null>(null);
   // 처음과 전체 화면을 닫을 때마다 다음 문제를 다시 고른다.
   const home = screen === null;
-  // 계정에서 기록이 들어오면 다음 문제와 지난 결과를 다시 읽는다.
+  // 계정에서 기록이 들어오면 다음 문제와 기록를 다시 읽는다.
   const [arrived, setArrived] = useState(0);
   useEffect(() => onExamRecords((event) => (event === "synced" ? setArrived((n) => n + 1) : undefined)), []);
   useEffect(() => {
