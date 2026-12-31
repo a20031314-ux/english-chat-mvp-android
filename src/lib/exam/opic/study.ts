@@ -86,6 +86,15 @@ export function framesFor(frames: readonly Frame[], kind: DrillKind, level: numb
   })).filter((group) => group.frames.length);
 }
 
+/** 이어 말하는 답에서 줄마다의 자리 — 첫 줄과 잇따르는 여는 말이 시작, 끝에 모인 맺는 말이 마무리, 나머지는 이어 가기. 가운데 낀 느낌은 마무리가 아니다. */
+export function placesOf(lines: readonly ScriptLine[]): number[] {
+  let start = 1;
+  while (start < lines.length && partOf(lines[start]!.step) === 0) start += 1;
+  let end = lines.length;
+  while (end > start && partOf(lines[end - 1]!.step) === 2) end -= 1;
+  return lines.map((_, index) => (index < start ? 0 : index < end ? 1 : 2));
+}
+
 /** 뼈대에 보일 실마리 — 첫 세 낱말. */
 export const cueOf = (en: string): string => {
   const words = en.trim().split(/\s+/);

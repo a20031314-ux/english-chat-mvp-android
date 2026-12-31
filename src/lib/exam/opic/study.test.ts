@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DRILL_KINDS } from "./drill.ts";
 import { parseScripts, withLine, withScript, SCRIPTS_MAX } from "./scripts.ts";
-import { cueOf, fill, FRAME_LEVELS, framesFor, PARTS, partOf, pieces, STEPS, type MyScript, type Study } from "./study.ts";
+import { cueOf, fill, FRAME_LEVELS, framesFor, PARTS, partOf, pieces, placesOf, STEPS, type MyScript, type Study } from "./study.ts";
 
 const study = JSON.parse(readFileSync(new URL("./study.json", import.meta.url), "utf8")) as Study;
 const slots = (line: string) => pieces(line).flatMap((piece) => ("slot" in piece ? [piece.options.length] : []));
@@ -29,13 +29,22 @@ test("문장이 하는 일은 저마다 큰 제목 하나에만 든다", () => {
   }
 });
 
+test("이어 말하는 답은 시작 → 이어 가기 → 마무리로 한 번씩만 나뉜다", () => {
+  assert.deepEqual(placesOf([{ en: "a", step: 0 }, { en: "b", step: 6 }, { en: "c", step: 20 }, { en: "d", step: 5 }, { en: "e", step: 20 }, { en: "f", step: 24 }]), [0, 0, 1, 1, 2, 2]);
+  assert.deepEqual(placesOf([{ en: "a", step: 20 }]), [0]);
+  for (const model of study.models) for (const answer of model.answers) {
+    const places = placesOf(answer.lines);
+    assert.deepEqual(places, places.toSorted((a, b) => a - b), model.id);
+  }
+});
+
 test("뼈대에는 첫 세 낱말만, 짧은 문장은 그대로", () => {
   assert.equal(cueOf("I first got into music."), "I first got …");
   assert.equal(cueOf("That's it."), "That's it.");
 });
 
 test("모범답안은 줄마다 하는 일이 있고 빈 줄이 없다", () => {
-  assert.equal(study.models.flatMap((model) => model.answers).length, 45);
+  assert.equal(study.models.flatMap((model) => model.answers).length, 60);
   for (const model of study.models) for (const answer of model.answers) for (const line of answer.lines) assert.ok(line.en.trim() && STEPS[line.step], model.id);
 });
 

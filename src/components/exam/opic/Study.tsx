@@ -10,7 +10,7 @@ import type { UICopy } from "@/lib/copy";
 import { examText, type ExamScreen } from "@/lib/exam/kit";
 import { DRILL_KINDS, type DrillKind } from "@/lib/exam/opic/drill";
 import { loadScripts, saveScripts, withLine, withScript } from "@/lib/exam/opic/scripts";
-import { FRAME_LEVELS, PARTS, STEPS, cueOf, fill, filled, framesFor, partOf, pieces, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type Swap } from "@/lib/exam/opic/study";
+import { FRAME_LEVELS, PARTS, STEPS, cueOf, fill, filled, framesFor, pieces, placesOf, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 
 /**
@@ -341,7 +341,8 @@ function ScriptScreen({ ui, script, step, part, onChange, onDelete, onPractice }
   const { lines } = script;
   const whole = lines.map((line) => line.en).join(" ");
   /** 앞줄과 자리(시작·이어 가기…)가 달라지는 줄 앞에만 제목. */
-  const heading = (index: number) => (index && partOf(lines[index - 1]!.step) === partOf(lines[index]!.step) ? "" : part(partOf(lines[index]!.step)));
+  const places = placesOf(lines);
+  const heading = (index: number) => (index && places[index - 1] === places[index] ? "" : part(places[index]!));
   const move = (from: number) => onChange(lines.map((line, index) => (index === from - 1 ? lines[from]! : index === from ? lines[from - 1]! : line)));
   return (
     <>
