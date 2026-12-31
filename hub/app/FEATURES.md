@@ -83,7 +83,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 대화 장면 403개로. 지금 볼 장면 그림 하나 → 목적별 줄(생활·사람 사귀기·비즈니스·여행·면접) → 장면마다 [장면 보기 → 표현 → 역할 맡기](자막은 켤 때만, 역할은 내 차례에 영상이 멈추고 배운 표현이 빈칸) · 막힌 말이 있으면 다시 볼 표현. 점수·개수 없음, 이 폰에만 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` |  |
+| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 대화 장면 403개로. 지금 볼 장면 그림 하나 → 분야(일상·사람 사귀기·비즈니스·여행·면접) 고르기 → 작은 묶음 22개의 그림 줄(제목 = 핵심 표현 영어 그대로, 다 본 편은 ✓) → 장면마다 [장면 보기 → 표현 → 역할 맡기](자막은 켤 때만, 역할은 내 차례에 영상이 멈추고 배운 표현이 빈칸) · 막힌 말이 있으면 다시 볼 표현. 점수·개수 없음, 이 폰에만 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` |  |
 
 ### 시험 탭 — 시험 목록과 시험 화면
 
