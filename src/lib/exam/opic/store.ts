@@ -28,8 +28,8 @@ export type Attempt = {
   level: Level;
   answers: Answer[];
   report: Report | null;
-  /** 40분 모의고사에만 — 설문에서 고른 것과 7번 뒤 다시 고른 난이도. */
-  mock?: { survey: string[]; relevel: Relevel };
+  /** 40분 모의고사에만 — 설문에서 고른 것(정해진 회차면 비어 있고 set이 회차)과 7번 뒤 다시 고른 난이도. */
+  mock?: { survey: string[]; set?: number; relevel: Relevel };
   /** 연습에만 — 고른 것. count가 1이면 한 문제씩 푸는 연습. */
   drill?: DrillPick;
 };
@@ -37,7 +37,7 @@ export type Attempt = {
 const DB = "opicExam";
 const STORE = "attempts";
 /** 녹음까지 · 글과 분석까지 남기는 수. */
-export const KEEP = { mock: { audio: 3, all: 20 }, drill: { audio: 5, all: 50 } } as const;
+export const KEEP = { mock: { audio: 3, all: 40 }, drill: { audio: 5, all: 50 } } as const;
 
 function open(): Promise<IDBDatabase | null> {
   return new Promise((resolve) => {

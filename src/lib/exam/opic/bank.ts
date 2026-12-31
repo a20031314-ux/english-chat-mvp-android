@@ -1423,6 +1423,6 @@ export const ROLEPLAYS: readonly RolePlay[] = [
       { type: "cannot", full: "You have to work this Saturday, so you cannot meet your friends.", easy: "You have to work on Saturday, so you cannot meet your friend." },
       { type: "canceled", full: "It is going to rain all day on Saturday, so what you planned to do outside is not possible.", easy: "It will rain on Saturday, so you cannot meet outside." },
     ],
-    experience: "Have you ever had to change your plans with friends at the last minute? Tell me why it happened, what you did, and how your friends felt.",
+    experience: "Think of a day out with friends that did not go the way you expected. Where were you, what went wrong, and how did everyone deal with it?",
   },
 ];

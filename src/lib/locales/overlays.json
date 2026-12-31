@@ -770,7 +770,10 @@
     "opicLiveBarracks": "軍の兵舎",
     "opicAdded": "スクリプトに入れました",
     "opicWhole": "全文を見る",
-    "opicNotHeard": "声が聞こえませんでした"
+    "opicNotHeard": "声が聞こえませんでした",
+    "opicSet": "第{n}回",
+    "opicSetStart": "第{n}回を始める",
+    "opicOwnSurvey": "自分のアンケートで受ける"
   },
   "zh": {
     "tutorDemoPlay": "体验 AI 导师",
@@ -1543,7 +1546,10 @@
     "opicLiveBarracks": "军营",
     "opicAdded": "已加入我的脚本",
     "opicWhole": "查看全文",
-    "opicNotHeard": "没有听到声音"
+    "opicNotHeard": "没有听到声音",
+    "opicSet": "第{n}回",
+    "opicSetStart": "开始第{n}回",
+    "opicOwnSurvey": "按我的问卷答题"
   },
   "vi": {
     "tutorDemoPlay": "Thử gia sư AI",
@@ -2319,7 +2325,10 @@
     "opicLiveBarracks": "Doanh trại quân đội",
     "opicAdded": "Đã thêm vào kịch bản",
     "opicWhole": "Xem toàn bộ",
-    "opicNotHeard": "Không nghe thấy tiếng nói"
+    "opicNotHeard": "Không nghe thấy tiếng nói",
+    "opicSet": "Đề {n}",
+    "opicSetStart": "Bắt đầu đề {n}",
+    "opicOwnSurvey": "Làm theo khảo sát của tôi"
   },
   "fr": {
     "tutorDemoPlay": "Essayer le tuteur IA",
@@ -3097,7 +3106,10 @@
     "opicLiveBarracks": "Caserne militaire",
     "opicAdded": "Ajouté à mon script",
     "opicWhole": "Script entier",
-    "opicNotHeard": "Aucune voix entendue"
+    "opicNotHeard": "Aucune voix entendue",
+    "opicSet": "Test nº {n}",
+    "opicSetStart": "Commencer le test nº {n}",
+    "opicOwnSurvey": "Utiliser mon propre questionnaire"
   },
   "it": {
     "tutorDemoPlay": "Prova il tutor IA",
@@ -4007,7 +4019,10 @@
     "opicLiveBarracks": "Caserma militare",
     "opicAdded": "Aggiunto al mio copione",
     "opicWhole": "Copione intero",
-    "opicNotHeard": "Non si è sentita alcuna voce"
+    "opicNotHeard": "Non si è sentita alcuna voce",
+    "opicSet": "Prova {n}",
+    "opicSetStart": "Inizia la prova {n}",
+    "opicOwnSurvey": "Usa il mio questionario"
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -4784,7 +4799,10 @@
     "opicLiveBarracks": "Quartel militar",
     "opicAdded": "Adicionado ao meu roteiro",
     "opicWhole": "Roteiro completo",
-    "opicNotHeard": "Nenhuma voz foi ouvida"
+    "opicNotHeard": "Nenhuma voz foi ouvida",
+    "opicSet": "Simulado {n}",
+    "opicSetStart": "Começar o simulado {n}",
+    "opicOwnSurvey": "Usar meu próprio questionário"
   },
   "ru": {
     "tutorDemoPlay": "Попробовать ИИ-репетитора",
@@ -5692,7 +5710,10 @@
     "opicLiveBarracks": "Военная казарма",
     "opicAdded": "Добавлено в мой скрипт",
     "opicWhole": "Весь текст",
-    "opicNotHeard": "Речь не распознана"
+    "opicNotHeard": "Речь не распознана",
+    "opicSet": "Тест {n}",
+    "opicSetStart": "Начать тест {n}",
+    "opicOwnSurvey": "Пройти по своей анкете"
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
@@ -6470,7 +6491,10 @@
     "opicLiveBarracks": "Barak militer",
     "opicAdded": "Sudah ditambahkan ke skrip",
     "opicWhole": "Lihat semua",
-    "opicNotHeard": "Suara tidak terdengar"
+    "opicNotHeard": "Suara tidak terdengar",
+    "opicSet": "Tes {n}",
+    "opicSetStart": "Mulai tes {n}",
+    "opicOwnSurvey": "Pakai survei saya sendiri"
   },
   "ar": {
     "tutorDemoPlay": "جرّب المعلّم الذكي",
@@ -7243,7 +7267,10 @@
     "opicLiveBarracks": "ثكنة عسكرية",
     "opicAdded": "أُضيف إلى نصّي",
     "opicWhole": "النص الكامل",
-    "opicNotHeard": "لم يُسمع أي صوت"
+    "opicNotHeard": "لم يُسمع أي صوت",
+    "opicSet": "الاختبار {n}",
+    "opicSetStart": "ابدأ الاختبار {n}",
+    "opicOwnSurvey": "استخدم استبياني الخاص"
   },
   "th": {
     "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
@@ -8016,7 +8043,10 @@
     "opicLiveBarracks": "ค่ายทหาร",
     "opicAdded": "ใส่ในสคริปต์แล้ว",
     "opicWhole": "ดูทั้งหมด",
-    "opicNotHeard": "ไม่ได้ยินเสียงพูด"
+    "opicNotHeard": "ไม่ได้ยินเสียงพูด",
+    "opicSet": "ชุดที่ {n}",
+    "opicSetStart": "เริ่มชุดที่ {n}",
+    "opicOwnSurvey": "ใช้แบบสำรวจของฉัน"
   },
   "hi": {
     "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
@@ -8789,6 +8819,9 @@
     "opicLiveBarracks": "सैन्य बैरक",
     "opicAdded": "मेरी स्क्रिप्ट में जोड़ा गया",
     "opicWhole": "पूरी स्क्रिप्ट",
-    "opicNotHeard": "कोई आवाज़ सुनाई नहीं दी"
+    "opicNotHeard": "कोई आवाज़ सुनाई नहीं दी",
+    "opicSet": "टेस्ट {n}",
+    "opicSetStart": "टेस्ट {n} शुरू करें",
+    "opicOwnSurvey": "मेरे अपने सर्वे से दें"
   }
 }
