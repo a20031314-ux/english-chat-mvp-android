@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (313)
+## 탭이 확인할 것 (316)
 
 ### 탭 1 메인
 
@@ -59,6 +59,10 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-69 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-72** 🔧 고칠 것 (2026-11-01 00:00, 변경 감시) src/lib/server/voxtralSpeech.ts:167 — 스트림 읽기 오류·20초 제한도 done으로 보고 정상 close — 잘린 소리가 공용 캐시에 들어갈 수 있음 — 끝 표시 없으면 오류로 → realtime 대체
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-72 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-3-1** (2026-12-31 17:13, 탭 3 · 9595802) 튜터가 취향(커피 등)을 맥락 없이 먼저 꺼내지 않게 — 튜터 지시만 바뀜, 화면은 그대로
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `app/api/tts/route.ts` · `components/scenes/SceneParts.tsx` · `components/LanguagePick.tsx` · `components/exam/opic/QuestionScreen.tsx` · `components/account/AccountCard.tsx` · `components/account/ProfileFacts.tsx` · `app/api/ads/config/route.ts` · `app/api/ads/ssv/route.ts` · `app/api/entitlement/route.ts` · `app/api/expression-ask/route.ts` … 57개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261229-6-1** (2026-12-29 20:42, 탭 6 · 83b9479) iOS만: 준비 중인 것(문제 없는 시험 유형) 숨김, 업데이트 배너는 App Store 버전 기준, AI 동의 글에 보내는 회사 넷. 안드로이드·웹 화면은 그대로
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 의견 보내기 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 시험 · 오픽 실전 모의고사 · 오픽 골라 연습 · 오픽 짧은 진단 · AI 튜터 체험하기 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결
   - 볼 곳: `app/api/feedback/route.ts` · `app/privacy/page.tsx` · `components/AiConsentGate.tsx` · `components/FeedbackButton.tsx` · `components/UpdateNotice.tsx` · `components/exam/ExamTab.tsx` · `components/FeedbackFixedSheet.tsx` · `app/dev/update-notice/page.tsx` · `components/BillingScreen.tsx` · `components/EnglishAnalysisProvider.tsx` … 64개 더
@@ -440,6 +444,10 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-17 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-18** 🔧 고칠 것 (2026-11-01 00:00, 변경 감시) src/lib/curriculum/scriptChoice.ts:13 — fillBlank가 띄어쓰기 언어면 빈칸 앞뒤에 늘 공백 — 낱말 중간에서 끊기는 줄(ko 조사 등)은 정답도 틀림, 원문 경계에 공백이 있을 때만
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-18 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-3-2** (2026-12-31 17:13, 탭 3 · 9595802) 튜터가 취향(커피 등)을 맥락 없이 먼저 꺼내지 않게 — 튜터 지시만 바뀜, 화면은 그대로
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/studyMap/Logbank.tsx` · `components/studyMap/TodayCards.tsx` · `app/api/curriculum/ask/route.ts` · `components/notes/NotebookSection.tsx` · `components/studyMap/FirstCheck.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/InlineQuiz.tsx` · `components/studyMap/QuizPlayer.tsx` · `components/studyMap/QuizEnd.tsx` · `app/api/curriculum/blank-note/route.ts` … 21개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261231-1-16** (2026-12-31 12:04, 탭 1 · 0deb187) 영어에 영상 회화 탭(scenes)이 세 번째로 생김 — 하단 탭 수와 이름이 그 화면에서 맞는지
   - 기능: 사람 · Room · 영상 학습 · 영상 회화 · 시험 · 단어 사전 · 랜덤 연결
   - 볼 곳: `components/studyMap/Dictionary.tsx` · `components/studyMap/StudyMapTab.tsx`
@@ -856,6 +864,10 @@
 
 - **a261125-watch-97** 🔧 고칠 것 (2026-11-02 00:00, 변경 감시) src/components/AiTutorProfile.tsx:22 — 앱 언어 값이 localStorage에 없으면 튜터 프로필이 en으로 — readAppLocale() 쓰거나 locale prop
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-97 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-3-3** (2026-12-31 17:13, 탭 3 · 9595802) 튜터가 취향(커피 등)을 맥락 없이 먼저 꺼내지 않게 — 튜터 지시만 바뀜, 화면은 그대로
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/AiTutorProfile.tsx` · `components/AiTutorRow.tsx` · `components/rooms/BoardView.tsx` · `components/rooms/MateAsk.tsx` · `components/rooms/MessagesTab.tsx` · `components/rooms/RoomDm.tsx` · `components/rooms/RoomGroups.tsx` · `components/rooms/RoomParts.tsx` · `components/rooms/RoomPeople.tsx` · `components/rooms/RoomView.tsx` … 24개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261231-1-18** (2026-12-31 12:04, 탭 1 · 0deb187) 영어에 영상 회화 탭(scenes)이 세 번째로 생김 — 하단 탭 수와 이름이 그 화면에서 맞는지
   - 기능: 사람 · Room · 영상 학습 · 영상 회화 · 시험 · 단어 사전 · 랜덤 연결
   - 볼 곳: `components/SoloTalkTab.tsx` · `components/rooms/MessagesTab.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/RandomScreen.tsx` · `components/rooms/RoomsScreen.tsx` · `app/invite/page.tsx`
