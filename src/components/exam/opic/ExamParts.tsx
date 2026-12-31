@@ -1,6 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
+import type { UICopy } from "@/lib/copy";
+import { isSituation } from "@/lib/exam/opic/question";
 
 /** 시험 화면 공용 틀 — 밝은 바탕의 머리·몸·바닥(점검·난이도·문항·끝). 색은 globals.css의 exam 토큰만. */
 
@@ -25,6 +27,21 @@ export function ExamFrame({ title, right, progress, footer, children }: { title:
     </div>
   );
 }
+
+/** 시험이 읽어 주는 말 — 내가 할 답과 섞이지 않게 어디서나 이름을 붙이고 왼쪽에 선을 긋는다. */
+export function Asked({ ui, text, listen }: { ui: UICopy; text: string; /** 🔊 — 이름 옆. */ listen?: ReactNode }) {
+  return (
+    <div data-opic-asked className="flex flex-col gap-2 border-s-2 border-slate-400 ps-4">
+      <div className="flex min-h-8 items-center justify-between gap-3">
+        <span className="text-note font-semibold text-slate-300">{askedName(ui, text)}</span>
+        {listen}
+      </div>
+      <p lang="en" dir="ltr" className="text-body leading-relaxed text-slate-200">{text}</p>
+    </div>
+  );
+}
+
+export const askedName = (ui: UICopy, text: string): string => (isSituation(text) ? ui.opicSituation : ui.opicAsked);
 
 export function NextButton({ label = "Next", disabled = false, onClick }: { label?: string; disabled?: boolean; onClick: () => void }) {
   return (

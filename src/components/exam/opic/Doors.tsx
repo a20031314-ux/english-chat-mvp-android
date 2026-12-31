@@ -1,5 +1,6 @@
 "use client";
 
+import { Asked } from "@/components/exam/opic/ExamParts";
 import { PlayMine } from "@/components/exam/opic/Result";
 import type { UICopy } from "@/lib/copy";
 import type { Attempt } from "@/lib/exam/opic/store";
@@ -14,7 +15,7 @@ export function FreeEnd({ ui, attempt, onStudy, onPlans, onNext }: { ui: UICopy;
     <>
       {only ? (
         <section className="flex flex-col gap-3 pb-2">
-          <p lang="en" dir="ltr" className="text-chat leading-relaxed text-ink">{only.question.text}</p>
+          <Asked ui={ui} text={only.question.text} />
           {only.recording ? <div><PlayMine ui={ui} recording={only.recording} /></div> : null}
         </section>
       ) : null}

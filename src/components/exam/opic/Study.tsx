@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { Plain } from "@/components/exam/opic/ExamParts";
+import { Asked, Plain, askedName } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import { baseKindName } from "@/components/exam/opic/Result";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
@@ -10,7 +10,7 @@ import type { UICopy } from "@/lib/copy";
 import { examText, type ExamScreen } from "@/lib/exam/kit";
 import { DRILL_KINDS, type DrillKind } from "@/lib/exam/opic/drill";
 import { loadScripts, saveScripts, withLine, withScript } from "@/lib/exam/opic/scripts";
-import { FRAME_LEVELS, PARTS, STEPS, cueOf, fill, filled, framesFor, pieces, placesOf, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type Swap } from "@/lib/exam/opic/study";
+import { ASKS_TITLE, FRAME_LEVELS, PARTS, STEPS, cueOf, fill, filled, framesFor, pieces, placesOf, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 
 /**
@@ -154,7 +154,7 @@ function KindScreen({ ui, locale, data, kind, mine, onAdd, onModel, onScript, on
         models.map((model) => (
           <button key={model.id} type="button" data-study-model={model.id} onClick={() => onModel(model)} className={rowClass}>
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-meta text-slate-400">{topicName(ui, model.topic)}</span>
+              <span className="text-meta text-slate-400">{[askedName(ui, model.question), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
               <span lang="en" dir="ltr" className="text-body leading-relaxed">{model.question}</span>
             </span>
             <More />
@@ -266,17 +266,16 @@ function ModelScreen({ ui, ko, model, onMake }: { ui: UICopy; ko: boolean; model
   const answer = model.answers[grade]!;
   return (
     <>
-      <section className={card}>
-        <div className="flex items-start gap-3">
-          <p lang="en" dir="ltr" className="min-w-0 flex-1 text-body leading-relaxed text-ink">{model.question}</p>
-          <TTSButton text={model.question} lang={EXAM_SPEECH} voice={EXAM_VOICE} ariaLabel={ui.listen} />
-        </div>
-        {ko ? (
-          <ul lang="ko" className="flex flex-col gap-1.5 border-t border-line pt-3 text-body text-slate-200">
+      <Asked ui={ui} text={model.question} listen={<TTSButton text={model.question} lang={EXAM_SPEECH} voice={EXAM_VOICE} ariaLabel={ui.listen} />} />
+      {ko ? (
+        <section lang="ko" className="flex flex-col gap-1.5 pt-2 text-body text-slate-200">
+          <h2 className="text-chat font-semibold text-ink">{ASKS_TITLE}</h2>
+          <ul className="flex list-disc flex-col gap-1.5 ps-5">
             {model.asks.map((ask) => <li key={ask}>{ask}</li>)}
           </ul>
-        ) : null}
-      </section>
+        </section>
+      ) : null}
+      <h2 className="pt-2 text-title font-semibold text-ink">{ui.opicModels}</h2>
       <Tabs name={ui.opicModels} value={grade} onPick={setGrade} options={model.answers.map((one, id) => ({ id, name: one.grade }))} />
       <ModelBody key={grade} ui={ui} ko={ko} model={model} answer={answer} onMake={onMake} />
     </>
@@ -346,7 +345,7 @@ function ScriptScreen({ ui, script, step, part, onChange, onDelete, onPractice }
   const move = (from: number) => onChange(lines.map((line, index) => (index === from - 1 ? lines[from]! : index === from ? lines[from - 1]! : line)));
   return (
     <>
-      {script.question ? <p lang="en" dir="ltr" className="text-body leading-relaxed text-slate-200">{script.question}</p> : null}
+      {script.question ? <Asked ui={ui} text={script.question} /> : null}
       <div className="flex items-center gap-2">
         <TTSButton text={whole} lang={EXAM_SPEECH} ariaLabel={ui.listen} />
         <button type="button" data-study-outline aria-pressed={outline} onClick={() => { setOutline(!outline); setShown([]); }} className={`min-h-11 rounded-full border px-4 text-note ${outline ? "border-platinum bg-platinum text-canvas" : "border-line text-ink hover:bg-white/5"}`}>

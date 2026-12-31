@@ -44,6 +44,9 @@ export const PARTS: readonly (ExamText & { pick: ExamText; steps: readonly numbe
 ];
 export const partOf = (step: number | undefined): number => PARTS.findIndex((part) => step !== undefined && part.steps.includes(step));
 
+/** 떠올릴 것(Model.asks)의 제목 — 한국어 앱에만 나온다. */
+export const ASKS_TITLE = "답에 넣을 것";
+
 /** 문장 틀의 난이도. */
 export const FRAME_LEVELS: readonly ExamText[] = [
   { ko: "기초", en: "Basic" },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Asked } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import { RightWithChanges, SaidWithMistakes } from "@/components/RoleplayReview";
 import { TTSButton } from "@/components/TTSButton";
@@ -183,10 +184,7 @@ export function QuestionDetail({ ui, attempt, index, comparing, locked, onRetry,
   return (
     <div data-opic-detail className="flex flex-col gap-4">
       <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
-        <div className="flex items-start gap-3">
-          <p dir="ltr" className="min-w-0 flex-1 text-body leading-relaxed text-slate-200">{answer.question.text}</p>
-          <TTSButton text={answer.question.text} lang={EXAM_SPEECH} voice={EXAM_VOICE} ariaLabel={ui.listen} />
-        </div>
+        <Asked ui={ui} text={answer.question.text} listen={<TTSButton text={answer.question.text} lang={EXAM_SPEECH} voice={EXAM_VOICE} ariaLabel={ui.listen} />} />
         {row && measured ? <p className={`text-body font-semibold ${TONE[row.reached]}`}>{statusName(ui, attempt, index, row.reached)}</p> : null}
         {row?.missing.length ? (
           <Block title={ui.opicMissing}>

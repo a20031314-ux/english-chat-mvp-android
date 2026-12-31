@@ -732,16 +732,9 @@
     "examItemOf": "問題タイプ: {type}",
     "examListen": "聞いて答える",
     "planLineNoAds": "広告なし",
-    "noticeBoardTitle": "お知らせ・報告",
-    "noticeSection": "お知らせ",
-    "noticeReports": "報告",
-    "noticeAnswer": "回答",
-    "noticeToBoard": "掲示板に載せる",
-    "noticeToOps": "運営者にだけ送る",
-    "noticePublicNote": "文章はみんなに見え、自分で消すまで残ります。写真は運営者だけが見て、90日後に削除します。",
-    "noticeNotPosted": "運営者に送りました。掲示板には載せられませんでした。",
-    "noticeLoadFailed": "掲示板を読み込めませんでした。タップしてもう一度お試しください。",
-    "videoLearnLibraryLeft": "残りの無料動画：{left}本"
+    "videoLearnLibraryLeft": "残りの無料動画：{left}本",
+    "opicAsked": "試験の質問",
+    "opicSituation": "与えられた状況"
   },
   "zh": {
     "tutorDemoPlay": "体验 AI 导师",
@@ -1476,16 +1469,9 @@
     "examItemOf": "题型：{type}",
     "examListen": "听题作答",
     "planLineNoAds": "无广告",
-    "noticeBoardTitle": "公告与反馈",
-    "noticeSection": "公告",
-    "noticeReports": "反馈",
-    "noticeAnswer": "回复",
-    "noticeToBoard": "发到公告板",
-    "noticeToOps": "只发给运营者",
-    "noticePublicNote": "所有人都能看到文字，直到你删除为止。图片只有运营者能看到，90 天后删除。",
-    "noticeNotPosted": "已发给运营者，但没能发到公告板。",
-    "noticeLoadFailed": "公告板加载失败。点按重试。",
-    "videoLearnLibraryLeft": "剩余免费视频：{left}个"
+    "videoLearnLibraryLeft": "剩余免费视频：{left}个",
+    "opicAsked": "考试问题",
+    "opicSituation": "题目给出的情景"
   },
   "vi": {
     "tutorDemoPlay": "Thử gia sư AI",
@@ -2223,16 +2209,9 @@
     "examItemOf": "Dạng câu hỏi: {type}",
     "examListen": "Nghe và trả lời",
     "planLineNoAds": "Không có quảng cáo",
-    "noticeBoardTitle": "Thông báo và báo lỗi",
-    "noticeSection": "Thông báo",
-    "noticeReports": "Báo lỗi",
-    "noticeAnswer": "Phản hồi",
-    "noticeToBoard": "Đăng lên bảng tin",
-    "noticeToOps": "Chỉ gửi cho đội ngũ",
-    "noticePublicNote": "Mọi người đều thấy nội dung và nội dung được giữ đến khi bạn xóa. Chỉ đội ngũ thấy ảnh, ảnh bị xóa sau 90 ngày.",
-    "noticeNotPosted": "Đã gửi cho đội ngũ. Không đăng được lên bảng tin.",
-    "noticeLoadFailed": "Không tải được bảng tin. Chạm để thử lại.",
-    "videoLearnLibraryLeft": "Còn {left} video miễn phí"
+    "videoLearnLibraryLeft": "Còn {left} video miễn phí",
+    "opicAsked": "Câu hỏi thi",
+    "opicSituation": "Tình huống cho sẵn"
   },
   "fr": {
     "tutorDemoPlay": "Essayer le tuteur IA",
@@ -2972,16 +2951,9 @@
     "examItemOf": "Type de question : {type}",
     "examListen": "Écouter et répondre",
     "planLineNoAds": "Sans publicité",
-    "noticeBoardTitle": "Annonces et signalements",
-    "noticeSection": "Annonces",
-    "noticeReports": "Signalements",
-    "noticeAnswer": "Réponse",
-    "noticeToBoard": "Publier sur le tableau",
-    "noticeToOps": "Seulement à l'équipe",
-    "noticePublicNote": "Tout le monde voit le texte, qui reste jusqu'à ce que vous le supprimiez. Seule l'équipe voit l'image, supprimée après 90 jours.",
-    "noticeNotPosted": "Envoyé à l'équipe. La publication sur le tableau n'a pas abouti.",
-    "noticeLoadFailed": "Impossible de charger le tableau. Touchez pour réessayer.",
-    "videoLearnLibraryLeft": "Vidéos gratuites restantes : {left}"
+    "videoLearnLibraryLeft": "Vidéos gratuites restantes : {left}",
+    "opicAsked": "Question de l'examen",
+    "opicSituation": "Situation donnée"
   },
   "it": {
     "tutorDemoPlay": "Prova il tutor IA",
@@ -3853,16 +3825,9 @@
     "examItemOf": "Tipo di domanda: {type}",
     "examListen": "Ascolta e rispondi",
     "planLineNoAds": "Nessuna pubblicità",
-    "noticeBoardTitle": "Avvisi e segnalazioni",
-    "noticeSection": "Avvisi",
-    "noticeReports": "Segnalazioni",
-    "noticeAnswer": "Risposta",
-    "noticeToBoard": "Pubblica in bacheca",
-    "noticeToOps": "Solo al team",
-    "noticePublicNote": "Tutti vedono il testo, che resta finché non lo elimini. L'immagine la vede solo il team e viene eliminata dopo 90 giorni.",
-    "noticeNotPosted": "Inviato al team. Non è stato possibile pubblicarlo in bacheca.",
-    "noticeLoadFailed": "Impossibile caricare la bacheca. Tocca per riprovare.",
-    "videoLearnLibraryLeft": "Video gratuiti rimasti: {left}"
+    "videoLearnLibraryLeft": "Video gratuiti rimasti: {left}",
+    "opicAsked": "Domanda d'esame",
+    "opicSituation": "Situazione assegnata"
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -4601,16 +4566,9 @@
     "examItemOf": "Tipo de questão: {type}",
     "examListen": "Ouvir e responder",
     "planLineNoAds": "Sem anúncios",
-    "noticeBoardTitle": "Avisos e relatos",
-    "noticeSection": "Avisos",
-    "noticeReports": "Relatos",
-    "noticeAnswer": "Resposta",
-    "noticeToBoard": "Publicar no mural",
-    "noticeToOps": "Só para a equipe",
-    "noticePublicNote": "Todos veem o texto, que fica até você apagar. Só a equipe vê a imagem, apagada após 90 dias.",
-    "noticeNotPosted": "Enviado à equipe. Não foi possível publicar no mural.",
-    "noticeLoadFailed": "Não foi possível carregar o mural. Toque para tentar de novo.",
-    "videoLearnLibraryLeft": "Vídeos grátis restantes: {left}"
+    "videoLearnLibraryLeft": "Vídeos grátis restantes: {left}",
+    "opicAsked": "Pergunta da prova",
+    "opicSituation": "Situação dada"
   },
   "ru": {
     "tutorDemoPlay": "Попробовать ИИ-репетитора",
@@ -5480,16 +5438,9 @@
     "examItemOf": "Тип задания: {type}",
     "examListen": "Прослушать и ответить",
     "planLineNoAds": "Без рекламы",
-    "noticeBoardTitle": "Объявления и сообщения",
-    "noticeSection": "Объявления",
-    "noticeReports": "Сообщения о проблемах",
-    "noticeAnswer": "Ответ",
-    "noticeToBoard": "Опубликовать на доске",
-    "noticeToOps": "Только команде",
-    "noticePublicNote": "Текст видят все, и он остаётся, пока вы его не удалите. Изображение видит только команда, через 90 дней оно удаляется.",
-    "noticeNotPosted": "Отправлено команде. Опубликовать на доске не удалось.",
-    "noticeLoadFailed": "Не удалось загрузить доску. Нажмите, чтобы повторить.",
-    "videoLearnLibraryLeft": "Осталось бесплатных видео: {left}"
+    "videoLearnLibraryLeft": "Осталось бесплатных видео: {left}",
+    "opicAsked": "Вопрос экзамена",
+    "opicSituation": "Заданная ситуация"
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
@@ -6229,16 +6180,9 @@
     "examItemOf": "Jenis soal: {type}",
     "examListen": "Dengar dan jawab",
     "planLineNoAds": "Tanpa iklan",
-    "noticeBoardTitle": "Pengumuman & laporan",
-    "noticeSection": "Pengumuman",
-    "noticeReports": "Laporan",
-    "noticeAnswer": "Tanggapan",
-    "noticeToBoard": "Pasang di papan",
-    "noticeToOps": "Hanya ke tim",
-    "noticePublicNote": "Semua orang bisa melihat teksnya, dan teks tetap ada sampai kamu menghapusnya. Gambar hanya dilihat tim dan dihapus setelah 90 hari.",
-    "noticeNotPosted": "Terkirim ke tim. Tidak bisa dipasang di papan.",
-    "noticeLoadFailed": "Papan tidak bisa dimuat. Ketuk untuk mencoba lagi.",
-    "videoLearnLibraryLeft": "Sisa video gratis: {left}"
+    "videoLearnLibraryLeft": "Sisa video gratis: {left}",
+    "opicAsked": "Pertanyaan ujian",
+    "opicSituation": "Situasi yang diberikan"
   },
   "ar": {
     "tutorDemoPlay": "جرّب المعلّم الذكي",
@@ -6973,16 +6917,9 @@
     "examItemOf": "نوع السؤال: {type}",
     "examListen": "استمع وأجب",
     "planLineNoAds": "بدون إعلانات",
-    "noticeBoardTitle": "إعلانات وبلاغات",
-    "noticeSection": "إعلانات",
-    "noticeReports": "بلاغات",
-    "noticeAnswer": "رد",
-    "noticeToBoard": "نشر على اللوحة",
-    "noticeToOps": "للفريق فقط",
-    "noticePublicNote": "يرى الجميع النص ويبقى حتى تحذفه. الصورة يراها الفريق فقط وتُحذف بعد 90 يومًا.",
-    "noticeNotPosted": "أُرسل إلى الفريق، وتعذّر نشره على اللوحة.",
-    "noticeLoadFailed": "تعذّر تحميل اللوحة. اضغط للمحاولة مرة أخرى.",
-    "videoLearnLibraryLeft": "الفيديوهات المجانية المتبقية: {left}"
+    "videoLearnLibraryLeft": "الفيديوهات المجانية المتبقية: {left}",
+    "opicAsked": "سؤال الاختبار",
+    "opicSituation": "الموقف المعطى"
   },
   "th": {
     "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
@@ -7717,16 +7654,9 @@
     "examItemOf": "ประเภทข้อสอบ: {type}",
     "examListen": "ฟังแล้วตอบ",
     "planLineNoAds": "ไม่มีโฆษณา",
-    "noticeBoardTitle": "ประกาศและแจ้งปัญหา",
-    "noticeSection": "ประกาศ",
-    "noticeReports": "แจ้งปัญหา",
-    "noticeAnswer": "คำตอบ",
-    "noticeToBoard": "ลงบนกระดาน",
-    "noticeToOps": "ส่งให้ทีมงานเท่านั้น",
-    "noticePublicNote": "ทุกคนเห็นข้อความ และข้อความจะอยู่จนกว่าคุณจะลบ ส่วนรูปมีแค่ทีมงานที่เห็น และจะถูกลบหลัง 90 วัน",
-    "noticeNotPosted": "ส่งให้ทีมงานแล้ว แต่ลงบนกระดานไม่ได้",
-    "noticeLoadFailed": "โหลดกระดานไม่ได้ แตะเพื่อลองอีกครั้ง",
-    "videoLearnLibraryLeft": "วิดีโอฟรีที่เหลือ: {left}"
+    "videoLearnLibraryLeft": "วิดีโอฟรีที่เหลือ: {left}",
+    "opicAsked": "คำถามในข้อสอบ",
+    "opicSituation": "สถานการณ์ที่กำหนด"
   },
   "hi": {
     "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
@@ -8461,15 +8391,8 @@
     "examItemOf": "प्रश्न प्रकार: {type}",
     "examListen": "सुनकर उत्तर दें",
     "planLineNoAds": "कोई विज्ञापन नहीं",
-    "noticeBoardTitle": "सूचनाएँ और रिपोर्ट",
-    "noticeSection": "सूचनाएँ",
-    "noticeReports": "रिपोर्ट",
-    "noticeAnswer": "जवाब",
-    "noticeToBoard": "बोर्ड पर डालें",
-    "noticeToOps": "सिर्फ़ टीम को",
-    "noticePublicNote": "लिखा हुआ सबको दिखता है और जब तक आप न मिटाएँ, रहता है। तस्वीर सिर्फ़ टीम देखती है और 90 दिन बाद मिटा दी जाती है।",
-    "noticeNotPosted": "टीम को भेज दिया। बोर्ड पर नहीं डाला जा सका।",
-    "noticeLoadFailed": "बोर्ड लोड नहीं हुआ। फिर कोशिश करने के लिए टैप करें।",
-    "videoLearnLibraryLeft": "बचे हुए मुफ़्त वीडियो: {left}"
+    "videoLearnLibraryLeft": "बचे हुए मुफ़्त वीडियो: {left}",
+    "opicAsked": "परीक्षा का प्रश्न",
+    "opicSituation": "दी गई स्थिति"
   }
 }
