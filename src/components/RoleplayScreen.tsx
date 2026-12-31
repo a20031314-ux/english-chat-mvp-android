@@ -68,6 +68,7 @@ import { soundsUnfinished } from "@/lib/roleplay/unfinished";
 import { sayLine } from "@/lib/speech/sayLine";
 import { translateUtterance } from "@/lib/translateUtterance";
 import { tutorIsBilingual } from "@/lib/tutorLanguage";
+import { useBillingUiOptional } from "@/components/BillingScreen";
 import { readTutorGender } from "@/lib/tutorGender";
 import { withTutorGender } from "@/lib/roleplay/justTalk";
 
@@ -247,7 +248,7 @@ export function RoleplayScreen({
   // Set when a turn could not be paid for. The scene ends on it rather than
   // going quiet, which is what a dropped turn looks like and is not this.
   // "daily" when a plan's free talk for today is what ran out (billing/plans.ts).
-  const [outOfPoints, setOutOfPoints] = useState<false | "points" | "daily">(false);
+  const billing = useBillingUiOptional();
   // Bumped per session, so a fold that comes back after the scene changed is
   // dropped rather than applied to the wrong conversation.
   const sessionRef = useRef(0);
@@ -301,7 +302,6 @@ export function RoleplayScreen({
     finishedAtRef.current = 0;
     activeBefore.current = carrying ? callSeconds(carrying) : 0;
     setReviewing(null);
-    setOutOfPoints(false);
     translating.current = new Set();
     conversationId.current =
       globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
@@ -461,7 +461,7 @@ export function RoleplayScreen({
       // Out of points is not a failed turn: the scene closes and says so,
       // instead of standing there not answering.
       if (isOutOfPoints(answer)) {
-        setOutOfPoints(answer.daily ? "daily" : "points");
+        billing?.askPlan(answer.daily ? ui.roleplayOutOfToday : ui.roleplayOutOfPoints);
         setInstruction({ do: "finish" });
         return;
       }
@@ -1146,7 +1146,7 @@ export function RoleplayScreen({
           <NativeAdSlot feedId="results" slotKey="call-end" spaced />
         </div>
         </div>
-        <CallFooter ui={ui} instruction={instruction} outOfPoints={outOfPoints} onClose={closeEnd} />
+        <CallFooter ui={ui} onClose={closeEnd} />
         {/* 끝 화면 대본의 [할 수 있었던 말]도 통화 중과 같은 창(사용자 2026-11-27 — 끝 화면엔 창이 없어 눌러도 안 뜨던 것). */}
         {reviewing ? (
           <RoleplayReviewPanel turn={reviewing.turn} review={reviewing.review} failed={reviewing.failed} ui={ui} onClose={closeReview} onSayItBack={sayItBack} />

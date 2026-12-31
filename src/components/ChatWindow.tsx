@@ -724,9 +724,12 @@ export function ChatWindow({
     return () => window.clearTimeout(timer);
   }, [adState]);
 
-  const openPaywall = useCallback((_reason?: string) => {
-    billing.openBilling();
-  }, [billing]);
+  const usedUpLine = isPremium
+    ? ui.chatDailyUsedUp.replace("{limit}", String(dailyLimit))
+    : dailyLimit === 0
+      ? ui.chatNeedsPlan
+      : ui.paywallLimitBanner.replace("{limit}", String(dailyLimit));
+  const openPaywall = () => billing.askPlan(usedUpLine);
 
   const refreshEntitlement = useCallback(async () => {
     try {
@@ -1386,7 +1389,7 @@ export function ChatWindow({
       !writtenInLearningLanguage(trimmed, sessionLanguageCode, locale);
 
     if (isChatDailyLimitReached) {
-      openPaywall("PAYWALL_OPEN_LIMIT_REACHED");
+      openPaywall();
       return;
     }
 
@@ -1401,7 +1404,7 @@ export function ChatWindow({
     } catch (error) {
       if (isDailyLimitReachedError(error)) {
         await refreshEntitlement();
-        openPaywall("PAYWALL_OPEN_LIMIT_REACHED");
+        openPaywall();
         return;
       }
       setTurns((previous) => [
@@ -1560,11 +1563,7 @@ export function ChatWindow({
           {isChatDailyLimitReached ? (
             <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-3 text-sm text-amber-100">
               <p className="leading-relaxed">
-                {isPremium
-                  ? ui.chatDailyUsedUp.replace("{limit}", String(dailyLimit))
-                  : dailyLimit === 0
-                    ? ui.chatNeedsPlan
-                    : ui.paywallLimitBanner.replace("{limit}", String(dailyLimit))}
+                {usedUpLine}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {!isPremium && adOffer ? (
@@ -1579,13 +1578,6 @@ export function ChatWindow({
                       : ui.adRewardCta.replace("{n}", String(adOffer.chats)).replace("{left}", String(adOffer.left))}
                   </button>
                 ) : null}
-                <button
-                  type="button"
-                  onClick={() => openPaywall("PAYWALL_OPEN_LIMIT_REACHED")}
-                  className="rounded-lg bg-[#e8e8e4] shadow-[0_0_12px_rgba(255,255,255,0.22)] px-3 py-1.5 text-xs font-medium text-neutral-900 hover:bg-[#f5f5f3]"
-                >
-                  {ui.upgradeCta}
-                </button>
               </div>
             </div>
           ) : null}
@@ -1816,7 +1808,7 @@ export function ChatWindow({
                 readOnly={isChatInputBlocked}
                 onFocus={() => {
                   if (isChatInputBlocked) {
-                    openPaywall("PAYWALL_OPEN_LIMIT_REACHED");
+                    openPaywall();
                   }
                 }}
                 className={`w-full resize-none rounded-xl border border-white/15 bg-[#101010] px-3 py-2 text-sm text-slate-100 outline-none ring-0 transition placeholder:text-slate-500 focus:border-white/40 ${
@@ -1874,7 +1866,7 @@ export function ChatWindow({
                 onClick={(event) => {
                   if (isChatInputBlocked) {
                     event.preventDefault();
-                    openPaywall("PAYWALL_OPEN_LIMIT_REACHED");
+                    openPaywall();
                   }
                 }}
                 className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-[#e8e8e4] text-neutral-900 shadow-[0_0_16px_rgba(255,255,255,0.32)] transition hover:bg-[#f5f5f3] disabled:cursor-not-allowed disabled:bg-slate-600 disabled:shadow-none"

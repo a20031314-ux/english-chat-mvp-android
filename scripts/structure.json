@@ -126,6 +126,7 @@
     "components/account/": "account",
     "api/account/": "account",
     "components/BillingScreen": "billing",
+    "components/PlanSheet": "billing",
     "components/PointStore": "billing",
     "components/PointsIcon": "billing",
     "components/NativeAdSlot": "billing",
