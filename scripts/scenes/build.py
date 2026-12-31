@@ -5,10 +5,12 @@
 입력(대사·시간·표현·낱말)은 커서 저장소에 없고 프로젝트 파일 voa-lets-learn/에 있다.
 - 장면: 말이 2.6초 넘게 비거나 해설(Professor Bot)이 끼면 끊는다 → 짧은 토막은 9초 안의 이웃에 붙이고, 62초가 넘으면 가운데 가까운 가장 큰 틈에서 나눈다.
 - 두 사람 이상·네 줄·12초가 안 되면 버린다(그런 장면이 셋이 안 되는 편만 혼잣말도 남긴다).
-- 표현은 그 말이 든 첫 장면에 한 번만, 다른 편에 같은 말이 있으면 그 줄을 "다른 장면에서"로.
-나옴: public/scenes/<편>.json · src/lib/scenes/episodes.json. 그림(public/scenes/s)은 stills.py. 분야·묶음과 편 제목(그 편의 핵심 표현 하나, 영어 그대로)은 list.json.
+- 표현은 그 편에서 그 말이 처음 나오는 줄에 한 번만.
+- 영상 하나: 이어지는 장면을 1분 안팎으로 묶는다(사용자 2026-12-31 "한편당 1분내외"). 장면 사이가 조용하면 그대로 이어 틀고, 해설이 끼면 건너뛴다(p = 트는 구간들).
+- 한국어 해석과 표현 설명은 ko/*.txt — "#편" 아래 그 편의 줄 번호대로 "번호 해석"(-는 대화가 아니라 뺄 줄), "x번호 언제 쓰는 말인지".
+나옴: public/scenes/<편>-<번호>.json · src/lib/scenes/clips.json. 그림(public/scenes/s)은 stills.py. 분야·묶음과 제목(그 영상에 나오는 말, 영어 그대로)은 list.json.
 """
-import json, os, re, sys
+import glob, json, os, re, sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -95,29 +97,56 @@ for e in D:
 for e in out:
     for s in e['scenes']:
         s['x']=[x for x in s['x'] if not any(y is not x and y['l']==x['l'] and y['a']<=x['a'] and y['b']>=x['b'] and (y['b']-y['a'])>(x['b']-x['a']) for y in s['x'])]
-# 다른 편에서 같은 말이 나오는 줄
-idx=[(e['id'],si,li,' '+' '.join(norm(l['t']))+' ') for e in out for si,s in enumerate(e['scenes']) for li,l in enumerate(s['lines']) if 's' in l and l['e']-l['s']>.6]
-n=0
-for e in out:
+def korean():
+    got={}
+    for path in sorted(glob.glob(ROOT+'/scripts/scenes/ko/*.txt')):
+        for row in open(path).read().splitlines():
+            if row.startswith('#'): here=got[row[1:].strip()]=({},{}); continue
+            if row: 
+                m=re.match(r'(x?)(\d+) (.+)$',row); here[1 if m[1] else 0][int(m[2])]=m[3]
+    return got
+def cut(D):
+    """장면 길이들 → 1분에 가장 가깝게 이어 묶은 [앞, 뒤) 자리들."""
+    best=[0];back=[0]
+    for j in range(1,len(D)+1):
+        t=lambda i:sum(D[i:j])
+        c,i=min((best[i]+((t(i)-60)/20)**2+(4 if t(i)<30 else 0)+max(0,t(i)-78)*.2,i) for i in range(j))
+        best.append(c); back.append(i)
+    out=[];j=len(D)
+    while j: out.append((back[j],j)); j=back[j]
+    return out[::-1]
+KO=korean();LIST=json.load(open(ROOT+'/scripts/scenes/list.json'))
+T={i:(p,g,says) for p,gs in LIST.items() for g,es in gs.items() for i,says in es.items()}
+ORDER=[i for gs in LIST.values() for es in gs.values() for i in es]
+V={e['id']:e['vocab'] for e in D};ROWS={e['id']:[r for r in e['rows'] if 'en' in r and r.get('s') is not None] for e in D}
+for old in glob.glob(ROOT+'/public/scenes/*.json'): os.remove(old)
+index=[]
+for e in sorted(out,key=lambda e:ORDER.index(e['id'])):
+    lines_ko,notes=KO[e['id']];n=m=0
     for s in e['scenes']:
-        for x in s['x']:
-            if len(x['k'].split())<2: continue
-            c=[(len(t),i,si,li) for i,si,li,t in idx if i!=e['id'] and f" {x['k']} " in t and len(t.split())>=len(x['k'].split())+1]
-            if c: 
-                c.sort(key=lambda z:abs(z[0]-40)); x['o']=list(c[0][1:]); n+=1
-T={i:(p,g,say) for p,gs in json.load(open(ROOT+'/scripts/scenes/list.json')).items() for g,es in gs.items() for i,say in es.items()};V={e['id']:e['vocab'] for e in D}
-idx=[]
-for e in out:
-    sc=[]
-    for s in e['scenes']:
-        L=[]
-        for l in s['lines']:
-            n=dict(l); n['t']=n['t'].replace('’',"'").replace('‘',"'"); t=' '+' '.join(norm(l['t']))+' '
-            v=[[x['en'],x['ko']] for x in V[e['id']] if f" {' '.join(norm(x['en']))} " in t][:4]
-            if v and 's' in l: n['v']=v
-            L.append(n)
-        sc.append({'a':s['a'],'b':s['b'],'lines':L,'x':[{k:v for k,v in x.items() if k!='k'} for x in s['x']]})
-    json.dump({'id':e['id'],'video':e['video'].replace('voa-video-ns.akamaized.net','voa-video.voanews.eu'),'scenes':sc},open(ROOT+f"/public/scenes/{e['id']}.json",'w'),ensure_ascii=False,separators=(',',':'))
-    p,g,say=T[e['id']]
-    idx.append({'id':e['id'],'purpose':p,'group':g,'say':say,'scenes':len(sc)})
-open(ROOT+'/src/lib/scenes/episodes.json','w').write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False) for x in idx)+'\n]\n')
+        for l in s['lines']: n+=1; l['k']=lines_ko.pop(n)
+        for x in s['x']: m+=1; x['n']=notes.pop(m)
+    assert not lines_ko and not notes,(e['id'],'해석이 줄 수와 안 맞음')
+    p,g,says=T[e['id']];cuts=cut([s['b']-s['a'] for s in e['scenes']])
+    assert len(cuts)==len(says),(e['id'],'제목 수가 안 맞음',len(cuts))
+    for c,((i,j),say) in enumerate(zip(cuts,says)):
+        L=[];X=[];P=[]
+        for s in e['scenes'][i:j]:
+            at={k:len(L)+q for q,k in enumerate(k for k,l in enumerate(s['lines']) if l['k']!='-')}
+            kept=[s['lines'][k] for k in at]
+            if not any('s' in l for l in kept): continue
+            a,b=s['a'],s['b']
+            if len(at)<len(s['lines']): b=min(b,max(l['e'] for l in kept if 's' in l)+.5)
+            talk=P and any(r['s']<a-.3 and r['e']>P[-1][1]+.3 for r in ROWS[e['id']])
+            if P and not talk and a-P[-1][1]<=8: P[-1][1]=round(b,2)
+            else: P.append([a,round(b,2)])
+            for l in kept:
+                n2=dict(l); n2['t']=n2['t'].replace('’',"'").replace('‘',"'"); t=' '+' '.join(norm(l['t']))+' '
+                v=[[x['en'],x['ko']] for x in V[e['id']] if f" {' '.join(norm(x['en']))} " in t][:4]
+                if v and 's' in l: n2['v']=v
+                L.append(n2)
+            X+=[{'l':at[x['l']],'a':x['a'],'b':x['b'],'ko':x['ko'],'n':x['n']} for x in s['x']]
+        id=f"{e['id']}-{c+1}"
+        json.dump({'id':id,'video':e['video'].replace('voa-video-ns.akamaized.net','voa-video.voanews.eu'),'p':P,'lines':L,'x':X},open(ROOT+f'/public/scenes/{id}.json','w'),ensure_ascii=False,separators=(',',':'))
+        index.append({'id':id,'purpose':p,'group':g,'say':say})
+open(ROOT+'/src/lib/scenes/clips.json','w').write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False) for x in index)+'\n]\n')

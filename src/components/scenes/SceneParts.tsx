@@ -5,66 +5,63 @@ import { Attempt } from "@/components/speech/Attempt";
 import type { Locale, UICopy } from "@/lib/copy";
 import { listenOnce } from "@/lib/roleplay/listen";
 import { compareToTarget } from "@/lib/roleplay/practice";
-import { asWritten, type Piece, type SceneExpression } from "@/lib/scenes/scenes";
+import { asWritten, type Piece, type Span } from "@/lib/scenes/scenes";
 import { translateUtterance } from "@/lib/translateUtterance";
 import { usePremium } from "@/contexts/PremiumContext";
 
-export type SceneVideoHandle = { play: (from: number, to: number, onEnd?: () => void) => void; pause: () => void };
+export type SceneVideoHandle = { play: (spans: Span[], onEnd?: () => void) => void; pause: () => void; time: () => number };
 
 /**
- * 장면 영상 — 구간만 튼다. 원본은 아래쪽 1/4에 영어 자막이 박혀 있어 그만큼 잘라 넓은 화면으로 보인다
- * (자막은 우리가 켜고 끈다). 누르면 멈춤·다시, 구간이 끝난 뒤엔 그 구간을 한 번 더.
+ * 영상 — 주어진 구간들만 차례로 튼다. 원본은 아래쪽 1/4에 영어 자막이 박혀 있어 그만큼 잘라 넓은 화면으로 보인다.
+ * 누르면 멈춤·다시, 구간이 끝난 뒤에 누르면 onMore(이어 볼 곳은 부르는 쪽이 정함).
  */
-export function SceneVideo({ src, poster, ui, ref, onTime, onFail }: { src: string; poster: string; ui: UICopy; ref: Ref<SceneVideoHandle>; onTime?: (seconds: number) => void; onFail?: () => void }) {
+export function SceneVideo({ src, poster, ui, ref, onTime, onMore, onFail }: { src: string; poster: string; ui: UICopy; ref: Ref<SceneVideoHandle>; onTime: (seconds: number) => void; onMore: () => void; onFail: () => void }) {
   const video = useRef<HTMLVideoElement>(null);
-  type Clip = { from: number; to: number; onEnd?: () => void };
-  const clip = useRef<Clip | null>(null);
-  const last = useRef<Clip | null>(null);
+  const run = useRef<{ spans: Span[]; at: number; onEnd?: () => void } | null>(null);
   const time = useRef(onTime);
   useEffect(() => {
     time.current = onTime;
   }, [onTime]);
   const [state, setState] = useState<"still" | "loading" | "on" | "paused" | "ended">("still");
 
-  const run = useCallback((next: Clip) => {
-      const node = video.current;
-      if (!node) return;
-      const { from } = next;
-      clip.current = next;
-      last.current = next;
-      const start = () => {
-        node.currentTime = from;
-        void node.play().catch(() => setState("paused"));
-      };
-      setState((now) => (now === "still" ? "loading" : now));
-      if (node.readyState >= 1) start();
-      else {
-        node.addEventListener("loadedmetadata", start, { once: true });
-        node.load();
-      }
+  const play = useCallback((spans: Span[], onEnd?: () => void) => {
+    const node = video.current;
+    if (!node || !spans.length) return;
+    const now = { spans, at: 0, onEnd };
+    run.current = now;
+    const start = () => {
+      if (run.current !== now) return;
+      node.currentTime = spans[0]![0];
+      void node.play().catch(() => setState("paused"));
+    };
+    setState((was) => (was === "still" ? "loading" : was));
+    if (node.readyState >= 1) start();
+    else {
+      node.addEventListener("loadedmetadata", start, { once: true });
+      node.load();
+    }
   }, []);
-  useImperativeHandle(ref, () => ({
-    play: (from, to, onEnd) => run({ from, to, onEnd }),
-    pause: () => {
-      clip.current = null;
-      last.current = null;
-      video.current?.pause();
-    },
-  }), [run]);
+  useImperativeHandle(ref, () => ({ play, pause: () => video.current?.pause(), time: () => video.current?.currentTime ?? 0 }), [play]);
 
   // 구간 끝을 놓치지 않게 화면 그릴 때마다 본다(timeupdate는 1초에 네 번뿐).
   useEffect(() => {
     let frame = 0;
     const tick = () => {
       const node = video.current;
-      const now = clip.current;
+      const now = run.current;
       if (node && now && !node.paused && !node.seeking) {
-        time.current?.(node.currentTime);
-        if (node.currentTime >= now.to || node.ended) {
-          clip.current = null;
-          node.pause();
-          setState("ended");
-          now.onEnd?.();
+        time.current(node.currentTime);
+        if (node.currentTime >= now.spans[now.at]![1] || node.ended) {
+          const next = now.spans[now.at + 1];
+          if (next) {
+            now.at += 1;
+            node.currentTime = next[0];
+          } else {
+            run.current = null;
+            node.pause();
+            setState("ended");
+            now.onEnd?.();
+          }
         }
       }
       frame = requestAnimationFrame(tick);
@@ -83,11 +80,8 @@ export function SceneVideo({ src, poster, ui, ref, onTime, onFail }: { src: stri
   const toggle = () => {
     const node = video.current;
     if (!node) return;
-    if (!clip.current) {
-      if (last.current) run(last.current);
-      return;
-    }
-    if (node.paused) void node.play().catch(() => undefined);
+    if (!run.current) onMore();
+    else if (node.paused) void node.play().catch(() => undefined);
     else node.pause();
   };
 
@@ -101,15 +95,15 @@ export function SceneVideo({ src, poster, ui, ref, onTime, onFail }: { src: stri
         className="absolute inset-x-0 top-0 w-full"
         onPlaying={() => setState("on")}
         onWaiting={() => setState("loading")}
-        onPause={() => setState(clip.current ? "paused" : "ended")}
+        onPause={() => setState(run.current ? "paused" : "ended")}
         onError={onFail}
       />
-      {/* 첫 그림이 오기 전에는 그 장면 사진. */}
+      {/* 첫 그림이 오기 전에는 그 영상의 사진. */}
       {state === "still" || state === "loading" ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={poster} alt="" className={`absolute inset-0 h-full w-full object-cover ${state === "loading" ? "animate-pulse" : ""}`} />
       ) : null}
-      {state === "paused" ? (
+      {state === "paused" || state === "ended" ? (
         <span aria-hidden className="absolute inset-0 grid place-items-center">
           <span className="grid h-14 w-14 place-items-center rounded-full bg-black/55 ps-1 text-heading text-white">▶</span>
         </span>
@@ -145,58 +139,28 @@ export function Meaning({ text, line, ko, locale, className }: { text: string; l
   ) : null;
 }
 
-/** 대사 글: 표현은 밝은 밑줄, hide에 든 표현은 빈칸. */
-export function LineText({ pieces, hide = false, only }: { pieces: readonly Piece[]; hide?: boolean; only?: number }) {
+/** 대사 글 — 아래에 설명이 붙은 표현은 굵은 밑줄. */
+export function LineText({ pieces }: { pieces: readonly Piece[] }) {
   return (
     <span dir="ltr" lang="en">
-      {pieces.map((piece, index) => {
-        const on = piece.x !== null && (only === undefined || only === piece.x);
-        if (!on) return <span key={index}>{piece.text}</span>;
-        return hide ? (
-          <span key={index} data-blank className="mx-0.5 inline-block rounded-lg bg-white/10 align-baseline text-transparent select-none" aria-hidden>
-            {piece.text}
-          </span>
+      {pieces.map((piece, index) =>
+        piece.x === null ? (
+          <span key={index}>{piece.text}</span>
         ) : (
-          <span key={index} className="font-semibold text-platinum underline decoration-warn decoration-2 underline-offset-4">
+          <span key={index} className="font-semibold underline decoration-warn decoration-2 underline-offset-4">
             {piece.text}
           </span>
-        );
-      })}
+        ),
+      )}
     </span>
   );
 }
 
-/**
- * 한 번 말해 보기 — 배운 표현은 빈칸(뜻이 아래에), [보기]를 누르거나 말하고 나면 열린다. 점수는 없고 들린 대로만 보인다.
- */
-export function SayBox({
-  pieces,
-  only,
-  expressions,
-  line,
-  hide,
-  ui,
-  locale,
-  onSaid,
-  onReveal,
-  children,
-}: {
-  pieces: readonly Piece[];
-  only?: number;
-  expressions: readonly SceneExpression[];
-  line: string;
-  hide: boolean;
-  ui: UICopy;
-  locale: Locale;
-  onSaid?: (heard: string) => void;
-  onReveal?: () => void;
-  /** 말한 뒤 이어 갈 버튼. */
-  children?: React.ReactNode;
-}) {
+/** 따라 말하기 — 🎤을 누르고 그 줄을 말하면 들린 대로 보인다. 점수는 없다. */
+export function SayLine({ line, ui, onStart }: { line: string; ui: UICopy; onStart: () => void }) {
   const { isPremium } = usePremium();
-  const [open, setOpen] = useState(!hide);
   const [listening, setListening] = useState(false);
-  const [heard, setHeard] = useState<string | null>(null);
+  const [heard, setHeard] = useState("");
   const endNow = useRef<(() => void) | null>(null);
   const live = useRef(true);
   useEffect(() => {
@@ -206,15 +170,15 @@ export function SayBox({
       endNow.current?.();
     };
   }, []);
-  const targets = pieces.filter((piece) => piece.x !== null && (only === undefined || only === piece.x));
 
   const say = async () => {
     if (listening) {
       endNow.current?.();
       return;
     }
+    onStart();
     setListening(true);
-    setHeard(null);
+    setHeard("");
     let got = "";
     try {
       got = (await listenOnce({ language: "en", isPremium, onReady: (end) => (endNow.current = end) })).heard;
@@ -225,50 +189,26 @@ export function SayBox({
     if (!live.current) return;
     setListening(false);
     setHeard(got);
-    if (!got) return;
-    setOpen(true);
-    onSaid?.(got);
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1.5">
-        <p dir="ltr" className="text-title leading-relaxed text-ink">
-          <LineText pieces={pieces} hide={!open} only={only} />
-        </p>
-        {targets.map((piece) => (
-          <Meaning key={piece.x} text={piece.text} line={line} ko={expressions[piece.x!]?.ko} locale={locale} />
-        ))}
-      </div>
+    <div>
+      <button
+        type="button"
+        onClick={() => void say()}
+        data-say
+        aria-label={listening ? ui.roleplayPracticeListening : ui.scriptSay}
+        aria-pressed={listening}
+        className={`grid h-12 w-12 place-items-center rounded-full text-title ${listening ? "animate-pulse bg-warn" : "bg-white/10"}`}
+      >
+        <span aria-hidden>🎤</span>
+      </button>
       {heard ? <Attempt outcomes={compareToTarget(line, asWritten(line, heard)).outcomes} ui={ui} /> : null}
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => void say()}
-          data-say
-          className={`min-h-12 flex-1 rounded-full px-5 text-body font-semibold ${listening ? "animate-pulse bg-warn text-canvas" : heard ? "border border-line text-ink" : "tb-btn"}`}
-        >
-          {listening ? ui.roleplayPracticeListening : ui.scriptSay}
-        </button>
-        {!open && !listening ? (
-          <button
-            type="button"
-            onClick={() => {
-              setOpen(true);
-              onReveal?.();
-            }}
-            className="min-h-12 px-3 text-body text-slate-400"
-          >
-            {ui.flipReveal}
-          </button>
-        ) : null}
-        {listening ? null : children}
-      </div>
     </div>
   );
 }
 
-/** 본 영상·본 장면 — 그림 오른쪽 위 ✓(그림 칸은 relative). */
+/** 본 영상 — 그림 오른쪽 위 ✓(그림 칸은 relative). */
 export function SeenMark({ label }: { label: string }) {
   return (
     <span role="img" aria-label={label} title={label} className="absolute end-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-black/70 text-note font-bold text-white">
