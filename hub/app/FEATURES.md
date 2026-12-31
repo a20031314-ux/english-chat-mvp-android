@@ -28,7 +28,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| AI 튜터 카드 | 회화 탭 맨 위 — 고른·팔로우한 튜터마다 한 칸, [통화 \| 채팅], 숙제 줄·점 | 2 My · 4 사람 | `components/AiTutorRow.tsx` · `lib/tutorFollows.ts` |  |
+| AI 튜터 카드 | 회화 탭 맨 위 — 고른·팔로우한 튜터마다 한 칸, [통화 \| 채팅], 숙제 줄·점(시험이 없는 언어만) | 2 My · 4 사람 | `components/AiTutorRow.tsx` · `lib/tutorFollows.ts` |  |
 | 문장 고치기 `lineFixTitle` | 숨김(`lib/sentenceFixOpen.ts`) — 회화 탭에서 문장을 쓰면 고친 줄·까닭·더 자연스럽게(학습 언어), 편한 말이면 학습 언어로 어떻게 말하는지 → 듣기·분석·사전 주석. 마지막 세 줄과 [고친 문장 ›] 전체(쉰 줄까지)는 이 폰에만 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/SentenceFix.tsx` · `lib/sentenceFixOpen.ts` · `lib/sentenceFix.ts` · `lib/fixedLines.ts` · `lib/correctionResult.ts` |  |
 | 1:1 메시지 `homeTabMessages` (화면: 메시지) | 숨김(`lib/community.ts`) — 요청 → 열림, 📞 둘만의 비공개 방 | 1 메인 · 4 사람 | `components/rooms/RoomDm.tsx` |  |
 | 단체방 | 숨김(`lib/community.ts`) — 단체 대화 · 팀 워크스페이스 · 📞 단체방 통화 | 1 메인 · 4 사람 | `components/rooms/RoomGroups.tsx` · `components/rooms/TeamSpace.tsx` |  |
@@ -57,8 +57,8 @@
 | 통화 `homeTabCall` | 📞 하나 — 고르기 없이 인사, 튜터는 대화만(요즘 퀴즈로 배운 말이 나오는 화제·가끔 내 쪽 것을 설명해 달라고), 고친 말은 코치(같은 언어 짝 튜터) 띠가 내 얼굴 아래 소리 없이 — 따라 말하면 앱이 낱말 대조로 ✓, 내 말 기다리기(멈춘 뒤 0.9~2초, 튜터 프로필·통화 ⓘ에서 고름, 기본 1.8초) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/CallHost.tsx` · `components/RoleplayScreen.tsx` · `lib/roleplay/transcriptMarks.ts` · `lib/roleplay/recentLearned.ts` | 통화 문 넷(자유대화·🎓 수업·🎲 게임 스무고개·🧑‍🏫 가르치기) · 수업 튜터가 말로 짚고 다시 말해 보기 · 수업 계획(틀 셋·칠판 카드·⏭ 다음 문장·숙제 리뷰) |
 | 통화 끝 화면 | 요약 한 줄 · 튜터 메모 · 이렇게도 말할 수 있었어요 · 전체 대본 · 통화 정리 · 이번 통화의 고쳐 씀 | 1 메인 · 2 My · 3 AI | `components/roleplay/CallParts.tsx` · `components/roleplay/CallRecap.tsx` |  |
 | 이렇게도 말할 수 있었어요 `replayTitle` | 끝난 대본으로 대화 시뮬레이션 하나(통화 흐름 그대로 → 짧게 끝낸 곳에서 한 걸음 더) — 바뀐 조각만 빈칸 → 말하기 → 한 줄 전체 | 3 AI | `components/roleplay/CallReplay.tsx` | 장면 둘(같은 흐름 · 한 걸음 더/다른 갈래) |
-| 숙제 `homeworkTag` | 코치가 하나라도 고친 통화 끝 — [퀴즈 \| 대화](퀴즈는 고친 말·장면 조각), 숙제 줄은 회화의 튜터 카드·홈 오늘의 학습 | 2 My · 3 AI · 4 사람 | `lib/roleplay/homeworkQuiz.ts` |  |
-| 통화 기록 `callRecordsTitle` | 회화 탭 지난 통화 다섯 → 전체 — 한 목록, 이어서 하기·돌아보기(이 폰) | 2 My · 3 AI · 4 사람 | `components/CallList.tsx` · `lib/roleplay/callStore.ts` |  |
+| 숙제 `homeworkTag` | 코치가 하나라도 고친 통화 끝 — [퀴즈 \| 대화](퀴즈는 고친 말·장면 조각), 숙제 줄은 튜터 프로필 · 시험이 없는 언어는 회화의 튜터 카드·홈 오늘의 학습에도 | 2 My · 3 AI · 4 사람 | `lib/roleplay/homeworkQuiz.ts` |  |
+| 통화 기록 `callRecordsTitle` | 회화 탭 통화 기록 줄 → 전체(시험이 없는 언어는 지난 통화 다섯도) — 한 목록, 이어서 하기·돌아보기(이 폰) | 2 My · 3 AI · 4 사람 | `components/CallList.tsx` · `lib/roleplay/callStore.ts` |  |
 
 ### 친구 초대·보상
 
