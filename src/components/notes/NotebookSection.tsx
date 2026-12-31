@@ -17,6 +17,7 @@ import { maybeShowInterstitial } from "@/lib/ads";
 import { apiUrl } from "@/lib/apiBase";
 import { onAppIntent, sendAppIntent } from "@/lib/appIntents";
 import { entitlementHeaders } from "@/lib/billing/billingService";
+import { useIdentity } from "@/lib/billing/useIdentity";
 import type { UICopy } from "@/lib/copy";
 import type { ReviewMap } from "@/lib/curriculum/dailyPlan";
 import type { RedoItem } from "@/lib/curriculum/frameRedo";
@@ -64,22 +65,42 @@ export function NotebookSection({ ui, locale, language, isPremium, view }: { ui:
   useScriptPack(language);
   useItemStats(language);
   const [book, setBook] = useState<Book | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [tries, setTries] = useState(0);
+  const identity = useIdentity();
   useEffect(() => {
+    if (!identity) return;
     let cancelled = false;
     fetch(apiUrl(`/api/notebook?lang=${encodeURIComponent(language)}&ui=${encodeURIComponent(locale)}&scripts=1&logDays=366`), {
       headers: entitlementHeaders(isPremium),
     })
       .then((response) => (response.ok ? response.json() : null))
       .then((body: Book | null) => {
-        if (!cancelled && body?.nodes) setBook({ ...body, stages: body.stages ?? [], custom: body.custom ?? [], renames: body.renames ?? {}, cards: body.cards ?? [] });
+        if (cancelled) return;
+        if (!body?.nodes || !body.stages?.length) return setFailed(true);
+        setFailed(false);
+        setBook({ ...body, stages: body.stages, custom: body.custom ?? [], renames: body.renames ?? {}, cards: body.cards ?? [] });
       })
-      .catch(() => undefined);
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
     return () => {
       cancelled = true;
     };
-  }, [language, locale, isPremium]);
+  }, [language, locale, isPremium, identity, tries]);
 
-  if (!book || !book.stages.length) return null;
+  if (!book)
+    return failed ? (
+      <LoadAgain
+        ui={ui}
+        onAgain={() => {
+          setFailed(false);
+          setTries((n) => n + 1);
+        }}
+      />
+    ) : (
+      <p className="text-note text-slate-400">{ui.loading}</p>
+    );
   const nameOf = (id: string) => book.custom.find((node) => node.id === id)?.name ?? book.renames[id] ?? book.nodes.find((node) => node.id === id)?.name ?? "";
   const grammarName = (stage: number, index: number) => {
     const node = book.nodes.find((one) => one.chapter === "grammar" && one.stage === stage && one.index === index);
@@ -87,6 +108,18 @@ export function NotebookSection({ ui, locale, language, isPremium, view }: { ui:
   };
   const shared = { ui, locale, language, book, grammarName };
   return view === "home" ? <HomeBody {...shared} /> : <LogBody {...shared} nameOf={nameOf} isPremium={isPremium} />;
+}
+
+/** 서버에서 기록을 못 읽었을 때 — 빈 화면 대신. */
+export function LoadAgain({ ui, onAgain }: { ui: UICopy; onAgain: () => void }) {
+  return (
+    <div data-load-again className="flex flex-col items-start gap-3">
+      <p className="text-note text-slate-300">{ui.mapFailed}</p>
+      <button type="button" onClick={onAgain} className="min-h-11 rounded-full bg-platinum px-5 text-note font-semibold text-canvas">
+        {ui.opicRetry}
+      </button>
+    </div>
+  );
 }
 
 type BodyProps = { ui: UICopy; locale: string; language: string; book: Book; grammarName: (stage: number, index: number) => string };

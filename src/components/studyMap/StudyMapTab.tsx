@@ -4,11 +4,12 @@ import { TabTitle } from "@/components/TabIcons";
 import { saveLettersFirst } from "@/lib/curriculum/lettersFirst";
 import { useEffect, useState } from "react";
 import { usePremium } from "@/contexts/PremiumContext";
+import { useIdentity } from "@/lib/billing/useIdentity";
 import { apiUrl } from "@/lib/apiBase";
 import { entitlementHeaders } from "@/lib/billing/billingService";
 import type { UICopy } from "@/lib/copy";
 import { fetchStudyMap } from "@/lib/studyMapClient";
-import { NotebookSection, type StudyView } from "@/components/notes/NotebookSection";
+import { LoadAgain, NotebookSection, type StudyView } from "@/components/notes/NotebookSection";
 import { FirstCheck } from "@/components/studyMap/FirstCheck";
 import { startStageOf } from "@/lib/curriculum/firstCheck";
 import { saveFillCheck } from "@/lib/curriculum/fillCheck";
@@ -19,6 +20,7 @@ type StageRef = { id: string; order: number };
  * 홈 탭(view="home")과 기록 탭(view="log") — 시험이 없는 학습 언어에만(lib/exams.ts wordQuizOpen). 본문은 NotebookSection.
  * 학습 언어로 처음 열면(서버에 단계가 없음) 어느 쪽이든 첫 측정(FirstCheck) → 결과 단계를 서버에(POST /api/learner/self-check), 건너뛰면 1단계.
  * 옛 지도 기록(api/curriculum)이 있는 사람도 시작한 것으로 본다.
+ * 사용자가 정해지기 전에는 묻지 않고(useIdentity), 단계를 못 읽었으면 첫 측정 대신 [다시 시도] — 배우던 사람의 단계를 덮지 않게.
  */
 export function StudyMapTab({ ui, locale, targetLanguage, view }: { ui: UICopy; locale: string; targetLanguage: string; view: StudyView }) {
   const { isPremium } = usePremium();
@@ -27,20 +29,30 @@ export function StudyMapTab({ ui, locale, targetLanguage, view }: { ui: UICopy; 
   const [stages, setStages] = useState<StageRef[] | null>(null);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [unread, setUnread] = useState(false);
+  const [tries, setTries] = useState(0);
+  const identity = useIdentity();
 
   useEffect(() => {
+    if (!identity) return;
     let cancelled = false;
+    const miss = () => {
+      if (!cancelled) setUnread(true);
+    };
     void fetchStudyMap(targetLanguage, isPremium).then((result) => {
+      if (!result.ok && result.error !== "identity") return miss();
       if (!cancelled) setHasMap(result.ok && Boolean(result.record.map));
     });
     void fetch(apiUrl(`/api/learner/self-check?lang=${encodeURIComponent(targetLanguage)}`), { headers: entitlementHeaders(isPremium) })
-      .then((response) => (response.ok ? response.json() : null))
+      .then((response) => {
+        // 401 = 로그인하지 않은 웹(기록이 없음). 그 밖의 실패는 기록이 있는지 모르는 것.
+        if (!response.ok && response.status !== 401) throw new Error(`self-check ${response.status}`);
+        return response.ok ? response.json() : null;
+      })
       .then((data: { selfCheck?: { stage?: string } | null } | null) => {
         if (!cancelled) setChosenStage(data?.selfCheck?.stage ?? null);
       })
-      .catch(() => {
-        if (!cancelled) setChosenStage(null);
-      });
+      .catch(miss);
     void fetch(apiUrl(`/api/curriculum/stages?lang=${encodeURIComponent(targetLanguage)}&ui=${encodeURIComponent(locale)}`), { headers: entitlementHeaders(isPremium) })
       .then((response) => (response.ok ? response.json() : null))
       .then((body: { stages?: StageRef[] | null } | null) => {
@@ -52,7 +64,7 @@ export function StudyMapTab({ ui, locale, targetLanguage, view }: { ui: UICopy; 
     return () => {
       cancelled = true;
     };
-  }, [targetLanguage, locale, isPremium]);
+  }, [targetLanguage, locale, isPremium, identity, tries]);
 
   const loading = hasMap === null || chosenStage === undefined || stages === null;
   const started = Boolean(hasMap || chosenStage);
@@ -83,7 +95,15 @@ export function StudyMapTab({ ui, locale, targetLanguage, view }: { ui: UICopy; 
         <TabTitle tab={view === "home" ? "map" : "log"} label={view === "home" ? ui.homeTabProfile : ui.fillRecords} />
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
-        {loading ? (
+        {unread && !started ? (
+          <LoadAgain
+            ui={ui}
+            onAgain={() => {
+              setUnread(false);
+              setTries((n) => n + 1);
+            }}
+          />
+        ) : loading ? (
           <p className="text-sm text-slate-400">{ui.loading}</p>
         ) : started ? (
           <div className="mx-auto max-w-2xl">
