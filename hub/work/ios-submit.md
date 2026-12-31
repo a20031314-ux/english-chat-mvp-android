@@ -1,7 +1,7 @@
 # iOS 제출 묶음 (2026-12-31)
 
 > 지금 무엇을 어떤 순서로 하면 App Store에 나가는지, 그리고 App Store Connect에 붙여 넣을 글. 지난 경위는 `drafts/ios-launch.md`.
-> 범위: 배우는 언어는 영어만(앱 언어는 14개), 하단 탭은 시험 · 회화 · 영상 학습, 상단 공지·제보 게시판. 다른 학습 언어·문장 고치기·사람 기능·AI 채팅 화면·광고·Google 로그인·영상 링크 넣기 없음, 준비 중인 시험 유형과 모의고사 줄은 안 보임. 앱 ID 6824542951.
+> 범위: 배우는 언어는 영어만(앱 언어는 14개), 하단 탭은 시험 · 회화 둘, 상단 공지·제보 게시판. 영상 학습·사용법·다른 학습 언어·문장 고치기·사람 기능·AI 채팅 화면·광고·Google 로그인 없음, 준비 중인 시험 유형과 모의고사 줄은 안 보임. 앱 ID 6824542951.
 > **아직 안 정해진 것: 앱 이름, 요금 구성.** 아래에서 `〔이름〕`과 "상품" 줄만 바뀐다.
 
 ## 순서
@@ -26,7 +26,7 @@
 2. 통화: 마이크 허용 **직후 바로** 듣고 말하나. 앱을 껐다 켠 뒤도 한 번. 틀리게 말하면 코치 카드가 뜨나.
 3. 오픽 문제 카드(기기 점검 없이 바로 문항): 재생을 눌러 질문 음성 → **질문이 끝난 뒤 뜨는 마이크 허용 창** → 허용하면 녹음이 시작되나 → 무료는 내 녹음 듣기, 스크립트 공부, 답안 분석 🔒(→ 결제 화면), 다음 문제, 구독하면 분석 결과 → 다시 말하기. 마이크를 처음 묻는 상태(새로 설치)에서 한 번. 아이폰에서 아직 한 번도 안 해 봄.
 4. 오픽 모의고사 40분(샌드박스 구독 뒤): 화면이 안 꺼지는지, 다른 앱에 갔다 와도 이어지는지.
-5. 토익·토플 문제 다섯 개 한 판, 영상 재생과 소리.
+5. 토익·토플 문제 다섯 개 한 판. 계정 창에서 앱 언어 바꾸기.
 6. 상단 💬 게시판: 제보하기(사진 고르기·찍기), 게시판에 올리기, 신고, 차단, 내 글 삭제.
 7. 결제(샌드박스): 상품 이름·가격, 구독, 포인트, 복원.
 
@@ -57,7 +57,7 @@ AI 튜터와 통화하고, 틀린 문장은 바로 고쳐 보세요. 오픽 말�
 
 키워드(100자, 쉼표로):
 ```
-영어회화,영어공부,말하기시험,전화영어,영어말하기,영어듣기,스피킹,문장교정,발화,모의고사,영어영상,AI튜터
+영어회화,영어공부,말하기시험,전화영어,영어말하기,영어듣기,스피킹,문장교정,발화,모의고사,영어시험,AI튜터
 ```
 
 설명:
@@ -69,9 +69,6 @@ AI 튜터와 통화하고, 틀린 문장은 바로 고쳐 보세요. 오픽 말�
 
 ■ 영어 시험 연습
 오픽은 문장 틀과 모범답안으로 내 스크립트를 만들고, 질문을 듣고 한 문제씩 말해 봅니다. 구독하면 답변마다 고칠 문장을 분석해 주고, 40분 모의고사로 예상 등급 범위를 볼 수 있습니다. 토익은 단문 빈칸(Part 5), 토플은 문장 만들기를 풀고 까닭을 확인합니다. 문제는 모두 직접 만든 것입니다.
-
-■ 영상으로 배우기
-매달 고른 영상을 영어 자막으로 보고, 문장마다 다시 듣고 분석합니다.
 
 앱 화면과 설명은 한국어를 포함한 14개 언어로 볼 수 있습니다.
 
@@ -94,7 +91,7 @@ Call an AI tutor and fix your sentences as you go. Prepare OPIc-style answers wi
 
 키워드:
 ```
-conversation,learn,practice,esl,speaking,fluency,listening,grammar,mock,test,exam,phone,call,video
+conversation,learn,practice,esl,speaking,fluency,listening,grammar,mock,test,exam,phone,call,prep
 ```
 
 설명:
@@ -106,9 +103,6 @@ The tutor starts the conversation. When a sentence is wrong, the corrected versi
 
 ENGLISH TEST PRACTICE
 OPIc: build your own script from sentence patterns and sample answers, then answer one question at a time. A subscription adds analysis of each answer and a 40-minute mock test with an estimated level range. TOEIC: incomplete sentences (Part 5). TOEFL: build a sentence. All questions are our own.
-
-LEARN WITH VIDEOS
-A monthly selection with English subtitles. Replay and analyze any sentence.
 
 The app itself is available in 14 languages.
 
@@ -131,9 +125,8 @@ How to review
 1. Launch: accept the consent screen (it names the AI providers that receive text and voice: OpenAI, Anthropic, ElevenLabs, Mistral AI), then pick one of two English tutors.
 2. AI call: second tab (speech bubble) > Call. Allow the microphone and speak. Corrections appear on screen during the call.
 3. Tests: first tab. For OPIc, tap the question card, press play, then answer; microphone access is requested after the first question plays. The answer is recorded on the device. Analysis of answers and the 40-minute mock test (lock icon) require a subscription; without one, the app offers script practice and the plan screen. TOEIC and TOEFL are multiple-choice and word-order questions.
-4. Videos: third tab. Videos play in YouTube's official embedded player. Nothing is downloaded.
-5. Subscriptions: "Plan" at the top right. Terms of Use, Privacy Policy and Restore Purchases are on the same screen.
-6. Account deletion: profile icon in the top bar > Edit > Delete account.
+4. Subscriptions: "Plan" at the top right. Terms of Use, Privacy Policy and Restore Purchases are on the same screen.
+5. Account deletion: profile icon in the top bar > Edit > Delete account.
 
 User-generated content is limited to one notices and reports board (speech bubble in the top bar). Members can post text reports about the app; names, profiles, images and direct messages are not shown or available there. Posts are checked by automated moderation before they appear, every post can be reported, its author can be blocked, a post reported by three people is hidden until we review it, and the operator can remove any post. Reading needs no account; posting needs one.
 The app is not affiliated with ACTFL or ETS. All test questions were written for this app.
