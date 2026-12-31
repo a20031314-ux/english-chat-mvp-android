@@ -41,10 +41,10 @@
 │          └ 기록(kit.Past — ItemPast [전체 | 틀린 문제] → 그 문제 다시, examSolved.v1.<시험>)
 │          오픽 = opic/OpicExam opicKit(유형 묶음·지금 풀 문제 lib/exam/opic/kit.ts) — 같은 화면이 들어온 곳만 다름
 │              한 문제(카드·유형 하나): opic/QuestionScreen → 저절로 분석 → opic/Result QuestionDetail → 다음 문제 · 유형별 학습 opic/Drill DrillSetup: 유형 하나 한 문항이면 바로, 그 밖은(유료) 말하기 수준 → 1·3·5·10문항(drill.ts pickDrill)
-│              실전 모의고사: 설문 opic/Mock SurveyScreen(survey.ts) → 말하기 수준·기기 점검 opic/Setup → 연습 문항 → 시작 안내 BeginScreen → 12·15문항(mock.ts planMock — 비중은 /api/exam/opic/weights, 못 받으면 앱에 든 weights.json) · 7번 뒤 RelevelScreen → replanMock · 40분이면 끝
+│              실전 모의고사: 회차 opic/Mock SetsScreen(sets.ts 1~5회, 아래 버튼 = 안 푼 첫 회차) 또는 내 설문으로 풀기 → SurveyScreen(survey.ts) → 말하기 수준·기기 점검 opic/Setup → 연습 문항 → 시작 안내 BeginScreen → 12·15문항(회차는 sets.ts setPlan, 설문은 mock.ts planMock — 비중은 /api/exam/opic/weights, 못 받으면 앱에 든 weights.json) · 7번 뒤 RelevelScreen → replanMock · 40분이면 끝
 │              분석: client.ts → /api/exam/opic/listen 글로 옮기기 · analyze 문항마다 answer → report → opic/Result(등급·답한 정도·[약한 유형 연습]은 모의고사만) · 다시 답변 again. 질문은 bank.ts
 │              무료·유료: /api/exam/opic/access(서버 lib/server/opicAccess.ts — 한 달 몫). 무료는 한 문제만 풀고 끝나면 opic/Doors FreeEnd(내 녹음 · 스크립트 › · 답안 분석 🔒 → 결제 화면 · 맨 아래 [다음 문제]), 모의고사·여러 개 고르기·다시 답변 → 결제 화면. 유료 몫이 모자라면 UsedUp
-│              스크립트 opic/Study: 유형 일곱 → [문장 틀 | 모범답안](study.json) → 내 스크립트(scripts.ts opicScripts.v1) → 이 유형 풀기
+│              스크립트 opic/Study: 유형 일곱 → 시험 질문 → 스크립트 전체(등급 탭, study.json) → 문장 하나(뜻·듣기·분석 시트·DictNotes·따라 말하기 sayLine compareOnly·상황 문장 study.ts framesFor) → 내 스크립트(scripts.ts opicScripts.v1, 같은 두 화면) → 이 유형 풀기
 │              기록: 모의고사 · 연습 목록 → 그 결과. IndexedDB opicExam(store.ts)
 │          기록 저장: 이 폰 + 로그인했으면 계정(lib/exam/sync.ts → /api/exam/records, AppHome이 앱을 열 때 켬). 바꿀 때마다 marks.ts에 표시 → 계정에서 받으면 열린 화면이 다시 읽음(onExamRecords). 녹음은 이 폰에만, 로그아웃하면 이 폰에서 지움
 │          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(모의고사 결과만)
@@ -147,11 +147,11 @@
 
 ### 말하기·통화 공용 부품 — 한 줄 말해 보기, 통화 화면 조각·말풍선 얼굴 자리 (AI 통화·사람 통화·채팅·My가 같이 씀) `speech`
 - 화면: `TutorSettings` · `speech/Attempt` · `speech/CallKit`
-- 다른 영역이 씀: `TutorSettings` ← AI 채팅, 사람 탭 · `speech/Attempt` ← AI 통화, 홈·기록 탭, 영상 회화 탭 · `speech/CallKit` ← 회화 탭, AI 채팅, AI 통화, Room 탭
+- 다른 영역이 씀: `TutorSettings` ← AI 채팅, 사람 탭 · `speech/Attempt` ← AI 통화, 홈·기록 탭, 시험 탭, 영상 회화 탭 · `speech/CallKit` ← 회화 탭, AI 채팅, AI 통화, Room 탭
 
 ### 문장분석·표현 시트 (여러 화면에서 열림) `sheet`
 - 화면: `AnalyzableEnglish` · `EnglishAnalysisProvider` · `EnglishAnalysisViewer` · `ExpressionInsightProvider` · `ExpressionInsightSheet` · `FindInMy` · `SelectableEnglishText` · `SentenceAskPanel` · `TTSButton` · `VocabPreviewProvider` · `VocabSenseList` · `VocabWordPreview`
-- API: `expression-ask` · `expression-insight` · `expression-units` · `learning-spans` · `translate`(여러 영역 7곳) · `tts`(AI 통화, 홈·기록 탭, 시험 탭, 영상 회화 탭) · `vocab/gloss` · `vocab`
+- API: `expression-ask` · `expression-insight` · `expression-units` · `learning-spans` · `translate`(여러 영역 8곳) · `tts`(AI 통화, 홈·기록 탭, 시험 탭, 영상 회화 탭) · `vocab/gloss` · `vocab`
 - 다른 영역이 씀: `AnalyzableEnglish` ← 회화 탭, AI 채팅, 영상 학습 탭 · `EnglishAnalysisProvider` ← 앱 틀 · `ExpressionInsightProvider` ← 앱 틀 · `FindInMy` ← AI 통화 · `SelectableEnglishText` ← AI 채팅 · `TTSButton` ← AI 채팅, AI 통화, 홈·기록 탭, 시험 탭
 
 ### 학습 기록 공통 — 표현 장부·튜터 요약 (여러 화면이 같이 씀) `learner`
@@ -180,7 +180,7 @@
 ### 홈·기록 탭 — 계정 카드·퀴즈·오늘의 학습·배운 것·단어 사전·첫 측정·소재 수업 `my`
 - 화면: `notes/NotebookSection` · `studyMap/BankFlip` · `studyMap/DictNotes` · `studyMap/Dictionary` · `studyMap/ExpressionCard` · `studyMap/FirstCheck` · `studyMap/FixedExplain` · `studyMap/FrameLesson` · `studyMap/GrammarExplain` · `studyMap/Growth` · `studyMap/InlineQuiz` · `studyMap/LanguageBank` · `studyMap/LessonHost` · `studyMap/LineParts` · `studyMap/Logbank` · `studyMap/QuizEnd` · `studyMap/QuizPlayer` · `studyMap/Quizbank` · `studyMap/ScriptPractice` · `studyMap/StudyChips` · `studyMap/StudyMapTab` · `studyMap/TodayCards` · `studyMap/bankTone`
 - API: `curriculum/ask` · `curriculum/blank-note` · `curriculum/fixed-lesson` · `curriculum/frame-lesson` · `curriculum/item-lesson` · `curriculum/option-notes` · `curriculum/qbank`(AI 통화) · `curriculum/quiz-stats` · `curriculum/recall` · `curriculum`(AI 통화) · `curriculum/script` · `curriculum/scripts`(AI 통화) · `curriculum/spots` · `curriculum/stages` · `curriculum/typed-check` · `curriculum/words` · `notebook`(문장분석·표현 시트)
-- 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, 영상 학습 탭 · `studyMap/Dictionary` ← 문장분석·표현 시트 · `studyMap/Growth` ← AI 통화 · `studyMap/InlineQuiz` ← 시험 탭 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화 · `studyMap/QuizPlayer` ← AI 통화 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀
+- 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, 영상 학습 탭, 시험 탭 · `studyMap/Dictionary` ← 문장분석·표현 시트 · `studyMap/Growth` ← AI 통화 · `studyMap/InlineQuiz` ← 시험 탭 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화, 시험 탭 · `studyMap/QuizPlayer` ← AI 통화 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀
 
 ### 시험 탭 — 시험 목록과 시험 화면 `exam`
 - 화면: `exam/ExamTab` · `exam/ItemPractice` · `exam/TypeMap` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study`

@@ -11,7 +11,8 @@ import { kvGetNumber, kvIncrBy } from "./kv.ts";
 type Who = { userId: string; terms: Pick<PlanTerms, "monthlyOpicAnswers"> };
 
 const MONTH_TTL = 70 * 24 * 60 * 60;
-const monthKey = (userId: string, now: number) => `opic:answers:${userId}:${localDay(now, null).slice(0, 7)}`;
+const monthOf = (now: number) => localDay(now, null).slice(0, 7);
+const monthKey = (userId: string, now: number) => `opic:answers:${userId}:${monthOf(now)}`;
 
 /** 화면이 보일 것 — 모의고사가 든 요금인지, 이번 달 남은 몫. */
 export async function opicAccess({ userId, terms }: Who, now = Date.now()): Promise<OpicAccess> {
@@ -21,9 +22,15 @@ export async function opicAccess({ userId, terms }: Who, now = Date.now()): Prom
 }
 
 /** 답 하나 몫을 쓴다. 남은 것이 없으면 null, 있으면 돌려주는 함수. */
-export async function takeOpicAnswer({ userId, terms }: Who, now = Date.now()): Promise<(() => Promise<void>) | null> {
+export const takeOpicAnswer = (who: Who, now = Date.now()) => take(monthKey, who, now);
+
+/** 분석도 종류마다 한 달 몫까지만 — 받아쓰기를 거치지 않고 분석만 바로 부르는 요청을 막는다(받아쓴 답보다 많이 분석할 일은 없다). */
+export const takeOpicAnalysis = (part: "answer" | "report" | "again", who: Who, now = Date.now()) =>
+  take((userId, at) => `opic:analyzed:${part}:${userId}:${monthOf(at)}`, who, now);
+
+async function take(keyOf: (userId: string, now: number) => string, { userId, terms }: Who, now: number): Promise<(() => Promise<void>) | null> {
   if (terms.monthlyOpicAnswers === 0 || !isIdentified(userId)) return null;
-  const key = monthKey(userId, now);
+  const key = keyOf(userId, now);
   const back = async () => void (await kvIncrBy(key, -1, MONTH_TTL));
   if ((await kvIncrBy(key, 1, MONTH_TTL)) <= terms.monthlyOpicAnswers) return back;
   await back();

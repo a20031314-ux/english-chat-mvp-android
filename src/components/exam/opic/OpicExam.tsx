@@ -5,7 +5,7 @@ import { useBillingUi } from "@/components/BillingScreen";
 import { FreeEnd, UsedUp } from "@/components/exam/opic/Doors";
 import { DrillSetup } from "@/components/exam/opic/Drill";
 import { ExamFrame, NextButton, Plain, PlainButton } from "@/components/exam/opic/ExamParts";
-import { Announce, BeginScreen, RelevelScreen, SurveyScreen } from "@/components/exam/opic/Mock";
+import { Announce, BeginScreen, RelevelScreen, SetsScreen, SurveyScreen } from "@/components/exam/opic/Mock";
 import { QuestionScreen } from "@/components/exam/opic/QuestionScreen";
 import { QuestionDetail, QuestionRows, RangeCard, WeakButton, baseKindName, kindName } from "@/components/exam/opic/Result";
 import { DeviceScreen, LevelScreen } from "@/components/exam/opic/Setup";
@@ -26,12 +26,13 @@ import { onExamRecords } from "@/lib/exam/marks";
 import { EXAM_MS, RELEVEL_AFTER, SAMPLE_QUESTION, mockQuestions, planMock, relevelled, replanMock, topicOfQuestion, type MockInput, type MockPlan, type Relevel, type Weights } from "@/lib/exam/opic/mock";
 import { loadAttempts, removeAttempt, saveAttempt, type Attempt } from "@/lib/exam/opic/store";
 import type { Recording } from "@/lib/exam/opic/recorder";
+import { MOCK_SETS, setPlan, type MockSet } from "@/lib/exam/opic/sets";
 import { surveyTopics } from "@/lib/exam/opic/survey";
 import { OPIC_MOCK_ANSWERS } from "@/lib/billing/plans";
 
 /**
  * 오픽 — 시험 탭(ExamTab)이 여는 전체 화면 넷. 시작하는 곳만 다르고 문항 화면·분석·기록은 하나다.
- * 실전 모의고사: 설문 → 난이도 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(7번 뒤 난이도 다시 고르기) → 답안 분석.
+ * 실전 모의고사: 회차 고르기(sets.ts, 1회부터) → 난이도, 또는 내 설문 → 난이도 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(7번 뒤 난이도 다시 고르기) → 답안 분석.
  * 한 문제 연습(문제 카드·유형 하나): 바로 그 문항 → 분석 → 고친 문장 → 이어서 하기. 여럿 고르기: 유형·주제 → 난이도 → 3·5·10문항 → 분석.
  * 분석은 유료다(server/opicAccess.ts). 무료는 한 문제를 말해 본 뒤 광고를 끝까지 보면 그 답을 분석받고(AdDoor), 모의고사·여럿 고르기·다시 말하기는 요금제 화면으로.
  * 녹음은 이 폰에만, 답·분석은 로그인했으면 계정에도(lib/exam/opic/store.ts). 저절로 뜨는 광고는 없다.
@@ -40,20 +41,25 @@ import { OPIC_MOCK_ANSWERS } from "@/lib/billing/plans";
 /** 어디로 들어왔나 — 닫으면 past는 목록으로, 나머지는 시험 탭으로. */
 type Entry = { at: "one"; itemId?: string; kind?: DrillKind } | { at: "many" } | { at: "mock" } | { at: "past" };
 
+/** 모의고사의 문항이 정해지는 곳 — 정해진 회차(1부터)나 내 설문. */
+type MockBy = { set: number } | { survey: string[] };
+
 type Screen =
   /** 지난 기록을 읽는 동안. */
   | { at: "wait" }
   | { at: "past" }
   /** 이번 달 몫이 모자랄 때. */
   | { at: "used"; left: number }
+  /** 회차 목록. */
+  | { at: "sets" }
   | { at: "survey" }
   | { at: "drill"; start: DrillPick; weights: Weights }
-  /** survey가 있으면 모의고사, drill이 있으면 연습. */
-  | { at: "level"; survey: string[] }
+  /** by가 있으면 모의고사, drill이 있으면 연습. */
+  | { at: "level"; by: MockBy }
   | { at: "level"; drill: { pick: DrillPick; weights: Weights } }
-  | { at: "device"; level: Level; survey: string[] }
-  | { at: "sample"; level: Level; survey: string[] }
-  | { at: "begin"; level: Level; survey: string[] }
+  | { at: "device"; level: Level; by: MockBy }
+  | { at: "sample"; level: Level; by: MockBy }
+  | { at: "begin"; level: Level; by: MockBy }
   | { at: "question"; index: number }
   | { at: "relevel" }
   /** 방금 끝난 시험이면 안내 음성, 40분이 지나 끝났으면 그렇게. */
@@ -92,7 +98,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   const hearing = useRef<Promise<void>[]>([]);
   const running = useRef(false);
   /** 보는 중인 모의고사의 설계와 끝나는 시각. 연습이면 null. */
-  const exam = useRef<{ plan: MockPlan; input: MockInput } | null>(null);
+  const exam = useRef<{ plan: MockPlan; input: MockInput } | { set: MockSet } | null>(null);
   const [endAt, setEndAt] = useState<number | null>(null);
   const weights = useRef<Promise<Weights> | null>(null);
   const [starting, setStarting] = useState(false);
@@ -113,7 +119,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     if (entry.at === "one") return beginOne(list, held?.id === entry.itemId ? held : null);
     if (entry.at === "many") return void openDrill(null, list);
     if (entry.at === "mock") weights.current = loadWeights();
-    setScreen({ at: entry.at === "mock" ? "survey" : "past" });
+    setScreen({ at: entry.at === "mock" ? "sets" : "past" });
   });
   useEffect(() => {
     let gone = false;
@@ -183,34 +189,42 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     beginDrill(level, drill, pickMany(drill, level, attempts ?? [], weightsNow()));
   } : undefined;
 
-  const beginMock = async (level: Level, survey: string[]) => {
+  const openMock = (level: Level, plan: MockPlan, mock: Omit<NonNullable<Attempt["mock"]>, "relevel">) => {
+    const at = Date.now();
+    hearing.current = [];
+    setEndAt(at + EXAM_MS);
+    openAttempt({ id: `opic-${at}`, at, level, report: null, mock: { ...mock, relevel: 0 }, answers: mockQuestions(plan).map((question) => ({ question, recording: null, heard: null, notes: null })) });
+    setScreen({ at: "question", index: 0 });
+  };
+  const beginMock = async (level: Level, by: MockBy) => {
     if (starting) return;
+    if ("set" in by) {
+      const set = MOCK_SETS[by.set - 1]!;
+      exam.current = { set };
+      return openMock(level, setPlan(set, level), { survey: [], set: by.set });
+    }
     setStarting(true);
     const table = await (weights.current ??= loadWeights());
     setStarting(false);
     const mocks = (attempts ?? []).filter((one) => one.mock);
     const input: MockInput = {
       level,
-      survey: surveyTopics(survey),
+      survey: surveyTopics(by.survey),
       weights: table,
       avoidTopics: mocks.slice(0, 2).flatMap((one) => one.answers.map((answer) => topicOfQuestion(answer.question.id))),
       avoid: mocks.slice(0, 8).flatMap((one) => one.answers.map((answer) => answer.question.id)),
     };
     const plan = planMock(input);
-    const at = Date.now();
-    hearing.current = [];
     exam.current = { plan, input };
-    setEndAt(at + EXAM_MS);
-    openAttempt({ id: `opic-${at}`, at, level, report: null, mock: { survey, relevel: 0 }, answers: mockQuestions(plan).map((question) => ({ question, recording: null, heard: null, notes: null })) });
-    setScreen({ at: "question", index: 0 });
+    openMock(level, plan, { survey: by.survey });
   };
 
   /** 이미 답한 문항은 두고, 남은 문항만 새 난이도로 바꾼다. */
   const relevel = (change: Relevel) => {
     const from = latest.current;
     if (!from?.mock || !exam.current) return;
-    const input = { ...exam.current.input, level: relevelled(from.level, change) };
-    const plan = replanMock(exam.current.plan, input);
+    const level = relevelled(from.level, change);
+    const plan = "set" in exam.current ? setPlan(exam.current.set, level) : replanMock(exam.current.plan, { ...exam.current.input, level });
     const questions = mockQuestions(plan, from.level);
     keep({ ...from, mock: { ...from.mock, relevel: change }, answers: from.answers.map((answer, at) => (at < RELEVEL_AFTER ? answer : { ...answer, question: questions[at]! })) }, false);
     setScreen({ at: "question", index: RELEVEL_AFTER });
@@ -343,15 +357,21 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
         <UsedUp ui={ui} left={screen.left} onPlans={openBilling} />
       </Plain>
     );
+  } else if (screen.at === "sets") {
+    body = (
+      <Plain title={ui.examMock} back={ui.guideClose} onBack={goHome}>
+        <SetsScreen ui={ui} done={(attempts ?? []).flatMap((past) => past.mock?.set ?? [])} onSet={(set) => setScreen({ at: "level", by: { set } })} onSurvey={() => setScreen({ at: "survey" })} />
+      </Plain>
+    );
   } else if (screen.at === "survey") {
-    body = <SurveyScreen ui={ui} start={attempts?.find((one) => one.mock)?.mock?.survey ?? []} onDone={(survey) => setScreen({ at: "level", survey })} onClose={goHome} />;
+    body = <SurveyScreen ui={ui} start={attempts?.find((one) => one.mock && !one.mock.set)?.mock?.survey ?? []} onDone={(survey) => setScreen({ at: "level", by: { survey } })} onClose={goHome} />;
   } else if (screen.at === "level") {
-    body = <LevelScreen ui={ui} start={attempts?.[0]?.level ?? null} onPick={(level) => ("drill" in screen ? pickLevel(level, screen.drill) : setScreen({ at: "device", level, survey: screen.survey }))} onClose={goHome} />;
+    body = <LevelScreen ui={ui} least={"by" in screen && "set" in screen.by ? 3 : 1} start={attempts?.[0]?.level ?? null} onPick={(level) => ("drill" in screen ? pickLevel(level, screen.drill) : setScreen({ at: "device", level, by: screen.by }))} onClose={goHome} />;
   } else if (screen.at === "device") {
-    const { level, survey } = screen;
-    body = <DeviceScreen ui={ui} onReady={() => setScreen({ at: "sample", level, survey })} onClose={goHome} />;
+    const { level, by } = screen;
+    body = <DeviceScreen ui={ui} onReady={() => setScreen({ at: "sample", level, by })} onClose={goHome} />;
   } else if (screen.at === "sample") {
-    const { level, survey } = screen;
+    const { level, by } = screen;
     body = (
       <QuestionScreen
         key="sample"
@@ -359,13 +379,13 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
         text={SAMPLE_QUESTION}
         title="Sample Question"
         note={<p className="text-center text-body">{ui.opicSampleNote}</p>}
-        onNext={() => setScreen({ at: "begin", level, survey })}
+        onNext={() => setScreen({ at: "begin", level, by })}
         onClose={goHome}
       />
     );
   } else if (screen.at === "begin") {
-    const { level, survey } = screen;
-    body = <BeginScreen ui={ui} busy={starting} onStart={() => void beginMock(level, survey)} onClose={goHome} />;
+    const { level, by } = screen;
+    body = <BeginScreen ui={ui} busy={starting} onStart={() => void beginMock(level, by)} onClose={goHome} />;
   } else if (screen.at === "relevel") {
     body = <RelevelScreen ui={ui} onPick={relevel} onClose={() => setAsking(true)} />;
   } else if (screen.at === "question" && attempt) {
@@ -522,7 +542,7 @@ function opened(attempt: Attempt): Screen {
 }
 
 function attemptName(ui: UICopy, attempt: Attempt): string {
-  if (attempt.mock) return ui.examMock;
+  if (attempt.mock) return attempt.mock.set ? `${ui.examMock} · ${ui.opicSet.replace("{n}", String(attempt.mock.set))}` : ui.examMock;
   if (isOne(attempt)) return kindName(ui, attempt, 0);
   return [...new Set(attempt.answers.map((answer) => baseKindName(ui, answer.question.kind)))].join(" · ");
 }

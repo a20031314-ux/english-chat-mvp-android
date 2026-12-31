@@ -5,7 +5,7 @@
  *   node --experimental-strip-types scripts/opic-score/run.ts
  *       모델 없이 — AI의 예/아니오 자리에 가정을 넣는다. 규칙과 등급 계산만 보는 것이지 채점의 정확도가 아니다.
  *   node --experimental-strip-types scripts/opic-score/run.ts --server https://… [--only IM2,IH]
- *       그 서버에서 두 방식을 실제로 돌려 나란히 적는다(모의고사 한 묶음에 AI 비용 70원쯤). 결과는 tmp/opic-score/에.
+ *       환경 변수 OPS_KEY(운영자 키)가 있어야 한다. 그 서버에서 두 방식을 실제로 돌려 나란히 적는다(모의고사 한 묶음에 AI 비용 70원쯤). 결과는 tmp/opic-score/에.
  *       끝나면 node scripts/sim-users/forget.mjs opic- 로 점검용 id(simcheck-opic-…)를 지운다.
  */
 import fs from "node:fs";
@@ -28,7 +28,7 @@ const hits = (range: string, one: Case) => {
 async function ask<T>(user: string, body: unknown): Promise<T> {
   const response = await fetch(`${server}/api/exam/opic/analyze`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-rc-user": user },
+    headers: { "Content-Type": "application/json", "x-rc-user": user, "x-ops-key": process.env.OPS_KEY ?? "" },
     body: JSON.stringify(body),
   });
   if (!response.ok) throw new Error(`${response.status} ${(await response.text()).slice(0, 200)}`);

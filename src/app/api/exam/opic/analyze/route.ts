@@ -20,6 +20,8 @@ import { completeChat } from "@/lib/server/llm";
 import { meterRequest, recordTokens } from "@/lib/server/meterRequest";
 import { getOpenAIClient } from "@/lib/server/openai";
 import { opicAllowed, opicCheckAllowed } from "@/lib/server/opicLimit";
+import { takeOpicAnalysis } from "@/lib/server/opicAccess";
+import { canOperate } from "@/lib/server/opsStore";
 import { resolveRequestEntitlement } from "@/lib/server/premiumRequest";
 import { isSimRequest } from "@/lib/server/simData";
 
@@ -83,15 +85,26 @@ export async function POST(request: NextRequest) {
   if (!items.length || items.some((item) => !item)) return jsonWithCors(request, { error: "BAD_ITEMS" }, { status: 400 });
   const list = items as Item[];
   const ui = interfaceLanguagePromptLabel(coerceLanguageCode(body.nativeLanguage));
-  const limited = () => jsonWithCors(request, { error: "OPIC_LIMIT" }, { status: 429 });
-  const failed = () => jsonWithCors(request, { error: "ANALYSIS_FAILED" }, { status: 502 });
+  let giveBack: (() => Promise<void>) | null = null;
+  const limited = async () => {
+    await giveBack?.();
+    return jsonWithCors(request, { error: "OPIC_LIMIT" }, { status: 429 });
+  };
+  const failed = async () => {
+    await giveBack?.();
+    return jsonWithCors(request, { error: "ANALYSIS_FAILED" }, { status: 502 });
+  };
+  const part = body.part === "answer" || body.part === "report" || body.part === "again" ? body.part : null;
+  if (!part) return jsonWithCors(request, { error: "BAD_PART" }, { status: 400 });
 
-  // 분석은 유료에만(몫은 받아쓸 때 이미 썼다). 채점 비교 점검만 요금 없이 부른다.
+  // 분석은 유료에만(몫은 받아쓸 때 이미 썼다). 채점 비교 점검만, 운영자 키가 있어야 요금 없이 부른다.
   const who = await resolveRequestEntitlement(request);
   if (who.terms.monthlyOpicAnswers === 0) {
-    const part = body.part === "answer" || body.part === "report" ? body.part : null;
-    const allowed = isSimRequest(request) && part !== null && (await opicCheckAllowed(part));
+    const allowed = part !== "again" && isSimRequest(request) && canOperate(request.headers.get("x-ops-key")) && (await opicCheckAllowed(part));
     if (!allowed) return jsonWithCors(request, { error: "OPIC_PAID" }, { status: 402 });
+  } else {
+    giveBack = await takeOpicAnalysis(part, who);
+    if (!giveBack) return limited();
   }
 
   try {

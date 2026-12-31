@@ -16878,7 +16878,11 @@
         "src/app/api/exam/opic/analyze/route.ts"
       ],
       "head": "b74467b2",
-      "status": "open"
+      "status": "고침",
+      "by": "1",
+      "note": "점검 id는 운영자 키가 있어야 통과, 분석도 종류마다 한 달 몫까지",
+      "until": "",
+      "answeredAt": "2026-12-31 17:39"
     },
     {
       "id": "a261231-watch-2",
@@ -16892,7 +16896,11 @@
         "src/app/api/exam/opic/analyze/route.ts"
       ],
       "head": "b74467b2",
-      "status": "open"
+      "status": "고침",
+      "by": "1",
+      "note": "점검 id는 운영자 키가 있어야 통과, 분석도 종류마다 한 달 몫까지",
+      "until": "",
+      "answeredAt": "2026-12-31 17:39"
     },
     {
       "id": "a261231-watch-3",
