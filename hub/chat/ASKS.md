@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (330)
+## 탭이 확인할 것 (333)
 
 ### 탭 1 메인
 
@@ -69,6 +69,10 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-69 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-72** 🔧 고칠 것 (2026-11-01 00:00, 변경 감시) src/lib/server/voxtralSpeech.ts:167 — 스트림 읽기 오류·20초 제한도 done으로 보고 정상 close — 잘린 소리가 공용 캐시에 들어갈 수 있음 — 끝 표시 없으면 오류로 → realtime 대체
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-72 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-3-4** (2026-12-31 19:29, 탭 3 · 3370c58b) 통화 버튼 줄에 일시정지 — CallKit CallButton 아이콘이 그림도 받고 useCallClock이 멈출 수 있음, 튜터 설정의 말 빠르기는 공용 TutorSpeedPicker로 옮김(모양 그대로)
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `app/dev/call-preview/page.tsx` · `components/scenes/SceneParts.tsx` · `app/api/ads/config/route.ts` · `app/api/ads/ssv/route.ts` · `app/api/entitlement/route.ts` · `app/api/expression-ask/route.ts` · `app/api/feedback/news/route.ts` · `app/api/points/sync/route.ts` · `components/scenes/ScenePlayer.tsx` · `components/scenes/ScenesTab.tsx` … 93개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261231-3-1** (2026-12-31 17:13, 탭 3 · 9595802) 튜터가 취향(커피 등)을 맥락 없이 먼저 꺼내지 않게 — 튜터 지시만 바뀜, 화면은 그대로
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `app/api/tts/route.ts` · `components/scenes/SceneParts.tsx` · `components/LanguagePick.tsx` · `components/exam/opic/QuestionScreen.tsx` · `components/account/AccountCard.tsx` · `components/account/ProfileFacts.tsx` · `app/api/ads/config/route.ts` · `app/api/ads/ssv/route.ts` · `app/api/entitlement/route.ts` · `app/api/expression-ask/route.ts` … 57개 더
@@ -454,6 +458,10 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-17 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-18** 🔧 고칠 것 (2026-11-01 00:00, 변경 감시) src/lib/curriculum/scriptChoice.ts:13 — fillBlank가 띄어쓰기 언어면 빈칸 앞뒤에 늘 공백 — 낱말 중간에서 끊기는 줄(ko 조사 등)은 정답도 틀림, 원문 경계에 공백이 있을 때만
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-18 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-3-5** (2026-12-31 19:29, 탭 3 · 3370c58b) 통화 버튼 줄에 일시정지 — CallKit CallButton 아이콘이 그림도 받고 useCallClock이 멈출 수 있음, 튜터 설정의 말 빠르기는 공용 TutorSpeedPicker로 옮김(모양 그대로)
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/studyMap/Logbank.tsx` · `app/api/curriculum/ask/route.ts` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/QuizPlayer.tsx` · `app/api/curriculum/blank-note/route.ts` · `app/api/curriculum/frame-lesson/route.ts` · `app/api/curriculum/item-lesson/route.ts` · `app/api/curriculum/option-notes/route.ts` · `app/api/curriculum/qbank/route.ts` · `app/api/curriculum/recall/route.ts` … 24개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261231-1-19** (2026-12-31 17:21, 탭 1 · cba6adae) 첫 화면이 사용자 id를 기다렸다가 기록을 읽음(useIdentity), 못 읽으면 다시 시도. 영어 회화 첫 화면에서 숙제 줄·지난 통화 다섯을 뺌
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 스크립트 공부 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결
   - 볼 곳: `components/notes/NotebookSection.tsx` · `components/studyMap/StudyMapTab.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/QuizPlayer.tsx` · `components/studyMap/Quizbank.tsx` · `components/studyMap/ScriptPractice.tsx` · `components/studyMap/ExpressionCard.tsx` · `components/studyMap/LessonHost.tsx` · `components/studyMap/InlineQuiz.tsx` · `components/studyMap/Logbank.tsx` … 5개 더
@@ -898,6 +906,10 @@
 
 - **a261125-watch-97** 🔧 고칠 것 (2026-11-02 00:00, 변경 감시) src/components/AiTutorProfile.tsx:22 — 앱 언어 값이 localStorage에 없으면 튜터 프로필이 en으로 — readAppLocale() 쓰거나 locale prop
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-97 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a261231-3-6** (2026-12-31 19:29, 탭 3 · 3370c58b) 통화 버튼 줄에 일시정지 — CallKit CallButton 아이콘이 그림도 받고 useCallClock이 멈출 수 있음, 튜터 설정의 말 빠르기는 공용 TutorSpeedPicker로 옮김(모양 그대로)
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/AiTutorProfile.tsx` · `components/rooms/RoomCall.tsx` · `components/rooms/RoomDm.tsx` · `components/rooms/RoomGroups.tsx` · `components/rooms/RoomView.tsx` · `app/api/rooms/fix/route.ts` · `app/api/icons/route.ts` · `app/api/invite/route.ts` · `app/api/media/route.ts` · `app/api/random/route.ts` … 29개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261231-1-21** (2026-12-31 17:21, 탭 1 · cba6adae) 첫 화면이 사용자 id를 기다렸다가 기록을 읽음(useIdentity), 못 읽으면 다시 시도. 영어 회화 첫 화면에서 숙제 줄·지난 통화 다섯을 뺌
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 스크립트 공부 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결
   - 볼 곳: `components/AiTutorRow.tsx` · `components/SoloTalkTab.tsx` · `components/SentenceFix.tsx` · `components/rooms/IconPacks.tsx` · `components/invite/InviteWelcome.tsx` · `components/rooms/RoomsScreen.tsx` · `components/invite/InviteButton.tsx` · `components/invite/InviteRewards.tsx` · `components/rooms/TeamSpace.tsx` · `components/rooms/PeopleTab.tsx` … 15개 더
