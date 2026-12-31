@@ -7,7 +7,7 @@ import { DrillSetup } from "@/components/exam/opic/Drill";
 import { ExamFrame, NextButton, Plain, PlainButton } from "@/components/exam/opic/ExamParts";
 import { Announce, BeginScreen, RelevelScreen, SetsScreen, SurveyScreen } from "@/components/exam/opic/Mock";
 import { QuestionScreen } from "@/components/exam/opic/QuestionScreen";
-import { QuestionDetail, QuestionRows, RangeCard, WeakButton, baseKindName, kindName } from "@/components/exam/opic/Result";
+import { ResultScreen, ScriptAdvice, baseKindName, kindName } from "@/components/exam/opic/Result";
 import { DeviceScreen, LevelScreen } from "@/components/exam/opic/Setup";
 import { Study } from "@/components/exam/opic/Study";
 import { GoRow, IconButton } from "@/components/Controls";
@@ -24,7 +24,7 @@ import type { ExamKit, ExamNext, ExamScreen } from "@/lib/exam/kit";
 import { drillKindOf, type DrillKind, type DrillPick } from "@/lib/exam/opic/drill";
 import { onExamRecords } from "@/lib/exam/marks";
 import { EXAM_MS, RELEVEL_AFTER, SAMPLE_QUESTION, mockQuestions, planMock, relevelled, replanMock, topicOfQuestion, type MockInput, type MockPlan, type Relevel, type Weights } from "@/lib/exam/opic/mock";
-import { loadAttempts, removeAttempt, saveAttempt, type Attempt } from "@/lib/exam/opic/store";
+import { analyzed, loadAttempts, removeAttempt, saveAttempt, type Attempt } from "@/lib/exam/opic/store";
 import type { Recording } from "@/lib/exam/opic/recorder";
 import { MOCK_SETS, setPlan, type MockSet } from "@/lib/exam/opic/sets";
 import { surveyTopics } from "@/lib/exam/opic/survey";
@@ -64,8 +64,9 @@ type Screen =
   | { at: "relevel" }
   /** 방금 끝난 시험이면 안내 음성, 40분이 지나 끝났으면 그렇게. */
   | { at: "end"; just?: "done" | "time" }
-  | { at: "result" }
-  | { at: "detail"; index: number }
+  | { at: "result"; index: number }
+  /** 추천 스크립트 — line이 있으면 그 문장. */
+  | { at: "advice"; index: number; line: number | null }
   | { at: "again"; index: number };
 
 type Work = null | "busy" | "failed" | "limit" | "paid";
@@ -91,6 +92,8 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   const [work, setWork] = useState<Work>(null);
   const [comparing, setComparing] = useState<{ index: number; state: "busy" | "failed" | "limit" | "paid"; recording: Recording } | null>(null);
   const [asking, setAsking] = useState(false);
+  /** 결과를 지울지 다시 묻는 중. */
+  const [erasing, setErasing] = useState(false);
   /** 무료의 끝 화면에서 연 스크립트. */
   const [studying, setStudying] = useState<DrillKind | null>(null);
   /** 지금 보는 것의 최신 값 — 문항을 넘기는 동안 뒤에서 받아쓴 결과가 서로 덮지 않게. */
@@ -303,7 +306,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   };
 
   const againDone = async (index: number, recording: Recording | null) => {
-    setScreen({ at: "detail", index });
+    setScreen({ at: "result", index });
     const from = latest.current;
     const answer = from?.answers[index];
     if (!from || !answer?.heard || !recording) return;
@@ -322,6 +325,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
 
   const goHome = () => {
     setAsking(false);
+    setErasing(false);
     latest.current = null;
     exam.current = null;
     setEndAt(null);
@@ -410,7 +414,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
         text={attempt.answers[screen.index]!.question.text}
         title={ui.opicAgain}
         onNext={(recording) => void againDone(screen.index, recording)}
-        onClose={() => setScreen({ at: "detail", index: screen.index })}
+        onClose={() => setScreen({ at: "result", index: screen.index })}
       />
     );
   } else if (screen.at === "end" && attempt && !paid) {
@@ -448,39 +452,29 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
         ) : null}
       </ExamFrame>
     );
-  } else if ((screen.at === "result" || screen.at === "detail") && attempt) {
-    const detail = screen.at === "detail" ? screen.index : null;
-    const erase = <IconButton data-opic-delete name="trash" label={ui.delete} onClick={() => remove(attempt.id)} className="mt-8 self-end" />;
+  } else if (screen.at === "advice" && attempt) {
+    const { index, line } = screen;
+    body = <ScriptAdvice key={`${attempt.id}-${index}`} ui={ui} locale={locale} attempt={attempt} index={index} line={line} onLine={(next) => setScreen({ at: "advice", index, line: next })} onBack={() => setScreen({ at: "result", index })} />;
+  } else if (screen.at === "result" && attempt) {
+    const { index } = screen;
     body = (
-      <Plain
-        key={detail === null ? "result" : `detail-${detail}`}
-        title={detail === null || one ? attemptName(ui, attempt) : `${detail + 1}. ${kindName(ui, attempt, detail)}`}
-        back={ui.guideClose}
-        onBack={detail === null || one ? goHome : () => setScreen({ at: "result" })}
-        inner={detail !== null && !one}
-      >
-        {detail === null ? (
-          <>
-            {attempt.mock ? <RangeCard ui={ui} attempt={attempt} /> : null}
-            <QuestionRows ui={ui} attempt={attempt} onOpen={(index) => setScreen({ at: "detail", index })} />
-          </>
-        ) : (
-          <QuestionDetail
-            ui={ui}
-            attempt={attempt}
-            index={detail}
-            comparing={comparing?.index === detail ? comparing.state : null}
-            onRetry={() => void (comparing && againDone(comparing.index, comparing.recording))}
-            onStuck={(stuck) => change(detail, { stuck }, true)}
-            locked={!paid}
-            onAgain={() => (paid ? setScreen({ at: "again", index: detail }) : openBilling())}
-          >
-            {one && nextOne ? <div><GoRow label={ui.quizNext} data-opic-continue onClick={nextOne} /></div> : null}
-            {one ? erase : null}
-          </QuestionDetail>
-        )}
-        {detail === null ? erase : null}
-        {detail === null && attempt.mock ? <WeakButton ui={ui} attempt={attempt} onDrill={(kinds) => void openDrill(kinds, attempts ?? [])} /> : null}
+      <Plain key={`${attempt.id}-${index}`} title={attemptName(ui, attempt)} back={ui.guideClose} onBack={goHome}>
+        <ResultScreen
+          ui={ui}
+          locale={locale}
+          attempt={attempt}
+          index={index}
+          comparing={comparing?.index === index ? comparing.state : null}
+          locked={!paid}
+          onMove={(next) => setScreen({ at: "result", index: next })}
+          onRetry={() => void (comparing && againDone(comparing.index, comparing.recording))}
+          onStuck={(stuck) => change(index, { stuck }, true)}
+          onAgain={() => (paid ? setScreen({ at: "again", index }) : openBilling())}
+          onScript={() => setScreen({ at: "advice", index, line: null })}
+          onDrill={(kinds) => void openDrill(kinds, attempts ?? [])}
+          onNext={one ? nextOne : undefined}
+        />
+        <IconButton data-opic-delete name="trash" label={ui.delete} onClick={() => setErasing(true)} className="mt-8 self-end" />
       </Plain>
     );
   } else if (screen.at === "past" && attempts) {
@@ -517,6 +511,17 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     <FullScreenLayer>
       {body}
       {studying ? <Study ui={ui} locale={locale} start={studying} onClose={() => setStudying(null)} /> : null}
+      {erasing && attempt ? (
+        <div className="absolute inset-0 z-10 flex items-end justify-center bg-black/60 p-4 sm:items-center">
+          <div role="alertdialog" aria-modal="true" aria-labelledby="opic-erase" className="flex w-full max-w-sm flex-col gap-4 rounded-2xl bg-surface p-5 text-ink">
+            <p id="opic-erase" className="text-title font-bold">{ui.opicDeleteAsk}</p>
+            <div className="flex justify-end gap-8">
+              <button type="button" onClick={() => setErasing(false)} className="min-h-11 px-2 text-chat font-semibold text-slate-300">{ui.accountCancel}</button>
+              <button type="button" data-opic-delete-yes onClick={() => remove(attempt.id)} className="min-h-11 px-2 text-chat font-semibold text-bad">{ui.delete}</button>
+            </div>
+          </div>
+        </div>
+      ) : null}
       {asking ? (
         <div className="absolute inset-0 z-10 flex items-end justify-center bg-black/60 p-4 sm:items-center">
           <div role="alertdialog" aria-modal="true" aria-labelledby="opic-quit" className="flex w-full max-w-sm flex-col gap-4 rounded-2xl bg-exam-paper p-5 text-exam-ink">
@@ -537,8 +542,8 @@ const isOne = (attempt: Attempt | null): boolean => attempt?.drill?.count === 1;
 
 /** 기록 하나를 열 때의 화면. 분석이 덜 됐으면 이어서 할 수 있게 끝 화면으로. */
 function opened(attempt: Attempt): Screen {
-  if (!attempt.report || attempt.answers.some((answer) => !answer.notes)) return { at: "end" };
-  return isOne(attempt) ? { at: "detail", index: 0 } : { at: "result" };
+  if (!analyzed(attempt)) return { at: "end" };
+  return { at: "result", index: 0 };
 }
 
 function attemptName(ui: UICopy, attempt: Attempt): string {

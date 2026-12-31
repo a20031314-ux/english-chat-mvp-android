@@ -1,4 +1,5 @@
 import type { ExamText } from "../kit.ts";
+import type { AdviceLine } from "./analysis.ts";
 import type { DrillKind } from "./drill.ts";
 
 /**
@@ -122,4 +123,7 @@ export const cueOf = (en: string): string => {
 
 /** 내 스크립트 한 줄 — ko는 모범답안 그대로인 줄의 해석, 고치면 뺀다. */
 export type ScriptLine = { en: string; step?: number; ko?: string };
+/** 추천 스크립트의 문장들을 내 스크립트 줄로 — 뜻은 한국어 앱에서만 남긴다(ScriptLine.ko). */
+export const scriptLines = (lines: readonly AdviceLine[], locale: string): ScriptLine[] =>
+  lines.map(({ en, step, meaning }) => ({ en, ...(step === undefined ? {} : { step }), ...(locale === "ko" && meaning ? { ko: meaning } : {}) }));
 export type MyScript = { id: string; at: number; kind: DrillKind; topic?: string; question?: string; lines: ScriptLine[] };

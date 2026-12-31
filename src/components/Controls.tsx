@@ -53,11 +53,11 @@ export function LineIcon({ name, className = "size-6" }: { name: LineIconName; c
  * 아이콘만으로 뜻이 통하는 동작 — 닫기 ✕ · 추가 + · 수정 연필 · 삭제 휴지통. 이름은 `aria-label`로만.
  * 닫기는 회색, 삭제는 빨강, 나머지는 하늘색.
  */
-export function IconButton({ name, label, disabled, onClick, className = "", ...data }: { name: LineIconName; label: string; disabled?: boolean; onClick: () => void; className?: string; [key: `data-${string}`]: string | number | boolean | undefined }) {
+export function IconButton({ name, label, filled = false, disabled, onClick, className = "", ...data }: { name: LineIconName; label: string; /** 이미 한 것(저장한 책갈피). */ filled?: boolean; disabled?: boolean; onClick: () => void; className?: string; [key: `data-${string}`]: string | number | boolean | undefined }) {
   const tone = name === "close" ? "text-slate-300 hover:text-white" : name === "trash" ? "text-bad hover:text-white" : "text-info hover:text-white";
   return (
     <button type="button" {...data} aria-label={label} title={label} disabled={disabled} onClick={onClick} className={`inline-grid size-11 shrink-0 place-items-center disabled:opacity-50 ${tone} ${className}`}>
-      <LineIcon name={name} />
+      <LineIcon name={name} className={filled ? "size-6 fill-current" : undefined} />
     </button>
   );
 }
@@ -92,6 +92,19 @@ export function GoRow({ label, mark, locked = false, lang, onClick, ...data }: {
       {mark}
       <span lang={lang} dir={lang ? "ltr" : "auto"} className="min-w-0 flex-1">{label}</span>
       <LineIcon name={locked ? "lock" : "go"} className={`size-5 ${locked ? "text-warn" : "text-slate-400"}`} />
+    </button>
+  );
+}
+
+/** 들어가는 카드 — 안의 내용 첫머리가 보이고 끝에 ›. 화면에 하나. */
+export function EnterCard({ title, line, onClick, ...data }: { title: string; line: string; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
+  return (
+    <button type="button" {...data} onClick={onClick} className="flex w-full items-center gap-3 rounded-2xl bg-surface-raised p-4 text-start hover:bg-white/10">
+      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <span className="text-title font-bold text-ink">{title}</span>
+        <span lang="en" dir="ltr" className="line-clamp-2 text-chat leading-relaxed text-slate-300">{line}</span>
+      </span>
+      <LineIcon name="go" className="size-6 text-slate-400" />
     </button>
   );
 }

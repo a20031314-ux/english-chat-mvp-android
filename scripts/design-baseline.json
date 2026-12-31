@@ -4,9 +4,9 @@
   "neutralGray": 61,
   "offPaletteAccent": 12,
   "offScaleRadius": 40,
-  "whiteFillButton": 14,
-  "outlineButton": 83,
-  "borderedBox": 155,
+  "whiteFillButton": 11,
+  "outlineButton": 79,
+  "borderedBox": 151,
   "emojiIcon": 89,
-  "placeholderText": 25
+  "placeholderText": 24
 }

@@ -103,9 +103,10 @@ export async function analyzeAttempt(
       if (!answer.notes) setAnswer(index, { notes: await post<AnswerNotes>("analyze", { part: "answer", nativeLanguage, items: [item(answer.question, answer.heard)] }, isPremium) });
     }),
     (async () => {
-      if (current.report) return;
+      // 등급은 모의고사에만 — 연습은 답마다의 분석이 전부다.
+      if (current.report || !current.mock) return;
       const items = current.answers.map((answer) => item(answer.question, answer.heard));
-      const report = await post<Report>("analyze", { part: "report", nativeLanguage, easy: (current.mock ? relevelled(current.level, current.mock.relevel) : current.level) <= 2, items }, isPremium);
+      const report = await post<Report>("analyze", { part: "report", nativeLanguage, easy: relevelled(current.level, current.mock.relevel) <= 2, items }, isPremium);
       keep((from) => ({ ...from, report }));
     })(),
   ]);

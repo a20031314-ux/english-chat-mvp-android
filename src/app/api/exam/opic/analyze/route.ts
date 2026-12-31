@@ -121,7 +121,7 @@ export async function POST(request: NextRequest) {
           { role: "user", content: JSON.stringify({ ...forModel(item), ...(asked ? { asked, maybe_slips: slips } : {}) }) },
         ],
         response_format: { type: "json_object" },
-        max_tokens: 2000,
+        max_tokens: 3000,
       });
       void recordTokens("opicAnswer", completion.usage);
       const said = completion.choices[0]?.message?.content ?? "";
@@ -130,20 +130,18 @@ export async function POST(request: NextRequest) {
       return jsonWithCors(request, asked ? { ...notes, verdict: parseVerdict(said, asked.length, slips.length) } : notes);
     }
     if (body.part === "report") {
-      // 한 문제씩 푸는 연습은 모의고사와 따로 센다.
-      const op = list.length === 1 ? "opicOne" : "opicReport";
-      if (!(await opicAllowed(request, op))) return limited();
-      await meterRequest(request, op);
+      if (!(await opicAllowed(request, "opicReport"))) return limited();
+      await meterRequest(request, "opicReport");
       const easy = body.easy === true;
       const completion = await completeChat(client, "opicReport", {
         messages: [
-          { role: "system", content: reportPrompt(ui, list.length) },
+          { role: "system", content: reportPrompt(list.length) },
           { role: "user", content: JSON.stringify({ easy, answers: list.map((item, index) => ({ n: index + 1, ...forModel(item) })) }) },
         ],
         response_format: { type: "json_object" },
-        max_tokens: 1500 + 600 * list.length,
+        max_tokens: 600 + 80 * list.length,
       });
-      void recordTokens(op, completion.usage);
+      void recordTokens("opicReport", completion.usage);
       const report = parseReport(completion.choices[0]?.message?.content ?? "", list.map(isAnswered), easy);
       return report ? jsonWithCors(request, report) : failed();
     }
