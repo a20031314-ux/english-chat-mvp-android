@@ -38,17 +38,18 @@
 │          ├ 유형 골라 풀기 → exam/TypeMap 유형 구조도(kit.groups) → 그 유형만 Practice
 │          ├ 스크립트 공부(kit.Study — 오픽만)
 │          ├ 실전 모의고사(kit.Mock이 있는 시험만 · kit.locks면 무료에는 🔒 → 결제 화면)
-│          └ 지난 결과(kit.Past — ItemPast [전체 | 틀린 문제] → 그 문제 다시, examSolved.v1.<시험> 이 폰)
+│          └ 지난 결과(kit.Past — ItemPast [전체 | 틀린 문제] → 그 문제 다시, examSolved.v1.<시험>)
 │          오픽 = opic/OpicExam opicKit(유형 묶음·지금 풀 문제 lib/exam/opic/kit.ts) — 같은 화면이 들어온 곳만 다름
 │              한 문제(카드·유형 하나): opic/QuestionScreen → 저절로 분석 → opic/Result QuestionDetail → 이어서 하기 · 유형 구조도 끝 "유형·주제 여러 개 고르기"(kit.Pick): opic/Drill DrillSetup → 말하기 수준 → 3·5·10문항(drill.ts pickDrill)
 │              실전 모의고사: 설문 opic/Mock SurveyScreen(survey.ts) → 말하기 수준·기기 점검 opic/Setup → 연습 문항 → 시작 안내 BeginScreen → 12·15문항(mock.ts planMock — 비중은 /api/exam/opic/weights, 못 받으면 앱에 든 weights.json) · 7번 뒤 RelevelScreen → replanMock · 40분이면 끝
 │              분석: client.ts → /api/exam/opic/listen 글로 옮기기 · analyze 문항마다 answer → report → opic/Result(등급·답한 정도·[약한 유형 연습]은 모의고사만) · 다시 말하기 again. 질문은 bank.ts
 │              무료·유료: /api/exam/opic/access(서버 lib/server/opicAccess.ts — 한 달 몫). 무료는 한 문제만 풀고 끝나면 opic/Doors FreeEnd(내 녹음 · 스크립트 공부 › · 답안 분석 🔒 → 결제 화면 · 맨 아래 [다음 문제]), 모의고사·여러 개 고르기·다시 말하기 → 결제 화면. 유료 몫이 모자라면 UsedUp
-│              스크립트 공부 opic/Study: 유형 일곱 → [문장 틀 | 모범답안](study.json) → 내 스크립트(scripts.ts opicScripts.v1 이 폰) → 이 유형 풀기
-│              지난 결과: 모의고사 · 연습 목록 → 그 결과. 이 폰 IndexedDB opicExam(store.ts), 서버에는 안 남김
+│              스크립트 공부 opic/Study: 유형 일곱 → [문장 틀 | 모범답안](study.json) → 내 스크립트(scripts.ts opicScripts.v1) → 이 유형 풀기
+│              지난 결과: 모의고사 · 연습 목록 → 그 결과. IndexedDB opicExam(store.ts)
+│          기록 저장: 이 폰 + 로그인했으면 계정(lib/exam/sync.ts → /api/exam/records, AppHome이 앱을 열 때 켬). 바꿀 때마다 marks.ts에 표시 → 계정에서 받으면 열린 화면이 다시 읽음(onExamRecords). 녹음은 이 폰에만, 로그아웃하면 이 폰에서 지움
 │          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(모의고사 결과만)
 │
-├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 장면(scenePlace.v1 이 폰) · 다시 볼 표현(sceneAgain.v1, 있을 때만 → AgainPlayer) · 목적별 그림 줄(lib/scenes/episodes.json)
+├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 장면(scenePlace.v1 이 폰) · 다시 볼 표현(sceneAgain.v1, 있을 때만 → AgainPlayer) · 분야 고르기 → 작은 묶음별 그림 줄(scenes.ts GROUPS·episodes.json, 배치·제목은 scripts/scenes/list.json, 다 본 편 ✓ = scenePlace.v1 seen)
 │          └ ScenePlayer 전체 화면(public/scenes/<편>.json, 영상은 VOA 서버) — 장면마다 [장면 보기(자막 켜고 끄기) → 표현 → 역할 맡기] → 다음 장면 → 다음 이야기
 │          자료는 scripts/scenes/build.py(장면 자르기)·stills.py(그림)로 만든다. 문장 하나 말하기는 listenOnce + compareToTarget(서버 판단 없음)
 │
@@ -98,6 +99,7 @@
 - **창구(웹, `src/lib/doors.ts`):** 겉은 다른 서비스, 속은 같은 앱. `call.` = Moyeo(첫 화면 Room), `talk.` = Pingo(첫 화면 사람 "🟢 지금 접속 중"), `spin.` = Spin(🎲 랜덤 탭 `random`, 웹만, 서버 스위치 `RANDOM_ENABLED`). 창구 주소의 `/`·`/<언어>` → 소개 페이지(`app/door/…`), `?screen=`이 붙으면 창구 모드.
 - **다시 켤 때 하던 자리로**(`lib/resumeSpot.ts` resumeSpot.v1 이 폰): 하단 탭·퀴즈 화면·기록의 보던 칸·열어 둔 소재 수업을 남겨, 1시간 안이면 그 자리로. 주소 ?screen·창구가 앞선다.
 - **앱을 켠 직후에는 사용자 id가 아직 없다**(RevenueCat이 줌): 첫 화면에서 서버 기록을 읽는 곳은 `lib/billing/useIdentity.ts`가 null이면 기다린다. 기록을 못 읽으면 빈 화면이나 첫 측정이 아니라 [다시 시도](`NotebookSection` LoadAgain).
+- **카카오·Apple 로그인**은 세 플랫폼이 같은 길(`server/socialLogin.ts`): start → 브라우저에서 go → callback → 앱으로 돌아와 finish. 안드로이드는 `LoginReturnActivity`(`languagebank://login`)가 받고, 그 문이 없는 옛 APK에는 버튼이 없다. iOS는 Apple이 켜져 있을 때만 카카오도 보인다(`platform.ts` `socialLoginOffer`).
 - **로그인:** AI 기능(채팅·통화·영상·My)은 로그인 없이, 사람·Room·메시지·게시판은 로그인해야(안 했으면 계정 카드).
 - **운영자 신고함 `/ops`(웹만, 앱 빌드에서 빠짐):** 운영자 키로 열고 `/api/ops/reports`. "사람 기능 정지"는 대화·사람·Room·게시판·사진·랜덤 API의 쓰기를 403 `SUSPENDED`로 막고(`server/suspension.ts`), 앱 틀의 `SuspendedNotice`가 한 줄 띄운다 — 사람 기능 API에 쓰기 동작을 새로 만들면 그 라우트의 정지 목록에도 넣는다.
 - **옛 앱이 부르는 서버:** Play에 남은 옛 빌드(2.79 이하 Stagebank 등)가 쓰는 API는 아래 자동 표 "밖에서 부르는 API"와 `hub/app/FEATURES.md` "옛 앱 전용"에 지울 조건과 함께.
@@ -181,7 +183,7 @@
 
 ### 시험 탭 — 시험 목록과 시험 화면 `exam`
 - 화면: `exam/ExamTab` · `exam/ItemPractice` · `exam/TypeMap` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study`
-- API: `exam/opic/access` · `exam/opic/analyze` · `exam/opic/listen` · `exam/opic/weights`
+- API: `exam/opic/access` · `exam/opic/analyze` · `exam/opic/listen` · `exam/opic/weights` · `exam/records`(앱 틀, 계정·로그인, 친구 초대·보상)
 - 다른 영역이 씀: `exam/ExamTab` ← 앱 틀
 
 ### 영상 회화 탭 — VOA 대화 장면 `scenes`
@@ -190,7 +192,7 @@
 
 ### 계정·로그인 `account`
 - 화면: `account/AccountCard` · `account/ProfileFacts`
-- API: `account/config`(친구 초대·보상) · `account/delete`(친구 초대·보상) · `account/email/start`(친구 초대·보상) · `account/email/verify`(친구 초대·보상) · `account/google`(친구 초대·보상) · `account/me`(친구 초대·보상) · `account/password/change`(친구 초대·보상) · `account/password/login`(친구 초대·보상) · `account/password/signup`(친구 초대·보상) · `account/profile`(친구 초대·보상)
+- API: `account/config`(친구 초대·보상) · `account/delete`(친구 초대·보상) · `account/email/start`(친구 초대·보상) · `account/email/verify`(친구 초대·보상) · `account/google`(친구 초대·보상) · `account/me`(친구 초대·보상) · `account/password/change`(친구 초대·보상) · `account/password/login`(친구 초대·보상) · `account/password/signup`(친구 초대·보상) · `account/profile`(친구 초대·보상) · `account/social/apple-events` · `account/social/callback/[provider]` · `account/social/finish`(친구 초대·보상) · `account/social/go` · `account/social/start`(친구 초대·보상)
 - 다른 영역이 씀: `account/AccountCard` ← 여러 영역 9곳 · `account/ProfileFacts` ← 회화 탭, 사람 탭, Room 탭
 
 ### 요금·포인트·광고 `billing`
@@ -233,6 +235,6 @@
 
 - 아무도 안 가져다 쓰는 화면 코드: 없음
 - 앱·스크립트 어디서도 안 부르는 API: `exam/opic/analyze` · `exam/opic/listen`
-- 밖에서 부르는 API: `ops/board` 운영자 신고함 페이지 /ops 게시판(운영자 키) · `ops/reports` 운영자 신고함 페이지 /ops(운영자 키) · `ads/ssv` AdMob 서버가 보상 확인으로 부름 · `ads/txt` AdSense가 /ads.txt로 읽음(next.config.ts rewrites) · `account/purge` Vercel 예약 작업(vercel.json) · `media/sweep` Vercel 예약 작업(vercel.json) · `curriculum/qbank/seed` Vercel 예약 작업(vercel.json) — 출시 초반 문제은행 미리 채우기 · `curriculum/fixed-lesson/seed` Vercel 예약 작업(vercel.json) — Stagebank 고정 수업 미리 만들기(앱 언어 ko·en) · `feedback/fixed` 의견함 예약 작업(scripts/feedback-notify.mjs) · `feedback/image` 의견함 정리(scripts/feedback-pull.mjs) · `simcheck/forget` 가상 사용자 점검이 끝날 때 · `curriculum/spots` 퀴즈 다시 짜기 — 틀린 곳 고르기 문항 미리 만들기(server/spotMake.ts), 화면은 설계안 5단계에서 붙임. 지금은 운영 확인만 · `learner/growth` 옛 앱 2.48~2.74가 My 망·그래프(여섯 요소)에 씀 — 2.75부터 화면은 네 갈래(/api/notebook parts), 최소 지원 버전을 2.75 이상으로 올리면 화면용으로는 지움(점검 스크립트는 씀) · `learner/brief` 가상 사용자 점검(next·map 묶음)이 튜터 요약 확인에 씀 · `learner/next` 옛 앱 2.80 이하 채팅 빈 화면 '오늘 해볼 것' 카드가 씀 — 새 앱은 카드를 지움, 최소 지원 버전을 2.81 이상으로 올리면 지움(가상 사용자 점검 next 묶음도 같이) · `build` 시험 앱 껍데기(운영 웹을 불러 쓰는 디버그 APK)의 ShellUpdate가 새 배포 확인에 씀 · `curriculum/recall` 꺼내 쓰기(RecallPlayer) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/ask` 오늘 배운 것 직접 묻기 — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/fixed-lesson` 지나온 단계 돌아보기(StageReview) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움
+- 밖에서 부르는 API: `ops/board` 운영자 신고함 페이지 /ops 게시판(운영자 키) · `ops/reports` 운영자 신고함 페이지 /ops(운영자 키) · `ads/ssv` AdMob 서버가 보상 확인으로 부름 · `ads/txt` AdSense가 /ads.txt로 읽음(next.config.ts rewrites) · `account/purge` Vercel 예약 작업(vercel.json) · `account/social/go` 카카오·Apple 로그인 — 브라우저가 여는 주소(server/socialLogin.ts가 만듦) · `account/social/callback/[provider]` 카카오·Apple이 로그인 뒤 돌려보내는 주소(각 콘솔에 등록) · `account/social/apple-events` Apple이 계정 변경 알림을 보내는 주소(개발자 콘솔에 등록) · `media/sweep` Vercel 예약 작업(vercel.json) · `curriculum/qbank/seed` Vercel 예약 작업(vercel.json) — 출시 초반 문제은행 미리 채우기 · `curriculum/fixed-lesson/seed` Vercel 예약 작업(vercel.json) — Stagebank 고정 수업 미리 만들기(앱 언어 ko·en) · `feedback/fixed` 의견함 예약 작업(scripts/feedback-notify.mjs) · `feedback/image` 의견함 정리(scripts/feedback-pull.mjs) · `simcheck/forget` 가상 사용자 점검이 끝날 때 · `curriculum/spots` 퀴즈 다시 짜기 — 틀린 곳 고르기 문항 미리 만들기(server/spotMake.ts), 화면은 설계안 5단계에서 붙임. 지금은 운영 확인만 · `learner/growth` 옛 앱 2.48~2.74가 My 망·그래프(여섯 요소)에 씀 — 2.75부터 화면은 네 갈래(/api/notebook parts), 최소 지원 버전을 2.75 이상으로 올리면 화면용으로는 지움(점검 스크립트는 씀) · `learner/brief` 가상 사용자 점검(next·map 묶음)이 튜터 요약 확인에 씀 · `learner/next` 옛 앱 2.80 이하 채팅 빈 화면 '오늘 해볼 것' 카드가 씀 — 새 앱은 카드를 지움, 최소 지원 버전을 2.81 이상으로 올리면 지움(가상 사용자 점검 next 묶음도 같이) · `build` 시험 앱 껍데기(운영 웹을 불러 쓰는 디버그 APK)의 ShellUpdate가 새 배포 확인에 씀 · `curriculum/recall` 꺼내 쓰기(RecallPlayer) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/ask` 오늘 배운 것 직접 묻기 — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/fixed-lesson` 지나온 단계 돌아보기(StageReview) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움
 
 <!-- 자동 끝 -->

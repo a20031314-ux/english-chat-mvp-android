@@ -1,0 +1,213 @@
+import assert from "node:assert/strict";
+import test, { beforeEach } from "node:test";
+import { forgetExamRecords, syncRecords } from "../server/examRecordStore.ts";
+import { noteSolved, readSolved } from "./items.ts";
+import { compareRecords, RECORD_LIMITS, type RecordsRequest } from "./records.ts";
+import { loadScripts, saveScripts, withScript } from "./opic/scripts.ts";
+import { forAccount, KEEP, loadAttempts, removeAttempt, saveAttempt, withAudioOf, type Attempt } from "./opic/store.ts";
+import type { MyScript } from "./opic/study.ts";
+import { clearExamRecords, flushExamRecords } from "./sync.ts";
+
+/** 폰 하나 = localStorage 하나. 서버는 메모리 저장소(kv.ts). */
+class Phone {
+  data = new Map<string, string>();
+  getItem = (key: string) => this.data.get(key) ?? null;
+  setItem = (key: string, value: string) => void this.data.set(key, value);
+  removeItem = (key: string) => void this.data.delete(key);
+}
+const world = globalThis as unknown as { window: unknown; localStorage: unknown; fetch: unknown };
+let online = true;
+let sessions: typeof import("../account/session.ts");
+const use = (phone: Phone, account: string | null) => {
+  world.window = { localStorage: phone, location: { hostname: "localhost" } };
+  Object.defineProperty(globalThis, "localStorage", { value: phone, configurable: true });
+  if (account) sessions.saveSession("token", { id: account } as never);
+  else sessions.clearSession();
+};
+world.fetch = async (_url: string, init: { body: string }) => {
+  if (!online) throw new Error("offline");
+  const body = JSON.parse(init.body) as RecordsRequest;
+  return new Response(JSON.stringify(await syncRecords(body.account, body.have, body.rows)));
+};
+const sync = () => flushExamRecords(() => ({}));
+const script = (id: string, en: string, at = 1000): MyScript => ({ id, at, kind: "describe", lines: [{ en }] });
+
+/** store.ts가 쓰는 만큼의 IndexedDB. */
+class FakeDb {
+  rows = new Map<string, Attempt>();
+  objectStoreNames = { contains: () => true };
+  transaction() {
+    const tx = { oncomplete: null as null | (() => void), objectStore: () => store };
+    const store = {
+      put: (one: Attempt) => void this.rows.set(one.id, structuredClone(one)),
+      delete: (id: string) => void this.rows.delete(id),
+      clear: () => this.rows.clear(),
+      getAll: () => {
+        const request = { result: [...this.rows.values()], onsuccess: null as null | (() => void) };
+        setTimeout(() => request.onsuccess?.(), 0);
+        return request;
+      },
+    };
+    setTimeout(() => tx.oncomplete?.(), 0);
+    return tx;
+  }
+}
+const useDb = (db: FakeDb | undefined) => {
+  const indexedDB = db && {
+    open: () => {
+      const request = { result: db, onsuccess: null as null | (() => void) };
+      setTimeout(() => request.onsuccess?.(), 0);
+      return request;
+    },
+  };
+  Object.defineProperty(globalThis, "indexedDB", { value: indexedDB, configurable: true });
+};
+
+beforeEach(async () => {
+  useDb(undefined);
+  sessions = await import("../account/session.ts");
+  online = true;
+  await forgetExamRecords("A");
+  await forgetExamRecords("B");
+});
+
+test("두 기기의 기록이 합쳐지고, 고친 것과 지운 것이 따라간다", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  use(one, "A");
+  noteSolved("toeic", "x", false, 10);
+  noteSolved("toefl", "z", true, 5);
+  saveScripts([script("s1", "저는 음악을 좋아해요 — musique, 音楽が好きです", 2000), script("s2", "two")]);
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  noteSolved("toeic", "x", true, 20);
+  saveScripts([script("s3", "three", 1500)]);
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadScripts().map((row) => row.id), ["s1", "s3", "s2"]);
+  assert.equal(readSolved("toefl").length, 1);
+  assert.deepEqual(readSolved("toeic"), [{ id: "x", right: true, at: 20 }]);
+  saveScripts(loadScripts().filter((row) => row.id !== "s2").map((row) => (row.id === "s1" ? { ...row, lines: [{ en: "edited" }] } : row)));
+  assert.equal(await sync(), "done");
+  use(one, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadScripts().map((row) => [row.id, row.lines[0]!.en]), [["s1", "edited"], ["s3", "three"]]);
+  assert.deepEqual(readSolved("toeic"), [{ id: "x", right: true, at: 20 }]);
+});
+
+test("로그인하지 않으면 보내지 않고, 로그인 전 기록은 첫 계정으로만 간다", async () => {
+  const phone = new Phone();
+  use(phone, null);
+  saveScripts([script("mine", "before login")]);
+  assert.equal(await sync(), "signedOut");
+  assert.deepEqual((await syncRecords("A", {}, [])).give, []);
+  use(phone, "A");
+  assert.equal(await sync(), "done");
+  assert.equal((await syncRecords("A", {}, [])).give.length, 1);
+  use(phone, "B");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadScripts(), []);
+  assert.deepEqual((await syncRecords("B", {}, [])).give, []);
+});
+
+test("못 닿으면 failed, 지운 뒤 다시 로그인하면 돌아온다", async () => {
+  const phone = new Phone();
+  use(phone, "A");
+  saveScripts([script("s1", "one")]);
+  online = false;
+  assert.equal(await sync(), "failed");
+  assert.equal(loadScripts().length, 1);
+  online = true;
+  assert.equal(await sync(), "done");
+  await clearExamRecords();
+  assert.deepEqual(loadScripts(), []);
+  assert.equal(await sync(), "done");
+  assert.equal(loadScripts().length, 1);
+});
+
+test("기록이 많아도 나누어 다 보내고 다 받는다", async () => {
+  const big = "a".repeat(9000);
+  const [one, two] = [new Phone(), new Phone()];
+  use(one, "A");
+  const list = Array.from({ length: 100 }, (_, n) => ({ ...script(`s${n}`, big, 5000 - n), lines: [{ en: big }, { en: big }] }));
+  saveScripts(list);
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadScripts(), list);
+});
+
+test("서버는 이상한 줄을 받지 않는다", async () => {
+  const value = { id: "1" };
+  await syncRecords("A", {}, [
+    { key: "account:v1", at: 5, value },
+    { key: "s:ok", at: Date.now() + 9e8, value },
+    { key: "s:text", at: 5, value: "글" },
+    { key: "s:long", at: 5, value: { text: "a".repeat(RECORD_LIMITS.row) } },
+    { key: "s:good", at: 5, value },
+    { key: "s:good", at: 4, value: { id: "older" } },
+  ]);
+  assert.deepEqual((await syncRecords("A", {}, [])).give, [{ key: "s:good", at: 5, value }]);
+  assert.deepEqual(compareRecords({ a: 3, b: -4, c: 5 }, { b: 2, c: -6, d: -1, e: 1 }), { give: ["a"], gone: ["b"], want: ["e"], drop: ["c"] });
+});
+
+test("같은 문제를 다시 풀어도 한 줄, 스크립트가 수를 넘으면 지운 표시", async () => {
+  const phone = new Phone();
+  use(phone, "A");
+  noteSolved("toeic", "x", false, 1);
+  noteSolved("toeic", "x", true, 2);
+  assert.deepEqual(readSolved("toeic"), [{ id: "x", right: true, at: 2 }]);
+  let list: MyScript[] = [];
+  for (let n = 0; n < 101; n += 1) saveScripts((list = withScript(list, script(`n${n}`, "x", n + 1))));
+  assert.equal(await sync(), "done");
+  assert.equal((await syncRecords("A", {}, [])).give.filter((row) => row.key.startsWith("s:")).length, 100);
+});
+
+test("녹음은 계정에 가지 않고, 받은 결과에는 이 폰의 녹음이 남는다", () => {
+  const recording = { bytes: new ArrayBuffer(4), mimeType: "audio/webm", seconds: 3 };
+  const heard = { text: "I like it", seconds: 1, words: 3, pauses: 0, unsure: [] };
+  const mine: Attempt = { id: "opic-1", at: 1, level: 4, report: null, answers: [{ question: { id: "home:D1", kind: "describe", text: "?" }, recording, heard, notes: null, again: { recording, heard, notes: null } }] };
+  const sent = forAccount(mine)!;
+  assert.equal(sent.answers[0]!.recording, null);
+  assert.equal(sent.answers[0]!.again!.recording, null);
+  assert.equal(withAudioOf(sent, mine).answers[0]!.recording, recording);
+  assert.equal(withAudioOf(sent, mine).answers[0]!.again!.recording, recording);
+  assert.equal(withAudioOf({ ...sent, answers: [{ ...sent.answers[0]!, heard: { ...heard, text: "other" } }] }, mine).answers[0]!.recording, null);
+  assert.equal(forAccount({ ...mine, answers: [{ ...mine.answers[0]!, heard: null }] }), null, "받아쓰지 않은 답");
+});
+
+test("오픽 결과가 다른 기기로 가고, 고친 것·지운 것이 따라가며 이 폰의 녹음은 남는다", async () => {
+  const heard = { text: "I like it", seconds: 1, words: 3, pauses: 0, unsure: [] };
+  const attempt = (n: number): Attempt => ({ id: `opic-${n}`, at: n, level: 4, report: null, answers: [{ question: { id: "home:D1", kind: "describe", text: "?" }, recording: { bytes: new ArrayBuffer(4), mimeType: "audio/webm", seconds: 3 }, heard, notes: null }] });
+  const [one, two] = [new Phone(), new Phone()];
+  const [dbOne, dbTwo] = [new FakeDb(), new FakeDb()];
+  use(one, "A");
+  useDb(dbOne);
+  await saveAttempt(attempt(1));
+  await saveAttempt(attempt(2));
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  useDb(dbTwo);
+  assert.equal(await sync(), "done");
+  const got = await loadAttempts();
+  assert.deepEqual(got.map((row) => [row.id, row.answers[0]!.recording, row.answers[0]!.heard!.text]), [["opic-2", null, "I like it"], ["opic-1", null, "I like it"]]);
+  await saveAttempt({ ...got[0]!, answers: [{ ...got[0]!.answers[0]!, stuck: "words" }] });
+  await removeAttempt("opic-1");
+  assert.equal(await sync(), "done");
+  use(one, "A");
+  useDb(dbOne);
+  assert.equal(await sync(), "done");
+  const back = await loadAttempts();
+  assert.deepEqual(back.map((row) => [row.id, row.answers[0]!.stuck]), [["opic-2", "words"]]);
+  assert.ok(back[0]!.answers[0]!.recording, "이 폰의 녹음");
+  // 두 기기를 합쳐 수를 넘으면 오래된 것이 계정에서도 정리되고, 다시 맞춰도 되살아나지 않는다.
+  for (let n = 10; n < 10 + KEEP.drill.all; n += 1) await saveAttempt(attempt(n));
+  assert.equal(await sync(), "done");
+  assert.equal((await loadAttempts()).length, KEEP.drill.all);
+  use(two, "A");
+  useDb(dbTwo);
+  assert.equal(await sync(), "done");
+  assert.ok(!(await loadAttempts()).some((row) => row.id === "opic-2"));
+  await clearExamRecords();
+  assert.equal((await loadAttempts()).length, 0);
+  assert.equal(await sync(), "done");
+  assert.equal((await loadAttempts()).length, KEEP.drill.all);
+});

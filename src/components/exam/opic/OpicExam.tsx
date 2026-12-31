@@ -20,6 +20,7 @@ import { isDrillKind, levelOf, OPIC_GROUPS, oneOf, pickMany, pickOne } from "@/l
 import type { Level, Question } from "@/lib/exam/opic/question";
 import type { ExamKit, ExamNext, ExamScreen } from "@/lib/exam/kit";
 import { drillKindOf, type DrillKind, type DrillPick } from "@/lib/exam/opic/drill";
+import { onExamRecords } from "@/lib/exam/marks";
 import { EXAM_MS, RELEVEL_AFTER, SAMPLE_QUESTION, mockQuestions, planMock, relevelled, replanMock, topicOfQuestion, type MockInput, type MockPlan, type Relevel, type Weights } from "@/lib/exam/opic/mock";
 import { loadAttempts, removeAttempt, saveAttempt, type Attempt } from "@/lib/exam/opic/store";
 import type { Recording } from "@/lib/exam/opic/recorder";
@@ -31,7 +32,7 @@ import { OPIC_MOCK_ANSWERS } from "@/lib/billing/plans";
  * 실전 모의고사: 설문 → 난이도 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(7번 뒤 난이도 다시 고르기) → 답안 분석.
  * 한 문제 연습(문제 카드·유형 하나): 바로 그 문항 → 분석 → 고친 문장 → 이어서 하기. 여럿 고르기: 유형·주제 → 난이도 → 3·5·10문항 → 분석.
  * 분석은 유료다(server/opicAccess.ts). 무료는 한 문제를 말해 본 뒤 광고를 끝까지 보면 그 답을 분석받고(AdDoor), 모의고사·여럿 고르기·다시 말하기는 요금제 화면으로.
- * 녹음·답·분석은 이 폰에만(lib/exam/opic/store.ts). 저절로 뜨는 광고는 없다.
+ * 녹음은 이 폰에만, 답·분석은 로그인했으면 계정에도(lib/exam/opic/store.ts). 저절로 뜨는 광고는 없다.
  */
 
 /** 어디로 들어왔나 — 닫으면 past는 목록으로, 나머지는 시험 탭으로. */
@@ -125,6 +126,9 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
       gone = true;
     };
   }, [entry.at]);
+
+  // 계정에서 기록이 들어오면 지난 결과를 다시 읽는다.
+  useEffect(() => onExamRecords((event) => (event === "synced" ? void loadAttempts().then(setAttempts) : undefined)), []);
 
   // 요금제 화면에서 사고 돌아오면 바로 열린다.
   const wasPremium = useRef(isPremium);

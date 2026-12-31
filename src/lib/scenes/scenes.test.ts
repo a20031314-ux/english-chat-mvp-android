@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cleanPlace, EPISODES, lineAt, missedIn, nextEpisode, piecesOf, PURPOSES, rolesOf, stillOf, turnsOf, type EpisodeData } from "./scenes.ts";
+import { cleanPlace, EPISODES, GROUPS, isSeen, lineAt, missedIn, nextEpisode, piecesOf, PURPOSES, rolesOf, stillOf, turnsOf, type EpisodeData } from "./scenes.ts";
 
 const root = new URL("../../../public", import.meta.url).pathname;
 const read = (id: string) => JSON.parse(readFileSync(`${root}/scenes/${id}.json`, "utf8")) as EpisodeData;
@@ -12,7 +12,7 @@ test("장면 자료 — 82편, 그림이 다 있고 시간·표현 자리가 맞
   for (const episode of EPISODES) {
     const data = all.get(episode.id)!;
     assert.equal(data.scenes.length, episode.scenes, episode.id);
-    assert.ok(PURPOSES.includes(episode.purpose) && episode.ko && episode.en, episode.id);
+    assert.ok((GROUPS[episode.purpose] as readonly string[]).includes(episode.group), episode.id);
     assert.match(data.video, /^https:\/\/voa-video\.voanews\.eu\/.+\.mp4$/);
     assert.ok(existsSync(root + stillOf(episode.id)), episode.id);
     data.scenes.forEach((scene, index) => {
@@ -32,6 +32,19 @@ test("장면 자료 — 82편, 그림이 다 있고 시간·표현 자리가 맞
       for (const who of rolesOf(scene)) assert.ok(turnsOf(scene, who).length, at);
     });
   }
+});
+
+test("묶음마다 두 편에서 여섯 편, 제목은 그 편에 나오는 표현 그대로이고 겹치지 않음", () => {
+  for (const purpose of PURPOSES) for (const group of GROUPS[purpose]) {
+    const size = EPISODES.filter((episode) => episode.group === group).length;
+    assert.ok(size >= 2 && size <= 6, `${group} ${size}`);
+  }
+  const plain = (text: string) => text.toLowerCase().replace(/[^a-z' ]/g, "");
+  for (const episode of EPISODES) {
+    const said = all.get(episode.id)!.scenes.flatMap((scene) => scene.x.map((x) => plain(scene.lines[x.l]!.t.slice(x.a, x.b))));
+    assert.ok(said.includes(plain(episode.say)), `${episode.id} ${episode.say}`);
+  }
+  assert.equal(new Set(EPISODES.map((episode) => episode.say)).size, EPISODES.length);
 });
 
 test("조각은 이어 붙이면 원문 그대로", () => {
@@ -58,11 +71,20 @@ test("표현이 들린 말에 그대로 있으면 막힌 것이 아님", () => {
   assert.equal(missedIn("Speaking of", "Speaking friends"), true);
 });
 
-test("다음 이야기 — 같은 목적의 안 본 편 먼저, 다 보면 처음으로", () => {
+test("본 영상은 장면을 다 봤을 때만, 다음 이야기는 같은 묶음 → 같은 분야 → 전체의 안 본 편", () => {
+  const full = (ids: string[]) => cleanPlace({ done: ids }).seen;
+  const sights = EPISODES.filter((episode) => episode.group === "sights").map((episode) => episode.id);
   const travel = EPISODES.filter((episode) => episode.purpose === "travel").map((episode) => episode.id);
-  assert.equal(nextEpisode(travel[0]!, [travel[0]!]), travel[1]);
-  assert.ok(!travel.includes(nextEpisode(travel[0]!, travel)));
-  assert.ok(EPISODES.some((episode) => episode.id === nextEpisode("2-30", EPISODES.map((row) => row.id))));
-  assert.deepEqual(cleanPlace({ ep: "9-99", scene: 3 }), { ep: "1-01", scene: 0, done: [] });
-  assert.equal(cleanPlace({ ep: "1-17", scene: 99, done: ["x", "1-17"] }).scene, 3);
+  assert.ok(sights.includes(nextEpisode(sights[0]!, full([sights[0]!]))));
+  const outside = nextEpisode(sights[0]!, full(sights));
+  assert.ok(travel.includes(outside) && !sights.includes(outside));
+  assert.ok(!travel.includes(nextEpisode(sights[0]!, full(travel))));
+  assert.ok(EPISODES.some((episode) => episode.id === nextEpisode("2-30", full(EPISODES.map((row) => row.id)))));
+
+  const movie = EPISODES.find((episode) => episode.id === "1-17")!;
+  assert.equal(isSeen(movie, { "1-17": [0, 1, 2] }), false);
+  assert.equal(isSeen(movie, { "1-17": [3, 0, 1, 2] }), true);
+  assert.deepEqual(cleanPlace({ ep: "9-99", scene: 3 }), { ep: "1-01", scene: 0, seen: {} });
+  assert.deepEqual(cleanPlace({ ep: "1-17", scene: 99, seen: { "9-99": [0], "1-17": [0, 0, 9, "x"] } }), { ep: "1-17", scene: 3, seen: { "1-17": [0] } });
+  assert.deepEqual(cleanPlace({ ep: "1-17", scene: 0, done: ["x", "1-17"] }).seen, { "1-17": [0, 1, 2, 3] });
 });

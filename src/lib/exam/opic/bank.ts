@@ -766,7 +766,7 @@ export const TOPICS: readonly Topic[] = [
     full: {
       D3: "What kinds of plans do you usually make with people? Describe two or three and tell me who each one is with.",
       R1: "When you want to meet a friend, how do you set it up? Tell me each step, from the first message to the moment you meet.",
-      R2: "How often do you make plans with friends or family, and when do you usually meet? Tell me where you like to go.",
+      R2: "How far ahead do you usually make plans? Tell me which days you like to keep free and who you make plans with the most.",
       C1: "How is the way people make plans now different from the way they did it before everyone had a phone? Compare the two.",
       P2: "Tell me about the last plan you made with someone. What did you arrange, how did you decide on it, and how did the day go?",
       P4: "Tell me about a time you had to change or cancel a plan. What happened, how did you tell the other person, and what did you do instead?",
@@ -775,8 +775,8 @@ export const TOPICS: readonly Topic[] = [
     easy: {
       D3: "What do you usually do when you meet your friends? Tell me about two things.",
       R1: "How do you make plans with a friend? What do you do first, and what do you do next?",
-      R2: "When do you usually meet your friends? Where do you meet them?",
-      P2: "When did you meet a friend last? What did you do together?",
+      R2: "What day do you usually make plans for? Who do you ask first?",
+      P2: "Tell me about your last plan. Whose idea was it, and did it go well?",
     },
   },
   {
@@ -799,7 +799,7 @@ export const TOPICS: readonly Topic[] = [
     },
     easy: {
       D3: "What do people do to stay healthy? Tell me about two things.",
-      D4: "What is your favorite healthy food? Why do you like it?",
+      D4: "What good habit keeps you healthy? Why do you like it?",
       R1: "What do you do for your health every day? Tell me two or three things in order.",
       R2: "How often do you exercise? Where do you do it?",
       P1: "When did you start to exercise? Why did you start?",
@@ -888,7 +888,7 @@ export const TOPICS: readonly Topic[] = [
       C1: "How is the way people choose a job today different from the way your parents' generation chose one? Describe both and tell me what has changed the most.",
       C2: "Compare working for a large company with working for a small one. How are the days, the people, and the rewards different?",
       P3: "Tell me about a memorable experience related to work, either your own or that of someone you know. What happened, and what did you learn from it?",
-      I1: "What do people around you worry about when they talk about work these days? Choose one concern, explain why it has become so common, and tell me how people are dealing with it.",
+      I1: "What do people find hard about getting a job these days? Choose one difficulty, explain why it has become so common, and tell me how people are dealing with it.",
       I2: "Some jobs that were common twenty years ago have almost disappeared. What caused this, and what has it meant for the people who did those jobs?",
       I3: "Some people say a four-day work week would be good for everyone. Others say it would hurt the economy. Which side do you take, and why?",
       I4: "Suppose machines could do half of all office work within five years. What should workers, companies, and the government do? Explain your answer.",
@@ -938,7 +938,7 @@ export const TOPICS: readonly Topic[] = [
       D3: "What do you use at home, a computer, a tablet, or a phone? Tell me about two of them.",
       D4: "What app on your phone do you like? Why do you like it?",
       R1: "What do you do with your phone in the morning? What do you do with it at night?",
-      R2: "When do you use your phone the most? Who do you talk to?",
+      R2: "When do you use your phone the most? What do you use it for?",
       P1: "Tell me about your first phone. What did it look like?",
       P2: "When did you get your phone? Where did you buy it?",
       P3: "Tell me about a strange message you got on your phone. What did you do?",
@@ -1098,7 +1098,7 @@ export const TOPICS: readonly Topic[] = [
       Q1: "I have a lot more free time these days. Ask me three or four questions about how I spend it.",
     },
     easy: {
-      D2: "Who do you spend your free time with? What do you do together?",
+      D2: "Who do you spend your free time with? What is that person like?",
       D4: "What do you like to do in your free time? Why do you like it?",
       R1: "What do you do on a free day? Tell me about the morning and the afternoon.",
       R2: "When do you have free time? What do you usually do?",
