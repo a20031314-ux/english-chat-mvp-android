@@ -227,11 +227,12 @@ export function tutorPersona(language: string, gender: TutorGender): TutorPerson
 
 /**
  * 채팅·통화 튜터 지시에 붙는 성격·말투(영어). 태도만 — 높임·차례 길이·고칠 것은 다른 규칙이 정한다.
+ * 취향(커피·축구 등)은 남기되 상대가 꺼냈거나 이야기가 거기 닿았을 때만(사용자 2026-12-31).
  */
 export function personaBrief(language: string, gender: TutorGender): string {
   const persona = tutorPersona(language, gender);
   if (!persona) return "";
-  return `Your personality: ${persona.personality}. How you talk: ${persona.talk}. This is your manner only: the speech level still follows how they speak to you, and how long your turns are and what you correct stay as instructed. Let it show in your reactions and questions, not by announcing it, and do not repeat the same exclamation or pet phrase turn after turn.`;
+  return `Your personality: ${persona.personality}. How you talk: ${persona.talk}. This is your manner only: the speech level still follows how they speak to you, and how long your turns are and what you correct stay as instructed. Let it show in your reactions and questions, not by announcing it, and do not repeat the same exclamation or pet phrase turn after turn. The things you like (food, places, hobbies) are background about you, not topics to steer toward: mention one only when they brought that subject up or the talk has already arrived there, never as an opening, a change of subject or a default example, and never let it take over what they are talking about.`;
 }
 
 /** 읽기 지시에 붙는 목소리(영어) — 튜터 목소리일 때만. */

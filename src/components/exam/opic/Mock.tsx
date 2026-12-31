@@ -5,7 +5,7 @@ import { Choice, CloseButton, ExamFrame, NextButton } from "@/components/exam/op
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import type { UICopy } from "@/lib/copy";
 import type { Relevel } from "@/lib/exam/opic/mock";
-import { PICKS_NEEDED, SURVEY, pageDone, pickedOn, toggled } from "@/lib/exam/opic/survey";
+import { groupsOn, PICKS_NEEDED, SURVEY, pageDone, pickedOn, toggled } from "@/lib/exam/opic/survey";
 import { playTts, stopTts } from "@/lib/ttsPlayer";
 
 /** 40분 모의고사에만 있는 화면 — 배경 설문 · 시작 안내 · 7번 뒤 난이도 다시 고르기 · 안내 음성. */
@@ -27,9 +27,9 @@ export function SurveyScreen({ ui, start, onDone, onClose }: { ui: UICopy; /** �
         </>
       }
     >
-      {SURVEY[page]!.map((group) => (
-        <section key={group.title} role={group.least ? "group" : "radiogroup"} aria-labelledby={`survey-${group.title}`} className="flex flex-col gap-2.5">
-          <h2 id={`survey-${group.title}`} className="flex items-baseline justify-between gap-3 text-title font-bold">
+      {groupsOn(page, picks).map((group) => (
+        <section key={group.id} role={group.least ? "group" : "radiogroup"} aria-labelledby={`survey-${group.id}`} className="flex flex-col gap-2.5">
+          <h2 id={`survey-${group.id}`} className="flex items-baseline justify-between gap-3 text-title font-bold">
             {ui[group.title] as string}
             {group.least ? <span className="shrink-0 text-body font-normal">{ui.opicAtLeast.replace("{n}", String(group.least))}</span> : null}
           </h2>

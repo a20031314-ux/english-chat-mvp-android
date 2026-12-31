@@ -1,12 +1,13 @@
 import type { QuizQuestion } from "../curriculum/quiz.ts";
 import { hash, rng, shuffled } from "../curriculum/quiz.ts";
 import type { ExamGroup, ExamText } from "./kit.ts";
+import { tellExamRecords } from "./marks.ts";
 import toeic from "./toeic.json" with { type: "json" };
 import toefl from "./toefl.json" with { type: "json" };
 
 /**
  * 고르기·순서 맞추기로 푸는 시험(토익 단문 빈칸, 토플 문장 만들기)의 문제와 푼 기록.
- * 문제는 직접 쓴 것만(기출·교재 문장 없음). 푼 기록은 이 폰에만.
+ * 문제는 직접 쓴 것만(기출·교재 문장 없음). 푼 기록은 이 폰에, 로그인했으면 계정에도(sync.ts).
  */
 export type ItemExam = "toeic" | "toefl";
 type Choice = { id: string; type: string; text: string; options: string[]; answer: number; ko: string; why: ExamText };
@@ -57,25 +58,48 @@ export function questionOf(item: ExamItem, locale: string): QuizQuestion {
 }
 
 export type Solved = { id: string; right: boolean; at: number };
-const KEEP = 300;
+const KEEP = 2000;
+const isSolved = (value: unknown): value is Solved => {
+  const one = value as Solved | null;
+  return Boolean(one) && typeof one!.id === "string" && typeof one!.right === "boolean" && typeof one!.at === "number";
+};
 const keyOf = (exam: ItemExam) => `examSolved.v1.${exam}`;
 
-/** 푼 것, 새것부터. */
+/** 푼 것 — 문제마다 마지막 하나, 새것부터. */
 export function readSolved(exam: ItemExam): Solved[] {
   try {
     const parsed = JSON.parse(globalThis.localStorage?.getItem(keyOf(exam)) ?? "[]") as unknown;
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((one): one is Solved => Boolean(one) && typeof one.id === "string" && typeof one.right === "boolean" && typeof one.at === "number");
+    return parsed.filter(isSolved);
   } catch {
     return [];
   }
 }
 
-export function noteSolved(exam: ItemExam, id: string, right: boolean, at = Date.now()): void {
+function writeSolved(exam: ItemExam, solved: readonly Solved[]): void {
   try {
-    globalThis.localStorage?.setItem(keyOf(exam), JSON.stringify([{ id, right, at }, ...readSolved(exam)].slice(0, KEEP)));
+    globalThis.localStorage?.setItem(keyOf(exam), JSON.stringify(lastSolved(solved).slice(0, KEEP)));
   } catch {
     // 못 쓰면 이번 화면에만.
+  }
+}
+
+export function noteSolved(exam: ItemExam, id: string, right: boolean, at = Date.now()): void {
+  writeSolved(exam, [{ id, right, at }, ...readSolved(exam)]);
+  tellExamRecords("local");
+}
+
+/** 계정에서 받은 것을 합친다 — 문제마다 나중에 푼 것이 남는다. */
+export function mergeSolved(exam: ItemExam, values: readonly unknown[]): void {
+  const theirs = values.filter(isSolved).map(({ id, right, at }) => ({ id, right, at }));
+  if (theirs.length) writeSolved(exam, [...theirs, ...readSolved(exam)].sort((a, b) => b.at - a.at));
+}
+
+export function clearSolved(exam: ItemExam): void {
+  try {
+    globalThis.localStorage?.removeItem(keyOf(exam));
+  } catch {
+    // 막혀 있으면 남긴 것도 없다.
   }
 }
 
