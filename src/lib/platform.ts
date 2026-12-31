@@ -62,12 +62,26 @@ export function videoMuteAllowed(): boolean {
 
 /**
  * Google 로그인. iOS에서 Google을 띄우면 애플이 "Apple로 로그인"도 같이 요구한다
- * (심사 지침 4.8). iOS 1차는 아이디·비밀번호와 이메일 코드만 둔다.
+ * (심사 지침 4.8). iOS에는 Google용 클라이언트를 따로 만들지 않아 두지 않는다.
  */
 export function googleLoginAvailable(): boolean {
   // 웹(2026-10-20): Google Cloud 웹 클라이언트에 www.languagebank.net·english-chat-mvp.vercel.app 원본과
   // 리디렉션(끝 "/")을 넣어 둠. 팝업으로 로그인하고 id 토큰은 서버가 같은 클라이언트 id로 확인한다.
   return appPlatform() !== "ios";
+}
+
+/**
+ * 카카오·Apple 로그인(브라우저를 열고 돌아오는 방식). 안드로이드는 돌아오는 문(LoginReturn 플러그인)이 든
+ * 빌드부터 — 시험 앱 껍데기는 새 화면을 옛 APK에서 열 수 있어 플러그인이 있는지로 본다.
+ * iOS는 카카오만 띄우면 심사 지침 4.8에 걸려 Apple이 켜져 있을 때만 카카오도 보인다.
+ */
+export function socialLoginOffer(
+  config: { kakao?: boolean; apple?: boolean },
+  platform: AppPlatform = appPlatform(),
+  returns: boolean = platform !== "android" || Capacitor.isPluginAvailable("LoginReturn"),
+): { kakao: boolean; apple: boolean } {
+  const apple = returns && config.apple === true;
+  return { apple, kakao: returns && config.kakao === true && (platform !== "ios" || apple) };
 }
 
 /**

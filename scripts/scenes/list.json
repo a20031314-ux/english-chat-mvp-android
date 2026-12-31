@@ -1,0 +1,138 @@
+{
+ "daily": {
+  "home": {
+   "1-05": "We relax in the living room",
+   "1-35": "What took you so long?",
+   "1-36": "This tastes good",
+   "1-44": "You must eat more vegetables"
+  },
+  "clothes": {
+   "1-09": "Is it windy today?",
+   "1-14": "I don't know what clothes to wear"
+  },
+  "shops": {
+   "1-11": "Is there a post office near here?",
+   "1-30": "Cash or credit?",
+   "1-39": "Is something wrong?",
+   "2-16": "Fill out a form"
+  },
+  "road": {
+   "1-06": "Go that way",
+   "1-10": "Walk straight ahead",
+   "1-47": "It's not starting",
+   "2-20": "Test drive"
+  },
+  "phone": {
+   "1-03": "Is there a supermarket near here?",
+   "2-25": "My phone is dying"
+  },
+  "favors": {
+   "1-04": "Do you have a pen?",
+   "1-43": "I was wondering if you could",
+   "2-19": "Would you mind not talking?"
+  },
+  "health": {
+   "1-27": "I can't come to work today",
+   "1-42": "What happened to your arm?",
+   "2-24": "You'd better see a doctor",
+   "2-29": "Do you smell smoke?"
+  },
+  "learning": {
+   "1-50": "Let's get started",
+   "2-12": "Stay calm",
+   "2-13": "Let's do this thing",
+   "2-15": "No pain, no gain",
+   "2-22": "Don't start without me"
+  }
+ },
+ "people": {
+  "first": {
+   "1-01": "Nice to meet you",
+   "1-02": "Where are you from?",
+   "1-25": "I didn't see you",
+   "1-26": "What's your name?",
+   "2-14": "We have so much in common"
+  },
+  "plans": {
+   "1-13": "I feel bored",
+   "1-17": "How about on Wednesday night?",
+   "1-21": "Can you come with me?",
+   "2-10": "I wish I could, but I can't",
+   "2-27": "Why don't you join us?"
+  },
+  "news": {
+   "1-24": "The most amazing day",
+   "1-28": "It did not go well",
+   "1-38": "How was your trip?",
+   "1-52": "Looking back over the past year",
+   "2-09": "How was your weekend?"
+  },
+  "feelings": {
+   "1-12": "I'm feeling homesick",
+   "1-29": "When I was a little girl",
+   "2-30": "Life is short"
+  },
+  "hobby": {
+   "1-15": "Come and join us",
+   "1-33": "Good job",
+   "1-34": "Things might go wrong",
+   "1-51": "A good habit to get into",
+   "2-21": "Can I look around?"
+  },
+  "opinion": {
+   "1-37": "That's a good point",
+   "2-04": "I see your point"
+  }
+ },
+ "work": {
+  "coworker": {
+   "1-07": "Remember me?",
+   "1-08": "Sorry about yesterday",
+   "1-46": "Sorry to bother you",
+   "2-26": "We look alike",
+   "2-28": "It's not your fault"
+  },
+  "meeting": {
+   "1-22": "Are you going on vacation?",
+   "1-41": "Here's the plan",
+   "2-01": "Have you heard the news?"
+  },
+  "report": {
+   "1-18": "Let me try again",
+   "1-19": "When do I start?",
+   "2-03": "Does this happen often?",
+   "2-17": "Speak for yourself",
+   "2-18": "I made them myself"
+  },
+  "media": {
+   "1-32": "What is the show about?",
+   "2-08": "How did it go?",
+   "2-11": "I can't wait",
+   "2-23": "It's great to be here"
+  }
+ },
+ "travel": {
+  "depart": {
+   "1-31": "Have fun at the game",
+   "1-45": "Going on a road trip",
+   "2-05": "A little pricey"
+  },
+  "sights": {
+   "1-49": "You can do it",
+   "2-06": "There's our ride",
+   "2-07": "We all make mistakes"
+  },
+  "local": {
+   "1-16": "What country are you from?",
+   "1-23": "I'll have the shrimp",
+   "1-48": "Do you have any other suggestions?"
+  }
+ },
+ "interview": {
+  "interview": {
+   "1-20": "You don't like it, do you?",
+   "1-40": "Wish me luck",
+   "2-02": "Just be yourself"
+  }
+ }
+}

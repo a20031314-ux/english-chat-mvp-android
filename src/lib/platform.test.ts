@@ -9,6 +9,7 @@ import {
   otherStoreName,
   inviteRewardsActive,
   socialFeaturesEnabled,
+  socialLoginOffer,
   STORE_WORDING_KEYS,
   subscriptionTermsUrl,
   noAdsIsPerk,
@@ -111,4 +112,14 @@ test("아이폰 권한 글: 14개 언어 모두 마이크·카메라·사진", (
   assert.equal(languages.length, 14);
   for (const lang of languages)
     for (const key of ["NSMicrophoneUsageDescription", "NSCameraUsageDescription", "NSPhotoLibraryUsageDescription"]) assert.ok(strings[lang][key], `${lang} ${key}`);
+});
+
+test("카카오·Apple 로그인: 돌아오는 문이 없는 옛 APK엔 없고, iOS는 Apple 없이 카카오만 띄우지 않는다", () => {
+  const on = { kakao: true, apple: true };
+  assert.deepEqual(socialLoginOffer(on, "web"), on);
+  assert.deepEqual(socialLoginOffer(on, "android", false), { kakao: false, apple: false });
+  assert.deepEqual(socialLoginOffer(on, "android", true), on);
+  assert.deepEqual(socialLoginOffer({ kakao: true, apple: false }, "ios"), { kakao: false, apple: false });
+  assert.deepEqual(socialLoginOffer({ kakao: true, apple: false }, "web"), { kakao: true, apple: false });
+  assert.deepEqual(socialLoginOffer({}, "web"), { kakao: false, apple: false });
 });

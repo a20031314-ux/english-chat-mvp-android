@@ -20,7 +20,9 @@ import {
   passwordLogin,
   passwordSignup,
   refreshAccount,
+  resumeSocialLogin,
   saveProfile,
+  socialLogin,
   startEmailLogin,
   verifyEmailLogin,
   type AccountError,
@@ -41,13 +43,15 @@ import {
   visibleLength,
   type AuthConfig,
   type PublicAccount,
+  type SocialProvider,
+  providerName,
 } from "@/lib/account/shared";
 
 /**
  * 프로필 탭 맨 위의 계정 카드.
  *
  * 로그인하지 않았으면 왜 로그인하면 좋은지 한 줄과 버튼, 했으면 사진·닉네임·
- * 자기소개. 누르면 시트: 로그인(Google / 이메일 코드) 또는 프로필 편집.
+ * 자기소개. 누르면 시트: 로그인(카카오 / Google / Apple / 이메일 코드) 또는 프로필 편집.
  * 로그인은 선택이다 — 하지 않아도 앱은 지금처럼 쓴다.
  */
 
@@ -155,10 +159,10 @@ function useLearnsSync(account: PublicAccount | null, learning: string | undefin
   }, [accountId, learning]);
 }
 
-function errorText(ui: UICopy, code: AccountError | null): string | null {
+function errorText(ui: UICopy, code: AccountError | null, provider = ""): string | null {
   switch (code) {
     case null:
-    case "GOOGLE_CANCELLED":
+    case "SOCIAL_CANCELLED":
       return null;
     case "INVALID_EMAIL":
       return ui.accountErrorEmail;
@@ -171,8 +175,8 @@ function errorText(ui: UICopy, code: AccountError | null): string | null {
       return ui.accountErrorCode;
     case "CODE_EXPIRED":
       return ui.accountErrorExpired;
-    case "GOOGLE_FAILED":
-      return ui.accountErrorGoogle;
+    case "SOCIAL_FAILED":
+      return ui.accountErrorWith.replace("{name}", provider);
     case "PHOTO_INVALID":
       return ui.accountErrorPhoto;
     case "USERNAME_INVALID":
@@ -241,6 +245,8 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
   const account = useAccount();
   const [open, setOpen] = useState(false);
   const [config, setConfig] = useState<AuthConfig | null>(null);
+  // 카카오·Apple에서 돌아왔는데 로그인이 안 된 까닭 — 로그인 창을 다시 열어 보여 준다.
+  const [returnError, setReturnError] = useState<AccountRequestError | null>(null);
 
   useEffect(() => {
     void fetchAuthConfig().then(setConfig);
@@ -254,8 +260,18 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
     if (signedIn && learning && socialFeaturesEnabled()) pingPresence({ learn: learning, ui: locale });
   }, [signedIn, learning, locale]);
 
-  // 로그인 직후 한 번: 로그인하려고 연 시트에서 계정이 생기면 나를 소개하는 칩 화면. 이미 사실을 정한 계정은 건너뛴다.
   const [openedSignedOut, setOpenedSignedOut] = useState(false);
+  useEffect(() => {
+    if (!compact) return;
+    void resumeSocialLogin().then((error) => {
+      if (!error) return;
+      setReturnError(error);
+      setOpenedSignedOut(true);
+      setOpen(true);
+    });
+  }, [compact]);
+
+  // 로그인 직후 한 번: 로그인하려고 연 시트에서 계정이 생기면 나를 소개하는 칩 화면. 이미 사실을 정한 계정은 건너뛴다.
   const [setupDone, setSetupDone] = useState<string | null>(null);
   const setup = Boolean(
     socialFeaturesEnabled() && open && openedSignedOut && account && setupDone !== account.id && isEmptyFacts(factsOf(account.profile.facts)),
@@ -267,13 +283,17 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
     }
   };
 
-  const canSignIn = Boolean(config && (config.password || config.googleClientId || config.email));
+  const canSignIn = Boolean(config && (config.password || config.googleClientId || config.email || config.kakao || config.apple));
   // 로그인 방식이 하나도 켜지지 않았고(서버 설정 전) 보여 줄 설정도 없으면 카드를 숨긴다.
   if (!account && !canSignIn && !settings) return null;
 
   const openSheet = () => {
     setOpenedSignedOut(!account);
     setOpen(true);
+  };
+  const close = () => {
+    setOpen(false);
+    setReturnError(null);
   };
   return (
     <>
@@ -321,7 +341,7 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
         <BodyLayer>
           <div
             className="fixed inset-0 z-[85] flex items-end justify-center bg-black/60 p-3 sm:items-center"
-            onClick={() => setOpen(false)}
+            onClick={close}
           >
             <div
               role="dialog"
@@ -337,7 +357,7 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
                   <ProfileEditor ui={ui} locale={locale} account={account} settings={settings} onClose={() => setOpen(false)} />
                 )
               ) : (
-                <LoginPanel ui={ui} locale={locale} config={config} settings={settings} onClose={() => setOpen(false)} />
+                <LoginPanel ui={ui} locale={locale} config={config} failed={returnError} settings={settings} onClose={close} />
               )}
             </div>
           </div>
@@ -373,10 +393,11 @@ const inputClass =
 const primaryClass =
   "w-full rounded-xl bg-act px-3 py-2.5 text-[14px] font-medium text-white hover:bg-act-hover disabled:opacity-50";
 
-function LoginPanel({ ui, locale, config, settings, onClose }: {
+function LoginPanel({ ui, locale, config, failed, settings, onClose }: {
   ui: UICopy;
   locale: string;
   config: AuthConfig | null;
+  failed: AccountRequestError | null;
   settings?: ReactNode;
   onClose: () => void;
 }) {
@@ -387,9 +408,10 @@ function LoginPanel({ ui, locale, config, settings, onClose }: {
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<AccountError | null>(null);
-  // Google 로그인이 왜 안 됐는지(플러그인·서버가 준 원인 한 줄) — 기기에서 바로 가려내려고 작게 보인다.
-  const [detail, setDetail] = useState("");
+  const [error, setError] = useState<AccountError | null>(failed?.code ?? null);
+  // 소셜 로그인이 왜 안 됐는지(플러그인·서버가 준 원인 한 줄) — 기기에서 바로 가려내려고 작게 보인다.
+  const [detail, setDetail] = useState(failed?.detail ?? "");
+  const [failedAt, setFailedAt] = useState(failed?.provider ?? null);
   const codeRef = useRef<HTMLInputElement>(null);
 
   const run = async (task: () => Promise<void>) => {
@@ -401,6 +423,7 @@ function LoginPanel({ ui, locale, config, settings, onClose }: {
     } catch (caught) {
       setError(codeOf(caught));
       setDetail(caught instanceof AccountRequestError ? caught.detail : "");
+      setFailedAt(caught instanceof AccountRequestError ? caught.provider : null);
       setBusy(false);
     }
   };
@@ -416,9 +439,12 @@ function LoginPanel({ ui, locale, config, settings, onClose }: {
       setTimeout(() => codeRef.current?.focus(), 50);
     });
 
-  const message = errorText(ui, error);
-  const nothing = config && !config.password && !config.googleClientId && !config.email;
-  const others = Boolean(config?.googleClientId || config?.email);
+  const message = errorText(ui, error, failedAt ? providerName(failedAt, locale) : "");
+  // 한국어 앱에서는 카카오를 맨 앞에.
+  const order = locale === "ko" ? (["kakao", "google", "apple"] as const) : (["google", "apple", "kakao"] as const);
+  const social = order.filter((provider) => (provider === "google" ? config?.googleClientId : config?.[provider]));
+  const others = social.length > 0 || Boolean(config?.email);
+  const nothing = config && !config.password && !others;
 
   const submitPassword = () =>
     run(async () => {
@@ -507,24 +533,21 @@ function LoginPanel({ ui, locale, config, settings, onClose }: {
           </div>
         ) : null}
 
-        {config?.googleClientId && !sentTo ? (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void run(() => googleLogin(config.googleClientId!))}
-            className={`${config.password ? "" : "mt-4 "}flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-white px-3 py-2.5 text-[14px] font-medium text-neutral-900 disabled:opacity-50`}
-          >
-            <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden>
-              <path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5Z" />
-              <path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18Z" />
-              <path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8l3-2.3Z" />
-              <path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4L15 2.4A9 9 0 0 0 .9 5l3 2.3C4.6 5.2 6.6 3.6 9 3.6Z" />
-            </svg>
-            {ui.accountGoogle}
-          </button>
+        {social.length && !sentTo ? (
+          <div className={`${config?.password ? "" : "mt-4 "}space-y-2`}>
+            {social.map((provider) => (
+              <SocialButton
+                key={provider}
+                provider={provider}
+                label={ui.accountContinueWith.replace("{name}", providerName(provider, locale))}
+                disabled={busy}
+                onClick={() => void run(() => (provider === "google" ? googleLogin(config!.googleClientId!) : socialLogin(provider)))}
+              />
+            ))}
+          </div>
         ) : null}
 
-        {config?.googleClientId && config.email && !sentTo ? (
+        {social.length && config?.email && !sentTo ? (
           <div className="my-4 flex items-center gap-3 text-[11px] text-slate-500">
             <span className="h-px flex-1 bg-white/10" />
             {ui.accountOr}
@@ -534,7 +557,7 @@ function LoginPanel({ ui, locale, config, settings, onClose }: {
 
         {config?.email && !sentTo ? (
           <form
-            className={config.googleClientId || config.password ? "" : "mt-4"}
+            className={social.length || config.password ? "" : "mt-4"}
             onSubmit={(event) => {
               event.preventDefault();
               void send(email);
@@ -602,6 +625,46 @@ function LoginPanel({ ui, locale, config, settings, onClose }: {
         ) : null}
       </div>
     </>
+  );
+}
+
+/** 색과 그림은 각 회사의 로그인 버튼 지침(카카오 노랑·검은 말풍선, Apple·Google 흰 바탕). */
+function SocialButton({ provider, label, disabled, onClick }: {
+  provider: SocialProvider | "google";
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+      className={`flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-[14px] font-medium disabled:opacity-50 ${
+        provider === "kakao" ? "bg-kakao text-black/85" : "border border-white/20 bg-white text-neutral-900"
+      }`}
+    >
+      {provider === "google" ? (
+        <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden>
+          <path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5Z" />
+          <path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18Z" />
+          <path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8l3-2.3Z" />
+          <path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4L15 2.4A9 9 0 0 0 .9 5l3 2.3C4.6 5.2 6.6 3.6 9 3.6Z" />
+        </svg>
+      ) : provider === "kakao" ? (
+        <svg viewBox="0 0 18 18" width="18" height="18" className="text-black" aria-hidden>
+          <path fill="currentColor" d="M9 1.5C4.6 1.5 1 4.3 1 7.7c0 2.2 1.5 4.1 3.7 5.2l-.8 3c-.1.3.2.5.5.3l3.5-2.4 1.1.1c4.4 0 8-2.8 8-6.2S13.4 1.5 9 1.5Z" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden>
+          <path
+            fill="currentColor"
+            d="M17.050 12.540c-.03-2.760 2.250-4.080 2.350-4.150-1.280-1.870-3.270-2.130-3.980-2.160-1.700-.17-3.310 1-4.170 1-.86 0-2.190-.97-3.600-.95-1.850.03-3.560 1.080-4.510 2.730-1.920 3.340-.49 8.280 1.380 10.990.92 1.330 2.010 2.810 3.440 2.760 1.380-.06 1.900-.89 3.570-.89 1.670 0 2.140.89 3.600.86 1.490-.02 2.430-1.350 3.340-2.690 1.050-1.540 1.480-3.030 1.510-3.110-.03-.01-2.900-1.110-2.930-4.390ZM14.310 4.420c.76-.92 1.280-2.210 1.140-3.490-1.100.05-2.430.73-3.220 1.650-.71.82-1.330 2.130-1.160 3.390 1.230.09 2.480-.62 3.240-1.550Z"
+          />
+        </svg>
+      )}
+      {label}
+    </button>
   );
 }
 
@@ -698,7 +761,10 @@ function ProfileEditor({ ui, locale, account, settings, onClose }: { ui: UICopy;
     }
   };
 
-  const signedIn = account.username ?? account.email ?? (account.google ? "Google" : "");
+  // Apple이 이메일을 가린 계정은 뜻 없는 주소 대신 "Apple"로.
+  const via = (["kakao", "google", "apple"] as const).find((provider) => account[provider]);
+  const shownEmail = account.email?.endsWith("@privaterelay.appleid.com") ? null : account.email;
+  const signedIn = account.username ?? shownEmail ?? (via ? providerName(via, locale) : "");
   const message = errorText(ui, error);
 
   return (

@@ -9,6 +9,7 @@ import { usePremium } from "@/contexts/PremiumContext";
 import type { Locale, UICopy } from "@/lib/copy";
 import { ITEM_GROUPS, type ItemExam } from "@/lib/exam/items";
 import { readyGroups, typeName, type ExamKit, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
+import { onExamRecords } from "@/lib/exam/marks";
 import { EXAMS, readExam, saveExam, type ExamId } from "@/lib/exams";
 
 /**
@@ -71,6 +72,9 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
   const [next, setNext] = useState<ExamNext | null>(null);
   // 처음과 전체 화면을 닫을 때마다 다음 문제를 다시 고른다.
   const home = screen === null;
+  // 계정에서 기록이 들어오면 다음 문제와 지난 결과를 다시 읽는다.
+  const [arrived, setArrived] = useState(0);
+  useEffect(() => onExamRecords((event) => (event === "synced" ? setArrived((n) => n + 1) : undefined)), []);
   useEffect(() => {
     if (!home) return;
     let gone = false;
@@ -80,7 +84,7 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
     return () => {
       gone = true;
     };
-  }, [kit, home]);
+  }, [kit, home, arrived]);
 
   const props: ExamScreen = { ui, locale, onClose: () => setScreen(null) };
   const { Practice, Pick, Mock, Study, Past } = kit;

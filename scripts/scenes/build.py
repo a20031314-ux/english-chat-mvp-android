@@ -1,12 +1,12 @@
 """영상 회화 자료 만들기 — VOA Let's Learn English 82편을 대화 장면으로 자른다.
 
-  python3 -I scripts/scenes/build.py <app-data-with-times.json> <episodes-by-conversation.json>
+  python3 -I scripts/scenes/build.py <app-data-with-times.json>
 
-입력(대사·시간·표현·낱말, 편마다 목적·한국어 이름)은 커서 저장소에 없고 프로젝트 파일 voa-lets-learn/에 있다.
+입력(대사·시간·표현·낱말)은 커서 저장소에 없고 프로젝트 파일 voa-lets-learn/에 있다.
 - 장면: 말이 2.6초 넘게 비거나 해설(Professor Bot)이 끼면 끊는다 → 짧은 토막은 9초 안의 이웃에 붙이고, 62초가 넘으면 가운데 가까운 가장 큰 틈에서 나눈다.
 - 두 사람 이상·네 줄·12초가 안 되면 버린다(그런 장면이 셋이 안 되는 편만 혼잣말도 남긴다).
 - 표현은 그 말이 든 첫 장면에 한 번만, 다른 편에 같은 말이 있으면 그 줄을 "다른 장면에서"로.
-나옴: public/scenes/<편>.json · src/lib/scenes/episodes.json. 그림(public/scenes/s)은 stills.py. 영어 이름은 titles-en.json.
+나옴: public/scenes/<편>.json · src/lib/scenes/episodes.json. 그림(public/scenes/s)은 stills.py. 분야·묶음과 편 제목(그 편의 핵심 표현 하나, 영어 그대로)은 list.json.
 """
 import json, os, re, sys
 from collections import Counter
@@ -56,7 +56,6 @@ def scenes(e,gap=2.6,lo=12,hi=62):
         k=s.index(t[best+1]); split(s[:k]); split(s[k:])
     for s in out: split(s)
     return [(s,st(s),en(s)) for s in res]
-C={c['id']:c for c in json.load(open(sys.argv[2]))}
 out=[];lost=0
 for e in D:
     raw=scenes(e); good=[]
@@ -91,7 +90,7 @@ for e in D:
         S.append({'a':round(A,2),'b':round(B,2),'lines':lines,'x':sorted(ex,key=lambda x:(x['l'],x['a']))})
     lost+=len(e['expr'])-len(used)
     q=['480p','360p','720p','270p']
-    out.append({'id':e['id'],'title':e['title'],'purpose':C[e['id']]['purpose'],'ko':C[e['id']]['scene'],'video':[vids[k] for k in q if k in vids][:1][0],'scenes':S})
+    out.append({'id':e['id'],'title':e['title'],'video':[vids[k] for k in q if k in vids][:1][0],'scenes':S})
 # 겹치는 표현이 한 장면 안에서 같은 자리면 긴 것만
 for e in out:
     for s in e['scenes']:
@@ -106,8 +105,7 @@ for e in out:
             c=[(len(t),i,si,li) for i,si,li,t in idx if i!=e['id'] and f" {x['k']} " in t and len(t.split())>=len(x['k'].split())+1]
             if c: 
                 c.sort(key=lambda z:abs(z[0]-40)); x['o']=list(c[0][1:]); n+=1
-T=json.load(open(ROOT+'/scripts/scenes/titles-en.json'));V={e['id']:e['vocab'] for e in D}
-P={'생활':'daily','사람 사귀기':'people','비즈니스':'work','여행':'travel','면접':'interview'}
+T={i:(p,g,say) for p,gs in json.load(open(ROOT+'/scripts/scenes/list.json')).items() for g,es in gs.items() for i,say in es.items()};V={e['id']:e['vocab'] for e in D}
 idx=[]
 for e in out:
     sc=[]
@@ -120,5 +118,6 @@ for e in out:
             L.append(n)
         sc.append({'a':s['a'],'b':s['b'],'lines':L,'x':[{k:v for k,v in x.items() if k!='k'} for x in s['x']]})
     json.dump({'id':e['id'],'video':e['video'].replace('voa-video-ns.akamaized.net','voa-video.voanews.eu'),'scenes':sc},open(ROOT+f"/public/scenes/{e['id']}.json",'w'),ensure_ascii=False,separators=(',',':'))
-    idx.append({'id':e['id'],'purpose':P[e['purpose']],'ko':e['ko'],'en':T[e['id']],'scenes':len(sc)})
+    p,g,say=T[e['id']]
+    idx.append({'id':e['id'],'purpose':p,'group':g,'say':say,'scenes':len(sc)})
 open(ROOT+'/src/lib/scenes/episodes.json','w').write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False) for x in idx)+'\n]\n')

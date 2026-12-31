@@ -104,6 +104,7 @@
 | `exam-*` | 밝은 바탕 | 시험을 보는 동안의 화면만(실제 시험처럼). 이 문서의 버튼 색을 따르지 않는다 |
 | `door-*` | 창구마다 | 창구 소개 페이지·창구 이름표만 |
 | `text-meta` `caption` `note` `body` `chat` `title` `heading` `focus` `grade` `hero` | 11 12 13 14 15 18 20 24 48 34 | 새 화면은 13·15·18·24만, 48은 등급, 34는 창구 |
+| `kakao` | #fee500 | 카카오 로그인 버튼만(카카오가 정한 색) |
 
 둥글기: `rounded-full` 알약·아바타 · `rounded-xl` 버튼·입력 · `rounded-2xl` 시트·칸. 간격은 4의 배수.
 기록 탭 칸 색: 퀴즈 `good` · 배운 것 `info` · 단어 사전 노랑(`bankTone.tsx`).
