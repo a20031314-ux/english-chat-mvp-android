@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "languagebank",
     short_name: "languagebank",
-    description: "Chat, talk and watch in the language you are learning — every sentence checked.",
+    description: "Practice English exam questions, talk with an AI tutor and learn from videos.",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",

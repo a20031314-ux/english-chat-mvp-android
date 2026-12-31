@@ -3,11 +3,10 @@
 /**
  * AI 통화 화면(RoleplayScreen)의 그리기 조각.
  * 2026-11-01 사용자 "ui를 실제 통화처럼, 튜터 말도 기본은 가리고 선택적으로 보거나 끝나고 한눈에":
- * 통화 중 = 튜터 얼굴·이름·통화 시간·누가 말하는지 + 자막 한 줄(켰을 때만) + 아래 버튼 넷.
+ * 통화 중 = 튜터 이름·통화 시간·누가 말하는지 + 자막 한 줄(켰을 때만) + 아래 버튼 넷.
  * 끝나면 = 머리(제목·번역·닫기) + 전체 대본 + 통화 정리 + 바닥(닫기).
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { AiAvatar } from "@/components/AiTutorProfile";
 import { MyAvatarFace } from "@/components/account/AccountCard";
 import { BodyLayer } from "@/components/FullScreenLayer";
 import { CallButton, CallButtonRow, CallCaption, CHAT_FACE_SIZE, formatCallTime, SpeakingRing, TalkingBars, TurnWaitPicker, useCallClock } from "@/components/speech/CallKit";
@@ -39,7 +38,7 @@ export type CallSpeaker = "tutor" | "learner" | "thinking" | "listening" | null;
 /**
  * 통화 중 화면 — 영상 통화처럼 위는 AI 튜터, 아래는 나(사용자 2026-11-01 "위는 ai튜터, 아래는 사용자 화면 구조로").
  * 맨 위 한 줄: 통화 시간 · 오늘 남은 시간.
- * 위 칸: 튜터 얼굴(말할 때 둘레)·이름·국기·생각 중 점 셋·자막 한 줄(자막을 켰거나 두 번 못 알아들었을 때만).
+ * 위 칸: 튜터 이름·국기·말할 때 막대(생각 중이면 점 셋)·자막 한 줄(자막을 켰거나 두 번 못 알아들었을 때만).
  * 아래 칸: 내 얼굴(내가 말할 때 둘레·막대, 내 차례면 옅은 둘레)·대본 장면이면 지금 할 일. 내 말 글은 통화 중에 없다.
  */
 export function CallStage({
@@ -91,25 +90,24 @@ export function CallStage({
       {/* 위: AI 튜터 */}
       {/* 코치 띠가 뜨면 위 반이 줄어드니 틈·자막 칸 높이도 줄인다(작은 폰에서 긴 자막이 덜 밀리게). */}
       <section className={`flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-6 py-2 text-center [&>*]:shrink-0 ${coach ? "gap-1.5" : "gap-3"}`} data-call-tutor>
-        <SpeakingRing speaking={speaker === "tutor"}>
-          {/* Smaller face when a long caption is up, so it fits its half (2026-11-17 overlap report). */}
-          <AiAvatar size={coach || (caption?.text.length ?? 0) > 90 ? 64 : 96} language={language} gender={partner.gender} />
-        </SpeakingRing>
-        <p className="flex items-center gap-2 text-title font-semibold text-ink">
+        <p className="flex items-center gap-2 text-heading font-semibold text-ink">
           <bdi>{partner.givenName}</bdi>
           {partner.flagCountry ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={`/flags/${partner.flagCountry}.png`} alt="" className="h-4 w-6 object-cover" />
           ) : null}
         </p>
-        <div className={`flex w-full max-w-md flex-col items-center justify-start ${coach ? "min-h-0 gap-2" : "min-h-[4.5rem] gap-3"}`} aria-live="polite">
-          {speaker === "thinking" ? (
-            <span aria-hidden className="composing-dots inline-flex gap-1 text-slate-400">
-              <span>•</span>
-              <span>•</span>
-              <span>•</span>
-            </span>
-          ) : caption ? (
+        {speaker === "thinking" ? (
+          <span aria-hidden className="composing-dots inline-flex h-6 items-center gap-1 text-slate-400">
+            <span>•</span>
+            <span>•</span>
+            <span>•</span>
+          </span>
+        ) : (
+          <TalkingBars on={speaker === "tutor"} tone="info" />
+        )}
+        <div className={`flex w-full max-w-md flex-col items-center justify-start ${coach ? "min-h-0" : "min-h-[4.5rem]"}`} aria-live="polite">
+          {caption && speaker !== "thinking" ? (
             <CallCaption text={caption.text} meaning={caption.meaning} onTap={onCaptionTap} />
           ) : null}
         </div>
@@ -286,7 +284,7 @@ export function CallFooter({
 }
 
 /**
- * 끝난 화면 맨 위 통화 요약 한 줄(사용자 2026-11-01 "통화 요약 한 줄"): 튜터 얼굴·이름 · ⏱ 통화 시간 · ✎ 고친 말 · 💡 힌트 · 🙉 못 알아들은 말 · ✓ 코치 띠를 따라 말해 맞힌 수.
+ * 끝난 화면 맨 위 통화 요약 한 줄(사용자 2026-11-01 "통화 요약 한 줄"): 튜터 이름 · ⏱ 통화 시간 · ✎ 고친 말 · 💡 힌트 · 🙉 못 알아들은 말 · ✓ 코치 띠를 따라 말해 맞힌 수.
  * 0인 칸은 뺀다. 이름은 아이콘의 title·aria-label로(화면 속 설명 글 없음).
  */
 export function CallSummary({
@@ -314,7 +312,6 @@ export function CallSummary({
   ].filter((chip) => chip.n > 0 && wordQuizOpen(language));
   return (
     <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3" data-call-summary>
-      <AiAvatar size={40} language={language} gender={partner.gender} />
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-1.5 text-body font-semibold text-ink">
           <bdi className="truncate">{partner.givenName}</bdi>
@@ -338,15 +335,12 @@ export function CallSummary({
 
 /**
  * 통화가 끝나면 튜터가 남기는 메모 두세 문장(2026-11-06 사용자 "카드마다 튜터가 요약을 적어서 기록") — 앱 언어, 그 튜터 말투.
- * 끝 화면 요약 아래와 Logbank 통화 카드에(lib/roleplay/callNotes.ts). 얼굴 옆 말풍선처럼.
+ * 끝 화면 요약 아래와 Logbank 통화 카드에(lib/roleplay/callNotes.ts).
  */
-export function TutorNote({ text, language, gender, compact = false }: { text: string; language: string; gender?: TutorGender; compact?: boolean }) {
-  const chosen = useTutorGender(language);
-  const partner = chatPartnerForLanguage(language, gender ?? chosen);
+export function TutorNote({ text, compact = false }: { text: string; compact?: boolean }) {
   return (
     <div data-call-note className={`flex shrink-0 items-start gap-2 ${compact ? "" : "border-b border-white/10 px-4 py-2.5"}`}>
-      {compact ? null : <AiAvatar size={28} language={language} gender={partner.gender} />}
-      <p dir="auto" className={`min-w-0 flex-1 whitespace-pre-line ${compact ? "text-meta text-slate-300" : "rounded-lg rounded-ss-sm bg-white/[0.06] px-3 py-2 text-note text-slate-100"}`}>
+      <p dir="auto" className={`min-w-0 flex-1 whitespace-pre-line ${compact ? "text-meta text-slate-300" : "rounded-lg bg-white/[0.06] px-3 py-2 text-note text-slate-100"}`}>
         {text}
       </p>
     </div>
@@ -354,12 +348,10 @@ export function TutorNote({ text, language, gender, compact = false }: { text: s
 }
 
 /**
- * 통화 끝 숙제 한 줄(2026-11-06): 글자를 아직 모르는 학습자(0단계를 고른 채)에게 — 튜터 얼굴 · 📝 글자·소리 ›.
- * 누르면 My Languagebank 글자·소리 칸으로(openLettersBank). 안내 글 없이 이름만(숙제 판 튜터 얼굴, 설계 call-modes 5절).
+ * 통화 끝 숙제 한 줄(2026-11-06): 글자를 아직 모르는 학습자(0단계를 고른 채)에게 — 📝 글자·소리 ›.
+ * 누르면 My Languagebank 글자·소리 칸으로(openLettersBank). 안내 글 없이 이름만.
  */
-export function LettersHomework({ ui, language, gender, onOpen }: { ui: UICopy; language: string; gender?: TutorGender; onOpen: () => void }) {
-  const chosen = useTutorGender(language);
-  const partner = chatPartnerForLanguage(language, gender ?? chosen);
+export function LettersHomework({ ui, onOpen }: { ui: UICopy; onOpen: () => void }) {
   return (
     <button
       type="button"
@@ -367,7 +359,6 @@ export function LettersHomework({ ui, language, gender, onOpen }: { ui: UICopy; 
       onClick={onOpen}
       className="flex w-full shrink-0 items-center gap-3 border-b border-white/10 px-4 py-2.5 text-start hover:bg-white/5"
     >
-      <AiAvatar size={28} language={language} gender={partner.gender} />
       <span aria-hidden className="text-body">📝</span>
       <span className="min-w-0 flex-1 truncate text-note font-semibold text-ink">{ui.notebookScript}</span>
       <span aria-hidden className="text-note text-slate-400 rtl:rotate-180">›</span>
@@ -375,10 +366,7 @@ export function LettersHomework({ ui, language, gender, onOpen }: { ui: UICopy; 
   );
 }
 
-/** 대본 줄 옆 얼굴 — 튜터·나(채팅과 같은 크기). */
-export function TutorFace() {
-  return <AiAvatar size={CHAT_FACE_SIZE} />;
-}
+/** 대본의 내 줄 옆 얼굴(채팅과 같은 크기). */
 export function MeFace() {
   return <MyAvatarFace size={CHAT_FACE_SIZE} />;
 }

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { UICopy } from "@/lib/copy";
 import { usePremium } from "@/contexts/PremiumContext";
 import { sendAppIntent } from "@/lib/appIntents";
-import { AiAvatar, AiTutorSheet } from "@/components/AiTutorProfile";
+import { AiTutorSheet } from "@/components/AiTutorProfile";
 import { chatPartnerForLanguage } from "@/lib/chatPartner";
 import { useTutorGender } from "@/lib/tutorGender";
 import { scenariosForLanguage } from "@/lib/roleplay/catalog";
@@ -63,7 +63,7 @@ export function TodayCards({
                   key="homework"
                   kind="homework"
                   done={false}
-                  icon={<AiAvatar size={22} language={language} />}
+                  icon="📝"
                   name={ui.homeworkTag}
                   onClick={() => {
                     onLeave?.();
@@ -79,7 +79,7 @@ export function TodayCards({
                   key="call"
                   kind="tutor"
                   done={false}
-                  icon={<AiAvatar size={22} language={language} gender={tutor} />}
+                  icon="📞"
                   name={ui.todayTutorCall.replace("{name}", chatPartnerForLanguage(language, tutor).givenName)}
                   onClick={() => setProfile(true)}
                 />

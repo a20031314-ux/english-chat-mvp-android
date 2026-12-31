@@ -5,12 +5,12 @@ import "./globals.css";
 // 웹으로 여는 사람도 같은 앱을 쓴다(무료 + 앱에서 산 구독 이어 쓰기). 이름은 스토어와 같은 languagebank.
 export const metadata: Metadata = {
   title: "languagebank",
-  description: "배우는 언어로 채팅·통화·영상 — 문장마다 틀린 점을 짚어 줘요.",
+  description: "영어 시험 문제를 풀고, AI 튜터와 통화하고, 영상으로 배워요.",
   applicationName: "languagebank",
   icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
   openGraph: {
     title: "languagebank",
-    description: "Chat, talk and watch in the language you are learning — every sentence checked.",
+    description: "Practice English exam questions, talk with an AI tutor and learn from videos.",
     images: [{ url: "/icon-512.png", width: 512, height: 512 }],
   },
   // AdSense 사이트 확인(웹 광고, lib/webAds.ts). 값이 없으면 넣지 않는다.

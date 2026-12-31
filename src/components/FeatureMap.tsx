@@ -1,6 +1,9 @@
 "use client";
 
 import { useAiChatOpen } from "@/lib/useAiChatOpen";
+import { sentenceFixOpen } from "@/lib/sentenceFixOpen";
+import { DEFAULT_LEARNING_LANGUAGE_CODE } from "@/lib/learningLanguages";
+import { offeredLanguages, readMyLanguages, storedKeys } from "@/lib/myLanguages";
 import type { ReactNode } from "react";
 import { TAB_ICON_META } from "@/components/TabIcons";
 import type { UICopy } from "@/lib/copy";
@@ -123,6 +126,8 @@ export function FeatureMap({
   onOpenChapter: (chapter: string) => void;
 }) {
   const chatOpen = useAiChatOpen();
+  // 배울 언어를 고를 게 있을 때만(lib/otherLanguages.ts).
+  const learnMany = offeredLanguages(readMyLanguages(DEFAULT_LEARNING_LANGUAGE_CODE), storedKeys()).length > 1;
   const call: Node[] = callAvailable ? [{ key: "call", label: ui.talkAiCall, feature: "call", chapter: "ai-call" }] : [];
   const tree: Node[] = [
     exam ? { key: "exam", label: ui.examTitle, feature: null, chapter: "ai-call", icon: "exam" } : { key: "home", label: ui.homeTabProfile, feature: null, chapter: "my", icon: "map" },
@@ -133,7 +138,7 @@ export function FeatureMap({
       chapter: social ? "messages" : chatOpen ? "ai-chat" : "ai-call",
       icon: "talk",
       children: [
-        ...(chatOpen ? [{ key: "chat", label: ui.homeTabChat, feature: null, chapter: "ai-chat" }] : [{ key: "fix", label: ui.lineFixTitle, feature: null, chapter: "ai-call" }]),
+        ...(chatOpen ? [{ key: "chat", label: ui.homeTabChat, feature: null, chapter: "ai-chat" }] : sentenceFixOpen() ? [{ key: "fix", label: ui.lineFixTitle, feature: null, chapter: "ai-call" }] : []),
         ...call,
         ...(social ? [{ key: "dm", label: ui.featureMapDm, feature: "people" as const, chapter: "messages" }] : []),
       ],
@@ -165,7 +170,7 @@ export function FeatureMap({
         <div className="flex items-center gap-2 py-1 text-note text-slate-300">
           <Check on locked label={ui.featureMapTop} onToggle={() => undefined} />
           <span className="min-w-0 flex-1 truncate">
-            {ui.learningLanguageLabel} · {ui.uiLanguageLabel} · ? · 💬
+            {learnMany ? `${ui.learningLanguageLabel} · ` : ""}{ui.uiLanguageLabel} · ? · 💬
           </span>
           <span className="shrink-0 text-meta text-slate-500">{ui.featureAlways}</span>
         </div>
