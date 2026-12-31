@@ -279,7 +279,10 @@ function SwapPanel({ ui, options, value, onChange }: { ui: UICopy; options: read
           );
         }) : null}
       </div>
-      <input lang="en" dir="ltr" data-study-own aria-label={ui.opicMyWords} placeholder={ui.opicMyWords} value={typeof value === "string" ? value : ""} maxLength={120} onChange={(event) => onChange(event.target.value)} className="min-h-11 rounded-xl bg-white/10 px-3 text-chat text-ink placeholder:text-slate-400" />
+      <label className="flex flex-col gap-1 text-note text-slate-400">
+        {ui.opicMyWords}
+        <input lang="en" dir="ltr" data-study-own value={typeof value === "string" ? value : ""} maxLength={120} onChange={(event) => onChange(event.target.value)} className="min-h-11 w-full rounded-xl bg-white/10 px-3 text-chat text-ink" />
+      </label>
     </div>
   );
 }
