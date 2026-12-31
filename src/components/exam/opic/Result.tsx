@@ -15,10 +15,10 @@ import { gradeRange, isAnswered, type Fix, type Heard, type Reached } from "@/li
 import { drillKindOf, questionTopic, weakKinds, type DrillKind } from "@/lib/exam/opic/drill";
 import type { Kind } from "@/lib/exam/opic/question";
 import { playRecording, type Recording } from "@/lib/exam/opic/recorder";
-import { loadScripts, saveScripts, withScript, type MyScript } from "@/lib/exam/opic/scripts";
+import { loadScripts, saveScripts, withScript } from "@/lib/exam/opic/scripts";
 import { changesIn, speechLines } from "@/lib/exam/opic/speech";
 import type { Answer, Attempt, Stuck } from "@/lib/exam/opic/store";
-import { STEPS, fill, filled, pieces, scriptLines, type Swap } from "@/lib/exam/opic/study";
+import { STEPS, fill, filled, pieces, scriptLines, type MyScript, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 import { fixTag } from "@/lib/exam/opic/tags";
 

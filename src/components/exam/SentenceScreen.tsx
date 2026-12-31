@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BottomBar, CALL_BUTTON, INLINE_BUTTON, IconButton } from "@/components/Controls";
-import { Plain } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
-import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { Attempt } from "@/components/speech/Attempt";
 import { DictNotes } from "@/components/studyMap/DictNotes";
 import { LineGrade, useHearing } from "@/components/studyMap/LineParts";
@@ -74,17 +72,6 @@ export function SentenceBody({ ui, locale, label, top, en, ko, own = false, chil
         </BottomBar>
       ) : null}
     </>
-  );
-}
-
-/** 어디서든 덮어 여는 전체 화면. */
-export function SentenceScreen({ ui, locale, en, ko, onClose }: { ui: UICopy; locale: ExamScreen["locale"]; en: string; ko?: string; onClose: () => void }) {
-  return (
-    <FullScreenLayer>
-      <Plain title={ui.inspectTabSentence} back={ui.guideClose} onBack={onClose}>
-        <SentenceBody ui={ui} locale={locale} en={en} ko={locale === "ko" ? ko : undefined} />
-      </Plain>
-    </FullScreenLayer>
   );
 }
 
