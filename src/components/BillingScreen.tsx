@@ -90,6 +90,8 @@ function planLines(terms: PlanSummary, ui: UICopy, chatOpen: boolean): string[] 
       ? ui.planLineLibrary
       : ui.planLineLibraryTrial.replace("{n}", String(FREE_CATALOG_TRIAL_COUNT)),
   );
+  // 유료 플랜은 모두 광고가 없다(사용자 2026-12-31 — 숨긴 문장 고치기 횟수 자리).
+  lines.push(ui.planLineNoAds);
   return lines;
 }
 
