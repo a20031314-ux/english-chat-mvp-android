@@ -715,7 +715,6 @@
     "examPickMany": "種類とトピックをまとめて選ぶ",
     "planStatusCall": "{plan} · 今日の通話は残り{left}分",
     "examStudy": "スクリプト学習",
-    "opicFrames": "文の型",
     "opicModels": "模範解答",
     "opicMyScript": "マイスクリプト",
     "opicOutline": "骨組みだけ見る",
@@ -768,7 +767,10 @@
     "opicClassSkill": "専門技術向上のための生涯学習",
     "opicClassLanguage": "語学の授業",
     "opicClassOld": "受講してから5年以上経過",
-    "opicLiveBarracks": "軍の兵舎"
+    "opicLiveBarracks": "軍の兵舎",
+    "opicAdded": "スクリプトに入れました",
+    "opicWhole": "全文を見る",
+    "opicNotHeard": "声が聞こえませんでした"
   },
   "zh": {
     "tutorDemoPlay": "体验 AI 导师",
@@ -1486,7 +1488,6 @@
     "examPickMany": "选多个题型和话题",
     "planStatusCall": "{plan} · 今天通话还剩{left}分钟",
     "examStudy": "脚本学习",
-    "opicFrames": "句型框架",
     "opicModels": "范文答案",
     "opicMyScript": "我的脚本",
     "opicOutline": "只看提纲",
@@ -1539,7 +1540,10 @@
     "opicClassSkill": "为提升专业技能的终身学习",
     "opicClassLanguage": "语言课程",
     "opicClassOld": "距上次上课已超过5年",
-    "opicLiveBarracks": "军营"
+    "opicLiveBarracks": "军营",
+    "opicAdded": "已加入我的脚本",
+    "opicWhole": "查看全文",
+    "opicNotHeard": "没有听到声音"
   },
   "vi": {
     "tutorDemoPlay": "Thử gia sư AI",
@@ -2260,7 +2264,6 @@
     "examPickMany": "Chọn nhiều dạng và chủ đề",
     "planStatusCall": "{plan} · hôm nay còn {left} phút gọi",
     "examStudy": "Học kịch bản",
-    "opicFrames": "Khung câu",
     "opicModels": "Bài trả lời mẫu",
     "opicMyScript": "Kịch bản của tôi",
     "opicOutline": "Chỉ xem dàn ý",
@@ -2313,7 +2316,10 @@
     "opicClassSkill": "Học tập suốt đời để nâng cao chuyên môn",
     "opicClassLanguage": "Lớp học ngoại ngữ",
     "opicClassOld": "Đã hơn 5 năm kể từ lần học cuối",
-    "opicLiveBarracks": "Doanh trại quân đội"
+    "opicLiveBarracks": "Doanh trại quân đội",
+    "opicAdded": "Đã thêm vào kịch bản",
+    "opicWhole": "Xem toàn bộ",
+    "opicNotHeard": "Không nghe thấy tiếng nói"
   },
   "fr": {
     "tutorDemoPlay": "Essayer le tuteur IA",
@@ -3036,7 +3042,6 @@
     "examPickMany": "Choisir plusieurs types et sujets",
     "planStatusCall": "{plan} · encore {left} min d'appel aujourd'hui",
     "examStudy": "Préparer mes scripts",
-    "opicFrames": "Modèles de phrases",
     "opicModels": "Réponses modèles",
     "opicMyScript": "Mes scripts",
     "opicOutline": "Plan seulement",
@@ -3089,7 +3094,10 @@
     "opicClassSkill": "Formation continue pour améliorer ses compétences",
     "opicClassLanguage": "Cours de langue",
     "opicClassOld": "Plus de 5 ans depuis le dernier cours",
-    "opicLiveBarracks": "Caserne militaire"
+    "opicLiveBarracks": "Caserne militaire",
+    "opicAdded": "Ajouté à mon script",
+    "opicWhole": "Script entier",
+    "opicNotHeard": "Aucune voix entendue"
   },
   "it": {
     "tutorDemoPlay": "Prova il tutor IA",
@@ -3944,7 +3952,6 @@
     "examPickMany": "Scegli più tipi e argomenti",
     "planStatusCall": "{plan} · ancora {left} min di chiamata oggi",
     "examStudy": "Studio dei copioni",
-    "opicFrames": "Schemi di frase",
     "opicModels": "Risposte modello",
     "opicMyScript": "I miei copioni",
     "opicOutline": "Solo la scaletta",
@@ -3997,7 +4004,10 @@
     "opicClassSkill": "Formazione continua per migliorare le competenze professionali",
     "opicClassLanguage": "Corsi di lingua",
     "opicClassOld": "Più di 5 anni dall'ultimo corso",
-    "opicLiveBarracks": "Caserma militare"
+    "opicLiveBarracks": "Caserma militare",
+    "opicAdded": "Aggiunto al mio copione",
+    "opicWhole": "Copione intero",
+    "opicNotHeard": "Non si è sentita alcuna voce"
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -4719,7 +4729,6 @@
     "examPickMany": "Escolher vários tipos e temas",
     "planStatusCall": "{plan} · restam {left} min de ligação hoje",
     "examStudy": "Estudo de roteiros",
-    "opicFrames": "Moldes de frases",
     "opicModels": "Respostas-modelo",
     "opicMyScript": "Meus roteiros",
     "opicOutline": "Só o esqueleto",
@@ -4772,7 +4781,10 @@
     "opicClassSkill": "Formação contínua para aprimorar habilidades profissionais",
     "opicClassLanguage": "Aulas de idiomas",
     "opicClassOld": "Mais de 5 anos desde a última aula",
-    "opicLiveBarracks": "Quartel militar"
+    "opicLiveBarracks": "Quartel militar",
+    "opicAdded": "Adicionado ao meu roteiro",
+    "opicWhole": "Roteiro completo",
+    "opicNotHeard": "Nenhuma voz foi ouvida"
   },
   "ru": {
     "tutorDemoPlay": "Попробовать ИИ-репетитора",
@@ -5625,7 +5637,6 @@
     "examPickMany": "Выбрать несколько типов и тем",
     "planStatusCall": "{plan} · сегодня осталось {left} мин звонков",
     "examStudy": "Работа со скриптами",
-    "opicFrames": "Шаблоны предложений",
     "opicModels": "Образцы ответов",
     "opicMyScript": "Мои скрипты",
     "opicOutline": "Только план",
@@ -5678,7 +5689,10 @@
     "opicClassSkill": "Обучение для повышения квалификации",
     "opicClassLanguage": "Языковые занятия",
     "opicClassOld": "С последних занятий прошло более 5 лет",
-    "opicLiveBarracks": "Военная казарма"
+    "opicLiveBarracks": "Военная казарма",
+    "opicAdded": "Добавлено в мой скрипт",
+    "opicWhole": "Весь текст",
+    "opicNotHeard": "Речь не распознана"
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
@@ -6401,7 +6415,6 @@
     "examPickMany": "Pilih beberapa jenis dan topik",
     "planStatusCall": "{plan} · sisa {left} menit panggilan hari ini",
     "examStudy": "Belajar skrip",
-    "opicFrames": "Pola kalimat",
     "opicModels": "Contoh jawaban",
     "opicMyScript": "Skrip saya",
     "opicOutline": "Kerangka saja",
@@ -6454,7 +6467,10 @@
     "opicClassSkill": "Pembelajaran sepanjang hayat untuk meningkatkan keahlian",
     "opicClassLanguage": "Kelas bahasa",
     "opicClassOld": "Lebih dari 5 tahun sejak kelas terakhir",
-    "opicLiveBarracks": "Barak militer"
+    "opicLiveBarracks": "Barak militer",
+    "opicAdded": "Sudah ditambahkan ke skrip",
+    "opicWhole": "Lihat semua",
+    "opicNotHeard": "Suara tidak terdengar"
   },
   "ar": {
     "tutorDemoPlay": "جرّب المعلّم الذكي",
@@ -7172,7 +7188,6 @@
     "examPickMany": "اختيار عدة أنواع ومواضيع",
     "planStatusCall": "{plan} · بقي {left} دقيقة من المكالمات اليوم",
     "examStudy": "التدرب على النصوص",
-    "opicFrames": "قوالب الجمل",
     "opicModels": "إجابات نموذجية",
     "opicMyScript": "نصوصي",
     "opicOutline": "المخطط فقط",
@@ -7225,7 +7240,10 @@
     "opicClassSkill": "تعلّم مستمر لتطوير المهارات المهنية",
     "opicClassLanguage": "دروس لغات",
     "opicClassOld": "مضى أكثر من 5 سنوات على آخر درس",
-    "opicLiveBarracks": "ثكنة عسكرية"
+    "opicLiveBarracks": "ثكنة عسكرية",
+    "opicAdded": "أُضيف إلى نصّي",
+    "opicWhole": "النص الكامل",
+    "opicNotHeard": "لم يُسمع أي صوت"
   },
   "th": {
     "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
@@ -7943,7 +7961,6 @@
     "examPickMany": "เลือกหลายประเภทและหัวข้อ",
     "planStatusCall": "{plan} · วันนี้เหลือโทร {left} นาที",
     "examStudy": "ฝึกสคริปต์",
-    "opicFrames": "โครงประโยค",
     "opicModels": "คำตอบตัวอย่าง",
     "opicMyScript": "สคริปต์ของฉัน",
     "opicOutline": "ดูแค่โครงเรื่อง",
@@ -7996,7 +8013,10 @@
     "opicClassSkill": "การเรียนรู้ตลอดชีวิตเพื่อพัฒนาทักษะวิชาชีพ",
     "opicClassLanguage": "เรียนภาษา",
     "opicClassOld": "เรียนครั้งล่าสุดเกิน 5 ปีแล้ว",
-    "opicLiveBarracks": "ค่ายทหาร"
+    "opicLiveBarracks": "ค่ายทหาร",
+    "opicAdded": "ใส่ในสคริปต์แล้ว",
+    "opicWhole": "ดูทั้งหมด",
+    "opicNotHeard": "ไม่ได้ยินเสียงพูด"
   },
   "hi": {
     "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
@@ -8714,7 +8734,6 @@
     "examPickMany": "कई प्रकार और विषय चुनें",
     "planStatusCall": "{plan} · आज कॉल के {left} मिनट बाकी",
     "examStudy": "स्क्रिप्ट अभ्यास",
-    "opicFrames": "वाक्य साँचे",
     "opicModels": "नमूना उत्तर",
     "opicMyScript": "मेरी स्क्रिप्ट",
     "opicOutline": "सिर्फ़ रूपरेखा",
@@ -8767,6 +8786,9 @@
     "opicClassSkill": "पेशेवर कौशल बढ़ाने के लिए आजीवन शिक्षण",
     "opicClassLanguage": "भाषा की कक्षाएँ",
     "opicClassOld": "पिछली कक्षा को 5 वर्ष से अधिक हो गए",
-    "opicLiveBarracks": "सैन्य बैरक"
+    "opicLiveBarracks": "सैन्य बैरक",
+    "opicAdded": "मेरी स्क्रिप्ट में जोड़ा गया",
+    "opicWhole": "पूरी स्क्रिप्ट",
+    "opicNotHeard": "कोई आवाज़ सुनाई नहीं दी"
   }
 }
