@@ -6,6 +6,7 @@ import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { CONVERSATION_SESSIONS_KEY, lastLineFor, normalizeConversationSession, type ConversationSession } from "@/lib/chatArchive";
 import { getLearningLanguage } from "@/lib/learningLanguages";
 import { useTutorGender } from "@/lib/tutorGender";
+import { wordQuizOpen } from "@/lib/exams";
 import { tutorChatRows, useFollowedTutors } from "@/lib/tutorFollows";
 import { AiTutorSheet, CallDoor, HomeworkDot, TutorHomework, useTutorDesk } from "@/components/AiTutorProfile";
 
@@ -64,7 +65,7 @@ export function AiTutorRows({
  * 2026-10-27 사용자 "AI 튜터를 아예 사람들과 통합": 사람 탭에 프로필(AiTutorProfile)이 있고, 대화 목록에는 다른 대화처럼
  * 그 사람(이름·국기)과의 대화 한 줄 — 줄을 누르면 채팅. 통화 기록 목록은 튜터 프로필과 회화 탭의 지난 통화(CallList).
  * 통화 문 하나(CallDoor, 2026-11-19) — 지금 고른 튜터(main)는 📞 통화 · 💬 채팅 버튼 + 그 튜터 숙제 줄, 다른 튜터는 📞 아이콘.
- * 숙제가 남았으면 이름 옆에 점. 숫자(통화 수·고친 말)는 Logbank 몫이라 없다.
+ * 숙제 줄과 점은 시험이 없는 언어만 — 영어의 숙제는 통화 끝 화면과 튜터 프로필에서(사용자 2026-12-31). 숙제가 남았으면 이름 옆에 점. 숫자(통화 수·고친 말)는 Logbank 몫이라 없다.
  */
 export function AiTutorRow({
   ui,
@@ -89,7 +90,8 @@ export function AiTutorRow({
   onCall: () => void;
 }) {
   const partner = chatPartnerForLanguage(targetLanguage, gender);
-  const { homework } = useTutorDesk(targetLanguage, gender);
+  const desk = useTutorDesk(targetLanguage, gender);
+  const homework = wordQuizOpen(targetLanguage) ? desk.homework : null;
   const open = Boolean(homework && !homework.done);
   const [profile, setProfile] = useState(false);
   return (
