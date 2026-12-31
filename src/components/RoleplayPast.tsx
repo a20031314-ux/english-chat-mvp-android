@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import { useEffect, useMemo, useState } from "react";
 import { translateUtterance } from "@/lib/translateUtterance";
 import { withTranslation } from "@/lib/roleplay/transcriptMarks";
@@ -109,13 +110,7 @@ export function RoleplayPast({
             {new Date(saved.startedAt).toLocaleString()}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="shrink-0 rounded-lg border border-white/15 px-3 py-1.5 text-[12px] text-neutral-300 hover:bg-white/10"
-        >
-          {ui.billingClose}
-        </button>
+        <IconButton name="close" label={ui.billingClose} onClick={onClose} className="-me-2" />
       </header>
       {/* Scrolls as a whole like the end screen, so the transcript pages are not squeezed (2026-11-18). */}
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto [&>*]:shrink-0">

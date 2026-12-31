@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiUrl } from "@/lib/apiBase";
 import type { UICopy } from "@/lib/copy";
@@ -794,16 +795,7 @@ export function ContentDiscoveryPanel({
                           </p>
                         ) : null}
                       </div>
-                      <button
-                        type="button"
-                        disabled={added}
-                        onClick={() => addChannel(hit)}
-                        className="shrink-0 rounded-lg border border-white/10 px-2 py-1 text-xs font-medium text-slate-200 hover:bg-white/10 disabled:opacity-50"
-                      >
-                        {added
-                          ? ui.discoverChannelAdded
-                          : ui.discoverChannelAdd}
-                      </button>
+                      <IconButton name={added ? "check" : "plus"} label={added ? ui.discoverChannelAdded : ui.discoverChannelAdd} disabled={added} onClick={() => addChannel(hit)} />
                     </li>
                   );
                 })}

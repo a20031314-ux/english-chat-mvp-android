@@ -10,7 +10,7 @@ import { QuestionScreen } from "@/components/exam/opic/QuestionScreen";
 import { QuestionDetail, QuestionRows, RangeCard, WeakButton, baseKindName, kindName } from "@/components/exam/opic/Result";
 import { DeviceScreen, LevelScreen } from "@/components/exam/opic/Setup";
 import { Study } from "@/components/exam/opic/Study";
-import { DELETE_BUTTON, GoRow } from "@/components/Controls";
+import { GoRow, IconButton } from "@/components/Controls";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { usePremium } from "@/contexts/PremiumContext";
 import type { UICopy } from "@/lib/copy";
@@ -430,7 +430,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     );
   } else if ((screen.at === "result" || screen.at === "detail") && attempt) {
     const detail = screen.at === "detail" ? screen.index : null;
-    const erase = <button type="button" data-opic-delete onClick={() => remove(attempt.id)} className={DELETE_BUTTON}>{ui.delete}</button>;
+    const erase = <IconButton data-opic-delete name="trash" label={ui.delete} onClick={() => remove(attempt.id)} className="mt-8 self-end" />;
     body = (
       <Plain
         key={detail === null ? "result" : `detail-${detail}`}

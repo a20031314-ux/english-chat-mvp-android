@@ -15,8 +15,6 @@ export const CALL_BUTTON = "flex min-h-13 w-full items-center justify-center rou
 export const INLINE_BUTTON = "inline-flex min-h-11 items-center text-start text-chat font-semibold text-info hover:text-white disabled:opacity-50";
 /** 아이콘만 있는 동작 — 이름은 aria-label. */
 export const ICON_BUTTON = "inline-grid size-11 shrink-0 place-items-center text-info hover:text-white disabled:opacity-50";
-/** 지우기·그만두기 — 다른 버튼과 32 이상 떨어뜨린다. */
-export const DELETE_BUTTON = "mt-8 inline-flex min-h-11 items-center self-start text-chat font-semibold text-bad";
 
 const PATHS = {
   sound: "M4 9.500v5h3.500l4.500 4v-13l-4.500 4H4ZM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11",
@@ -25,6 +23,9 @@ const PATHS = {
   down: "m6 9.500 6 6 6-6",
   back: "m14.500 6-6 6 6 6",
   close: "m6.500 6.500 11 11M17.500 6.500l-11 11",
+  plus: "M12 5v14M5 12h14",
+  trash: "M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7M10.500 10.500v5.500M13.500 10.500v5.500",
+  edit: "m14.500 5.500 4 4L8.500 19.500l-4.500.5.5-4.500ZM12.500 7.500l4 4",
   check: "m5.500 12.500 4.200 4.200L18.500 7.500",
   lock: "M7.500 10.500h9a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-5.500a2 2 0 0 1 2-2ZM8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500",
   phone: "M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 6.200 2 2 0 0 1 6.500 4Z",
@@ -47,10 +48,47 @@ export function LineIcon({ name, className = "size-6" }: { name: LineIconName; c
   );
 }
 
-/** 다른 화면으로 들어가는 줄 — 이름 하나, 끝에 › 하나. 유료면 › 자리에 자물쇠. */
-export function GoRow({ label, locked = false, lang, onClick, ...data }: { label: ReactNode; locked?: boolean; lang?: string; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
+/**
+ * 아이콘만으로 뜻이 통하는 동작 — 닫기 ✕ · 추가 + · 수정 연필 · 삭제 휴지통. 이름은 `aria-label`로만.
+ * 닫기는 회색, 삭제는 빨강, 나머지는 하늘색.
+ */
+export function IconButton({ name, label, disabled, onClick, className = "", ...data }: { name: LineIconName; label: string; disabled?: boolean; onClick: () => void; className?: string; [key: `data-${string}`]: string | number | boolean | undefined }) {
+  const tone = name === "close" ? "text-slate-300 hover:text-white" : name === "trash" ? "text-bad hover:text-white" : "text-info hover:text-white";
+  return (
+    <button type="button" {...data} aria-label={label} title={label} disabled={disabled} onClick={onClick} className={`inline-grid size-11 shrink-0 place-items-center disabled:opacity-50 ${tone} ${className}`}>
+      <LineIcon name={name} />
+    </button>
+  );
+}
+
+export type Mark = "full" | "half" | "empty" | "off";
+const MARK_TONE: Record<Mark, string> = { full: "text-good", half: "text-warn", empty: "text-slate-400", off: "text-bad" };
+
+/** 줄마다 되풀이되는 상태 — 글자 대신 채워진 원 · 반만 찬 원 · 빈 원 · 줄 그은 원. 색이 아니라 모양으로 갈린다. */
+export function StateMark({ mark, name }: { mark: Mark; /** 화면 읽기 기능이 읽을 이름. 옆에 글이 있으면 뺀다. */ name?: string }) {
+  return (
+    <svg role={name ? "img" : undefined} aria-label={name} aria-hidden={name ? undefined : true} data-mark={mark} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className={`size-4 shrink-0 ${MARK_TONE[mark]}`}>
+      <circle cx="8" cy="8" r="6" fill={mark === "full" ? "currentColor" : "none"} />
+      {mark === "half" ? <path d="M8 2a6 6 0 0 0 0 12Z" fill="currentColor" stroke="none" /> : null}
+      {mark === "off" ? <path d="m4 12 8-8" /> : null}
+    </svg>
+  );
+}
+
+/** 표시의 뜻 — 목록 위에 한 번만, 그 목록에 나온 것만. */
+export function MarkKey({ marks }: { marks: readonly { mark: Mark; name: string }[] }) {
+  return (
+    <p aria-hidden data-mark-key className="flex flex-wrap gap-x-4 gap-y-1 text-note text-slate-400">
+      {marks.map((one) => <span key={one.mark} className="inline-flex items-center gap-1.5"><StateMark mark={one.mark} />{one.name}</span>)}
+    </p>
+  );
+}
+
+/** 다른 화면으로 들어가는 줄 — 이름 하나, 끝에 › 하나. 유료면 › 자리에 자물쇠. 상태가 있으면 이름 앞에 표시(StateMark). */
+export function GoRow({ label, mark, locked = false, lang, onClick, ...data }: { label: ReactNode; mark?: ReactNode; locked?: boolean; lang?: string; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
   return (
     <button type="button" {...data} onClick={onClick} className="flex min-h-14 w-full items-center gap-3 border-b border-line py-2.5 text-start text-chat font-semibold text-ink last:border-b-0 hover:text-white">
+      {mark}
       <span lang={lang} dir={lang ? "ltr" : "auto"} className="min-w-0 flex-1">{label}</span>
       <LineIcon name={locked ? "lock" : "go"} className={`size-5 ${locked ? "text-warn" : "text-slate-400"}`} />
     </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import { useEffect, useState, type ReactNode } from "react";
 import { Asked, Plain, askedName } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
@@ -370,7 +371,7 @@ function ScriptScreen({ ui, script, step, part, onChange, onDelete, onPractice }
                 {editing === index ? (
                   <div className="flex shrink-0 items-center">
                     {index ? <button type="button" data-study-up aria-label={ui.opicMoveUp} title={ui.opicMoveUp} onClick={() => { move(index); setEditing(index - 1); }} className="flex size-11 items-center justify-center text-body text-slate-400"><span aria-hidden>↑</span></button> : null}
-                    {lines.length > 1 ? <button type="button" data-study-drop aria-label={ui.delete} title={ui.delete} onClick={() => { setEditing(null); onChange(lines.filter((_, one) => one !== index)); }} className="flex size-11 items-center justify-center text-body text-slate-400"><span aria-hidden>✕</span></button> : null}
+                    {lines.length > 1 ? <IconButton data-study-drop name="trash" label={ui.delete} onClick={() => { setEditing(null); onChange(lines.filter((_, one) => one !== index)); }} /> : null}
                   </div>
                 ) : null}
               </div>
@@ -379,7 +380,7 @@ function ScriptScreen({ ui, script, step, part, onChange, onDelete, onPractice }
         ))}
       </ol>
       {onPractice ? <button type="button" data-study-practice onClick={() => onPractice(script.kind)} className={main}>{ui.opicTryType}</button> : null}
-      <button type="button" data-study-delete onClick={onDelete} className="min-h-11 self-center px-4 text-note text-slate-400">{ui.delete}</button>
+      <IconButton data-study-delete name="trash" label={ui.delete} onClick={onDelete} className="mt-8 self-end" />
     </>
   );
 }

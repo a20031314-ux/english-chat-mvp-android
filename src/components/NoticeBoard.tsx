@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AccountCard } from "@/components/account/AccountCard";
 import { captureScreen, FeedbackSheet, type FeedbackResult } from "@/components/FeedbackSheet";
@@ -155,9 +156,7 @@ function Board({ ui, locale, tab, onClose }: { ui: UICopy; locale: string; tab: 
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex shrink-0 items-center gap-2 border-b border-line px-3 py-2">
-              <button type="button" onClick={onClose} className="rounded-lg border border-line bg-white/5 px-3 py-1.5 text-caption text-slate-200 hover:bg-white/10">
-                {ui.feedbackCancel}
-              </button>
+              <IconButton name="close" label={ui.feedbackCancel} onClick={onClose} />
               <h2 className="min-w-0 flex-1 truncate text-center text-body font-semibold text-ink">{ui.noticeBoardTitle}</h2>
               <button
                 type="button"
@@ -292,9 +291,7 @@ function Report({
       ) : null}
       {asking === "delete" ? (
         <div className="mt-2 flex justify-end gap-2">
-          <button type="button" onClick={() => setAsking(null)} className={smallButton}>
-            {ui.feedbackCancel}
-          </button>
+          <IconButton name="close" label={ui.feedbackCancel} onClick={() => setAsking(null)} />
           <button type="button" disabled={busy} onClick={() => void act("delete", { id: row.id })} className={`${smallButton} border-bad/40 text-bad`}>
             {t.boardDelete}
           </button>
@@ -309,9 +306,7 @@ function Report({
                 {reason}
               </button>
             ))}
-            <button type="button" onClick={() => setAsking(null)} className={smallButton}>
-              {ui.feedbackCancel}
-            </button>
+            <IconButton name="close" label={ui.feedbackCancel} onClick={() => setAsking(null)} />
           </div>
         </div>
       ) : null}

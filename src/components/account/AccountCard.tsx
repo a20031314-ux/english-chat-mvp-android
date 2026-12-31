@@ -1,5 +1,6 @@
 "use client";
 
+import { LineIcon } from "@/components/Controls";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { UICopy } from "@/lib/copy";
 import { CountryMark, FactsEditor, ShowToggles } from "./ProfileFacts";
@@ -332,9 +333,7 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
             </>
           )}
         </span>
-        <span className="shrink-0 rounded-lg border border-white/15 px-2.5 py-1.5 text-[12px] text-slate-200">
-          {account ? ui.accountEdit : ui.accountSignIn}
-        </span>
+        {account ? <LineIcon name="edit" className="size-5 text-info" /> : <span className="shrink-0 text-note font-semibold text-info">{ui.accountSignIn}</span>}
       </button>
       )}
       {open ? (

@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import { useEffect } from "react";
 import type { ConversationSession } from "@/lib/chatArchive";
 import type { Locale, UICopy } from "@/lib/copy";
@@ -65,28 +66,14 @@ export function ChatHistoryPanel({
           <h2 className="text-base font-semibold text-white">
             {ui.chatHistoryTitle}
           </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-md border border-white/15 px-2 py-1 text-xs text-slate-200 hover:bg-white/10"
-          >
-            {ui.closeArchive}
-          </button>
-        </header>
-
-        <div className="border-b border-white/10 px-4 py-3">
-          <button
-            type="button"
-            onClick={() => {
+          <div className="-me-2 flex shrink-0">
+            <IconButton name="plus" label={ui.chatHistoryNew} onClick={() => {
               onStartNewChat();
               onClose();
-            }}
-            className="w-full rounded-xl bg-act px-3 py-2.5 text-sm font-medium text-white hover:bg-act-hover"
-          >
-            {ui.chatHistoryNew}
-          </button>
-        </div>
-
+            }} />
+            <IconButton name="close" label={ui.closeArchive} onClick={onClose} />
+          </div>
+        </header>
         <div className="min-h-0 flex-1 overflow-y-auto p-4">
           <div className="mb-2 flex items-center justify-between">
             <p className="text-xs font-semibold text-slate-200">
@@ -143,14 +130,7 @@ export function ChatHistoryPanel({
                       >
                         {ui.chatHistoryContinue}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => onDeleteSession(session.id)}
-                        disabled={isCurrent}
-                        className="rounded-md border border-white/15 bg-[#121212] px-2 py-1 text-[11px] text-slate-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        {ui.delete}
-                      </button>
+                      <IconButton name="trash" label={ui.delete} disabled={isCurrent} onClick={() => onDeleteSession(session.id)} />
                     </div>
                   </article>
                 );
@@ -170,13 +150,7 @@ export function ChatHistoryPanel({
                       <p className="mt-1 text-slate-500">{formatShortDate(call.at, locale)}</p>
                     </button>
                     {onDeleteCall ? (
-                      <button
-                        type="button"
-                        onClick={() => onDeleteCall(call.id)}
-                        className="shrink-0 rounded-md border border-white/15 px-2 py-1 text-[11px] text-slate-200 hover:bg-white/10"
-                      >
-                        {ui.delete}
-                      </button>
+                      <IconButton name="trash" label={ui.delete} onClick={() => onDeleteCall(call.id)} />
                     ) : null}
                   </article>
                 ))}

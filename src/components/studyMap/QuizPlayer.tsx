@@ -216,9 +216,6 @@ export function QuizPlayer({
                   {ui.quizNext} ›
                 </button>
               ) : null}
-              <button type="button" onClick={closeQuiz} className="rounded-full border border-line px-4 py-1.5 text-caption text-slate-200 hover:bg-white/10">
-                {ui.billingClose}
-              </button>
             </div>
             {/* 끝 화면 점수 아래 네이티브 하나(숙제를 다 끝낸 퀴즈면 닫을 때 전면 homeworkEnd) — 버튼과 한 줄 넘게 띄움. */}
             <NativeAdSlot feedId="results" slotKey={`quiz-end-${seed}`} spaced />
