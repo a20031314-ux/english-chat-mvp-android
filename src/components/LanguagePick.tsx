@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { BodyLayer } from "@/components/FullScreenLayer";
+import { useAccount } from "@/components/account/AccountCard";
 import { LearningLanguageFlag } from "@/components/LearningLanguageFlag";
 import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
 import type { Locale, UICopy } from "@/lib/copy";
@@ -13,7 +14,7 @@ import {
   SUPPORTED_LEARNING_LANGUAGES,
   type LearningLanguageCode,
 } from "@/lib/learningLanguages";
-import { myLanguagesRaw, parseMyLanguages, readMyLanguages, saveMyLanguages, subscribeMyLanguages, toggleMyLanguage } from "@/lib/myLanguages";
+import { myLanguagesRaw, offeredLanguages, parseMyLanguages, readMyLanguages, saveMyLanguages, storedKeys, subscribeMyLanguages, toggleMyLanguage } from "@/lib/myLanguages";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { readTutorGender, writeTutorGender } from "@/lib/tutorGender";
 
@@ -24,13 +25,24 @@ import { readTutorGender, writeTutorGender } from "@/lib/tutorGender";
  * - 그 뒤: 상단바에 내 배울 언어 국기가 다 뜸(2026-11-08 사용자 "학습언어로 설정한 언어는 위에 버튼이 다 뜨게, 학습중인 언어는 표시") —
  *   지금 배우는 언어는 테두리·밝게, 다른 국기를 누르면 그 언어로 바로, 지금 국기를 누르면 언어 설정 시트(`LanguageSettingsButton`).
  *   맨 위 줄 = 내 언어(누르면 그 언어로 바로), 아래 국기 모음 = 내 언어에 더하기·빼기(✓), 앱 언어는 바로.
+ *   다른 언어를 숨긴 동안(lib/otherLanguages.ts)은 영어뿐이라 처음 설치는 바로 튜터 고르기, 언어 설정엔 앱 언어만 —
+ *   이미 다른 언어를 배우던 사람에게만 그 언어가 그대로 보인다(offeredLanguages).
  *   목록은 lib/myLanguages.ts(이 폰). 학습 기록은 언어마다 따로 남아 돌아오면 이어진다.
  */
 
 /** 앱 언어와 같은 언어는 맨 뒤로(배울 언어로 고르는 일이 드묾). */
-function ordered(last: string | null): LearningLanguageCode[] {
-  const codes = SUPPORTED_LEARNING_LANGUAGES.map((lang) => lang.code);
+function ordered(codes: LearningLanguageCode[], last: string | null): LearningLanguageCode[] {
   return last ? [...codes.filter((code) => code !== last), ...codes.filter((code) => code === last)] : codes;
+}
+
+/** 토익·토플이 열리면 시작 화면에 한 번 저절로(lib/exams.ts etsNoticeShown). */
+function EtsNotice() {
+  if (!etsNoticeShown()) return null;
+  return (
+    <p lang="en" dir="ltr" data-ets-notice className="mt-6 text-center text-meta leading-relaxed text-slate-500">
+      {ETS_NOTICE}
+    </p>
+  );
 }
 
 function LanguageGrid({
@@ -94,14 +106,18 @@ export function FirstLanguagePick({
   onPicked: () => void;
 }) {
   const { setTargetLanguage } = useLearningLanguage();
-  const [picked, setPicked] = useState<LearningLanguageCode[]>([]);
-  const [tutorStep, setTutorStep] = useState(false);
+  const [offered] = useState(() => offeredLanguages([]));
+  // 고를 언어가 하나면 묻지 않고 바로 튜터 고르기.
+  const only = offered.length === 1;
+  const [picked, setPicked] = useState<LearningLanguageCode[]>(only ? offered : []);
+  const [tutorStep, setTutorStep] = useState(only);
   if (tutorStep) {
     return (
       <FirstTutorPick
         ui={ui}
         locale={locale}
         languages={picked}
+        notice={only}
         onDone={() => {
           const [first] = picked;
           if (!first) return;
@@ -128,19 +144,14 @@ export function FirstLanguagePick({
           </h1>
           <LanguageGrid
             locale={locale}
-            codes={ordered(locale)}
+            codes={ordered(offered, locale)}
             current={null}
             checked={picked}
             onPick={(code) =>
               setPicked((list) => (list.includes(code) ? list.filter((item) => item !== code) : [...list, code]))
             }
           />
-          {/* 토익·토플이 열리면 저절로(lib/exams.ts etsNoticeShown). */}
-          {etsNoticeShown() ? (
-            <p lang="en" dir="ltr" data-ets-notice className="mt-6 text-center text-meta leading-relaxed text-slate-500">
-              {ETS_NOTICE}
-            </p>
-          ) : null}
+          <EtsNotice />
         </div>
         <div className="fixed inset-x-0 bottom-0 border-t border-line bg-canvas px-4 py-3">
           <button
@@ -168,11 +179,14 @@ function FirstTutorPick({
   ui,
   locale,
   languages,
+  notice,
   onDone,
 }: {
   ui: UICopy;
   locale: Locale;
   languages: LearningLanguageCode[];
+  /** 이 화면이 시작 화면이면 상표 안내도 여기. */
+  notice: boolean;
   onDone: () => void;
 }) {
   const [chosen, setChosen] = useState<Record<string, TutorGender>>(() =>
@@ -217,6 +231,7 @@ function FirstTutorPick({
               </li>
             ))}
           </ul>
+          {notice ? <EtsNotice /> : null}
         </div>
         <div className="fixed inset-x-0 bottom-0 border-t border-line bg-canvas px-4 py-3">
           <button
@@ -249,6 +264,8 @@ export function LanguageSettingsButton({
   const { targetLanguage, setTargetLanguage } = useLearningLanguage();
   const [open, setOpen] = useState(false);
   const [mine, setMine] = useState<LearningLanguageCode[]>([]);
+  const [offered, setOffered] = useState<LearningLanguageCode[]>([]);
+  const account = useAccount();
   const raw = useSyncExternalStore(subscribeMyLanguages, myLanguagesRaw, () => null);
   const flags = useMemo(() => parseMyLanguages(raw, targetLanguage), [raw, targetLanguage]);
   const close = () => setOpen(false);
@@ -273,7 +290,9 @@ export function LanguageSettingsButton({
                   setTargetLanguage(code);
                   return;
                 }
-                setMine(readMyLanguages(targetLanguage));
+                const list = readMyLanguages(targetLanguage);
+                setMine(list);
+                setOffered(offeredLanguages(list, storedKeys(), account?.profile.facts?.learns));
                 setOpen(true);
               }}
               aria-label={active ? ui.languageSettings : info.nativeLabel}
@@ -301,37 +320,41 @@ export function LanguageSettingsButton({
               onClick={(event) => event.stopPropagation()}
             >
               <div className="mb-3 flex items-center justify-between gap-2">
-                <h2 className="text-title font-semibold text-ink">{ui.learningLanguageLabel}</h2>
+                <h2 className="text-title font-semibold text-ink">{offered.length > 1 ? ui.learningLanguageLabel : ui.uiLanguageLabel}</h2>
                 <button type="button" onClick={close} className="rounded-lg px-2 py-1 text-body text-slate-400 hover:bg-white/10">
                   {ui.accountClose}
                 </button>
               </div>
-              <ul className="mb-4 flex flex-wrap gap-2" data-my-languages>
-                {mine.map((code) => {
-                  const active = code === targetLanguage;
-                  return (
-                    <li key={code}>
-                      <button
-                        type="button"
-                        aria-pressed={active}
-                        data-my-language={code}
-                        onClick={() => {
-                          if (!active) setTargetLanguage(code);
-                          close();
-                        }}
-                        className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-body ${
-                          active ? "border-platinum bg-white/10 font-semibold text-ink" : "border-line text-slate-300 hover:bg-white/5"
-                        }`}
-                      >
-                        <LearningLanguageFlag language={getLearningLanguage(code)} />
-                        <span dir={learningLanguageTextDir(code)}>{getLearningLanguage(code).nativeLabel}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              <LanguageGrid locale={locale} codes={ordered(locale)} current={null} checked={mine} onPick={toggle} />
-              <h2 className="mb-3 mt-6 text-title font-semibold text-ink">{ui.uiLanguageLabel}</h2>
+              {offered.length > 1 ? (
+                <>
+                  <ul className="mb-4 flex flex-wrap gap-2" data-my-languages>
+                    {mine.map((code) => {
+                      const active = code === targetLanguage;
+                      return (
+                        <li key={code}>
+                          <button
+                            type="button"
+                            aria-pressed={active}
+                            data-my-language={code}
+                            onClick={() => {
+                              if (!active) setTargetLanguage(code);
+                              close();
+                            }}
+                            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-body ${
+                              active ? "border-platinum bg-white/10 font-semibold text-ink" : "border-line text-slate-300 hover:bg-white/5"
+                            }`}
+                          >
+                            <LearningLanguageFlag language={getLearningLanguage(code)} />
+                            <span dir={learningLanguageTextDir(code)}>{getLearningLanguage(code).nativeLabel}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <LanguageGrid locale={locale} codes={ordered(offered, locale)} current={null} checked={mine} onPick={toggle} />
+                  <h2 className="mb-3 mt-6 text-title font-semibold text-ink">{ui.uiLanguageLabel}</h2>
+                </>
+              ) : null}
               <LanguageGrid
                 locale={locale}
                 codes={SUPPORTED_LEARNING_LANGUAGES.map((lang) => lang.code)}

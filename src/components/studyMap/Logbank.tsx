@@ -1,6 +1,7 @@
 "use client";
 
 import { aiChatOpen } from "@/lib/aiChat";
+import { sentenceFixOpen } from "@/lib/sentenceFixOpen";
 import { bankTone, PART_BG, PART_BG_DIM, PartMark } from "@/components/studyMap/bankTone";
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
@@ -667,7 +668,7 @@ function PlaceList({ ui, places }: { ui: UICopy; places: readonly Place[] }) {
 }
 
 function placeName(ui: UICopy, place: Place): string {
-  return { quiz: ui.quizTag, call: ui.homeTabCall, lesson: ui.framesTitle, dict: ui.dictionaryTitle, chat: aiChatOpen() ? ui.homeTabChat : ui.lineFixTitle, people: ui.homeTabPeople }[place];
+  return { quiz: ui.quizTag, call: ui.homeTabCall, lesson: ui.framesTitle, dict: ui.dictionaryTitle, chat: sentenceFixOpen() && !aiChatOpen() ? ui.lineFixTitle : ui.homeTabChat, people: ui.homeTabPeople }[place];
 }
 
 
