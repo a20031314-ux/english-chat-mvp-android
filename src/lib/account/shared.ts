@@ -58,12 +58,25 @@ export type PublicAccount = {
   createdAt: string;
   email: string | null;
   google: boolean;
+  /** 예전 서버 응답에는 없을 수 있다. */
+  kakao?: boolean;
+  apple?: boolean;
   /** 아이디·비밀번호로 로그인하는 계정이면 그 아이디. */
   username: string | null;
   profile: AccountProfile;
 };
 
 export type LoginResult = { token: string; account: PublicAccount; created: boolean };
+
+/** 브라우저를 열어 로그인하는 곳(server/socialLogin.ts). Google은 플러그인이 따로 한다. */
+export type SocialProvider = "kakao" | "apple";
+
+export function isSocialProvider(value: unknown): value is SocialProvider {
+  return value === "kakao" || value === "apple";
+}
+
+/** 로그인 뒤 브라우저가 앱을 다시 여는 주소(안드로이드 LoginReturnActivity가 받음). */
+export const SOCIAL_APP_RETURN = "languagebank://login";
 
 export type AuthConfig = {
   /** Google 로그인 웹 클라이언트 ID. 없으면 Google 버튼을 숨긴다. */
@@ -72,6 +85,9 @@ export type AuthConfig = {
   email: boolean;
   /** 아이디·비밀번호 로그인. 외부 설정이 필요 없어 서버가 켜져 있으면 늘 true. */
   password: boolean;
+  /** 카카오·Apple 로그인이 서버에 설정됐는지. */
+  kakao: boolean;
+  apple: boolean;
 };
 
 /** 글자 수는 화면에 보이는 글자(자소 묶음)로 센다 — 이모지·한글 조합이 한 글자. */
@@ -135,4 +151,10 @@ export function cleanPhoto(value: unknown): string | null {
 
 export function isEmailCode(value: unknown): value is string {
   return typeof value === "string" && new RegExp(`^\\d{${EMAIL_CODE_LENGTH}}$`).test(value);
+}
+
+/** 버튼과 내 계정 줄에 쓰는 회사 이름 — 상표라 옮기지 않고, 카카오만 한국어로 쓴다. */
+const PROVIDER_NAMES = { google: "Google", apple: "Apple", kakao: "Kakao" } as const;
+export function providerName(provider: keyof typeof PROVIDER_NAMES, locale: string): string {
+  return provider === "kakao" && locale === "ko" ? "카카오" : PROVIDER_NAMES[provider];
 }

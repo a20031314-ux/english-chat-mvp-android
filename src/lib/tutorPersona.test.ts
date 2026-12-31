@@ -42,6 +42,8 @@ test("성격·말투는 태도만 — 높임·길이·교정 규칙을 넘지 �
   const brief = personaBrief("ja", "f");
   assert.match(brief, /speech level still follows how they speak to you/);
   assert.match(brief, /do not repeat the same exclamation/);
+  // 취향은 배경 — 맥락 없이 먼저 꺼내지 않는다. 모든 언어·성별에.
+  for (const code of CODES) for (const gender of ["f", "m"] as const) assert.match(personaBrief(code, gender), /mention one only when they brought that subject up/, `${code}-${gender}`);
   // 띄어쓰기 없는 언어·영어 아닌 라틴 언어·아랍어
   for (const code of ["ja", "es", "ar"]) {
     const identity = conversationPartnerIdentity(code, "m");
