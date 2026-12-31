@@ -1,10 +1,9 @@
 "use client";
 
 import { noteChatLine } from "@/lib/roleplay/chatGrowth";
-import { AiAvatar } from "@/components/AiTutorProfile";
 import { MyAvatarFace } from "@/components/account/AccountCard";
-import { CHAT_FACE_SIZE, TurnWaitPicker } from "@/components/speech/CallKit";
-import { setTalkShare, talkShareOn } from "@/lib/curriculum/talkQuiz";
+import { TutorSettings } from "@/components/TutorSettings";
+import { CHAT_FACE_SIZE } from "@/components/speech/CallKit";
 import { enterScene } from "@/lib/notes/sceneShots";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -24,30 +23,26 @@ import { roomCopy } from "@/lib/rooms/copy";
 import { MessageBubble } from "./MessageBubble";
 import { ChatHistoryPanel } from "./ChatHistoryPanel";
 import { useBillingUi } from "./BillingScreen";
-import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { usePremium } from "@/contexts/PremiumContext";
 import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
 import { Capacitor } from "@capacitor/core";
 import { FREE_DAILY_CHAT_LIMIT } from "@/lib/billing/config";
 import { entitlementHeaders } from "@/lib/billing/billingService";
-import { maybeShowInterstitial, noteChatSent, rewardOffer, showRewardedForChats, waitForChatBonus, type RewardOffer } from "@/lib/ads";
+import { rewardOffer, showRewardedForChats, waitForChatBonus, type RewardOffer } from "@/lib/ads";
 import {
   writtenInLearningLanguage,
 } from "@/lib/inputLanguage";
 import {
-  alignCorrectionToGrammar,
   substantiveNorm,
 } from "@/lib/correctionNorm";
 import {
   DEFAULT_LEARNING_LANGUAGE_CODE,
-  getLearningLanguage,
   isLearningLanguageCode,
   learningLanguageTextDir,
   type LearningLanguageCode,
 } from "@/lib/learningLanguages";
-import { chatPartnerForLanguage, tutorChoices, type TutorGender } from "@/lib/chatPartner";
+import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { readTutorGender, useTutorGender, writeTutorGender } from "@/lib/tutorGender";
-import { TUTOR_SPEEDS, useTutorSpeed, writeTutorSpeed } from "@/lib/tutorSpeed";
 import {
   detectConversationMode,
   type ConversationMode,
@@ -58,6 +53,7 @@ import { noteLedger } from "@/lib/curriculum/logLedger";
 import { missingKeys } from "@/lib/curriculum/wordUse";
 import { compressChatImage } from "@/lib/chatImage";
 import { correctionRisk } from "@/lib/correctionRisk";
+import { naturalAlternative, normalizeCorrectionResult, verifyCorrection, type CorrectionResult } from "@/lib/correctionResult";
 import { captureSceneSoon } from "@/lib/notes/sceneShots";
 import {
   DEFAULT_CORRECTION_VIEW,
@@ -69,7 +65,6 @@ import {
   DEFAULT_TUTOR_LANGUAGE,
   bilingualPossible,
   readTutorLanguage,
-  writeTutorLanguage,
   type TutorLanguage,
 } from "@/lib/tutorLanguage";
 import { formatCallDuration, type ChatCallEvent } from "@/lib/callSession";
@@ -77,15 +72,6 @@ import {
   ReportContentDialog,
   type ReportTarget,
 } from "@/components/ReportContentDialog";
-
-type CorrectionResult = {
-  corrected: string;
-  natural: string;
-  explanation: string;
-  hasError: boolean;
-  /** 왜 natural이 더 자연스러운지 한 줄(서버 naturalNote, 2026-11-02). */
-  naturalNote?: string;
-};
 
 type ExpressionResult = HowToSayExpression;
 
@@ -199,82 +185,6 @@ type EntitlementState = {
 
 function isDailyLimitReachedError(error: unknown) {
   return error instanceof Error && error.message === "DAILY_LIMIT_REACHED";
-}
-
-function stripExplanationLabel(text: string) {
-  return text.replace(/^(설명|Explanation|Explicaci[oó]n)\s*[:：]\s*/i, "").trim();
-}
-
-function isPlaceholderExplanation(text: string) {
-  return /일시적인\s*오류/.test(text) || /temporary\s+error/i.test(text);
-}
-
-/**
- * Shown when the model found a mistake but wrote no reason for it.
- *
- * Typed by Locale rather than by string, so the next interface language cannot
- * be added without this line being written for it. It was nine of fourteen,
- * and the five without one — Italian, Russian, Arabic, Thai, Hindi — fell
- * through to the Korean sentence.
- */
-const FALLBACK_CORRECTION_EXPLANATION: Record<Locale, string> = {
-  ko: "이 부분을 이렇게 고치면 더 자연스러워요.",
-  en: "This wording is clearer and more natural.",
-  es: "Esta forma suena más clara y natural.",
-  ja: "こう直すとより自然です。",
-  zh: "这样改会更自然。",
-  vi: "Cách diễn đạt này tự nhiên hơn.",
-  fr: "Cette formulation est plus naturelle.",
-  it: "Questa formulazione suona più naturale.",
-  pt: "Essa formulação fica mais natural.",
-  ru: "Так звучит естественнее.",
-  id: "Susunan ini terdengar lebih natural.",
-  ar: "هذه الصيغة أكثر طبيعية.",
-  th: "สำนวนนี้ฟังดูเป็นธรรมชาติมากกว่า",
-  hi: "इस तरह कहना ज़्यादा स्वाभाविक लगता है।",
-};
-
-function normalizeCorrectionResult(
-  originalMessage: string,
-  correction: ChatModeApiResponse["correction"] | undefined,
-  locale: Locale,
-): CorrectionResult {
-  const aligned = alignCorrectionToGrammar(
-    originalMessage,
-    correction?.corrected?.trim() || originalMessage,
-    correction?.natural?.trim() || "",
-  );
-  const rawExplanation = stripExplanationLabel(
-    correction?.explanation?.trim() || "",
-  );
-  const explanation = isPlaceholderExplanation(rawExplanation)
-    ? ""
-    : rawExplanation;
-
-  return {
-    corrected: aligned.corrected,
-    natural: aligned.natural,
-    explanation:
-      aligned.hasError && !explanation
-        ? FALLBACK_CORRECTION_EXPLANATION[locale]
-        : aligned.hasError
-          ? explanation
-          : "",
-    hasError: aligned.hasError,
-    // 맞게 쓴 줄의 더 자연스러운 말(2026-11-02): 서버 한 줄, 없으면 모델이 문체만 바꾸며 쓴 설명.
-    naturalNote:
-      correction?.naturalNote?.trim() || (!aligned.hasError ? explanation : "") || "",
-  };
-}
-
-/**
- * 맞게 썼지만 원어민이 더 자연스럽게 말하는 꼴이 있을 때 그 줄(사용자 2026-11-02 "맞는 말을 했지만 더 자연스럽거나 깔끔한 표현").
- * 틀린 줄이면 고친 문장과 다를 때만(고친 문장을 연 뒤 함께 보임).
- */
-function naturalAlternative(original: string, result: CorrectionResult): string | null {
-  const n = substantiveNorm(result.natural);
-  if (!n || n === substantiveNorm(original) || n === substantiveNorm(result.corrected)) return null;
-  return result.natural.trim();
 }
 
 function shouldShowCorrectionCard(
@@ -674,10 +584,6 @@ type ChatWindowProps = {
   /** 머리의 📞(AI 튜터와 통화). 없으면 두지 않는다(통화 없는 언어·통화를 숨김). */
   onCall?: (() => void) | null;
   callLabel?: string;
-  /** ⋮ 메뉴에 더할 것. */
-  menuItems?: { label: string; onSelect: () => void }[];
-  /** 이 화면이 지금 보이는지(탭은 숨겨도 그려져 있어서) — 잠김 화면 네이티브 광고를 숨은 동안 떼어 둔다. */
-  visible?: boolean;
 };
 
 export function ChatWindow({
@@ -686,8 +592,6 @@ export function ChatWindow({
   back = null,
   onCall = null,
   callLabel,
-  menuItems = [],
-  visible = true,
 }: ChatWindowProps) {
   // "My에서 찾기"가 화면을 찍어도 되는 곳인지(lib/notes/sceneShots.ts — 사람끼리 대화는 안 찍음).
   useEffect(() => enterScene("chat"), []);
@@ -756,17 +660,9 @@ export function ChatWindow({
   };
   // 튜터가 쓰는 말: 학습 언어만(기본) / 학습 언어 + 내 말. 통화도 같은 값을 읽는다(lib/tutorLanguage.ts).
   const [tutorLanguage, setTutorLanguage] = useState<TutorLanguage>(DEFAULT_TUTOR_LANGUAGE);
-  const [talkShare, setTalkShareState] = useState(true);
-  useEffect(() => {
-    setTalkShareState(talkShareOn());
-  }, []);
   useEffect(() => {
     setTutorLanguage(readTutorLanguage());
   }, []);
-  const chooseTutorLanguage = (mode: TutorLanguage) => {
-    setTutorLanguage(mode);
-    writeTutorLanguage(mode);
-  };
   const sessionMenuRef = useRef<HTMLDivElement>(null);
   const [sessionEnded, setSessionEnded] = useState(false);
   const photoInputRef = useRef<HTMLInputElement>(null);
@@ -776,7 +672,6 @@ export function ChatWindow({
   const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
   // 고른 튜터(여자·남자, AI 대화 ⋮ "튜터 목소리" — lib/tutorGender.ts): 이름·답의 말투·듣기 목소리.
   const tutorGender = useTutorGender(sessionLanguageCode);
-  const tutorSpeed = useTutorSpeed();
   const partner = chatPartnerForLanguage(sessionLanguageCode, tutorGender);
 
   const dailyLimit = entitlement.dailyLimit ?? SESSION_MESSAGE_LIMIT;
@@ -1263,44 +1158,7 @@ export function ChatWindow({
     setTurns((previous) =>
       previous.map((t) => (t.id === turnId ? { ...t, correctionChecking: true } : t)),
     );
-    let next: CorrectionResult = result;
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 9000);
-      const response = await fetch(apiUrl("/api/chat/verify"), {
-        method: "POST",
-        signal: controller.signal,
-        headers: { "Content-Type": "application/json", ...premiumRequestHeaders(isPremium) },
-        body: JSON.stringify({
-          original,
-          corrected: result.corrected,
-          explanation: result.explanation,
-          targetLanguage: sessionLanguageCode,
-          interfaceLanguage: locale,
-          locale,
-        }),
-      });
-      clearTimeout(timer);
-      if (response.ok) {
-        const data = (await response.json()) as {
-          changed?: boolean;
-          noError?: boolean;
-          corrected?: string;
-          explanation?: string;
-        };
-        if (data.noError) {
-          next = { ...result, corrected: original, explanation: "", hasError: false };
-        } else if (data.changed && data.corrected?.trim()) {
-          next = {
-            ...result,
-            corrected: data.corrected.trim(),
-            explanation: data.explanation?.trim() || result.explanation,
-          };
-        }
-      }
-    } catch {
-      // 확인을 못 하면 싼 모델 교정 그대로.
-    }
+    const next = await verifyCorrection({ original, result, targetLanguage: sessionLanguageCode, locale });
     noteChatOnce(turnId, original, next);
     setTurns((previous) =>
       previous.map((t) =>
@@ -1431,7 +1289,6 @@ export function ChatWindow({
 
   const endCurrentSession = () => {
     // 대화를 끝내는 자리도 자연스러운 끝(채팅 몇 번 뒤에만, lib/ads.ts).
-    void maybeShowInterstitial("chatLeave");
     if (turns.length === 0) {
       startNewChat();
       return;
@@ -1538,7 +1395,6 @@ export function ChatWindow({
     setIsSending(true);
     try {
       await sendChatMessage(trimmed, photo || undefined, ownLanguage);
-      noteChatSent();
       await refreshEntitlement();
       setInput("");
       setPendingPhoto(null);
@@ -1664,19 +1520,6 @@ export function ChatWindow({
                 >
                   {ui.chatHistoryTitle}
                 </button>
-                {menuItems.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => {
-                      setSessionMenuOpen(false);
-                      item.onSelect();
-                    }}
-                    className="block w-full px-3 py-2 text-start text-xs text-slate-100 hover:bg-white/10"
-                  >
-                    {item.label}
-                  </button>
-                ))}
                 <button
                   type="button"
                   onClick={() => {
@@ -1687,87 +1530,7 @@ export function ChatWindow({
                 >
                   {ui.reportTitle}
                 </button>
-                {bilingualPossible(sessionLanguageCode, locale) ? (
-                  <div className="border-t border-line px-3 py-2">
-                    <p className="text-meta text-slate-400">{ui.tutorLanguage}</p>
-                    <div className="mt-1 flex flex-col gap-1" role="group" aria-label={ui.tutorLanguage}>
-                      {(["target", "both"] as const).map((mode) => (
-                        <button
-                          key={mode}
-                          type="button"
-                          aria-pressed={tutorLanguage === mode}
-                          onClick={() => chooseTutorLanguage(mode)}
-                          className={`rounded-lg px-2 py-1 text-start text-xs ${
-                            tutorLanguage === mode
-                              ? "bg-platinum text-slate-900"
-                              : "text-slate-200 hover:bg-white/10"
-                          }`}
-                        >
-                          {mode === "target"
-                            ? getLearningLanguage(sessionLanguageCode).nativeLabel
-                            : `${getLearningLanguage(sessionLanguageCode).nativeLabel} + ${getLearningLanguage(locale).nativeLabel}`}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-                {/* 튜터 목소리: 이 언어의 여자·남자 튜터(이름 = 버튼), 채팅·통화·듣기가 같이 따라감(lib/tutorGender.ts, 2026-11-01). */}
-                <div className="border-t border-line px-3 py-2" data-tutor-gender>
-                  <p className="text-meta text-slate-400">{ui.tutorVoice}</p>
-                  <div className="mt-1 flex gap-1" role="group" aria-label={ui.tutorVoice}>
-                    {(["f", "m"] as const satisfies readonly TutorGender[]).map((gender) => (
-                      <button
-                        key={gender}
-                        type="button"
-                        aria-pressed={tutorGender === gender}
-                        onClick={() => writeTutorGender(sessionLanguageCode, gender)}
-                        className={`flex flex-1 items-center gap-1.5 rounded-lg px-1.5 py-1 text-xs ${
-                          tutorGender === gender ? "bg-platinum text-slate-900" : "text-slate-200 hover:bg-white/10"
-                        }`}
-                      >
-                        <AiAvatar size={24} language={sessionLanguageCode} gender={gender} />
-                        <bdi className="truncate">{tutorChoices(sessionLanguageCode)[gender]}</bdi>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                {/* 말 빠르기: 통화·채팅·듣기 모두(lib/tutorSpeed.ts, 2026-11-02 사용자 요청). */}
-                <div className="border-t border-line px-3 py-2" data-tutor-speed>
-                  <p className="text-meta text-slate-400">{ui.tutorSpeed} ×</p>
-                  <div className="mt-1 flex gap-0.5" role="group" aria-label={ui.tutorSpeed}>
-                    {TUTOR_SPEEDS.map((speed) => (
-                      <button
-                        key={speed}
-                        type="button"
-                        aria-pressed={tutorSpeed === speed}
-                        onClick={() => writeTutorSpeed(speed)}
-                        className={`min-w-0 flex-1 rounded-lg py-1 text-xs tabular-nums ${
-                          tutorSpeed === speed ? "bg-platinum text-slate-900" : "text-slate-200 hover:bg-white/10"
-                        }`}
-                      >
-                        {speed}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                {/* 내 말 기다리기: 통화에서 멈춘 뒤 차례를 넘기기까지(lib/turnWait.ts, 2026-11-23 사용자). */}
-                <TurnWaitPicker ui={ui} className="border-t border-line px-3 py-2" />
-                {/* 대화의 튜터 문장을 모두의 퀴즈 예문으로(걸러서, lib/curriculum/talkQuiz.ts — 기본 켬, 처리방침 2026-11-01). */}
-                <button
-                  type="button"
-                  data-talk-share
-                  aria-pressed={talkShare}
-                  onClick={() => {
-                    setTalkShare(!talkShare);
-                    setTalkShareState(!talkShare);
-                  }}
-                  className="flex w-full items-center gap-2 border-t border-line px-3 py-2 text-start text-xs text-slate-100 hover:bg-white/10"
-                >
-                  <span aria-hidden className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${talkShare ? "border-good bg-good/20 text-good" : "border-line"}`}>
-                    {talkShare ? "✓" : ""}
-                  </span>
-                  <span className="min-w-0 flex-1">{ui.talkShare}</span>
-                </button>
+                <TutorSettings ui={ui} locale={locale} targetLanguage={sessionLanguageCode} onTutorLanguage={setTutorLanguage} />
                 <div className="border-t border-line px-3 py-2">
                   <p className="text-meta text-slate-400">{ui.chatCorrectionView}</p>
                   <div className="mt-1 flex flex-col gap-1" role="group" aria-label={ui.chatCorrectionView}>
@@ -1951,7 +1714,6 @@ export function ChatWindow({
                   !turn.correctionResult && (
                     <MessageBubble
                       role="assistant"
-                      face={<AiAvatar size={CHAT_FACE_SIZE} language={sessionLanguageCode} gender={tutorGender} />}
                       message={turn.assistantMessage}
                       reading={assistantReading}
                       labels={assistantLabels}
@@ -1969,7 +1731,6 @@ export function ChatWindow({
                   turn.assistantMessage && (
                     <MessageBubble
                       role="assistant"
-                      face={<AiAvatar size={CHAT_FACE_SIZE} language={sessionLanguageCode} gender={tutorGender} />}
                       message={turn.assistantMessage}
                       reading={assistantReading}
                       labels={assistantLabels}
@@ -1986,7 +1747,6 @@ export function ChatWindow({
                 {turn.mode === "how_to_say" && turn.assistantMessage ? (
                   <MessageBubble
                     role="assistant"
-                    face={<AiAvatar size={CHAT_FACE_SIZE} language={sessionLanguageCode} gender={tutorGender} />}
                     message={turn.assistantMessage}
                     reading={assistantReading}
                     labels={assistantLabels}
@@ -2002,7 +1762,6 @@ export function ChatWindow({
             );
           })}
           {/* AI 채팅 잠김 화면(입력칸 없음)의 빈 공간에 네이티브 하나(사용자 2026-11-01 예외) — 위 구독 버튼과 넉넉히 띄움. */}
-          {isChatInputBlocked ? <NativeAdSlot feedId="chat-locked" slotKey="chat-locked" active={visible} spaced /> : null}
           <div ref={bottomRef} />
         </div>
 

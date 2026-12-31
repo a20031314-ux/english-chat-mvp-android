@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
+import { communityOpen } from "./src/lib/community.ts";
 import { DOOR_BASE_DOMAIN, DOOR_LANGS, DOORS } from "./src/lib/doors.ts";
 
 /**
@@ -29,8 +30,24 @@ const nextConfig: NextConfig = {
   ...(capacitorStatic
     ? {}
     : {
+        // 커뮤니티를 숨긴 동안(lib/community.ts) 창구 소개 페이지는 본 앱으로. 다시 열 것이라 임시(307) —
+        // `?screen=`으로 연 앱은 그 주소에 기록이 있어 옮기지 않는다.
+        redirects: async () => {
+          if (communityOpen()) return [];
+          const home = `https://www.${DOOR_BASE_DOMAIN}/`;
+          return [
+            ...DOORS.flatMap((door) => {
+              const has = [{ type: "host" as const, value: `${door.host}.${DOOR_BASE_DOMAIN}` }];
+              return [
+                { source: "/", has, missing: [{ type: "query" as const, key: "screen" }], destination: home, permanent: false },
+                { source: `/:lang(${DOOR_LANGS.join("|")})`, has, destination: home, permanent: false },
+              ];
+            }),
+            { source: "/door/:path*", destination: "/", permanent: false },
+          ];
+        },
         rewrites: async () => ({
-          beforeFiles: DOORS.flatMap((door) => {
+          beforeFiles: (communityOpen() ? DOORS : []).flatMap((door) => {
             const host = [{ type: "host" as const, value: `${door.host}.${DOOR_BASE_DOMAIN}` }];
             const appQuery = [{ type: "query" as const, key: "screen" }];
             return [

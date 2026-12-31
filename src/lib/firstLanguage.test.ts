@@ -13,7 +13,7 @@ test("처음 설치에만 배울 언어를 묻는다", () => {
   assert.equal(needsLanguagePick(store({ appUiLocale: "ar" })), false);
   assert.equal(needsLanguagePick(store({ whatsNewSeenVersion: "2.75" })), false);
   assert.equal(needsLanguagePick(store({ conversationSessions: "[]" })), false);
-  // 쓸 기능 고르기는 처음 실행에 저절로 적히므로 기존 사용자 표시가 아니다.
+  // 옛 버전이 처음 실행에 저절로 적던 값은 기존 사용자 표시가 아니다.
   assert.equal(needsLanguagePick(store({ appFeatures: '{"off":[],"chosen":true}' })), true);
 });
 

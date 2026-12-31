@@ -7,8 +7,8 @@
  *   npm run ads:map -- --places-only   광고 자리에 설명·영역이 있는지만 (CI가 모든 push에서)
  *
  * 손으로 쓰는 부분(원칙·안 넣는 곳·보류·사람 할 일)은 ADS.md의 표시 줄 위에 있고 이 스크립트는 건드리지 않는다.
- * 읽는 것: 설정·단위·단가 `src/lib/billing/ads.ts`, 앱 쪽 광고 자리(`<NativeAdSlot`, `maybeShowInterstitial(`,
- * 배너·앱 오프닝 탭 목록 `AppHome.tsx`), 영역은 `scripts/structure.json`, 손익은 `scripts/sim-users/economics.mjs`.
+ * 읽는 것: 설정·단위·단가 `src/lib/billing/ads.ts`, 앱 쪽 광고 자리(`<NativeAdSlot`, `maybeShowInterstitial(`),
+ * 영역은 `scripts/structure.json`, 손익은 `scripts/sim-users/economics.mjs`.
  * 새 전면 광고 순간(moment)에 설명이 없으면 실패한다 — 광고 자리가 문서 없이 늘지 않게.
  * 날짜·커밋 같은 바뀌는 값은 쓰지 않는다(쓸데없는 커밋 방지).
  */
@@ -31,15 +31,10 @@ const PLACES_ONLY = process.argv.includes("--places-only");
 const MOMENTS = {
   callEnd: "끝까지 간 AI 통화(내가 한마디라도 함)의 끝 화면을 ✕·닫기로 닫을 때 — 끝 화면에 들어설 때·중단한 통화·포인트 없음·마이크 거부로 첫 차례에 끝난 통화·통화 정리·글자 숙제로 이어 갈 때는 없음(2026-11-09)",
   homeworkEnd: "수업 통화 숙제(퀴즈·대화)의 남은 반쪽을 끝까지 하고 닫을 때(숙제를 다 끝낸 자리) — 한쪽만 했을 때·통화 끝 화면 안 장면은 없음(2026-11-09)",
-  chatLeave: "AI 채팅을 몇 번(설정 `interstitialAfterChats`) 보낸 뒤 채팅 화면을 떠나거나 대화를 끝낼 때",
-  roomLeave: "공개 말하는 방에 몇 분(설정 `roomLeaveMinutes`) 넘게 있다 나올 때 — 1:1·단체방 통화는 제외",
-  videoLeave: "영상을 몇 분(설정 `videoLeaveMinutes`) 넘게 보고 나올 때",
-  quizBreak: "Quizbank 칸 안에서 이어 푸는 퀴즈(InlineQuiz)가 10문제를 넘긴 뒤 다음 묶음으로 넘어갈 때 — 문제 도중·답 보기 중에는 없음(2026-11-01)",
-  flipEnd: "Languagebank 넘겨 보기 묶음을 끝까지 넘기고 끝 화면을 ✕·바깥으로 닫을 때 — ▶ Quizbank로 이어 갈 때·도중에 닫을 때는 없음(2026-11-09)",
+  roomLeave: "공개 말하는 방에 몇 분(설정 `roomLeaveMinutes`) 넘게 있다 나올 때 — 커뮤니티 숨김 동안 화면이 없어 안 뜸",
+  quizEnd: "퀴즈 10문제를 다 풀고 나온 끝 화면을 닫을 때 — 이어서 하기를 누르거나 문제를 풀다 닫으면 없음",
+  flipEnd: "단어 넘겨 보기를 끝까지 넘기고 끝 화면을 ✕·바깥으로 닫을 때 — ▶ 퀴즈로 이어 갈 때·도중에 닫을 때는 없음",
 };
-
-/** 탭 id → 화면 이름(hub/app/STRUCTURE.md "안에서 쓰는 이름"). */
-const TAB_NAMES = { map: "My", video: "영상 학습", vocab: "단어장", talk: "대화", chat: "AI 채팅", roleplay: "통화", rooms: "Room", people: "사람" };
 
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join("/");
 const walk = (dir, out = []) => {
@@ -92,12 +87,6 @@ for (const file of walk(path.join(SRC, "components"))) {
     }
   });
 }
-const appHome = fs.readFileSync(path.join(SRC, "components", "AppHome.tsx"), "utf8");
-const tabList = (name) => [...(appHome.match(new RegExp(`const ${name}: AppTab\\[\\] = \\[([^\\]]*)\\]`))?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-const bannerTabs = tabList("BANNER_TABS");
-const noAppOpenTabs = tabList("NO_APP_OPEN_TABS");
-if (!bannerTabs.length) problems.push("AppHome.tsx에서 BANNER_TABS를 못 찾음");
-
 // AdsSettings 필드 설명(타입의 /** … */)과 환경 변수(adsSettings의 env.X).
 const adsSource = fs.readFileSync(path.join(SRC, "lib", "billing", "ads.ts"), "utf8");
 const typeBlock = adsSource.match(/export type AdsSettings = \{([\s\S]*?)\n\};/)?.[1] ?? "";
@@ -127,7 +116,7 @@ for (const [moment, files] of [...byMoment].sort(([a], [b]) => a.localeCompare(b
   if (!MOMENTS[moment]) problems.push(`전면 광고 순간 "${moment}"의 설명이 없음 → scripts/ads-map.mjs MOMENTS`);
   out.push(`| \`${moment}\` | ${MOMENTS[moment] ?? "(설명 없음)"} | ${[...files].sort().map((f) => `${where(f)} · \`${rel(f).replace(/^src\/components\//, "")}\``).join(" ／ ")} |`);
 }
-out.push("", `모든 전면 광고는 서로 ${DEFAULT_ADS_SETTINGS.interstitialMinGapSeconds / 60}분(설정 \`interstitialMinGapSeconds\`) 안에 다시 뜨지 않고, 미리 받아 둔 광고가 있을 때만 뜬다.`, "");
+out.push("", `전면 광고는 모두 합쳐 하루 ${DEFAULT_ADS_SETTINGS.interstitialDailyMax}번(설정 \`interstitialDailyMax\`)까지, 서로 ${DEFAULT_ADS_SETTINGS.interstitialMinGapSeconds / 60}분(설정 \`interstitialMinGapSeconds\`) 안에 다시 뜨지 않고, 미리 받아 둔 광고가 있을 때만 뜬다.`, "");
 
 out.push("### 네이티브 광고 (목록 사이·빈 공간, 앱 카드 모양)", "", "| 화면(피드) | 자리 | 설명 | 영역 · 파일 |", "|---|---|---|---|");
 for (const n of [...native].sort((a, b) => a.feed.localeCompare(b.feed) || a.slot.localeCompare(b.slot))) {
@@ -136,9 +125,8 @@ for (const n of [...native].sort((a, b) => a.feed.localeCompare(b.feed) || a.slo
 const feeds = new Set(native.map((n) => n.feed));
 out.push("", `피드 ${feeds.size}개, 자리 ${native.length}개. 플러그인 한도: 한 피드에 광고 3개, 동시에 피드 2개 — 그래서 보이는 탭·맨 위 층에서만 붙이고 키보드가 올라오면 뗀다(\`NativeAdSlot\` \`active\`·층).`, "");
 
-out.push("### 배너 · 앱 오프닝 · 보상형", "");
-out.push(`- **배너**(하단 탭 바로 위): ${bannerTabs.map((t) => `${TAB_NAMES[t] ?? t} \`${t}\``).join(" · ")} 탭에서만 (\`AppHome.tsx\` \`BANNER_TABS\`). 시트가 열리거나 글을 쓰는 동안 숨김.`);
-out.push(`- **앱 오프닝**: 앱을 켤 때·${DEFAULT_ADS_SETTINGS.appOpenAwayMinutes}분 넘게 떠났다 돌아올 때, 설치 ${DEFAULT_ADS_SETTINGS.appOpenAfterDays}일 뒤부터 ${DEFAULT_ADS_SETTINGS.appOpenGapHours}시간에 한 번. 안 띄우는 탭: ${noAppOpenTabs.map((t) => `${TAB_NAMES[t] ?? t} \`${t}\``).join(" · ")} (\`NO_APP_OPEN_TABS\`).`);
+out.push("### 배너 · 앱을 열 때 · 보상형", "");
+out.push("- **배너 · 앱을 열 때 광고**: 없음. 설정과 단위는 Play의 옛 앱(2.80 이하)만 읽는다.");
 out.push(`- **보상형**: ${DEFAULT_ADS_SETTINGS.rewardedDailyMax > 0 ? `채팅 한도 안내의 "광고 보고 채팅 ${DEFAULT_ADS_SETTINGS.rewardChats}번 더", 하루 ${DEFAULT_ADS_SETTINGS.rewardedDailyMax}번(AdMob 서버 확인 \`/api/ads/ssv\`).` : `**꺼짐**(기본 하루 0번). 켜면 채팅 한도 안내에 "광고 보고 채팅 ${DEFAULT_ADS_SETTINGS.rewardChats}번 더"(AdMob 서버 확인 \`/api/ads/ssv\`).`}`, "");
 
 out.push("## 자동: 설정 (서버 `/api/ads/config`, 앱 빌드 없이 Vercel 환경 변수로)", "", "| 설정 | 기본값 | 환경 변수 | 뜻 |", "|---|---|---|---|");

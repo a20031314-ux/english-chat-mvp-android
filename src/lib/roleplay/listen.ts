@@ -117,7 +117,7 @@ export function reportTutorDiag(diag: TutorDiag) {
 /** Below this, the recording is a click or a breath rather than an answer. */
 const MIN_AUDIO_BYTES = 1200;
 
-function preferredMimeType(): string {
+export function preferredMimeType(): string {
   // Chrome and the Android WebView give webm/opus; Safari gives mp4. Asking for
   // something unsupported makes MediaRecorder throw rather than fall back.
   // 아이폰은 mp4를 먼저: 새 iOS가 webm/opus도 녹음한다고 답하지만, 조각(250ms)으로 받으면 첫 단어 뒤가
@@ -165,7 +165,7 @@ export async function primeMicrophone(): Promise<void> {
   }
 }
 
-async function toBase64(blob: Blob): Promise<string> {
+export async function toBase64(blob: Blob): Promise<string> {
   const buffer = new Uint8Array(await blob.arrayBuffer());
   let binary = "";
   // Chunked, because spreading a whole recording into String.fromCharCode
@@ -307,7 +307,7 @@ const NO_SPEECH_MS = 12000;
  */
 let analysisCtx: AudioContext | null = null;
 
-function analysisContext(): AudioContext {
+export function analysisContext(): AudioContext {
   // iOS puts a context into "interrupted" (or closes it) when the audio session
   // switches between the tutor's voice and the microphone. An analyser on such a
   // context reads nothing but zeros, every turn then looks silent and is sent as

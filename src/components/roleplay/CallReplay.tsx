@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { AiAvatar } from "@/components/AiTutorProfile";
 import { RightWithChanges, SaidWithMistakes } from "@/components/RoleplayReview";
 import { LineGrade } from "@/components/studyMap/LineParts";
 import { QuizPlayer } from "@/components/studyMap/QuizPlayer";
@@ -174,7 +173,7 @@ export function CallReplay({
       <p className="truncate text-note font-semibold text-ink">{homework ? ui.homeworkTag : ui.replayTitle}</p>
       {body}
       {sheet && stored ? (
-        <HomeworkSheet ui={ui} language={language} gender={gender} onClose={() => setSheet(false)}>
+        <HomeworkSheet ui={ui} onClose={() => setSheet(false)}>
           {homework ? (
             <HomeworkTabs ui={ui} language={language} locale={locale} stored={stored} quiz={quiz} gender={gender} isPremium={isPremium} onStored={setStored} sheet />
           ) : (
@@ -186,13 +185,11 @@ export function CallReplay({
   );
 }
 
-/** 숙제 줄(Logbank)에서 연 숙제 화면: 튜터 얼굴 · 숙제 · ✕, 아래 [퀴즈 | 대화]. */
-function HomeworkSheet({ ui, language, gender, onClose, children }: { ui: UICopy; language: string; gender?: TutorGender; onClose: () => void; children: ReactNode }) {
-  const chosen = useTutorGender(language);
+/** 숙제 줄(Logbank)에서 연 숙제 화면: 숙제 · ✕, 아래 [퀴즈 | 대화]. */
+function HomeworkSheet({ ui, onClose, children }: { ui: UICopy; onClose: () => void; children: ReactNode }) {
   return (
     <FullScreenLayer>
       <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]" data-homework-sheet>
-        <AiAvatar size={28} language={language} gender={gender ?? chosen} />
         <p className="min-w-0 flex-1 truncate text-body font-semibold text-ink">{ui.homeworkTag}</p>
         <button type="button" onClick={onClose} aria-label={ui.guideClose} className="rounded-lg px-2 py-1 text-note text-slate-400 hover:bg-white/10">
           ✕
@@ -201,7 +198,6 @@ function HomeworkSheet({ ui, language, gender, onClose, children }: { ui: UICopy
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
         {children}
         {/* 숙제 화면 아래 빈 곳 네이티브 하나(읽는 화면 끝 — 버튼과 한 줄 넘게 띄움, 위에 장면·퀴즈가 덮이면 뗌). */}
-        <NativeAdSlot feedId="sheets" slotKey="homework-sheet" spaced />
       </div>
     </FullScreenLayer>
   );
@@ -519,7 +515,6 @@ function ReplayPlayer({
   return (
     <FullScreenLayer>
       <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3" data-replay-player={scene.kind}>
-        <AiAvatar size={28} language={language} gender={partner.gender} />
         <span className="min-w-0 flex-1 truncate text-note font-semibold text-white">{ui.replaySim}</span>
         <button type="button" onClick={onClose} aria-label={ui.guideClose} title={ui.guideClose} className="px-2 text-title text-slate-300">
           ✕
@@ -529,8 +524,7 @@ function ReplayPlayer({
         {shown.map((one, at) => {
           if (one.who === "tutor") {
             return (
-              <li key={at} className="flex items-start gap-2">
-                <AiAvatar size={28} language={language} gender={partner.gender} />
+              <li key={at} className="me-8 flex">
                 <p dir="auto" className="rounded-2xl bg-white/10 px-3 py-2 text-chat text-white">{one.text}</p>
               </li>
             );

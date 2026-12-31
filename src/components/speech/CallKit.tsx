@@ -54,13 +54,13 @@ export function SpeakingRing({
   );
 }
 
-/** 말하는 중 막대(얼굴 아래). */
-export function TalkingBars({ on }: { on: boolean }) {
+/** 말하는 중 막대(나 = 초록, AI 튜터 = 파랑). */
+export function TalkingBars({ on, tone = "good" }: { on: boolean; tone?: "info" | "good" }) {
   return (
     <div className="flex h-6 items-end justify-center gap-1" aria-hidden>
       {on
         ? [0, 1, 2, 3, 4].map((bar) => (
-            <span key={bar} className="w-1 animate-pulse rounded-full bg-good" style={{ height: `${8 + ((bar * 7) % 16)}px`, animationDelay: `${bar * 110}ms` }} />
+            <span key={bar} className={`w-1 animate-pulse rounded-full ${tone === "info" ? "bg-info" : "bg-good"}`} style={{ height: `${8 + ((bar * 7) % 16)}px`, animationDelay: `${bar * 110}ms` }} />
           ))
         : null}
     </div>

@@ -1,8 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
 import type { UICopy } from "@/lib/copy";
-import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { formatSubtitleTime } from "@/lib/videoLearning";
 import {
   type LibraryClip,
@@ -24,10 +22,7 @@ export function CatalogLibrary({
   onLocked,
   preparingVideoId = null,
   progressPercent = 0,
-  adsActive = true,
 }: {
-  /** 이 목록이 지금 보이는지(네이티브 광고를 숨은 탭 위에 띄우지 않게). */
-  adsActive?: boolean;
   ui: UICopy;
   clips: LibraryClip[];
   /** Library clips this learner has already opened. */
@@ -67,15 +62,13 @@ export function CatalogLibrary({
       <p className="text-center text-[11px] font-semibold tracking-wide text-[#e4e4e0]">
         {ui.videoLearnLibraryTitle}
       </p>
-      <p className="mt-1 text-center text-xs leading-relaxed text-slate-500">
-        {isPremium
-          ? ui.videoLearnLibrarySubtitlePremium
-          : ui.videoLearnLibrarySubtitleFree
-              .replace("{used}", String(usedVideoIds.length))
-              .replace("{limit}", String(trialLimit))}
-      </p>
+      {isPremium ? null : (
+        <p className="mt-1 text-center text-caption text-slate-400">
+          {ui.videoLearnLibraryLeft.replace("{left}", String(Math.max(0, trialLimit - usedVideoIds.length)))}
+        </p>
+      )}
       <ul className="mt-3 space-y-2">
-        {clips.map((clip, index) => {
+        {clips.map((clip) => {
           const unlocked =
             isPremium ||
             usedVideoIds.includes(clip.videoId) ||
@@ -83,20 +76,7 @@ export function CatalogLibrary({
               freeVideoIds.includes(clip.videoId));
           const preparing = clip.videoId === preparingVideoId;
           return (
-            <Fragment key={clip.videoId}>
-            {/* 세 번째 영상 뒤에 네이티브 광고 하나(무료·안드로이드만, lib/ads.ts). */}
-            {index === 3 ? (
-              <li>
-                <NativeAdSlot feedId="video-library" slotKey="video-library-after-3" active={adsActive} />
-              </li>
-            ) : null}
-            {/* 여덟 번째 영상 뒤에 하나 더(2026-11-01 — 같은 피드 두 번째, 한 피드 3개 한도 안, 첫 광고와 한 화면에 안 겹침). */}
-            {index === 8 ? (
-              <li>
-                <NativeAdSlot feedId="video-library" slotKey="video-library-after-8" active={adsActive} />
-              </li>
-            ) : null}
-            <li className="relative">
+                        <li key={clip.videoId} className="relative">
               <button
                 type="button"
                 disabled={preparing}
@@ -157,7 +137,6 @@ export function CatalogLibrary({
                 </span>
               ) : null}
             </li>
-            </Fragment>
           );
         })}
       </ul>

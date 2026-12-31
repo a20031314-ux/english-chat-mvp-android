@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { RoleplayLine, RoleplayReviewPanel, type TranscriptLine } from "@/components/RoleplayReview";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
-import { CallControls, CallFooter, CallHeader, CallPages, CallModeInfo, callInfoSeen, CallStage, CallSummary, LearnerComposing, LettersHomework, MeFace, TutorFace, TutorNote, type CallSpeaker } from "@/components/roleplay/CallParts";
+import { CallControls, CallFooter, CallHeader, CallPages, CallModeInfo, callInfoSeen, CallStage, CallSummary, LearnerComposing, LettersHomework, MeFace, TutorNote, type CallSpeaker } from "@/components/roleplay/CallParts";
 import { CallReplay } from "@/components/roleplay/CallReplay";
 import { CallRecap } from "@/components/roleplay/CallRecap";
 import { useCallRecap, useCallTimeLine, useStoredToggle } from "@/components/roleplay/callHooks";
@@ -14,8 +14,8 @@ import { TurnDiagBox } from "@/components/roleplay/TurnDiagBox";
 import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
 import { usePremium } from "@/contexts/PremiumContext";
 import { maybeShowInterstitial } from "@/lib/ads";
-import { sendAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
+import { wordQuizOpen } from "@/lib/exams";
 import { refreshLedgerSoon } from "@/lib/learner/ledgerClient";
 import type { LearningLanguageCode } from "@/lib/learningLanguages";
 import { openLettersBank } from "@/lib/curriculum/lettersOpen";
@@ -421,7 +421,7 @@ export function RoleplayScreen({
     let cancelled = false;
     setDirecting(true);
     // 요즘 퀴즈로 배운 낱말·표현을 튜터에게(대화에 녹이기만 — director.ts recent).
-    const recent = scenario.openEnded ? recentLearned(readLedger(scenario.language), Date.now() / 1000) : [];
+    const recent = scenario.openEnded && wordQuizOpen(scenario.language) ? recentLearned(readLedger(scenario.language), Date.now() / 1000) : [];
     // 코치 띠의 바른 문장을 따라 말한 차례인가 → 앱이 채점하고(gradeRedo), 튜터에겐 띠 문장을 실어 맞장구만.
     // 일본어·중국어는 받아쓰기가 가나·한자를 바꿔 써 낱말 대조가 못 알아봄(점검 2026-11-19 준호 ✓ 한 번도 없음) — 감독 판단(saidAgain)을 같이 본다.
     const heardNow = instruction.request.heard;
@@ -1074,7 +1074,7 @@ export function RoleplayScreen({
           seconds={activeBefore.current + Math.max(0, Math.round(((overAt || openedAt.current) - openedAt.current) / 1000))}
           tally={tallyCall(said)}
         />
-        {tutorNote ? <TutorNote text={tutorNote} language={scenario.language} gender={tutorGender} /> : null}
+        {tutorNote ? <TutorNote text={tutorNote} /> : null}
         {scenario.openEnded ? (
           <CallReplay
             ui={ui}
@@ -1090,16 +1090,15 @@ export function RoleplayScreen({
             justEnded
           />
         ) : null}
-        <div className="px-4"><CallGrowthPairs ui={ui} language={scenario.language} locale={nativeLanguage} since={Math.floor(openedAt.current / 1000)} /></div>
+        {wordQuizOpen(scenario.language) ? <div className="px-4"><CallGrowthPairs ui={ui} language={scenario.language} locale={nativeLanguage} since={Math.floor(openedAt.current / 1000)} /></div> : null}
         {lettersBeginner && scenario.openEnded ? (
           <LettersHomework
             ui={ui}
-            language={scenario.language}
-            gender={tutorGender}
+           
+           
             onOpen={() => {
-              openLettersBank(scenario.language);
               onClose();
-              sendAppIntent("openTab", { tab: "map" });
+              openLettersBank(scenario.language);
             }}
           />
         ) : null}
@@ -1114,7 +1113,7 @@ export function RoleplayScreen({
             key={index}
             line={line}
             ui={ui}
-            face={line.who === "learner" ? <MeFace /> : <TutorFace />}
+            face={line.who === "learner" ? <MeFace /> : undefined}
             flat
             onReview={openReview}
             onTranslate={translateLine}

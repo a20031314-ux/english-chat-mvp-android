@@ -156,7 +156,7 @@ export type ScribeToken = { text: string; start: number; end: number; kind: "wor
  * 영상 받아쓰기(2026-10-27, whisper-1 2027-02-26 종료의 대체): Scribe v2 일괄, 낱말 시간 포함.
  * 한 마디용 `scribe`와 같은 주소지만 조각이 길어 기다림을 늘리고, 띄어쓰기 토큰도 남긴다. 배경 소리 표시는 끈다.
  */
-export async function scribeTimed(input: { bytes: Buffer; mimeType: string; filename: string; language?: string }): Promise<{ tokens: ScribeToken[]; text: string; language: string | null }> {
+export async function scribeTimed(input: { bytes: Buffer; mimeType: string; filename: string; language?: string; /** 채움말·되풀이까지 말 그대로(오픽 답변). */ verbatim?: boolean }): Promise<{ tokens: ScribeToken[]; text: string; language: string | null }> {
   if (scribeResting()) throw new SttHttpError(429, "scribe resting after a recent 429/5xx");
   const form = new FormData();
   form.set("model_id", "scribe_v2");
@@ -164,6 +164,7 @@ export async function scribeTimed(input: { bytes: Buffer; mimeType: string; file
   if (input.language && input.language.length === 2) form.set("language_code", input.language);
   form.set("timestamps_granularity", "word");
   form.set("tag_audio_events", "false");
+  if (input.verbatim) form.set("no_verbatim", "false");
   const response = await fetch("https://api.elevenlabs.io/v1/speech-to-text", {
     method: "POST",
     headers: { "xi-api-key": (process.env.ELEVENLABS_API_KEY ?? "").trim() },

@@ -194,7 +194,7 @@ const intents = intentNames.map((name) => {
   return { name, send, listen };
 });
 
-// ---- 하단 탭 (AppHome.tsx) ----
+// ---- 하단 탭 (features.ts bottomTabs · AppHome.tsx labelOf) ----
 
 function koLabel(key) {
   const text = source.get(path.join(SRC, "lib", "copy.ts")) || "";
@@ -205,17 +205,11 @@ function koLabel(key) {
   return m ? m[1] : key;
 }
 
-function tabList(varName) {
-  const text = source.get(path.join(SRC, "components", "AppHome.tsx")) || "";
-  const block = text.match(new RegExp(`const ${varName}[^=]*=\\s*\\[([\\s\\S]*?)\\n  \\];`));
-  if (!block) return null;
-  const myLabel = (text.match(/const myItem = \{ id: "(\w+)" as const, label: ui\.(\w+)/) || []).slice(1);
-  const tabs = [];
-  for (const m of block[1].matchAll(/\{ id: "(\w+)"(?: as const)?, label: ui\.(\w+) \}|\bmyItem\b/g)) {
-    if (m[0] === "myItem") tabs.push({ id: myLabel[0], label: koLabel(myLabel[1]) });
-    else tabs.push({ id: m[1], label: koLabel(m[2]), optional: /roleplayAvailable/.test(block[1].slice(0, m.index).split("\n").slice(-2).join("")) });
-  }
-  return tabs;
+/** 탭 id → 문구 키(AppHome.tsx `labelOf`), 순서는 lib/features.ts bottomTabs. */
+function bottomTabRow(text) {
+  const talk = text.match(/const talkLabel = .*?ui\.(\w+)(?=[^.]*$)/m)?.[1];
+  const block = source.get(path.join(SRC, "lib", "features.ts"))?.match(/export function bottomTabs[\s\S]*?\n\}/)?.[0] ?? "";
+  return [...block.matchAll(/"(\w+)"(?=,|\]| :)/g)].map((m) => ({ id: m[1], label: koLabel(text.match(new RegExp(`\\b${m[1]}: ui\\.(\\w+)`))?.[1] ?? (m[1] === "talk" && talk ? talk : m[1])) }));
 }
 
 // ---- 글로 ----
@@ -229,13 +223,12 @@ const areaList = (list) => (list.length >= 6 ? `여러 영역 ${list.length}곳`
 const short = (id) => id.replace(/^components\//, "").replace(/^api\//, "");
 
 const lines = [];
-lines.push("## 자동: 하단 탭 (`src/components/AppHome.tsx`)", "");
-const social = tabList("socialTabItems");
-const ai = tabList("aiTabItems");
-const fmtTabs = (tabs) => tabs.map((t) => `${t.label}\`${t.id}\`${t.optional ? "*" : ""}`).join(" · ");
-if (social) lines.push(`- 사람 기능 켜짐: ${fmtTabs(social)}`);
-if (ai) lines.push(`- 사람 기능 꺼짐(iOS 1차, \`socialFeaturesEnabled()\`): ${fmtTabs(ai)}`);
-if (ai?.some((t) => t.optional)) lines.push("- \\* 그 학습 언어에 통화 대본이 있을 때만(`hasRoleplay`)");
+lines.push("## 자동: 하단 탭 (`src/lib/features.ts` bottomTabs)", "");
+const tabs = bottomTabRow(source.get(path.join(SRC, "components", "AppHome.tsx")) || "");
+const fmtTabs = (list) => list.map((t) => `${t.label}\`${t.id}\``).join(" · ");
+const social = new Set(["people", "rooms"]);
+lines.push(`- 지금(커뮤니티 숨김 \`lib/community.ts\`): 시험이 없는 언어 ${fmtTabs(tabs.filter((t) => !social.has(t.id) && t.id !== "exam"))} — 영어(\`lib/exams.ts\` hasExams) ${fmtTabs([{ id: "exam" }, { id: "talk" }, { id: "video" }].map((t) => tabs.find((x) => x.id === t.id) ?? t))}`);
+lines.push(`- 커뮤니티를 열면 더해짐: ${fmtTabs(tabs.filter((t) => social.has(t.id)))}`);
 lines.push("");
 
 lines.push("## 자동: 영역별 코드", "");

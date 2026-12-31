@@ -1,6 +1,9 @@
 "use client";
 
-import { PRIVACY_POLICY_URL, subscriptionStoreName, subscriptionTermsUrl, turnDiagnosticsEnabled } from "@/lib/platform";
+import { useAiChatOpen } from "@/lib/useAiChatOpen";
+import { sentenceFixOpen } from "@/lib/sentenceFixOpen";
+import { useVideoOpen } from "@/lib/videoOpen";
+import { noAdsIsPerk, PRIVACY_POLICY_URL, subscriptionStoreName, subscriptionTermsUrl, turnDiagnosticsEnabled } from "@/lib/platform";
 import {
   createContext,
   useCallback,
@@ -26,7 +29,7 @@ import {
 } from "@/lib/billing/billingService";
 import { formatPoints } from "@/lib/billing/points";
 import { FREE_CATALOG_TRIAL_COUNT, FREE_DAILY_CHAT_LIMIT } from "@/lib/billing/config";
-import { PAID_TIERS, termsFor, type PlanTier } from "@/lib/billing/plans";
+import { OPIC_MOCK_ANSWERS, PAID_TIERS, termsFor, type PlanTier } from "@/lib/billing/plans";
 import { monthlyImportPoints } from "@/lib/billing/videoPrep";
 import { PointsIcon } from "@/components/PointsIcon";
 import { PointStore } from "@/components/PointStore";
@@ -61,10 +64,12 @@ type PlanSummary = {
   libraryOpen: boolean;
   extraPacks: number;
   monthlyGrantPoints: number;
+  /** 오픽 답 분석 한 달 몫. 옛 서버는 안 보냄. */
+  monthlyOpicAnswers?: number;
 };
 
 /** What a plan gives, one short line each, from the server's terms. */
-function planLines(terms: PlanSummary, ui: UICopy): string[] {
+function planLines(terms: PlanSummary, ui: UICopy, { chat, video }: { chat: boolean; video: boolean }): string[] {
   const lines: string[] = [];
   if (terms.dailyCallMinutes !== null) {
     const days = terms.callWindowDays ?? 1;
@@ -74,17 +79,24 @@ function planLines(terms: PlanSummary, ui: UICopy): string[] {
         : ui.planLineCall.replace("{minutes}", String(terms.dailyCallMinutes)),
     );
   }
+  if (terms.monthlyOpicAnswers) {
+    lines.push(ui.planLineOpic.replace("{n}", String(Math.floor(terms.monthlyOpicAnswers / OPIC_MOCK_ANSWERS))).replace("{m}", String(terms.monthlyOpicAnswers)));
+  }
   if (terms.monthlyGrantPoints > 0) {
     lines.push(ui.planLinePoints.replace("{points}", String(terms.monthlyGrantPoints)));
   }
-  lines.push(
-    terms.dailyChat === null ? ui.planLineChatUnlimited : ui.planLineChat.replace("{n}", String(terms.dailyChat)),
-  );
-  lines.push(
-    terms.libraryOpen
-      ? ui.planLineLibrary
-      : ui.planLineLibraryTrial.replace("{n}", String(FREE_CATALOG_TRIAL_COUNT)),
-  );
+  // 하루 횟수는 쓸 곳이 보일 때만: 채팅(lib/aiChat.ts) 아니면 문장 고치기(lib/sentenceFixOpen.ts), 둘 다 숨김이면 줄 없음.
+  if (chat) {
+    lines.push(terms.dailyChat === null ? ui.planLineChatUnlimited : ui.planLineChat.replace("{n}", String(terms.dailyChat)));
+  } else if (sentenceFixOpen()) {
+    lines.push(terms.dailyChat === null ? ui.planLineFixUnlimited : ui.planLineFix.replace("{n}", String(terms.dailyChat)));
+  }
+  // 영상 줄도 영상 학습 탭이 남은 사람에게만(lib/videoOpen.ts).
+  if (video) {
+    lines.push(terms.libraryOpen ? ui.planLineLibrary : ui.planLineLibraryTrial.replace("{n}", String(FREE_CATALOG_TRIAL_COUNT)));
+  }
+  // 유료 플랜은 모두 광고가 없다(사용자 2026-12-31 — 숨긴 문장 고치기 횟수 자리).
+  if (noAdsIsPerk()) lines.push(ui.planLineNoAds);
   return lines;
 }
 
@@ -105,7 +117,7 @@ export function BillingOpenButton({ ui }: { ui: UICopy }) {
   const { openBilling } = useBillingUi();
   const { isPremium, tier } = usePremium();
   return (
-    <div className="ml-auto flex items-center gap-2">
+    <div className="flex items-center gap-2">
       <HeaderImportPoints ui={ui} onOpen={openBilling} />
       <button
         type="button"
@@ -147,7 +159,10 @@ function HeaderImportPoints({
 
   // Only premium's old terms grant points each month (billing/plans.ts).
   const grant = tier === "premium" ? termsFor("premium").monthlyGrantPoints : monthlyImportPoints(false);
-  const remaining = formatPoints(isPremium && server !== null ? server : Math.max(0, (isPremium ? grant : 0) - used));
+  const left = isPremium ? (server ?? Math.max(0, grant - used)) : 0;
+  // 쓸 포인트가 없으면 자리를 차지하지 않는다 — 사는 곳은 옆의 플랜 버튼 안.
+  if (left <= 0) return null;
+  const remaining = formatPoints(left);
   return (
     <button
       type="button"
@@ -212,6 +227,8 @@ export function BillingScreen({
     refreshPremium,
     setPremiumForUi,
   } = usePremium();
+  const chatOpen = useAiChatOpen();
+  const videoTab = useVideoOpen();
   const [isPurchasing, setIsPurchasing] = useState(false);
   const [isRestoring, setIsRestoring] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -289,12 +306,13 @@ export function BillingScreen({
   const busy = isPurchasing || isRestoring;
   const termsOf = (one: PlanTier): PlanSummary => plans[one] ?? termsFor(one);
   const current = termsOf(tier);
+  const countShown = chatOpen || sentenceFixOpen();
   const statusText = !isPremium
-    ? dailyLimit === 0
-      ? ui.billingFreeLabel
+    ? dailyLimit === 0 || !countShown
+      ? null
       : ui.planFree.replace("{used}", String(dailyUsed)).replace("{limit}", String(dailyLimit))
     : todayLeftSeconds !== null && current.dailyChat !== null
-      ? ui.planStatusDaily
+      ? (chatOpen ? ui.planStatusDaily : countShown ? ui.planStatusFix : ui.planStatusCall)
           .replace("{plan}", planName(tier, ui))
           .replace("{left}", String(Math.ceil(todayLeftSeconds / 60)))
           .replace("{used}", String(dailyUsed))
@@ -411,9 +429,7 @@ export function BillingScreen({
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
               {planName(tier, ui)}
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-slate-200">
-              {statusText}
-            </p>
+            {statusText ? <p className="mt-1 text-sm leading-relaxed text-slate-200">{statusText}</p> : null}
           </div>
 
           <h2 className="mt-6 text-lg font-semibold text-white">
@@ -436,7 +452,7 @@ export function BillingScreen({
                 >
                   <p className="text-sm font-semibold text-white">{name}</p>
                   <ul className="mt-1.5 space-y-1 text-[13px] text-slate-300">
-                    {planLines(termsOf(offer.tier), ui).map((line) => (
+                    {planLines(termsOf(offer.tier), ui, { chat: chatOpen, video: videoTab }).map((line) => (
                       <li key={line} className="flex gap-2">
                         <span className="text-slate-500" aria-hidden>
                           ·

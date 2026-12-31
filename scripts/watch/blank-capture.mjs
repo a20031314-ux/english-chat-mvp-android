@@ -3,7 +3,7 @@
  * 사용자 2026-11-01 "앱 내 UI에서 빈 공간 더 있는지 점검해줘"(퀴즈 아래 큰 빈 공간처럼).
  *
  *   npm run build:capacitor                     (www가 없거나 오래됐으면 먼저 — 도는 동안 git 명령 금지)
- *   NODE_USE_ENV_PROXY=1 node scripts/watch/blank-capture.mjs [--combos en:ko,ja:ko] [--scenes my-home,quiz-vocab] [--chat 1]
+ *   NODE_USE_ENV_PROXY=1 node scripts/watch/blank-capture.mjs [--combos en:ko,ja:ko] [--scenes home,quiz] [--chat 1]
  *   python3 scripts/watch/blank.py tmp/ads-blank --min 0.12 --out tmp/ads-blank/blank.json
  *
  * 방식은 scripts/sim-users/screens.mjs와 같다: www를 띄우고 /api는 운영으로 프록시, 점검 사용자
@@ -114,7 +114,7 @@ async function openMy(page, wait, ui) {
   const begin = ui ? page.getByRole("button", { name: exactly(ui.stageBegin) }) : null;
   if (begin && (await begin.count())) {
     await begin.first().click();
-    for (let i = 0; i < 30 && !(await page.locator("[data-my-jump]").count()); i++) await wait(1000);
+    for (let i = 0; i < 30 && !(await page.locator("[data-home-quiz]").count()); i++) await wait(1000);
     await wait(2000);
   }
 }
@@ -123,164 +123,35 @@ async function scrollBy(page, dy) {
   await page.mouse.move(195, 560);
   await page.mouse.wheel(0, dy);
 }
-async function openBank(page, wait, title, ui) {
+/** 홈의 퀴즈 전체 화면. */
+async function openQuiz(page, wait, ui) {
   await openMy(page, wait, ui);
-  const jump = page.locator("[data-my-jump] button", { hasText: title }).first();
-  await jump.waitFor({ state: "visible", timeout: 8000 });
-  await jump.click();
-  await wait(1000);
-  // 탭은 제자리 작은 칸, 칸 머리를 누르면 전체 화면(2026-11-02) — 빈 공간 광고는 전체 화면에만.
-  await page.locator("[data-my-enlarge]").first().click().catch(() => undefined);
+  await page.locator("[data-home-quiz]").first().click({ timeout: 8000 });
   await wait(2500);
 }
-/** 칸 안 문제 하나에 답한다: 쓰는 칸이면 틀린 낱말을 쓰고 Enter, 고르기면 첫 보기. */
-async function answerOne(page, wait, ui, scope = "[data-inline-quiz]") {
-  const box = page.locator(scope).last();
-  await box.waitFor({ state: "visible", timeout: 8000 });
-  const input = box.locator("input:visible, textarea:visible").first();
-  if (await input.count()) {
-    await input.fill("xyz");
-    await input.press("Enter");
-    await wait(1500);
-    // 키보드는 없지만 쓰는 칸에서 손을 뗀 상태로 찍는다.
-    await page.locator("body").click({ position: { x: 5, y: 5 } }).catch(() => undefined);
-    const dunno = box.getByRole("button", { name: new RegExp(escape(ui.quizDontKnow ?? "@@none")) });
-    if (await dunno.count()) await dunno.first().click().catch(() => undefined);
-  } else {
-    const choices = box.locator("button:visible:not([disabled])");
-    if (!(await choices.count())) throw new Error("답할 보기·입력칸이 없음");
-    await choices.nth(Math.min(1, (await choices.count()) - 1)).click();
-    // 순서 맞추기(조각을 차례로 누르고 "확인")면 남은 조각을 다 눌러 넣고 확인한다.
-    const confirm = box.getByRole("button", { name: /^\s*(확인|Check|Confirmar|確認)\s*$/ });
-    if (await confirm.count()) {
-      for (let i = 0; i < 14; i++) {
-        const clicked = await box.evaluate((root) => {
-          const pool = [...root.querySelectorAll("button:not([disabled])")].filter((b) => b.offsetParent && !b.closest(".border-dashed") && !/^(확인|Check|Confirmar|確認)$/.test(b.textContent.trim()) && b.textContent.trim().length && !b.getAttribute("aria-label"));
-          if (!pool.length) return false;
-          pool[0].click();
-          return true;
-        });
-        if (!clicked) break;
-        await wait(200);
-      }
-    }
-    if (await confirm.count()) await confirm.first().click().catch(() => undefined);
-  }
-  await wait(1800);
-}
-/** Stagebank 전체 화면 → 단계 화면(오늘 할 것 아래 "n단계 ›", 오늘 끝났으면 이미 단계 화면). */
-async function openStage(page, wait, ui) {
-  await openBank(page, wait, ui.stagebankTitle, ui);
-  const peek = page.locator("[data-peek-stage]");
-  if (await peek.count()) {
-    await peek.first().click();
-    await wait(2500);
-  }
-}
-async function quizTab(page, wait, ui, tab) {
-  await openBank(page, wait, ui.keepTitle, ui);
-  const button = page.locator(`[data-focus="${tab}"]`).first();
-  await button.waitFor({ state: "visible", timeout: 8000 });
-  await button.click();
+/** 기록 탭의 칸(log = 배운 것, lang = 단어 사전). */
+async function openLog(page, wait, view) {
+  await page.goto(`${BASE}/?screen=log`, { waitUntil: "domcontentloaded" });
+  const tab = page.locator(`[data-log-view="${view}"]`).first();
+  await tab.waitFor({ state: "visible", timeout: 20_000 });
+  await tab.click();
   await wait(2500);
 }
 
 // ── 장면 ── run이 끝난 화면을 찍는다. ctx.shot(name)으로 중간 그림도.
 const SCENES = [
-  { id: "my-home", label: "My 첫 화면(세 칸 펼친 채)", run: async ({ page, wait, ui, shot }) => {
+  { id: "home", label: "홈", run: async ({ page, wait, ui, shot }) => {
     await openMy(page, wait, ui);
     await shot("top");
-    await scrollBy(page, 650);
-    await wait(900);
-    await shot("scroll1");
-    await scrollBy(page, 650);
-    await wait(900);
-    await shot("scroll2");
-    // Logbank 탭(2026-11-02 칸 이름 줄이 탭).
-    await page.locator('[data-my-jump-to="log"]').first().click().catch(() => undefined);
-    await wait(1500);
-    await page.locator('[data-my-layer]').last().evaluate((el) => el.scrollIntoView({ block: "start" })).catch(() => undefined);
+    await scrollBy(page, 900);
     await wait(900);
   } },
-  { id: "stagebank-full", label: "Stagebank 탭(오늘 할 것 카드)", run: async ({ page, wait, ui }) => openBank(page, wait, ui.stagebankTitle, ui) },
-  { id: "stage-screen", label: "Stagebank — n단계 화면(오늘 할 것 아래 n단계 ›)", run: async ({ page, wait, ui }) => {
-    await openBank(page, wait, ui.stagebankTitle, ui);
-    const more = page.getByRole("button", { name: /\d+\s*(단계|stage)|›/i }).last();
-    if (!(await more.count())) throw new Error("n단계 버튼 없음");
-    await more.click();
-    await wait(2500);
-  } },
-  { id: "quizbank-full", label: "Quizbank 전체 화면", run: async ({ page, wait, ui }) => openBank(page, wait, ui.keepTitle, ui) },
-  { id: "logbank-full", label: "Logbank 전체 화면", run: async ({ page, wait, ui }) => openBank(page, wait, ui.logbankTitle, ui) },
-  { id: "quiz-vocab", label: "Quizbank 어휘 — 풀기 전", run: async ({ page, wait, ui }) => quizTab(page, wait, ui, "vocab") },
-  { id: "quiz-vocab-answered", label: "Quizbank 어휘 — 답한 뒤", run: async ({ page, wait, ui }) => {
-    await quizTab(page, wait, ui, "vocab");
-    await answerOne(page, wait, ui);
-  } },
-  { id: "quiz-exam", label: "Quizbank 시험 탭", run: async ({ page, wait, ui }) => quizTab(page, wait, ui, "exam") },
-  { id: "quiz-review", label: "Quizbank 다시 보기 탭", run: async ({ page, wait, ui }) => quizTab(page, wait, ui, "review") },
-  { id: "quiz-review-answered", label: "Quizbank 다시 보기 — 답한 뒤", run: async ({ page, wait, ui }) => {
-    await quizTab(page, wait, ui, "review");
-    await answerOne(page, wait, ui);
-  } },
-  { id: "wordbook", label: "단어장 시트", run: async ({ page, wait, ui }) => {
-    await quizTab(page, wait, ui, "vocab");
-    await page.getByRole("button", { name: new RegExp(`^${escape(ui.vocabTitle)} \\d+`) }).first().click();
-    await wait(2500);
-  } },
-  { id: "today-card", label: "오늘 할 것 카드(My 첫 화면 Stagebank 안)", run: async ({ page, wait, ui }) => {
-    await openMy(page, wait, ui);
-    const card = page.locator("[data-today-plan]").first();
-    await card.waitFor({ state: "visible", timeout: 8000 });
-    await card.evaluate((el) => el.scrollIntoView({ block: "start" }));
-    await page.mouse.wheel(0, -60);
-    await wait(900);
-  } },
-  { id: "lesson", label: "오늘 할 것 ▶ — 수업(설명 → 퀴즈 → 대화)", run: async ({ page, wait, ui, shot, state }) => {
-    await openMy(page, wait, ui);
-    // 오늘 할 것의 지금 항목이 퀴즈면(칸 안 문제) 하나 풀어 다음 항목으로 넘긴다(최대 6번).
-    for (let i = 0; i < 6; i++) {
-      if (await page.locator("[data-today-current]").count()) break;
-      const inline = page.locator("[data-today-plan] [data-inline-quiz]");
-      if (!(await inline.count())) break;
-      await answerOne(page, wait, ui, "[data-today-plan] [data-inline-quiz]");
-      const next = page.locator("[data-today-plan]").getByRole("button", { name: new RegExp(escape(ui.quizNext ?? "Next")) });
-      if (await next.count()) await next.first().click().catch(() => undefined);
-      await wait(1500);
-    }
-    const current = page.locator("[data-today-current]").first();
-    await current.waitFor({ state: "visible", timeout: 8000 });
-    state.lessonKind = await current.getAttribute("data-today-current");
-    await current.click();
-    await wait(5000);
-    if (!(await page.locator("[data-lesson-steps]").count())) {
-      await shot("opened");
-      throw new Error(`지금 항목이 수업이 아님(${state.lessonKind}) — 연 화면만 -opened로 찍음`);
-    }
-    for (let i = 0; i < 20 && !(await page.locator("[data-lesson-explain]").count()); i++) await wait(1000);
-    await shot("explain");
-    await page.locator("[data-lesson-explain]").evaluate((el) => el.closest(".overflow-y-auto")?.scrollTo(0, 99999)).catch(() => undefined);
-    await wait(600);
-    await shot("explain-bottom");
-    await page.locator("[data-lesson-next]").first().click();
-    await wait(2000);
-    await shot("quiz");
-    await answerOne(page, wait, ui, "[data-lesson-quiz]").catch(() => undefined);
-    await shot("quiz-answered");
-    // 대화 단계는 지나간 단계만 누를 수 있다 — 퀴즈 세 문제를 넘겨 본다.
-    for (let i = 0; i < 6 && !(await page.locator("[data-lesson-talk]").count()); i++) {
-      const go = page.locator("[data-lesson-quiz]").getByRole("button", { name: new RegExp(`${escape(ui.quizNext ?? "Next")}|${escape(ui.scriptNext ?? "Next")}`) });
-      if (await go.count()) await go.first().click().catch(() => undefined);
-      await wait(1200);
-      if (await page.locator("[data-lesson-talk]").count()) break;
-      await answerOne(page, wait, ui, "[data-lesson-quiz]").catch(() => undefined);
-    }
-    if (!(await page.locator("[data-lesson-talk]").count())) {
-      await shot("stuck");
-      throw new Error("대화 단계로 못 감 — -stuck 그림");
-    }
-    await wait(1200);
-    // 끝 화면(data-lesson-done)은 대화 세 줄을 말해야(마이크) 열려 여기서는 찍지 않는다 — 이 장면은 대화 단계 그림.
+  { id: "quiz", label: "퀴즈 전체 화면", run: async ({ page, wait, ui }) => openQuiz(page, wait, ui) },
+  { id: "learned", label: "기록 — 배운 것", run: async ({ page, wait }) => openLog(page, wait, "log") },
+  { id: "dictionary", label: "기록 — 단어 사전", run: async ({ page, wait }) => openLog(page, wait, "lang") },
+  { id: "exam", label: "시험 탭", run: async ({ page, wait }) => {
+    await page.goto(`${BASE}/?screen=exam`, { waitUntil: "domcontentloaded" });
+    await wait(3000);
   } },
   { id: "talk-list", label: "대화 탭 목록", run: async ({ page, wait }) => {
     await page.goto(`${BASE}/?screen=talk`, { waitUntil: "domcontentloaded" });
@@ -307,7 +178,7 @@ const SCENES = [
       await wait(2500);
     }
   } },
-  { id: "video", label: "영상 학습 탭", run: async ({ page, wait, shot }) => {
+  { id: "video", label: "영상 학습 탭 — NEXT_PUBLIC_VIDEO=1 빌드에서만", run: async ({ page, wait, shot }) => {
     await page.goto(`${BASE}/?screen=video`, { waitUntil: "domcontentloaded" });
     await wait(5000);
     await shot("top");
@@ -322,67 +193,31 @@ const SCENES = [
     await page.goto(`${BASE}/?screen=rooms`, { waitUntil: "domcontentloaded" });
     await wait(5000);
   } },
-  { id: "guide", label: "사용법(?)", run: async ({ page, wait, ui }) => {
+  { id: "guide", label: "사용법(?) — NEXT_PUBLIC_GUIDE=1 빌드에서만", run: async ({ page, wait, ui }) => {
     await openMy(page, wait, ui);
     await page.getByRole("button", { name: exactly(ui.guideOpen) }).first().click();
     await wait(3000);
   } },
   // ── 학습과 떨어진 자리(사용자 2026-11-01 23시 "학습에 영향을 주지 않는 자리 더") — 둘러보기·설정·안내 시트·고르기 화면 ──
-  { id: "stage-bottom", label: "Stagebank 단계 화면 — 문장구조 목록 맨 아래", run: async ({ page, wait, ui, shot }) => {
-    await openStage(page, wait, ui);
-    await scrollBy(page, 900);
-    await wait(900);
-    await shot("mid");
-    await page.locator("[data-my-layer]").last().evaluate((el) => {
-      const box = el.closest(".overflow-y-auto") ?? el;
-      box.scrollTo(0, 99999);
-    }).catch(() => undefined);
-    await scrollBy(page, 6000);
-    await wait(1200);
-  } },
-  { id: "scope-sheet", label: "📖 배울 수 있는 것 시트", run: async ({ page, wait, ui, shot }) => {
-    await openStage(page, wait, ui);
-    await page.locator("[data-scope-open]").first().click();
-    await wait(2500);
-    await shot("top");
-    await page.locator("[data-scope-sheet]").evaluate((el) => el.scrollTo(0, 99999));
-    await wait(800);
-  } },
-  { id: "progress-sheet", label: "📈 내 진척 시트", run: async ({ page, wait, ui }) => {
-    await openStage(page, wait, ui);
-    await page.locator("[data-my-progress-open]").first().click();
-    await wait(2500);
-  } },
-  { id: "way-sheet", label: "연습 방식 고르기 시트", run: async ({ page, wait, ui }) => {
-    await openStage(page, wait, ui);
-    await page.locator('[data-my-layer] button[aria-haspopup="dialog"]').first().click();
-    await wait(2500);
-  } },
-  { id: "bank-help", label: "칸 ? 설명 시트(Stagebank)", run: async ({ page, wait, ui, shot }) => {
-    await openBank(page, wait, ui.stagebankTitle, ui);
-    await page.locator("[data-bank-help]").last().click();
-    await wait(3000);
-    await shot("top");
-    await page.locator("[data-bank-help-sheet]").evaluate((el) => el.scrollTo(0, 99999));
-    await wait(1000);
-  } },
   { id: "tutor-sheet", label: "사람 탭 — AI 튜터 프로필 시트", run: async ({ page, wait, ui }) => {
     await page.goto(`${BASE}/?screen=people`, { waitUntil: "domcontentloaded" });
     await wait(5000);
     await page.getByRole("button", { name: exactly(ui.talkAiTutor) }).first().click();
     await wait(2000);
   } },
-  { id: "lang-sheet", label: "언어 설정 시트(상단 국기)", run: async ({ page, wait, ui }) => {
+  { id: "lang-sheet", label: "앱 언어 고르기(계정 창)", run: async ({ page, wait, ui }) => {
     await openMy(page, wait, ui);
-    await page.locator("[data-language-settings]").first().click();
+    await page.locator("[data-app-chrome] button").last().click();
+    await page.locator("[data-app-language]").first().click();
     await wait(2000);
   } },
-  { id: "feedback-sheet", label: "의견 보내기 시트", run: async ({ page, wait, ui }) => {
+  { id: "feedback-sheet", label: "공지·제보 게시판 → 제보하기", run: async ({ page, wait, ui }) => {
     await openMy(page, wait, ui);
+    await page.getByRole("button", { name: exactly(ui.noticeBoardTitle) }).first().click();
     await page.getByRole("button", { name: exactly(ui.feedbackOpen) }).first().click();
     await wait(2000);
   } },
-  { id: "guide-bottom", label: "사용법(?) — 맨 아래", run: async ({ page, wait, ui }) => {
+  { id: "guide-bottom", label: "사용법(?) — 맨 아래, NEXT_PUBLIC_GUIDE=1 빌드에서만", run: async ({ page, wait, ui }) => {
     await openMy(page, wait, ui);
     await page.getByRole("button", { name: exactly(ui.guideOpen) }).first().click();
     await wait(3000);

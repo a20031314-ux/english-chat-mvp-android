@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { TutorSettings } from "@/components/TutorSettings";
 import { ProfileFrame } from "@/components/ProfileFrame";
+import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
-import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
 import { useTutorGender, writeTutorGender } from "@/lib/tutorGender";
 import { APP_LOCALE_STORAGE_KEY } from "@/lib/copy";
 import { tutorAbout } from "@/lib/tutorAbout";
 import { setTutorFollow, useFollowedTutors } from "@/lib/tutorFollows";
 import { roomCopy } from "@/lib/rooms/copy";
+import { socialFeaturesEnabled } from "@/lib/platform";
 import { CALL_NOTES_EVENT, readCallNotes, type CallNote } from "@/lib/roleplay/callNotes";
 import { readCalls } from "@/lib/roleplay/callStore";
 import { readHomework, type Homework } from "@/lib/roleplay/replay";
@@ -39,48 +41,6 @@ function useTutorAbout(targetLanguage: string, fallback: string, pick?: TutorGen
  * 이름·국기는 학습 언어별 튜터(lib/chatPartner.ts — AI 대화 머리와 같은 사람). 로그인 없이도 보인다(AI 기능은 로그인 없이).
  * 소개 글은 튜터 자기소개만(lib/tutorAbout.ts) — 실제 사람 프로필처럼, AI라는 표시는 이름 아래 "AI 튜터" 칩 하나(사용자 2026-11-02 "그냥 실제 캐릭터처럼 쓰고 AI 표시만"). 예전 설명 글 `aiTutorBio`는 소개가 없을 때만.
  */
-/**
- * AI 튜터 그림(2026-10-27 사용자 "AI 아이콘으로 이미지와 프로필을 만들어 넣어줘. 사람처럼 만들 필요는 없고"):
- * 사람 얼굴 대신 말풍선 + 반짝임. 색은 토큰(info)에서 — currentColor.
- * 2026-11-01 사용자 "이걸로 국가별로 튜터 프로필에 넣어줘"·"성별별로 만들었어": 그 언어·성의 튜터 그림(public/tutors, chatPartner.ts `photo`).
- * 언어를 모를 때만 이 아이콘. 언어를 안 주면 지금 학습 언어, 성을 안 주면 고른 튜터.
- */
-export function AiAvatar({ size = 60, language, gender }: { size?: number; language?: string; gender?: TutorGender }) {
-  const learning = useLearningLanguageOptional();
-  const lang = language ?? learning?.targetLanguage ?? null;
-  const chosen = useTutorGender(lang);
-  const photo = lang ? chatPartnerForLanguage(lang, gender ?? chosen).photo : undefined;
-  if (photo) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={photo}
-        alt=""
-        aria-hidden
-        width={size}
-        height={size}
-        style={{ width: size, height: size }}
-        className="shrink-0 rounded-full border border-info/40 object-cover"
-      />
-    );
-  }
-  return (
-    <span
-      aria-hidden
-      style={{ width: size, height: size }}
-      className="flex shrink-0 items-center justify-center rounded-full border border-info/40 bg-info/15 text-info"
-    >
-      <svg viewBox="0 0 48 48" width={Math.round(size * 0.6)} height={Math.round(size * 0.6)} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
-        {/* 말풍선 */}
-        <path d="M9 12.5A5.5 5.5 0 0 1 14.5 7h19A5.5 5.5 0 0 1 39 12.5v13A5.5 5.5 0 0 1 33.5 31H22l-8 7v-7h0.5A5.5 5.5 0 0 1 9 25.5z" />
-        {/* 반짝임(큰 별 + 작은 별) */}
-        <path d="M23 12.5l1.6 4.2 4.2 1.6-4.2 1.6L23 24.1l-1.6-4.2-4.2-1.6 4.2-1.6z" fill="currentColor" stroke="none" />
-        <path d="M31.5 21.5l0.8 2 2 0.8-2 0.8-0.8 2-0.8-2-2-0.8 2-0.8z" fill="currentColor" stroke="none" />
-      </svg>
-    </span>
-  );
-}
-
 function TutorName({ targetLanguage, gender, className = "" }: { targetLanguage: string; gender?: TutorGender; className?: string }) {
   const chosen = useTutorGender(targetLanguage);
   const partner = chatPartnerForLanguage(targetLanguage, gender ?? chosen);
@@ -128,13 +88,11 @@ export function AiTutorPeople({ ui, targetLanguage, canCall }: { ui: UICopy; tar
 /** 사람 탭 목록의 AI 튜터 한 줄(사람 카드와 같은 모양). */
 export function AiTutorPerson({ ui, targetLanguage, canCall, gender }: { ui: UICopy; targetLanguage: string; canCall: boolean; gender?: TutorGender }) {
   const [open, setOpen] = useState(false);
+  const chatOpen = useAiChatOpen();
   const about = useTutorAbout(targetLanguage, ui.aiTutorBio, gender);
   return (
     <>
       <div className="flex gap-3 border-b border-white/[0.07] pb-3">
-        <button type="button" onClick={() => setOpen(true)} className="shrink-0 self-start" aria-label={ui.talkAiTutor}>
-          <AiAvatar language={targetLanguage} gender={gender} />
-        </button>
         <div className="min-w-0 flex-1">
           <button type="button" onClick={() => setOpen(true)} className="block w-full text-start">
             <TutorName targetLanguage={targetLanguage} gender={gender} className="text-body font-semibold text-white" />
@@ -142,15 +100,15 @@ export function AiTutorPerson({ ui, targetLanguage, canCall, gender }: { ui: UIC
             <p className="mt-1.5 line-clamp-2 text-note leading-relaxed text-slate-300">{about}</p>
           </button>
           <div className="mt-1.5 flex flex-wrap items-center justify-end gap-2">
-            <button
+            {chatOpen ? <button
               type="button"
               onClick={() => chatWithTutor(targetLanguage, gender)}
-              aria-label={roomCopy(appLocale()).message}
+              aria-label={ui.homeTabChat}
               title={roomCopy(appLocale()).message}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-title hover:bg-white/10"
             >
               <span aria-hidden>💬</span>
-            </button>
+            </button> : null}
             {canCall ? <CallDoor ui={ui} look="icons" onPick={() => callTutor(targetLanguage, gender)} /> : null}
           </div>
         </div>
@@ -215,9 +173,9 @@ export function TutorHomework({ ui, homework, className = "" }: { ui: UICopy; ho
   );
 }
 
-/** 숙제가 남은 튜터 얼굴 모서리 점. */
-export function HomeworkDot({ size = 12 }: { size?: number }) {
-  return <span aria-hidden style={{ width: size, height: size }} className="absolute -end-0.5 -top-0.5 rounded-full border-2 border-surface bg-warn" />;
+/** 숙제가 남은 튜터 이름 옆 점. */
+export function HomeworkDot() {
+  return <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-warn" />;
 }
 
 function shortDay(at: number, locale: string): string {
@@ -284,19 +242,21 @@ export function AiTutorSheet({
   const locale = appLocale();
   // 사람 프로필과 같은 버튼 이름(rooms/copy — 14개 언어 이미 있음).
   const t = roomCopy(locale);
+  // 팔로우는 대화 탭 목록에 그 튜터 줄을 두는 것 — 목록이 없는 앱(사람 기능 숨김)에는 두지 않는다.
+  const canFollow = socialFeaturesEnabled();
   const following = useFollowedTutors(targetLanguage).includes(who);
   const desk = useTutorDesk(targetLanguage, who);
   const go = (action: () => void) => () => {
     onClose();
     action();
   };
+  const chatOpen = useAiChatOpen();
   const small = "min-h-11 rounded-xl border border-white/20 px-2 text-note text-slate-100 hover:bg-white/5";
   return (
     <ProfileFrame
       label={name}
       closeLabel={ui.billingClose}
       onClose={onClose}
-      face={<AiAvatar size={64} language={targetLanguage} gender={gender} />}
       name={<TutorName targetLanguage={targetLanguage} gender={gender} />}
       sub={<span className="inline-block rounded-full bg-info/15 px-2 py-0.5 text-meta text-info">{ui.talkAiTutor}</span>}
       bio={
@@ -314,8 +274,10 @@ export function AiTutorSheet({
       {desk.memo?.summary ? (
         <MemoCard memo={desk.memo} locale={locale} label={ui.packSeeRetro} onLeave={onClose} />
       ) : null}
-      {/* 사람 프로필처럼: 팔로우(대화 탭에 그 튜터 줄) · 메시지(그 튜터와의 AI 대화) · 통화 기록 — 차단·신고는 기본 튜터라 없음. */}
-      <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
+      {/* 사람 프로필처럼: 팔로우(대화 탭에 그 튜터 줄) · 메시지(그 튜터와의 AI 대화). 통화 기록은 회화 탭 — 차단·신고는 기본 튜터라 없음. */}
+      {canFollow || chatOpen ? (
+      <div className={`mt-4 grid gap-2 border-t border-white/10 pt-3 ${canFollow && chatOpen ? "grid-cols-2" : "grid-cols-1"}`}>
+        {canFollow ? (
         <button
           type="button"
           aria-pressed={following}
@@ -324,15 +286,16 @@ export function AiTutorSheet({
         >
           {following ? `✓ ${t.following}` : `+ ${t.follow}`}
         </button>
-        <button type="button" onClick={go(() => chatWithTutor(targetLanguage, who))} className={small}>
-          💬 {t.message}
-        </button>
-        {canCall ? (
-          <button type="button" onClick={go(() => sendAppIntent("openCall", {}))} className={small}>
-            {ui.callRecordsTitle}
+        ) : null}
+        {chatOpen ? (
+          <button type="button" onClick={go(() => chatWithTutor(targetLanguage, who))} className={small}>
+            💬 {ui.homeTabChat}
           </button>
         ) : null}
       </div>
+      ) : null}
+      {/* 채팅 ⋮에 있는 것과 같은 튜터 설정 — 채팅을 숨긴 동안은 여기서만. */}
+      <TutorSettings ui={ui} locale={locale} targetLanguage={targetLanguage} className="mt-3 border-b border-line" />
     </ProfileFrame>
   );
 }

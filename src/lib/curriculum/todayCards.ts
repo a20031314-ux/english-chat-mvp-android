@@ -26,10 +26,6 @@ export function todayLines(open: { homework?: boolean; letters?: boolean; call?:
   return lines;
 }
 
-export function nextTodayLine(open: { homework?: boolean; letters?: boolean; call?: boolean }): TodayLine | null {
-  return todayLines(open)[0] ?? null;
-}
-
 export function partOf(key: string): CardPart | null {
   if (key.startsWith("w|")) return "word";
   if (key.startsWith("e|")) return "expression";

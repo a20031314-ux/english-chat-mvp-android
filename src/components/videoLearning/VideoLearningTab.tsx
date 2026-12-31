@@ -3,7 +3,6 @@
 import { TabTitle } from "@/components/TabIcons";
 import { enterScene } from "@/lib/notes/sceneShots";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { maybeShowInterstitial } from "@/lib/ads";
 import { videoImportAvailable } from "@/lib/platform";
 
 const noSubscribe = () => () => {};
@@ -18,6 +17,7 @@ import {
   type VideoPlayerHandle,
 } from "@/components/videoLearning/VideoPlayer";
 import { CatalogLibrary } from "@/components/videoLearning/CatalogLibrary";
+import { onAppIntent } from "@/lib/appIntents";
 import { VideoUrlInput } from "@/components/videoLearning/VideoUrlInput";
 import { ContentDiscoveryPanel } from "@/components/contentDiscovery/ContentDiscoveryPanel";
 import { useBillingUi } from "@/components/BillingScreen";
@@ -227,19 +227,6 @@ export function VideoLearningTab({
     setWatchFullscreen(false);
     setToast(null);
   }, [replaceBaseline]);
-
-  // 영상을 몇 분 넘게 보고 나오면 전면 광고(자연스러운 끝, lib/ads.ts "videoLeave"). 보는 중에는 없음.
-  const watchStartedAt = useRef(0);
-  useEffect(() => {
-    if (phase === "watching") {
-      watchStartedAt.current = Date.now();
-      return;
-    }
-    if (!watchStartedAt.current) return;
-    const watchedSeconds = (Date.now() - watchStartedAt.current) / 1000;
-    watchStartedAt.current = 0;
-    void maybeShowInterstitial("videoLeave", watchedSeconds);
-  }, [phase]);
 
   const languageRef = useRef(targetLanguage);
   useEffect(() => {
@@ -747,6 +734,13 @@ export function VideoLearningTab({
   };
 
 
+  // 홈 "이어 보기"에서 고른 저장 영상.
+  const loadRef = useRef(loadVideo);
+  useEffect(() => {
+    loadRef.current = loadVideo;
+  });
+  useEffect(() => onAppIntent("openVideo", ({ url }) => loadRef.current(url)), []);
+
   const durationHint = Math.max(
     durationSeconds,
     preparedRef.current?.durationSeconds ?? 0,
@@ -788,21 +782,7 @@ export function VideoLearningTab({
             allowImport={importOn}
             value={draftUrl}
             error={urlError}
-            hint={
-              libraryOpen
-                ? ui.videoLearnQuotaHint
-                    .replace("{used}", String(getImportPointsUsed()))
-                    .replace(
-                      "{limit}",
-                      String(monthlyImportPoints(true)),
-                    )
-                : ui.videoLearnQuotaHint
-                    .replace(
-                      "{used}",
-                      String(getCatalogTrialVideoIds().length),
-                    )
-                    .replace("{limit}", String(FREE_CATALOG_TRIAL_COUNT))
-            }
+            left={libraryOpen ? ui.videoLearnQuotaHint.replace("{left}", String(Math.max(0, monthlyImportPoints(true) - getImportPointsUsed()))) : null}
             onChange={(value) => {
               setDraftUrl(value);
               setUrlError(null);
@@ -818,7 +798,6 @@ export function VideoLearningTab({
                 isPremium={libraryOpen}
                 preparingVideoId={phase === "extracting" ? videoId : null}
                 progressPercent={progressPercent}
-                adsActive={active}
                 onOpen={(url, durationSeconds) => loadVideo(url, durationSeconds)}
                 onLocked={() => {
                   setUrlError(ui.videoLearnCatalogLocked);

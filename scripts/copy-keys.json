@@ -6,6 +6,10 @@
   ],
   "same": [
     [
+      "accountBio",
+      "opicIntro"
+    ],
+    [
       "accountClose",
       "billingClose",
       "closeArchive",
@@ -60,10 +64,8 @@
     "unused": [],
     "duplicate": [
       "dictionaryStage+stageNumber",
-      "featurePickSkip+quizSkip",
       "myViewMap+vocabByStage",
       "partVocab+vocabFilterWords",
-      "homeTabVocab+vocabTitle",
       "homeTabTalk+homeworkTalk",
       "homeTabRandom+studyRandom",
       "accountCodeConfirm+accountLoginTitle+accountSignIn",
@@ -73,11 +75,9 @@
       "amountFrames+framesTitle",
       "chatReading+roleplayTranslations+translate+translation",
       "homeTabPeople+topicPeople",
-      "explanation+featureViewList",
       "replayType+tlWrite",
       "discoverTopicTravel+selfUseTravel",
       "dictionaryExample+example",
-      "feedbackOpen+feedbackTitle",
       "exploreMeaningHere+insightInSentence",
       "mapContinue+roleplayResume+scriptResume",
       "discoverOpenRead+discoverTypeReading",

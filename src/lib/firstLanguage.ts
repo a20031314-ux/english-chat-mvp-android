@@ -3,7 +3,7 @@
  * 앱 언어는 묻지 않고 기기 언어(14개 중, 없으면 영어)로 시작한다. 바꾸기는 상단 국기 → 언어 설정에서만.
  *
  * 처음 설치인지는 화면이 그려지기 전, 이 모듈을 처음 읽을 때 한 번 본다 — 학습 언어 맥락(LearningLanguageProvider)과
- * 새로워진 점 시트가 그 뒤에 저장소에 값을 적기 때문(features.ts looksLikeFreshInstall과 같은 이유).
+ * 새로워진 점 시트가 그 뒤에 저장소에 값을 적기 때문.
  */
 import { APP_TARGET_LANGUAGE_STORAGE_KEY } from "./learningLanguages.ts";
 import { USE_SIGNAL_KEYS, WHATS_NEW_SEEN_KEY } from "./whatsNew.ts";

@@ -22,8 +22,8 @@ export const metadata: Metadata = {
  * LEARNER_TEXT_STORE is on, and it is off.
  */
 
-const LAST_UPDATED_EN = "November 6, 2026";
-const LAST_UPDATED_KO = "2026년 11월 6일";
+const LAST_UPDATED_EN = "December 29, 2026";
+const LAST_UPDATED_KO = "2026년 12월 29일";
 
 type Section = { title: string; body: string[] };
 
@@ -32,29 +32,31 @@ const en: Section[] = [
     title: "Introduction",
     body: [
       "languagebank (“we,” “us,” or “our”) helps people learn languages through chat practice with corrections, spoken practice calls with an AI character, and learning from videos.",
-      "This Privacy Policy explains what information we process when you use languagebank on Google Play or the web, why, how long we keep it, and the choices you have.",
+      "This Privacy Policy explains what information we process when you use languagebank on Google Play, the App Store or the web, why, how long we keep it, and the choices you have.",
       "languagebank does not ask you to create an account, and does not ask for your name, email address or phone number to use its features.",
     ],
   },
   {
     title: "Information We Process",
     body: [
-      "• Chat messages and photos you send in the chat tab, so the app can reply, correct your sentences and explain them.",
+      "• Chat messages and photos you send in the chat tab, and sentences you write to have them fixed, so the app can reply, correct your sentences and explain them.",
       "• Practice calls. When you start a call and allow microphone access, the app records each of your turns as a short audio clip on your device and sends it to our server, which has it transcribed into text. The transcript, together with the recent conversation, is used to write the character's reply, which is then turned into speech. We do not store the audio clips: each one is discarded once it has been transcribed. The microphone is used only while a call is open.",
+      "• Speaking test practice (OPIc). When you start a test and allow microphone access, the app records each answer on your device and sends it to our server, which has it transcribed into text by an AI provider. The text of your answers and the questions are then sent to an AI provider to estimate a level range and write corrections. We do not store the recordings or the text of your answers on our servers. Your results and your most recent recordings are kept only on your device, and you can delete each result.",
       "• Video learning. Links or video IDs you open, and the video's captions or audio, so the app can prepare subtitles, translations and explanations. Video audio may be transcribed on your device or by our AI provider.",
       "• Searches you make when looking for videos or channels, which are sent to search providers to return results.",
       "• Sentences or words you ask to have analysed, translated or looked up, and questions you type about them.",
-      "• Your notebook: when the tutor corrects a line you wrote or said in chat or a practice call, that line, the corrected version, a one-line explanation, where and when it happened, and which notebook section it fits are kept on our servers for Review in My (lines where only a typo was fixed are deleted after 7 days). Kept lines follow you to other devices, along with sections you add, names you change and notes you write. The line is sent to our AI provider once to choose the section. When a correction appears, the app takes a small picture of that chat or call screen and keeps it only on your device for 7 days; it is uploaded only if you choose \"With screen\" when adding that line, and is deleted with the line. When you tap \"Find in My\" on part of a sentence, that part, the sentence (not for messages, group chats or rooms, where only the part is kept), a one-line explanation and the section it fits are sent to our AI provider once; if you then choose \"Add this moment\", they are kept in your notebook in the same way, with a small picture of the AI chat, call or video screen if you keep \"With screen\" on (never for messages, group chats or rooms). Only these lines are kept, per learning language; you can delete any of them, and all of it is deleted with your account or app identifier. It is never shown to other members.",
-      "• Quiz examples from conversations: your AI chat and practice-call history stays on your device, and quizzes in My may show a few of its lines again as questions (on your device only). Unless you turn it off, a few sentences a day written by the tutor (the AI) are sent to our servers: the app first checks that they use only common words, then our AI provider checks once more and drops anything that could identify a person, anything sensitive, and anything that only makes sense with the earlier conversation. Sentences that pass are kept as quiz examples for all learners. Sentences you wrote or said are never sent, and who a sentence came from is not kept. You can turn this off in the AI chat ⋮ menu.",
+      "• Your notebook: when the tutor corrects a line you wrote or said in chat, sentence fixing or a practice call, that line, the corrected version, a one-line explanation, where and when it happened, and which notebook section it fits are kept on our servers for Review in My (lines where only a typo was fixed are deleted after 7 days). Kept lines follow you to other devices, along with sections you add, names you change and notes you write. The line is sent to our AI provider once to choose the section. When a correction appears, the app takes a small picture of that chat or call screen and keeps it only on your device for 7 days; it is uploaded only if you choose \"With screen\" when adding that line, and is deleted with the line. When you tap \"Find in My\" on part of a sentence, that part, the sentence (not for messages, group chats or rooms, where only the part is kept), a one-line explanation and the section it fits are sent to our AI provider once; if you then choose \"Add this moment\", they are kept in your notebook in the same way, with a small picture of the AI chat, call or video screen if you keep \"With screen\" on (never for messages, group chats or rooms). Only these lines are kept, per learning language; you can delete any of them, and all of it is deleted with your account or app identifier. It is never shown to other members.",
+      "• Quiz examples from conversations: your AI chat and practice-call history stays on your device, and quizzes in My may show a few of its lines again as questions (on your device only). Unless you turn it off, a few sentences a day written by the tutor (the AI) are sent to our servers: the app first checks that they use only common words, then our AI provider checks once more and drops anything that could identify a person, anything sensitive, and anything that only makes sense with the earlier conversation. Sentences that pass are kept as quiz examples for all learners. Sentences you wrote or said are never sent, and who a sentence came from is not kept. You can turn this off in the AI chat ⋮ menu or the tutor profile.",
       "• Study maps. The goal you write and the level you choose are sent to our AI provider to draw a study map; the map, the goal and which topics you mark as started or done are kept on our server, linked to the anonymous app identifier, so the map is there when you come back.",
       "• Reports you send about AI-generated content, including any note you add.",
       "• An anonymous app identifier, created by our billing provider for your installation, and usage counts tied to it — for example how many chat messages you sent today, how many points or call minutes you have used, and which app version you are on. These are used for free limits, points and premium access.",
       "• An account, only if you choose to sign in (signing in is optional). With a username and password, we keep the username and a one-way hash of the password, never the password itself. With Google sign-in we receive your Google account ID, email address and name from Google; with email sign-in, your email address, to which we send a one-time code. You may add a nickname, a profile photo and a short self-introduction. Once you sign in, the records above that were linked to this installation's anonymous app identifier are linked to your account instead, so they follow you to another device.",
       "• Messages between members (test feature, signed-in users only): when you send a message to another member, its text, the time and who sent it are kept on our servers so the other person can read it, together with a short record of calls between you (the words each of you said, as captions). They are kept for 30 days after the last message in that conversation and then deleted. Deleting a conversation from your list hides it only for you (the other person keeps theirs); the server copy is deleted on the same schedule. Deleting a message you sent (including a photo or a call record) removes it for everyone and deletes it from the server at once. Group chats (up to 20 members who joined by invitation) work the same way: the members' messages, who is in the group and who was invited are kept for 30 days after the last message. If either of you blocks the other, no new messages can be sent and neither can invite the other to a group. A group can be made a team, and two members can become study mates (a team of two). For a team, its messages, members, the phrases members asked about in it, the captions of its calls and what members share in its workspace, together with the days the team was active, are kept while the team exists — up to one year after its last activity — instead of 30 days. When you leave a team, or are removed, what you added to its workspace (including your lines in its call records) is deleted. A signed-in member's nickname, photo, self-introduction, when they last used the app, and their app and learning languages are shown to other members in the “People” list (last 2 weeks) so they can find partners; you can hide yourself in the profile editor. The last-used time and languages are kept for 60 days. If you share an invite link, anyone who opens it sees your nickname, photo, self-introduction and languages; we keep your invite code and, when someone joins through it, a record that you invited them (until your account is deleted). When the app is installed from an invite link, it reads the invite code from Google Play’s install referrer once, on first launch. Invite rewards: if someone who joined through your link signs in within 48 hours of creating their account and uses the app on two different days within seven days, both of you receive points (and inviters can unlock time-limited plans at 3 and 10 friends). To decide this we keep, for each invited account, who invited it, when, and the days it used the app; we keep the number of friends and points each inviter received. These are deleted with the account. Reports you make about a member (the reason and up to five of their recent lines) are kept for 90 days for review. Profile details and contribution: you can add to your profile your nationality, native language, other languages you speak, interests, what you do and how you like to talk (chosen from fixed lists); these are shown to other members with your profile and are kept until you change them or delete your account. If you allow it, your interests and what you do are also given to the AI tutor as conversation topics (you can turn this off). When someone thanks you for answering their question (only the person who asked can), and when feedback you sent is adopted, we keep counts and the times of the last 30 days; we keep the days you chatted or called with the tutor (last 60 days); and, to stop repeat thanks, whom you thanked and when. Counts of thanks, adopted feedback and study days are shown on your profile unless you hide them, and recent contribution can move your profile and new board posts higher in lists. Your mistakes, weak points, levels and sentences are never shown to other members. These are deleted with the account.",
+      "• Notices & reports board: a report you choose to post on the board (signed-in members only) is shown to everyone who opens the app, without your name or profile. Before it is posted, the text is checked automatically by OpenAI’s moderation model. It stays until you or the operator deletes it, or you delete your account. The picture attached to a report, and any report sent only to the team, is seen only by the operator and deleted after 90 days. If you report or block a post, we keep that so it stays hidden from you.",
       "• Board posts (signed-in members only): posts and comments you write on the board in the People tab, with the time and the language you were learning, are shown to other signed-in members and kept until you delete them. Only the writer can edit or delete a post or comment, and the writer of a post can also delete comments on it. When you delete your account, your posts and comments are deleted with it. Posts from members who blocked you, or whom you blocked, are not shown. Likes: when you like a post we keep that you liked it and the post's like count; other members see the count. Your recent posts are also shown on your profile, which you can turn off. When you delete your account, your likes are removed.",
       "• Icons and stickers made by members (signed-in members, 7 days after signing up): you can create icon packs and upload images (still or animated: PNG, JPEG, WebP or GIF). When you create a pack you choose a license — CC BY 4.0 (others may use and change it if they credit you) or CC0 (no conditions) — and agree that you made the images or have the right to share them. Icons are public as soon as they are uploaded: anyone can see and use them, with your nickname shown as the creator. Before storing, our server resizes each image and checks several frames with OpenAI’s moderation model; refused images are not kept. We keep the pack (name, license, icon sizes and an optional short phrase), how often it is used (counting each person once a day), who added it to their list and how many icons you uploaded today. Anyone can report a pack, including for copyright; reports go to our review inbox and we can take a pack down. Images are kept in our file storage (Vercel Blob) until you delete them or the pack; deleting your account deletes every pack you made. Copies already received by others under the license you chose cannot be withdrawn. You may instead put a pack up for sale for points (2 to 30 points, set by the creator; an “app-only” license, so only people who bought it in this app may use it); a pack for sale is listed only after our review. For packs for sale we keep the price, the review status, who bought it and how many points were paid and passed on (70% to the creator, as points — never cash); if a pack for sale is taken down or deleted, buyers get their points back and the creator’s share is taken back from what is left.",
       "• Photos in messages, group chats and board posts (signed-in members only): when you attach a photo, the app shrinks it on your device and sends it to our server. Before it is stored, it is checked automatically by OpenAI’s moderation model, and a photo that looks sexual, violent or hateful is refused and not kept. Stored photos are kept privately in our file storage (Vercel Blob) and are shown only through our server: photos in a 1:1 message or group chat only to the people in that conversation, board photos to other members. Photos in messages and group chats (including teams) are deleted 30 days after they were sent; a photo you picked but did not send is deleted after one day; board photos are deleted when you delete the post or comment. When you delete your account, every photo you uploaded is deleted. We count how many photos you upload each day (10 a day on the free plan, 50 on paid plans).",
-      "• Purchase and subscription status, handled through Google Play Billing and RevenueCat. We never receive your full payment card details.",
+      "• Purchase and subscription status, handled through Google Play Billing or Apple In-App Purchase, and RevenueCat. We never receive your full payment card details.",
       "• Basic technical information needed to run the service securely, such as IP address, device and platform type, and request times, recorded in server logs.",
     ],
   },
@@ -73,7 +75,7 @@ const en: Section[] = [
   {
     title: "Information Stored on Your Device",
     body: [
-      "Some information is kept only on your device and is not sent to us for storage: your chat history, saved call conversations (up to 20), saved videos and study sessions, your vocabulary, and your language and app settings.",
+      "Some information is kept only on your device and is not sent to us for storage: your chat history, saved call conversations (up to 20), speaking test results (up to 20, with recordings of the latest 3), saved videos and study sessions, your vocabulary, and your language and app settings.",
       "You can remove it by deleting conversations in the app, clearing the app's data, or uninstalling the app.",
     ],
   },
@@ -94,13 +96,14 @@ const en: Section[] = [
       "We use the following providers to run languagebank. They process information only to provide their service to us:",
       "• OpenAI (United States) — generating replies, corrections and explanations; transcribing speech; generating speech; translation.",
       "• Anthropic (United States) — generating replies, corrections, explanations, translations and learning materials from the text you send.",
-      "• ElevenLabs (United States) — transcribing speech: your recorded turns in calls, voice-room captions, and the audio of videos without captions.",
+      "• ElevenLabs (United States) — transcribing speech: your recorded turns in calls, your recorded test answers, voice-room captions, and the audio of videos without captions.",
       "• Cloudflare (United States) — relaying voice and video calls between members when a direct connection is not possible. The call passes through encrypted and is not stored.",
       "• Mistral AI (France) — generating speech: the text to be read aloud (the tutor's lines and any sentence you tap to hear).",
       "• Vercel (United States) — hosting the app's web pages and server, including server logs.",
       "• Upstash (via Vercel) — storing usage counts, points and the conversation records described above.",
       "• RevenueCat (United States) — subscription and purchase status (and your account ID, if you sign in, so a subscription follows your account).",
       "• Resend (United States) — sending the one-time sign-in code to your email address.",
+      "• Apple (United States) — In-App Purchase for purchases in the iOS app.",
       "• Google — Google Play Billing for purchases; YouTube and Google APIs for playing videos, reading captions and searching videos and channels.",
       "• Brave Search — web search when finding learning content.",
       "• Google AdMob (United States) — showing ads in the Android app to people without a subscription (see “Advertising”).",
@@ -121,7 +124,7 @@ const en: Section[] = [
   {
     title: "How Long We Keep Information",
     body: [
-      "• Audio from practice calls: not stored; discarded after transcription.",
+      "• Audio from practice calls and speaking test answers: not stored on our servers; discarded after transcription.",
       "• Chat messages, photos and other content sent for processing: not stored after the reply is produced, except as described in “Conversation Content We Keep”.",
       "• Text of conversations described in “Conversation Content We Keep”: up to 12 months.",
       "• Study maps (goal, map and progress): while you use them, and deleted about 13 months after the map was last opened or changed. A new goal replaces the map; the one it replaced is kept once so it can be restored.",
@@ -177,29 +180,31 @@ const ko: Section[] = [
     title: "개요",
     body: [
       "languagebank(이하 “서비스”)는 교정이 포함된 채팅 연습, AI 캐릭터와의 말하기 통화 연습, 영상 학습을 통해 언어 학습을 돕는 앱입니다.",
-      "이 개인정보처리방침은 Google Play 및 웹에서 서비스를 이용할 때 어떤 정보를 왜 처리하고, 얼마나 보관하며, 이용자가 어떤 선택을 할 수 있는지 설명합니다.",
+      "이 개인정보처리방침은 Google Play, App Store 및 웹에서 서비스를 이용할 때 어떤 정보를 왜 처리하고, 얼마나 보관하며, 이용자가 어떤 선택을 할 수 있는지 설명합니다.",
       "서비스는 회원가입을 요구하지 않으며, 기능 이용을 위해 이름·이메일·전화번호를 받지 않습니다.",
     ],
   },
   {
     title: "처리하는 정보",
     body: [
-      "• 채팅 탭에서 보내는 메시지와 사진: 답변, 문장 교정, 설명을 제공하기 위해 처리합니다.",
+      "• 채팅 탭에서 보내는 메시지와 사진, 문장 고치기에 쓴 문장: 답변, 문장 교정, 설명을 제공하기 위해 처리합니다.",
       "• 말하기 통화: 통화를 시작하고 마이크 권한을 허용하면, 앱이 이용자의 발화를 턴마다 짧은 음성으로 기기에서 녹음해 서버로 보내고, 서버가 이를 글자로 변환합니다. 변환된 글자와 최근 대화는 캐릭터의 답변을 만드는 데 쓰이고, 답변은 음성으로 합성됩니다. 녹음된 음성은 저장하지 않으며 글자 변환 후 즉시 폐기합니다. 마이크는 통화가 열려 있는 동안에만 사용됩니다.",
+      "• 말하기 시험 연습(오픽): 시험을 시작하고 마이크 권한을 허용하면, 앱이 문항마다 답변을 기기에서 녹음해 서버로 보내고, 서버가 AI 제공자를 통해 글자로 변환합니다. 변환된 답변 글과 질문은 예상 등급 범위와 교정을 만들기 위해 AI 제공자에게 전송합니다. 녹음과 답변 글은 서버에 저장하지 않습니다. 결과와 최근 녹음은 이용자의 기기에만 저장되며, 결과마다 지울 수 있습니다.",
       "• 영상 학습: 이용자가 연 영상 링크나 영상 ID, 영상의 자막 또는 음성. 자막·번역·설명을 만들기 위해 처리하며, 영상 음성은 기기에서 또는 AI 제공자를 통해 글자로 변환될 수 있습니다.",
       "• 영상이나 채널을 찾을 때 입력한 검색어: 결과를 받기 위해 검색 제공자에게 전송됩니다.",
       "• 분석·번역·뜻 찾기를 요청한 문장이나 단어, 그리고 그에 대해 입력한 질문.",
-      "• 복습(노트): 채팅이나 말하기 통화에서 튜터가 내가 쓰거나 말한 줄을 고치면, 그 줄과 고친 문장, 한 줄 설명, 어디서·언제였는지, 어느 칸에 맞는지를 My의 복습에 쓰도록 서버에 보관합니다(오타만 고친 줄은 7일 뒤 삭제). 보관한 줄은 다른 기기에서도 볼 수 있도록 내가 만든 칸, 바꾼 칸 이름, 쓴 메모와 함께 보관합니다. 칸을 고르기 위해 그 줄을 AI 제공자에게 한 번 전송합니다. 교정이 붙을 때 앱은 그 채팅·통화 화면을 작게 찍어 이 기기에만 7일 보관하고, 그 줄을 넣으면서 \"화면 함께\"를 고른 경우에만 서버에 올리며, 줄을 지우면 함께 삭제합니다. 문장의 일부를 고르고 \"My에서 찾기\"를 누르면 그 부분과 문장(메시지·단체방·Room에서는 고른 부분만), 맞는 칸과 한 줄 설명을 위해 AI 제공자에게 한 번 전송하고, \"이 장면 넣기\"를 고르면 같은 방식으로 노트에 보관합니다. \"화면 함께\"를 켜 두면 AI 채팅·통화·영상 화면을 작게 찍은 그림도 함께 올립니다(메시지·단체방·Room 화면은 찍지 않습니다). 이 줄들만, 학습 언어별로 보관하며, 하나씩 지울 수 있고, 계정이나 앱 식별자를 지우면 모두 삭제합니다. 다른 회원에게는 보이지 않습니다.",
-      "• 퀴즈 예문(대화에서 온 문장): AI 채팅·말하기 통화의 기록은 이 기기에 있고, My의 퀴즈가 그 대화의 몇 줄을 문제로 다시 보여 줍니다(이 기기 안에서만). 설정을 끄지 않았다면 그중 튜터(AI)가 쓴 문장 일부를 하루 몇 개까지 서버로 보내, 흔한 단어만으로 된 문장인지 앱이 먼저 확인하고 AI 제공자가 한 번 더 판정해 특정인을 알아볼 수 있는 정보·민감한 내용·앞 대화가 있어야 뜻이 통하는 문장을 버린 뒤, 통과한 문장만 모든 학습자의 퀴즈 예문으로 보관합니다. 내가 쓰거나 말한 문장은 보내지 않고, 누가 보낸 문장인지는 남기지 않습니다. AI 대화 ⋮에서 끌 수 있습니다.",
+      "• 복습(노트): 채팅·문장 고치기·말하기 통화에서 튜터가 내가 쓰거나 말한 줄을 고치면, 그 줄과 고친 문장, 한 줄 설명, 어디서·언제였는지, 어느 칸에 맞는지를 My의 복습에 쓰도록 서버에 보관합니다(오타만 고친 줄은 7일 뒤 삭제). 보관한 줄은 다른 기기에서도 볼 수 있도록 내가 만든 칸, 바꾼 칸 이름, 쓴 메모와 함께 보관합니다. 칸을 고르기 위해 그 줄을 AI 제공자에게 한 번 전송합니다. 교정이 붙을 때 앱은 그 채팅·통화 화면을 작게 찍어 이 기기에만 7일 보관하고, 그 줄을 넣으면서 \"화면 함께\"를 고른 경우에만 서버에 올리며, 줄을 지우면 함께 삭제합니다. 문장의 일부를 고르고 \"My에서 찾기\"를 누르면 그 부분과 문장(메시지·단체방·Room에서는 고른 부분만), 맞는 칸과 한 줄 설명을 위해 AI 제공자에게 한 번 전송하고, \"이 장면 넣기\"를 고르면 같은 방식으로 노트에 보관합니다. \"화면 함께\"를 켜 두면 AI 채팅·통화·영상 화면을 작게 찍은 그림도 함께 올립니다(메시지·단체방·Room 화면은 찍지 않습니다). 이 줄들만, 학습 언어별로 보관하며, 하나씩 지울 수 있고, 계정이나 앱 식별자를 지우면 모두 삭제합니다. 다른 회원에게는 보이지 않습니다.",
+      "• 퀴즈 예문(대화에서 온 문장): AI 채팅·말하기 통화의 기록은 이 기기에 있고, My의 퀴즈가 그 대화의 몇 줄을 문제로 다시 보여 줍니다(이 기기 안에서만). 설정을 끄지 않았다면 그중 튜터(AI)가 쓴 문장 일부를 하루 몇 개까지 서버로 보내, 흔한 단어만으로 된 문장인지 앱이 먼저 확인하고 AI 제공자가 한 번 더 판정해 특정인을 알아볼 수 있는 정보·민감한 내용·앞 대화가 있어야 뜻이 통하는 문장을 버린 뒤, 통과한 문장만 모든 학습자의 퀴즈 예문으로 보관합니다. 내가 쓰거나 말한 문장은 보내지 않고, 누가 보낸 문장인지는 남기지 않습니다. AI 대화 ⋮이나 튜터 프로필에서 끌 수 있습니다.",
       "• 학습 지도: 이용자가 적은 학습 목표와 고른 수준은 학습 지도를 만들기 위해 AI 제공자에게 전송됩니다. 만들어진 지도, 목표, 시작하거나 완료로 표시한 주제는 다시 열었을 때 이어서 볼 수 있도록 익명 앱 식별자에 연결해 서버에 보관합니다.",
       "• AI 생성 내용에 대한 신고와, 신고 시 함께 적은 메모.",
       "• 익명 앱 식별자(결제 제공자가 설치마다 만드는 식별값)와 이에 연결된 이용 횟수: 예를 들어 오늘 보낸 채팅 수, 사용한 포인트와 통화 시간, 앱 버전. 무료 이용 한도, 포인트, 프리미엄 이용에 사용합니다.",
       "• 계정(로그인을 선택한 경우에만, 로그인은 선택 사항): 아이디·비밀번호 로그인은 아이디와 비밀번호를 되돌릴 수 없게 변환한 값(해시)만 보관하며 비밀번호 원문은 보관하지 않습니다. Google 로그인은 Google로부터 Google 계정 ID, 이메일 주소, 이름을 받고, 이메일 로그인은 일회용 코드를 보낼 이메일 주소를 받습니다. 이용자가 닉네임, 프로필 사진, 자기소개를 추가할 수 있습니다. 로그인하면 이 설치의 익명 앱 식별자에 연결돼 있던 위 기록이 계정에 연결되어 다른 기기에서도 이어집니다.",
       "• 회원 사이의 메시지(시험 기능, 로그인한 경우에만): 다른 회원에게 메시지를 보내면 상대가 읽을 수 있도록 메시지 글자·보낸 시각·보낸 사람을 서버에 보관하고, 두 사람 사이 통화의 짧은 기록(각자 말한 내용의 자막)도 함께 보관합니다. 그 대화의 마지막 메시지로부터 30일 동안 보관한 뒤 삭제합니다. 대화를 내 목록에서 지우면 나에게만 안 보이고(상대의 대화는 그대로), 서버의 기록은 위 기간에 따라 삭제됩니다. 보낸 메시지(사진·통화 기록 포함)를 지우면 그 줄은 모두에게서 사라지고 서버에서도 바로 삭제됩니다. 단체방(초대로 들어온 최대 20명)도 같아서, 참여한 사람들의 메시지·참여자·초대받은 사람을 마지막 메시지로부터 30일 보관합니다. 한쪽이 차단하면 새 메시지를 보낼 수 없고 서로 단체방에 초대할 수도 없습니다. 단체방은 팀으로 만들 수 있고, 두 회원은 러닝메이트(둘만의 팀)가 될 수 있습니다. 팀의 메시지·참여자, 팀에서 물어본 표현, 팀 통화의 자막, 워크스페이스에 공유한 것과 함께 활동한 날짜는 30일이 아니라 팀이 있는 동안(마지막 활동 뒤 최대 1년) 보관합니다. 팀에서 나가거나 내보내지면 내가 워크스페이스에 남긴 것(통화 기록 속 내 말 포함)은 삭제합니다. 로그인한 회원의 닉네임·사진·자기소개, 마지막으로 앱을 쓴 시각, 앱 언어와 학습 언어는 다른 회원이 친구를 찾을 수 있도록 “사람” 목록에 보이며(최근 2주), 프로필 편집에서 숨길 수 있습니다. 마지막 사용 시각과 언어는 60일 보관합니다. 초대 링크를 보내면 링크를 연 사람은 내 닉네임·사진·자기소개·언어를 볼 수 있고, 내 초대 코드와 그 링크로 들어온 사람을 내가 초대했다는 기록을 보관합니다(내 계정을 지울 때까지). 초대 링크로 앱을 설치하면 첫 실행 때 한 번 Google Play의 설치 경로에서 초대 코드를 읽습니다. 초대 보상: 내 링크로 들어온 사람이 가입 후 48시간 안에 로그인하고 7일 안에 서로 다른 이틀 앱을 쓰면 두 사람 모두 포인트를 받습니다(초대한 사람은 3명·10명에서 기간제 요금이 열림). 이를 위해 초대받은 계정마다 누가 언제 초대했는지와 앱을 쓴 날짜를, 초대한 사람마다 데려온 친구 수와 받은 포인트를 보관하며, 계정을 지우면 함께 삭제합니다. 회원을 신고하면 신고 이유와 그 회원의 최근 줄(최대 5개)을 검토를 위해 90일 보관합니다. 프로필 사실과 기여: 프로필에 국적, 모국어, 할 수 있는 언어, 관심사, 하는 일, 대화 방식(정해진 목록에서 고름)을 더할 수 있고, 이는 프로필과 함께 다른 회원에게 보이며 바꾸거나 계정을 지울 때까지 보관합니다. 허용하면 관심사와 하는 일을 AI 튜터에게 대화 소재로도 전달합니다(끌 수 있음). 내 답에 질문한 사람이 \"도움됐어요\"를 누르거나(질문한 사람만 누를 수 있음) 내가 보낸 의견이 반영되면 그 수와 최근 30일의 시각을, 튜터와 채팅·통화한 날짜(최근 60일)를, 같은 사람에게 거듭 누르지 못하게 누구에게 언제 눌렀는지를 보관합니다. 도움됐어요·반영된 의견·공부한 날 수는 숨기지 않으면 프로필에 보이고, 최근 기여는 목록에서 내 프로필과 새 게시글을 위쪽에 보이게 할 수 있습니다. 실수·약점·수준·문장은 다른 회원에게 보이지 않습니다. 계정을 지우면 함께 삭제합니다.",
+      "• 공지·제보 게시판: 로그인한 회원이 게시판에 올리기로 고른 제보 글은 이름과 프로필 없이 앱을 여는 모든 사람에게 보입니다. 올리기 전에 OpenAI의 검사 모델로 글을 자동 검사합니다. 글은 직접 지우거나 운영자가 지우거나 계정을 삭제할 때까지 보관합니다. 제보에 붙인 사진과 운영자에게만 보낸 제보는 운영자만 보고 90일 뒤 삭제합니다. 글을 신고하거나 차단하면 나에게 계속 보이지 않도록 그 사실을 보관합니다.",
       "• 게시판 글(로그인한 회원만): “사람” 탭 게시판에 쓴 글과 댓글은 쓴 시각·그때의 학습 언어와 함께 로그인한 다른 회원에게 보이며, 직접 지울 때까지 보관합니다. 글과 댓글은 쓴 사람만 고치거나 지울 수 있고, 글쓴이는 자기 글의 댓글도 지울 수 있습니다. 계정을 삭제하면 그 사람의 글과 댓글도 함께 삭제합니다. 나를 차단했거나 내가 차단한 회원의 글은 보이지 않습니다. 좋아요: 글에 좋아요를 누르면 누른 사실과 그 글의 좋아요 수를 보관하고, 다른 회원에게는 수가 보입니다. 내가 올린 최근 글은 내 프로필에도 보이며 끌 수 있습니다. 계정을 지우면 내가 누른 좋아요는 취소됩니다.",
       "• 회원이 만든 아이콘·짤(로그인한 회원, 가입 7일 뒤부터): 아이콘 묶음을 만들고 그림(정지·움직이는 그림: PNG·JPEG·WebP·GIF)을 올릴 수 있습니다. 묶음을 만들 때 라이선스 — CC BY 4.0(출처를 밝히면 누구나 쓰고 고칠 수 있음) 또는 CC0(조건 없음) — 를 고르고, 직접 만들었거나 공유할 권리가 있는 그림이라는 데 동의합니다. 아이콘은 올리자마자 공개되어 누구나 보고 쓸 수 있고, 만든 사람으로 내 닉네임이 보입니다. 저장하기 전에 서버가 그림을 줄이고 여러 프레임을 OpenAI의 검사 모델로 확인하며, 거절된 그림은 보관하지 않습니다. 묶음(이름·라이선스·아이콘 크기·붙인 짧은 한 마디), 쓰인 수(한 사람은 하루 한 번만 셈), 내 목록에 받아 둔 사람, 오늘 올린 아이콘 수를 보관합니다. 누구나 묶음을 신고할 수 있고(저작권 포함) 신고는 검토함으로 가며 묶음을 내릴 수 있습니다. 그림은 지우거나 묶음을 지울 때까지 파일 저장소(Vercel Blob)에 두고, 계정을 지우면 만든 묶음을 모두 삭제합니다. 고른 라이선스로 이미 다른 사람이 받아 간 사본은 되돌릴 수 없습니다. 묶음을 포인트로 팔 수도 있습니다(만든 사람이 정하는 2~30포인트, ‘이 앱에서 산 사람만 사용’ 라이선스). 판매 묶음은 검토한 뒤에 목록에 오르며, 가격·검토 상태·산 사람·낸 포인트와 만든 사람에게 간 몫(70%, 포인트로만 — 현금 아님)을 보관합니다. 판매 묶음이 내려지거나 지워지면 산 사람에게 포인트를 돌려주고, 만든 사람 몫은 남은 포인트에서 거둡니다.",
       "• 메시지·단체방·게시판의 사진(로그인한 회원만): 사진을 붙이면 앱이 기기에서 줄여 서버로 보냅니다. 저장하기 전에 OpenAI의 검사 모델로 자동 검사하고, 성적·폭력적·혐오 사진으로 보이면 거절하고 보관하지 않습니다. 저장한 사진은 비공개 파일 저장소(Vercel Blob)에 두고 우리 서버를 거쳐서만 보여 줍니다: 1:1 메시지·단체방 사진은 그 대화의 사람에게만, 게시판 사진은 다른 회원에게. 메시지·단체방(팀 포함)의 사진은 보낸 지 30일 뒤, 골랐지만 보내지 않은 사진은 하루 뒤, 게시판 사진은 그 글·댓글을 지울 때 삭제합니다. 계정을 삭제하면 올린 사진 전부를 삭제합니다. 하루에 올린 사진 수를 셉니다(무료 하루 10장, 유료 50장).",
-      "• 구독·구매 상태: Google Play 결제와 RevenueCat을 통해 처리되며, 카드 번호 등 결제 정보 전체는 받지 않습니다.",
+      "• 구독·구매 상태: Google Play 또는 Apple 앱 내 결제와 RevenueCat을 통해 처리되며, 카드 번호 등 결제 정보 전체는 받지 않습니다.",
       "• 서비스를 안전하게 운영하는 데 필요한 기본 기술 정보: IP 주소, 기기·플랫폼 종류, 요청 시각 등이 서버 로그에 기록됩니다.",
     ],
   },
@@ -218,7 +223,7 @@ const ko: Section[] = [
   {
     title: "기기에만 저장되는 정보",
     body: [
-      "채팅 기록, 저장된 통화 대화(최대 20개), 저장한 영상과 학습 기록, 단어장, 언어·앱 설정은 이용자의 기기에만 저장되며 서버에 보관하지 않습니다.",
+      "채팅 기록, 저장된 통화 대화(최대 20개), 말하기 시험 결과(최대 20개, 녹음은 최근 3회), 저장한 영상과 학습 기록, 단어장, 언어·앱 설정은 이용자의 기기에만 저장되며 서버에 보관하지 않습니다.",
       "앱에서 대화를 삭제하거나, 앱 데이터를 지우거나, 앱을 삭제하면 지워집니다.",
     ],
   },
@@ -239,13 +244,14 @@ const ko: Section[] = [
       "서비스 운영을 위해 아래 업체에 정보 처리를 맡기며, 이 과정에서 정보가 국외로 이전됩니다. 이전은 이용자가 해당 기능을 사용할 때 네트워크를 통해 이루어집니다.",
       "• OpenAI (미국): 채팅·통화·영상 내용, 통화 음성(글자 변환용), 분석 요청 문장 / 답변·교정·설명 생성, 음성 인식, 음성 합성, 번역 / 처리 후 OpenAI 정책에 따라 남용 감시를 위해 제한된 기간 보관",
       "• Anthropic (미국): 채팅·통화·영상 내용, 분석 요청 문장 / 답변·교정·설명·번역·학습 자료 생성 / Anthropic 정책에 따라 남용 감시를 위해 제한된 기간 보관",
-      "• ElevenLabs (미국): 통화의 녹음된 발화, 말하는 방 음성, 자막 없는 영상의 소리 / 음성 인식(글자 변환) / 각 서비스 정책에 따름",
+      "• ElevenLabs (미국): 통화의 녹음된 발화, 말하기 시험의 녹음된 답변, 말하는 방 음성, 자막 없는 영상의 소리 / 음성 인식(글자 변환) / 각 서비스 정책에 따름",
       "• Cloudflare (미국): 회원 사이 음성·영상 통화 / 직접 연결이 안 될 때 통화 중계(암호화된 채 지나가며 보관하지 않음) / 보관하지 않음",
       "• Mistral AI (프랑스): 소리로 읽을 글(튜터의 말, 듣기를 누른 문장) / 음성 합성 / 각 서비스 정책에 따름",
       "• Vercel (미국): 요청 내용과 서버 로그 / 앱 웹페이지와 서버 호스팅 / 호스팅 제공자가 정한 기간",
       "• Upstash (Vercel을 통해 이용): 익명 앱 식별자, 이용 횟수, 포인트, “보관하는 대화 내용”의 기록과 대화 정보 / 데이터 저장 / 이 방침의 보관 기간",
       "• RevenueCat (미국): 익명 앱 식별자(로그인한 경우 계정 ID), 구독·구매 상태 / 결제 상태 확인, 구독을 계정에 연결 / 구독 관리에 필요한 기간",
       "• Resend (미국): 이메일 주소 / 로그인 일회용 코드 메일 발송 / 발송에 필요한 기간",
+      "• Apple (미국): 구매 정보 / iOS 앱의 앱 내 결제 / Apple 정책에 따름",
       "• Google (미국): 구매 정보, 영상 ID, 검색어 / Google Play 결제, YouTube 영상 재생·자막·검색 / 각 서비스 정책에 따름",
       "• Brave Search (미국): 검색어 / 학습 콘텐츠 검색 / 각 서비스 정책에 따름",
       "• Google AdMob (미국): 광고 ID, IP 주소, 기기·앱 정보, 광고 반응 / 구독하지 않은 이용자에게 안드로이드 앱 광고 표시·측정 / Google 정책에 따름",
@@ -267,7 +273,7 @@ const ko: Section[] = [
   {
     title: "보관 기간",
     body: [
-      "• 통화 녹음 음성: 저장하지 않으며 글자 변환 후 폐기",
+      "• 통화와 말하기 시험의 녹음 음성: 서버에 저장하지 않으며 글자 변환 후 폐기",
       "• 처리를 위해 보낸 채팅 메시지·사진 등: 답변을 만든 뒤 보관하지 않음(단, “보관하는 대화 내용”에 해당하는 기록은 제외)",
       "• “보관하는 대화 내용”의 발화 내용(글자): 최대 12개월",
       "• 학습 지도(목표, 지도, 진행 상황): 이용하는 동안 보관하며, 마지막으로 열거나 바꾼 때로부터 약 13개월 뒤 삭제. 새 목표를 만들면 지도가 바뀌고, 바뀌기 전 지도는 되돌릴 수 있도록 한 개만 보관",
