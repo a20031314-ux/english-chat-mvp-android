@@ -105,20 +105,20 @@ const CARD_TONE = {
 
 /**
  * 탭 첫 화면의 메뉴 — 가로로 긴 카드에 아이콘과 이름만(사용자 2026-12-31). 유료면 끝에 자물쇠.
- * 탭 전체를 나누는 갈래(시험 고르기)는 huge, 자주 쓰는 것은 big(MenuCards 안에서 남는 높이를 나눠 채움), 덜 쓰는 것은 small. 첫 화면이 아닌 곳의 목록은 GoRow.
+ * 탭 전체를 나누는 갈래(시험 고르기)는 정사각형 square 셋을 한 줄로, 자주 쓰는 것은 big(MenuCards 안에서 남는 높이를 나눠 채움), 덜 쓰는 것은 small. 첫 화면이 아닌 곳의 목록은 GoRow.
  */
-export function MenuCard({ icon, tone, label, size = "big", locked = false, onClick, ...data }: { icon: LineIconName; tone: keyof typeof CARD_TONE; label: string; size?: "huge" | "big" | "small"; locked?: boolean; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
+export function MenuCard({ icon, tone, label, size = "big", locked = false, onClick, ...data }: { icon: LineIconName; tone: keyof typeof CARD_TONE; label: string; size?: "square" | "big" | "small"; locked?: boolean; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
   const [box, tile, mark, name] = {
-    huge: ["min-h-32 flex-1 gap-5 px-6 py-4", "size-20", "size-11", "text-focus font-bold"],
+    square: ["aspect-square flex-col justify-center gap-1.5 p-1 text-center", "size-12", "size-8", "text-title font-bold"],
     big: ["min-h-18 max-h-36 flex-1 gap-4 px-4 py-2", "size-14", "size-8", "text-heading font-bold"],
     small: ["min-h-16 gap-4 px-4 py-2.5", "size-11", "size-6", "text-chat font-semibold"],
   }[size];
   return (
-    <button type="button" {...data} onClick={onClick} className={`flex w-full items-center rounded-2xl bg-surface-raised text-start text-ink hover:bg-white/10 ${box}`}>
+    <button type="button" {...data} onClick={onClick} className={`flex w-full items-center rounded-2xl bg-surface-raised text-ink hover:bg-white/10 ${size === "square" ? "" : "text-start"} ${box}`}>
       <span className={`grid shrink-0 place-items-center rounded-xl ${CARD_TONE[tone]} ${tile}`}>
         <LineIcon name={icon} className={mark} />
       </span>
-      <span dir="auto" className={`min-w-0 flex-1 ${name}`}>{label}</span>
+      <span dir="auto" className={`min-w-0 ${size === "square" ? "" : "flex-1"} ${name}`}>{label}</span>
       {locked ? <LineIcon name="lock" className="size-5 text-warn" /> : null}
     </button>
   );
