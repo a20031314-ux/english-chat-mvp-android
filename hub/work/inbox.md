@@ -198,3 +198,4 @@
 - 2026-11-23 dev → qa: 최소 지원 2.76으로 옛 앱 서버를 지움 — 가상 사용자 묶음 ask·pack은 없어짐, map은 "My 첫 열기"(지도 없음·요약 2요청), sheet는 해석·고를 단위·빠른 질문·단어장, notes는 자리 찾기 빠짐. qa.md 가상 사용자 점검 줄을 지금 묶음에 맞게.
 - 2026-12-29 dev → qa: 커뮤니티 숨김(`src/lib/community.ts`) — 대화·사람·Room 화면을 여는 스크립트(`scripts/watch/blank-capture.mjs`·`sim-users/screens.mjs`·`room-views`·`load-voice`·`video-call`·`group-ask-views`·`capture-whats-new`·`guide-slides/shoot-call`)는 `NEXT_PUBLIC_COMMUNITY=1`로 빌드한 것에서만 그 화면이 나온다. 안 켜고 돌리면 채팅이 열린다. 서비스 지도(`service-map`·`phone-map`)의 창구·사람·Room 칸도 숨김으로 표시.
 - 2026-12-29 dev → store: 다음 앱부터 사람·Room이 없다 — 등록정보 14개 언어의 "다른 사람과 함께" 문단과 사람·Room 스크린샷을 그 앱이 나갈 때 같이 뺀다(지금 Play 2.80에는 아직 있음).
+- 2026-12-31 dev → store: 로그인한 사람의 시험 기록·오픽 답의 글·내 스크립트를 계정에 저장(녹음 없음) — 다음 앱을 올리기 전 Play 데이터 보안 양식에 "기타 사용자 제작 콘텐츠: 수집, 계정에 연결, 앱 기능, 선택 사항, 삭제 요청 가능"이 있는지 확인. iOS 라벨은 `hub/work/ios-submit.md`에 고쳐 둠.
