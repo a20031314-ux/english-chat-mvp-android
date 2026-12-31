@@ -15733,7 +15733,11 @@
       "files": [
         "src/lib/curriculum/todayCards.ts#nextTodayLine"
       ],
-      "status": "open"
+      "status": "지움",
+      "by": "user",
+      "note": "PR 45가 이미 지움 — 사용자가 열린 PR을 모두 합치라고 함(12-31), 이 물음에 따로 답한 것은 아님",
+      "until": "",
+      "answeredAt": "2026-12-31 16:46"
     },
     {
       "id": "a261231-2-1",
@@ -15746,7 +15750,11 @@
       "files": [
         "src/lib/curriculum/todayCards.ts#nextTodayLine"
       ],
-      "status": "open"
+      "status": "지움",
+      "by": "user",
+      "note": "PR 45가 이미 지움 — 사용자가 열린 PR을 모두 합치라고 함(12-31), 이 물음에 따로 답한 것은 아님",
+      "until": "",
+      "answeredAt": "2026-12-31 16:46"
     }
   ],
   "scopes": [

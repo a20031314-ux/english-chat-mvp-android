@@ -5,12 +5,9 @@
 > 리뷰 지적(변경 감시)은 그 탭에 🔧 **고칠 것**으로 온다(`fix`) — 탭 안에서 맨 먼저.
 > 시작 훅이 열린 요청을 채팅에 넣고, `/take N`은 그 탭 요청부터 처리한다. 끝내기 훅은 다른 탭에 닿는 변경에 요청이 없으면 막는다.
 
-## 사용자에게 물을 것 — 옛 코드 지우기 (2)
+## 사용자에게 물을 것 — 옛 코드 지우기 (0)
 
-- **a261224-2-1** (2026-12-24 15:03, 탭 2) todayCards.ts nextTodayLine은 10c63934 뒤 테스트만 씀(화면에서 안 부름) — 지울까요? (12-10 물음 a261210-2-1이 데이터만 합칠 때 빠져 다시 올림)
-  - `src/lib/curriculum/todayCards.ts#nextTodayLine`
-- **a261231-2-1** (2026-12-31 15:10, 탭 2) todayCards.ts nextTodayLine은 10c63934 뒤 테스트만 씀(화면에서 안 부름) — 지울까요? (같은 물음 a261224-2-1이 열린 PR #44에만 있어 이 PR에도 올림)
-  - `src/lib/curriculum/todayCards.ts#nextTodayLine`
+없음
 
 ## 탭이 확인할 것 (313)
 
@@ -1072,6 +1069,7 @@
   - 볼 곳: `components/AiTutorProfile.tsx` · `components/rooms/RoomView.tsx` · `components/AiTutorRow.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/RoomsScreen.tsx`
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 
-## 최근 답 (0, 14일 뒤 저절로 빠짐 — 경위는 git 기록)
+## 최근 답 (2, 14일 뒤 저절로 빠짐 — 경위는 git 기록)
 
-없음
+- a261231-2-1 → 사용자: **지움** — PR 45가 이미 지움 — 사용자가 열린 PR을 모두 합치라고 함(12-31), 이 물음에 따로 답한 것은 아님 · todayCards.ts nextTodayLine은 10c63934 뒤 테스트만 씀(화면에서 안 부름) — 지울까요? (같은 물음 a261224-2-1이 열린 PR #44에만 있어 이 PR에도 올림) (2026-12-31 16:46)
+- a261224-2-1 → 사용자: **지움** — PR 45가 이미 지움 — 사용자가 열린 PR을 모두 합치라고 함(12-31), 이 물음에 따로 답한 것은 아님 · todayCards.ts nextTodayLine은 10c63934 뒤 테스트만 씀(화면에서 안 부름) — 지울까요? (12-10 물음 a261210-2-1이 데이터만 합칠 때 빠져 다시 올림) (2026-12-31 16:46)
