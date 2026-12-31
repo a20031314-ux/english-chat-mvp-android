@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (322)
+## 탭이 확인할 것 (325)
 
 ### 탭 1 메인
 
@@ -448,6 +448,10 @@
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 스크립트 공부 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결
   - 볼 곳: `components/notes/NotebookSection.tsx` · `components/studyMap/StudyMapTab.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/QuizPlayer.tsx` · `components/studyMap/Quizbank.tsx` · `components/studyMap/ScriptPractice.tsx` · `components/studyMap/ExpressionCard.tsx` · `components/studyMap/LessonHost.tsx` · `components/studyMap/InlineQuiz.tsx` · `components/studyMap/Logbank.tsx` … 5개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a261231-1-25** (2026-12-31 17:20, 탭 1 · cd7822f) 로그인 창에 카카오·Apple 버튼(서버에 키를 넣어야 보임). 로그인 창을 여는 곳에서 버튼을 눌러 나갔다가 같은 화면으로 돌아오는지
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결
+  - 볼 곳: `components/notes/NotebookSection.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/QuizPlayer.tsx` · `components/studyMap/Quizbank.tsx` · `components/studyMap/ScriptPractice.tsx` · `components/studyMap/StudyMapTab.tsx` · `app/api/curriculum/ask/route.ts` · `app/api/curriculum/route.ts` · `app/api/curriculum/script/route.ts` · `app/api/curriculum/scripts/route.ts` … 21개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261231-1-22** (2026-12-31 17:14, 탭 1 · cd7822f) 계정 창의 로그인·로그아웃 안내 글을 바꾸고, 로그아웃이 시험 기록을 계정에 넣은 뒤 이 폰에서 지움(못 넣으면 로그아웃하지 않고 연결 오류) — 계정 창을 여는 화면이 그대로 열리는지
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 시험 기록 계정 저장 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `app/api/curriculum/blank-note/route.ts` · `app/api/curriculum/option-notes/route.ts` · `app/api/curriculum/quiz-stats/route.ts` · `app/api/curriculum/scripts/route.ts` · `app/api/curriculum/route.ts` · `app/api/curriculum/ask/route.ts` · `app/api/curriculum/words/route.ts` · `app/api/curriculum/fixed-lesson/route.ts` · `app/api/curriculum/frame-lesson/route.ts` · `app/api/curriculum/item-lesson/route.ts` … 24개 더
@@ -759,6 +763,10 @@
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 스크립트 공부 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결
   - 볼 곳: `components/ChatWindow.tsx` · `components/roleplay/CallReplay.tsx` · `components/roleplay/callHooks.ts` · `components/videoLearning/VideoLearningTab.tsx` · `components/roleplay/CallRecap.tsx` · `components/RoleplayPast.tsx` · `components/RoleplayScreen.tsx` · `components/CallHost.tsx` · `components/roleplay/TurnDiagBox.tsx` · `components/roleplay/CallParts.tsx` … 1개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a261231-1-26** (2026-12-31 17:20, 탭 1 · cd7822f) 로그인 창에 카카오·Apple 버튼(서버에 키를 넣어야 보임). 로그인 창을 여는 곳에서 버튼을 눌러 나갔다가 같은 화면으로 돌아오는지
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결
+  - 볼 곳: `components/ChatWindow.tsx` · `components/roleplay/CallParts.tsx` · `components/RoleplayScreen.tsx` · `components/videoLearning/VideoLearningTab.tsx` · `components/videoLearning/VideoPlayer.tsx` · `components/videoLearning/relayPlayer.ts` · `components/roleplay/CallReplay.tsx` · `components/roleplay/callHooks.ts` · `app/api/chat/route.ts` · `app/api/chat/verify/route.ts` … 19개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261231-1-23** (2026-12-31 17:14, 탭 1 · cd7822f) 계정 창의 로그인·로그아웃 안내 글을 바꾸고, 로그아웃이 시험 기록을 계정에 넣은 뒤 이 폰에서 지움(못 넣으면 로그아웃하지 않고 연결 오류) — 계정 창을 여는 화면이 그대로 열리는지
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 시험 기록 계정 저장 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/ChatWindow.tsx` · `components/roleplay/CallParts.tsx` · `app/api/chat/route.ts` · `app/api/roleplay/practice/route.ts` · `app/api/roleplay/turn/route.ts` · `components/roleplay/callHooks.ts` · `app/api/chat/verify/route.ts` · `app/api/roleplay/listen/route.ts` · `app/api/roleplay/review/route.ts` · `app/api/content-discovery/route.ts` … 30개 더
@@ -883,6 +891,10 @@
 - **a261231-1-21** (2026-12-31 17:21, 탭 1 · cba6adae) 첫 화면이 사용자 id를 기다렸다가 기록을 읽음(useIdentity), 못 읽으면 다시 시도. 영어 회화 첫 화면에서 숙제 줄·지난 통화 다섯을 뺌
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 스크립트 공부 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결
   - 볼 곳: `components/AiTutorRow.tsx` · `components/SoloTalkTab.tsx` · `components/SentenceFix.tsx` · `components/rooms/IconPacks.tsx` · `components/invite/InviteWelcome.tsx` · `components/rooms/RoomsScreen.tsx` · `components/invite/InviteButton.tsx` · `components/invite/InviteRewards.tsx` · `components/rooms/TeamSpace.tsx` · `components/rooms/PeopleTab.tsx` … 15개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a261231-1-27** (2026-12-31 17:20, 탭 1 · cd7822f) 로그인 창에 카카오·Apple 버튼(서버에 키를 넣어야 보임). 로그인 창을 여는 곳에서 버튼을 눌러 나갔다가 같은 화면으로 돌아오는지
+  - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 튜터 카드 · 튜터 프로필 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결
+  - 볼 곳: `components/invite/InviteWelcome.tsx` · `components/rooms/MessagesTab.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/RandomScreen.tsx` · `components/rooms/RoomCall.tsx` · `components/rooms/RoomDm.tsx` · `components/rooms/RoomGroups.tsx` · `components/rooms/RoomsScreen.tsx` · `components/AiTutorProfile.tsx` · `app/api/board/route.ts` … 27개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a261231-1-24** (2026-12-31 17:14, 탭 1 · cd7822f) 계정 창의 로그인·로그아웃 안내 글을 바꾸고, 로그아웃이 시험 기록을 계정에 넣은 뒤 이 폰에서 지움(못 넣으면 로그아웃하지 않고 연결 오류) — 계정 창을 여는 화면이 그대로 열리는지
   - 기능: 처음 언어·튜터 고르기 · 사용법 · 새로워진 점 · 공지·제보 게시판 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 시험 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 공부 · 시험 기록 계정 저장 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 칸 설명 · 문장분석 · 사전에서 찾기 · 결제 화면 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트

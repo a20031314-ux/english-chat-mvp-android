@@ -165,7 +165,6 @@
     "accountNoNickname": "ニックネームを決めましょう",
     "accountLoginTitle": "ログイン",
     "accountLoginHint": "テストの記録とマイスクリプトはアカウントに保存され、ほかの端末でも続けられます。通話履歴と録音はこの端末にだけ残ります。",
-    "accountGoogle": "Googleで続ける",
     "accountOr": "または",
     "accountEmailPlaceholder": "メールアドレス",
     "accountEmailSend": "コードを受け取る",
@@ -181,7 +180,6 @@
     "accountErrorSend": "メールを送れませんでした。少ししてからもう一度お試しください。",
     "accountErrorCode": "コードが正しくありません。",
     "accountErrorExpired": "コードの有効期限が切れました。新しいコードを受け取ってください。",
-    "accountErrorGoogle": "Googleでログインできませんでした。",
     "accountErrorNetwork": "接続できません。少ししてからもう一度お試しください。",
     "accountErrorPhoto": "この写真は使えません。別の写真を選んでください。",
     "accountProfileTitle": "プロフィール",
@@ -790,7 +788,9 @@
     "sceneSeen": "視聴済み",
     "sceneGroupCoworker": "職場の同僚",
     "sceneGroupHome": "家・料理",
-    "sceneGroupSights": "観光"
+    "sceneGroupSights": "観光",
+    "accountContinueWith": "{name}で続ける",
+    "accountErrorWith": "{name}でログインできませんでした。"
   },
   "zh": {
     "tutorDemoPlay": "体验 AI 导师",
@@ -958,7 +958,6 @@
     "accountNoNickname": "设置一个昵称吧",
     "accountLoginTitle": "登录",
     "accountLoginHint": "考试记录和我的脚本会保存到账号，在其他设备上也能继续。通话记录和录音只保存在这台设备上。",
-    "accountGoogle": "使用 Google 继续",
     "accountOr": "或",
     "accountEmailPlaceholder": "电子邮箱",
     "accountEmailSend": "获取验证码",
@@ -974,7 +973,6 @@
     "accountErrorSend": "邮件发送失败，请稍后再试。",
     "accountErrorCode": "验证码不正确。",
     "accountErrorExpired": "验证码已过期，请重新获取。",
-    "accountErrorGoogle": "无法使用 Google 登录。",
     "accountErrorNetwork": "无法连接，请稍后再试。",
     "accountErrorPhoto": "无法使用这张照片，请换一张。",
     "accountProfileTitle": "个人资料",
@@ -1583,7 +1581,9 @@
     "sceneSeen": "已看",
     "sceneGroupCoworker": "同事",
     "sceneGroupHome": "家里和做饭",
-    "sceneGroupSights": "观光"
+    "sceneGroupSights": "观光",
+    "accountContinueWith": "使用 {name} 继续",
+    "accountErrorWith": "无法使用 {name} 登录。"
   },
   "vi": {
     "tutorDemoPlay": "Thử gia sư AI",
@@ -1753,7 +1753,6 @@
     "accountNoNickname": "Hãy chọn biệt danh",
     "accountLoginTitle": "Đăng nhập",
     "accountLoginHint": "Kết quả thi và kịch bản của bạn được lưu vào tài khoản và dùng tiếp được trên thiết bị khác. Lịch sử cuộc gọi và bản ghi âm chỉ ở trên điện thoại này.",
-    "accountGoogle": "Tiếp tục với Google",
     "accountOr": "hoặc",
     "accountEmailPlaceholder": "Địa chỉ email",
     "accountEmailSend": "Nhận mã",
@@ -1769,7 +1768,6 @@
     "accountErrorSend": "Không gửi được email. Vui lòng thử lại sau ít phút.",
     "accountErrorCode": "Mã không đúng.",
     "accountErrorExpired": "Mã đã hết hạn. Hãy nhận mã mới.",
-    "accountErrorGoogle": "Không đăng nhập được bằng Google.",
     "accountErrorNetwork": "Không kết nối được. Vui lòng thử lại sau ít phút.",
     "accountErrorPhoto": "Không dùng được ảnh này. Hãy chọn ảnh khác.",
     "accountProfileTitle": "Hồ sơ",
@@ -2379,7 +2377,9 @@
     "sceneSeen": "Đã xem",
     "sceneGroupCoworker": "Đồng nghiệp",
     "sceneGroupHome": "Nhà cửa & nấu ăn",
-    "sceneGroupSights": "Tham quan"
+    "sceneGroupSights": "Tham quan",
+    "accountContinueWith": "Tiếp tục với {name}",
+    "accountErrorWith": "Không đăng nhập được bằng {name}."
   },
   "fr": {
     "tutorDemoPlay": "Essayer le tuteur IA",
@@ -2551,7 +2551,6 @@
     "accountNoNickname": "Choisissez un pseudo",
     "accountLoginTitle": "Connexion",
     "accountLoginHint": "Vos résultats d’examen et vos scripts sont enregistrés dans votre compte et vous suivent sur vos autres appareils. L’historique des appels et les enregistrements restent sur ce téléphone.",
-    "accountGoogle": "Continuer avec Google",
     "accountOr": "ou",
     "accountEmailPlaceholder": "Adresse e-mail",
     "accountEmailSend": "Recevoir un code",
@@ -2567,7 +2566,6 @@
     "accountErrorSend": "Impossible d’envoyer l’e-mail. Réessayez dans un instant.",
     "accountErrorCode": "Ce code n’est pas correct.",
     "accountErrorExpired": "Ce code a expiré. Demandez-en un nouveau.",
-    "accountErrorGoogle": "Connexion avec Google impossible.",
     "accountErrorNetwork": "Connexion impossible. Réessayez dans un instant.",
     "accountErrorPhoto": "Cette photo ne peut pas être utilisée. Choisissez-en une autre.",
     "accountProfileTitle": "Profil",
@@ -3177,7 +3175,9 @@
     "sceneSeen": "Déjà vu",
     "sceneGroupCoworker": "Collègues",
     "sceneGroupHome": "Maison et cuisine",
-    "sceneGroupSights": "Visites touristiques"
+    "sceneGroupSights": "Visites touristiques",
+    "accountContinueWith": "Continuer avec {name}",
+    "accountErrorWith": "Connexion avec {name} impossible."
   },
   "it": {
     "tutorDemoPlay": "Prova il tutor IA",
@@ -3480,7 +3480,6 @@
     "accountNoNickname": "Scegli un nickname",
     "accountLoginTitle": "Accedi",
     "accountLoginHint": "I risultati degli esami e i tuoi copioni vengono salvati nel tuo account e ti seguono sugli altri dispositivi. La cronologia chiamate e le registrazioni restano su questo telefono.",
-    "accountGoogle": "Continua con Google",
     "accountOr": "oppure",
     "accountEmailPlaceholder": "Indirizzo email",
     "accountEmailSend": "Ricevi un codice",
@@ -3496,7 +3495,6 @@
     "accountErrorSend": "Impossibile inviare l’email. Riprova tra poco.",
     "accountErrorCode": "Il codice non è corretto.",
     "accountErrorExpired": "Il codice è scaduto. Richiedine uno nuovo.",
-    "accountErrorGoogle": "Impossibile accedere con Google.",
     "accountErrorNetwork": "Impossibile connettersi. Riprova tra poco.",
     "accountErrorPhoto": "Questa foto non può essere usata. Scegline un’altra.",
     "accountProfileTitle": "Profilo",
@@ -4107,7 +4105,9 @@
     "sceneSeen": "Già visto",
     "sceneGroupCoworker": "Colleghi",
     "sceneGroupHome": "Casa e cucina",
-    "sceneGroupSights": "Visite turistiche"
+    "sceneGroupSights": "Visite turistiche",
+    "accountContinueWith": "Continua con {name}",
+    "accountErrorWith": "Impossibile accedere con {name}."
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -4278,7 +4278,6 @@
     "accountNoNickname": "Escolha um apelido",
     "accountLoginTitle": "Entrar",
     "accountLoginHint": "Seus resultados de provas e seus roteiros são salvos na sua conta e acompanham você em outros aparelhos. O histórico de chamadas e as gravações ficam só neste celular.",
-    "accountGoogle": "Continuar com o Google",
     "accountOr": "ou",
     "accountEmailPlaceholder": "Endereço de e-mail",
     "accountEmailSend": "Receber código",
@@ -4294,7 +4293,6 @@
     "accountErrorSend": "Não foi possível enviar o e-mail. Tente de novo em instantes.",
     "accountErrorCode": "Esse código não está certo.",
     "accountErrorExpired": "O código expirou. Peça um novo.",
-    "accountErrorGoogle": "Não foi possível entrar com o Google.",
     "accountErrorNetwork": "Sem conexão. Tente de novo em instantes.",
     "accountErrorPhoto": "Não dá para usar esta foto. Escolha outra.",
     "accountProfileTitle": "Perfil",
@@ -4904,7 +4902,9 @@
     "sceneSeen": "Já visto",
     "sceneGroupCoworker": "Colegas de trabalho",
     "sceneGroupHome": "Casa e cozinha",
-    "sceneGroupSights": "Passeios turísticos"
+    "sceneGroupSights": "Passeios turísticos",
+    "accountContinueWith": "Continuar com o {name}",
+    "accountErrorWith": "Não foi possível entrar com o {name}."
   },
   "ru": {
     "tutorDemoPlay": "Попробовать ИИ-репетитора",
@@ -5205,7 +5205,6 @@
     "accountNoNickname": "Придумайте ник",
     "accountLoginTitle": "Вход",
     "accountLoginHint": "Результаты экзаменов и ваши скрипты сохраняются в аккаунте и доступны на других устройствах. История звонков и записи голоса остаются только на этом телефоне.",
-    "accountGoogle": "Продолжить с Google",
     "accountOr": "или",
     "accountEmailPlaceholder": "Электронная почта",
     "accountEmailSend": "Получить код",
@@ -5221,7 +5220,6 @@
     "accountErrorSend": "Не удалось отправить письмо. Попробуйте чуть позже.",
     "accountErrorCode": "Код неверный.",
     "accountErrorExpired": "Срок действия кода истёк. Получите новый.",
-    "accountErrorGoogle": "Не удалось войти через Google.",
     "accountErrorNetwork": "Нет соединения. Попробуйте чуть позже.",
     "accountErrorPhoto": "Это фото нельзя использовать. Выберите другое.",
     "accountProfileTitle": "Профиль",
@@ -5832,7 +5830,9 @@
     "sceneSeen": "Просмотрено",
     "sceneGroupCoworker": "Коллеги",
     "sceneGroupHome": "Дом и готовка",
-    "sceneGroupSights": "Достопримечательности"
+    "sceneGroupSights": "Достопримечательности",
+    "accountContinueWith": "Продолжить с {name}",
+    "accountErrorWith": "Не удалось войти через {name}."
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
@@ -6004,7 +6004,6 @@
     "accountNoNickname": "Pilih nama panggilan",
     "accountLoginTitle": "Masuk",
     "accountLoginHint": "Hasil ujian dan skripmu disimpan ke akun dan bisa dilanjutkan di perangkat lain. Riwayat panggilan dan rekaman hanya ada di ponsel ini.",
-    "accountGoogle": "Lanjutkan dengan Google",
     "accountOr": "atau",
     "accountEmailPlaceholder": "Alamat email",
     "accountEmailSend": "Kirim kode",
@@ -6020,7 +6019,6 @@
     "accountErrorSend": "Email tidak terkirim. Coba lagi sebentar lagi.",
     "accountErrorCode": "Kodenya salah.",
     "accountErrorExpired": "Kode sudah kedaluwarsa. Minta kode baru.",
-    "accountErrorGoogle": "Tidak bisa masuk dengan Google.",
     "accountErrorNetwork": "Tidak bisa terhubung. Coba lagi sebentar lagi.",
     "accountErrorPhoto": "Foto ini tidak bisa dipakai. Pilih foto lain.",
     "accountProfileTitle": "Profil",
@@ -6630,7 +6628,9 @@
     "sceneSeen": "Sudah ditonton",
     "sceneGroupCoworker": "Rekan kerja",
     "sceneGroupHome": "Rumah & memasak",
-    "sceneGroupSights": "Wisata"
+    "sceneGroupSights": "Wisata",
+    "accountContinueWith": "Lanjutkan dengan {name}",
+    "accountErrorWith": "Tidak bisa masuk dengan {name}."
   },
   "ar": {
     "tutorDemoPlay": "جرّب المعلّم الذكي",
@@ -6798,7 +6798,6 @@
     "accountNoNickname": "اختر اسمًا مستعارًا",
     "accountLoginTitle": "تسجيل الدخول",
     "accountLoginHint": "تُحفظ نتائج اختباراتك ونصوصك في حسابك وتنتقل معك إلى أجهزتك الأخرى. أما سجل المكالمات والتسجيلات الصوتية فتبقى على هذا الهاتف فقط.",
-    "accountGoogle": "المتابعة باستخدام Google",
     "accountOr": "أو",
     "accountEmailPlaceholder": "البريد الإلكتروني",
     "accountEmailSend": "احصل على رمز",
@@ -6814,7 +6813,6 @@
     "accountErrorSend": "تعذّر إرسال الرسالة. حاول مرة أخرى بعد قليل.",
     "accountErrorCode": "الرمز غير صحيح.",
     "accountErrorExpired": "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.",
-    "accountErrorGoogle": "تعذّر تسجيل الدخول باستخدام Google.",
     "accountErrorNetwork": "تعذّر الاتصال. حاول مرة أخرى بعد قليل.",
     "accountErrorPhoto": "لا يمكن استخدام هذه الصورة. اختر صورة أخرى.",
     "accountProfileTitle": "الملف الشخصي",
@@ -7423,7 +7421,9 @@
     "sceneSeen": "تمت المشاهدة",
     "sceneGroupCoworker": "زملاء العمل",
     "sceneGroupHome": "البيت والطبخ",
-    "sceneGroupSights": "زيارة المعالم"
+    "sceneGroupSights": "زيارة المعالم",
+    "accountContinueWith": "المتابعة باستخدام {name}",
+    "accountErrorWith": "تعذّر تسجيل الدخول باستخدام {name}."
   },
   "th": {
     "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
@@ -7591,7 +7591,6 @@
     "accountNoNickname": "ตั้งชื่อเล่นกัน",
     "accountLoginTitle": "เข้าสู่ระบบ",
     "accountLoginHint": "ผลสอบและสคริปต์ของคุณจะถูกบันทึกลงบัญชีและใช้ต่อบนอุปกรณ์อื่นได้ ส่วนประวัติการโทรและเสียงที่อัดไว้จะอยู่ในโทรศัพท์เครื่องนี้เท่านั้น",
-    "accountGoogle": "ดำเนินการต่อด้วย Google",
     "accountOr": "หรือ",
     "accountEmailPlaceholder": "อีเมล",
     "accountEmailSend": "รับรหัส",
@@ -7607,7 +7606,6 @@
     "accountErrorSend": "ส่งอีเมลไม่สำเร็จ ลองใหม่อีกสักครู่",
     "accountErrorCode": "รหัสไม่ถูกต้อง",
     "accountErrorExpired": "รหัสหมดอายุแล้ว ขอรหัสใหม่",
-    "accountErrorGoogle": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ",
     "accountErrorNetwork": "เชื่อมต่อไม่ได้ ลองใหม่อีกสักครู่",
     "accountErrorPhoto": "ใช้รูปนี้ไม่ได้ โปรดเลือกรูปอื่น",
     "accountProfileTitle": "โปรไฟล์",
@@ -8216,7 +8214,9 @@
     "sceneSeen": "ดูแล้ว",
     "sceneGroupCoworker": "เพื่อนร่วมงาน",
     "sceneGroupHome": "บ้านและทำอาหาร",
-    "sceneGroupSights": "เที่ยวชมสถานที่"
+    "sceneGroupSights": "เที่ยวชมสถานที่",
+    "accountContinueWith": "ดำเนินการต่อด้วย {name}",
+    "accountErrorWith": "เข้าสู่ระบบด้วย {name} ไม่สำเร็จ"
   },
   "hi": {
     "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
@@ -8384,7 +8384,6 @@
     "accountNoNickname": "एक उपनाम चुनें",
     "accountLoginTitle": "साइन इन",
     "accountLoginHint": "आपके परीक्षा रिकॉर्ड और स्क्रिप्ट खाते में सेव होते हैं और दूसरे डिवाइस पर भी मिलते हैं। कॉल इतिहास और रिकॉर्डिंग सिर्फ़ इसी फ़ोन में रहती हैं।",
-    "accountGoogle": "Google के साथ जारी रखें",
     "accountOr": "या",
     "accountEmailPlaceholder": "ईमेल पता",
     "accountEmailSend": "कोड पाएँ",
@@ -8400,7 +8399,6 @@
     "accountErrorSend": "ईमेल नहीं भेजा जा सका। थोड़ी देर में फिर कोशिश करें।",
     "accountErrorCode": "यह कोड सही नहीं है।",
     "accountErrorExpired": "कोड की समय-सीमा खत्म हो गई। नया कोड लें।",
-    "accountErrorGoogle": "Google से साइन इन नहीं हो सका।",
     "accountErrorNetwork": "कनेक्ट नहीं हो पा रहा। थोड़ी देर में फिर कोशिश करें।",
     "accountErrorPhoto": "यह फ़ोटो इस्तेमाल नहीं हो सकती। कोई दूसरी फ़ोटो चुनें।",
     "accountProfileTitle": "प्रोफ़ाइल",
@@ -9009,6 +9007,8 @@
     "sceneSeen": "देखा हुआ",
     "sceneGroupCoworker": "सहकर्मी",
     "sceneGroupHome": "घर और खाना",
-    "sceneGroupSights": "घूमना-फिरना"
+    "sceneGroupSights": "घूमना-फिरना",
+    "accountContinueWith": "{name} के साथ जारी रखें",
+    "accountErrorWith": "{name} से साइन इन नहीं हो सका।"
   }
 }

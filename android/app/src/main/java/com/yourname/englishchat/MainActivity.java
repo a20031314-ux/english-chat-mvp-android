@@ -9,9 +9,11 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(WebReaderPlugin.class);
         registerPlugin(InviteLinkPlugin.class);
+        registerPlugin(LoginReturnPlugin.class);
         super.onCreate(savedInstanceState);
         handleCapturedText(getIntent());
         InviteLinkPlugin.deliverLink(getIntent());
+        LoginReturnPlugin.deliverLink(getIntent());
     }
 
     @Override
