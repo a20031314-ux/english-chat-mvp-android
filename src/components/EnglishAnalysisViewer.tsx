@@ -1,6 +1,5 @@
 "use client";
 
-import { FindInMy } from "@/components/FindInMy";
 import { useEffect, useRef, useState } from "react";
 import type { UICopy } from "@/lib/copy";
 import type {
@@ -115,7 +114,6 @@ export function EnglishAnalysisViewer({
               ui={ui}
               locale={locale}
               onRange={onRange}
-              onDone={closeAll}
             />
           )}
         </div>
@@ -129,13 +127,11 @@ function SentenceTab({
   ui,
   locale,
   onRange,
-  onDone,
 }: {
   session: EnglishAnalysisSession;
   ui: UICopy;
   locale: string;
   onRange: (start: number, end: number) => void;
-  onDone: () => void;
 }) {
   const analysisApi = useEnglishAnalysisOptional();
   const learningLanguage = useLearningLanguageOptional();
@@ -448,7 +444,6 @@ function SentenceTab({
         onNote={setNote}
         onDelete={(threadId) => setNote(deleteAskThread(noteIdentity, threadId))}
       />
-      <FindInMy key={`find-${askWords}`} ui={ui} text={askWords} sentence={sentence} language={targetLanguage} locale={locale} onDone={onDone} />
       <SentenceAskThreads
         ui={ui}
         note={note}

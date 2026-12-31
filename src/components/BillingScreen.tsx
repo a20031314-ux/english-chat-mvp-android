@@ -2,6 +2,7 @@
 
 import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { sentenceFixOpen } from "@/lib/sentenceFixOpen";
+import { useVideoOpen } from "@/lib/videoOpen";
 import { PRIVACY_POLICY_URL, subscriptionStoreName, subscriptionTermsUrl, turnDiagnosticsEnabled } from "@/lib/platform";
 import {
   createContext,
@@ -66,7 +67,7 @@ type PlanSummary = {
 };
 
 /** What a plan gives, one short line each, from the server's terms. */
-function planLines(terms: PlanSummary, ui: UICopy, chatOpen: boolean): string[] {
+function planLines(terms: PlanSummary, ui: UICopy, { chat, video }: { chat: boolean; video: boolean }): string[] {
   const lines: string[] = [];
   if (terms.dailyCallMinutes !== null) {
     const days = terms.callWindowDays ?? 1;
@@ -80,16 +81,17 @@ function planLines(terms: PlanSummary, ui: UICopy, chatOpen: boolean): string[] 
     lines.push(ui.planLinePoints.replace("{points}", String(terms.monthlyGrantPoints)));
   }
   // 하루 횟수는 쓸 곳이 보일 때만: 채팅(lib/aiChat.ts) 아니면 문장 고치기(lib/sentenceFixOpen.ts), 둘 다 숨김이면 줄 없음.
-  if (chatOpen) {
+  if (chat) {
     lines.push(terms.dailyChat === null ? ui.planLineChatUnlimited : ui.planLineChat.replace("{n}", String(terms.dailyChat)));
   } else if (sentenceFixOpen()) {
     lines.push(terms.dailyChat === null ? ui.planLineFixUnlimited : ui.planLineFix.replace("{n}", String(terms.dailyChat)));
   }
-  lines.push(
-    terms.libraryOpen
-      ? ui.planLineLibrary
-      : ui.planLineLibraryTrial.replace("{n}", String(FREE_CATALOG_TRIAL_COUNT)),
-  );
+  // 영상 줄도 영상 학습 탭이 남은 사람에게만(lib/videoOpen.ts).
+  if (video) {
+    lines.push(terms.libraryOpen ? ui.planLineLibrary : ui.planLineLibraryTrial.replace("{n}", String(FREE_CATALOG_TRIAL_COUNT)));
+  }
+  // 유료 플랜은 모두 광고가 없다(사용자 2026-12-31 — 숨긴 문장 고치기 횟수 자리).
+  lines.push(ui.planLineNoAds);
   return lines;
 }
 
@@ -110,7 +112,7 @@ export function BillingOpenButton({ ui }: { ui: UICopy }) {
   const { openBilling } = useBillingUi();
   const { isPremium, tier } = usePremium();
   return (
-    <div className="ml-auto flex items-center gap-2">
+    <div className="flex items-center gap-2">
       <HeaderImportPoints ui={ui} onOpen={openBilling} />
       <button
         type="button"
@@ -218,6 +220,7 @@ export function BillingScreen({
     setPremiumForUi,
   } = usePremium();
   const chatOpen = useAiChatOpen();
+  const videoTab = useVideoOpen();
   const [isPurchasing, setIsPurchasing] = useState(false);
   const [isRestoring, setIsRestoring] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -441,7 +444,7 @@ export function BillingScreen({
                 >
                   <p className="text-sm font-semibold text-white">{name}</p>
                   <ul className="mt-1.5 space-y-1 text-[13px] text-slate-300">
-                    {planLines(termsOf(offer.tier), ui, chatOpen).map((line) => (
+                    {planLines(termsOf(offer.tier), ui, { chat: chatOpen, video: videoTab }).map((line) => (
                       <li key={line} className="flex gap-2">
                         <span className="text-slate-500" aria-hidden>
                           ·
