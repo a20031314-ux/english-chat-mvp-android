@@ -747,7 +747,8 @@
     "purposeWork": "ビジネス",
     "purposeInterview": "面接",
     "opicAsked": "試験の質問",
-    "opicSituation": "与えられた状況"
+    "opicSituation": "与えられた状況",
+    "callPause": "一時停止"
   },
   "zh": {
     "tutorDemoPlay": "体验 AI 导师",
@@ -1497,7 +1498,8 @@
     "purposeWork": "商务",
     "purposeInterview": "面试",
     "opicAsked": "考试问题",
-    "opicSituation": "题目给出的情景"
+    "opicSituation": "题目给出的情景",
+    "callPause": "暂停"
   },
   "vi": {
     "tutorDemoPlay": "Thử gia sư AI",
@@ -2250,7 +2252,8 @@
     "purposeWork": "Kinh doanh",
     "purposeInterview": "Phỏng vấn",
     "opicAsked": "Câu hỏi thi",
-    "opicSituation": "Tình huống cho sẵn"
+    "opicSituation": "Tình huống cho sẵn",
+    "callPause": "Tạm dừng"
   },
   "fr": {
     "tutorDemoPlay": "Essayer le tuteur IA",
@@ -3005,7 +3008,8 @@
     "purposeWork": "Affaires",
     "purposeInterview": "Entretiens",
     "opicAsked": "Question de l'examen",
-    "opicSituation": "Situation donnée"
+    "opicSituation": "Situation donnée",
+    "callPause": "Mettre en pause"
   },
   "it": {
     "tutorDemoPlay": "Prova il tutor IA",
@@ -3892,7 +3896,8 @@
     "purposeWork": "Affari",
     "purposeInterview": "Colloqui",
     "opicAsked": "Domanda d'esame",
-    "opicSituation": "Situazione assegnata"
+    "opicSituation": "Situazione assegnata",
+    "callPause": "Metti in pausa"
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -4646,7 +4651,8 @@
     "purposeWork": "Negócios",
     "purposeInterview": "Entrevistas",
     "opicAsked": "Pergunta da prova",
-    "opicSituation": "Situação dada"
+    "opicSituation": "Situação dada",
+    "callPause": "Pausar"
   },
   "ru": {
     "tutorDemoPlay": "Попробовать ИИ-репетитора",
@@ -5531,7 +5537,8 @@
     "purposeWork": "Бизнес",
     "purposeInterview": "Собеседования",
     "opicAsked": "Вопрос экзамена",
-    "opicSituation": "Заданная ситуация"
+    "opicSituation": "Заданная ситуация",
+    "callPause": "Пауза"
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
@@ -6286,7 +6293,8 @@
     "purposeWork": "Bisnis",
     "purposeInterview": "Wawancara",
     "opicAsked": "Pertanyaan ujian",
-    "opicSituation": "Situasi yang diberikan"
+    "opicSituation": "Situasi yang diberikan",
+    "callPause": "Jeda"
   },
   "ar": {
     "tutorDemoPlay": "جرّب المعلّم الذكي",
@@ -7036,7 +7044,8 @@
     "purposeWork": "الأعمال",
     "purposeInterview": "مقابلات العمل",
     "opicAsked": "سؤال الاختبار",
-    "opicSituation": "الموقف المعطى"
+    "opicSituation": "الموقف المعطى",
+    "callPause": "إيقاف مؤقت"
   },
   "th": {
     "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
@@ -7786,7 +7795,8 @@
     "purposeWork": "ธุรกิจ",
     "purposeInterview": "สัมภาษณ์งาน",
     "opicAsked": "คำถามในข้อสอบ",
-    "opicSituation": "สถานการณ์ที่กำหนด"
+    "opicSituation": "สถานการณ์ที่กำหนด",
+    "callPause": "หยุดชั่วคราว"
   },
   "hi": {
     "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
@@ -8536,6 +8546,7 @@
     "purposeWork": "कारोबार",
     "purposeInterview": "इंटरव्यू",
     "opicAsked": "परीक्षा का प्रश्न",
-    "opicSituation": "दी गई स्थिति"
+    "opicSituation": "दी गई स्थिति",
+    "callPause": "रोकें"
   }
 }

@@ -687,6 +687,8 @@ export async function fetchDirection(input: {
    * read it.
    */
   signals?: { hesitationMs: number; attempts: number };
+  /** 지난 차례 뒤로 일시정지해 둔 시간 — 서버가 통화 시간에서 뺀다(pauseClock.ts). */
+  pausedMs?: number;
   /**
    * The ready line the turn will open with, as soon as the server names it and
    * before the rest of the answer exists. There to be fetched, not played: the
@@ -719,6 +721,7 @@ export async function fetchDirection(input: {
     context: input.request.context ?? "",
     nativeLanguage: input.nativeLanguage,
     ...(input.signals ? { learnerSignals: input.signals } : {}),
+    ...(input.pausedMs ? { pausedMs: input.pausedMs } : {}),
   });
 
   if (streamingWorks) {

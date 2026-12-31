@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TurnWaitPicker } from "@/components/speech/CallKit";
+import { TurnWaitPicker, TutorSpeedPicker } from "@/components/speech/CallKit";
 import { tutorChoices, type TutorGender } from "@/lib/chatPartner";
 import type { UICopy } from "@/lib/copy";
 import { wordQuizOpen } from "@/lib/exams";
@@ -9,7 +9,6 @@ import { setTalkShare, talkShareOn } from "@/lib/curriculum/talkQuiz";
 import { getLearningLanguage } from "@/lib/learningLanguages";
 import { useTutorGender, writeTutorGender } from "@/lib/tutorGender";
 import { bilingualPossible, readTutorLanguage, writeTutorLanguage, type TutorLanguage } from "@/lib/tutorLanguage";
-import { TUTOR_SPEEDS, useTutorSpeed, writeTutorSpeed } from "@/lib/tutorSpeed";
 
 const chosenStyle = "bg-platinum text-slate-900";
 const otherStyle = "text-slate-200 hover:bg-white/10";
@@ -35,7 +34,6 @@ export function TutorSettings({
   const [tutorLanguage, setTutorLanguage] = useState<TutorLanguage>(readTutorLanguage);
   const [talkShare, setTalkShareState] = useState(talkShareOn);
   const gender = useTutorGender(targetLanguage);
-  const speed = useTutorSpeed();
   const own = getLearningLanguage(targetLanguage).nativeLabel;
   return (
     <div data-tutor-settings className={className}>
@@ -78,22 +76,7 @@ export function TutorSettings({
           ))}
         </div>
       </div>
-      <div className="border-t border-line px-3 py-2" data-tutor-speed>
-        <p className="text-meta text-slate-400">{ui.tutorSpeed} ×</p>
-        <div className="mt-1 flex gap-0.5" role="group" aria-label={ui.tutorSpeed}>
-          {TUTOR_SPEEDS.map((one) => (
-            <button
-              key={one}
-              type="button"
-              aria-pressed={speed === one}
-              onClick={() => writeTutorSpeed(one)}
-              className={`min-w-0 flex-1 rounded-lg py-1 text-meta tabular-nums ${speed === one ? chosenStyle : otherStyle}`}
-            >
-              {one}
-            </button>
-          ))}
-        </div>
-      </div>
+      <TutorSpeedPicker ui={ui} className="border-t border-line px-3 py-2" />
       <TurnWaitPicker ui={ui} className="border-t border-line px-3 py-2" />
       {/* 대화의 튜터 문장을 모두의 퀴즈 예문으로(걸러서, lib/curriculum/talkQuiz.ts — 기본 켬, 처리방침 2026-11-01). 단어 퀴즈가 있는 언어만(보내는 곳이 퀴즈라). */}
       {wordQuizOpen(targetLanguage) ? (

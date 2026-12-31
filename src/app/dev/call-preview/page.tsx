@@ -74,7 +74,7 @@ function Preview() {
           coach={params.get("caption") === "1" ? null : coachCard}
           mode={{ icon: "📞", name: ui.homeTabCall, onInfo: noop }}
         />
-        <CallControls ui={ui} canAnswer captions={false} onMissed={noop} onToggleCaptions={noop} onHint={noop} onEnd={noop} leaving={params.get("leaving") === "1"} help={params.get("help") !== "0"} />
+        <CallControls ui={ui} canAnswer captions={false} onMissed={noop} onToggleCaptions={noop} onHint={noop} onPause={noop} onEnd={noop} leaving={params.get("leaving") === "1"} help={params.get("help") !== "0"} />
       </div>
     );
   }

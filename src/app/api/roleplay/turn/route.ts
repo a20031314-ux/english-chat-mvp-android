@@ -148,6 +148,7 @@ export async function POST(request: NextRequest) {
         sessionId,
         Date.now(),
         parseOffset(request.headers.get(TZ_OFFSET_HEADER)),
+        readCount(body.pausedMs),
       );
       if (!charge.ok) {
         return jsonWithCors(

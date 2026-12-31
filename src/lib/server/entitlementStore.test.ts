@@ -266,3 +266,15 @@ test("채팅 맛보기: 대본 앱 무료만 평생 10통, 쓰면 줄고 다른 
   assert.equal(await chatTrialLeft("chat-trial", newFree), 0);
   assert.equal(await claimChatTrial("chat-trial", termsFor("lite")), false);
 });
+
+test("time the call was paused is not charged, but a turn never counts for nothing", async () => {
+  const t0 = Date.UTC(2026, 11, 31, 3);
+  const minute = 60_000;
+  const start = await chargeRoleplayTurn("rc:pause", LITE, "p", t0, 540);
+  const afterPause = await chargeRoleplayTurn("rc:pause", LITE, "p", t0 + 10 * minute, 540, 10 * minute - 20_000);
+  assert.equal(start.todayLeftMs! - afterPause.todayLeftMs!, 20_000);
+  const allPaused = await chargeRoleplayTurn("rc:pause", LITE, "p", t0 + 20 * minute, 540, 99 * minute);
+  assert.equal(afterPause.todayLeftMs! - allPaused.todayLeftMs!, 3_000);
+  const plain = await chargeRoleplayTurn("rc:pause", LITE, "p", t0 + 30 * minute, 540);
+  assert.equal(allPaused.todayLeftMs! - plain.todayLeftMs!, minute);
+});

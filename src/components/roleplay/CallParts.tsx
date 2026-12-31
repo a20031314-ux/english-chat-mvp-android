@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { MyAvatarFace } from "@/components/account/AccountCard";
 import { BodyLayer } from "@/components/FullScreenLayer";
-import { CallButton, CallButtonRow, CallCaption, CHAT_FACE_SIZE, formatCallTime, SpeakingRing, TalkingBars, TurnWaitPicker, useCallClock } from "@/components/speech/CallKit";
+import { CallButton, CallButtonRow, CallCaption, CHAT_FACE_SIZE, formatCallTime, SpeakingRing, TalkingBars, TurnWaitPicker, TutorSpeedPicker, useCallClock } from "@/components/speech/CallKit";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { useTutorGender } from "@/lib/tutorGender";
 import type { UICopy } from "@/lib/copy";
@@ -51,7 +51,10 @@ export function CallStage({
   gender,
   onCaptionTap,
   mode,
+  paused = false,
 }: {
+  /** 일시정지 중 — 통화 시간이 멈춘다. */
+  paused?: boolean;
   /** 열린 통화 — 맨 위에 "통화" · ⓘ(누르면 설명창, CallModeInfo). 대본 장면엔 없음. */
   mode?: { icon: string; name: string; onInfo: () => void };
   /** 자막 줄을 누름 — 그 줄의 해석을 펴고 접는다(2026-11-03). */
@@ -70,7 +73,7 @@ export function CallStage({
 }) {
   const chosen = useTutorGender(language);
   const partner = chatPartnerForLanguage(language, gender ?? chosen);
-  const clock = useCallClock();
+  const clock = useCallClock(!paused);
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-call-stage>
       {mode ? (
@@ -171,7 +174,7 @@ function CoachCardView({ card }: { card: CoachCard }) {
 }
 
 /**
- * 통화 중 아래 버튼 넷: 🙉 못 알아들었어요 · 💬 자막 · 💡 힌트 · 끝내기(빨강).
+ * 통화 중 아래 버튼 다섯: 🙉 못 알아들었어요 · 💬 자막 · 일시정지 · 💡 힌트 · 끝내기(빨강).
  * 끝내기는 통화를 내려놓는 것 — 기록에 남아 통화 기록에서 이어서 할 수 있다(예전 "중단").
  * 그냥 대화는 튜터가 끊지 않는다(2026-11-06) — 튜터가 작별 인사를 한 차례(leaving)엔 끝내기가 눈에 띄게, 다시 말하면 그대로 이어짐.
  */
@@ -182,6 +185,7 @@ export function CallControls({
   onMissed,
   onToggleCaptions,
   onHint,
+  onPause,
   onEnd,
   leaving = false,
   help = true,
@@ -193,6 +197,7 @@ export function CallControls({
   onMissed: () => void;
   onToggleCaptions: () => void;
   onHint: () => void;
+  onPause: () => void;
   onEnd: () => void;
   /** 튜터가 작별로 읽은 차례 — 끝내기를 강조. */
   leaving?: boolean;
@@ -203,9 +208,45 @@ export function CallControls({
     <CallButtonRow>
       <CallButton icon="🙉" label={ui.roleplayMissed} onClick={onMissed} disabled={!canAnswer} hidden={!help} />
       <CallButton icon="💬" label={ui.roleplayCaptions} onClick={onToggleCaptions} pressed={captions} />
+      <CallButton icon={<PauseIcon />} label={ui.callPause} onClick={onPause} />
       <CallButton icon="💡" label={ui.missionHint} onClick={onHint} disabled={!canAnswer} hidden={!help} />
       <CallButton icon="📞" label={ui.roleplayPause} onClick={onEnd} tone="end" callout={leaving} />
     </CallButtonRow>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <svg aria-hidden width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <rect x="6" y="5" width="4" height="14" rx="1" />
+      <rect x="14" y="5" width="4" height="14" rx="1" />
+    </svg>
+  );
+}
+
+/**
+ * 일시정지 화면(사용자 2026-12-31): 마이크·튜터 소리·통화 시간이 멈춘 동안 말 빠르기와 내 말 기다리기를 바꾸고 이어서 하기.
+ * 통화를 통째로 덮는다 — 멈춘 것인지 한눈에 보이게. 이어서 하면 튜터가 말하던 줄은 처음부터 다시 말한다.
+ */
+export function CallPauseScreen({ ui, onResume, onEnd }: { ui: UICopy; onResume: () => void; onEnd: () => void }) {
+  return (
+    <BodyLayer>
+      <div data-call-paused role="dialog" aria-modal="true" aria-label={ui.callPause} className="fixed inset-0 z-[140] flex flex-col overflow-y-auto bg-surface px-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(2.5rem+env(safe-area-inset-top))]">
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
+          <h2 className="text-heading font-semibold text-ink">{ui.callPause}</h2>
+          <TutorSpeedPicker ui={ui} className="mt-8" />
+          <TurnWaitPicker ui={ui} className="mt-8" />
+          <div className="mt-auto flex flex-col gap-2 pt-10">
+            <button type="button" autoFocus onClick={onResume} className="min-h-12 w-full rounded-xl bg-platinum px-4 text-body font-semibold text-slate-900">
+              {ui.roleplayResume}
+            </button>
+            <button type="button" onClick={onEnd} className="min-h-12 w-full px-4 text-note text-bad">
+              {ui.roleplayPause}
+            </button>
+          </div>
+        </div>
+      </div>
+    </BodyLayer>
   );
 }
 

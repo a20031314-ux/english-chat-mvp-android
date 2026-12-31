@@ -7,17 +7,28 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 import type { UICopy } from "@/lib/copy";
+import { TUTOR_SPEEDS, useTutorSpeed, writeTutorSpeed } from "@/lib/tutorSpeed";
 import { TURN_WAITS, useTurnWait, writeTurnWait } from "@/lib/turnWait";
 
-/** 통화를 연 뒤로 흐른 시간 m:ss — 1초마다. */
-export function useCallClock(): string {
-  const [startedAt] = useState(() => Date.now());
-  const [now, setNow] = useState(startedAt);
+/** 통화를 연 뒤로 흐른 시간 m:ss — 1초마다. `running`이 false인 동안(일시정지)은 멈춘다. */
+export function useCallClock(running = true): string {
+  const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-  return formatCallTime(Math.floor((now - startedAt) / 1000));
+    if (!running) return;
+    let last = Date.now();
+    const add = () => {
+      const now = Date.now();
+      const step = now - last;
+      last = now;
+      setElapsed((value) => value + step);
+    };
+    const timer = window.setInterval(add, 1000);
+    return () => {
+      window.clearInterval(timer);
+      add();
+    };
+  }, [running]);
+  return formatCallTime(Math.floor(elapsed / 1000));
 }
 
 export function formatCallTime(seconds: number): string {
@@ -95,7 +106,7 @@ export function CallButton({
   callout = false,
   hidden = false,
 }: {
-  icon: string;
+  icon: ReactNode;
   label: string;
   onClick: () => void;
   disabled?: boolean;
@@ -184,6 +195,29 @@ export const CALL_CAPTIONS_KEY = "roleplayCaptions";
 
 /** AI 통화 자막의 해석 켬/끔 — 자막 줄을 누르면 바뀌고 다음 통화도 그대로(2026-11-06 사용자 "자막 해석도 켜고 끌 수 있게", 예전엔 누른 그 줄만). */
 export const CALL_MEANING_KEY = "callMeaning.v1";
+
+/** 튜터 말 빠르기(lib/tutorSpeed.ts) — 튜터 설정과 통화 일시정지 화면이 같이 씀. 다음에 내는 소리부터 바뀐다. */
+export function TutorSpeedPicker({ ui, className = "" }: { ui: UICopy; className?: string }) {
+  const speed = useTutorSpeed();
+  return (
+    <div data-tutor-speed className={className}>
+      <p className="text-meta text-slate-400">{ui.tutorSpeed} ×</p>
+      <div className="mt-1 flex gap-0.5" role="group" aria-label={ui.tutorSpeed}>
+        {TUTOR_SPEEDS.map((one) => (
+          <button
+            key={one}
+            type="button"
+            aria-pressed={speed === one}
+            onClick={() => writeTutorSpeed(one)}
+            className={`min-w-0 flex-1 rounded-lg py-1 text-meta tabular-nums ${speed === one ? "bg-platinum text-slate-900" : "text-slate-200 hover:bg-white/10"}`}
+          >
+            {one}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /**
  * 내 말 기다리기(lib/turnWait.ts, 사용자 2026-11-23): 0.9~2초 다섯 칸 — 채팅 ⋮(말 빠르기 아래)와 통화 ⓘ 창이 같이 씀.

@@ -74,7 +74,7 @@
 
 어디서나 뜨는 층
   AI 통화 CallHost(startCall · openCall) → RoleplayScreen
-     통화 중: roleplay/CallParts CallStage(맨 위 📞 통화 ⓘ → CallModeInfo 설명창 — 처음 한 번 저절로, callInfoSeen.v1 이 폰 · 위 튜터 이름·💬 자막 · 아래 내 사진) · CallControls(🙉 · 💡 — 막혔을 때만)
+     통화 중: roleplay/CallParts CallStage(맨 위 📞 통화 ⓘ → CallModeInfo 설명창 — 처음 한 번 저절로, callInfoSeen.v1 이 폰 · 위 튜터 이름·💬 자막 · 아래 내 사진) · CallControls(🙉 · 💡 — 막혔을 때만, 일시정지 → CallPauseScreen 말 빠르기 · 내 말 기다리기 · 이어서 하기 · 끊기, 앱을 나가면 저절로 멈춤, 멈춘 시간은 roleplay/pauseClock.ts가 통화 시간과 서버 셈에서 뺌)
        튜터는 대화만(감독 free — 요즘 배운 것 lib/roleplay/recentLearned.ts 장부 최근 7일 퀴즈 낱말·표현 → recent 화제에 녹이기만, 가끔 내 쪽 것 설명해 달라고)
        교정 = 코치 띠(CallParts CoachCardView — 카드만, 얼굴 없음·소리 없음, 뜨면 아래 반을 넓히고 내 얼굴을 줄임): 따라 말하면 앱 채점 transcriptMarks.ts gradeRedo(✓·한 번 더), 튜터에겐 redo만(맞장구)
      끝: CallSummary · 튜터 메모 · 이렇게도 말할 수 있었어요(roleplay/CallReplay — 장면 ReplayPlayer) · 대본(CallPages) · 통화 정리(roleplay/CallRecap — 줄마다 같이 배우기 studyMap/StudyChips → openLesson · 🔎 사전에서 찾기)
