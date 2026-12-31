@@ -10,7 +10,10 @@ import {
   questionTask,
   reportPrompt,
 } from "@/lib/exam/opic/analysis";
+import { askedParts } from "@/lib/exam/opic/asked";
 import type { Kind } from "@/lib/exam/opic/question";
+import { examine } from "@/lib/exam/opic/rules";
+import { VERDICT_PROMPT, parseVerdict } from "@/lib/exam/opic/verdict";
 import { coerceLanguageCode, interfaceLanguagePromptLabel } from "@/lib/learningLanguages";
 import { corsPreflightResponse, jsonWithCors } from "@/lib/server/cors";
 import { completeChat } from "@/lib/server/llm";
@@ -85,17 +88,22 @@ export async function POST(request: NextRequest) {
       if (!(await opicAllowed(request, "opicAnswer"))) return limited();
       await meterRequest(request, "opicAnswer");
       const item = list[0]!;
+      // 규칙 채점(rules.ts)이 모르는 것도 함께 묻기 — 지금은 견주는 스크립트(scripts/opic-score.mjs)만 켠다.
+      const asked = body.checks === true && isAnswered(item) ? askedParts(item.question) : null;
+      const slips = asked ? examine({ id: "", kind: item.kind, text: item.question }, { ...item, text: item.answer }).slips : [];
       const completion = await completeChat(client, "opicAnswer", {
         messages: [
-          { role: "system", content: answerPrompt(ui) },
-          { role: "user", content: JSON.stringify(forModel(item)) },
+          { role: "system", content: asked ? `${answerPrompt(ui)}\n\n${VERDICT_PROMPT}` : answerPrompt(ui) },
+          { role: "user", content: JSON.stringify({ ...forModel(item), ...(asked ? { asked, maybe_slips: slips } : {}) }) },
         ],
         response_format: { type: "json_object" },
         max_tokens: 2000,
       });
       void recordTokens("opicAnswer", completion.usage);
-      const notes = parseAnswer(completion.choices[0]?.message?.content ?? "", { text: item.answer, unsure: item.unsure });
-      return notes ? jsonWithCors(request, notes) : failed();
+      const raw = completion.choices[0]?.message?.content ?? "";
+      const notes = parseAnswer(raw, { text: item.answer, unsure: item.unsure });
+      if (!notes) return failed();
+      return jsonWithCors(request, asked ? { ...notes, verdict: parseVerdict(raw, asked.length, slips.length) } : notes);
     }
     if (body.part === "report") {
       // 한 문제씩 푸는 연습은 모의고사와 따로 센다.

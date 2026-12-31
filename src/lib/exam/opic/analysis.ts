@@ -160,7 +160,7 @@ const lines = (value: unknown, count: number, max = 200) =>
   (Array.isArray(value) ? value : []).map((entry) => text(entry, max)).filter(Boolean).slice(0, count);
 const record = (value: unknown) => (typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {});
 
-function json(raw: string): Record<string, unknown> | null {
+export function json(raw: string): Record<string, unknown> | null {
   const from = raw.indexOf("{");
   const to = raw.lastIndexOf("}");
   if (from < 0 || to <= from) return null;
@@ -207,7 +207,7 @@ export function parseAnswer(raw: string, heard: Pick<Heard, "text" | "unsure">):
 const REACHED: readonly Reached[] = ["full", "part", "off", "none"];
 
 /** 쉬운 질문(난이도 1~2)으로는 이 위를 볼 수 없다 — 문단으로 말할 자리가 없는 질문이라. */
-const EASY_TOP: Grade = "IM2";
+export const EASY_TOP: Grade = "IM2";
 
 /** 범위는 세 등급까지. 답이 없는 문항은 모델이 뭐라 하든 none. easy = 쉬운 질문으로 본 시험. */
 export function parseReport(raw: string, answered: readonly boolean[], easy = false): Report | null {

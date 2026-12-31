@@ -1,0 +1,274 @@
+{
+ "note": "규칙 채점 시험용 답. levels의 등급은 그 수준을 겨냥해 새로 쓴 것이라 실제 시험 등급이 아니다. user는 가상 사용자 한 명(IM2 겨냥)의 모의고사 답.",
+ "levels": [
+  {
+   "kind": "describe",
+   "question": "What kinds of music do you listen to? Describe two of them and tell me what each one is good for.",
+   "answers": {
+    "IM2": "I like ballads and dance music. Ballads are slow and soft. I listen to them at night because they help me sleep. Dance music is fast and fun. I listen to it when I exercise or clean my room. I like both, but I listen to ballads more.",
+    "IH": "I listen to a lot of things, but the two I play the most are ballads and dance music. Ballads are slow, and the words are really important, so I listen to them when I'm alone, especially on the bus at night. They help me calm down when I've had a stressful day. Dance music is for the times when I need energy. I put it on when I'm cleaning or working out, and I honestly don't care what the words mean, as long as the beat is strong. If I listen to ballads in the morning, I just want to go back to bed. So I choose music by what I have to do, not by what's popular.",
+    "AL": "I basically use music the way other people use coffee and tea. For waking up, it's dance music, and I'm not picky. The words can be completely silly, but if there's a heavy beat, I can get through a sink full of dishes in two songs. Then there's piano music, no singing at all, which is what I work to. I used to study with ballads on, and it was hopeless, because I'd start following the story in the words and forget what I was reading. With the piano, there's nothing to follow, so it just covers up the noise around me. The funny thing is that I don't really think of that as listening. If you asked me the name of one of those pieces, I couldn't tell you, even though I've probably heard it three hundred times. The dance songs I know by heart, embarrassing dance moves included. So if you see me with headphones on, just look at my foot. If it's tapping, no work is getting done."
+   }
+  },
+  {
+   "kind": "compare",
+   "question": "How has your taste in music changed since you were a teenager? Tell me what you listened to then and what you listen to now.",
+   "answers": {
+    "IM2": "When I was a teenager, I liked loud rock music. I listened to it every day after school. My friends liked it too, so we sang together. Now I like quiet music. I listen to jazz and piano music at work. I think I changed because I'm always tired these days.",
+    "IH": "My taste has changed quite a bit. In high school I was crazy about rock music, and I listened to the same band every day on the way to school. I think I liked it because it was loud and all my friends liked it too. Nowadays I listen to much quieter things, like jazz or piano music. I started when I got my first job, because I needed something that wouldn't bother me while I was working. After a while I really began to enjoy it. I still know all the words to those old rock songs, though, and when I hear one in a store, I feel like I'm seventeen again.",
+    "AL": "On the surface I went from loud to quiet, but I think what really changed is why I listen. In high school it was rock, as loud as my parents would allow. There was this one band, and if you didn't like them, you couldn't really sit at our lunch table. I knew every word, I had the T-shirt, the whole thing. Looking back, I'm not sure how much of that was the music and how much was wanting to belong. Nobody around me cares what I listen to now, so I've ended up with a lot of jazz, mostly stuff I heard by accident at a cafe near my office. I listen differently, too. Back then I'd play one album for months, and now an app picks the next song and I often don't even know who it is. I do miss knowing an album that well. So this year I bought a cheap record player, and I own exactly six records. It's not very practical, but I'm starting to know every song again."
+   }
+  },
+  {
+   "kind": "past",
+   "question": "How did you first get interested in music? Tell me about a song or a singer from that time and what was happening in your life.",
+   "answers": {
+    "IM2": "I got into music when I was eleven. My older sister had a CD player, and she played songs every evening. I liked one singer because her voice was beautiful. I sang her songs in the shower. At that time, we moved to a new city, and I had no friends. Music made me happy.",
+    "IH": "I first got into music when I was eleven, and it was because of my older sister. We had just moved to a new city, and I didn't know anyone at school, so I spent a lot of time at home. My sister played the same CD every evening, and at first it annoyed me. But after a few weeks I noticed I was singing along. There was one slow song about missing home, and it felt like the singer was talking about me. I asked my sister to write down the words, and I kept that paper in my pencil case. Later I made friends with a girl who liked the same singer, so that song really helped me.",
+    "AL": "I can tell you the exact song, because I hated it at first. I was eleven, we'd just moved across the country, and I was eating lunch by myself every day. My sister dealt with the move by playing one CD, the same one, every evening, right through my bedroom wall. I used to bang on it and yell at her to turn it off. Then one night she was out, the house was quiet, and I realized I was humming track four. It's a slow song about someone looking out at a street they don't know yet, which was exactly my life. So I sneaked into her room and played it myself, maybe ten times. A few weeks later I was humming it in class, and the girl in front of me turned around and sang the next line. That was Minji, and she's still my best friend. I don't think I'd have fallen for music if I'd been happy that year. I needed some company, and that CD just happened to be there."
+   }
+  },
+  {
+   "kind": "describe",
+   "question": "What does your home look like when you walk in, and which part of it do you use the most? Give me plenty of details.",
+   "answers": {
+    "IM2": "I live in an apartment with my family. It has three rooms and two bathrooms. When you walk in, you can see the living room. There is a big gray sofa and a TV. I use the living room the most because I watch TV there every night. It's small, but it's very comfortable.",
+    "IH": "I live on the seventh floor of an apartment building. When you open the front door, there's a short hallway, and then you come into the living room. It's pretty bright because there's a big window facing a park. On the left there's a long gray sofa, and across from it there's a table where we eat and do pretty much everything else. The part I use the most is actually that table. I drink my coffee there in the morning, and at night I work on my laptop there because my room is too small for a desk. It gets messy, but I like it because that's where I get to talk with my family.",
+    "AL": "Honestly, my whole place kind of revolves around one table. I live in an older apartment on the seventh floor, and when you walk in, you go down a narrow hallway with way too many shoes in it. Then it opens up into the living room, and you see this long wooden table right by the window. Most people would put a TV there. We had one, but nobody was watching it, so we gave it away two years ago and moved the table in. In the morning it gets so much sun that I have to squint at my coffee. By evening it's covered with my laptop, my sister's homework, and usually somebody's snacks. My room is quieter, sure, but I end up at the table anyway, because that's where everybody is. If we ever move to a bigger place, I'm sure we'll get nicer furniture. But the table is coming with us."
+   }
+  },
+  {
+   "kind": "routine",
+   "question": "Walk me through a normal weekday evening at your home. What do you do as soon as you get back, and what happens between then and bedtime?",
+   "answers": {
+    "IM2": "I usually come home at seven. First, I wash my hands and change my clothes. Then I have dinner with my family. After dinner, I do the dishes. Then I take a shower and watch videos on my phone. I go to bed at eleven thirty because I get up early.",
+    "IH": "On a normal weekday I get home around seven. The first thing I do is change into comfortable clothes, because I can't relax in my work clothes. After that, I help my mom with dinner, and we usually eat at about seven thirty. When we finish, whoever didn't cook does the dishes, so that's mostly me. Then, if the weather is okay, I go for a short walk, which helps me stop thinking about work. When I get back, I take a shower and watch one episode of something in my room. I try to put my phone away at eleven, but to be honest, I'm usually still looking at it at midnight.",
+    "AL": "My evenings are pretty predictable, except for Wednesdays. On a normal day I walk in around seven, drop my bag by the door, and change right away, because once I'm in sweatpants, my brain knows work is over. Then my mom and I make dinner together. She does the actual cooking, and I chop things and get in the way. We eat, I wash up, and by nine the house goes quiet. That last hour or two is my favorite part of the day. I used to spend it answering work messages, and I was sleeping terribly, so last spring I started leaving my phone in the kitchen at ten. It felt strange for about a week, but now I actually read before bed. Wednesdays are different, because I have a badminton class and don't get back until ten. Those nights it's a quick shower, some cereal, and straight to bed. I wouldn't want to live like that every day, but once a week it's kind of fun."
+   }
+  },
+  {
+   "kind": "past",
+   "question": "Things break or go wrong in every home. Tell me about a problem you had at your place. How did you find out about it, and what did you do to fix it?",
+   "answers": {
+    "IM2": "Last winter, my washing machine broke. It was Sunday night, and I had many clothes. I pushed the button, but it didn't start. So I called the service center, and a man came on Wednesday. He fixed it in thirty minutes. It was expensive, but I was happy because I had clean clothes again.",
+    "IH": "So, this was last winter, on a Sunday night. I had a big pile of laundry, and I needed a clean shirt for Monday. I started the washing machine, but an hour later it had stopped in the middle, full of water. First I turned it off and on again, but that didn't work. Then I looked it up online, and it said the drain might be blocked. I was scared I'd make it worse, so I called the service center the next morning. A repairman came two days later, and it turned out there was a sock stuck in the drain. He took it out in ten minutes. I felt a bit silly, but mostly I was relieved.",
+    "AL": "My washing machine died on me last winter, and honestly, it was the worst possible timing. It was a Sunday night, I had a job interview the next morning, and my one good shirt was in there. When I went to check, it had stopped halfway through, with my shirt just floating in soapy water. And the door wouldn't open, because it locks when there's water inside. Restarting it did nothing. Then I found a video on how to drain the water by hand, through a little cap at the bottom. You're supposed to open it slowly. Well, I didn't, and water went all over the floor. But the door clicked open, and I stood there drying my shirt with a hair dryer until one in the morning. Later that week, the repair guy pulled out one tiny sock that had been blocking the drain the whole time. If I'd known that, I could've fixed it myself in five minutes. So now I clean that filter once a month. And I did get the job, so it was worth it."
+   }
+  },
+  {
+   "kind": "describe",
+   "question": "What kinds of movies do you enjoy? Tell me about each kind and what makes it different from the others.",
+   "answers": {
+    "IM2": "I like comedies and action movies. Comedies are funny, so I watch them when I'm tired. I usually watch them at home with my sister. Action movies are exciting and very loud. They have fast cars and big fights. I like to watch them at the theater because the screen is big.",
+    "IH": "I mostly watch two kinds of movies, comedies and thrillers. Comedies are what I go for after a long day, because I don't have to think much. The stories are simple, and even if I miss a few minutes, I can still follow them. Thrillers are the opposite. You have to pay attention from the beginning, because a small thing in the first scene can be really important later. I like trying to guess who did it, although I'm almost always wrong. The other difference is who I watch them with. I can watch a comedy alone, but I never watch a thriller by myself, because I get scared easily and can't sleep afterward.",
+    "AL": "It really depends on how much energy I have. If I'm worn out, I'll put on a comedy, and ideally one I've already seen. Nothing bad is going to happen, everybody ends up okay, and I can fold laundry while it's on. Thrillers are a completely different thing. With those, my phone goes in another room, because if you miss one look between two characters, you're lost for the next hour. What I love about a good one is that moment at the end when you realize the answer was right in front of you all along. A few months ago I watched one with my brother, and he figured it out in fifteen minutes and wouldn't tell me how. I was so annoyed that I watched the whole thing again, and sure enough, the clue was in the very first scene. So I guess that's the difference for me. A comedy is something I relax with, and a thriller is something I try to beat."
+   }
+  },
+  {
+   "kind": "compare",
+   "question": "How has the way you watch movies changed since you were young? Compare what you did then with what you do now.",
+   "answers": {
+    "IM2": "When I was young, I went to the theater with my parents. We went on holidays, and we always had popcorn. Now I usually watch movies at home. I use my tablet, and I watch them alone at night. It's easy and cheap. But I liked the theater more because the screen was big.",
+    "IH": "It has changed a lot. When I was in elementary school, watching a movie was a family event. We went to the theater three or four times a year, and my dad bought the tickets in person, so sometimes we had to wait for an hour. These days I watch most movies at home on my laptop, because I can start one whenever I want. It's more convenient, but I don't concentrate as well. I often stop in the middle to check my phone, and sometimes I never finish the movie. When I was a kid, I remembered every movie I saw. Now I forget a lot of them after a week, which is a little sad.",
+    "AL": "The biggest change is that it used to be a plan, and now it's more like a habit. When I was ten or so, my family went to the theater a few times a year. My dad would line up for tickets while my mom packed snacks from home, and we'd talk about the movie the whole way back. Now I've got thousands of movies on my phone, and what happens? I spend half an hour choosing, watch twenty minutes, and switch to something else. I think it comes down to cost. Once you've paid for a ticket and sat down in the dark, you give the movie a chance. At home, quitting is free. To be fair, I don't want to go back to waiting in line, and I love watching something at midnight in my pajamas. But lately my friends and I have started picking one movie a month and going out to see it together, and I think we'll keep it up. Those are the only ones I can tell you about in any detail."
+   }
+  },
+  {
+   "kind": "past",
+   "question": "Tell me about a movie that stayed with you for a long time. What was the story, and why did it affect you so much?",
+   "answers": {
+    "IM2": "I remember a movie about a father and his daughter. I watched it with my mom three years ago. They had a small noodle shop, but they had no money. The father got sick, and the daughter cooked for him. It was sad, so I cried a lot. After the movie, I called my dad.",
+    "IH": "The movie I remember the most is about a father and a daughter who run a small noodle shop. I watched it with my mom about three years ago. In the story, the daughter wanted to leave their town and become a designer, but her father got sick, so she had to stay and cook. At first she was angry at him. Later she found a box where he had kept all the drawings she'd made as a child, and that was when I started crying. It affected me because I was fighting with my own father at that time about my job. After the movie, I called him, and we talked for the first time in weeks.",
+    "AL": "There's one small movie that really got to me, and hardly anyone I know has seen it. It's about a father and daughter who run a noodle shop, and she's dying to get out of that town and study design. Then he gets sick, so she's stuck in the kitchen, and she's furious about it. The scene I can't forget has almost no talking. She's looking for a receipt, she opens an old cookie tin, and inside are all the drawings she made as a kid, every single one. She doesn't cry. She just closes the tin and goes back to chopping onions. I was the one crying, right there next to my mom. I think it hit me that hard because of the timing. I'd just quit a job my dad had been really proud of, and we hadn't spoken in weeks. So I called him that night, and it was awkward, but we talked. I watched it again last year, and it was good, but it didn't hurt the same way. Maybe I just didn't need it anymore."
+   }
+  },
+  {
+   "kind": "describe",
+   "question": "Describe a park you often visit. Where is it, what can you see there, and what makes it a pleasant place to be?",
+   "answers": {
+    "IM2": "There is a park near my home. It takes ten minutes on foot. It has a small lake and many tall trees. People walk their dogs and ride bikes there. There are benches next to the lake, too. I like this park because it is quiet and clean. In spring, the flowers are very pretty.",
+    "IH": "I often go to a park that's about ten minutes from my home. When you go in through the main gate, the first thing you see is a small lake with ducks in it. There's a path around the lake with big trees on both sides, so it's cool there even in summer. Behind the lake there's a playground and an open area where families sit on the grass on weekends. My favorite spot is a bench on the far side, because hardly anyone goes there and you can hear the water. It's not a famous park or anything, but it's a place where I can rest without spending any money.",
+    "AL": "What I like about my park is that it doesn't feel like it belongs in the city. It's squeezed in between two apartment complexes, about ten minutes from my place, and from the street you'd barely notice it. But once you go down the steps, the traffic noise just drops away. There's a little lake in the middle, and the trees around it are so old that their branches meet over your head. The front side is lively, with kids chasing the ducks and older men playing board games, and they take those games very seriously. If you keep walking, though, the back side is almost empty, and that's where my bench is. A few years ago the city was going to put a parking lot there, and the neighbors fought it and won. I didn't think much of it then. Now that I'm there nearly every weekend, I'm really grateful somebody bothered."
+   }
+  },
+  {
+   "kind": "routine",
+   "question": "Tell me about a typical visit to the park. What do you do on the way, what do you do once you are there, and how does it usually end?",
+   "answers": {
+    "IM2": "I go to the park on Saturday mornings. First, I buy an iced coffee on the way. Then I walk around the lake for thirty minutes. I listen to music, and sometimes I take pictures. After that, I sit on a bench and rest. I go home before lunch because it gets crowded.",
+    "IH": "I usually go on Saturday morning, when it's not too crowded. On the way, I stop at a small cafe and get an iced coffee, even in winter. When I get to the park, I walk around the lake two or three times. I start slowly because I'm still half asleep, and then I go faster on the second lap. After that, I sit on my favorite bench, finish my coffee, and watch the dogs go by. If I see a friendly one, I ask the owner if I can say hello. I normally stay for about an hour. When families start coming with their tents around eleven, that's my sign to go home and have lunch.",
+    "AL": "It always starts with good intentions and ends with food. My plan every Saturday is to run, so I put on my running shoes and leave the house at about nine. But there's a bakery on the way, and if they've just taken the bread out, that's the end of the plan. On a good day, I get past it and do three laps around the lake. After that I stretch near the benches, where a group of older ladies exercises every week. They've started correcting my posture, whether I ask or not. We chat a bit, and then I walk home the long way. When it rains, I still go, just with an umbrella and no running shoes. Weirdly, those are some of my favorite visits, because I have the whole place to myself. I used to see the park as exercise, and I felt guilty when I was lazy. These days I figure that if I got outside and talked to someone, it counts."
+   }
+  },
+  {
+   "kind": "past",
+   "question": "Tell me about something unusual or memorable that happened to you at a park. Start from the beginning and tell me the whole story.",
+   "answers": {
+    "IM2": "Last spring, I went to the park with my friend. We had a picnic next to the lake. We ate sandwiches and talked. Then a big dog came and ate my sandwich. I was surprised, but my friend laughed a lot. The owner said sorry and bought us ice cream. It was a funny day.",
+    "IH": "This happened last spring, when I went to the park for a picnic with my best friend. We found a nice spot near the lake, and I put my sandwich down for a second to take a picture. Suddenly a huge white dog ran up to us and ate the whole thing in about two seconds. I was so shocked that I couldn't say anything, but my friend was laughing really hard. Then the owner came running with the leash in his hand. He felt terrible, so he bought us ice cream, and we ended up talking for a while. I remember it because I'd been having a hard week, and that was the first time I'd really laughed.",
+    "AL": "I once lost my lunch to a dog, and I got a friend out of it. Last spring, Jiwoo and I were having a picnic by the lake. I'd gotten up early to make these really fancy sandwiches, and I was holding mine up to get a photo with the water behind it. Big mistake. This enormous white dog came out of nowhere, took it right out of my hand, and sat down next to me to eat it, as if we'd planned it that way. For a second nobody moved. Then Jiwoo burst out laughing, and that set me off too. The owner came running up, completely red in the face, and insisted on buying us ice cream. It turned out he'd just moved to the area and didn't know anyone, which is why he was at the park every day. We still meet up there about once a month, the four of us, counting the dog. If I'd eaten that sandwich at home, none of that would've happened. I do hold on to my food tighter now, though."
+   }
+  },
+  {
+   "kind": "describe",
+   "question": "Describe a place in your country that you like to visit. What does it look like, and what can people do there?",
+   "answers": {
+    "IM2": "I like to visit Gangneung. It is a city by the sea, and it takes two hours by train from Seoul. The beach is long, and the water is very blue. There are many cafes next to the beach. People swim, take pictures, and eat seafood. I like it because I can relax there.",
+    "IH": "The place I go back to the most is Gangneung, a city on the east coast. It's about two hours from Seoul by train, so it's easy to go even for one day. The beach is long and wide, and behind the sand there are pine trees, which smell great in the morning. Along the beach there's a street full of cafes, and many of them have big windows upstairs, so you can drink coffee and look at the ocean. In summer people go there to swim, but I prefer winter, because it's quiet and the waves are bigger. If you like seafood, you can also go to the market and try fresh fish.",
+    "AL": "If you have just one free day and you need to see the ocean, I'd send you to Gangneung. It's on the east coast, roughly two hours from Seoul by train, and what gets me every time is how quickly everything changes. You leave a gray station in the city, you fall asleep, and then you're standing in front of this really deep blue water. The west coast is pretty too, but the sea there is shallow and kind of brown, so it doesn't hit you the same way. There's a strip of pine trees right behind the beach, and past that, a whole street of coffee shops. In summer it's packed, and finding a seat is a fight, so I go in January. You can walk for twenty minutes without passing anyone, and then you warm up with a bowl of hot tofu stew. It has gotten more touristy since the fast train opened, and I don't think that's going to stop. The water hasn't changed, though, so I'll keep going."
+   }
+  },
+  {
+   "kind": "routine",
+   "question": "How do you get ready for a trip inside your country? Tell me what you do in the days before, and what you do on the morning you leave.",
+   "answers": {
+    "IM2": "Before a trip, I book a train ticket and a hotel. I do it on my phone. Then I look for good restaurants. The night before, I pack my bag. I take clothes, a charger, and medicine. In the morning, I wake up and check the weather. Then I take the subway to the station.",
+    "IH": "I start about two weeks before the trip. First I book the train tickets, because they sell out fast on weekends, and then I look for a place to stay. After that, my friends and I share a list of restaurants, and everyone adds one or two. I don't plan every hour, because we always change our minds anyway. The night before, I pack a small bag with clothes, a charger, and some medicine. On the morning we leave, I check the weather one more time and make sure the windows are closed. I like to get to the station thirty minutes early, so I can buy coffee and a snack for the train.",
+    "AL": "I'm organized about exactly two things, the train and the bed, and I leave the rest open. Tickets for a Friday evening can be gone in minutes, so I book those a few weeks ahead, and I sort out a room the same day. After that I do almost nothing until the night before. I've got a list on my phone called \"don't forget,\" and every item on it is something I once forgot. The charger is on there, and so are socks. On the morning itself, I take out the trash and water the plants, and then I still walk back from the elevator to see if I locked the door. I always did. I used to plan every single hour, with a spreadsheet and everything. Then on one trip it rained for three days, the whole plan fell apart, and we had more fun than ever. So now I'd rather have one good reservation and a free afternoon."
+   }
+  },
+  {
+   "kind": "past",
+   "question": "Tell me about a trip in your country that did not go as planned. What went wrong, how did you deal with it, and how did the trip end?",
+   "answers": {
+    "IM2": "Last summer, I went to Busan with two friends. We wanted to swim, but it rained all day. We were sad because we had no plan. So we went to a big market and ate hot noodles. Then we sang at a karaoke room for three hours. The next day was sunny, so we swam.",
+    "IH": "Last summer I took a trip to Busan with two friends, and our plan was to spend two days at the beach. When we got off the train, it was raining really hard, and the beach was closed because of the high waves. We were disappointed, and for a while we just sat in the station. Then one friend found an old market on the map, so we went there instead and ate noodles and fish cakes. After that, we stayed in a karaoke room until the rain stopped. The next morning it was sunny, and we finally got to swim. The funny thing is that we talk about the market more than the beach.",
+    "AL": "The best trip I've had in Busan was one where almost nothing worked. Two friends and I went last summer, purely for the beach. We stepped off the train into sideways rain, and the beach had been closed that morning because of the waves. Fine, we thought, we'll wait at the guesthouse. Except it turned out I'd booked it for the following weekend. Nobody yelled at me, which somehow made it worse. I called four or five places, and they were all full. In the end I explained the whole mess to the owner, and she felt sorry for us and gave us a storage room with three mattresses in it, for half price. She also sent us to a noodle place in the market, where we sat for three hours listening to the rain. The sun came out on the last day, and we swam for about forty minutes. Now I read the date out loud before I pay for anything. And we're going back this year, to the same storage room, if she'll have us."
+   }
+  },
+  {
+   "kind": "solve",
+   "question": "I'm sorry, but there is a problem you need to deal with. The jacket has arrived, but there is a hole in one sleeve and you need it for an event tomorrow. Call the store, explain the situation, and suggest two or three ways to solve it.",
+   "answers": {
+    "IM2": "Hello, I bought a jacket on your website. It came today, but it has a hole in the sleeve. I am sad because I need it tomorrow. I have a party tomorrow night. Can you send me a new jacket? Please help me. Thank you.",
+    "IH": "Hi, I'm calling about a jacket I ordered from your website last week. It arrived this morning, but when I opened the box, I found a hole in the left sleeve. The problem is that I need to wear it to an event tomorrow. Could you send me a new one today by quick delivery? If that's not possible, maybe I can visit your store and exchange it, because my office is near there. Please let me know which one is okay.",
+    "AL": "Hi, I'm hoping you can help me out. A jacket I ordered last week was delivered this morning, and when I took it out of the box, there was a hole in the left sleeve, right by the cuff. Normally I'd just send it back and wait, but I'm wearing it to my sister's engagement dinner tomorrow, so I'm a bit stuck. Would one of your stores in Seoul have the same one in a medium? I could pick it up after work tonight and hand this one in at the same time. If they're sold out, I'd be happy to take a different color, as long as it's dark. And if neither of those works, could you refund me today, so I can buy something else before the shops close? I know it isn't your fault personally, so thank you for looking into it."
+   }
+  },
+  {
+   "kind": "solve",
+   "question": "I'm sorry, but there is a problem you need to deal with. Something urgent has come up at work, and you will not be able to make it to the dinner you booked for tonight. Call the restaurant, explain the situation, and suggest two or three ways to solve it.",
+   "answers": {
+    "IM2": "Hello, my name is Jina. I have a reservation tonight at seven. But I have a lot of work today, so I can't go. I am very sorry. Can I change it to tomorrow? My family is four people. Thank you.",
+    "IH": "Hello, this is Jina Park, and I booked a table for four at seven tonight. I'm really sorry, but something urgent came up at work, so I can't leave the office until nine. Can I move my reservation to tomorrow at the same time? If you are full tomorrow, Saturday lunch is also okay for us. I already paid a deposit when I booked, so I want to use it for the new date if it's possible.",
+    "AL": "Hi, this is Jina Park. I've got a table for four at seven tonight, and I'm afraid I have to ask you a favor. A client's system went down an hour ago, and I'm the only one who can fix it, so there's no way I'll be out of here before nine. The simplest thing would be to move us to the same time tomorrow, if you have anything left. If you don't, my parents are already on their way, so maybe the three of them could eat without me and I'd pay over the phone. Or, if it's easier for you, just cancel it and keep the deposit, since I'm calling so late. I'd hate for you to hold a table for nothing on a Friday. Which of those would work best on your end?"
+   }
+  },
+  {
+   "kind": "ask",
+   "question": "Here is a situation for you to act out. You want to book a hotel room for a short vacation. Call the hotel and ask three or four questions about the rooms, the price, and breakfast.",
+   "answers": {
+    "IM2": "Hello, I want to book a room. Do you have a room this Friday? How much is it? Is breakfast free? Okay, thank you.",
+    "IH": "Hi, I'm planning a short vacation next month, and I'd like to ask about your rooms. Do you have a double room with a view for the second weekend? How much is it per night, and is breakfast included? Also, what time can we check in?",
+    "AL": "Hi there. My husband and I are thinking of coming down for two nights in early May, and I had a few quick questions before I book. Do you have anything on a higher floor that's away from the street? What would that come to for both nights, with tax? And does the price cover breakfast, or is it cheaper if we skip it?"
+   }
+  }
+ ],
+ "user": [
+  {
+   "kind": "intro",
+   "question": "Let's begin the interview. Please tell me a little about yourself.",
+   "answer": "Hello, my name is Minsu. Um, I'm thirty years old and I work at a small company in Seoul. I live alone in a small apartment. In my free time I like watching movies and listening to music. Nice to meet you.",
+   "seconds": 31,
+   "pauses": 1
+  },
+  {
+   "kind": "describe",
+   "question": "Let's talk about free time. Who do you spend your free time with? Describe the person or the group and tell me what you like to do together.",
+   "answer": "I usually spend my free time with my friend Jiho. He is my friend from university. Um, he is tall and very funny. We like to go to a cafe and talk about our work. Sometimes we watch a movie. He like action movies, so we watch action movies. I like to spend time with him because he is very funny.",
+   "seconds": 44,
+   "pauses": 3
+  },
+  {
+   "kind": "routine",
+   "question": "What do people in your country usually do in their free time? Tell me what they do on weeknights and what they do on weekends.",
+   "answer": "In my country, people usually watch TV or use their phone on weeknights because they are very tired. Um, on weekends they go to a park or a cafe. Many people like hiking too. They go to the mountain and eat delicious food. I think Korean people is very busy, so weekend is very important.",
+   "seconds": 45,
+   "pauses": 3
+  },
+  {
+   "kind": "compare",
+   "question": "How is the way you spend your free time now different from when you were a student? Compare the two.",
+   "answer": "When I was a student, I have a lot of free time. I played computer games with my friends every day. We go to a PC room after class. But now I am very busy. I only have free time on weekends. So I just watch movies at home. It is very different. I miss my student time.",
+   "seconds": 43,
+   "pauses": 4
+  },
+  {
+   "kind": "describe",
+   "question": "Let's talk about listening to music. Tell me about a singer or a band you love. What does their music sound like, and what sets them apart from others?",
+   "answer": "I love IU. She is a very famous singer in Korea. Her voice is very beautiful and soft. Um, her songs are good for sleeping. I listen to her music at night. She also write songs. I think she is very special because she can sing many styles.",
+   "seconds": 38,
+   "pauses": 3
+  },
+  {
+   "kind": "past",
+   "question": "Is there a song that brings back a strong memory? Tell me when you heard it, what was going on, and how you feel when you hear it today.",
+   "answer": "Yes, there is a song. The song is Spring Day. I heard it when I was in the army. Um, at that time I missed my family and I was very sad. My friend play this song every night. Now when I hear it, I feel, um, a little sad but good.",
+   "seconds": 45,
+   "pauses": 5
+  },
+  {
+   "kind": "past",
+   "question": "How did you first get interested in music? Tell me about a song or a singer from that time and what was happening in your life.",
+   "answer": "I first got interested in music when I was a middle school student. My older sister give me her MP3 player. There was many songs in it. I listen to them on the bus every day. My favorite was a song by Big Bang. At that time I changed my school, so I didn't have friends. The music helped me a lot.",
+   "seconds": 52,
+   "pauses": 4
+  },
+  {
+   "kind": "routine",
+   "question": "Let's talk about watching movies. How often do you watch movies, and who do you usually watch them with? Tell me when and where you like to watch them.",
+   "answer": "I watch movies maybe two times in a month. I usually watch them with my friend Jiho. We go to the theater near my office on Friday night. Um, I like the theater because the screen is big. And I also watch movies at home alone on weekends.",
+   "seconds": 38,
+   "pauses": 2
+  },
+  {
+   "kind": "past",
+   "question": "Tell me about a movie that stayed with you for a long time. What was the story, and why did it affect you so much?",
+   "answer": "",
+   "seconds": 0,
+   "pauses": 0
+  },
+  {
+   "kind": "past",
+   "question": "Tell me about the last movie you watched. What was it about, who were you with, and what did you think of it?",
+   "answer": "Last week I watched a movie at home. Um, the movie was about a police and a bad man. The police want to catch the bad man, but he is very smart. I watched it alone and I eat chicken. The action was very good. It was very fun, but the ending was not good.",
+   "seconds": 47,
+   "pauses": 4
+  },
+  {
+   "kind": "ask",
+   "question": "Here is a situation for you to act out. You want to see a doctor this week, but your schedule is tight. Call the clinic and ask three or four questions about open times, how to prepare, and how long it takes.",
+   "answer": "Hello, I want to see a doctor this week. Um, what time do you open? Do you open on Saturday? And how long does it take? Okay, thank you. Bye.",
+   "seconds": 27,
+   "pauses": 2
+  },
+  {
+   "kind": "solve",
+   "question": "I'm sorry, but there is a problem you need to deal with. You have arrived for your appointment, and you have been told that the doctor you chose is not there today. Call the clinic, explain the situation, and suggest two or three ways to solve it.",
+   "answer": "Hello, um, I have an appointment today, but my doctor is not here. Why he is not here? I'm very busy this week, so I have a problem. Um, can I see other doctor today? Please help me. Thank you.",
+   "seconds": 38,
+   "pauses": 5
+  },
+  {
+   "kind": "past",
+   "question": "That's the end of the situation. Have you ever missed an appointment or been very late for one? Tell me what caused it, how you explained it, and what happened next.",
+   "answer": "Yes, I was late for an appointment. Last year I had a meeting with my customer. But the subway was stopped, so I was late thirty minutes. I call him and I said sorry. Um, he said it's okay. After that I always go early.",
+   "seconds": 41,
+   "pauses": 4
+  },
+  {
+   "kind": "describe",
+   "question": "Let's talk about your family and friends. What do you and your family or friends like to do together? Describe the people and the things you do with them.",
+   "answer": "I like to eat dinner with my family. My family is my father, mother and my older sister. We eat Korean barbecue together. My father cook the meat and my sister talk a lot. Um, my mother is very kind. We usually meet two times in a month because I live alone.",
+   "seconds": 42,
+   "pauses": 3
+  },
+  {
+   "kind": "ask",
+   "question": "I come from a very large family. Ask me three or four questions about the people in my family.",
+   "answer": "Oh, you have a large family. How many people are in your family? Do you live together? Um, what do you do with your family on weekend?",
+   "seconds": 24,
+   "pauses": 2
+  }
+ ]
+}
