@@ -1,86 +1,139 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { SetChoice, SetView, WordsQuestion } from "@/components/exam/SetQuestion";
 import { ExamLayer } from "@/components/exam/TypeMap";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
-import { InlineQuiz } from "@/components/studyMap/InlineQuiz";
+import { QuestionView, type Answer } from "@/components/studyMap/QuizPlayer";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
-import { ITEM_GROUPS, itemsOf, lastSolved, lineOf, noteSolved, pickItem, questionOf, readSolved, type ItemExam } from "@/lib/exam/items";
+import { ITEM_GROUPS, isChoice, isWords, itemsOf, lastSolved, lineOf, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
 import { typeName, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
+import { stopTts } from "@/lib/ttsPlayer";
 
-/** 고르기·순서 맞추기로 푸는 시험의 전체 화면 풀기와 지난 결과. 문제 화면은 퀴즈와 같은 것(InlineQuiz). */
+/** 토익·토플의 전체 화면 풀기와 지난 결과. 한 문장 문제는 퀴즈와 같은 문제 화면(QuestionView), 지문·소리·단어 완성은 SetQuestion. 푸는 동안 광고 없음. */
 
-/** 한 번에 이만큼 풀면 끝 화면, 이어서 하기로 계속. */
+/** 한 번에 이만큼 풀면 끝 화면(지문 하나는 끝까지 풀고), 이어서 하기로 계속. */
 const ROUND = 5;
 type Done = { id: string; right: boolean };
 
 export function itemNext(exam: ItemExam): ExamNext | null {
   const item = pickItem(itemsOf(exam), readSolved(exam));
-  return item ? { itemId: item.id, typeId: item.type, text: lineOf(item) } : null;
+  return item ? { itemId: item.id, typeId: item.type, text: lineOf(exam, item) } : null;
 }
 
 export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string }) {
   const items = itemsOf(exam);
-  const first = useRef(itemId);
-  const [done, setDone] = useState<Done[]>([]);
-  const ended = useRef(false);
-  const make = () => {
-    const item = items.find((one) => one.id === first.current) ?? pickItem(items, readSolved(exam), typeId);
-    first.current = undefined;
-    return item ? { questions: [questionOf(item, locale)], keys: [item.id] } : null;
+  const pick = (): ExamItem[] => {
+    const item = pickItem(items, readSolved(exam), typeId);
+    return item ? unitOf(exam, item) : [];
   };
+  // 지금 푸는 묶음(지문 하나의 문제들, 지문이 없으면 문제 하나)과 그 안의 자리.
+  const [unit, setUnit] = useState<{ serial: number; at: number; items: ExamItem[] }>(() => {
+    const first = items.find((one) => one.id === itemId);
+    return { serial: 0, at: 0, items: first ? unitOf(exam, first) : pick() };
+  });
+  const [done, setDone] = useState<Done[]>([]);
+  const [ended, setEnded] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (unit.serial || ended) top.current?.scrollIntoView({ block: "start" });
+  }, [unit.serial, ended]);
+  useEffect(() => () => stopTts(), []);
   const close = () => {
-    if (ended.current) void maybeShowInterstitial("quizEnd");
+    if (ended) void maybeShowInterstitial("quizEnd");
     onClose();
   };
+  const fresh = () => setUnit((now) => ({ serial: now.serial + 1, at: 0, items: pick() }));
+  const next = () => {
+    if (unit.at + 1 < unit.items.length) setUnit({ ...unit, at: unit.at + 1 });
+    else if (done.length >= ROUND) setEnded(true);
+    else fresh();
+  };
+  const item = unit.items[unit.at];
+  const set = item ? setOf(exam, item) : null;
   const name = typeId ? typeName(ITEM_GROUPS[exam], typeId, locale) : (ui[exam === "toeic" ? "examToeic" : "examToefl"] as string);
   return (
     <ExamLayer title={name} close={ui.billingClose} onClose={close}>
-      <InlineQuiz
-        ui={ui}
-        locale={locale}
-        language="en"
-        resetKey={`${exam}-${typeId ?? ""}`}
-        make={make}
-        round={ROUND}
-        plain
-        onResult={({ key, correct }) => {
-          noteSolved(exam, key, correct);
-          setDone((now) => [...now, { id: key, right: correct }]);
-        }}
-        empty={null}
-        adKey={`exam-${exam}`}
-        renderEnd={(end) => (
-          <End
-            ui={ui}
+      <div ref={top} className="-mt-4 scroll-mt-4" aria-hidden />
+      {ended ? (
+        <End
+          ui={ui}
+          exam={exam}
+          done={done}
+          onClose={close}
+          onContinue={() => {
+            setEnded(false);
+            setDone([]);
+            fresh();
+          }}
+        />
+      ) : item ? (
+        <>
+          {set ? <SetView key={unit.serial} exam={exam} set={set} ui={ui} /> : null}
+          <Question
+            key={`${unit.serial}-${unit.at}`}
             exam={exam}
-            done={done}
-            onShown={(shown) => {
-              ended.current = shown;
+            item={item}
+            last={unit.at + 1 >= unit.items.length}
+            ui={ui}
+            locale={locale}
+            onResult={(right) => {
+              noteSolved(exam, item.id, right);
+              setDone((now) => [...now, { id: item.id, right }]);
             }}
-            onClose={close}
-            onContinue={() => {
-              ended.current = false;
-              setDone([]);
-              end.onContinue();
-            }}
+            onNext={next}
           />
-        )}
-      />
+        </>
+      ) : null}
     </ExamLayer>
   );
 }
 
-function End({ ui, exam, done, onShown, onClose, onContinue }: { ui: UICopy; exam: ItemExam; done: readonly Done[]; onShown: (shown: boolean) => void; onClose: () => void; onContinue: () => void }) {
+function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: ItemExam; item: ExamItem; last: boolean; ui: UICopy; locale: string; onResult: (right: boolean) => void; onNext: () => void }) {
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
+  const give = (value: Answer) => {
+    if (answer) return;
+    setAnswer(value);
+    onResult(value.correct);
+  };
+  const set = setOf(exam, item);
+  if (!isWords(item) && !set) return <QuestionView ui={ui} locale={locale} language="en" question={questionOf(item, locale)} answered={answer} onAnswer={give} onNext={onNext} autoAdvance={false} />;
   return (
-    <div
-      data-exam-end
-      ref={(node) => {
-        if (node) onShown(true);
-      }}
-      className="flex flex-col gap-5"
-    >
+    <section data-exam-item={item.id} className="flex flex-col gap-4">
+      {isWords(item) ? (
+        <WordsQuestion item={item} ui={ui} locale={locale} answered={Boolean(answer)} onAnswer={(correct) => give({ correct })} />
+      ) : isChoice(item) && set ? (
+        <SetChoice
+          item={item}
+          set={set}
+          blank={placeInSet(exam, item)}
+          ui={ui}
+          locale={locale}
+          last={last}
+          picked={picked}
+          onPick={(at) => {
+            setPicked(at);
+            give({ correct: at === item.answer });
+          }}
+        />
+      ) : null}
+      {answer ? (
+        <div className="flex items-center justify-between gap-2">
+          <span role="status" className={`text-note font-semibold ${answer.correct ? "text-good" : "text-bad"}`}>{answer.correct ? `✓ ${ui.quizRight}` : ui.quizWrong}</span>
+          <button type="button" data-exam-go onClick={onNext} className="min-h-11 rounded-full bg-platinum px-6 text-note font-semibold text-canvas hover:bg-platinum-hover">
+            {ui.scriptNext}
+          </button>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+function End({ ui, exam, done, onClose, onContinue }: { ui: UICopy; exam: ItemExam; done: readonly Done[]; onClose: () => void; onContinue: () => void }) {
+  return (
+    <div data-exam-end className="flex flex-col gap-5">
       <ol className="flex flex-col gap-2">
         {done.map((one, at) => (
           <SolvedLine key={`${one.id}-${at}`} exam={exam} id={one.id} right={one.right} ui={ui} />
@@ -103,7 +156,7 @@ function End({ ui, exam, done, onShown, onClose, onContinue }: { ui: UICopy; exa
 function SolvedLine({ exam, id, right, ui, meta, onClick }: { exam: ItemExam; id: string; right: boolean; ui: UICopy; meta?: string; onClick?: () => void }) {
   const item = itemsOf(exam).find((one) => one.id === id);
   if (!item) return null;
-  const text = "options" in item ? item.text.replace("____", item.options[item.answer]!) : item.text;
+  const text = solvedLine(exam, item);
   const body = (
     <>
       <span aria-label={right ? ui.quizRight : ui.quizWrong} className={`shrink-0 text-chat ${right ? "text-good" : "text-bad"}`}>{right ? "✓" : "✗"}</span>
