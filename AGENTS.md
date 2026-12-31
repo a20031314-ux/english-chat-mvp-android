@@ -127,7 +127,7 @@ fails when the map misses a file; on main, CI regenerates the bottom part.
 one job per screen, one main button at the bottom, one text or one icon per
 button (Korean labels are nouns, not predicates), a shape and colour per button role, sizes and spacing, and no
 placeholder text. Write its five lines before drawing a screen and go through
-its nine checks before committing. Use the parts in `src/components/Controls.tsx`.
+its ten checks before committing. Use the parts in `src/components/Controls.tsx`.
 `npm run check:design` fails when a change adds a button or box that breaks it.
 
 # Ads

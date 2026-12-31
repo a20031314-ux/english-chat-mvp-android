@@ -29,24 +29,6 @@ export function wordQuizOpen(language: string): boolean {
   return !hasExams(language);
 }
 
-const LAST_EXAM = "lastExam.v1";
-/** 마지막에 고른 시험(이 폰). */
-export function readExam(): ExamId | null {
-  try {
-    const id = globalThis.localStorage?.getItem(LAST_EXAM);
-    return EXAMS.find((exam) => exam.id === id)?.id ?? null;
-  } catch {
-    return null;
-  }
-}
-export function saveExam(id: ExamId): void {
-  try {
-    globalThis.localStorage?.setItem(LAST_EXAM, id);
-  } catch {
-    // 못 쓰면 이번 화면에만.
-  }
-}
-
 /**
  * ETS가 요구하는 상표 안내. 정해진 영어 문장이라 옮기지 않는다.
  * 토익·토플 중 하나라도 열리면(ready) 앱 시작 화면(LanguagePick)에 작게 한 번만 저절로 나온다 — 준비 중인 동안과 다른 화면엔 없음(사용자 2026-12-29).

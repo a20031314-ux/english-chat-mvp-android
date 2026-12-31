@@ -135,7 +135,7 @@ export function AiTutorRow({
         </div>
       ) : null}
       {main && homework ? <TutorHomework ui={ui} homework={homework} className="mt-2" /> : null}
-      {profile ? <AiTutorSheet ui={ui} targetLanguage={targetLanguage} canCall={canCall} gender={main ? undefined : gender} onClose={() => setProfile(false)} /> : null}
+      {profile ? <AiTutorSheet ui={ui} targetLanguage={targetLanguage} canCall={false} gender={main ? undefined : gender} onClose={() => setProfile(false)} /> : null}
     </div>
   );
 }

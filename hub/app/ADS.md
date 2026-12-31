@@ -62,6 +62,7 @@
 | 화면(피드) | 자리 | 설명 | 영역 · 파일 |
 |---|---|---|---|
 | `exam-types` | `exam-types-end` | 유형 구조도 맨 아래 네이티브 하나. | 시험 탭 `exam` · `exam/TypeMap.tsx` |
+| `exam-types` | `exam-types-end` | 유형을 고르는 화면 맨 아래 네이티브 하나(유형 구조도와 같은 자리). | 시험 탭 `exam` · `exam/opic/Drill.tsx` |
 | `home` | `home-end` | 홈 맨 아래 네이티브 하나. | 홈·기록 탭 `my` · `notes/NotebookSection.tsx` |
 | `log` | `log-end-${view}` | 기록 끝(배운 것·단어 사전 어느 쪽이든) 네이티브 하나. | 홈·기록 탭 `my` · `notes/NotebookSection.tsx` |
 | `people-tab` | `board-after-3` | 세 번째 글 뒤에 네이티브 광고 하나(무료·안드로이드만, lib/ads.ts). 글을 열면 시트가 덮어 멈춘다. | 사람 탭 `people` · `rooms/BoardView.tsx` |
@@ -83,7 +84,7 @@
 | `talk-list` | `talk-after-account` | 로그인 전이면 계정 카드 아래에 네이티브 광고 하나(무료·안드로이드만). | 회화 탭 `talk` · `rooms/MessagesTab.tsx` |
 | `talk-list` | `talk-between-lists` | — | 회화 탭 `talk` · `rooms/MessagesTab.tsx` |
 
-피드 8개, 자리 21개. 플러그인 한도: 한 피드에 광고 3개, 동시에 피드 2개 — 그래서 보이는 탭·맨 위 층에서만 붙이고 키보드가 올라오면 뗀다(`NativeAdSlot` `active`·층).
+피드 8개, 자리 22개. 플러그인 한도: 한 피드에 광고 3개, 동시에 피드 2개 — 그래서 보이는 탭·맨 위 층에서만 붙이고 키보드가 올라오면 뗀다(`NativeAdSlot` `active`·층).
 
 ### 배너 · 앱을 열 때 · 보상형
 

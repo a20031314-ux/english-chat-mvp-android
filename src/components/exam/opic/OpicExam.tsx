@@ -105,11 +105,11 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   };
   const askAccessNow = useEffectEvent(askAccess);
   const enter = useEffectEvent((list: Attempt[], now: OpicAccess | null) => {
-    if ((entry.at === "mock" || entry.at === "many") && !(now?.paid ?? isPremium)) {
+    if (entry.at === "mock" && !(now?.paid ?? isPremium)) {
       openBilling();
       return onClose();
     }
-    if (now?.paid && (entry.at === "mock" ? now.left < OPIC_MOCK_ANSWERS : entry.at === "many" && !now.left)) return setScreen({ at: "used", left: now.left });
+    if (now?.paid && entry.at === "mock" && now.left < OPIC_MOCK_ANSWERS) return setScreen({ at: "used", left: now.left });
     if (entry.at === "one") return beginOne(list, held?.id === entry.itemId ? held : null);
     if (entry.at === "many") return void openDrill(null, list);
     const asked = entry.at === "past" && entry.id ? list.find((one) => one.id === entry.id) : undefined;
@@ -180,6 +180,13 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     const kind = entry.at === "one" ? entry.kind : undefined;
     beginDrill(levelOf(list), oneOf(kind), [given ?? pickOne(list, weightsNow(), kind)]);
   };
+  /** 한 문제를 마친 뒤의 다음 문제 — 유형별 학습에서 골랐으면 그 고른 것 안에서. */
+  const nextOne = entry.at === "one" || entry.at === "many" ? () => {
+    const drill = entry.at === "many" ? latest.current?.drill : undefined;
+    if (!drill) return beginOne(attempts ?? []);
+    const level = levelOf(attempts ?? []);
+    beginDrill(level, drill, pickMany(drill, level, attempts ?? [], weightsNow()));
+  } : undefined;
 
   const beginMock = async (level: Level, survey: string[]) => {
     if (starting) return;
@@ -233,13 +240,12 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   }, [screen.at, endAt]);
 
   const openDrill = async (kinds: DrillPick["kinds"] | null, list: readonly Attempt[]) => {
-    if (!paid) return openBilling();
     if (starting) return;
     setStarting(true);
     const table = await (weights.current ??= loadWeights());
     setStarting(false);
     const before = list.find((one) => (one.drill?.count ?? 1) > 1)?.drill;
-    setScreen({ at: "drill", weights: table, start: kinds ? { mode: "only", kinds, topics: [], count: before?.count ?? 5 } : (before ?? { mode: "only", kinds: [], topics: [], count: 5 }) });
+    setScreen({ at: "drill", weights: table, start: kinds ? { mode: "only", kinds, topics: [], count: before?.count ?? 5 } : (before ?? { mode: "only", kinds: [], topics: [], count: 1 }) });
   };
 
   const answered = (index: number, recording: Recording | null, timeUp = false) => {
@@ -332,13 +338,13 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   if (screen.at === "drill") {
     const { weights: table, start } = screen;
     body = (
-      <Plain title={ui.examPickMany} back={ui.guideClose} onBack={goHome}>
-        <DrillSetup ui={ui} start={start} level={levelOf(attempts ?? [])} weights={table} onNext={(pick) => setScreen({ at: "level", drill: { pick, weights: table } })} />
+      <Plain title={ui.examTypes} back={ui.guideClose} onBack={goHome}>
+        <DrillSetup ui={ui} locked={!paid} onOne={(kind) => beginDrill(levelOf(attempts ?? []), oneOf(kind), [pickOne(attempts ?? [], table, kind)])} start={start} level={levelOf(attempts ?? [])} weights={table} onNext={(pick) => (paid ? setScreen({ at: "level", drill: { pick, weights: table } }) : openBilling())} />
       </Plain>
     );
   } else if (screen.at === "used") {
     body = (
-      <Plain title={entry.at === "mock" ? ui.examMock : ui.examPickMany} back={ui.guideClose} onBack={goHome}>
+      <Plain title={entry.at === "mock" ? ui.examMock : ui.examTypes} back={ui.guideClose} onBack={goHome}>
         <UsedUp ui={ui} left={screen.left} onPlans={openBilling} />
       </Plain>
     );
@@ -401,7 +407,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
           attempt={attempt}
           onStudy={() => setStudying(drillKindOf(attempt.answers[0]!.question.id))}
           onPlans={openBilling}
-          onNext={entry.at === "one" ? () => beginOne(attempts ?? []) : undefined}
+          onNext={nextOne}
         />
       </Plain>
     );
@@ -454,7 +460,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
             locked={!paid}
             onAgain={() => (paid ? setScreen({ at: "again", index: detail }) : openBilling())}
           >
-            {one && entry.at === "one" ? <div><GoRow label={ui.mapContinue} data-opic-continue onClick={() => beginOne(attempts ?? [])} /></div> : null}
+            {one && nextOne ? <div><GoRow label={ui.quizNext} data-opic-continue onClick={nextOne} /></div> : null}
             {one ? erase : null}
           </QuestionDetail>
         )}

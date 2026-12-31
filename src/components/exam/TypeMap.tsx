@@ -7,7 +7,7 @@ import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { examText, type ExamGroup, type ExamScreen } from "@/lib/exam/kit";
 
 /** 유형 구조도 — 시험의 묶음 순서대로 유형 칸, 누르면 그 유형만 푼다. 실력 표시는 두지 않는다. */
-export function TypeMap({ ui, locale, groups, onPick, onMany, locked = false, onClose }: ExamScreen & { groups: readonly ExamGroup[]; onPick: (typeId: string) => void; /** 여럿 고르기(kit.Pick)가 있는 시험만. */ onMany?: () => void; /** 여럿 고르기가 유료. */ locked?: boolean }) {
+export function TypeMap({ ui, locale, groups, onPick, onClose }: ExamScreen & { groups: readonly ExamGroup[]; onPick: (typeId: string) => void; }) {
   return (
     <ExamLayer title={ui.examTypes} close={ui.billingClose} onClose={onClose}>
       <ol className="flex flex-col">
@@ -27,9 +27,6 @@ export function TypeMap({ ui, locale, groups, onPick, onMany, locked = false, on
           </li>
         ))}
       </ol>
-      {onMany ? (
-        <GoRow label={ui.examPickMany} locked={locked} data-exam-many onClick={onMany} />
-      ) : null}
       {/* 유형 구조도 맨 아래 네이티브 하나. */}
       <NativeAdSlot feedId="exam-types" slotKey="exam-types-end" spaced />
     </ExamLayer>

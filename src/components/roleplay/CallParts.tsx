@@ -6,6 +6,7 @@
  * 통화 중 = 튜터 이름·통화 시간·누가 말하는지 + 자막 한 줄(켰을 때만) + 아래 버튼 넷.
  * 끝나면 = 머리(제목·번역·닫기) + 전체 대본 + 통화 정리 + 바닥(닫기).
  */
+import { LineIcon } from "@/components/Controls";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { MyAvatarFace } from "@/components/account/AccountCard";
 import { BodyLayer } from "@/components/FullScreenLayer";
@@ -210,75 +211,26 @@ export function CallControls({
 }
 
 /** 끝난 뒤 머리: 제목 · 번역 켬/끔 · 닫기. */
-export function CallHeader({
-  ui,
-  title,
-  subtitle,
-  showTranslations,
-  onToggleTranslations,
-  onClose,
-}: {
-  ui: UICopy;
-  title: string;
-  subtitle: string;
-  /** 없으면 해석 버튼을 안 보임(끝난 화면 — 해석이 늘 붙어 있음, 2026-11-03). */
-  showTranslations?: boolean;
-  onToggleTranslations?: () => void;
-  onClose: () => void;
-}) {
+export function CallHeader({ ui, title, subtitle, onClose }: { ui: UICopy; title: string; subtitle: string; onClose: () => void }) {
   return (
-    <header className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3">
-      <div>
-        <h2 className="text-sm font-semibold text-white">{title}</h2>
-        <p className="text-[11px] text-neutral-500">{subtitle}</p>
+    <header className="flex min-h-13 shrink-0 items-center gap-2 border-b border-line ps-4">
+      <div className="min-w-0 flex-1 py-2">
+        <h2 className="truncate text-title font-bold text-ink">{title}</h2>
+        <p className="text-note text-slate-400">{subtitle}</p>
       </div>
-      <div className="flex items-center gap-2">
-        {onToggleTranslations ? (
-        <button
-          type="button"
-          onClick={onToggleTranslations}
-          aria-pressed={Boolean(showTranslations)}
-          className={`rounded-lg border px-3 py-1.5 text-[12px] transition ${
-            showTranslations ? "border-white/40 bg-white/15 text-neutral-100" : "border-white/15 text-neutral-400 hover:bg-white/10"
-          }`}
-        >
-          {ui.roleplayTranslations}
-        </button>
-        ) : null}
-        <button
-          type="button"
-          onClick={onClose}
-          className="rounded-lg border border-white/15 px-3 py-1.5 text-[12px] text-neutral-300 hover:bg-white/10"
-        >
-          {ui.billingClose}
-        </button>
-      </div>
+      <button type="button" onClick={onClose} aria-label={ui.billingClose} title={ui.billingClose} className="grid size-13 shrink-0 place-items-center text-ink">
+        <LineIcon name="close" />
+      </button>
     </header>
   );
 }
 
-/** 끝난 뒤 바닥: 시간이 떨어졌으면 한 줄 + 닫기. */
-export function CallFooter({
-  ui,
-  instruction,
-  outOfPoints,
-  onClose,
-}: {
-  ui: UICopy;
-  instruction: Instruction | null;
-  outOfPoints: false | "points" | "daily";
-  onClose: () => void;
-}) {
+/** 시간이 떨어져 끝난 통화의 한 줄. 닫기는 위의 ✕ 하나. */
+export function CallFooter({ ui, instruction, outOfPoints }: { ui: UICopy; instruction: Instruction | null; outOfPoints: false | "points" | "daily" }) {
+  if (instruction?.do !== "finish" || !outOfPoints) return null;
   return (
-    <footer className="shrink-0 border-t border-white/10 p-3 pb-[env(safe-area-inset-bottom)]">
-      {instruction?.do === "finish" && outOfPoints ? (
-        <p className="mb-2 text-[13px] leading-relaxed text-neutral-300">
-          {outOfPoints === "daily" ? ui.roleplayOutOfToday : ui.roleplayOutOfPoints}
-        </p>
-      ) : null}
-      <button type="button" onClick={onClose} className="w-full rounded-xl bg-white/15 px-4 py-3 text-sm text-neutral-100">
-        {ui.billingClose}
-      </button>
+    <footer className="shrink-0 border-t border-line px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-note leading-relaxed text-slate-300">
+      {outOfPoints === "daily" ? ui.roleplayOutOfToday : ui.roleplayOutOfPoints}
     </footer>
   );
 }

@@ -10,20 +10,18 @@ import { isUnfinished, type SavedConversation } from "@/lib/roleplay/saved";
 /**
  * AI 통화 기록 — 채팅(메시지)과 따로(2026-10-27 사용자 "통화 기능과 메시지 기능은 분리해줘. 한 탭에 넣더라도 기록이 따로 남도록").
  * 예전엔 AI 대화 안에 🗒 카드로 섞여 있었다. 목록은 회화 탭의 지난 통화와 AI 튜터 프로필에서 연다.
- * 통화는 하나라 한 목록(2026-11-19). 새 통화(📞)·이어서 하기·돌아보기·지우기. 기록은 예전처럼 이 폰에만(callStore → saved.ts, 최근 20개).
+ * 통화는 하나라 한 목록(2026-11-19). 이어서 하기·돌아보기·지우기. 기록은 예전처럼 이 폰에만(callStore → saved.ts, 최근 20개).
  */
 export function CallList({
   ui,
   locale,
   language,
-  canCall,
   onClose,
 }: {
   ui: UICopy;
   locale: string;
   /** 이 학습 언어의 통화만. */
   language: string;
-  canCall: boolean;
   onClose: () => void;
 }) {
   const calls = useSyncExternalStore(subscribeCalls, readCalls, readCallsOnServer).filter((call) => call.language === language);
@@ -32,20 +30,6 @@ export function CallList({
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
         <h2 className="min-w-0 truncate text-sm font-semibold text-white">{ui.callRecordsTitle}</h2>
         <div className="flex shrink-0 items-center gap-2">
-          {canCall ? (
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                sendAppIntent("startCall", {});
-              }}
-              aria-label={ui.talkAiCall}
-              title={ui.talkAiCall}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-title hover:bg-white/10"
-            >
-              <span aria-hidden>📞</span>
-            </button>
-          ) : null}
           <button
             type="button"
             onClick={onClose}
