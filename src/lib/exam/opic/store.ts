@@ -3,9 +3,10 @@ import type { Level, Question } from "./question.ts";
 import type { DrillPick } from "./drill.ts";
 import type { Relevel } from "./mock.ts";
 import type { Recording } from "./recorder.ts";
+import { markRecords } from "../marks.ts";
 
 /**
- * 오픽 기록 — 이 폰에만(IndexedDB). 녹음은 받아쓸 때만 서버로 가고, 녹음·답·분석 어느 것도 서버에 남기지 않는다.
+ * 오픽 기록 — 이 폰에(IndexedDB), 로그인했으면 답의 글과 분석은 계정에도(../sync.ts). 녹음은 받아쓸 때만 서버로 가고 이 폰에만 남는다.
  * 모의고사와 연습을 따로 세어, 짧은 연습을 여러 번 해도 모의고사 결과가 밀려나지 않는다(녹음 하나 약 0.5MB, 모의고사 하나 약 6~10MB).
  */
 
@@ -91,34 +92,84 @@ export function trimmed(attempts: readonly Attempt[]): { put: Attempt[]; remove:
   };
 }
 
-export async function saveAttempt(attempt: Attempt): Promise<void> {
-  const db = await open();
-  if (!db) return;
-  const write = (work: (store: IDBObjectStore) => void) =>
-    new Promise<void>((resolve) => {
-      const tx = db.transaction(STORE, "readwrite");
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => resolve();
-      tx.onabort = () => resolve();
-      work(tx.objectStore(STORE));
-    });
-  await write((store) => store.put(attempt));
-  const { put, remove } = trimmed(await loadAttempts());
-  if (put.length || remove.length) {
-    await write((store) => {
-      for (const old of put) store.put(old);
-      for (const id of remove) store.delete(id);
-    });
-  }
-}
-
-export async function removeAttempt(id: string): Promise<void> {
+/** 한 번에 쓰고 지운다. */
+async function change(put: readonly Attempt[], remove: readonly string[]): Promise<void> {
+  if (!put.length && !remove.length) return;
   const db = await open();
   if (!db) return;
   await new Promise<void>((resolve) => {
     const tx = db.transaction(STORE, "readwrite");
     tx.oncomplete = () => resolve();
     tx.onerror = () => resolve();
-    tx.objectStore(STORE).delete(id);
+    tx.onabort = () => resolve();
+    const store = tx.objectStore(STORE);
+    for (const one of put) store.put(one);
+    for (const id of remove) store.delete(id);
+  });
+}
+
+async function trim(): Promise<string[]> {
+  const { put, remove } = trimmed(await loadAttempts());
+  await change(put, remove);
+  return remove;
+}
+
+const keyOf = (id: string) => `a:${id}`;
+
+export async function saveAttempt(attempt: Attempt): Promise<void> {
+  await change([attempt], []);
+  markRecords([keyOf(attempt.id)], (await trim()).map(keyOf));
+}
+
+export async function removeAttempt(id: string): Promise<void> {
+  await change([], [id]);
+  markRecords([], [keyOf(id)]);
+}
+
+/** 계정에 넣을 꼴 — 녹음은 빼고. 말한 답을 아직 글로 옮기지 못했거나 답이 하나도 없으면 넣지 않는다. */
+export function forAccount(attempt: Attempt): Attempt | null {
+  const ready = attempt.answers.every((answer) => answer.heard || !answer.recording) && attempt.answers.some((answer) => answer.heard);
+  return ready ? withoutAudio(attempt) : null;
+}
+
+/** 계정에서 받은 결과에 이 폰의 녹음을 잇는다 — 같은 답일 때만. */
+export function withAudioOf(theirs: Attempt, mine: Attempt | undefined): Attempt {
+  if (!mine) return theirs;
+  const same = (a: Heard | null | undefined, b: Heard | null | undefined) => Boolean(a && b && a.text === b.text);
+  return {
+    ...theirs,
+    answers: theirs.answers.map((answer, at) => {
+      const old = mine.answers[at];
+      return {
+        ...answer,
+        recording: same(answer.heard, old?.heard) ? old!.recording : null,
+        ...(answer.again ? { again: { ...answer.again, recording: same(answer.again.heard, old?.again?.heard) ? old!.again!.recording : null } } : {}),
+      };
+    }),
+  };
+}
+
+const isAttempt = (value: unknown): value is Attempt => {
+  const one = value as Attempt | null;
+  return Boolean(one && typeof one.id === "string" && typeof one.at === "number" && Array.isArray(one.answers) && one.answers.length && one.answers.every((answer) => typeof answer?.question?.id === "string" && typeof answer.question.text === "string"));
+};
+
+export async function mergeAttempts(values: readonly unknown[], gone: readonly string[]): Promise<void> {
+  const theirs = values.filter(isAttempt);
+  if (!theirs.length && !gone.length) return;
+  const mine = new Map((await loadAttempts()).map((one) => [one.id, one]));
+  await change(theirs.map((one) => withAudioOf(one, mine.get(one.id))), gone);
+  markRecords([], (await trim()).map(keyOf));
+}
+
+export async function clearAttempts(): Promise<void> {
+  const db = await open();
+  if (!db) return;
+  await new Promise<void>((resolve) => {
+    const tx = db.transaction(STORE, "readwrite");
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => resolve();
+    tx.onabort = () => resolve();
+    tx.objectStore(STORE).clear();
   });
 }

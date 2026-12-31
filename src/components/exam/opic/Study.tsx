@@ -9,6 +9,7 @@ import { TTSButton } from "@/components/TTSButton";
 import type { UICopy } from "@/lib/copy";
 import { examText, type ExamScreen } from "@/lib/exam/kit";
 import { DRILL_KINDS, type DrillKind } from "@/lib/exam/opic/drill";
+import { onExamRecords } from "@/lib/exam/marks";
 import { loadScripts, saveScripts, withLine, withScript } from "@/lib/exam/opic/scripts";
 import { ASKS_TITLE, FRAME_LEVELS, PARTS, STEPS, cueOf, fill, filled, framesFor, pieces, placesOf, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
@@ -45,6 +46,8 @@ export function Study({ ui, locale, onClose, onPractice, start }: ExamScreen & {
       gone = true;
     };
   }, [data]);
+  // 계정에서 들어온 것을 모르고 저장하면 그 스크립트가 지워진다 — 바로 다시 읽는다.
+  useEffect(() => onExamRecords((event) => (event === "synced" ? setScripts(loadScripts()) : undefined)), []);
   const keep = (next: MyScript[]) => {
     setScripts(next);
     saveScripts(next);
