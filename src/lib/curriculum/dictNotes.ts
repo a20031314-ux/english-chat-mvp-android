@@ -89,6 +89,8 @@ const EN_SPELLING: Record<string, string> = {
   centre: "center", favourite: "favorite", flavour: "flavor", grey: "gray", labour: "labor", neighbouring: "neighboring", splendour: "splendor", endeavour: "endeavor",
   organisation: "organization", realisation: "realization", recognise: "recognize", minimise: "minimize", criticise: "criticize", formalise: "formalize", sanitise: "sanitize",
   defence: "defense", marvellous: "marvelous", speciality: "specialty", plough: "plow", chilli: "chili", snorkeller: "snorkeler", vs: "versus",
+  colour: "color", coloured: "colored", mould: "mold", metre: "meter", kilometre: "kilometer", centimetre: "centimeter", litre: "liter", programme: "program", sulphur: "sulfur", sabre: "saber",
+  faeces: "feces", favoured: "favored", recognisable: "recognizable",
 };
 
 /** 사전에 같은 꼴의 다른 낱말(found 설립하다·lighter 라이터)이 있어도 문장에서는 거의 이 낱말의 꼴인 것 → 먼저 찾을 낱말. */

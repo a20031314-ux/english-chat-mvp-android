@@ -1,0 +1,157 @@
+kind: news
+title: A conversation with Gyani Maiya Sen, one of the last speakers of a dying Nepali language
+author: Sanjib Chaudhary
+publisher: Global Voices
+year: 2018
+url: https://globalvoices.org/2018/11/11/a-conversation-with-gyani-maiya-sen-one-of-the-last-speakers-of-a-dying-nepali-language/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: participle
+date: 2018-11-11
+
+# 
+For years, people knew very little about the Kusunda language of western and central Nepal.
+= 오랫동안 사람들은 네팔 서부와 중부의 쿠순다어를 거의 알지 못했다.
+~ western=서쪽의
+The 2011 Census conducted by Nepal’s Central Bureau of Statistics puts the population of Kusundas, a forest tribe of western Nepal, at around 273.
+= 네팔 중앙통계국이 벌인 2011년 인구 조사는 네팔 서부의 숲에 사는 부족인 쿠순다 사람을 273명쯤으로 본다.
+~ Census=인구 조사; conducted=벌인; Statistics=통계; population=인구; tribe=부족
+To learn more about the language and the culture of the Kusunda people, Global Voices spoke with Gyani Maiya Sen Kusunda — one of only two fluent speakers of the dying Kusunda language.
+= 쿠순다 사람들의 말과 문화를 더 알아보려고, 글로벌 보이시스는 사라져 가는 쿠순다어를 유창하게 하는 단 두 사람 가운데 한 명인 갸니 마이야 센 쿠순다와 이야기를 나누었다.
+~ fluent=유창한; speakers=(그 말을) 하는 사람
+
+It was hot and humid, the roads were empty, and not even the battery-powered Tuk-Tuk drivers were willing to offer us a ride.
+= 덥고 습하고 길은 텅 비었으며, 전기로 가는 툭툭 기사들조차 우리를 태워 주려 하지 않았다.
+~ humid=습한; battery-powered=전지로 가는; willing=기꺼이 하려는
+* offer us a ride=우리를 태워 주다:차에 태워 준다는 말이에요.
+With heavy tripods, cameras and other filming equipment, we headed to Gyani Maiya Sen’s house in Kulmor village in Nepal’s Dang district.
+= 무거운 삼각대와 카메라, 다른 촬영 장비를 들고 우리는 네팔 당 지역 쿨모르 마을에 있는 갸니 마이야 센의 집으로 향했다.
+~ tripods=삼각대; filming=촬영; equipment=장비; district=지역
+Gyani Maiya Sen Kusunda, in her early 80s, is one of the only two fluent speakers of the dying Kusunda language.
+= 여든을 갓 넘긴 갸니 마이야 센 쿠순다는 사라져 가는 쿠순다어를 유창하게 하는 단 두 사람 가운데 하나다.
+The population of Kusundas is believed to be 273; however, field studies by researchers have shown only 150 of them dispersed in the Dang, Rolpa, Pyuthan, Arghakhanchi, and Surkhet districts of Nepal.
+= 쿠순다 사람은 273명이라고 하지만, 연구자들이 직접 가서 살펴보니 네팔의 당, 롤파, 퓨탄, 아르가칸치, 수르케트 지역에 흩어져 사는 150명뿐이었다.
+~ field=현장의; researchers=연구자; dispersed=흩어진; districts=지역
+
+Kusundas have settled in villages after their forefathers spent their lives in jungles and caves as nomadic tribesmen.
+= 쿠순다 사람들의 조상은 밀림과 동굴에서 떠돌며 살았고, 그 뒤 사람들은 마을에 자리를 잡았다.
+~ settled=자리 잡은; forefathers=조상; jungles=밀림; caves=동굴; nomadic=떠돌아다니는; tribesmen=부족 사람
+They would visit the villages only to beg alms, and many Kusundas still feel embarrassed to reveal their surname as they are still treated as ‘people from the jungle’.
+= 예전에는 구걸할 때만 마을에 왔고, 지금도 ‘밀림에서 온 사람’ 취급을 받아 성을 밝히기 부끄러워하는 쿠순다 사람이 많다.
+~ beg=구걸하다; alms=구걸해 얻는 돈이나 음식; embarrassed=부끄러운; reveal=밝히다; surname=성; treated=대우받는
+However, nowadays they have taken Thakuri surnames such as Shahi, Sen, and Khan — surnames connected with the ruling clan of Nepal.
+= 그래서 요즘은 샤히, 센, 칸 같은 타쿠리 성을 쓴다. 네팔을 다스리던 집안과 이어진 성이다.
+~ connected=이어진; ruling=다스리는; clan=집안, 씨족
+Kusundas claim themselves to be ban rajas, the kings of the forest.
+= 쿠순다 사람들은 자기들을 반 라자, 곧 숲의 왕이라고 한다.
+~ claim=~라고 주장하다
+
+Kusunda language is an isolated language which means it is not related to any other languages in the world.
+= 쿠순다어는 고립된 언어다. 세계의 다른 어떤 말과도 관계가 없다는 뜻이다.
+~ isolated=고립된; related=관계있는
+Unfortunately, it is also defined by a younger generation, that has stopped speaking it — leaving the language to slowly fade out as the older generations pass away.
+= 안타깝게도 젊은 세대는 이 말을 쓰지 않게 되었고, 나이 든 세대가 세상을 떠나면서 말도 서서히 사라지고 있다.
+~ Unfortunately=안타깝게도; defined=특징지어진; generation=세대
+* fade out=서서히 사라지다:소리나 빛이 점점 약해지는 모습이에요.
+Besides Gyani Maiya, her sister Kamala, in her early 50s, is another fluent speaker of the language from their community.
+= 갸니 마이야 말고는 쉰을 갓 넘긴 동생 카말라가, 그들 가운데 이 말을 유창하게 하는 또 한 사람이다.
+~ Besides=~ 말고도; community=집단, 공동체
+
+Uday Raj Aaley, a researcher devoted to reviving the Kusunda language, also speaks Kusunda language.
+= 쿠순다어를 되살리는 데 온 힘을 쏟는 연구자 우다이 라지 알레도 쿠순다어를 한다.
+~ researcher=연구자; reviving=되살리는 것
+* devoted to=~에 온 힘을 쏟는:뒤에 이름말이나 -ing가 와요.
+However, Gyani Maiya fears whether her granddaughter Rakshya will ever speak her mother tongue and keep the tradition alive.
+= 그러나 갸니 마이야는 손녀 락샤가 과연 모국어를 하며 전통을 이어 갈지 걱정한다.
+~ fears=걱정하다; granddaughter=손녀
+* mother tongue=모국어:어려서부터 배운 말이에요.
+When we met Gyani Maiya, she was busy peeling green mangoes together with her granddaughter.
+= 우리가 만났을 때 갸니 마이야는 손녀와 함께 풋망고 껍질을 벗기느라 바빴다.
+~ peeling=껍질을 벗기는; mangoes=망고
+She was teaching her granddaughter to peel, slice and dry the mangoes for future use but unfortunately, they were talking in Nepali.
+= 나중에 먹으려고 망고의 껍질을 벗기고 썰어 말리는 법을 손녀에게 가르치고 있었는데, 안타깝게도 둘은 네팔어로 말하고 있었다.
+~ slice=썰다; unfortunately=안타깝게도
+
+# No hooves, only claws
+As we started talking to Gyani Maiya and she started telling us about their culture and tradition, a stray cow entered the barn.
+= 우리가 이야기를 시작하고 갸니 마이야가 그들의 문화와 전통을 들려주기 시작했을 때, 길 잃은 소 한 마리가 헛간으로 들어왔다.
+~ stray=길 잃은; barn=헛간
+She suddenly rose from her seat, climbed down the ‘lisno’ (a wooden log shaped into a ladder), and shooed away the bovine.
+= 갸니 마이야는 벌떡 일어나 ‘리스노’(통나무를 깎아 만든 사다리)를 타고 내려가 소를 쫓아냈다.
+~ log=통나무; ladder=사다리; bovine=소
+* shooed away=훠이 하고 쫓았다:소리를 내어 짐승을 내보냈다는 말이에요.
+When she returned back, she talked to us about Kusunda food habits.
+= 돌아와서는 쿠순다 사람들의 먹는 습관을 이야기해 주었다.
+~ habits=습관
+She said, “Kusundas avoid animals with hooves but love eating ones with claws.”
+= “쿠순다 사람은 발굽 있는 짐승은 피하지만 발톱 있는 짐승은 즐겨 먹어요.”
+~ avoid=피하다; hooves=발굽; claws=발톱
+They wouldn’t even touch cattle including goats and pigs.
+= 소는 물론 염소와 돼지도 건드리지 않는다.
+~ cattle=소, 가축; including=포함하여
+They would neither kill a deer nor eat venison which shows how they co-exist with nature.
+= 사슴을 죽이지도, 사슴 고기를 먹지도 않는데, 이것은 그들이 자연과 어떻게 함께 사는지 보여 준다.
+~ venison=사슴 고기; co-exist=함께 살다
+* neither kill a deer nor=사슴을 죽이지도 ~하지도 않는:neither A nor B는 둘 다 아니라는 말이에요.
+
+However, they love eating birds, a pheasant being their favorite.
+= 하지만 새는 아주 좋아하고, 그중 꿩을 가장 좋아한다.
+~ pheasant=꿩; favorite=가장 좋아하는 것
+And the monitor lizard is their preferred hunt.
+= 그리고 즐겨 사냥하는 것은 왕도마뱀이다.
+~ preferred=더 좋아하는
+* monitor lizard=왕도마뱀:몸집이 큰 도마뱀이에요.
+It's so special that it has become a part of the bridal ceremony, as they need to present its egg, meat, clothes and of course some money to the would-be bride's family.
+= 왕도마뱀은 아주 특별해서 혼례의 한 부분이 되었다. 신부가 될 사람의 집에 그 알과 고기, 옷, 그리고 물론 돈도 얼마쯤 주어야 한다.
+~ bridal=신부의, 혼례의; ceremony=의식; present=주다, 내놓다; would-be=~가 되려는
+If they can’t find a monitor lizard egg, the initial conversation can’t happen between the interested parties.
+= 왕도마뱀 알을 구하지 못하면 두 집안은 첫 이야기조차 나눌 수 없다.
+~ initial=처음의; conversation=대화; parties=당사자
+And no monitor lizard meat means ‘no marriage’ at all.
+= 그리고 왕도마뱀 고기가 없으면 혼인도 없다.
+~ marriage=혼인
+
+She then unpacked a tangled bulk of cords.
+= 그러고 나서 갸니 마이야는 얽힌 끈 뭉치를 풀었다.
+~ unpacked=풀었다; tangled=얽힌; bulk=뭉치; cords=끈
+The mesh of cords was a snare to trap jungle fowls and bag meant to carry the trapped birds.
+= 그물처럼 얽힌 끈은 들닭을 잡는 올가미와, 잡은 새를 담아 나르는 자루였다.
+~ mesh=그물; snare=올가미; trap=덫으로 잡다; fowls=닭 종류의 새
+Made from cords extracted from wild creepers, the snare is called ‘aant‘ and the bag is called ‘aamji‘ in Kusunda language.
+= 야생 덩굴에서 뽑은 끈으로 만든 것으로, 쿠순다어로 올가미는 ‘안트’, 자루는 ‘암지’라고 한다.
+~ extracted=뽑아낸; creepers=덩굴
+The Kusundas tie the snare between two trees, hide nearby and make sounds like pheasants by putting cycas leaves between their lips.
+= 쿠순다 사람들은 두 나무 사이에 올가미를 매고 가까이 숨어, 소철 잎을 입술 사이에 대고 꿩 소리를 낸다.
+~ nearby=가까이에; pheasants=꿩; lips=입술
+As the birds pass through the trees, they get trapped and then they catch and carry those birds in this bag with perforations.
+= 새가 나무 사이를 지나다 걸리면, 잡아서 구멍이 숭숭 난 이 자루에 담아 나른다.
+~ trapped=덫에 걸린; perforations=작은 구멍들
+* pass through=지나가다:사이를 뚫고 간다는 말이에요.
+
+While we were busy documenting the special words of Kusunda language, I could see a swarm of tiny insects heading to a small hole in a wooden log.
+= 우리가 쿠순다어의 특별한 낱말을 기록하느라 바쁠 때, 작은 벌레 떼가 통나무의 작은 구멍으로 가는 것이 보였다.
+~ documenting=기록하는; swarm=(벌레) 떼; tiny=아주 작은; insects=벌레
+* heading to=~로 가는:그쪽으로 향한다는 말이에요.
+Neither honey bees nor flies, they are called ‘putka’ according to Gyani Maiya and they yield honey-like sweet substance.
+= 꿀벌도 파리도 아닌 이 벌레는 갸니 마이야 말로는 ‘푸트카’라고 하고, 꿀 같은 단것을 낸다.
+~ flies=파리; yield=내다; honey-like=꿀 같은; substance=물질
+
+Finally, Gyani Maiya showed us her barn.
+= 끝으로 갸니 마이야는 헛간을 보여 주었다.
+She had planted yams in every nook and cranny.
+= 구석구석에 마를 심어 놓았다.
+~ planted=심었다; yams=마(뿌리를 먹는 작물)
+* in every nook and cranny=구석구석에:빈 곳 없이 모든 곳에라는 말이에요.
+With a help of a small spade, she unearthed some of them and put them in the aamji.
+= 작은 삽으로 몇 개를 캐어 암지에 담았다.
+~ spade=삽; unearthed=캐냈다
+For a woman of above 80, she was still a strong figure.
+= 여든이 넘은 나이에도 여전히 굳센 모습이었다.
+~ figure=모습, 인물
+And above all, her commanding tone was the evidence of the aura she might have carried around when she was young — powerful like a ‘queen of the jungle’.
+= 무엇보다 그 힘찬 말투는 젊었을 때 지녔을 기운을 보여 주었다. ‘밀림의 여왕’ 같은 힘이었다.
+~ commanding=위엄 있는; tone=말투; evidence=증거; aura=(풍기는) 기운
+* above all=무엇보다:가장 중요한 것을 말할 때 써요.

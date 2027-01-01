@@ -1,0 +1,61 @@
+kind: news
+title: Emojis Created for and by Indigenous Peoples in Latin America
+author: Eduardo Avila
+publisher: Global Voices
+year: 2016
+url: https://globalvoices.org/2016/09/20/emojis-created-for-and-by-indigenous-peoples-in-latin-america/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: perfect verbal participle
+date: 2016-09-20
+
+# 
+Across Latin America, indigenous language digital activists are taking the lead by creating culturally diverse emojis available for use in electronic communication as a way to promote their native culture and language.
+= 라틴 아메리카 곳곳에서 원주민 언어를 알리는 디지털 활동가들이 앞장서서, 온라인 대화에 쓸 다양한 문화의 이모지를 만들고 있다. 자기네 문화와 언어를 알리는 한 방법이다.
+~ indigenous=원주민의; activists=활동가; diverse=다양한; electronic=전자의; promote=알리다, 북돋우다
+* taking the lead=앞장서다:먼저 나서서 이끈다는 말이에요.
+
+In the last couple years, tech companies such as Apple and Twitter have responded to calls for more emoji diversity, giving users the option of selecting different skin tones.
+= 지난 몇 해 동안 애플과 트위터 같은 기술 회사는 더 다양한 이모지를 바라는 목소리에 답해, 피부색을 고를 수 있게 했다.
+~ responded=답했다; diversity=다양성; option=선택권; selecting=고르는 것
+* skin tone=피부색:피부의 밝고 어두운 정도를 말해요.
+Despite some negative applications of these new emojis, the additions have been applauded and have opened up requests for the inclusion of other cultures and regions, such as a petition to add a hijab option.
+= 새 이모지를 좋지 않게 쓰는 일도 있었지만, 이렇게 더한 것은 박수를 받았고, 히잡을 더해 달라는 청원처럼 다른 문화와 지역도 넣어 달라는 요청으로 이어졌다.
+~ Despite=~에도 불구하고; applications=쓰임; applauded=박수를 받은; inclusion=넣는 것; petition=청원; hijab=이슬람 여성이 머리에 쓰는 천
+
+Indigenous groups are among those who would like to see their cultures reflected in emojis.
+= 원주민들도 자기네 문화가 이모지에 담기기를 바란다.
+~ reflected=비친, 담긴
+Instead of waiting for companies to finally include them, some internet users have taken it upon themselves to create their own emoji sets.
+= 회사가 마침내 넣어 줄 때를 기다리는 대신, 몇몇 인터넷 사용자는 직접 자기네 이모지 세트를 만들기로 했다.
+~ include=넣다
+* taken it upon themselves to=스스로 나서서 ~하다:누가 시키지 않았는데 맡아서 할 때 써요.
+
+Luis Padhum Flores, who is from the state of San Luís Potosí, México, is a digital activist promoting his native Huastec (also known as Tének) language.
+= 멕시코 산루이스포토시주 출신인 루이스 파둠 플로레스는 자기 모어인 우아스텍어(테네크어라고도 한다)를 알리는 디지털 활동가다.
+~ promoting=알리는
+One of his current projects include creating a set of emojis depicting faces in typical headdresses and hats, which he shared on his Facebook account.
+= 그가 지금 하는 일 하나는 전통 머리 장식과 모자를 쓴 얼굴 이모지를 만드는 것으로, 페이스북 계정에 올렸다.
+~ current=지금의; depicting=그린; typical=전형적인; headdresses=머리 장식; account=계정
+
+And Mapuche schoolteacher Victor Carilaf has teamed up with Chilean artist Fiestoforo to launch Kimeltuwe, which promotes the Mapudungun language spoken by the Mapuche people in Chile and Argentina.
+= 마푸체족 교사 빅토르 카릴라프는 칠레 화가 피에스토포로와 손잡고 ‘키멜투웨’를 시작했다. 칠레와 아르헨티나의 마푸체 사람들이 쓰는 마푸둥군어를 알리는 일이다.
+~ launch=시작하다; promotes=알리다
+* teamed up with=~와 손잡다:함께 일하려고 한 팀이 된다는 말이에요.
+As part of the project, they've created illustrations depicting Mapuche culture with an emphasis on transmitting the local language.
+= 이 사업에서 두 사람은 마푸체 문화를 그린 삽화를 만들었는데, 그 지역 언어를 전하는 데 힘을 주었다.
+~ illustrations=삽화; emphasis=강조; transmitting=전하는 것
+Some of their illustrations include emojis of faces and people in traditional dress, which they encourage their 112,000 Facebook fans to use in their communication.
+= 삽화 가운데는 전통 옷을 입은 사람과 얼굴 이모지도 있어, 11만 2천 명의 페이스북 팬에게 대화할 때 써 보라고 권한다.
+~ traditional=전통의; encourage=권하다; communication=의사소통
+
+With both projects, the creators are still searching for ways to fully integrate the emojis into different messaging platforms.
+= 두 사업 모두, 만든 사람들은 이 이모지를 여러 메신저에 온전히 넣을 방법을 아직 찾고 있다.
+~ creators=만든 사람; fully=온전히; integrate=통합하다, 넣다; platforms=플랫폼
+For now, they have been using them as images or stickers that can be downloaded, edited and shared as jpegs or other image formats in comments or messaging.
+= 지금은 내려받아 고치고, 댓글이나 메시지에 그림 파일로 나눌 수 있는 이미지나 스티커로 쓰고 있다.
+~ downloaded=내려받은; edited=고친; formats=형식
+* For now=지금은, 우선은:나중에 바뀔 수 있다는 뜻이 담겨 있어요.

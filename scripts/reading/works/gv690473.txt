@@ -1,0 +1,87 @@
+kind: news
+title: A favourite Nepali hard cheese finds favour with canines
+author: Sanjib Chaudhary
+publisher: Global Voices
+year: 2019
+url: https://globalvoices.org/2019/11/24/a-favourite-nepali-hard-cheese-finds-favour-with-canines/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: business
+words: basic
+grammar: perfect passive
+date: 2019-11-24
+
+# 
+As you pass by the misty Kanyam tea gardens in the Ilam District of eastern Nepal, you will come across bunches of hard cheese hanging in most of the shops.
+= 네팔 동부 일람 지역의 안개 낀 카냠 차밭을 지나다 보면, 가게마다 딱딱한 치즈가 다발로 걸려 있는 것을 보게 된다.
+~ misty=안개 낀; eastern=동쪽의; bunches=다발
+* come across=우연히 마주치다:찾으려던 것이 아닌데 만난다는 말이에요.
+
+The hard cheese, known locally as chhurpi, is made from milk collected from naks (female yaks), cows and chauris (a cross between yaks and local hill cows).
+= 그곳에서 추르피라고 하는 이 딱딱한 치즈는 나크(암컷 야크)와 소, 차우리(야크와 산지 소를 교배한 것)의 젖으로 만든다.
+~ female=암컷의; yaks=야크; cross=교배한 것
+An excellent source of protein, people throughout the Himalayan region, including Tibet, Darjeeling and Sikkim, and Bhutan, love this hard-to-chew cheese.
+= 단백질이 아주 많은 이 질긴 치즈를 티베트, 다르질링, 시킴, 부탄을 비롯한 히말라야 전 지역 사람들이 좋아한다.
+~ excellent=아주 좋은; source=원천; protein=단백질
+
+However, chhurpi is now a favoured food for dogs in the United States and Europe.
+= 그런데 이제 추르피는 미국과 유럽에서 개들이 좋아하는 먹이가 되었다.
+~ favoured=즐겨 찾는
+
+According to the Nepal government’s Trade and Export Promotion Centre, in the fiscal year 2017/18, the country exported more than 800 million Nepalese Rupees (US $7 million) worth of chhurpi.
+= 네팔 정부의 무역수출진흥센터에 따르면, 2017/18 회계 연도에 네팔은 8억 네팔루피(700만 달러)어치가 넘는 추르피를 수출했다.
+~ Export=수출; exported=수출했다; Promotion=진흥; worth=~어치
+* fiscal year=회계 연도:나라나 회사가 돈을 셈하는 한 해예요.
+According to local businessmen, about 60-70 percent of the chhurpi exported as dog chew to the United States and Europe is produced in the Ilam district itself.
+= 현지 사업가들 말로는, 개 간식으로 미국과 유럽에 수출하는 추르피의 60~70퍼센트를 일람 지역에서 만든다.
+~ businessmen=사업가; itself=바로 그곳
+
+Most cheese varieties tend to be soft, how do they harden this cheese?
+= 치즈는 대부분 무른데, 이 치즈는 어떻게 딱딱하게 만들까?
+~ varieties=종류; harden=딱딱하게 하다
+* tend to=~하는 편이다:대체로 그렇다는 말이에요.
+After collection, the milk is boiled and the fat removed.
+= 젖을 모으면 끓이고 지방을 걷어 낸다.
+~ removed=없앤
+They then separate the solids from the milk, wrap them in a jute bag to squeeze out the water from the chhurpi, and dry it by putting it out in the sun or by hanging it over a fire.
+= 그런 다음 젖에서 덩어리를 건져 황마 자루에 싸서 물을 짜내고, 햇볕에 내놓거나 불 위에 매달아 말린다.
+~ separate=나누다; solids=덩어리; wrap=싸다; jute=황마; squeeze=짜다
+
+The idea to market chhurpis as dog food came from brothers Suman and Sujan Shrestha who, together with Nishes Shrestha, started the company Himalayan Dog Chew in 2003.
+= 추르피를 개 먹이로 팔자는 생각은 수만과 수잔 슈레스타 형제에게서 나왔다. 둘은 니셰스 슈레스타와 함께 2003년 ‘히말라얀 도그 츄’라는 회사를 세웠다.
+~ market=팔다, 내놓다
+The idea was sparked when one of the brothers noticed a dog gnawing at a chhurpi.
+= 형제 가운데 한 사람이 추르피를 갉아 먹는 개를 보고 떠올린 생각이었다.
+~ sparked=불꽃이 튄, 시작된; gnawing=갉아 먹는
+In 2007, they launched their product at a pet fair in Bellingham, Washington.
+= 2007년 그들은 워싱턴주 벨링엄에서 열린 반려동물 박람회에서 제품을 처음 선보였다.
+~ launched=출시했다; fair=박람회
+Since then, the company has come a long way: it is currently the largest exporter of Himalayan cheese out of Nepal, employing more than 9,000 people.
+= 그 뒤로 회사는 크게 자라, 지금은 네팔에서 히말라야 치즈를 가장 많이 수출하고 9천 명이 넘는 사람이 일한다.
+~ exporter=수출업체; employing=고용하는
+* come a long way=크게 발전하다:처음보다 훨씬 나아졌다는 말이에요.
+In 2015, these three Nepali entrepreneurs appeared on the popular American TV show Shark Tank, even though they were already making over US $5 million in sales a year.
+= 2015년 이 네팔 사업가 세 사람은 미국의 인기 텔레비전 프로그램 ‘샤크 탱크’에 나왔다. 그때 이미 한 해 매출이 500만 달러를 넘었다.
+~ entrepreneurs=사업가; sales=매출
+
+Many other companies have since followed their lead, but Himalayan Dog Chew has now diversified, evolving from a single product-oriented business into a full pet supply company.
+= 그 뒤로 많은 회사가 뒤를 따랐지만, 히말라얀 도그 츄는 이제 사업을 넓혀 한 가지 제품만 팔던 회사에서 온갖 반려동물 용품을 파는 회사로 바뀌었다.
+~ diversified=다양하게 넓혔다; evolving=발전하는; supply=용품, 공급
+* followed their lead=그 뒤를 따랐다:앞선 사람을 본받아 했다는 말이에요.
+According to its website, the company now proudly partners with a third-generation dairy farm in Washington State, which produces 10 million pounds of milk per month and over 124 million pounds per year, all for Himalayan Pet Supply.
+= 웹사이트에 따르면, 지금은 워싱턴주에서 삼대째 이어 온 낙농장과 자랑스럽게 손잡고 있다. 그 농장은 히말라얀 펫 서플라이에만 우유를 한 달에 1,000만 파운드, 한 해에 1억 2,400만 파운드 넘게 대 준다.
+~ proudly=자랑스럽게; dairy=낙농의
+
+Since this hard cheese is being exported to so many countries, including Canada, Germany, Hong Kong, India, Israel, Japan, Korea, Malaysia, Russia, Singapore, Taiwan, Thailand, United Arab Emirates, the United Kingdom and the United States, its manufacture has become a regular source of income for Nepal's rural farmers.
+= 이 딱딱한 치즈를 캐나다, 독일, 홍콩, 인도, 이스라엘, 일본, 한국, 말레이시아, 러시아, 싱가포르, 대만, 태국, 아랍에미리트, 영국, 미국 등 아주 많은 나라에 수출하면서, 치즈를 만드는 일은 네팔 시골 농부들의 꾸준한 수입이 되었다.
+~ manufacture=제조; income=수입; rural=시골의
+
+To stay afloat in the market, however, manufacturers and exporters need to make sure they keep re-engineering and diversifying the product.
+= 그러나 시장에서 버티려면, 만드는 회사와 수출하는 회사는 제품을 계속 새로 고치고 다양하게 해야 한다.
+~ manufacturers=제조업체; re-engineering=새로 설계하는
+* stay afloat=버티다:물에 떠 있듯 망하지 않고 살아남는다는 말이에요.
+
+As per the company’s advisory, the chews might cause choking, indigestion, blockage and breakage of teeth and so advise constant supervision of dogs during consumption.
+= 회사 안내문에 따르면, 이 간식 때문에 목이 막히거나 소화가 안 되거나 장이 막히거나 이빨이 부러질 수도 있으니, 개가 먹는 동안 늘 지켜보라고 한다.
+~ advisory=안내문, 주의; choking=목 막힘; indigestion=소화 불량; constant=끊임없는; supervision=지켜봄; consumption=먹음

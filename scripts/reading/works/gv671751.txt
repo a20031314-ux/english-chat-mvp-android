@@ -1,0 +1,65 @@
+kind: news
+title: Cote d'Ivoire's chocolate waste spurs second industry in cocoa butter
+author: Jeslyn Lemke
+publisher: Global Voices
+year: 2019
+url: https://globalvoices.org/2019/03/24/cote-divoires-chocolate-waste-spurs-second-industry-in-cocoa-butter/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 3
+topic: business
+words: basic
+grammar: relative
+date: 2019-03-24
+
+# 
+Forty-five-year-old Fatima Traoré, a mother of eight, sells her cocoa butter to soap makers every few months.
+= 여덟 아이의 어머니인 마흔다섯 살 파티마 트라오레는 몇 달마다 카카오버터를 비누 만드는 사람들에게 판다.
+~ cocoa=카카오
+Traoré lives in Cote d'Ivoire, the world’s largest producer of cocoa beans.
+= 트라오레는 세계에서 카카오 열매를 가장 많이 내는 나라, 코트디부아르에 산다.
+~ producer=생산하는 곳
+
+Major European companies buy cocoa beans or cocoa bean paste from Cote d'Ivoire cocoa factories to produce chocolate.
+= 유럽의 큰 회사들은 초콜릿을 만들려고 코트디부아르 공장에서 카카오 열매나 카카오 반죽을 산다.
+~ Major=주요한; paste=반죽; factories=공장; produce=만들다
+But Ivorians also have a local use for the oily bean: rendering cocoa butter from the chocolate scraps from the chocolate factories, to make a local soap, Kabakrou.
+= 그런데 코트디부아르 사람들은 이 기름진 열매를 그곳에서도 쓴다. 초콜릿 공장에서 나온 초콜릿 부스러기에서 카카오버터를 뽑아, 그 지역 비누인 카바크루를 만드는 것이다.
+~ local=그 지역의; oily=기름진; rendering=(녹여서) 기름을 뽑는; scraps=부스러기
+
+Traoré, who lives in the major metropolitan city of Abidjan, buys several tons of chocolate scraps every few months from a chocolate factory in Youpogon, a neighborhood of Abidjan.
+= 큰 도시 아비장에 사는 트라오레는 몇 달마다 아비장의 한 동네 요푸공에 있는 초콜릿 공장에서 초콜릿 부스러기를 몇 톤씩 산다.
+~ metropolitan=큰 도시의; several=몇; neighborhood=동네
+
+The factories have sold the majority of the cocoa paste to companies in Europe and discard the plastic bags which stored the chocolate.
+= 공장은 카카오 반죽 대부분을 유럽 회사에 팔고, 초콜릿을 담았던 비닐봉지는 버린다.
+~ majority=대부분; discard=버리다; stored=담아 두었다
+Once home, Traoré scrapes the small chocolate scraps from the bags and collects big piles of the fragrant dark chocolate paste on a tarp.
+= 집에 오면 트라오레는 봉지에서 작은 초콜릿 부스러기를 긁어내, 향긋한 검은 초콜릿 반죽을 방수포 위에 수북이 모은다.
+~ scrapes=긁어내다; collects=모으다; piles=더미; fragrant=향긋한; tarp=방수포
+
+Using wood fire to boil multiple metal cauldrons of water in the tropical heat, Traoré melts down the chocolate scraps and renders the cocoa butter.
+= 열대의 더위 속에서 장작불로 쇠솥 여러 개에 물을 끓이며, 트라오레는 초콜릿 부스러기를 녹여 카카오버터를 뽑아낸다.
+~ multiple=여러 개의; cauldrons=큰 솥; tropical=열대의; renders=(기름을) 뽑아내다
+* melts down=녹이다:굳은 것을 열로 완전히 녹인다는 말이에요.
+
+The cocoa butter is a sought-after commodity in the region.
+= 카카오버터는 그 지역에서 찾는 사람이 많은 물건이다.
+~ sought-after=찾는 사람이 많은; commodity=물건, 상품; region=지역
+Traoré sells her butter mostly to women who use it to make the Kabakrou soap, famous locally for being an effective and cheap product to wash clothes or kitchen plates.
+= 트라오레는 버터를 주로 카바크루 비누를 만드는 여자들에게 판다. 이 비누는 옷이나 그릇을 씻는 데 잘 들고 값도 싸기로 그곳에서 유명하다.
+~ mostly=주로; locally=그 지역에서; effective=잘 듣는, 효과 있는; product=제품
+The original Kabakrou soap is a hard, ball-shaped soap usually made from palm oil and caustic soda mixed with water.
+= 본래 카바크루 비누는 단단하고 공처럼 둥근 비누로, 보통 팜유와 물에 탄 가성 소다로 만든다.
+~ original=본래의; ball-shaped=공 모양의
+* caustic soda=가성 소다:비누를 만들 때 쓰는 독한 가루예요. 맨손으로 만지면 안 돼요.
+
+The soap can be sold in bulk or on a per unit-basis in several cities of Côte d'Ivoire as well as in neighboring countries of Mali and Burkina Faso.
+= 이 비누는 코트디부아르의 여러 도시와 이웃 나라 말리, 부르키나파소에서 한꺼번에 많이도 팔고 낱개로도 판다.
+~ neighboring=이웃한
+* in bulk=한꺼번에 많이:묶음이나 덩어리째 사고팔 때 써요.
+The price of one big unit is 200 CFA Francs (0.346 USD).
+= 큰 것 하나 값은 200 CFA프랑(0.346달러)이다.
+Traoré's cocoa-based soap is an intriguing alternative to the more standard palm-oil based Kabakrou soap.
+= 트라오레의 카카오 비누는 더 흔한 팜유 카바크루 비누를 대신할 흥미로운 선택이다.
+~ cocoa-based=카카오로 만든; intriguing=흥미로운; alternative=대신할 것; standard=흔한, 표준의

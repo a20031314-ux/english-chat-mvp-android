@@ -1,0 +1,128 @@
+kind: news
+title: Kgothatso Montjane’s Wimbledon glory reflects rise of wheelchair tennis in South Africa
+author: Zita Zage
+publisher: Global Voices
+year: 2024
+url: https://globalvoices.org/2024/07/21/kgothatso-montjanes-wimbledon-glory-reflects-rise-of-wheelchair-tennis-in-south-africa/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: sports
+words: basic
+grammar: participle verbal compare
+date: 2024-07-21
+
+# 
+In an awe-inspiring culmination of determination, resilience, and exceptional talent, South Africa’s Kgothatso Montjane made history on July 14, 2024, by winning the Wimbledon Women's Wheelchair Doubles title alongside her partner, Yui Kamiji from Japan.
+= 굳은 마음과 꺾이지 않는 힘, 뛰어난 재능이 경이롭게 열매를 맺었다. 남아프리카 공화국의 코타초 몬트자네가 2024년 7월 14일, 일본의 짝 가미지 유이와 함께 윔블던 여자 휠체어 복식에서 우승하며 역사를 썼다.
+~ awe-inspiring=경이로운; culmination=정점, 결실; determination=굳은 마음; resilience=다시 일어서는 힘; exceptional=뛰어난; talent=재능; Doubles=복식; title=우승
+* made history=역사를 썼다:오래 기억될 일을 해냈다는 말이에요.
+
+Montjane, affectionately known as “KG,” hails from Seshego, Polokwane, in the Limpopo province of South Africa.
+= ‘KG’라는 애칭으로 불리는 몬트자네는 남아프리카 공화국 림포포주 폴로콰네의 세셰고 출신이다.
+~ affectionately=정답게; province=주
+* hails from=~ 출신이다:태어나거나 자란 곳을 말해요.
+Born with a congenital condition that led to the amputation of her left leg below the knee at age 12, Montjane faced challenges from an early age.
+= 타고난 병 때문에 열두 살에 왼쪽 다리를 무릎 아래에서 잘라 낸 몬트자네는 어려서부터 어려움을 겪었다.
+~ congenital=타고난; condition=병, 상태; amputation=(팔다리를) 잘라 냄; faced=맞닥뜨렸다; challenges=어려움
+
+Her mother was still in school when she was born, so her grandmother played a significant role in raising her.
+= 태어났을 때 어머니가 아직 학생이어서, 할머니가 키우는 데 큰 몫을 했다.
+~ significant=중요한; raising=키우는 것
+* played a significant role in=~에 중요한 몫을 했다:어떤 일에 큰 힘이 되었다는 말이에요.
+“Obviously being born with a disability, I struggled to go to a normal school.
+= “장애를 지니고 태어났으니, 보통 학교에 다니기가 어려웠어요.
+~ Obviously=분명히; disability=장애; struggled=애를 먹었다
+So my parents decided to take me to a special school where I found other people with disabilities.
+= 그래서 부모님이 특수 학교에 보내기로 했고, 그곳에서 장애가 있는 다른 사람들을 만났어요.
+~ disabilities=장애
+It was a very accessible place and a great environment for me to grow up in,” she recalls.
+= 다니기 아주 편하고, 자라기에 참 좋은 곳이었어요.” 그는 이렇게 떠올린다.
+~ accessible=(장애인이) 다니기 쉬운; environment=환경; recalls=떠올리다
+
+According to a report by Dunlop Sports, Montjane began her tennis journey at 19, during her final year of high school, by attending a wheelchair tennis clinic in Pretoria, South Africa.
+= 던롭 스포츠의 기사에 따르면, 몬트자네는 고등학교 마지막 해인 열아홉 살에 남아프리카 공화국 프리토리아에서 열린 휠체어 테니스 교실에 나가면서 테니스를 시작했다.
+~ journey=걸어온 길; attending=참석하는 것; clinic=강습회
+Having no prior exposure to tennis, she quickly grasped the basics, likely due to her experience in table tennis.
+= 테니스를 해 본 적이 없었지만 기초를 금방 익혔다. 아마 탁구를 해 본 덕분일 것이다.
+~ prior=이전의; exposure=접해 봄; grasped=익혔다; basics=기초
+* due to=~ 덕분에, ~ 때문에:까닭을 말할 때 써요.
+In 2011, she had the chance to play tennis full-time on tour, which inspired her to improve and strive to compete at the same level as the players she admired.
+= 2011년에는 대회를 돌며 테니스만 할 기회를 얻었다. 그 일로 실력을 키워, 우러러보던 선수들과 같은 수준에서 겨루려고 애쓰게 되었다.
+~ full-time=온전히 그 일만; inspired=마음을 일으켰다; strive=애쓰다; compete=겨루다; admired=우러러보았다
+
+Montjane turned professional in 2005 and has since become a prominent figure in wheelchair tennis.
+= 몬트자네는 2005년에 프로가 되었고, 그 뒤 휠체어 테니스에서 눈에 띄는 인물이 되었다.
+~ professional=프로 선수; prominent=눈에 띄는; figure=인물
+She was named South Africa's Sportswoman with a Disability of the Year three times, in 2005, 2011, and 2015.
+= 2005년, 2011년, 2015년 세 번, 남아프리카 공화국 올해의 장애인 여자 선수로 뽑혔다.
+
+In 2018, she made history as the first Black South African woman to compete at Wimbledon, a milestone that highlighted her role as a trailblazer in the sport.
+= 2018년에는 남아프리카 공화국 흑인 여자로는 처음으로 윔블던에 나가 역사를 썼다. 이 종목에서 길을 연 사람임을 보여 준 이정표였다.
+~ milestone=이정표; highlighted=뚜렷이 보여 주었다; trailblazer=길을 연 사람
+Over the years, she has consistently shown her skills on the international stage, reaching the quarter and finals in three of the four Grand Slam tournaments: the Australian Open, Roland Garros and the US Open.
+= 여러 해 동안 국제 무대에서 꾸준히 실력을 보이며, 네 그랜드 슬램 대회 가운데 셋인 호주 오픈, 롤랑 가로스, US 오픈에서 8강과 결승에 올랐다.
+~ consistently=꾸준히; stage=무대; finals=결승; tournaments=대회
+She holds 29 singles titles and has won tournaments such as the wheelchair Belgian Open and Swiss Open.
+= 단식에서 29번 우승했고, 휠체어 벨기에 오픈과 스위스 오픈 같은 대회에서 이겼다.
+~ holds=지니다; singles=단식; titles=우승
+She is ranked in the top 10 of the ITF ranking, with her highest position being No. 5 in the world, achieved in 2005.
+= 국제테니스연맹 순위에서 10위 안에 들며, 가장 높았던 것은 2005년의 세계 5위다.
+~ ranked=순위에 오른; achieved=이룬
+
+# 
+According to Dunlop Sports, Montjane is driven and motivated by her desire to improve, stay active, and remain healthy.
+= 던롭 스포츠에 따르면, 몬트자네를 움직이는 힘은 더 나아지고, 활발히 움직이고, 건강하게 지내고 싶은 마음이다.
+~ driven=이끌리는; motivated=의욕을 얻는; desire=바람; remain=계속 ~이다
+She loves competition and enjoys setting and achieving goals, always aspiring for the next challenge.
+= 그는 겨루기를 아주 좋아하고, 목표를 세워 이루는 것을 즐기며, 늘 다음 도전을 꿈꾼다.
+~ competition=겨루기; achieving=이루는 것; aspiring=꿈꾸는
+* setting and achieving goals=목표를 세우고 이루는 것:set a goal은 목표를 세운다는 말이에요.
+She believes that attaining the best version of herself will not only benefit her but also give hope to others, especially in her community.
+= 가장 나은 자신이 되면 자기에게만 좋은 것이 아니라 다른 사람, 특히 자기 동네 사람들에게도 희망을 준다고 믿는다.
+~ attaining=이루는 것; benefit=이롭게 하다; community=동네, 공동체
+
+As highlighted by Tennis South Africa, wheelchair tennis was established in South Africa in 2005 by a group of players, including Craig Fairall and Kevin Smith, with the aim of formalizing and developing the sport into the mainstream.
+= 남아프리카 테니스 협회가 알린 대로, 이 나라의 휠체어 테니스는 2005년 크레이그 페어롤과 케빈 스미스를 비롯한 선수들이 시작했다. 틀을 갖추고 널리 알려진 종목으로 키우려는 것이었다.
+~ established=세워진; formalizing=틀을 갖추는 것; developing=키우는 것; mainstream=주류
+* with the aim of=~할 목적으로:뒤에 -ing가 와요.
+
+The ITF views South Africa as a global success story for its effective introduction and growth of the sport.
+= 국제테니스연맹은 남아프리카 공화국이 이 종목을 잘 들여와 키운 것을 세계적인 성공 사례로 본다.
+~ views=보다, 여기다; effective=효과 있는; introduction=들여옴; growth=성장
+Consequently, South Africa hosts multiple international tournaments annually and has hosted prestigious events like the Wheelchair Tennis World Team Cup in 2011 and the SA Open Super Series for several years.
+= 그래서 남아프리카 공화국은 해마다 여러 국제 대회를 연다. 2011년 휠체어 테니스 월드 팀컵과 여러 해 이어진 SA 오픈 슈퍼 시리즈처럼 이름 높은 대회도 열었다.
+~ Consequently=그래서; hosts=열다, 주최하다; multiple=여러; annually=해마다; prestigious=이름 높은; several=여러
+
+Tennis South Africa also noted that the country has implemented sustainable sports programs in all nine provinces to introduce wheelchair tennis to physically disabled individuals and communities.
+= 협회는 또, 몸이 불편한 사람과 지역 사회에 휠체어 테니스를 알리려고 아홉 주 모두에서 오래 이어 갈 운동 교실을 벌인다고 밝혔다.
+~ implemented=시행했다; sustainable=오래 이어 갈 수 있는; provinces=주; physically=신체적으로; disabled=장애가 있는; individuals=개인
+These programs provide opportunities for people with disabilities to learn and excel in the sport, developing players from their introduction to representing South Africa internationally.
+= 이런 교실은 장애가 있는 사람이 이 종목을 배우고 뛰어난 선수가 될 기회를 주며, 첫걸음부터 나라를 대표해 국제 대회에 나갈 때까지 선수를 키운다.
+~ provide=주다; opportunities=기회; excel=뛰어나다; representing=대표하는 것
+
+In addition to Wimbledon semi-finalist Kgothatso Montjane, today, South Africa boasts some of the world's top players, including two-time Grand Slam champion Lucas Sithole and Donald Ramphadi, the country's top quad wheelchair tennis player, currently ranked No. 4 globally.
+= 오늘날 남아프리카 공화국에는 윔블던 4강에 오른 코타초 몬트자네 말고도 세계 정상급 선수가 있다. 그랜드 슬램에서 두 번 우승한 루카스 시톨레와, 이 나라 쿼드 휠체어 테니스 1인자로 지금 세계 4위인 도널드 람파디다.
+~ semi-finalist=4강에 오른 선수; boasts=자랑하다; champion=우승자; currently=지금; globally=세계에서
+* In addition to=~ 말고도:덧붙여 말할 때 써요.
+
+Ramphadi won his first Grand Slam title at Roland Garros last year, becoming the first South African man, both able-bodied and wheelchair, to win a French Open title since Johan Kriek’s victory in 1981.
+= 람파디는 지난해 롤랑 가로스에서 첫 그랜드 슬램 우승을 했다. 비장애인과 휠체어 선수를 통틀어, 남아프리카 공화국 남자가 프랑스 오픈에서 우승한 것은 1981년 요한 크리크 뒤로 처음이다.
+~ able-bodied=몸에 장애가 없는; victory=승리
+
+Also, earlier this year, on February 14, both the men's and women's teams, featuring Kgothatso Montjane, Mariska Venter, Alwande Sikhosana, and Evans Maripa, emerged as champions in their respective singles events at the BNP Paribas World Team Cup Africa Qualification Event in Abuja, Nigeria.
+= 또 올해 초 2월 14일, 코타초 몬트자네, 마리스카 벤터, 알완데 시코사나, 에번스 마리파가 나선 남녀 팀은 나이지리아 아부자에서 열린 BNP 파리바 월드 팀컵 아프리카 예선에서 저마다 우승했다.
+~ featuring=~가 나온; emerged=나타났다; champions=우승자; respective=저마다의; Qualification=예선, 자격
+
+Montjane's recent victory at Wimbledon is a crowning achievement for her, as she has spent years honing her craft and competing against the best in the world.
+= 최근 윔블던 우승은 몬트자네에게 가장 빛나는 성과다. 여러 해 동안 솜씨를 갈고닦으며 세계 최고 선수들과 겨루어 왔기 때문이다.
+~ recent=최근의; achievement=성과; craft=솜씨; competing=겨루는
+* crowning achievement=가장 빛나는 성과:이룬 것 가운데 으뜸이라는 말이에요.
+Her performance in the finals was nothing short of spectacular, displaying a blend of powerful serves, precise groundstrokes, and strategic acumen that left her opponent struggling to keep up.
+= 결승에서 보인 경기는 그야말로 눈부셨다. 힘찬 서브와 정확한 스트로크, 영리한 작전이 어우러져 상대는 따라잡기도 벅찼다.
+~ performance=경기 모습; spectacular=눈부신; blend=어우러짐; serves=(테니스) 서브; precise=정확한; groundstrokes=바닥에 튄 공을 치는 것; strategic=작전의; acumen=날카로운 판단; opponent=상대
+* nothing short of=그야말로 ~인:조금도 모자라지 않는다는 말이에요.
+The triumph is not only a personal victory but also a significant moment for wheelchair tennis in Africa, inspiring countless individuals who face similar challenges in South Africa and the continent at large.
+= 이 승리는 한 사람의 승리일 뿐 아니라 아프리카 휠체어 테니스에도 뜻깊은 순간이다. 남아프리카 공화국과 온 대륙에서 비슷한 어려움을 겪는 수많은 사람에게 힘을 준다.
+~ triumph=승리; inspiring=힘을 주는; countless=수많은; similar=비슷한; continent=대륙
+* at large=전체의:그곳 모두를 가리킬 때 써요.

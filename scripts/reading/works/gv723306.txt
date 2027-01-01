@@ -1,0 +1,111 @@
+kind: news
+title: Two white snakes, first of their species in the world, found in Nepal
+author: Sanjib Chaudhary
+publisher: Global Voices
+year: 2020
+url: https://globalvoices.org/2020/11/23/two-white-snakes-first-of-their-species-in-the-world-found-in-nepal/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 3
+topic: nature
+words: academic
+grammar: compare passive clause
+date: 2020-11-23
+
+# 
+According to a research paper published in October 2020, two white-coloured kraits (of the genus Bungarus) discovered during rescue calls in Nepal's southeastern region of Province No. 2, are the first such recorded cases in their species.
+= 2020년 10월에 나온 연구 논문에 따르면, 네팔 남동부 제2주에서 구조 신고를 받고 나갔다가 발견한 하얀 크레이트 뱀 두 마리(우산뱀속)는 그 종에서 처음 기록된 사례다.
+~ white-coloured=하얀색의; kraits=크레이트(독사의 한 종류); genus=(생물을 나누는) 속; rescue=구조; southeastern=남동쪽의; recorded=기록된; species=(생물의) 종
+Kraits are known to be some of the most venomous snakes found in the Indian subcontinent.
+= 크레이트는 인도 아대륙에 사는 뱀 가운데 독이 아주 센 축으로 알려져 있다.
+~ venomous=독이 있는; subcontinent=아대륙
+
+On April 25, 2020, a pink-skinned, black-eyed wall’s krait (Bungarus walli) was found in the Dhanushadham municipality in the province's Dhanusha District.
+= 2020년 4월 25일, 분홍 살갗에 검은 눈을 한 월크레이트(붕가루스 왈리)가 이 주의 다누샤 지역 다누샤담시에서 발견되었다.
+~ municipality=시, 지방 자치체; District=지역
+
+“The snake was kept inside a clay pot,” explained Ganesh Sah, a reptile rescuer and wildlife photographer who spoke with Global Voices by phone.
+= “뱀은 질항아리 안에 들어 있었어요.” 파충류 구조원이자 야생 사진작가인 가네시 사는 글로벌 보이시스와 한 통화에서 말했다.
+~ clay=진흙; reptile=파충류; rescuer=구조하는 사람; wildlife=야생 동물
+He added that a villager initially assumed that he was not a rescuer but someone who wanted to profit from discovering the snake.
+= 그는 마을 사람이 처음에 자기를 구조원이 아니라 뱀을 발견한 것으로 돈을 벌려는 사람으로 여겼다고 덧붙였다.
+~ initially=처음에; assumed=여겼다, 짐작했다; profit=이득을 보다
+“I had to convince the community members before they allowed me to release the snake into [its] natural habitat.”
+= “뱀을 본래 살던 자연에 놓아주게 하기까지 마을 사람들을 설득해야 했어요.”
+~ convince=설득하다; community=마을, 공동체; release=놓아주다; habitat=서식지
+
+A little over a month later, on June 3, Sah rescued another leucistic snake that had been discovered in Dhanushadham's Kishanpur region.
+= 한 달쯤 뒤인 6월 3일, 사는 다누샤담의 키샨푸르에서 발견된 또 다른 루시즘 뱀을 구했다.
+~ rescued=구했다; leucistic=루시즘의(색소가 모자라 하얀); region=지역
+This Bungarus niger species, commonly called the greater black krait, looked similar to the one found in Matiarba in April.
+= 흔히 큰검은크레이트라고 하는 이 붕가루스 니제르는 4월에 마티아르바에서 발견된 뱀과 비슷해 보였다.
+~ commonly=흔히
+* similar to=~와 비슷한:닮은 것을 말할 때 써요.
+
+Leucism, a genetic condition that is often confused with albinism, is caused by either a complete or partial loss of pigmentation, resulting in white-coloured skin.
+= 흔히 알비니즘과 헷갈리는 유전 현상인 루시즘은, 색소가 모두 또는 일부 사라져 살갗이 하얘지는 것이다.
+~ genetic=유전의; condition=상태; confused=헷갈린; complete=완전한; partial=부분의; pigmentation=색소
+Eye colour, however, is not affected.
+= 그러나 눈 색깔은 영향을 받지 않는다.
+~ affected=영향을 받은
+
+Albinism, on the other hand, is caused by an absence of melanin, which is what gives skin and eyes their colour.
+= 반면 알비니즘은 살갗과 눈에 색을 주는 멜라닌이 없어서 생긴다.
+~ absence=없음; melanin=멜라닌(색소의 하나)
+* on the other hand=반면에:앞과 다른 쪽을 견줄 때 써요.
+The eyes of albino snakes appear pink because the blood vessels shine through their eyeballs.
+= 알비노 뱀의 눈이 분홍으로 보이는 것은 핏줄이 눈알을 통해 비쳐 보이기 때문이다.
+~ vessels=관, 핏줄; eyeballs=눈알
+* blood vessels=핏줄:피가 지나가는 관이에요.
+
+In a telephone interview, Kamal Devkota, the lead author of the research paper, noted that either leucism or albinism in venomous snakes makes them more vulnerable: their appearance makes them easy to spot, so they often fall prey to predators, and their inability to camouflage presents them with difficulties in finding food.
+= 논문을 이끈 카말 데브코타는 전화 인터뷰에서, 독사에게 루시즘이든 알비니즘이든 있으면 더 위험해진다고 말했다. 겉모습이 눈에 잘 띄어 천적에게 자주 잡아먹히고, 몸을 숨기지 못해 먹이를 찾기도 어렵다는 것이다.
+~ author=글쓴이; vulnerable=위험에 약한; appearance=겉모습; spot=찾아내다; predators=천적, 포식자; inability=하지 못함; camouflage=둘레와 비슷하게 숨다
+* fall prey to=~의 먹이가 되다:잡아먹히거나 피해를 당한다는 말이에요.
+Moreover, they are unable to thermoregulate properly, which affects their movement and digestion.
+= 게다가 체온을 제대로 맞추지 못해서, 움직임과 소화에도 영향을 받는다.
+~ Moreover=게다가; thermoregulate=체온을 조절하다; properly=제대로; digestion=소화
+
+# Venomous snakes of Nepal
+The photographic guide Venomous Snakes of Nepal states that out of the 89 snake species recorded in the country, 17 — including six different species of kraits — are considered highly venomous and dangerous.
+= 사진 도감 『네팔의 독사』에 따르면, 이 나라에서 기록된 뱀 89종 가운데 크레이트 여섯 종을 비롯한 17종이 독이 아주 세고 위험하다고 본다.
+~ photographic=사진의; considered=여겨지는; including=포함하여
+* out of=~ 가운데:전체 수에서 얼마인지 말할 때 써요.
+
+The Wall’s krait (Bungarus walli) variety has a head, body and tail that is typically shiny black, brownish-black or grey, with numerous narrow white or yellowish bands.
+= 월크레이트는 보통 머리와 몸, 꼬리가 윤나는 검정, 갈색빛 검정 또는 회색이고, 좁고 하얗거나 누르스름한 띠가 많이 있다.
+~ variety=종류; typically=보통; shiny=윤나는; numerous=많은; narrow=좁은; yellowish=누르스름한; bands=띠
+It has been recorded in Nepal's southeast lowlands, the Gangetic floodplains of northern India, and Bangladesh's delta region.
+= 네팔 남동쪽 저지대, 인도 북부 갠지스강 범람원, 방글라데시의 삼각주에서 기록되었다.
+~ lowlands=저지대; floodplains=범람원(강물이 넘쳐 생긴 들); delta=삼각주
+
+The greater black krait (Bungarus niger) has a shiny black, brownish-black or dark chocolate head, body and tail with no bands or lines.
+= 큰검은크레이트는 머리와 몸, 꼬리가 윤나는 검정, 갈색빛 검정 또는 짙은 초콜릿색이고 띠나 줄이 없다.
+~ brownish-black=갈색빛 검정의
+It has been recorded in the lowlands and lower mountains of Nepal, Bhutan, India, Bangladesh and Myanmar.
+= 네팔, 부탄, 인도, 방글라데시, 미얀마의 저지대와 낮은 산에서 기록되었다.
+
+Kraits are usually active at night and their bites can prove fatal within as little as 24 hours.
+= 크레이트는 보통 밤에 움직이고, 물리면 짧게는 24시간 안에 목숨을 잃을 수 있다.
+~ active=활발한; bites=물림; fatal=목숨을 잃게 하는
+* within as little as=짧게는 ~ 안에:생각보다 짧다는 느낌을 줘요.
+The World Health Organization estimates that 20,000 people are bitten by snakes each year in Nepal, and more than 1,000 of them die.
+= 세계보건기구는 네팔에서 해마다 2만 명이 뱀에게 물리고 그 가운데 1,000명 넘게 죽는다고 본다.
+~ estimates=추정하다; bitten=물린
+Many studies suggest, however, that the figures may be higher.
+= 그러나 실제 수는 더 많을지 모른다는 연구가 많다.
+~ suggest=내비치다, 말해 주다; figures=수치
+
+Although less than 20 per cent of the snake species found in Nepal are highly venomous, people tend to be afraid of all snakes.
+= 네팔에 사는 뱀 가운데 독이 아주 센 것은 20퍼센트가 안 되지만, 사람들은 뱀이라면 모두 무서워하는 편이다.
+~ highly=매우
+* tend to=~하는 편이다:대체로 그렇다는 말이에요.
+Quite often, rat snakes — which are non-venomous — are mistaken for cobras, as are wolf snakes for kraits.
+= 독이 없는 쥐잡이뱀을 코브라로, 늑대뱀을 크레이트로 잘못 아는 일이 꽤 잦다.
+~ non-venomous=독이 없는; cobras=코브라
+* mistaken for=~로 잘못 본:다른 것으로 착각했다는 말이에요.
+
+Such cases of mistaken identity usually result in the killing of these creatures, but awareness programmes and the establishment of snake information centres have helped change people’s perceptions as organisations and individuals alike have been rescuing snakes and educating people about them.
+= 이렇게 잘못 알면 보통 뱀을 죽이게 된다. 그러나 뱀을 바로 알리는 활동과 뱀 정보 센터가 생긴 덕분에 사람들의 생각이 달라지고 있다. 단체와 개인이 함께 뱀을 구하고 사람들에게 뱀을 가르쳐 왔기 때문이다.
+~ identity=정체; creatures=생물; awareness=알아차림, 인식; establishment=세움; perceptions=생각, 인식; individuals=개인; educating=가르치는
+* result in=~라는 결과를 낳다:뒤에 결과가 와요.

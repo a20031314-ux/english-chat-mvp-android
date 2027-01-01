@@ -1,0 +1,64 @@
+kind: news
+title: Photos Capture the Delicate Beauty of Nepal's Butterflies
+author: Sanjib Chaudhary
+publisher: Global Voices
+year: 2017
+url: https://globalvoices.org/2017/06/20/photos-capture-the-delicate-beauty-of-nepals-butterflies/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: nature
+words: basic
+grammar: verbal participle
+date: 2017-06-20
+
+# 
+The Himalayan country of Nepal has always fascinated trekkers, climbers, wildlife lovers and adrenaline junkies.
+= 히말라야의 나라 네팔은 늘 트레킹하는 사람, 등반가, 야생 동물을 사랑하는 사람, 짜릿함을 좇는 사람을 사로잡아 왔다.
+~ fascinated=사로잡은; trekkers=트레킹하는 사람; climbers=등반가
+* adrenaline junkies=짜릿함에 빠진 사람:위험하고 신나는 일을 좇는 사람을 말해요.
+However, if you’re a lepidopterist, it’s the perfect place to follow your passion.
+= 하지만 나비를 연구하는 사람이라면, 이곳은 그 열정을 따르기에 더없이 좋은 곳이다.
+~ lepidopterist=나비·나방 연구가; passion=열정
+Nepal boasts of having more than 650 species of butterflies, accounting for 3.72 per cent of world’s butterfly species.
+= 네팔에는 650종이 넘는 나비가 있다고 자랑하는데, 세계 나비 종의 3.72퍼센트를 차지한다.
+~ boasts=자랑하다; species=(생물의) 종
+* accounting for=~를 차지하는:전체에서 얼마만큼인지 말할 때 써요.
+
+Butterflies are found everywhere in Nepal – from the jungles in the southern plains to the mountains in the northern part.
+= 나비는 네팔 어디에나 있다. 남쪽 평야의 밀림부터 북쪽의 산까지.
+~ jungles=밀림; plains=평야; northern=북쪽의
+The hills around the Kathmandu Valley are good areas for spotting the winged creatures.
+= 카트만두 계곡을 둘러싼 언덕은 이 날개 달린 생물을 찾아보기에 좋다.
+~ spotting=찾아내기; winged=날개 달린; creatures=생물
+The March-June and August-October periods are the peak butterfly watching seasons.
+= 나비를 보기에 가장 좋은 때는 3~6월과 8~10월이다.
+~ peak=절정의; periods=기간
+
+Susheel Shrestha, a freelance photographer, has captured more than 150 species of butterflies found in Nepal from the lowlands to a height of 3810 meters in Upper Mustang.
+= 프리랜서 사진작가 수실 슈레스타는 네팔의 낮은 땅부터 해발 3,810미터의 어퍼 무스탕까지, 네팔 나비 150종이 넘는 모습을 찍었다.
+~ freelance=프리랜서의; captured=담았다; lowlands=낮은 땅
+
+Winner of many national photo competitions, Shrestha told Global Voices: “The butterfly habitat is decreasing day by day due to increasing human population.”
+= 전국 사진 대회에서 여러 번 상을 받은 슈레스타는 글로벌 보이시스에 말했다. “사람이 늘면서 나비가 살 곳이 날마다 줄고 있어요.”
+~ habitat=서식지; decreasing=줄어드는; population=인구
+* day by day=날마다 조금씩:천천히 바뀌는 모습을 말해요.
+
+Bitten by the bug of nature and wildlife photography, Shrestha continues to capture the butterflies and plans to produce a coffee table book to showcase Nepal’s beauty and promote tourism in the country.
+= 자연과 야생 사진에 푹 빠진 슈레스타는 계속 나비를 찍고 있다. 네팔의 아름다움을 보여 주고 관광을 북돋울 큰 사진집도 낼 계획이다.
+~ showcase=보여 주다; promote=북돋우다; tourism=관광
+* Bitten by the bug of=~에 푹 빠진:벌레에 물린 듯 어떤 취미에 빠졌다는 말이에요.
+
+Shrestha isn't the only one documenting Nepal's butterflies.
+= 네팔의 나비를 기록하는 사람은 슈레스타만이 아니다.
+~ documenting=기록하는
+A British national, Colin Smith, spent more than 50 years studying butterflies in Nepal.
+= 영국 사람 콜린 스미스는 50년이 넘게 네팔에서 나비를 연구했다.
+~ national=(어느 나라의) 국민
+He traveled to 40 districts collecting 25,000 butterflies and wrote the book Illustrated Checklist of Nepal’s Butterflies.
+= 그는 40개 지역을 다니며 나비 2만 5천 마리를 모았고, 『그림으로 보는 네팔 나비 목록』이라는 책을 썼다.
+~ districts=지역; collecting=모으는; Illustrated=그림이 있는
+
+The butterflies collected by Smith — aka ‘Putali Baje’ meaning ‘Butterfly Granddad’ in Nepali — have been displayed at Natural History Museum, Kathmandu; Annapurna Butterfly Museum, Pokhara; and at Kathmandu University in Dhulikhel.
+= 네팔어로 ‘나비 할아버지’라는 뜻의 ‘푸탈리 바제’로도 불리는 스미스가 모은 나비는 카트만두 자연사 박물관, 포카라의 안나푸르나 나비 박물관, 둘리켈의 카트만두 대학교에 전시되어 있다.
+~ aka=~로도 알려진; displayed=전시된

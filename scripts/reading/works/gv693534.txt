@@ -1,0 +1,59 @@
+kind: news
+title: Long live Večerníček: The enduring appeal of a 55-year-old Czech children's television show
+author: Filip Noubel
+publisher: Global Voices
+year: 2020
+url: https://globalvoices.org/2020/01/02/long-live-vecernicek-the-enduring-appeal-of-a-55-year-old-czech-childrens-television-show/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: perfect participle relative
+date: 2020-01-02
+
+# 
+Today, January 2, the Czech Republic celebrates the 55th anniversary of Večerníček, one of its most famous children television shows, which has gained cult status and become a major touchstone in Czech identity.
+= 오늘 1월 2일, 체코는 가장 유명한 어린이 텔레비전 프로그램의 하나인 ‘베체르니체크’ 55주년을 맞았다. 이 프로그램은 열렬한 사랑을 받으며 체코 정체성의 중요한 기준이 되었다.
+~ anniversary=기념일; gained=얻은; touchstone=기준, 시금석; identity=정체성
+* cult status=열렬한 팬이 따르는 지위:오래도록 깊이 사랑받는 작품에 써요.
+
+In Czechoslovakia, the Communist ideology paid special attention to young audiences, in accordance with the belief that unlike their peers in Western capitalist countries, children growing up in Socialist countries benefited from special protections and enjoyed unique cultural rights.
+= 체코슬로바키아의 공산주의 이념은 어린 시청자에게 각별히 마음을 썼다. 서방 자본주의 나라의 또래와 달리 사회주의 나라에서 자라는 아이는 특별한 보호를 받고 남다른 문화의 권리를 누린다는 믿음 때문이었다.
+~ ideology=이념; audiences=시청자; peers=또래; capitalist=자본주의의; Socialist=사회주의의; rights=권리
+* in accordance with=~에 따라:규칙이나 믿음에 맞춘다는 말이에요.
+Books, films, sports, cultural events and other forms of entertainment events were made easily accessible to the vast majority of children, regardless of social standing.
+= 책과 영화, 운동, 문화 행사 같은 즐길 거리를 사회적 지위와 상관없이 거의 모든 아이가 쉽게 누릴 수 있게 했다.
+~ entertainment=오락; accessible=쉽게 누릴 수 있는; standing=지위
+* the vast majority of=거의 모든:아주 많은 쪽을 말해요.
+
+In 1965, the state-owned Czechoslovak television launched a weekly program called Večerníček (Czech for “the little bedtime story”) which started and ended with a credit sequence that has remained virtually unchanged since.
+= 1965년 체코슬로바키아 국영 텔레비전은 ‘베체르니체크’(체코어로 ‘작은 잠자리 이야기’)라는 주간 프로그램을 시작했다. 그때부터 시작과 끝에 나오는 화면은 사실상 바뀌지 않았다.
+~ state-owned=국영의; launched=시작했다; weekly=매주 하는; sequence=이어진 장면; virtually=사실상; unchanged=바뀌지 않은
+The show is ten minutes long, the ideal length to capture the attention of young children, and has always been shown at 18h45 since its inception.
+= 이 프로그램은 어린아이의 눈길을 붙잡기에 딱 좋은 10분 길이이고, 처음부터 늘 저녁 6시 45분에 나왔다.
+~ ideal=이상적인; length=길이; capture=붙잡다; inception=시작
+
+The character, first broadcast on Jan 2, 1965, embodies the bedtime story, wearing his trademark newspaper-made hat and ascending a staircase.
+= 1965년 1월 2일 처음 방송된 주인공은 잠자리 이야기 그 자체로, 신문지로 접은 모자를 쓰고 계단을 오른다.
+~ broadcast=방송된; embodies=그 자체를 나타내다; trademark=상징과 같은; ascending=오르는; staircase=계단
+The theme music, composed by Ladislav Simon, and the voice-over by a five-year-old boy named Michal Citavý, have remained unchanged and become a shared childhood reference for millions of then Czechoslovaks, and now for Czechs.
+= 라디슬라프 시몬이 지은 주제곡과 다섯 살 아이 미할 치타비의 목소리는 그대로 남아, 그때의 체코슬로바키아 사람과 지금의 체코 사람 수백만 명이 함께 지닌 어린 시절의 기억이 되었다.
+~ composed=작곡한; voice-over=화면 밖 목소리; reference=함께 떠올리는 것; millions=수백만
+In many families, the end of Večerníček also marked the children's bedtime, as the show ends with the iconic phrase “Dobrou noc!” (Good night!).
+= 많은 집에서 베체르니체크가 끝나면 아이들이 잘 시간이었다. 프로그램이 ‘도브로우 노츠!’(잘 자요!)라는 유명한 말로 끝나기 때문이다.
+~ marked=나타냈다; bedtime=잠잘 시간; iconic=상징이 된; phrase=말, 구절
+
+In 1999, Czech scientists gave a newly discovered planet (numbered 33 377) the name Večerníček.
+= 1999년 체코 과학자들은 새로 발견한 행성(번호 33 377)에 베체르니체크라는 이름을 붙였다.
+~ discovered=발견된; planet=행성
+
+For decades, the show, which eventually appeared daily, presented the best of Czechoslovak animation, as well as foreign animation from other Socialist countries.
+= 나중에는 날마다 나온 이 프로그램은 수십 년 동안 체코슬로바키아의 가장 좋은 애니메이션과 다른 사회주의 나라의 애니메이션을 보여 주었다.
+~ decades=수십 년; eventually=마침내; presented=보여 주었다; animation=애니메이션
+In 1989, when Communism ended in Czechoslovakia, the show began to feature Czech content exclusively.
+= 1989년 체코슬로바키아에서 공산주의가 끝나자, 프로그램은 체코 작품만 내보내기 시작했다.
+~ feature=다루다, 내보내다; content=내용; exclusively=오로지
+Works that appeared on the show include the now world-famous series Krteček (the Little Mole), which has become one of the major cultural symbols of the Czech Republic.
+= 이 프로그램에 나온 작품으로는 지금 세계에서 유명한 ‘크르테체크(꼬마 두더지)’ 시리즈가 있는데, 체코의 주요한 문화 상징의 하나가 되었다.
+~ Mole=두더지; major=주요한; symbols=상징
