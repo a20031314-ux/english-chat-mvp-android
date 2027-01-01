@@ -9,16 +9,10 @@
 
 없음
 
-## 탭이 확인할 것 (375)
+## 탭이 확인할 것 (372)
 
 ### 탭 1 메인
 
-- **a270101-watch-3** 🔧 고칠 것 (2027-01-01 17:26, 변경 감시) src/lib/server/newsMake.ts:243 — growNews가 NEWS_OPEN을 안 봐서 아직 사용자가 읽지 않은 시험 기사의 낱말 카드가 모두의 사전(wordsgrow:v1)에 바로 들어감 (NEWS_OPEN이 false면 멈추거나 켤 때까지 따로 두기)
-  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-3 --status 고침`, 아니면 `--status 해당없음 --note 이유`
-- **a270101-watch-4** 🔧 고칠 것 (2027-01-01 17:26, 변경 감시) src/lib/server/newsMake.ts:217 — 하루 시도 수(tries) 검사가 newsPick 모델 호출 뒤라 몫을 다 쓴 날에도 한 시간마다 같은 기사에 Haiku 호출이 나감 (모델 부르기 전에 tries 먼저 보기)
-  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
-- **a270101-watch-5** 🔧 고칠 것 (2027-01-01 17:26, 변경 감시) src/app/api/reading/news/route.ts:22 — ?trial=1이 키 없이 열려 켜기 전 시험 기사·버린 까닭·토큰 수를 누구나 받음 (ops 키 확인 붙이거나 /api/ops/news로 옮기기)
-  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-5 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-4** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/account/client.ts:287 — 로그아웃 때 동기화가 401(signedOut)이면 clearExamRecords를 건너뛰어 시험 기록·오픽 답의 글·스크립트가 폰에 남음(refreshAccount SIGNED_OUT 243~247줄도 같음, 처리방침과 어긋남) (failed가 아니면 지우고 SIGNED_OUT 갈래에도 clearExamRecords)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-5** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/exam/records.ts:15 — 계정 하나가 줄 5000개×400KB까지 Upstash에 쌓을 수 있고 계정 전체 상한이 없음(종량제 저장 비용이 샐 길) (examRecordStore.syncRecords에 계정 전체 크기 상한)
@@ -1303,8 +1297,11 @@
   - 볼 곳: `components/AiTutorProfile.tsx` · `components/rooms/RoomView.tsx` · `components/AiTutorRow.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/RoomsScreen.tsx`
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 
-## 최근 답 (5, 14일 뒤 저절로 빠짐 — 경위는 git 기록)
+## 최근 답 (8, 14일 뒤 저절로 빠짐 — 경위는 git 기록)
 
+- a270101-watch-5 → 1 메인: **해당없음** — 공개 조건(CC BY) 기사와 토큰 수뿐이라 숨길 것이 없고, 뉴스를 켜면 404가 됨. 켜기 전 글을 읽어 보는 길이라 그때까지 둠 · src/app/api/reading/news/route.ts:22 — ?trial=1이 키 없이 열려 켜기 전 시험 기사·버린 까닭·토큰 수를 누구나 받음 (ops 키 확인 붙이거나 /api/ops/news로 옮기기) (2027-01-01 17:28)
+- a270101-watch-4 → 1 메인: **고침** · src/lib/server/newsMake.ts:217 — 하루 시도 수(tries) 검사가 newsPick 모델 호출 뒤라 몫을 다 쓴 날에도 한 시간마다 같은 기사에 Haiku 호출이 나감 (모델 부르기 전에 tries 먼저 보기) (2027-01-01 17:28)
+- a270101-watch-3 → 1 메인: **고침** · src/lib/server/newsMake.ts:243 — growNews가 NEWS_OPEN을 안 봐서 아직 사용자가 읽지 않은 시험 기사의 낱말 카드가 모두의 사전(wordsgrow:v1)에 바로 들어감 (NEWS_OPEN이 false면 멈추거나 켤 때까지 따로 두기) (2027-01-01 17:28)
 - a261231-watch-3 → 1 메인: **고침** — 자막 값도 scenes.ts read·write로 — 못 읽으면 꺼짐 · src/components/scenes/ScenePlayer.tsx:216 — 자막 켜짐 값을 localStorage.getItem으로 try/catch 없이 읽어 저장소가 막힌 웹뷰에서 장면 보기가 깨짐 (scenes.ts read()처럼 감싸고 실패하면 false) (2026-12-31 17:33)
 - a261231-watch-2 → 1 메인: **고침** — 점검 id는 운영자 키가 있어야 통과, 분석도 종류마다 한 달 몫까지 · src/app/api/exam/opic/analyze/route.ts:91 — 유료인지만 보고 이번 달 몫(opic:answers)은 안 봄, 몫은 listen에서만 줄어 analyze를 바로 부르면 한 달 60·120·300개를 넘어 하루 상한까지 분석됨 (answer·report 앞에 남은 몫 확인 또는 listen이 준 서명 id 요구) (2026-12-31 17:39)
 - a261231-watch-1 → 1 메인: **고침** — 점검 id는 운영자 키가 있어야 통과, 분석도 종류마다 한 달 몫까지 · src/app/api/exam/opic/analyze/route.ts:93 — 무료(402) 막기를 isSimRequest로 풀어 줌: x-rc-user=simcheck-… 헤더 하나로 누구나 유료 오픽 답안 분석(answer·report)을 받음, 하루 전체 몫 180+15를 써 버리면 실제 채점 점검도 막힘 (점검 통과에 서버 비밀 헤더를 함께 요구하거나 opic-score를 유료 테스트 계정으로 부르고 이 분기를 지움) (2026-12-31 17:39)

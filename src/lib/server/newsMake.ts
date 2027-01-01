@@ -188,8 +188,15 @@ export async function makeNews(count: Meter): Promise<Made> {
   };
   try {
     if (NEWS_OPEN) await recheck(rows);
-    else if (!(await kvGetJson(PROBE))) await probe(meter);
+    else if (!(await kvGetJson(PROBE))) {
+      // 검사 재기는 한 번을 통째로 쓴다 — 기사까지 같이 만들면 300초를 넘길 수 있다.
+      await probe(meter);
+      return { stopped: "probe" };
+    }
     const tries = `news:v1:tries:${NEWS_OPEN ? today() : "trial"}`;
+    const most = NEWS_OPEN ? TRIES.open : TRIES.trial;
+    // 몫을 다 썼으면 고르는 모델도 부르지 않는다.
+    if (((await kvGetJson<number>(tries)) ?? 0) >= most) return { stopped: "enough tries" };
     const skip = new Set([...WORKS.flatMap((work) => (/^gv\d+$/.test(work.id) ? [Number(work.id.slice(2))] : [])), ...(await list()).map((row) => row.gv), ...(await gone()).map((one) => one.gv)]);
     let asked = 0;
     for await (const { post, old } of candidates(rows, skip)) {
@@ -214,7 +221,7 @@ export async function makeNews(count: Meter): Promise<Made> {
         await drop(post.id, sort);
         continue;
       }
-      if ((await kvIncrBy(tries, 1, 40 * 86_400)) > (NEWS_OPEN ? TRIES.open : TRIES.trial)) return { stopped: "enough tries" };
+      if ((await kvIncrBy(tries, 1, 40 * 86_400)) > most) return { stopped: "enough tries" };
       const title = plain(post.title.rendered);
       const done = await annotate(title, paragraphs, meter);
       if (typeof done === "string") {
@@ -238,9 +245,9 @@ export async function makeNews(count: Meter): Promise<Made> {
   }
 }
 
-/** 기사 하나의 새 낱말을 사전에 더한다(wordGrow.ts) — 아직 안 본 기사 가운데 새것부터. 못 했으면 다음 번에 다시. */
-export async function growNews(meter: Meter): Promise<{ from: string; grown: string[] } | null> {
-  if (await kvGetJson(OFF)) return null;
+/** 기사 하나의 새 낱말을 사전에 더한다(wordGrow.ts) — 아직 안 본 기사 가운데 새것부터. 못 했으면 다음 번에 다시. 시험 기사(안 보이는 동안)의 말은 모두의 사전에 넣지 않는다. */
+export async function growNews(meter: Meter, open: boolean = NEWS_OPEN): Promise<{ from: string; grown: string[] } | null> {
+  if (!open || (await kvGetJson(OFF))) return null;
   const row = (await list()).find((one) => !one.grown);
   if (!row || !(await kvSetJsonIfAbsent("news:v1:lock", 1, 330))) return null;
   try {
