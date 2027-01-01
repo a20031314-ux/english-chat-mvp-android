@@ -145,16 +145,19 @@ export function lastSolved(solved: readonly Solved[]): Solved[] {
   return solved.filter((one) => !seen.has(one.id) && Boolean(seen.add(one.id)));
 }
 
-/** 다음 문제 — 안 푼 것(유형을 돌아가며, 지문은 안 푼 첫 문제부터) → 마지막에 틀린 것 → 푼 지 오래된 것. */
-export function pickItem(items: readonly ExamItem[], solved: readonly Solved[], typeId?: string): ExamItem | null {
+/** 다음 문제 — 같은 항목(point)은 하루에 하나, 오늘 안 물은 항목이 남아 있는 동안은 그것부터. 안 푼 것(유형을 돌아가며, 지문은 안 푼 첫 문제부터) → 마지막에 틀린 것 → 푼 지 오래된 것. */
+export function pickItem(items: readonly ExamItem[], solved: readonly Solved[], typeId?: string, now = Date.now()): ExamItem | null {
   const mine = items.filter((item) => !typeId || item.type === typeId);
   const last = new Map(lastSolved(solved).map((one) => [one.id, one]));
   const fresh = mine.filter((item) => !last.has(item.id));
+  const today = new Date(now).toDateString();
+  const asked = new Set(items.filter((item) => item.point && last.has(item.id) && new Date(last.get(item.id)!.at).toDateString() === today).map((item) => item.point));
+  const again = (item: ExamItem) => Number(Boolean(item.point) && asked.has(item.point));
   if (fresh.length) {
     const done = (type: string) => mine.filter((item) => item.type === type && last.has(item.id)).length;
     const group = (item: ExamItem) => (isChoice(item) && item.set) || item.id;
     // 정렬이 순서를 지켜서, 같은 지문에서는 앞 문제가 먼저 나온다.
-    return [...fresh].sort((a, b) => done(a.type) - done(b.type) || hash(group(a)) - hash(group(b)))[0]!;
+    return [...fresh].sort((a, b) => again(a) - again(b) || done(a.type) - done(b.type) || hash(group(a)) - hash(group(b)))[0]!;
   }
-  return [...mine].sort((a, b) => Number(last.get(a.id)!.right) - Number(last.get(b.id)!.right) || last.get(a.id)!.at - last.get(b.id)!.at)[0] ?? null;
+  return [...mine].sort((a, b) => again(a) - again(b) || Number(last.get(a.id)!.right) - Number(last.get(b.id)!.right) || last.get(a.id)!.at - last.get(b.id)!.at)[0] ?? null;
 }

@@ -127,3 +127,20 @@ test("iOS에서 보일 유형 — 준비 중인 유형과 빈 묶음이 없음",
   assert.deepEqual(readyGroups(ITEM_GROUPS.toeic).map((group) => group.id), ["listening", "blank", "reading"]);
   assert.deepEqual(readyGroups(ITEM_GROUPS.toefl).map((group) => group.types.map((type) => type.id)), [["words", "daily", "academic"], ["reply", "talk", "notice", "lecture"], ["sentence"]]);
 });
+
+test("같은 항목은 하루에 하나 — 유형별 학습에서도 다른 항목이 남아 있으면 그것부터, 다음 날은 다시 나온다", () => {
+  const items = itemsOf("toeic");
+  const day = new Date(2027, 0, 1, 10).getTime();
+  for (const type of ["link", "response"]) {
+    const points = new Set(items.filter((item) => item.type === type && item.point).map((item) => item.point));
+    const solved: { id: string; right: boolean; at: number }[] = [];
+    const met: string[] = [];
+    while (new Set(met).size < points.size) {
+      const item = pickItem(items, solved, type, day + solved.length)!;
+      if (item.point) met.push(item.point);
+      solved.unshift({ id: item.id, right: true, at: day + solved.length });
+    }
+    assert.equal(met.length, points.size, type);
+    assert.ok(pickItem(items, solved, type, day + 86_400_000)!.point);
+  }
+});
