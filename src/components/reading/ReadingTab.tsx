@@ -9,6 +9,8 @@ import { onAppIntent, takeAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
 import { onExamRecords } from "@/lib/exam/marks";
 import { choicesOf, findWorks, GROUPS, KINDS, partIds, partOf, readingNow, readPlace, refreshNews, workDone, type Filter, type Group, type Kind, type Work } from "@/lib/reading/reading";
+import { studiedDay } from "@/lib/studied";
+import { useStudied } from "@/lib/useStudied";
 
 /** 표지 색 — 주제마다. */
 const COVER: Record<string, string> = {
@@ -37,7 +39,7 @@ type Open = { at: "work"; id: string } | { at: "part"; id: string; s?: number; /
 
 /**
  * 읽기 탭(영어만) — 맨 위 큰 카드 하나가 읽던 글(없으면 첫 글), 아래로 자료 종류(문학·독서·뉴스·논문)마다 표지. 수준·주제·단어·문법으로 고른다.
- * 점수·개수·진척 표시는 두지 않는다. 다 읽은 글과 작품은 학습함 표시.
+ * 점수·개수·진척 표시는 두지 않는다. 다 읽은 글과 작품은 학습함 표시와 읽은 날.
  */
 export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
   const asked = (): Open | null => {
@@ -67,6 +69,9 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     [],
   );
 
+  // 읽은 날 — 여러 편이면 마지막에 읽은 편의 날.
+  const studied = useStudied();
+  const dayOf = (ids: readonly string[]) => studiedDay(Math.max(0, ...ids.map((id) => studied("read", id)?.last ?? 0)), locale);
   const names = valueNames(ui);
   const groupName: Record<Group, string> = { level: ui.readLevel, topic: ui.vocabByTopic, words: ui.partVocab, grammar: ui.partGrammar };
   const kindName: Record<Kind, string> = { literature: ui.readLiterature, general: ui.readGeneral, news: ui.readNews, paper: ui.readPapers };
@@ -112,7 +117,7 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
               <li key={work.id}>
                 <button type="button" data-work={work.id} onClick={() => openWork(work)} dir="ltr" lang="en" className={`relative flex aspect-[3/4] w-full flex-col justify-between gap-3 overflow-hidden rounded-2xl p-4 text-start ${COVER[work.topic] ?? COVER.society}`}>
                   <span className={`line-clamp-6 font-serif font-semibold text-ink ${work.title.length > 40 ? "text-chat" : "text-title"}`}>{work.title}</span>
-                  <span className="line-clamp-2 pe-8 text-note">{work.author}</span>
+                  <span className="line-clamp-2 pe-8 text-note">{[workDone(work, done) && dayOf(partIds(work)), work.author].filter(Boolean).join(" · ")}</span>
                   {workDone(work, done) ? (
                     <LearnedMark label={ui.learnedMark} className="absolute bottom-3 end-3" />
                   ) : null}
@@ -151,7 +156,12 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
                   key={id}
                   data-part={id}
                   lang="en"
-                  label={<span className="line-clamp-2">{inWork.parts[index]!.title ?? inWork.parts[index]!.first}</span>}
+                  label={
+                    <span className="flex flex-col gap-0.5">
+                      {done.includes(id) && dayOf([id]) ? <span className="text-note font-normal">{dayOf([id])}</span> : null}
+                      <span className="line-clamp-2">{inWork.parts[index]!.title ?? inWork.parts[index]!.first}</span>
+                    </span>
+                  }
                   learned={done.includes(id) ? ui.learnedMark : undefined}
                   onClick={() => setOpen({ at: "part", id, from: inWork.id })}
                 />
