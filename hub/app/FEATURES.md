@@ -89,7 +89,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 기사·논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 뉴스 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·그 문장의 해석), 강조된 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 글과 작품은 학습함 표시와 읽은 날. 뉴스는 서버가 하루 한 편씩 더함(지금은 시험 중이라 안 보임, newsStore.ts NEWS_OPEN) | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` · `lib/reading/newsText.ts` · `lib/server/newsMake.ts` · `lib/server/newsStore.ts` |  |
+| 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 기사·논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 뉴스 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·읽던 문장과 그 해석), 강조된 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 글과 작품은 학습함 표시와 읽은 날. 뉴스는 서버가 하루 한 편씩 더함(지금은 시험 중이라 안 보임, newsStore.ts NEWS_OPEN) | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` · `lib/reading/newsText.ts` · `lib/server/newsMake.ts` · `lib/server/newsStore.ts` |  |
 | 새 글의 단어 자동 추가 | 읽기 뉴스가 올라오면 사전에 없는 낱말과 표현을 서버가 찾아 카드(뜻·예문 둘)를 만들고, 따로 검사해 통과한 것만 사전에 더함(글 하나에 낱말 20 · 표현 5, 하루 글 8편까지) — 사전·사전 주석·읽기의 낱말 찾기에 바로 나옴. 문학·독서처럼 저장소에 넣는 글은 missing.mjs 검사(CI)가 카드 없는 낱말을 막음. 지우기는 /ops → 뉴스 | 1 메인 · 2 My · 3 AI | `lib/server/wordGrow.ts` · `lib/server/wordGrowStore.ts` · `lib/curriculum/grownWords.ts` · `lib/curriculum/missingWords.ts` |  |
 
 ### 홈 탭(영어) — 첫 체크·오늘의 학습·최근에 한 것·추천
@@ -115,9 +115,9 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| MY `homeTabMy` | 영어를 배울 때만 맨 끝 탭 — 내가 남긴 것을 다시 여는 곳. 시험 결과 · 푼 문제 · 내 스크립트 · 통화 · 본 영상 · 읽은 글 · 저장한 단어를 날짜순 한 목록으로(같은 날 푼 문제와 단어는 한 카드), 위의 아이콘으로 종류마다(있는 것만, 단어 칸에 사전), 돋보기로 모든 기록의 글까지 찾기. 누르면 그 기록이 바로 열리고 닫으면 목록. 개수·점수 없음. 오른쪽 위에 제보와 설정 | 1 메인 · 2 My · 3 AI | `components/MyTab.tsx` · `components/my/Records.tsx` · `lib/myRecords.ts` · `lib/vocabulary.ts` |  |
+| MY `homeTabMy` | 영어를 배울 때만 맨 끝 탭 — 내가 남긴 것을 다시 여는 곳. 시험 결과 · 푼 문제 · 내 스크립트 · 통화 · 본 영상 · 읽은 글 · 저장한 단어를 날짜순 한 목록으로(같은 날 푼 문제와 단어는 한 카드), 위의 아이콘으로 종류마다(있는 것만, 단어 칸은 저장한 단어 아래 사전), 돋보기로 모든 기록의 글까지 찾기. 누르면 그 기록이 바로 열리고 닫으면 목록. 개수·점수 없음. 오른쪽 위에 제보와 설정 | 1 메인 · 2 My · 3 AI | `components/MyTab.tsx` · `components/my/Records.tsx` · `lib/myRecords.ts` · `lib/vocabulary.ts` |  |
 | 설정 `settingsTitle` | MY 오른쪽 위 톱니 — 계정(로그인·프로필) · 앱 언어 · 학습 목표(첫 체크 다시) · 지난 공지 | 1 메인 | `components/MySettings.tsx` | 영어의 상단바 계정 버튼 |
-| 사전 `dictionaryTitle` | 영어를 배울 때 MY의 사전 카드 — 찾기 하나로 단어·표현·문법을 모두 찾고, 찾지 않으면 [단어 \| 표현 \| 문법] 세 칸에서 둘러봄(단어와 표현은 주제별, 문법은 종류별). 단어와 표현은 사전 카드, 문법은 문법 한 장(93장, 한국어 설명은 앱에 들어 있음). 단어 카드의 책갈피로 저장한 단어에. 문제로 풀었거나 카드를 연 것에는 한 번 학습한 표시와 날짜. 개수·단계 없음 | 1 메인 · 2 My · 3 AI | `components/studyMap/DictionaryScreen.tsx` · `components/studyMap/Dictionary.tsx` · `lib/curriculum/grammarBook/en.ts` · `lib/curriculum/learned.ts` |  |
+| 사전 `dictionaryTitle` | 영어를 배울 때 MY의 저장한 단어 칸에 펼쳐 둠(저장한 단어 아래, 기록이 하나도 없으면 MY 첫 화면) — 찾기 하나로 단어·표현·문법을 모두 찾고, 찾지 않으면 [단어 \| 표현 \| 문법] 세 칸에서 둘러봄(단어와 표현은 주제별, 문법은 종류별). 단어와 표현은 사전 카드, 문법은 문법 한 장(93장, 한국어 설명은 앱에 들어 있음). 단어 카드의 책갈피로 저장한 단어에. 문제로 풀었거나 카드를 연 것에는 한 번 학습한 표시와 날짜. 개수·단계 없음 | 1 메인 · 2 My · 3 AI | `components/studyMap/DictionaryScreen.tsx` · `components/studyMap/Dictionary.tsx` · `lib/curriculum/grammarBook/en.ts` · `lib/curriculum/learned.ts` |  |
 
 ### 홈·기록 탭 — 계정 카드·퀴즈·오늘의 학습·배운 것·단어 사전·첫 측정·소재 수업
 
