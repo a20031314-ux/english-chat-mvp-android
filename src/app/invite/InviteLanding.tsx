@@ -93,7 +93,7 @@ export function InviteLanding() {
           <div className="mt-4 h-16 animate-pulse rounded-xl bg-surface-sunk" />
         )}
 
-        {info?.reward ? <p className="mt-4 rounded-xl bg-good/10 px-3 py-2 text-note text-good">🎁 {fillInvite(t.welcomeReward, { p: info.reward })}</p> : null}
+        {info?.reward && communityOpen() ? <p className="mt-4 rounded-xl bg-good/10 px-3 py-2 text-note text-good">🎁 {fillInvite(t.welcomeReward, { p: info.reward })}</p> : null}
         {/* 소개 글이 말하는 방을 말한다 — 커뮤니티를 숨긴 동안은 뺀다. */}
         {communityOpen() ? <p className="mt-5 text-sm text-slate-400">{t.pageLead}</p> : null}
 

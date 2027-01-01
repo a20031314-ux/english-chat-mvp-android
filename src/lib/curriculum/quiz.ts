@@ -58,7 +58,7 @@ export type QuizCard = { wrong: string; right: string; note?: string };
 
 export type QuizQuestion =
   | { kind: "fix"; wrong: string; right: string; note?: string; words: string[]; bad: number[]; options?: string[]; answer?: number }
-  | { kind: "choose"; text: string; before: string; after: string; options: string[]; answer: number; gloss: ScriptGloss; from: string; mine?: boolean; /** 문맥 고르기: 답을 정하는 앞 줄(학습 언어, ladderQuiz.ts choiceQuestion). */ lead?: string; /** 넣어 둔 표현·문법 문제. 뜻을 먼저 보여주고(meaningLater면 답한 뒤에), 보기 재채점 없이 이 정답만 맞다. 틀리면 why. */ prepared?: { why: string; meaningLater?: true } }
+  | { kind: "choose"; text: string; before: string; after: string; options: string[]; answer: number; gloss: ScriptGloss; from: string; mine?: boolean; /** 문맥 고르기: 답을 정하는 앞 줄(학습 언어, ladderQuiz.ts choiceQuestion). */ lead?: string; /** 넣어 둔 표현·문법 문제. 뜻을 먼저 보여주고, 보기 재채점 없이 이 정답만 맞다. 틀리면 why. */ prepared?: { why: string } }
   | { kind: "order"; text: string; words: string[]; tiles: number[]; spaced: boolean; gloss: ScriptGloss; from: string; /** 앞사람의 줄(시험 문장 만들기) — 있으면 뜻·듣기는 답한 뒤에만. */ lead?: string }
   | { kind: "say"; text: string; gloss: ScriptGloss; from: string; mark?: string }
   /** 대화 응답(정기 시험, curriculum/exam.ts): 상대 줄을 듣고 알맞은 내 대답 고르기 — 상대 줄 글은 답한 뒤에. */
@@ -98,11 +98,6 @@ export type QuizMix = "auto" | "speak" | "read";
 export type Quiz = { key: string; questions: QuizQuestion[] };
 export type SpotQuestion = Extract<QuizQuestion, { kind: "spot" }>;
 export const QUIZ_SIZE = 3;
-
-/** 셋 중 둘 이상 맞으면 맞음(둘뿐이면 둘 다). */
-export function quizPassed(correct: number, total: number): boolean {
-  return total > 0 && correct >= Math.min(total, 2);
-}
 
 export function hash(text: string): number {
   let h = 2166136261;
@@ -1098,7 +1093,7 @@ export function buildQuiz(
     // 단어는 빈칸만 — 빈칸을 못 만들면 순서·말하기·뜻 고르기로 넘어가지 않는다(사용자 2026-10-30, 짝 맞추기는 2026-11-03에 뺌).
     return word;
   }
-  // 조합(말하기·읽기)이 정한 모양, "알아서"면 항목에 맞는 모양(curriculum/learnStyle.ts — 부르는 쪽이 kinds로).
+  // 조합(말하기·읽기)이 정한 모양, 없으면 부르는 쪽이 준 kinds.
   const kinds = options.mix && options.mix !== "auto" ? MIX_KINDS[options.mix] : options.kinds;
   if (kinds?.length) {
     const random = rng(`${key}|${options.seed ?? ""}|${kinds.join(",")}`);
@@ -1286,11 +1281,6 @@ function mixQuiz(language: string, key: string, sources: readonly QuizSource[], 
     if (made) out.push(made);
   }
   return out;
-}
-
-/** 묶음을 넘겼나: 센 문제의 70% 이상. */
-export function unitPassed(correct: number, counted: number): boolean {
-  return counted > 0 && correct / counted >= 0.7;
 }
 
 /** 이 열쇠로 퀴즈를 낼 수 있는지(오늘 할 것이 퀴즈와 원래 대본 중 고를 때). */

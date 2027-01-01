@@ -66,7 +66,6 @@ export { useStoredToggle } from "@/components/speech/CallKit";
  */
 export function useCallRecap(callOver: boolean, language: string | null, said: TranscriptLine[], isPremium: boolean, since = 0) {
   const recap = useMemo(() => (callOver && language ? buildRecap(language, said) : []), [callOver, language, said]);
-  const [saved, setSaved] = useState(false);
   const sentRef = useRef("");
   const ledgerRef = useRef(false);
   // Logbank 사건 장부: 끝난 통화마다 한 번 — 고친 말의 문장구조는 틀림, 그대로 쓴 문장구조는 씀(curriculum/logLedger.ts).
@@ -104,8 +103,6 @@ export function useCallRecap(callOver: boolean, language: string | null, said: T
       headers: { "Content-Type": "application/json", ...entitlementHeaders(isPremium) },
       body: JSON.stringify({ language, from: "call", check: Object.fromEntries(keys.map((key) => [key, false])) }),
     })
-      .then((response) => setSaved(response.ok))
       .catch(() => undefined);
   }, [callOver, language, recap, isPremium]);
-  return { recap, saved };
 }

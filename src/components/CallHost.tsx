@@ -43,7 +43,6 @@ export function CallHost({
   const [who, setWho] = useState<CallWho | null>(null);
   const [resuming, setResuming] = useState<SavedConversation | null>(null);
   const [reading, setReading] = useState<SavedConversation | null>(null);
-  const [replayOpen, setReplayOpen] = useState(false);
   const [listing, setListing] = useState(false);
   const { isPremium } = usePremium();
 
@@ -69,16 +68,13 @@ export function CallHost({
   );
   useEffect(
     () =>
-      onAppIntent("openCall", ({ id, replay }) => {
+      onAppIntent("openCall", ({ id }) => {
         if (!id) {
           setListing(true);
           return;
         }
         const row = readCalls().find((call) => call.id === id);
-        if (row) {
-          setReplayOpen(Boolean(replay));
-          setReading(row);
-        }
+        if (row) setReading(row);
       }),
     [],
   );
@@ -106,13 +102,8 @@ export function CallHost({
       {reading ? (
         <RoleplayPast
           saved={reading}
-          openReplay={replayOpen}
           ui={ui}
           onClose={() => setReading(null)}
-          onLeave={() => {
-            setReading(null);
-            setListing(false);
-          }}
           nativeLanguage={nativeLanguage}
           isPremium={isPremium}
         />

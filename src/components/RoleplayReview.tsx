@@ -7,6 +7,7 @@ import { BodyLayer } from "@/components/FullScreenLayer";
 import { ReportContentDialog } from "@/components/ReportContentDialog";
 import { TTSButton } from "@/components/TTSButton";
 import { SayItBack } from "@/components/speech/Attempt";
+import { StudyChips } from "@/components/studyMap/StudyChips";
 import { CorrectionChip, LineTools } from "@/components/conversation/LineTools";
 import { readCorrectionView } from "@/lib/correctionView";
 import { rememberFix } from "@/lib/curriculum/gaps";
@@ -168,6 +169,8 @@ export function RoleplayLine({
   const sayTarget = (line.meant || line.better || line.smoother || line.text).trim();
   // 맞게 말한 줄의 더 자연스러운 말(💡, 2026-11-02) — 고친 말이 없을 때만, 보는 방식은 고친 말과 같은 설정.
   const smoother = line.who === "learner" && !line.better && !line.meant ? (line.smoother ?? "").trim() : "";
+  const right = line.who === "learner" ? (line.meant || line.better || "").trim() : "";
+  const studyLine = right || line.tip || (line.missed || line.looked ? line.text : "");
   const canSayAgain = Boolean(onSayAgain && line.who === "learner" && sayTarget && sayTarget !== "…");
   return (
     <li className={`mb-2 flex items-end gap-2 ${line.who === "learner" ? "justify-end" : "justify-start"}`}>
@@ -219,13 +222,11 @@ export function RoleplayLine({
           )}
           {/* 받아쓰기가 확신이 낮은 내 말: 끝에 "?" 하나, 누르면 한 줄 설명. */}
           {line.who === "learner" && line.unsure ? <UnsureMark text={ui.heardUnsure} /> : null}
-          {/* 튜터 수업에서 다시 말해 맞힌 줄: 끝에 🔁✓(이름은 title — 화면 글 없이, 2026-11-02). */}
-          {line.who === "learner" && line.redo === "pass" ? (
-            <span className="ms-1.5 text-meta text-good" title={ui.roleplaySayAgain} aria-label={ui.roleplaySayAgain}>
-              🔁✓
-            </span>
-          ) : null}
         </p>
+        {/* 못 알아들은 줄과 뜻을 본 줄 — 끝난 대본에서 다시 볼 줄이 보이게. */}
+        {flat && line.who === "tutor" && (line.missed || line.looked) ? (
+          <p data-line-again className="mt-1 text-caption text-slate-400">{line.missed ? `🙉 ${ui.roleplayMissed}` : ui.callRecapLooked}</p>
+        ) : null}
         {line.translation && translationShown ? (
           <p className="mt-1 text-[12px] text-neutral-500">{line.translation}</p>
         ) : null}
@@ -306,6 +307,10 @@ export function RoleplayLine({
               </p>
             ) : null}
           </div>
+        ) : null}
+        {/* 끝난 대본: 그 말에 든 문장구조·표현·문법(시험이 없는 언어만, studyMap/StudyChips). */}
+        {flat && ledgerLanguage && report && studyLine ? (
+          <StudyChips ui={ui} language={ledgerLanguage} locale={report.locale} line={studyLine} said={right ? line.text : undefined} scene={{ line: studyLine, ...(right ? { said: line.text } : {}), ...(line.translation ? { meaning: line.translation } : {}) }} title={false} />
         ) : null}
         {/* Stays on the turn for the rest of the scene. Pressing it is a
             decision the learner can take later, when they are not in the

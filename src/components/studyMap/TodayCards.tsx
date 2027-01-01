@@ -3,12 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import type { UICopy } from "@/lib/copy";
 import { usePremium } from "@/contexts/PremiumContext";
-import { sendAppIntent } from "@/lib/appIntents";
 import { TutorPage } from "@/components/tutor/TutorPage";
 import { getLearningLanguage } from "@/lib/learningLanguages";
 import { useTutors } from "@/lib/tutors/useTutors";
 import { scenariosForLanguage } from "@/lib/roleplay/catalog";
-import { HOMEWORK_EVENT, homeworkForToday, readHomework, type Homework } from "@/lib/roleplay/replay";
 import { readCalls, subscribeCalls } from "@/lib/roleplay/callStore";
 import { todayLines } from "@/lib/curriculum/todayCards";
 import { localDay } from "@/lib/curriculum/resume";
@@ -42,10 +40,8 @@ export function TodayCards({
   const called = useCalledToday(language);
   const tutor = useTutors(language)[0]!;
   const [profile, setProfile] = useState(false);
-  const homework = useHomework(language);
   const [lettersDone, setLettersDone] = useState(false);
   const lines = todayLines({
-    homework: Boolean(homework && !homework.done),
     letters: letters && !lettersDone,
     call: !called,
   });
@@ -57,21 +53,6 @@ export function TodayCards({
           <h3 className="text-note font-semibold text-ink">{title}</h3>
           {onFlip ? <TodaySlot kind="flip" done={false} icon="▤" name={ui.flipStart} sub={ui.partVocab} onClick={onFlip} /> : null}
           {lines.map((line) => {
-            if (line === "homework" && homework) {
-              return (
-                <TodaySlot
-                  key="homework"
-                  kind="homework"
-                  done={false}
-                  icon="📝"
-                  name={ui.homeworkTag}
-                  onClick={() => {
-                    onLeave?.();
-                    sendAppIntent("openCall", { id: homework.callId, replay: true });
-                  }}
-                />
-              );
-            }
             if (line === "letters") return <LettersRow key="letters" ui={ui} language={language} locale={locale} onDone={setLettersDone} onLeave={onLeave} />;
             if (line === "call") {
               return (
@@ -103,33 +84,6 @@ function useCalledToday(language: string): boolean {
     const today = localDay();
     return readCalls().some((call) => call.language === language && (localDay(new Date(call.startedAt)) === today || localDay(new Date(call.updatedAt)) === today));
   }, [language, tick]);
-}
-
-/** 통화 숙제(있고, 그 통화 기록이 남아 있을 때만). 누르면 그 통화 돌아보기 위 숙제 화면(openCall replay → CallReplay HomeworkSheet). */
-function useHomework(language: string): Homework | null {
-  const [homework, setHomework] = useState<Homework | null>(null);
-  useEffect(() => {
-    const load = () => {
-      try {
-        const row = homeworkForToday(readHomework(globalThis.localStorage, language), (a, b) => localDay(new Date(a)) === localDay(new Date(b)), Date.now());
-        setHomework(row && readCalls().some((call) => call.id === row.callId) ? row : null);
-      } catch {
-        setHomework(null);
-      }
-    };
-    load();
-    const off = subscribeCalls(load);
-    window.addEventListener("focus", load);
-    window.addEventListener("storage", load);
-    window.addEventListener(HOMEWORK_EVENT, load);
-    return () => {
-      off();
-      window.removeEventListener("focus", load);
-      window.removeEventListener("storage", load);
-      window.removeEventListener(HOMEWORK_EVENT, load);
-    };
-  }, [language]);
-  return homework;
 }
 
 const LETTERS_KEY = "todayLetters.v1";

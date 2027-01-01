@@ -216,7 +216,7 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                   </div>
                   {picked.reading && !veiled("word") ? <p dir="auto" className="mt-0.5 text-meta text-slate-400">{picked.reading}</p> : null}
                   <p className="mt-1 text-meta text-slate-400">
-                    {posName[posGroup(picked.pos)] ?? picked.pos}
+                    {picked.pos === "phrase" ? ui.partExpression : (posName[posGroup(picked.pos)] ?? picked.pos)}
                     {wordQuizOpen(language) ? (
                       <>
                         <span className="mx-1.5">·</span>

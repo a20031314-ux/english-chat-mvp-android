@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { allFramesFor } from "./frames.ts";
 import { allScriptsFor } from "./stageScripts.ts";
-import { buildQuiz, canQuiz, nearOf, fixOf, joinWords, orderCorrect, quizPassed, quizSources, similarShape, wrongWords } from "./quiz.ts";
+import { buildQuiz, canQuiz, nearOf, fixOf, joinWords, orderCorrect, quizSources, similarShape, wrongWords } from "./quiz.ts";
 import { segmentWords } from "../wordSegments.ts";
 
 const fixed = () => 0.42;
@@ -76,10 +76,6 @@ test("퀴즈: 고친 줄이 있으면 맨 앞, 셋을 넘지 않음", () => {
 });
 
 test("퀴즈: 맞음 기준과 조각 잇기", () => {
-  assert.equal(quizPassed(2, 3), true);
-  assert.equal(quizPassed(1, 3), false);
-  assert.equal(quizPassed(1, 2), false);
-  assert.equal(quizPassed(2, 2), true);
   assert.equal(joinWords(["私", "は"], false), "私は");
   assert.equal(joinWords(["Voy", "al"], true), "Voy al");
 });

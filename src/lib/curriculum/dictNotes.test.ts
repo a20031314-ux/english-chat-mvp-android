@@ -56,3 +56,33 @@ test("한국어 줄어든 꼴: 했어요 → 하다 아님(흔한 말), 봤어 �
   assert.ok(got.includes("w|도서관"), got.join(","));
   assert.ok(got.some((one) => one === "w|공부하다" || one === "w|공부"), got.join(","));
 });
+
+test("영어 여러 낱말 표현: 첫 낱말 꼴·your 자리·be 생략, 긴 것 먼저, 줄인 말은 적힌 그대로만", async () => {
+  const bank = await loadBank("en");
+  const irregular = irregularForms(JSON.parse(readFileSync("src/lib/curriculum/word-traits/en.json", "utf8")));
+  const of = (text: string) => keys(dictNotes("en", text, bank, irregular, 20));
+  assert.ok(of("We ran out of milk.").includes("w|run out of"));
+  assert.ok(!of("We ran out of milk.").includes("w|run out"));
+  assert.ok(of("I did my best.").includes("w|do your best"));
+  assert.ok(of("I’m tired of waiting.").includes("w|be tired of"));
+  assert.ok(of("I can’t wait to see you.").includes("w|can't wait"));
+  assert.ok(!of("Let's go home.").includes("w|let go"));
+});
+
+test("영어 철자·꼴: 영국식, 둘 다 쓰는 과거분사, -cked·-ier", () => {
+  const forms = new Map(Object.entries(irregularForms({ get: { f: { past: "got", pp: "got/gotten" } } })));
+  assert.ok(baseCandidates("en", "gotten", forms).includes("get"));
+  for (const [form, base] of [["analysed", "analyze"], ["theatres", "theater"], ["panicked", "panic"], ["pricier", "pricey"], ["lying", "lie"], ["bigger", "big"]]) assert.ok(baseCandidates("en", form!).includes(base!), form);
+});
+
+test("표현 찾기는 영어 카드에만: 일본어·스페인어 문장은 그대로 낱말로", async () => {
+  assert.ok(keys(dictNotes("ja", "駅で友達に会いました。", await loadBank("ja"))).every((one) => !one.includes(" ")));
+  assert.ok(keys(dictNotes("es", "Compré tres libros.", await loadBank("es"))).includes("w|libro"));
+});
+
+test("영어: 다른 낱말과 꼴이 같아도 흔한 쪽으로(found → find, lighter → light), 설립하다는 founded에서만", async () => {
+  const bank = await loadBank("en");
+  const found = keys(dictNotes("en", "I found a lighter bag.", bank));
+  assert.ok(found.includes("w|find") && !found.includes("w|found") && !found.includes("w|lighter"), found.join());
+  assert.ok(keys(dictNotes("en", "The company was founded in 1990.", bank)).includes("w|found"));
+});

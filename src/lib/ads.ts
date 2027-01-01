@@ -27,7 +27,6 @@ type AdsConfig = {
 
 export type InterstitialMoment =
   | "callEnd"
-  | "homeworkEnd"
   | "roomLeave"
   | "quizEnd"
   | "flipEnd";

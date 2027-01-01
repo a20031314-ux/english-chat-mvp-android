@@ -6,6 +6,10 @@
   ],
   "same": [
     [
+      "opicPickReading",
+      "readGeneral"
+    ],
+    [
       "accountBio",
       "opicIntro"
     ],
@@ -93,7 +97,6 @@
       "dictionaryStage+stageNumber",
       "myViewMap+vocabByStage",
       "partVocab+vocabFilterWords",
-      "homeTabTalk+homeworkTalk",
       "homeTabRandom+studyRandom",
       "accountCodeConfirm+accountLoginTitle+accountSignIn",
       "quizKindSay+selfFocusSpeaking",
@@ -108,7 +111,6 @@
       "exploreMeaningHere+insightInSentence",
       "discoverOpenRead+discoverTypeReading",
       "discoverCaptionsLabel+roleplayCaptions",
-      "discoverSearching+findInMyBusy",
       "partExpression+reportStatExpressions+vocabFilterPhrases",
       "quizCheck+whatsNewDone"
     ]

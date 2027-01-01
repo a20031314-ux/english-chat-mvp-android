@@ -16,7 +16,6 @@ import { discardCall, readCalls, subscribeCalls } from "@/lib/roleplay/callStore
 import { CALL_NOTES_EVENT, readCallNotes, removeCallNote, type CallNote } from "@/lib/roleplay/callNotes";
 import { TutorNote } from "@/components/roleplay/CallParts";
 import { buildRecap } from "@/lib/roleplay/recap";
-import { tallyCall } from "@/lib/roleplay/transcriptMarks";
 import { CALL_DAYS_EVENT, callDayOf, readCallDays, type CallDay } from "@/lib/roleplay/callDays";
 import { inPeriod, periodLastDay, periodOf, shiftPeriod, summarize, type Period, type PeriodKind, type PeriodSummary } from "@/lib/curriculum/periodSummary";
 import { bars, ESTIMATE, resultMinutes, totals, type Bar, type LogInputs } from "@/lib/curriculum/logbankData";
@@ -537,10 +536,9 @@ function TimeSources({ ui, summary, input, period }: { ui: UICopy; summary: Peri
           <span className="w-12 shrink-0 text-end tabular-nums text-slate-400">{`${one.minutes}′`}</span>
         </li>
       ))}
-      {summary.fixed || summary.redone ? (
+      {summary.fixed ? (
         <li className="flex gap-3 px-3 pt-1 text-meta tabular-nums text-slate-400">
           {summary.fixed ? <span title={ui.partFixed}>{`✎ ${summary.fixed}`}</span> : null}
-          {summary.redone ? <span title={ui.roleplaySayAgain}>{`🔁 ${summary.redone}`}</span> : null}
         </li>
       ) : null}
     </ul>
@@ -1091,7 +1089,7 @@ function orphanNotes(day: Pick<Day, "calls" | "notes">): CallNote[] {
 
 /**
  * 그날 결과 카드(2026-11-01 사용자 "결과 샷 — 통화면 학습 결과 창"): 수업·꺼내 쓰기·상황은 끝 화면의 맞힌 수와 내가 말한 줄,
- * 통화는 통화 정리(고친 말·💡) — 누르면 그 통화 돌아보기, Quizbank는 그날 틀린 것. 이 폰 기록만.
+ * 통화는 통화 대본(고친 말·💡) — 누르면 그 통화 돌아보기, Quizbank는 그날 틀린 것. 이 폰 기록만.
  */
 function DayResults({ ui, language, day }: { ui: UICopy; language: string; day: Day }) {
   // 통화 카드 ×는 통화 기록도 지워서 한 번 묻는다(2026-11-01 사용자 "X랑 일괄 삭제") — CallResultCard 안에서.
@@ -1120,7 +1118,6 @@ function DayResults({ ui, language, day }: { ui: UICopy; language: string; day: 
               <span className="shrink-0 tabular-nums text-slate-400">{`${Math.max(1, Math.round(note.secs / 60))}′`}</span>
               {note.fixed ? <span className="shrink-0 tabular-nums text-bad">{`✎ ${note.fixed}`}</span> : null}
               {note.hints ? <span className="shrink-0 tabular-nums text-slate-300">{`💡 ${note.hints}`}</span> : null}
-              {note.redone ? <span className="shrink-0 tabular-nums text-good" title={ui.roleplaySayAgain} aria-label={`${ui.roleplaySayAgain} ${note.redone}`}>{`🔁 ${note.redone}`}</span> : null}
             </span>
             {remove(note.title, () => removeCallNote(language, note.id), "call-note")}
           </div>
@@ -1179,8 +1176,6 @@ function CallResultCard({ ui, language, call, note, removable = true }: { ui: UI
         const recap = buildRecap(language, call.said);
         const fixes = recap.filter((item) => item.kind === "fix");
         const hints = recap.filter((item) => item.kind === "hint").length;
-        // 튜터 수업에서 다시 말해 맞힌 줄 수 — 통화 끝 요약의 🔁와 같은 셈(2026-11-02 사용자 "학습결과창에도").
-        const redone = tallyCall(call.said).redone;
         const minutes = Math.max(1, Math.round(callSeconds(call) / 60));
   return (
           <div data-day-call className={card}>
@@ -1192,9 +1187,6 @@ function CallResultCard({ ui, language, call, note, removable = true }: { ui: UI
                   <span className="shrink-0 tabular-nums text-slate-400">{`${minutes}′`}</span>
                   {fixes.length ? <span className="shrink-0 tabular-nums text-bad">{`✎ ${fixes.length}`}</span> : null}
                   {hints ? <span className="shrink-0 tabular-nums text-slate-300">{`💡 ${hints}`}</span> : null}
-                  {redone ? (
-                    <span className="shrink-0 tabular-nums text-good" title={ui.roleplaySayAgain} aria-label={`${ui.roleplaySayAgain} ${redone}`}>{`🔁 ${redone}`}</span>
-                  ) : null}
                 </span>
               </button>
               {removable ? remove(call.title, () => setAsking(call.id), "call") : null}

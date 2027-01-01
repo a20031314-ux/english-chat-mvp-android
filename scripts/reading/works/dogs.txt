@@ -1,0 +1,76 @@
+kind: paper
+title: Human attention affects facial expressions in domestic dogs
+author: Juliane Kaminski, Jennifer Hynds, Paul Morris, Bridget M. Waller
+year: 2017
+url: https://doi.org/10.1038/s41598-017-12781-x
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 3
+topic: science
+words: academic
+grammar: passive compare
+
+# Abstract
+Most mammalian species produce facial expressions.
+= 포유류는 대부분 얼굴에 표정을 짓는다.
+~ mammalian=포유류의; species=(생물의) 종; facial=얼굴의; expressions=표정
+Historically, animal facial expressions have been considered inflexible and involuntary displays of emotional states rather than active attempts to communicate with others.
+= 예로부터 동물의 표정은 다른 이와 소통하려는 적극적인 시도라기보다, 바꿀 수 없고 저절로 드러나는 감정의 표시로 여겨져 왔다.
+~ historically=예로부터; considered=여겨지는; inflexible=바꿀 수 없는; involuntary=저절로 일어나는; displays=드러냄; emotional=감정의; attempts=시도; communicate=소통하다
+* rather than=~라기보다는:앞의 것이 맞고 뒤의 것은 아니라고 견주는 말이에요.
+In the current study, we aimed to test whether domestic dog facial expressions are subject to audience effects and/or changes in response to an arousing stimulus (e.g. food) alone.
+= 이번 연구에서 우리는 집에서 기르는 개의 표정이 보는 사람이 있는지에 따라 달라지는지, 아니면 흥분시키는 자극(예를 들어 먹이)만으로도 바뀌는지 시험해 보려 했다.
+~ current=지금의, 이번의; aimed=목표로 했다; domestic=집에서 기르는; audience=보는 사람; effects=영향; arousing=흥분시키는; stimulus=자극; alone=~만으로
+* subject to=~의 영향을 받는:여기서는 "주제"가 아니라 형용사예요.
+* in response to=~에 대한 반응으로:무엇 때문에 그렇게 되었는지 말해요.
+We presented dogs with an experimental situation in which a human demonstrator was either attending to them or turned away, and varied whether she presented food or not.
+= 실험에서는 시연하는 사람이 개를 바라보거나 등을 돌리게 하고, 먹이를 보여 주는지도 달리했다.
+~ presented=보여 주었다; experimental=실험의; situation=상황; demonstrator=시연하는 사람; attending=주의를 기울이는; varied=달리했다
+* either=둘 가운데 하나:either A or B로 짝을 이루어요.
+Dogs produced significantly more facial movements when the human was attentive than when she was not.
+= 개는 사람이 자기를 보고 있을 때, 보지 않을 때보다 얼굴을 뚜렷이 더 많이 움직였다.
+~ significantly=뚜렷하게; movements=움직임; attentive=주의를 기울이는
+The food, however, as a non-social but arousing stimulus, did not affect the dogs’ behaviour.
+= 그러나 사회적이지는 않지만 흥분시키는 자극인 먹이는 개의 행동에 영향을 주지 않았다.
+~ non-social=사회적이지 않은; arousing=흥분시키는; stimulus=자극; affect=영향을 주다; behaviour=행동(영국식 철자)
+The current study is therefore evidence that dogs are sensitive to the human’s attentional state when producing facial expressions, suggesting that facial expressions are not just inflexible and involuntary displays of emotional states, but rather potentially active attempts to communicate with others.
+= 그러므로 이번 연구는 개가 표정을 지을 때 사람이 자기를 보고 있는지에 민감하다는 증거이며, 표정이 그저 바꿀 수 없고 저절로 드러나는 감정의 표시가 아니라 다른 이와 소통하려는 적극적인 시도일 수 있음을 보여 준다.
+~ therefore=그러므로; evidence=증거; sensitive=민감한; attentional=주의의; producing=만들어 내는; suggesting=보여 주는; inflexible=바꿀 수 없는; involuntary=저절로 일어나는; potentially=어쩌면; attempts=시도
+* not just=그저 ~만은 아닌:뒤의 but과 짝을 이루어 "~일 뿐 아니라"가 돼요.
+
+# Introduction
+There is broad evidence that domestic dogs attend to a human’s attentional state, which is one indicator of intentionality.
+= 집에서 기르는 개가 사람이 주의를 기울이는지에 신경 쓴다는 증거는 많고, 이는 의도가 있음을 보여 주는 한 가지 표시다.
+~ broad=폭넓은; evidence=증거; domestic=집에서 기르는; attentional=주의의; indicator=표시; intentionality=의도가 있음
+After being told not to take a piece of food, dogs steal the food more often when the human’s eyes are closed compared to situations during which the human’s eyes are open, the human has her back turned to the dog or she is distracted.
+= 먹이를 먹지 말라는 말을 들은 뒤, 개는 사람이 눈을 뜨고 있을 때보다 눈을 감고 있거나 등을 돌리고 있거나 다른 데 정신이 팔려 있을 때 먹이를 더 자주 훔친다.
+~ steal=훔친다; compared=견준; situations=상황; distracted=다른 데 정신이 팔린
+* After being told not to=~하지 말라는 말을 들은 뒤에:tell 사람 not to를 수동으로 바꾼 꼴이에요.
+* has her back turned=등을 돌리고 있다:have + 몸의 부분 + 과거분사로 지금 그런 상태라는 뜻이에요.
+Dogs are also sensitive to the human’s attentional state during communicative interactions with humans.
+= 개는 사람과 소통하며 주고받는 동안에도 사람이 주의를 기울이는지에 민감하다.
+~ sensitive=민감한; communicative=소통하는; interactions=주고받음
+Dogs follow communicative gestures more once the humans eyes are visible and the gesture is clearly directed at them.
+= 사람의 눈이 보이고 몸짓이 분명히 자기를 향할 때, 개는 소통하려는 몸짓을 더 잘 따른다.
+~ gestures=몸짓; visible=보이는; directed=향한
+* directed at=~을 향한:말이나 몸짓이 누구를 겨냥하는지 말해요.
+Dogs also follow the gaze of a human to a target only if eye contact had been established prior to the gaze shift.
+= 개는 또 시선이 옮겨 가기 전에 눈이 마주쳤을 때만, 사람이 바라보는 쪽으로 시선을 따라간다.
+~ gaze=시선; target=목표물; established=이루어진; prior=앞선; shift=옮겨 감
+* eye contact=눈 맞춤:make eye contact로 자주 써요.
+* prior to=~ 전에:before를 글에서 점잖게 쓴 말이에요.
+
+Waller et al. (2013) analysed the facial expressions of dogs waiting to be rehomed in shelters, and found a negative correlation between the frequency of facial movements the dogs produced when interacting with a stranger, and the rate at which they were re-homed.
+= 월러 등(2013)은 보호소에서 새 주인을 기다리는 개의 표정을 분석했고, 낯선 사람을 만날 때 얼굴을 움직이는 횟수와 입양되는 속도 사이에 음의 상관관계를 발견했다.
+~ analysed=분석했다; rehomed=새 집에 입양된; shelters=보호소; negative=음의; correlation=상관관계; frequency=횟수; movements=움직임; stranger=낯선 사람; rate=속도
+The more often dogs produced a specific facial movement, Action Unit 101 (which raises the inner eyebrow) the quicker they were re-homed.
+= 개가 안쪽 눈썹을 올리는 특정한 움직임(동작 단위 101)을 자주 할수록 더 빨리 입양되었다.
+~ specific=특정한; raises=올린다; inner=안쪽의; eyebrow=눈썹
+* The more often=더 자주 ~할수록:the + 비교급 ~, the + 비교급 …은 "~할수록 더 …하다"예요.
+Raising the inner eyebrow changes the visual appearance of the eyes and makes them look bigger, a key feature of paedomorphism (juvenile features present in the adult).
+= 안쪽 눈썹을 올리면 눈의 모양이 바뀌어 더 커 보이는데, 이는 유형 성숙(다 자란 뒤에도 남아 있는 어린 시절의 특징)의 핵심 특징이다.
+~ raising=올리는 것; visual=눈에 보이는; appearance=모습; feature=특징; paedomorphism=유형 성숙; juvenile=어린; present=있는
+One hypothesis is therefore that by picking dogs that raise their inner eye brow more, humans simply follow their preference for paedomorphic facial characteristics, a preference which might have acted as a selection pressure during dog domestication.
+= 그래서 나온 한 가설은, 안쪽 눈썹을 더 자주 올리는 개를 고를 때 사람은 그저 어려 보이는 얼굴을 좋아하는 성향을 따를 뿐이며, 이 성향이 개가 길들여지는 동안 선택 압력으로 작용했을지 모른다는 것이다.
+~ hypothesis=가설; therefore=그래서; preference=좋아하는 성향; paedomorphic=어린 모습이 남은; characteristics=특징; selection=선택; pressure=압력; domestication=길들여짐
+* acted as=~로 작용했다:그런 역할을 했다는 말이에요.

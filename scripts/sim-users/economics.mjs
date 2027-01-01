@@ -40,10 +40,10 @@ const AI_HELP_OPS = ["translate", "howToSay", "howToSayCard", "analysisInput", "
  * 이 계산이 세는 전면 광고 순간(hub/app/ADS.md 표의 이름). 변경 감시(scripts/watch/ads.mjs)가 코드의 순간과 맞춰 보고,
  * 여기 없는 순간은 "손익에 안 들어간 광고"로 알린다 — 새 순간을 simulate에 넣으면 여기에도 더한다.
  * 전면은 끝 화면을 닫는 횟수를 모두 더한 뒤 하루 횟수(ads.ts interstitialDailyMax)로 자른다:
- * 퀴즈 끝(quizEnd)·넘겨 보기 끝(flipEnd)은 economics.json "my", 통화 끝(callEnd)·숙제 끝(homeworkEnd)은 extraAds. roomLeave는 커뮤니티가 열렸을 때만.
+ * 퀴즈 끝(quizEnd)·넘겨 보기 끝(flipEnd)은 economics.json "my", 통화 끝(callEnd)은 extraAds. roomLeave는 커뮤니티가 열렸을 때만.
  * 앱을 열 때 광고와 배너는 새 앱에 없어 세지 않는다.
  */
-export const MODELED_MOMENTS = ["roomLeave", "quizEnd", "flipEnd", "homeworkEnd", "callEnd"];
+export const MODELED_MOMENTS = ["roomLeave", "quizEnd", "flipEnd", "callEnd"];
 
 export const PLANS = [
   // 무료 = 2.76부터의 대본 앱 무료(채팅·통화·팩 없음, My 대본만 — 2026-11-01 변경 감시 광고 안 1). 2.75 이하 앱 무료는 5절 민감도 "옛 무료"로만.

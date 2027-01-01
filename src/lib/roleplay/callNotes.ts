@@ -2,7 +2,7 @@
  * 통화 카드 한 장씩 오래 남기는 기록(2026-11-06 사용자 "카드마다 튜터가 요약을 적어서 기록").
  *
  * 통화 원문(`roleplayConversations`, saved.ts)은 최근 20통만 남아서 Logbank 날짜 칸에서도 빠졌다. 여기에는 문장 없이
- * 날짜·분·고친 수·💡·🔁·제목과, 통화가 끝날 때 튜터가 앱 언어로 적어 준 두세 문장(summary)만 남는다 —
+ * 날짜·분·고친 수·💡·제목과, 통화가 끝날 때 튜터가 앱 언어로 적어 준 두세 문장(summary)만 남는다 —
  * 원문이 밀려나도 카드와 튜터 메모는 그날 칸에 계속 보인다. 학습 언어마다 따로, 이 폰에만.
  * 앱 언어를 바꿔도 이미 적힌 메모는 그때 언어로 남는다(다시 쓰지 않음).
  */
@@ -22,7 +22,6 @@ export type CallNote = {
   title: string;
   fixed: number;
   hints: number;
-  redone: number;
   gender?: TutorGender;
   /** 내가 만든 튜터와의 통화면 그 튜터 — 기본 튜터의 메모에 섞이지 않게. */
   tutorId?: string;

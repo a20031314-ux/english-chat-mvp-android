@@ -58,8 +58,6 @@ export type PeriodSummary = {
   quizRight: number;
   /** 튜터가 고친 줄(채팅·통화, 서버 노트 카드). */
   fixed: number;
-  /** 튜터 수업에서 다시 말해 맞힌 줄. */
-  redone: number;
   /** 배우거나 익힌 소재 — 같은 소재는 하나(익힘이 앞섬), 익힘 먼저. */
   learned: LogItem[];
 };
@@ -106,7 +104,6 @@ export function summarize(input: {
     quizN,
     quizRight,
     fixed: items.filter((item) => item.kind === "fixed").length,
-    redone: calls.reduce((sum, one) => sum + one.redone, 0),
     learned: [...learned.values()].sort((a, b) => (a.kind === b.kind ? b.at - a.at : a.kind === "mastered" ? -1 : 1)),
   };
 }

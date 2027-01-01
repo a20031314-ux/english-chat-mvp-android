@@ -32,7 +32,7 @@ test("표시 적용: 문형 칸 숫자·처음 쓴 것·같은 질문 대답(처
   const day1 = Date.UTC(2026, 10, 1, 3);
   const day9 = Date.UTC(2026, 10, 9, 3);
   const call = (id: string, at: number, said: TranscriptLine[], uses: Record<number, string[]>) => {
-    saveCallNote(language, { id, at, secs: 300, title: "t", fixed: 0, hints: 0, redone: 0 } as never, store);
+    saveCallNote(language, { id, at, secs: 300, title: "t", fixed: 0, hints: 0 } as never, store);
     applyTalkTags({ language, callId: id, said, tags: { uses, asks: { 0: "weekend" } }, at }, store);
   };
   call("a", day1, [{ who: "tutor", text: "¿Qué hiciste el fin de semana?" }, { who: "learner", text: "Playa" }, { who: "learner", text: "Yo ir playa", better: "Fui a la playa" }], { 2: [`g|${g[5]!.id}`] });
@@ -55,7 +55,7 @@ test("그날 지우기: 그날 대답·처음 쓴 것을 지움, 고쳐진 대�
   const language = "es";
   const g = grammarList(language);
   const day1 = Date.UTC(2026, 10, 1, 3);
-  saveCallNote(language, { id: "x", at: day1, secs: 300, title: "t", fixed: 0, hints: 0, redone: 0 } as never, store);
+  saveCallNote(language, { id: "x", at: day1, secs: 300, title: "t", fixed: 0, hints: 0 } as never, store);
   applyTalkTags({ language, callId: "x", said: [{ who: "tutor", text: "¿Qué tal el día?" }, { who: "learner", text: "Yo estar bien", better: "Estoy bien" }, { who: "tutor", text: "¿Y el fin de semana?" }, { who: "learner", text: "Fui a la playa" }], tags: { uses: { 3: [`g|${g[8]!.id}`] }, asks: { 0: "day", 2: "weekend" } }, at: day1 }, store);
   const answers = readAnswers(language, store);
   assert.equal(answers.day, undefined, "고쳐진 대답은 안 셈");

@@ -2,7 +2,7 @@
 
 import { DictNotesToggle } from "@/components/studyMap/DictNotes";
 /**
- * 표현 카드(2026-11-03 사용자 "🔤 칩은 표현 카드로"): 통화 정리·Logbank·Quizbank 다시 보기에서 표현(e|)을 누르면 Stagebank 수업 대신
+ * 표현 카드(2026-11-03 사용자 "🔤 칩은 표현 카드로"): Logbank·Quizbank 다시 보기에서 표현(e|)을 누르면 Stagebank 수업 대신
  * Quizbank 어휘 탭과 같은 표현 카드 — 표현 · 뜻 · 예문(그 표현 칠함)·예문 뜻 · 들려주기. 통화에서 왔으면 그 문장도 위에.
  * 카드는 server/expressionCards.ts(이 폰 exprCards.v2 — useExpressionCards와 같은 저장). 카드가 없으면 부르는 쪽이 예전 수업으로.
  */

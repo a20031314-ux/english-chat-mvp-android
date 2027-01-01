@@ -5,7 +5,6 @@ import { MenuCard } from "@/components/Controls";
 import { SentenceFix } from "@/components/SentenceFix";
 import { TutorList } from "@/components/tutor/TutorList";
 import { CallRow } from "@/components/CallList";
-import { TutorDemo } from "@/components/TutorDemo";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
 import type { LearningLanguageCode } from "@/lib/learningLanguages";
@@ -38,7 +37,6 @@ export function SoloTalkTab({
       <div className="pb-4 pt-2">
         <div className="mx-auto flex max-w-2xl flex-col gap-3">
           <TutorList ui={ui} locale={locale} language={targetLanguage} canCall={canCall} />
-          {canCall && targetLanguage === "en" && !calls.length ? <TutorDemo ui={ui} /> : null}
           {sentenceFixOpen() ? <SentenceFix ui={ui} locale={locale} targetLanguage={targetLanguage} /> : null}
           {canCall && calls.length ? (
             <section data-past-calls className="flex flex-col gap-2">

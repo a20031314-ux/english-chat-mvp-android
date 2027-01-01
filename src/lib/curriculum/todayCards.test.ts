@@ -98,7 +98,7 @@ test("개편 띠 재료 = 장부: 쓰기는 활용·고르기는 이해·통화�
 });
 
 test("문제 아래 할 일: 남아 있는 숙제 → 글자 → 통화 순서", () => {
-  assert.deepEqual(todayLines({ homework: true, letters: true, call: true }), ["homework", "letters", "call"]);
-  assert.deepEqual(todayLines({ homework: false, letters: true }), ["letters"]);
+  assert.deepEqual(todayLines({ letters: true, call: true }), ["letters", "call"]);
+  assert.deepEqual(todayLines({ letters: true }), ["letters"]);
   assert.deepEqual(todayLines({}), []);
 });

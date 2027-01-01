@@ -1,64 +1,64 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { IconButton } from "@/components/Controls";
-import { DictNotes } from "@/components/studyMap/DictNotes";
-import { Asked, Plain, askedName } from "@/components/exam/opic/ExamParts";
+import { GoRow, INLINE_BUTTON, IconButton, ViewTabs } from "@/components/Controls";
+import { Line, SwapLine, SwapPanel, optionsOf } from "@/components/exam/opic/SwapLine";
+import { SentenceBody } from "@/components/exam/SentenceScreen";
+import { useEffect, useState, type ReactNode } from "react";
+import { Asked, Plain } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import { baseKindName } from "@/components/exam/opic/Result";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { Attempt } from "@/components/speech/Attempt";
-import { LineGrade, useHearing } from "@/components/studyMap/LineParts";
 import { TTSButton } from "@/components/TTSButton";
-import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
-import { usePremium } from "@/contexts/PremiumContext";
 import type { UICopy } from "@/lib/copy";
 import { examText, type ExamScreen } from "@/lib/exam/kit";
 import { DRILL_KINDS, type DrillKind } from "@/lib/exam/opic/drill";
 import { onExamRecords } from "@/lib/exam/marks";
 import { loadScripts, saveScripts, withScript } from "@/lib/exam/opic/scripts";
-import { ASKS_TITLE, PARTS, STEPS, STUCK_STEPS, attached, fill, filled, framesFor, pieces, placesOf, wordsIn, type Frame, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type Swap } from "@/lib/exam/opic/study";
+import { ASKS_TITLE, PARTS, STEPS, STUCK_STEPS, attached, fill, framesFor, placesOf, situationOf, wordsIn, type Frame, type Model, type MyScript, type Pair, type ScriptLine, type Situation as SituationInfo, type Study as StudyData, type StudyKind, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
-import { compareToTarget } from "@/lib/roleplay/practice";
-import { sayLine } from "@/lib/speech/sayLine";
-import { translateUtterance } from "@/lib/translateUtterance";
-import { stopTts } from "@/lib/ttsPlayer";
 
 /**
  * 스크립트 공부(무료) — 유형 → 스크립트 전체 → 문장 하나(해석·분석·따라 말하기·그 상황에 쓰는 다른 문장). 거기서 만든 내 스크립트도 같은 화면.
  * 한국어 뜻은 앱 언어가 한국어일 때만 보인다(자료가 영어와 한국어로만 있다). 광고는 없다.
  */
 
-type At = { at: "home" } | { at: "kind"; kind: DrillKind } | { at: "model"; model: Model; grade: number; line?: number } | { at: "script"; id: string; back: At | null; line?: number };
+type Group = { by: "kind"; kind: StudyKind } | { by: "topic"; topic: string };
+type At = { at: "home" } | ({ at: "list" } & Group) | { at: "model"; model: Model; back: At; line?: number } | { at: "script"; id: string; back: At | null; line?: number };
 type Swaps = readonly (Swap | undefined)[];
 const swapKey = (model: Model, grade: number, line: number) => `${model.id}:${grade}:${line}`;
 
-let bundled: StudyData | null = null;
+/** 스크립트 자료 — 답은 시험에 자주 나오는 상황부터. */
+type Loaded = StudyData & { /** 먼저 볼 것. */ first: Model[] };
+let bundled: Loaded | null = null;
+const FIRST_SHOWN = 5;
 
 const topicName = (ui: UICopy, topic?: string) => (topic && TOPIC_NAME[topic] ? (ui[TOPIC_NAME[topic]!] as string) : "");
 /** 들어가는 줄 — 상자 없이, 줄 사이에 가는 선. */
 const rows = "flex flex-col divide-y divide-line";
 const rowClass = "flex min-h-14 w-full items-center gap-3 px-1 py-3 text-start text-ink hover:bg-white/5";
-/** 화면의 할 일 하나. */
-const main = "min-h-12 rounded-full bg-platinum px-5 text-chat font-semibold text-canvas hover:bg-platinum-hover disabled:opacity-50";
-/** 그 자리의 동작. */
-const act = "min-h-11 rounded-lg px-1 text-note font-semibold text-info hover:bg-white/5 disabled:opacity-60";
 const heading = "text-title font-semibold text-ink";
 const More = () => <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>;
 
 export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: DrillKind | "mine" | { script: string } }) {
   /** MY에서 내 스크립트만 보러 왔나. */
   const mine = start === "mine";
-  const first: At = typeof start === "object" ? { at: "script", id: start.script, back: null } : start && start !== "mine" ? { at: "kind", kind: start } : { at: "home" };
+  const first: At = typeof start === "object" ? { at: "script", id: start.script, back: null } : start && start !== "mine" ? { at: "list", by: "kind", kind: start } : { at: "home" };
   const [at, setAt] = useState<At>(first);
   const [data, setData] = useState(bundled);
   const [scripts, setScripts] = useState<MyScript[]>(loadScripts);
   const [swaps, setSwaps] = useState<Record<string, Swaps>>({});
+  /** 고른 등급(0 IM2 · 1 IH · 2 AL) — 어느 스크립트를 열어도 그 등급으로. */
+  const [grade, setGrade] = useState(0);
+  const [by, setBy] = useState<Group["by"]>("kind");
+  const [every, setEvery] = useState(false);
   useEffect(() => {
     if (data) return;
     let gone = false;
-    void import("@/lib/exam/opic/study.json").then((loaded) => {
-      bundled = loaded.default as StudyData;
+    void Promise.all([import("@/lib/exam/opic/study.json"), import("@/lib/exam/opic/situations.json")]).then(([loaded, table]) => {
+      const study = loaded.default as StudyData;
+      const situations = table.default as Record<string, SituationInfo>;
+      const models = byShare(study.models, situations);
+      bundled = { ...study, models, first: models.filter((model) => situations[situationOf(model.id)]?.first === 0) };
       if (!gone) setData(bundled);
     });
     return () => {
@@ -72,6 +72,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
     saveScripts(next);
   };
   const ko = locale === "ko";
+  const openModel = (model: Model) => setAt({ at: "model", model, back: at });
 
   let title: string = ui.examStudy;
   let back: At | null = null;
@@ -96,34 +97,39 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
             </div>
           </section>
         ) : null}
-        {mine ? null : <div className={rows}>
-          {DRILL_KINDS.map((kind) => (
-            <button key={kind} type="button" data-study-kind={kind} onClick={() => setAt({ at: "kind", kind })} className={rowClass}>
-              <span className="min-w-0 flex-1 text-chat font-semibold">{baseKindName(ui, kind)}</span>
-              <More />
-            </button>
-          ))}
-        </div>}
+        {data && !mine ? (
+          <>
+            <ViewTabs mark="study-tab" label={ui.opicModels} value={String(grade)} onPick={(id) => setGrade(Number(id))} tabs={GRADE_NAMES.map((name, id) => ({ id: String(id), name }))} />
+            <section data-study-first className="flex flex-col gap-1">
+              <h2 className="text-title font-bold text-ink">{ui.opicStudyFirst}</h2>
+              <ModelRows ui={ui} models={every ? data.first : data.first.slice(0, FIRST_SHOWN)} onModel={openModel} />
+              {!every && data.first.length > FIRST_SHOWN ? <button type="button" data-study-first-more onClick={() => setEvery(true)} className={`self-start ${INLINE_BUTTON}`}>{ui.discoverMore}</button> : null}
+            </section>
+            <section className="flex flex-col gap-2">
+              <ViewTabs mark="study-tab" label={ui.examStudy} value={by} onPick={setBy} tabs={[{ id: "kind", name: ui.opicByType }, { id: "topic", name: ui.vocabByTopic }]} />
+              <div>
+                {groupsBy(data.models, by).map((group) => {
+                  const id = group.by === "kind" ? group.kind : group.topic;
+                  return <GoRow key={id} label={groupName(ui, group)} data-study-group={id} onClick={() => setAt({ at: "list", ...group })} />;
+                })}
+              </div>
+            </section>
+          </>
+        ) : null}
       </>
     );
-  } else if (at.at === "kind") {
-    title = baseKindName(ui, at.kind);
+  } else if (at.at === "list") {
+    title = groupName(ui, at);
     back = start ? null : { at: "home" };
     body = data ? (
-      <KindScreen
-        key={at.kind}
-        ui={ui}
-        data={data}
-        kind={at.kind}
-        onModel={(model) => setAt({ at: "model", model, grade: 0 })}
-      />
+      <ModelRows ui={ui} models={data.models.filter((model) => (at.by === "kind" ? model.kind === at.kind : model.topic === at.topic))} onModel={openModel} />
     ) : null;
   } else if (at.at === "model" && data) {
-    const { model, grade, line } = at;
+    const { model, line } = at;
     const answer = model.answers[grade]!;
-    title = `${baseKindName(ui, model.kind)} · ${topicName(ui, model.topic)}`;
+    title = [baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ");
     if (line === undefined) {
-      back = { at: "kind", kind: model.kind };
+      back = at.back;
       body = (
         <ModelScreen
           ui={ui}
@@ -132,7 +138,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
           model={model}
           grade={grade}
           swaps={swaps}
-          onGrade={(next) => setAt({ ...at, grade: next })}
+          onGrade={setGrade}
           onLine={(index) => setAt({ ...at, line: index })}
           onMake={(lines) => {
             const now = Date.now();
@@ -147,9 +153,9 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
       const mine = swaps[key] ?? [];
       const one = answer.lines[line]!;
       const en = fill(one.en, mine);
-      back = { at: "model", model, grade };
+      back = { at: "model", model, back: at.back };
       body = (
-        <LineScreen
+        <SentenceBody
           key={key}
           ui={ui}
           locale={locale}
@@ -157,12 +163,13 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
           en={en}
           ko={ko && isSame(mine) ? one.ko : undefined}
           own={isOwn(mine)}
-          words={attached(answer.lines, answer.words)[line]!}
-          notes={<Situation ui={ui} locale={locale} steps={[one.step]} frames={data.frames} line={{ kind: model.kind, topic: model.topic, level: grade }} first={attached(answer.lines, answer.frames)[line]!} skip={en} />}
           place={line}
           count={answer.lines.length}
           onMove={(to) => setAt({ ...at, line: to })}
-        />
+        >
+          <Words ui={ui} ko={ko} words={attached(answer.lines, answer.words)[line]!} />
+          <Situation ui={ui} locale={locale} steps={[one.step]} frames={data.frames} line={{ kind: model.kind, topic: model.topic, level: grade }} first={attached(answer.lines, answer.frames)[line]!} skip={en} />
+        </SentenceBody>
       );
     }
   } else if (at.at === "script") {
@@ -175,7 +182,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
       const { lines } = script;
       const index = at.line!;
       body = (
-        <LineScreen
+        <SentenceBody
           key={`${script.id}-${index}`}
           ui={ui}
           locale={locale}
@@ -194,12 +201,13 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
           en={one.en}
           ko={ko ? one.ko : undefined}
           own
-          words={wordsIn(data.models, one.en)}
-          notes={one.step === undefined ? null : <Situation ui={ui} locale={locale} steps={[one.step]} frames={data.frames} line={{ kind: script.kind, topic: script.topic, level: 1 }} skip={one.en} onAdd={(next) => change([...lines.slice(0, index + 1), next, ...lines.slice(index + 1)])} />}
           place={index}
           count={lines.length}
           onMove={(to) => setAt({ ...at, line: to })}
-        />
+        >
+          <Words ui={ui} ko={ko} words={wordsIn(data.models, one.en)} />
+          {one.step === undefined ? null : <Situation ui={ui} locale={locale} steps={[one.step]} frames={data.frames} line={{ kind: script.kind, topic: script.topic, level: 1 }} skip={one.en} onAdd={(next) => change([...lines.slice(0, index + 1), next, ...lines.slice(index + 1)])} />}
+        </SentenceBody>
       );
     } else if (script) {
       body = <ScriptScreen key={script.id} ui={ui} script={script} ko={ko} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onLine={(index) => setAt({ ...at, line: index })} onDelete={() => { keep(scripts.filter((old) => old.id !== script.id)); if (at.back && !(mine && scripts.length === 1)) setAt({ at: "home" }); else onClose(); }} />;
@@ -207,86 +215,49 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
   }
   return (
     <FullScreenLayer>
-      <Plain key={at.at === "kind" ? at.kind : at.at === "script" ? `${at.id}-${at.line ?? ""}` : at.at === "model" ? `${at.model.id}-${at.line ?? ""}` : "home"} title={title} back={ui.guideClose} inner={back !== null} onBack={() => (back ? setAt(back) : onClose())}>
+      <Plain key={at.at === "list" ? (at.by === "kind" ? at.kind : at.topic) : at.at === "script" ? `${at.id}-${at.line ?? ""}` : at.at === "model" ? `${at.model.id}-${at.line ?? ""}` : "home"} title={title} back={ui.guideClose} inner={back !== null} onBack={() => (back ? setAt(back) : onClose())}>
         {body}
       </Plain>
     </FullScreenLayer>
   );
 }
 
-/** 보기 전환 — 글자 밑줄 탭. */
-function Tabs<T extends string | number>({ name, value, options, onPick }: { name: string; value: T; options: readonly { id: T; name: string }[]; onPick: (id: T) => void }) {
+const GRADE_NAMES = ["IM2", "IH", "AL"] as const;
+
+const groupName = (ui: UICopy, group: Group): string => (group.by === "kind" ? baseKindName(ui, group.kind) : topicName(ui, group.topic));
+
+/** 시험에 자주 나오는 상황부터(situations.json). */
+const byShare = (models: readonly Model[], table: Record<string, SituationInfo>): Model[] => {
+  const share = (model: Model) => table[situationOf(model.id)]?.share ?? 0;
+  return [...models].sort((a, b) => share(b) - share(a));
+};
+
+/** 스크립트가 있는 유형이나 주제 — 자기소개가 먼저, 주제는 자주 나오는 것부터. */
+function groupsBy(models: readonly Model[], by: Group["by"]): Group[] {
+  if (by === "kind") return (["intro", ...DRILL_KINDS] as const).filter((kind) => models.some((model) => model.kind === kind)).map((kind) => ({ by, kind }));
+  return [...new Set(models.filter((model) => model.kind !== "intro").map((model) => model.topic))].map((topic) => ({ by, topic }));
+}
+
+/** 스크립트 고르는 줄 — 유형 · 주제와 시험 질문. */
+function ModelRows({ ui, models, onModel }: { ui: UICopy; models: readonly Model[]; onModel: (model: Model) => void }) {
   return (
-    <div role="radiogroup" aria-label={name} className="flex gap-5 border-b border-line">
-      {options.map((one) => (
-        <button key={one.id} type="button" role="radio" aria-checked={value === one.id} data-study-tab={one.id} onClick={() => onPick(one.id)} className={`-mb-px min-h-11 border-b-2 px-1 text-chat ${value === one.id ? "border-ink font-semibold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
-          {one.name}
-        </button>
+    <div>
+      {models.map((model) => (
+        <GoRow
+          key={model.id}
+          data-study-model={model.id}
+          onClick={() => onModel(model)}
+          label={
+            <span className="flex flex-col gap-0.5 font-normal">
+              <span className="text-meta text-slate-400">{[baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
+              <span lang="en" dir="ltr" className="line-clamp-2 text-body leading-relaxed">{model.question.replace(/^Here is a situation for you to act out\. /, "")}</span>
+            </span>
+          }
+        />
       ))}
     </div>
   );
 }
-
-function KindScreen({ ui, data, kind, onModel }: { ui: UICopy; data: StudyData; kind: DrillKind; onModel: (model: Model) => void }) {
-  return (
-    <>
-      <div className={rows}>
-        {data.models.filter((model) => model.kind === kind).map((model) => (
-          <button key={model.id} type="button" data-study-model={model.id} onClick={() => onModel(model)} className={rowClass}>
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-meta text-slate-400">{[askedName(ui, model.question), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
-              <span lang="en" dir="ltr" className="text-body leading-relaxed">{model.question}</span>
-            </span>
-            <More />
-          </button>
-        ))}
-      </div>
-    </>
-  );
-}
-
-const Bottom = ({ children }: { children: ReactNode }) => <div className="sticky bottom-0 -mx-4 mt-auto flex items-center gap-2 border-t border-line bg-canvas px-4 py-3">{children}</div>;
-
-/** 자리를 누르면 후보와 내 말 칸이 문장 아래에 열린다. */
-function Line({ en, swaps, open, onOpen }: { en: string; swaps: readonly (Swap | undefined)[]; open: number | null; onOpen: (slot: number) => void }) {
-  return (
-    <>
-      {pieces(en).map((piece, index) =>
-        "text" in piece ? (
-          <span key={index}>{piece.text}</span>
-        ) : (
-          <button key={index} type="button" data-study-slot={piece.slot} aria-expanded={open === piece.slot} onClick={() => onOpen(piece.slot)} className={`border-b border-dashed px-0.5 py-1 font-semibold ${open === piece.slot ? "border-platinum bg-white/10 text-ink" : "border-platinum text-ink hover:bg-white/5"}`}>
-            {filled(piece.options, swaps[piece.slot])}
-          </button>
-        ),
-      )}
-    </>
-  );
-}
-
-function SwapPanel({ ui, options, value, onChange }: { ui: UICopy; options: readonly string[]; value: Swap | undefined; onChange: (swap: Swap) => void }) {
-  return (
-    <div className="flex flex-col gap-2">
-      <div role="radiogroup" aria-label={ui.opicMyWords} className="flex flex-col">
-        {options.length > 1 ? options.map((option, index) => {
-          const on = typeof value !== "string" && (value ?? 0) === index;
-          return (
-            <button key={option} type="button" role="radio" aria-checked={on} lang="en" dir="ltr" data-study-option={index} onClick={() => onChange(index)} className={`flex min-h-11 items-center gap-3 px-1 text-start text-body hover:bg-white/5 ${on ? "font-semibold text-ink" : "text-slate-300"}`}>
-              <span className="min-w-0 flex-1">{option}</span>
-              {on ? <span aria-hidden>✓</span> : null}
-            </button>
-          );
-        }) : null}
-      </div>
-      <label className="flex flex-col gap-1 text-note text-slate-400">
-        {ui.opicMyWords}
-        <input lang="en" dir="ltr" data-study-own value={typeof value === "string" ? value : ""} maxLength={120} onChange={(event) => onChange(event.target.value)} className="min-h-11 w-full rounded-xl bg-white/10 px-3 text-chat text-ink" />
-      </label>
-    </div>
-  );
-}
-
-const optionsOf = (en: string, slot: number): string[] => pieces(en).flatMap((piece) => ("slot" in piece && piece.slot === slot ? piece.options : []));
 
 function useSwaps() {
   const [swaps, setSwaps] = useState<(Swap | undefined)[]>([]);
@@ -321,8 +292,8 @@ function FrameCard({ ui, ko, frame, onAdd }: { ui: UICopy; ko: boolean; frame: P
         {/* 앱이 쓴 문장만 공용 목소리로 — 내가 쓴 말이 들면 이 폰에서만 듣는다. */}
         <TTSButton text={text} lang={EXAM_SPEECH} voice={own ? undefined : EXAM_VOICE} ariaLabel={ui.listen} />
         {onAdd ? (
-          <button type="button" data-study-add disabled={added === text} onClick={() => { onAdd(text); setAdded(text); }} className={act}>
-            {added === text ? ui.opicAdded : ui.opicAddLine}
+          <button type="button" data-study-add disabled={added === text} onClick={() => { onAdd(text); setAdded(text); }} className={INLINE_BUTTON}>
+            {added === text ? ui.opicAdded : ui.opicMakeMine}
           </button>
         ) : null}
       </div>
@@ -368,19 +339,35 @@ function ModelScreen({ ui, locale, data, model, grade, swaps, onGrade, onLine, o
       ) : null}
       <div className="flex items-center justify-between gap-3 pt-2">
         <h2 className={heading}>{ui.opicModels}</h2>
-        <TTSButton text={mine.map((line) => line.en).join(" ")} lang={EXAM_SPEECH} voice={mine.some((line) => line.own) ? undefined : EXAM_VOICE} ariaLabel={ui.listen} />
+        <div className="flex">
+          <TTSButton text={mine.map((line) => line.en).join(" ")} lang={EXAM_SPEECH} voice={mine.some((line) => line.own) ? undefined : EXAM_VOICE} ariaLabel={ui.listen} />
+          <IconButton data-study-make name="bookmark" label={ui.opicMakeMine} onClick={() => onMake(mine.map(({ en, step, ko: meaning }) => ({ en, step, ...(meaning ? { ko: meaning } : {}) })))} />
+        </div>
       </div>
-      <Tabs name={ui.opicModels} value={grade} onPick={onGrade} options={model.answers.map((one, id) => ({ id, name: one.grade }))} />
+      <ViewTabs mark="study-tab" label={ui.opicModels} value={String(grade)} onPick={(id) => onGrade(Number(id))} tabs={model.answers.map((one, id) => ({ id: String(id), name: one.grade }))} />
       <section data-study-answer className={rows}>
         {mine.map((line, index) => <Row key={index} en={line.en} ko={ko ? line.ko : undefined} index={index} onOpen={() => onLine(index)} />)}
       </section>
       <Situation ui={ui} locale={locale} steps={STUCK_STEPS} frames={data.frames} line={{ kind: model.kind, topic: model.topic, level: grade }} />
-      <Bottom>
-        <button type="button" data-study-make onClick={() => onMake(mine.map(({ en, step, ko: meaning }) => ({ en, step, ...(meaning ? { ko: meaning } : {}) })))} className={`flex-1 ${main}`}>
-          {ui.opicMakeMine}
-        </button>
-      </Bottom>
     </>
+  );
+}
+
+/** 이 문장에서 익힐 말. */
+function Words({ ui, ko, words }: { ui: UICopy; ko: boolean; words: readonly Pair[] }) {
+  if (!words.length) return null;
+  return (
+    <section className="flex flex-col gap-2 pt-4">
+      <h2 className={heading}>{ui.opicStarters}</h2>
+      <ul className="flex flex-col gap-1.5">
+        {words.map((word) => (
+          <li key={word.en} className="flex flex-wrap items-baseline gap-x-3 text-chat text-ink">
+            <span lang="en" dir="ltr">{word.en}</span>
+            {ko ? <span lang="ko" className="break-keep text-note text-slate-400">{word.ko}</span> : null}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -388,10 +375,10 @@ const FIRST = 3;
 const MOST = 12;
 
 /** 사전의 주석처럼 — "이유를 말할 때" 아래에 그 자리에서 대신 쓸 수 있는 문장. */
-function Situation({ ui, locale, steps, frames, line, first = [], skip, onAdd }: { ui: UICopy; locale: ExamScreen["locale"]; steps: readonly number[]; frames: readonly Frame[]; line: { kind: DrillKind; topic?: string; level: number }; /** 이 답에서 바로 이 문장을 바꿔 쓰는 것. */ first?: readonly Pair[]; skip?: string; onAdd?: (line: ScriptLine) => void }) {
+function Situation({ ui, locale, steps, frames, line, first = [], skip, onAdd }: { ui: UICopy; locale: ExamScreen["locale"]; steps: readonly number[]; frames: readonly Frame[]; line: { kind: StudyKind; topic?: string; level: number }; /** 이 답에서 바로 이 문장을 바꿔 쓰는 것. */ first?: readonly Pair[]; skip?: string; onAdd?: (line: ScriptLine) => void }) {
   const [all, setAll] = useState(false);
   return steps.map((step) => {
-    const list = [...first, ...framesFor(frames, { ...line, step }).filter((frame) => fill(frame.en, []) !== skip)].slice(0, MOST);
+    const list = [...first, ...framesFor(frames, { ...line, step }).filter((frame) => fill(frame.en, []) !== skip && !first.some((one) => one.en === frame.en))].slice(0, MOST);
     if (!list.length) return null;
     return (
       <section key={step} data-study-when={step} className="flex flex-col gap-1 pt-4">
@@ -399,132 +386,10 @@ function Situation({ ui, locale, steps, frames, line, first = [], skip, onAdd }:
         <div className={rows}>
         {list.slice(0, all ? MOST : FIRST).map((frame) => <FrameCard key={frame.en} ui={ui} ko={locale === "ko"} frame={frame} onAdd={onAdd ? (en) => onAdd({ en, step }) : undefined} />)}
         </div>
-        {!all && list.length > FIRST ? <button type="button" data-study-more onClick={() => setAll(true)} className={`self-start ${act}`}>{ui.discoverMore}</button> : null}
+        {!all && list.length > FIRST ? <button type="button" data-study-more onClick={() => setAll(true)} className={`self-start ${INLINE_BUTTON}`}>{ui.discoverMore}</button> : null}
       </section>
     );
   });
-}
-
-/** 문장 하나 — 해석, 분석과 사전 주석, 따라 말하기, 이 문장의 표현, 같은 상황에서 쓰는 다른 문장. */
-function LineScreen({ ui, locale, top, en, ko, own, words, notes, place, count, onMove }: { ui: UICopy; locale: ExamScreen["locale"]; /** 자리를 바꾸거나 고치는 칸. */ top: ReactNode; en: string; /** 넣어 둔 해석(한국어 앱, 고치지 않은 줄). */ ko?: string; own: boolean; words: readonly Pair[]; notes: ReactNode; place: number; count: number; onMove: (to: number) => void }) {
-  const analysis = useEnglishAnalysisOptional();
-  const say = useSay(en, locale);
-  const [asked, setAsked] = useState<{ en: string; text: string | null } | null>(null);
-  const meaning = ko ?? (asked?.en === en ? asked.text : null);
-  const translate = () => {
-    setAsked({ en, text: null });
-    void translateUtterance({ text: en, locale, interfaceLanguage: locale, targetLanguage: "en" })
-      .catch(() => null)
-      .then((text) => setAsked((now) => (now?.en === en ? (text ? { en, text } : null) : now)));
-  };
-  return (
-    <>
-      <section data-study-sentence className="flex flex-col gap-3">
-        {top}
-        {meaning ? <p lang={locale} dir="auto" data-study-meaning className="text-body leading-relaxed text-slate-300">{meaning}</p> : null}
-        <div className="flex flex-wrap items-center gap-4">
-          {/* 앱이 쓴 문장만 공용 목소리로 — 내가 쓴 말이 들면 이 폰에서만 듣는다. */}
-          <TTSButton text={en} lang={EXAM_SPEECH} voice={own ? undefined : EXAM_VOICE} ariaLabel={ui.listen} />
-          {ko || locale === "en" || meaning ? null : (
-            <button type="button" data-study-translate disabled={asked?.en === en} onClick={translate} className={act}>
-              {asked?.en === en ? ui.translating : ui.translation}
-            </button>
-          )}
-          {analysis ? (
-            <button type="button" data-study-analyze onClick={() => analysis.open({ selectedText: en, contextSentence: en, sourceType: "conversation", language: "en", intent: "sentence" })} className={act}>
-              {ui.insightAnalyze}
-            </button>
-          ) : null}
-        </div>
-        <DictNotes key={en} text={en} language="en" />
-      </section>
-      <Heard ui={ui} en={en} say={say} />
-      {words.length ? (
-        <section className="flex flex-col gap-2 pt-4">
-          <h2 className={heading}>{ui.opicStarters}</h2>
-          <ul className="flex flex-col gap-1.5">
-            {words.map((word) => (
-              <li key={word.en} className="flex flex-wrap items-baseline gap-x-3 text-body text-ink">
-                <span lang="en" dir="ltr">{word.en}</span>
-                {locale === "ko" ? <span lang="ko" className="break-keep text-note text-slate-400">{word.ko}</span> : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      {notes}
-      <Bottom>
-        <button type="button" data-study-prev aria-label={ui.studyChapterPrev} title={ui.studyChapterPrev} disabled={place === 0} onClick={() => onMove(place - 1)} className="flex size-12 items-center justify-center text-heading text-ink disabled:opacity-30"><span aria-hidden className="rtl:rotate-180">‹</span></button>
-        <button type="button" data-study-speak disabled={say.limited && !say.listening} onClick={say.listening ? say.hearing.saidAll : say.start} className={`flex-1 ${main}`}>
-          {say.listening ? ui.scriptSaidAll : say.said ? ui.roleplayPracticeRetry : ui.roleplayPracticeCta}
-        </button>
-        <button type="button" data-study-next aria-label={ui.studyChapterNext} title={ui.studyChapterNext} disabled={place === count - 1} onClick={() => onMove(place + 1)} className="flex size-12 items-center justify-center text-heading text-ink disabled:opacity-30"><span aria-hidden className="rtl:rotate-180">›</span></button>
-      </Bottom>
-    </>
-  );
-}
-
-/** 따라 말하기 — 들린 말과 낱말을 대 보기만 한다(AI 판단 없음). */
-function useSay(en: string, locale: ExamScreen["locale"]) {
-  const { isPremium } = usePremium();
-  const hearing = useHearing();
-  const [listening, setListening] = useState(false);
-  const [limited, setLimited] = useState(false);
-  const [result, setResult] = useState<{ en: string; said: Awaited<ReturnType<typeof sayLine>> } | null>(null);
-  const gone = useRef(false);
-  const end = useRef<(() => void) | null>(null);
-  useEffect(() => {
-    gone.current = false;
-    return () => {
-      gone.current = true;
-      end.current?.();
-    };
-  }, []);
-  const listen = async () => {
-    stopTts();
-    setListening(true);
-    const { onReady, ...options } = hearing.options;
-    // scriptId가 있어야 서버가 낱말 대조만 하고(모델 없음), 한 번에 200자까지만 받는다.
-    const said = await sayLine(en.slice(0, 200), { targetLanguage: "en", nativeLanguage: locale, isPremium, scriptId: "opic", mode: "shadow", compareOnly: true, onLimit: () => { if (!gone.current) setLimited(true); }, ...options, onReady: (endNow) => { end.current = endNow; onReady(endNow); } });
-    end.current = null;
-    if (gone.current) return;
-    hearing.takeStuck();
-    setListening(false);
-    setResult({ en, said });
-  };
-  return { hearing, listening, limited, said: result?.en === en ? result.said : null, start: () => void listen() };
-}
-
-function Heard({ ui, en, say: { listening, limited, said } }: { ui: UICopy; en: string; say: ReturnType<typeof useSay> }) {
-  const compared = said?.heard ? compareToTarget(en, said.heard) : null;
-  if (!listening && !limited && !said) return null;
-  return (
-    <section data-study-say aria-live="polite" className="flex flex-col gap-2">
-      {listening ? <p className="text-note text-slate-300">{ui.roleplayPracticeListening}</p> : null}
-      {limited ? <p className="text-note text-warn">{ui.scriptLimit}</p> : null}
-      {listening || !said ? null : !compared ? (
-        <p className="text-note text-slate-300">{ui.opicNotHeard}</p>
-      ) : (
-        <>
-          <Attempt outcomes={compared.outcomes} ui={ui} pauses={said.pauses} />
-          {compared.clean ? <LineGrade ui={ui} exact unclear={said.unclear} pauses={said.pauses} /> : null}
-        </>
-      )}
-    </section>
-  );
-}
-
-/** 모범답안의 한 문장 — 자리를 바꿔 볼 수 있고, 바꾼 것은 스크립트 전체에도 남는다. */
-function SwapLine({ ui, en, swaps, onSwap }: { ui: UICopy; en: string; swaps: Swaps; onSwap: (slot: number, swap: Swap) => void }) {
-  const [open, setOpen] = useState<number | null>(null);
-  return (
-    <>
-      <p lang="en" dir="ltr" className="text-title leading-loose text-ink">
-        <Line en={en} swaps={swaps} open={open} onOpen={(slot) => setOpen((now) => (now === slot ? null : slot))} />
-      </p>
-      {open === null ? null : <SwapPanel ui={ui} options={optionsOf(en, open)} value={swaps[open]} onChange={(swap) => onSwap(open, swap)} />}
-    </>
-  );
 }
 
 /** 내 스크립트 — 전체를 이어 읽고, 문장을 누르면 그 문장만. */
@@ -557,8 +422,8 @@ function EditLine({ ui, line, index, last, onChange, onUp, onDrop }: { ui: UICop
     <div className="flex flex-col gap-1">
       <textarea lang="en" dir="ltr" data-study-edit aria-label={`${ui.opicMyScript} ${index + 1}`} value={draft} rows={1} maxLength={400} onChange={(event) => setDraft(event.target.value)} onBlur={() => (draft.trim() ? draft.trim() !== line.en && onChange(draft.trim()) : setDraft(line.en))} className="field-sizing-content min-h-12 resize-none rounded-xl bg-white/10 px-3 py-2.5 text-title leading-relaxed text-ink" />
       <div className="flex items-center gap-4">
-        {index ? <button type="button" data-study-up onClick={onUp} className={act}>{ui.opicMoveUp}</button> : null}
-        {last ? null : <IconButton data-study-drop name="trash" label={ui.delete} onClick={onDrop} />}
+        {index ? <button type="button" data-study-up onClick={onUp} className={INLINE_BUTTON}>{ui.opicMoveUp}</button> : null}
+        {last ? null : <IconButton data-study-drop name="trash" label={ui.delete} onClick={onDrop} className="ms-auto" />}
       </div>
     </div>
   );

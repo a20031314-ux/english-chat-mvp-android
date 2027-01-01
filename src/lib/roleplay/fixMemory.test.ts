@@ -9,15 +9,14 @@ function store() {
   return { getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => void data.set(key, value) };
 }
 
-test("다시 말해 맞춘 고침은 남기지 않고, 못 맞춘 것만 남긴다", () => {
+test("고친 줄만 남긴다", () => {
   const lines = [
     { who: "learner" as const, text: "Yesterday I go to the gym.", better: "Yesterday, I went to the gym.", about: "시제" },
-    { who: "learner" as const, text: "Yesterday, I went to the gym.", redo: "pass" as const },
+    { who: "learner" as const, text: "Yesterday, I went to the gym." },
     { who: "learner" as const, text: "I go store.", better: "I went to the store.", about: "시제" },
   ];
   const kept = fixesFromLines(lines);
-  assert.equal(kept.length, 1);
-  assert.equal(kept[0]?.right, "I went to the store.");
+  assert.deepEqual(kept.map((fix) => fix.right), ["Yesterday, I went to the gym.", "I went to the store."]);
   assert.equal(kept[0]?.point, "시제");
 });
 

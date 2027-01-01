@@ -49,9 +49,8 @@
 
 | 순간 | 언제 | 부르는 곳 |
 |---|---|---|
-| `callEnd` | 끝까지 간 AI 통화(내가 한마디라도 함)의 끝 화면을 ✕·닫기로 닫을 때 — 끝 화면에 들어설 때·중단한 통화·포인트 없음·마이크 거부로 첫 차례에 끝난 통화·통화 정리·글자 숙제로 이어 갈 때는 없음(2026-11-09) | AI 통화 (어디서나 뜨는 층 CallHost `call` · `RoleplayScreen.tsx` |
+| `callEnd` | 끝까지 간 AI 통화(내가 한마디라도 함)의 끝 화면을 ✕·닫기로 닫을 때 — 끝 화면에 들어설 때·중단한 통화·포인트 없음·마이크 거부로 첫 차례에 끝난 통화·글자 숙제로 이어 갈 때는 없음(2026-11-09) | AI 통화 (어디서나 뜨는 층 CallHost `call` · `RoleplayScreen.tsx` |
 | `flipEnd` | 단어 넘겨 보기를 끝까지 넘기고 끝 화면을 ✕·바깥으로 닫을 때 — ▶ 퀴즈로 이어 갈 때·도중에 닫을 때는 없음 | 홈·기록 탭 `my` · `studyMap/BankFlip.tsx` |
-| `homeworkEnd` | 수업 통화 숙제(퀴즈·대화)의 남은 반쪽을 끝까지 하고 닫을 때(숙제를 다 끝낸 자리) — 한쪽만 했을 때·통화 끝 화면 안 장면은 없음(2026-11-09) | AI 통화 (어디서나 뜨는 층 CallHost `call` · `roleplay/CallReplay.tsx` ／ 홈·기록 탭 `my` · `studyMap/QuizPlayer.tsx` |
 | `quizEnd` | 퀴즈 10문제를 다 풀고 나온 끝 화면을 닫을 때 — 이어서 하기를 누르거나 문제를 풀다 닫으면 없음 | 시험 탭 `exam` · `exam/ItemPractice.tsx` ／ 홈·기록 탭 `my` · `notes/NotebookSection.tsx` |
 | `roomLeave` | 공개 말하는 방에 몇 분(설정 `roomLeaveMinutes`) 넘게 있다 나올 때 — 커뮤니티 숨김 동안 화면이 없어 안 뜸 | Room 탭 `room` · `rooms/RoomsScreen.tsx` |
 
@@ -75,7 +74,6 @@
 | `results` | `flip-end` | — | 홈·기록 탭 `my` · `studyMap/BankFlip.tsx` |
 | `results` | `lesson-end-${itemId}` | 끝 화면 점수 아래 네이티브 하나(닫을 때 전면 없음 — 수업은 다른 흐름으로 돌아가는 도중) — 버튼과 한 줄 넘게 띄움. | 홈·기록 탭 `my` · `studyMap/FrameLesson.tsx` |
 | `results` | `letters-end` | 글자 퀴즈 끝 화면 아래 네이티브 하나(버튼과 한 줄 넘게 띄움). | 홈·기록 탭 `my` · `studyMap/ScriptPractice.tsx` |
-| `results` | `quiz-end-${seed}` | 끝 화면 점수 아래 네이티브 하나(숙제를 다 끝낸 퀴즈면 닫을 때 전면 homeworkEnd) — 버튼과 한 줄 넘게 띄움. | 홈·기록 탭 `my` · `studyMap/QuizPlayer.tsx` |
 | `results` | `quizbank-end` | 퀴즈 10문제 끝 화면, 버튼 아래 네이티브 하나(한 줄 넘게 띄움). | 홈·기록 탭 `my` · `studyMap/QuizEnd.tsx` |
 | `results` | `replay-end-${scene.kind}` | — | AI 통화 (어디서나 뜨는 층 CallHost `call` · `roleplay/CallReplay.tsx` |
 | `room-lobby` | `room-lobby-after-2` | 두 번째 방 뒤에 네이티브 광고 하나(무료·안드로이드만). 방에 들어가면 방 화면이 덮어 멈춘다. | Room 탭 `room` · `rooms/RoomsScreen.tsx` |
@@ -84,7 +82,7 @@
 | `talk-list` | `talk-after-account` | 로그인 전이면 계정 카드 아래에 네이티브 광고 하나(무료·안드로이드만). | 회화 탭 `talk` · `rooms/MessagesTab.tsx` |
 | `talk-list` | `talk-between-lists` | — | 회화 탭 `talk` · `rooms/MessagesTab.tsx` |
 
-피드 8개, 자리 22개. 플러그인 한도: 한 피드에 광고 3개, 동시에 피드 2개 — 그래서 보이는 탭·맨 위 층에서만 붙이고 키보드가 올라오면 뗀다(`NativeAdSlot` `active`·층).
+피드 8개, 자리 21개. 플러그인 한도: 한 피드에 광고 3개, 동시에 피드 2개 — 그래서 보이는 탭·맨 위 층에서만 붙이고 키보드가 올라오면 뗀다(`NativeAdSlot` `active`·층).
 
 ### 배너 · 앱을 열 때 · 보상형
 
@@ -134,7 +132,7 @@
 
 출처: 한국 AdMob eCPM 대략값(보상형 $8~20, 전면 $3~10), 가정 2026-10-18. AdMob 실제 eCPM이 쌓이면 `ads.ts` `AD_REVENUE_USD`를 고친다.
 
-가상 사용자 손익(`hub/app/economics.md`, 결제 전환 3%): 가입자 1,000명당 한 달 단가 낮음 **−147,884원** · 중간 **+162,254원** · 높음 **+472,392원**.
-무료 한 사람 한 달: 원가 438원, 광고 545원(중간) → +107원.
+가상 사용자 손익(`hub/app/economics.md`, 결제 전환 3%): 가입자 1,000명당 한 달 단가 낮음 **−148,273원** · 중간 **+161,409원** · 높음 **+471,092원**.
+무료 한 사람 한 달: 원가 438원, 광고 545원(중간) → +106원.
 
 <!-- 자동 끝 -->

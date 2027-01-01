@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { correctionReplacementSnippet, diffWords, originalHighlightParts, tokenDiffMarks } from "./textDiff.ts";
+import { diffWords, originalHighlightParts, tokenDiffMarks } from "./textDiff.ts";
 import { tokenize } from "./textTokens.ts";
 
 /** 표시된 낱말과 빠진 말을 읽기 쉬운 한 줄로: [틀린]{+빠진}. */
@@ -69,9 +69,6 @@ test("태국어는 낱말로 나눠 바뀐 낱말만 — 문장 전체가 한 �
   const parts = diffWords("ฉันไปตลาดเมื่อวาน", "ฉันไปโรงเรียนเมื่อวาน");
   assert.ok(parts.some((part) => part.type === "equal" && part.text.includes("ฉัน")));
   assert.equal(parts.map((part) => (part.type === "add" ? "" : part.text)).join(""), "ฉันไปตลาดเมื่อวาน");
-  const snippet = correctionReplacementSnippet("ฉันไปตลาดเมื่อวาน", "ฉันไปโรงเรียนเมื่อวาน");
-  assert.ok(!snippet.includes("เมื่อวาน"), snippet);
-  assert.equal(correctionReplacementSnippet("Yo fui al mercado", "Yo fui a la escuela").includes("Yo"), false);
 });
 
 test("고친 문장이 줄의 한 문장만이면 그 문장만 맞댐 — 맞게 한 다른 문장은 안 지움(en·es·ja, 사용자 2026-11-28)", () => {

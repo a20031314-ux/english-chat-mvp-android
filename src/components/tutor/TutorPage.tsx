@@ -12,22 +12,21 @@ import { sendAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
 import type { LearningLanguageCode } from "@/lib/learningLanguages";
 import { CALL_NOTES_EVENT, readCallNotes } from "@/lib/roleplay/callNotes";
-import { readCalls, subscribeCalls } from "@/lib/roleplay/callStore";
-import { HOMEWORK_EVENT, readHomework } from "@/lib/roleplay/replay";
-import { homeworkOf, lastMemoOf } from "@/lib/roleplay/tutorDesk";
+import { subscribeCalls } from "@/lib/roleplay/callStore";
+import { lastMemoOf } from "@/lib/roleplay/tutorDesk";
 import { tutorAbout } from "@/lib/tutorAbout";
 import { tutorCopy } from "@/lib/tutors/copy";
 import { isBase, readTalk, removeTutor, saveTutor, voiceGender, type MyTutor } from "@/lib/tutors/myTutors";
 import { useTutors } from "@/lib/tutors/useTutors";
 import { useAiChatOpen } from "@/lib/useAiChatOpen";
 
-/** 이 튜터 몫 — 남은 숙제와 지난 통화의 메모(이 폰). */
+/** 이 튜터 몫 — 지난 통화의 메모(이 폰). */
 function useDesk(language: string, tutor: MyTutor) {
   const [tick, setTick] = useState(0);
   useEffect(() => {
     const again = () => setTick((n) => n + 1);
     const off = subscribeCalls(again);
-    const events = ["focus", "storage", CALL_NOTES_EVENT, HOMEWORK_EVENT];
+    const events = ["focus", "storage", CALL_NOTES_EVENT];
     for (const event of events) window.addEventListener(event, again);
     return () => {
       off();
@@ -38,9 +37,8 @@ function useDesk(language: string, tutor: MyTutor) {
     void tick;
     const id = isBase(tutor) ? undefined : tutor.id;
     const notes = readCallNotes(language);
-    const homework = homeworkOf(readHomework(globalThis.localStorage, language), notes, readCalls().map((call) => call.id), id);
     const talk = id ? readTalk(id) : null;
-    return { homework: homework?.done ? null : homework, talk, memo: talk?.summary ?? lastMemoOf(notes, id)?.summary };
+    return { talk, memo: talk?.summary ?? lastMemoOf(notes, id)?.summary };
   }, [language, tutor, tick]);
 }
 
@@ -86,7 +84,6 @@ function Page({ ui, locale, language, tutor, canCall, onClose }: { ui: UICopy; l
         <div>
           {canCall ? <GoRow data-tutor-scenes-door label={t.scenes} onClick={() => setScenes(true)} /> : null}
           {canCall && desk.talk ? <GoRow data-tutor-new-call label={t.callNew} onClick={() => call()} /> : null}
-          {desk.homework ? <GoRow data-tutor-homework label={ui.homeworkTag} onClick={() => { onClose(); sendAppIntent("openCall", { id: desk.homework!.callId, replay: true }); }} /> : null}
           {chatOpen && base ? <GoRow data-chat-door label={ui.homeTabChat} onClick={() => { onClose(); sendAppIntent("openTab", { tab: "chat" }); }} /> : null}
         </div>
         <dl className="mt-4">

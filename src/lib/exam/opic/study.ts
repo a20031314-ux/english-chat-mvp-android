@@ -1,5 +1,6 @@
 import type { ExamText } from "../kit.ts";
-import type { DrillKind } from "./drill.ts";
+import type { AdviceLine } from "./analysis.ts";
+import { drillKindOf, type DrillKind } from "./drill.ts";
 
 /**
  * 스크립트 공부 — 등급별 모범답안과 그 줄마다 다는 바꿔 쓸 문장, 그것으로 만든 내 스크립트(순수 모듈).
@@ -55,7 +56,9 @@ export type Pair = { en: string; ko: string };
 export type Frame = Pair & { id: string; step: number; level: number; kinds: DrillKind[]; topic?: string };
 export type ModelLine = { p: number; step: number; en: string; ko: string };
 export type ModelAnswer = { grade: string; lines: ModelLine[]; frames: Pair[]; words: Pair[] };
-export type Model = { id: string; kind: DrillKind; topic: string; question: string; /** 내 이야기로 바꿀 때 떠올릴 것(한국어). */ asks: string[]; answers: ModelAnswer[] };
+/** 스크립트의 유형 — 골라 연습 유형 일곱과 자기소개. */
+export type StudyKind = DrillKind | "intro";
+export type Model = { id: string; kind: StudyKind; topic: string; question: string; /** 내 이야기로 바꿀 때 떠올릴 것(한국어). */ asks: string[]; answers: ModelAnswer[] };
 export type Study = { frames: Frame[]; models: Model[] };
 
 /** 자리 하나에 넣은 것 — 후보의 번호이거나 내가 쓴 말. */
@@ -77,8 +80,8 @@ export function filled(options: readonly string[], swap: Swap | undefined): stri
 export const fill = (line: string, swaps: readonly (Swap | undefined)[]): string => pieces(line).map((piece) => ("text" in piece ? piece.text : filled(piece.options, swaps[piece.slot]))).join("");
 
 /** 그 줄 자리에서 대신 쓸 수 있는 문장 — 하는 일이 같은 것만. 유형 → 주제 → 난이도(답의 등급 0~2)가 가까운 것부터. */
-export function framesFor(frames: readonly Frame[], line: { step: number; kind: DrillKind; topic?: string; level: number }): Frame[] {
-  const far = (frame: Frame) => (frame.kinds.includes(line.kind) ? 0 : 100) + (frame.topic === line.topic && frame.topic ? 0 : frame.topic ? 20 : 10) + Math.abs(frame.level - line.level);
+export function framesFor(frames: readonly Frame[], line: { step: number; kind: StudyKind; topic?: string; level: number }): Frame[] {
+  const far = (frame: Frame) => ((frame.kinds as readonly StudyKind[]).includes(line.kind) ? 0 : 100) + (frame.topic === line.topic && frame.topic ? 0 : frame.topic ? 20 : 10) + Math.abs(frame.level - line.level);
   return frames.filter((frame) => frame.step === line.step && far(frame) < 120).sort((a, b) => far(a) - far(b));
 }
 
@@ -116,4 +119,11 @@ export function placesOf(lines: readonly ScriptLine[]): number[] {
 
 /** 내 스크립트 한 줄 — ko는 모범답안 그대로인 줄의 해석, 고치면 뺀다. */
 export type ScriptLine = { en: string; step?: number; ko?: string };
-export type MyScript = { id: string; at: number; kind: DrillKind; topic?: string; question?: string; lines: ScriptLine[] };
+/** 추천 스크립트의 문장들을 내 스크립트 줄로 — 뜻은 한국어 앱에서만 남긴다(ScriptLine.ko). */
+export const scriptLines = (lines: readonly AdviceLine[], locale: string): ScriptLine[] =>
+  lines.map(({ en, step, meaning }) => ({ en, ...(step === undefined ? {} : { step }), ...(locale === "ko" && meaning ? { ko: meaning } : {}) }));
+export type MyScript = { id: string; at: number; kind: StudyKind; topic?: string; question?: string; lines: ScriptLine[] };
+
+/** 나올 수 있는 상황 하나 — 주제 × 유형, 롤플레이는 상황 × 유형, 자기소개. 표와 순서는 situations.json(scripts/opic-study/situations.ts가 만듦). */
+export type Situation = { /** 시험 한 번에 나올 확률. */ share: number; /** 먼저 볼 것 0 · 다음 1 · 나머지 2. */ first: 0 | 1 | 2; /** 가장 자주 나오는 질문. */ ask: string };
+export const situationOf = (questionId: string): string => `${questionId.split(":")[0]}:${drillKindOf(questionId) ?? "intro"}`;

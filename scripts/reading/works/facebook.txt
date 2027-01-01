@@ -1,0 +1,74 @@
+kind: paper
+title: Facebook Use Predicts Declines in Subjective Well-Being in Young Adults
+author: Ethan Kross, Philippe Verduyn, Emre Demiralp, Jiyoung Park, David Seungjae Lee, Natalie Lin, Holly Shablack, John Jonides, Oscar Ybarra
+year: 2013
+url: https://doi.org/10.1371/journal.pone.0069841
+license: CC BY
+licenseUrl: https://journals.plos.org/plosone/s/licenses-and-copyright
+level: 3
+topic: mind
+words: academic
+grammar: compare relative
+
+# Abstract
+Over 500 million people interact daily with Facebook.
+= 5억 명이 넘는 사람이 날마다 페이스북을 쓴다.
+~ interact=주고받다; daily=날마다
+Yet, whether Facebook use influences subjective well-being over time is unknown.
+= 그러나 페이스북 사용이 시간이 지나면서 주관적 안녕감에 영향을 주는지는 알려져 있지 않다.
+~ influences=영향을 준다; subjective=주관적인; well-being=안녕, 잘 지냄; unknown=알려지지 않은
+We addressed this issue using experience-sampling, the most reliable method for measuring in-vivo behavior and psychological experience.
+= 우리는 일상에서의 행동과 심리 경험을 재는 가장 믿을 만한 방법인 경험 표집법으로 이 문제를 다루었다.
+~ addressed=다루었다; reliable=믿을 만한; method=방법; measuring=재는 것; in-vivo=실제 생활 속의; psychological=심리의
+We text-messaged people five times per day for two-weeks to examine how Facebook use influences the two components of subjective well-being: how people feel moment-to-moment and how satisfied they are with their lives.
+= 2주 동안 하루 다섯 번씩 문자를 보내, 페이스북 사용이 주관적 안녕감의 두 요소, 곧 순간순간의 기분과 삶에 대한 만족에 어떤 영향을 주는지 살펴보았다.
+~ examine=살펴보다; components=구성 요소; satisfied=만족하는
+* moment-to-moment=순간순간:한때가 아니라 그때그때 바뀌는 상태를 말해요.
+Our results indicate that Facebook use predicts negative shifts on both of these variables over time.
+= 결과에 따르면, 페이스북을 쓸수록 시간이 지나며 이 두 가지가 모두 나빠지는 쪽으로 움직이는 것으로 예측되었다.
+~ results=결과; indicate=보여 준다; predicts=예측하게 한다; negative=부정적인; shifts=변화; variables=변수
+The more people used Facebook at one time point, the worse they felt the next time we text-messaged them; the more they used Facebook over two-weeks, the more their life satisfaction levels declined over time.
+= 어느 시점에 페이스북을 많이 쓸수록 다음 문자를 받았을 때 기분이 더 나빴고, 2주 동안 많이 쓸수록 삶의 만족도가 더 떨어졌다.
+~ satisfaction=만족; levels=수준; declined=떨어졌다
+* The more people used=많이 쓸수록:the + 비교급 ~, the + 비교급 …은 "~할수록 더 …하다"예요.
+Interacting with other people “directly” did not predict these negative outcomes.
+= 다른 사람과 “직접” 어울리는 것은 이런 나쁜 결과로 이어지지 않았다.
+~ interacting=어울리는 것; outcomes=결과
+They were also not moderated by the size of people's Facebook networks, their perceived supportiveness, motivation for using Facebook, gender, loneliness, self-esteem, or depression.
+= 또한 이 결과는 페이스북 친구의 수, 그들이 힘이 되어 준다고 느끼는 정도, 페이스북을 쓰는 까닭, 성별, 외로움, 자존감, 우울에 따라 달라지지도 않았다.
+~ moderated=(정도가) 달라지게 된; networks=관계망; perceived=느껴지는; supportiveness=힘이 되어 줌; motivation=하려는 까닭; gender=성별; loneliness=외로움; self-esteem=자존감; depression=우울
+On the surface, Facebook provides an invaluable resource for fulfilling the basic human need for social connection.
+= 겉으로 보면 페이스북은 사람과 이어지고 싶은 기본 욕구를 채워 주는 더없이 귀한 수단이다.
+~ provides=준다; invaluable=더없이 귀한; resource=수단, 자원; fulfilling=채우는; social=사회적인; connection=이어짐
+* On the surface=겉으로 보면:속은 다를 수 있다는 말이 뒤따라요.
+Rather than enhancing well-being, however, these findings suggest that Facebook may undermine it.
+= 그러나 이 결과는 페이스북이 안녕감을 높이기보다 오히려 깎아내릴 수 있음을 보여 준다.
+~ enhancing=높이는 것; findings=연구 결과; suggest=보여 준다; undermine=서서히 약하게 하다
+* Rather than=~하기보다는:앞의 것이 아니라 뒤의 것이라고 견줄 때 써요.
+
+# Conclusion
+Within a relatively short timespan, Facebook has revolutionized the way people interact.
+= 페이스북은 비교적 짧은 시간에 사람들이 어울리는 방식을 크게 바꾸어 놓았다.
+~ relatively=비교적; timespan=기간; revolutionized=완전히 바꾸어 놓았다
+Yet, whether using Facebook predicts changes in subjective well-being over time is unknown.
+= 그러나 페이스북 사용으로 시간이 지나며 주관적 안녕감이 바뀌는 것을 예측할 수 있는지는 알려져 있지 않다.
+~ predicts=예측하게 한다; subjective=주관적인; well-being=안녕, 잘 지냄
+We addressed this issue by performing lagged analyses on experience sampled data, an approach that allowed us to take advantage of the relative timing of participants' naturally occurring behaviors and psychological states to draw inferences about their likely causal sequence.
+= 우리는 경험 표집 자료에 시차 분석을 하여 이 문제를 다루었다. 이 방법을 쓰면 참가자의 자연스러운 행동과 심리 상태가 나타난 앞뒤 순서를 이용해, 무엇이 먼저 영향을 주었을지 짐작할 수 있다.
+~ performing=하는 것; lagged=시간 차를 둔; analyses=분석; approach=접근 방법; relative=서로 견준; participants=참가자들; occurring=일어나는; inferences=짐작, 추론; causal=원인과 결과의; sequence=순서
+* take advantage of=~을 잘 이용하다:좋은 조건을 살려 쓴다는 말이에요. 사람이 뒤에 오면 "이용해 먹다"가 되기도 해요.
+* draw inferences=추론하다:draw a conclusion처럼 생각을 이끌어 낸다는 말이에요.
+These analyses indicated that Facebook use predicts declines in the two components of subjective well-being: how people feel moment to moment and how satisfied they are with their lives.
+= 분석 결과, 페이스북 사용은 주관적 안녕감의 두 요소인 순간순간의 기분과 삶에 대한 만족이 떨어지는 것과 이어져 있었다.
+~ indicated=보여 주었다; declines=떨어짐; components=구성 요소; satisfied=만족하는
+
+The human need for social connection is well established, as are the benefits that people derive from such connections.
+= 사람에게 다른 사람과 이어지고 싶은 욕구가 있다는 것은 잘 알려져 있고, 그런 관계에서 얻는 이로움도 마찬가지다.
+~ established=널리 인정된; benefits=이로움; derive=얻다; connections=관계
+* as are the benefits=이로움도 그러하다:as 뒤에서 주어와 동사를 바꾸어 "~도 마찬가지"라고 덧붙이는 꼴이에요.
+On the surface, Facebook provides an invaluable resource for fulfilling such needs by allowing people to instantly connect.
+= 겉으로 보면 페이스북은 사람들이 바로 이어질 수 있게 해 주어, 그런 욕구를 채우는 더없이 귀한 수단이다.
+~ invaluable=더없이 귀한; fulfilling=채우는; allowing=할 수 있게 하는; instantly=바로; connect=이어지다
+Rather than enhancing well-being, as frequent interactions with supportive “offline” social networks powerfully do, the current findings demonstrate that interacting with Facebook may predict the opposite result for young adults—it may undermine it.
+= 그러나 힘이 되어 주는 “오프라인” 관계 속에서 자주 어울리는 것이 안녕감을 크게 높이는 것과 달리, 이번 결과는 젊은 성인에게 페이스북이 정반대의 결과, 곧 안녕감을 깎아내리는 것과 이어질 수 있음을 보여 준다.
+~ enhancing=높이는 것; frequent=잦은; interactions=어울림; supportive=힘이 되어 주는; powerfully=강하게; current=이번의; demonstrate=보여 준다; opposite=정반대의; undermine=서서히 약하게 하다

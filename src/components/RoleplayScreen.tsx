@@ -4,9 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { RoleplayLine, RoleplayReviewPanel, type TranscriptLine } from "@/components/RoleplayReview";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
-import { CallControls, CallHeader, CallPages, CallModeInfo, callInfoSeen, CallPauseScreen, CallStage, CallSummary, LearnerComposing, LettersHomework, MeFace, TutorNote, type CallSpeaker } from "@/components/roleplay/CallParts";
+import { CallControls, CallHeader, CallPages, CallModeInfo, CallPauseScreen, CallStage, CallSummary, LearnerComposing, LettersHomework, MeFace, TutorNote, type CallSpeaker } from "@/components/roleplay/CallParts";
 import { CallReplay } from "@/components/roleplay/CallReplay";
-import { CallRecap } from "@/components/roleplay/CallRecap";
 import { useCallRecap, useCallTimeLine, useStoredToggle } from "@/components/roleplay/callHooks";
 import { CALL_CAPTIONS_KEY, CALL_MEANING_KEY } from "@/components/speech/CallKit";
 import { readLettersFirst } from "@/lib/curriculum/lettersFirst";
@@ -63,7 +62,7 @@ import {
   type Instruction,
   type SessionState,
 } from "@/lib/roleplay/session";
-import { answeredAfterMissed, gradeRedo, hadFix, gradedCoachCard, markAboutTheirLine, markMissed, markStuck, nextCoachCard, nextShownRedo, tallyCall, type CoachCard, tipOnLastTutorLine, withTranslation } from "@/lib/roleplay/transcriptMarks";
+import { answeredAfterMissed, markAboutTheirLine, markMissed, markStuck, nextCoachCard, tallyCall, type CoachCard, tipOnLastTutorLine, withTranslation } from "@/lib/roleplay/transcriptMarks";
 import { markTurn } from "@/lib/roleplay/turnTally";
 import { soundsUnfinished } from "@/lib/roleplay/unfinished";
 import { sayLine } from "@/lib/speech/sayLine";
@@ -206,9 +205,9 @@ export function RoleplayScreen({
   // 자막 해석 켬/끔(2026-11-06) — 자막 줄을 누르면 바뀌고 다음 줄·다음 통화도 그대로.
   const [showMeaning, toggleMeaning] = useStoredToggle(CALL_MEANING_KEY, lettersBeginner);
   // 통화는 하나(2026-11-19 사용자 "통화탭을 한 구조로 … 수업모드는 제3튜터로 자막으로" · "게임, 가르치기도 그냥 합치고"):
-  // 튜터는 대화만, 고친 말은 코치 띠가 화면에 — 따라 말하면 앱이 낱말 대조로 채점(transcriptMarks.ts gradeRedo).
-  /** 코치 띠의 바른 문장 — 다음 차례에 따라 말하면 채점. tries = 따라 말해 본 횟수. */
-  const [redo, setRedo] = useState<{ line: string; tries: number }>({ line: "", tries: 0 });
+  // 튜터는 대화만, 고친 말은 코치 띠가 화면에.
+  /** 코치 띠의 바른 문장 — 그 말을 따라 말한 차례면 튜터가 새 말로 받지 않고 맞장구만 하도록 감독에 싣는다. */
+  const [shownFix, setShownFix] = useState("");
   /** 코치 띠 — 고친 말·더 자연스러운 말(lib/roleplay/transcriptMarks.ts nextCoachCard). */
   const [coachCard, setCoachCard] = useState<CoachCard | null>(null);
   // 그냥 대화: 튜터가 학습자 말을 작별로 읽은 차례(2026-11-06) — 통화는 열어 두고 끝내기만 강조. 다음 차례에 다시 판단.
@@ -275,7 +274,7 @@ export function RoleplayScreen({
   // The turn being looked back at, if any. `review` is null while it is being
   // put together, and `failed` says the attempt came back with nothing — the
   // button stays where it was either way.
-  // 통화 중 "중단": 한 마디라도 했으면 끝 화면(요약·대본·통화 정리)으로, 기록은 그대로 남아 통화 기록에서 이어서 하기(2026-11-02 사용자 "중단을 눌렀는데 통화가 그냥 꺼져").
+  // 통화 중 "중단": 한 마디라도 했으면 끝 화면(요약·대본)으로, 기록은 그대로 남아 통화 기록에서 이어서 하기(2026-11-02 사용자 "중단을 눌렀는데 통화가 그냥 꺼져").
   const [hungUp, setHungUp] = useState(false);
   const hungUpRef = useRef(false);
   const [reviewing, setReviewing] = useState<{
@@ -488,13 +487,11 @@ export function RoleplayScreen({
     setDirecting(true);
     // 요즘 퀴즈로 배운 낱말·표현을 튜터에게(대화에 녹이기만 — director.ts recent).
     const recent = scenario.openEnded && !cast && wordQuizOpen(scenario.language) ? recentLearned(readLedger(scenario.language), Date.now() / 1000) : [];
-    // 코치 띠의 바른 문장을 따라 말한 차례인가 → 앱이 채점하고(gradeRedo), 튜터에겐 띠 문장을 실어 맞장구만.
-    // 일본어·중국어는 받아쓰기가 가나·한자를 바꿔 써 낱말 대조가 못 알아봄(점검 2026-11-19 준호 ✓ 한 번도 없음) — 감독 판단(saidAgain)을 같이 본다.
+    // 코치 띠의 바른 문장을 따라 말한 차례면 감독에 그 문장을 실어 맞장구만 하게 한다.
+    // 일본어·중국어는 받아쓰기가 가나·한자를 바꿔 써 낱말 대조가 못 알아본다 — 말을 했으면 늘 싣고 감독이 판단.
     const heardNow = instruction.request.heard;
-    const looked = Boolean(scenario.openEnded && redo.line && !instruction.request.missed && triedRedo(redo.line, heardNow, scenario.language));
-    const scriptBlind = /^(ja|zh)/.test(scenario.language);
-    const askRedo = Boolean(scenario.openEnded && redo.line && !instruction.request.missed && heardNow.trim() && (looked || scriptBlind));
-    const localGrade = looked ? gradeRedo(redo.line, heardNow) : undefined;
+    const repeated = Boolean(scenario.openEnded && shownFix && !instruction.request.missed && triedRedo(shownFix, heardNow, scenario.language));
+    const askRedo = repeated || Boolean(scenario.openEnded && shownFix && !instruction.request.missed && heardNow.trim() && /^(ja|zh)/.test(scenario.language));
     void fetchDirection({
       // Verbatim, every line the notes do not cover; the notes for the rest.
       request: {
@@ -509,7 +506,7 @@ export function RoleplayScreen({
         ...(fixesText && !cast ? { fixes: fixesText } : {}),
         ...(tutorIsBilingual(scenario.language, nativeLanguage) ? { bilingual: true } : {}),
         ...(scenario.openEnded ? { tutorGender } : {}),
-        ...(askRedo ? { redo: redo.line } : {}),
+        ...(askRedo ? { redo: shownFix } : {}),
       },
       nativeLanguage,
       isPremium,
@@ -535,9 +532,6 @@ export function RoleplayScreen({
         return;
       }
       const direction = answer;
-      const saidAgain = askRedo ? direction?.saidAgain : undefined;
-      const repeated = looked || Boolean(scriptBlind && saidAgain);
-      const graded: "pass" | "miss" | undefined = !repeated ? undefined : scriptBlind && saidAgain ? (saidAgain === "right" ? "pass" : "miss") : localGrade;
       // The tutor's own reading of the turn is what marks it: it is the one
       // judgement in the scene that looked at what they meant, not at whether
       // a recorded phrase happened to match.
@@ -561,16 +555,13 @@ export function RoleplayScreen({
         const left = settleFixes(scenario.language, instruction.request.heard, Boolean(better || meant));
         setFixesText(fixesPrompt(left, Date.now()));
       }
-      // 코치 띠를 따라 말한 줄에는 맞힘/아직(pass·miss) — 앱 채점.
-      const redoMark = missedTurn ? undefined : graded;
-      if (better || meant || smoother || about || redoMark) {
+      if (better || meant || smoother || about) {
         setSaid((current) =>
           markAboutTheirLine(current, {
             ...(better ? { better } : {}),
             ...(meant ? { meant } : {}),
             ...(smoother ? { smoother } : {}),
             ...(about ? { about } : {}),
-            ...(redoMark ? { redo: redoMark } : {}),
           }),
         );
       }
@@ -593,20 +584,17 @@ export function RoleplayScreen({
       }
       if (!missedTurn) hintedRef.current = false;
       if (!missedTurn && scenario.openEnded) {
-        // 새 띠가 💡(smoother)여도 그 문장을 기다린다 — 따라 말하면 ✓.
         const fresh = (meant || better || offered || direction?.smoother || "").trim();
-        const waitNext = fresh ? { line: fresh, tries: 0 } : nextShownRedo(redo, { repeated, graded, cardUp: Boolean(coachCard && !coachCard.old) });
-        setRedo(waitNext);
+        const said = repeated || Boolean(askRedo && direction?.saidAgain);
+        setShownFix(fresh || (!said && coachCard && !coachCard.old ? shownFix : ""));
         setCoachCard((current) =>
-          graded && !fresh && current
-            ? gradedCoachCard(current, graded, !waitNext.line)
-            : nextCoachCard(current, {
-                better: better || offered,
-                meant,
-                note: direction?.note,
-                smoother: direction?.smoother,
-                heard: instruction.request.heard,
-              }),
+          nextCoachCard(current, {
+            better: better || offered,
+            meant,
+            note: direction?.note,
+            smoother: direction?.smoother,
+            heard: instruction.request.heard,
+          }),
         );
       }
       if (direction?.assessment === "stuck" && !missedTurn) {
@@ -1043,8 +1031,8 @@ export function RoleplayScreen({
 
   // 그냥 대화는 머리에 "통화"(앱 언어) — 학습 언어 장면 이름 "Just talk"가 아니라(점검 2026-11-07).
   const headTitle = scenario?.openEnded ? ui.homeTabCall : (scenario?.title ?? "");
-  // 통화 이름 · ⓘ 설명창(사용자 2026-11-14) — 처음 한 번 저절로(CallParts callInfoSeen).
-  const [modeInfo, setModeInfo] = useState(() => (scenario?.openEnded ? !callInfoSeen() : false));
+  // 통화 이름 · ⓘ 설명창(사용자 2026-11-14) — ⓘ를 누를 때만.
+  const [modeInfo, setModeInfo] = useState(false);
   const callOver = Boolean(state?.finished || instruction?.do === "finish" || hungUp);
   // 튜터 줄이 하나 늘 때마다(서버가 그 차례를 셈한 뒤) 남은 시간을 서버에 다시 묻는다.
   const tutorTurns = said.reduce((n, line) => n + (line.who === "tutor" ? 1 : 0), 0);
@@ -1098,11 +1086,11 @@ export function RoleplayScreen({
     audioRef.current?.pause();
     setHungUp(true);
   };
-  const { recap } = useCallRecap(callOver, scenario?.language ?? null, said, isPremium, openedAt.current);
+  useCallRecap(callOver, scenario?.language ?? null, said, isPremium, openedAt.current);
   /**
    * 끝 화면을 닫을 때(✕·닫기) 전면 광고 한 번 — 통화가 끝까지 끝났고(중단 아님) 내가 한마디라도 했을 때만.
    * 포인트 없음·마이크 거부로 첫 차례에 끝난 통화(📞를 누르자마자)엔 없고, 끝 화면에 들어서자마자 뜨지 않아 call-end 네이티브와 겹치지 않는다.
-   * 통화 정리·글자 숙제처럼 다른 학습으로 이어 가는 닫기에는 없음(흐름 한가운데).
+   * 글자 숙제처럼 다른 학습으로 이어 가는 닫기에는 없음(흐름 한가운데).
    */
   const closeEnd = () => {
     if (!hungUp && (state?.finished || instruction?.do === "finish") && said.some((line) => line.who === "learner")) void maybeShowInterstitial("callEnd");
@@ -1135,7 +1123,6 @@ export function RoleplayScreen({
         title: headTitle,
         fixed: tally.fixed,
         hints: tally.hints,
-        redone: tally.redone ?? 0,
         gender: tutorGender,
         ...(who?.tutorId ? { tutorId: who.tutorId } : {}),
       });
@@ -1182,7 +1169,7 @@ export function RoleplayScreen({
     });
 
   if (sceneOver) {
-    // 끝난 뒤: 전체 대본(튜터 말·번역·내 말·고친 말)을 한눈에 + 통화 정리.
+    // 끝난 뒤: 전체 대본(튜터 말·번역·내 말·고친 말·찾아본 말)을 한눈에.
     return (
       <FullScreenLayer>
         {turnDiagnosticsEnabled() ? <TurnDiagBox /> : null}
@@ -1210,13 +1197,11 @@ export function RoleplayScreen({
             locale={nativeLanguage}
             scenarioId={scenario.id}
             callId={savedId.current}
-            homework={hadFix(said)}
             said={said}
             level={state?.difficulty.level ?? 2}
             isPremium={isPremium}
             gender={tutorGender}
             voice={voice || undefined}
-            justEnded
           />
         ) : null}
         {wordQuizOpen(scenario.language) ? <div className="px-4"><CallGrowthPairs ui={ui} language={scenario.language} locale={nativeLanguage} since={Math.floor(openedAt.current / 1000)} /></div> : null}
@@ -1258,17 +1243,6 @@ export function RoleplayScreen({
           />
           );
         })}
-        {recap.length ? (
-          <li>
-            <CallRecap
-              ui={ui}
-              language={scenario.language}
-              locale={nativeLanguage}
-              items={recap}
-              onLeave={onClose}
-            />
-          </li>
-        ) : null}
       </CallPages>
       </div>
         {/* 끝 화면 네이티브(무료·안드로이드만, 2026-11-02 사용자 요청 — 통화 하단 광고) — 통화 도중이 아니라 끝난 뒤, 대본 장과 닫기 버튼 사이.

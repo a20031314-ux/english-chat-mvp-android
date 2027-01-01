@@ -9,7 +9,7 @@ export const LINES_MAX = 40;
 
 const isScript = (value: unknown): value is MyScript => {
   const one = value as MyScript | null;
-  return Boolean(one && typeof one.id === "string" && typeof one.at === "number" && DRILL_KINDS.includes(one.kind) && Array.isArray(one.lines) && one.lines.every((line) => typeof line?.en === "string"));
+  return Boolean(one && typeof one.id === "string" && typeof one.at === "number" && (one.kind === "intro" || DRILL_KINDS.includes(one.kind)) && Array.isArray(one.lines) && one.lines.every((line) => typeof line?.en === "string"));
 };
 
 export function parseScripts(raw: string | null): MyScript[] {

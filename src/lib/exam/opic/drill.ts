@@ -1,7 +1,6 @@
 import { ROLEPLAYS, TOPICS, type Angle, type RolePlay, type Topic } from "./bank.ts";
 import type { Kind, Level, Question } from "./question.ts";
 import { INTRO, chooser, listed, topicOfQuestion, type Weights } from "./mock.ts";
-import type { Attempt } from "./store.ts";
 
 /**
  * 골라 연습 — 고른 유형·주제만, 또는 그것만 빼고. 질문과 비중은 모의고사와 같은 것을 쓴다(순수 모듈).
@@ -87,24 +86,6 @@ export function pickDrill(pick: DrillPick, level: Level, weights: Weights, avoid
     pool = pool.filter((item) => item !== list[at]);
   }
   return out.map((item) => item.question);
-}
-
-/** 결과에서 덜 답한 유형 — 평균이 낮은 것부터 둘까지. 모두 답했으면 없음. */
-export function weakKinds(attempt: Pick<Attempt, "answers" | "report" | "mock">): DrillKind[] {
-  const scores = new Map<DrillKind, number[]>();
-  attempt.answers.forEach((answer, at) => {
-    // 시간이 끝나 못 본 문항은 약하다는 근거가 아니다.
-    if (attempt.mock && !answer.reached) return;
-    const kind = drillKindOf(answer.question.id);
-    const reached = attempt.report?.answers[at]?.reached;
-    if (kind && reached) scores.set(kind, [...(scores.get(kind) ?? []), reached === "full" ? 1 : reached === "part" ? 0.5 : 0]);
-  });
-  return [...scores]
-    .map(([kind, list]) => ({ kind, mean: list.reduce((sum, value) => sum + value, 0) / list.length }))
-    .filter((one) => one.mean < 1)
-    .sort((a, b) => a.mean - b.mean)
-    .slice(0, 2)
-    .map((one) => one.kind);
 }
 
 /** 문항의 주제 id. 롤플레이와 자기소개는 없음. */

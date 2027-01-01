@@ -1,0 +1,241 @@
+[
+ {
+  "id": "aesop",
+  "kind": "literature",
+  "title": "Aesop’s Fables",
+  "author": "Joseph Jacobs",
+  "year": 1894,
+  "url": "https://www.gutenberg.org/ebooks/28",
+  "license": "public domain",
+  "level": 1,
+  "topic": "story",
+  "words": "basic",
+  "grammar": [
+   "past"
+  ],
+  "parts": [
+   {
+    "title": "The Hare and the Tortoise",
+    "first": "The Hare was once boasting of his speed before the other animals."
+   },
+   {
+    "title": "The Ant and the Grasshopper",
+    "first": "In a field one summer’s day a Grasshopper was hopping about, chirping and singing to its heart’s content."
+   },
+   {
+    "title": "The Lion and the Mouse",
+    "first": "Once when a Lion was asleep a little Mouse began running up and down upon him; this soon wakened the Lion, who placed his huge paw upon him, and opened his big jaws to swallow him."
+   },
+   {
+    "title": "The Fox and the Grapes",
+    "first": "One hot summer’s day a Fox was strolling through an orchard till he came to a bunch of Grapes just ripening on a vine which had been trained over a lofty branch."
+   },
+   {
+    "title": "The Crow and the Pitcher",
+    "first": "A Crow, half-dead with thirst, came upon a Pitcher which had once been full of water; but when the Crow put its beak into the mouth of the Pitcher he found that only very little water was left in it, and that he could not reach far enough down to get at it."
+   },
+   {
+    "title": "The Town Mouse and the Country Mouse",
+    "first": "Now you must know that a Town Mouse once upon a time went on a visit to his cousin in the country."
+   }
+  ]
+ },
+ {
+  "id": "sleep",
+  "kind": "general",
+  "title": "Psychology",
+  "author": "OpenStax",
+  "year": 2017,
+  "url": "https://openstax.org/details/books/psychology",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 2,
+  "topic": "mind",
+  "words": "academic",
+  "grammar": [
+   "passive",
+   "relative"
+  ],
+  "parts": [
+   {
+    "title": "Why Do We Sleep?",
+    "first": "Given the central role that sleep plays in our lives and the number of adverse consequences that have been associated with sleep deprivation, one would think that we would have a clear understanding of why it is that we sleep."
+   },
+   {
+    "title": "Sleep and Memory",
+    "first": "While we have discussed the negative outcomes associated with sleep deprivation, it should be pointed out that there are many benefits that are associated with adequate amounts of sleep."
+   }
+  ]
+ },
+ {
+  "id": "light",
+  "kind": "general",
+  "title": "Astronomy",
+  "author": "Andrew Fraknoi, David Morrison, Sidney Wolff · OpenStax",
+  "year": 2018,
+  "url": "https://openstax.org/details/books/astronomy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 2,
+  "topic": "science",
+  "words": "academic",
+  "grammar": [
+   "relative",
+   "compare"
+  ],
+  "parts": [
+   {
+    "title": "Light-Years",
+    "first": "A common unit astronomers use to describe distances in the universe is a light-year, which is the distance light travels during one year."
+   },
+   {
+    "title": "Looking Back in Time",
+    "first": "There is another reason the speed of light is such a natural unit of distance for astronomers."
+   }
+  ]
+ },
+ {
+  "id": "cost",
+  "kind": "general",
+  "title": "Principles of Economics",
+  "author": "OpenStax",
+  "year": 2018,
+  "url": "https://openstax.org/details/books/principles-economics-2e",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 2,
+  "topic": "society",
+  "words": "academic",
+  "grammar": [
+   "if",
+   "relative"
+  ],
+  "parts": [
+   {
+    "title": "Opportunity Cost",
+    "first": "Economists use the term opportunity cost to indicate what one must give up to obtain what he or she desires."
+   }
+  ]
+ },
+ {
+  "id": "magi",
+  "kind": "literature",
+  "title": "The Gift of the Magi",
+  "author": "O. Henry",
+  "year": 1905,
+  "url": "https://www.gutenberg.org/ebooks/7256",
+  "license": "public domain",
+  "level": 3,
+  "topic": "story",
+  "words": "basic",
+  "grammar": [
+   "inversion",
+   "if",
+   "relative"
+  ],
+  "parts": [
+   {
+    "first": "One dollar and eighty-seven cents."
+   },
+   {
+    "first": "There was a pier glass between the windows of the room."
+   },
+   {
+    "first": "On went her old brown jacket; on went her old brown hat."
+   },
+   {
+    "first": "When Della reached home her intoxication gave way a little to prudence and reason."
+   },
+   {
+    "first": "Jim stopped inside the door, as immovable as a setter at the scent of quail."
+   },
+   {
+    "first": "Out of his trance Jim seemed quickly to wake."
+   },
+   {
+    "first": "But she hugged them to her bosom, and at length she was able to look up with dim eyes and a smile and say: “My hair grows so fast, Jim!”"
+   }
+  ]
+ },
+ {
+  "id": "dogs",
+  "kind": "paper",
+  "title": "Human attention affects facial expressions in domestic dogs",
+  "author": "Juliane Kaminski, Jennifer Hynds, Paul Morris, Bridget M. Waller",
+  "year": 2017,
+  "url": "https://doi.org/10.1038/s41598-017-12781-x",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 3,
+  "topic": "science",
+  "words": "academic",
+  "grammar": [
+   "passive",
+   "compare"
+  ],
+  "parts": [
+   {
+    "title": "Abstract",
+    "first": "Most mammalian species produce facial expressions."
+   },
+   {
+    "title": "Introduction",
+    "first": "There is broad evidence that domestic dogs attend to a human’s attentional state, which is one indicator of intentionality."
+   }
+  ]
+ },
+ {
+  "id": "facebook",
+  "kind": "paper",
+  "title": "Facebook Use Predicts Declines in Subjective Well-Being in Young Adults",
+  "author": "Ethan Kross, Philippe Verduyn, Emre Demiralp, Jiyoung Park, David Seungjae Lee, Natalie Lin, Holly Shablack, John Jonides, Oscar Ybarra",
+  "year": 2013,
+  "url": "https://doi.org/10.1371/journal.pone.0069841",
+  "license": "CC BY",
+  "licenseUrl": "https://journals.plos.org/plosone/s/licenses-and-copyright",
+  "level": 3,
+  "topic": "mind",
+  "words": "academic",
+  "grammar": [
+   "compare",
+   "relative"
+  ],
+  "parts": [
+   {
+    "title": "Abstract",
+    "first": "Over 500 million people interact daily with Facebook."
+   },
+   {
+    "title": "Conclusion",
+    "first": "Within a relatively short timespan, Facebook has revolutionized the way people interact."
+   }
+  ]
+ },
+ {
+  "id": "wild",
+  "kind": "paper",
+  "title": "Creativity in the Wild: Improving Creative Reasoning through Immersion in Natural Settings",
+  "author": "Ruth Ann Atchley, David L. Strayer, Paul Atchley",
+  "year": 2012,
+  "url": "https://doi.org/10.1371/journal.pone.0051474",
+  "license": "CC BY",
+  "licenseUrl": "https://journals.plos.org/plosone/s/licenses-and-copyright",
+  "level": 3,
+  "topic": "mind",
+  "words": "academic",
+  "grammar": [
+   "relative",
+   "passive"
+  ],
+  "parts": [
+   {
+    "title": "Abstract",
+    "first": "Adults and children are spending more time interacting with media and technology and less time participating in activities in nature."
+   },
+   {
+    "title": "Discussion",
+    "first": "This study is the first to document systematic changes in higher-level cognitive function associated with immersion in nature."
+   }
+  ]
+ }
+]

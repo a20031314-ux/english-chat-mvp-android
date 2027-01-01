@@ -2,7 +2,6 @@
  * 지난 통화에서 고친 문장 — 다음 통화가 "저번엔 틀렸는데 이번엔 맞았어"를 말할 수 있게(2026-11-04).
  *
  * 삶(lifeFacts)과 다른 목록. 큰 실수만: 날짜, 틀린 점 한 줄, 고친 문장.
- * 그 통화에서 다시 말해 맞춘 것은 넣지 않는다(이미 그 자리에서 끝났음).
  * 다음 통화에서 그 문장을 맞게 말하면 목록에서 빼서, 맞았다는 말을 반복하지 않는다. 이 폰에만.
  */
 import type { TranscriptLine } from "./review.ts";
@@ -67,8 +66,8 @@ export function readFixes(language: string, store: Store | null = browserStore()
   return readAll(store)[language] ?? [];
 }
 
-/** 이번 통화 대본에서 아직 다시 맞히지 못한 고침만. 다시 말해 맞춘 줄은 빠진다. */
-export function fixesFromLines(lines: readonly Pick<TranscriptLine, "who" | "text" | "better" | "meant" | "about" | "redo">[]): { right: string; said: string; point: string }[] {
+/** 이번 통화 대본에서 고친 줄들. */
+export function fixesFromLines(lines: readonly Pick<TranscriptLine, "who" | "text" | "better" | "meant" | "about">[]): { right: string; said: string; point: string }[] {
   const out: { right: string; said: string; point: string }[] = [];
   let open: { right: string; said: string; point: string } | null = null;
   const keep = () => {
@@ -77,10 +76,6 @@ export function fixesFromLines(lines: readonly Pick<TranscriptLine, "who" | "tex
   };
   for (const line of lines) {
     if (line.who !== "learner") continue;
-    if (line.redo === "pass") {
-      open = null;
-      continue;
-    }
     const right = (line.meant || line.better || "").trim();
     const said = line.text.trim();
     if (!right || right === said) continue;

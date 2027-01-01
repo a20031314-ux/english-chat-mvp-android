@@ -6,7 +6,7 @@ function memory() {
   const data = new Map<string, string>();
   return { getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => void data.set(key, value) };
 }
-const note = (id: string, at: number) => ({ id, at, secs: 300, title: "Haruto", fixed: 2, hints: 1, redone: 1 });
+const note = (id: string, at: number) => ({ id, at, secs: 300, title: "Haruto", fixed: 2, hints: 1 });
 
 test("a card is kept per learning language, and the tutor's note joins it later", () => {
   const store = memory();

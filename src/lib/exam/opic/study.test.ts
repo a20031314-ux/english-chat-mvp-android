@@ -48,7 +48,8 @@ test("이어 말하는 답은 시작 → 이어 가기 → 마무리로 한 번�
 });
 
 test("모범답안은 유형마다 있고, 줄마다 하는 일과 해석이 있다", () => {
-  assert.equal(study.models.flatMap((model) => model.answers).length, 69);
+  for (const model of study.models) assert.deepEqual(model.answers.map((one) => one.grade), ["IM2", "IH", "AL"], model.id);
+  assert.equal(new Set(study.models.map((model) => model.id)).size, study.models.length);
   for (const model of study.models) for (const answer of model.answers) for (const line of answer.lines) assert.ok(line.en.trim() && /[가-힣]/.test(line.ko) && STEPS[line.step], model.id);
   for (const kind of DRILL_KINDS) assert.ok(study.models.some((model) => model.kind === kind), kind);
 });

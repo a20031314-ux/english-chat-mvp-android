@@ -31,7 +31,7 @@ test("학습 시간: 통화·수업·퀴즈를 날마다 분으로, 잰 시간�
     items: [],
     results: [result({ secs: 300 }), result({ kind: "script", total: 6, day: "2026-11-4", at: at("2026-11-4") })],
     quiz: { "2026-11-3": { n: 30, right: 20 } },
-    calls: [{ day: "2026-11-2", at: at("2026-11-2"), seconds: 600, fixed: 1, redone: 0 }],
+    calls: [{ day: "2026-11-2", at: at("2026-11-2"), seconds: 600, fixed: 1 }],
     dayOf,
   };
   assert.equal(periodDays(week).length, 7);

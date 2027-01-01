@@ -8,7 +8,7 @@ test("빈도 단어 묶음: 언어마다 약 3,000개 이상, 겹침 없음, 일
   assert.ok(BANK_LANGS.length >= 3);
   for (const language of BANK_LANGS) {
     const list = await loadBank(language);
-    assert.ok(list.length >= 2900 && list.length <= 8000, `${language} ${list.length}`);
+    assert.ok(list.length >= 2900 && list.length <= 12000 /* 서버가 내주는 묶음 240 × 50 */, `${language} ${list.length}`);
     assert.equal(new Set(list.map((word) => word.w)).size, list.length, language);
     if (language === "ja") assert.ok(list.every((word) => word.reading && /^[ぁ-ゖー]+$/u.test(word.reading)), "ja reading");
     if (language === "zh") assert.ok(list.every((word) => word.reading), "zh pinyin");
