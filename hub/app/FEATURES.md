@@ -5,7 +5,7 @@
 > **쓰는 탭**은 코드에서 자동(`node scripts/scope.mjs <기능 id>`로 파일까지) — 둘 이상인 기능을 고치면 끝내기 훅이 그 탭들에 확인 요청을 만들게 한다(`hub/chat/ASKS.md`).
 > 기능을 빼면 줄을 지우고 코드·문구 14개 언어·사용법·문서를 같은 커밋에서 지운다. 옛 앱이 쓰는 서버만 "옛 앱 전용"으로 남기고 지울 조건을 적는다.
 
-## 지금 앱 (60)
+## 지금 앱 (61)
 
 ### 앱 틀 — 상단바·하단 탭·업데이트·새로워진 점·사용법
 
@@ -90,6 +90,7 @@
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
 | 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 기사·논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 뉴스 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·그 문장의 해석·분석), 강조된 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 글과 작품은 학습함 표시. 뉴스는 서버가 하루 한 편씩 더함(지금은 시험 중이라 안 보임, newsStore.ts NEWS_OPEN) | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` · `lib/reading/newsText.ts` · `lib/server/newsMake.ts` · `lib/server/newsStore.ts` |  |
+| 새 글의 단어 자동 추가 | 읽기 뉴스가 올라오면 사전에 없는 낱말과 표현을 서버가 찾아 카드(뜻·예문 둘)를 만들고, 따로 검사해 통과한 것만 사전에 더함(글 하나에 낱말 20 · 표현 5, 하루 글 8편까지) — 사전·사전 주석·읽기의 낱말 찾기에 바로 나옴. 문학·독서처럼 저장소에 넣는 글은 missing.mjs 검사(CI)가 카드 없는 낱말을 막음. 지우기는 /ops → 뉴스 | 1 메인 · 2 My · 3 AI | `lib/server/wordGrow.ts` · `lib/server/wordGrowStore.ts` · `lib/curriculum/grownWords.ts` · `lib/curriculum/missingWords.ts` |  |
 
 ### 시험 탭 — 시험 목록과 시험 화면
 
@@ -221,7 +222,7 @@
 - 공용: 홈·기록 탭 틀 — `studyMap/StudyMapTab.tsx`
 - 공용: 화면 덮는 층 — `FullScreenLayer.tsx`
 
-## 이름 정리할 것 — 같은 말을 쓰는 다른 문구 키 (19)
+## 이름 정리할 것 — 같은 말을 쓰는 다른 문구 키 (18)
 
 > `node scripts/check-copy-keys.mjs`가 찾는다. 같은 기능이면 한 키로 합치고, 다른 기능이면 이름을 바꾼다. 고치면 `--write`로 기준을 줄인다. 새로 생기면 CI가 실패한다.
 
@@ -239,7 +240,6 @@
 - "쓰기" — `replayType`, `tlWrite`
 - "여행" — `discoverTopicTravel`, `selfUseTravel`
 - "예문" — `dictionaryExample`, `example`
-- "" — `exploreMeaningHere`, `insightInSentence`
 - "읽기" — `discoverOpenRead`, `discoverTypeReading`
 - "자막" — `discoverCaptionsLabel`, `roleplayCaptions`
 - "표현" — `partExpression`, `reportStatExpressions`, `vocabFilterPhrases`

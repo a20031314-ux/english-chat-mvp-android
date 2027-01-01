@@ -4,12 +4,16 @@
  *   node --experimental-strip-types scripts/vocab-bank/missing.mjs                     없는 낱말(나온 횟수·자리·문장 하나)
  *   node --experimental-strip-types scripts/vocab-bank/missing.mjs --root <다른 폴더>   아직 합치지 않은 가지의 글도 같이(여러 번 가능)
  *   node --experimental-strip-types scripts/vocab-bank/missing.mjs --list <낱말.txt>    이 목록(한 줄에 하나)에서 없는 것도
+ *   node --experimental-strip-types scripts/vocab-bank/missing.mjs --only reading --check   읽기 글만 보고, 없는 낱말이 있으면 실패(CI)
  *
- * 글: 시험 문제 · 오픽 질문과 스크립트 · 영상 회화 대사 · 읽기. 새 글을 넣은 뒤 돌려 보고, 없는 낱말은 뜻과 예문 둘을 쓴 카드로 만들어 more.mjs로 넣는다.
+ * 글: 시험 문제 · 오픽 질문과 스크립트 · 영상 회화 대사 · 읽기. 새 글을 넣는 커밋에서 돌려 보고, 없는 낱말은 뜻과 예문 둘을 쓴 카드로 만들어 more.mjs로 넣는다.
+ * 넣기 전에 카드를 쓰지 않은 쪽(따로 띄운 세션)이 뜻·예문·해석을 한 번 검사하고, 통과한 카드만 넣는다.
+ * 서버가 매일 올리는 뉴스는 이 스크립트가 아니라 src/lib/server/wordGrow.ts가 같은 일을 한다.
  * 이름·지명·소리 흉내·철자 조각은 en-skip.txt에 적어 다시 나오지 않게 한다.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { baseCandidates, irregularForms } from "../../src/lib/curriculum/dictNotes.ts";
+import { irregularForms } from "../../src/lib/curriculum/dictNotes.ts";
+import { knownForm, missingForms } from "../../src/lib/curriculum/missingWords.ts";
 import { loadBank } from "../../src/lib/curriculum/vocabBank.ts";
 
 const here = new URL("../..", import.meta.url).pathname;
@@ -39,10 +43,12 @@ function texts(value, out = []) {
   return out;
 }
 /** 영어 글 줄 모두 [자리, 줄]. 같은 줄은 한 번. */
-export function corpus() {
+function corpus() {
   const seen = new Map();
+  const only = values("--only");
   for (const root of roots) {
     for (const [name, path] of SOURCES) {
+      if (only.length && !only.includes(name)) continue;
       if (!existsSync(root + path)) continue;
       const files = path.endsWith("/") ? readdirSync(root + path).filter((one) => one.endsWith(".json")).map((one) => path + one) : [path];
       for (const file of files) {
@@ -61,25 +67,18 @@ const traits = JSON.parse(readFileSync(`${here}src/lib/curriculum/word-traits/en
 const irregular = new Map(Object.entries(irregularForms(traits)).map(([form, base]) => [form.toLowerCase(), base.toLowerCase()]));
 const skipFile = new URL("en-skip.txt", import.meta.url);
 const skip = new Set(existsSync(skipFile) ? readFileSync(skipFile, "utf8").split(/\s+/).filter(Boolean) : []);
-export const known = (form) => {
-  const low = form.toLowerCase().replaceAll("’", "'");
-  return baseCandidates("en", low, irregular).some((one) => have.has(one) || skip.has(one));
-};
+const words = new Set([...have, ...skip]);
+const known = (form) => knownForm(form, words, irregular);
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+{
   const found = new Map();
   for (const [name, line] of corpus()) {
-    for (const match of line.matchAll(/\p{L}+(?:['’-]\p{L}+)*/gu)) {
-      if (known(match[0])) continue;
-      for (const piece of match[0].split("-")) {
-        const plain = piece.replace(/['’](s|re|ve|ll|d|m|t)$/i, "");
-        if (plain.length < 2 || known(plain) || known(piece)) continue;
-        const one = found.get(plain.toLowerCase()) ?? { n: 0, low: 0, from: new Set(), line };
-        one.n += 1;
-        if (plain[0] !== plain[0].toUpperCase()) one.low += 1;
-        one.from.add(name);
-        found.set(plain.toLowerCase(), one);
-      }
+    for (const { form } of missingForms(line, known)) {
+      const one = found.get(form.toLowerCase()) ?? { n: 0, low: 0, from: new Set(), line };
+      one.n += 1;
+      if (form[0] !== form[0].toUpperCase()) one.low += 1;
+      one.from.add(name);
+      found.set(form.toLowerCase(), one);
     }
   }
   for (const file of values("--list")) {
@@ -93,4 +92,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const rows = [...found].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
   for (const [word, one] of rows) console.log([word, one.n, one.low ? "" : "Aa", [...one.from].join(","), one.line.replace(/\s+/g, " ").slice(0, 110)].join("\t"));
   console.error(`없는 낱말 ${rows.length}`);
+  if (args.includes("--check") && rows.length) process.exit(1);
 }

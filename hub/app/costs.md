@@ -80,6 +80,7 @@
 | spotMake | 14.6원 | 1 | claude-sonnet-5-5 700/900 토큰 (기능 spotJudge) | 가정 |
 | newsJudge | 13.3원 | 1 | claude-sonnet-5-5 3500/250 토큰 (기능 newsJudge) | 가정 |
 | wordCards | 13.3원 | 2 | claude-haiku-5-5 2500/9000 토큰 (기능 translate) | 가정 |
+| wordGrowJudge | 13.3원 | 1 | claude-sonnet-5-5 3500/250 토큰 (기능 wordGrowJudge) | 가정 |
 | scriptRecheck | 9.8원 | 1 | claude-sonnet-5-5 2000/300 토큰 (기능 scriptRecheck) | 가정 |
 | wordSenses | 7.6원 | 1 | claude-sonnet-5-5 450/450 토큰 (기능 wordSenses) | 가정 |
 | opicListen | 6.3원 | 1 | 받아쓰기 75초 scribe_v2 | 가정 |
@@ -87,6 +88,7 @@
 | qbankJudge | 5.9원 | 1 | claude-sonnet-5-5 600/300 토큰 (기능 spotJudge) | 가정 |
 | chatVerify | 5.3원 | 1 | claude-sonnet-5-5 900/200 토큰 (기능 chatVerify) | 가정 |
 | stageCopy | 3.6원 | 1 | claude-haiku-5-5 3500/4500 토큰 (기능 translate) | 가정 |
+| wordGrow | 3.2원 | 1 | claude-haiku-5-5 3000/4000 토큰 (기능 wordGrow) | 가정 |
 | qbankGrow | 2.3원 | 2 | claude-haiku-5-5 700/1500 토큰 (기능 translate) | 가정 |
 | tts | 1.8원 | 1 | 음성 합성 6초 voxtral-mini-tts-3-0 | 가정 |
 | preparedCopy | 1.6원 | 1 | claude-haiku-5-5 1600/2000 토큰 (기능 translate) | 가정 |
@@ -191,6 +193,8 @@ Vercel에 `MODEL_ROUTES`·`OPENAI_*_MODEL` 값을 넣었다면 운영은 그 모
 | newsPick | claude-haiku-5-5 | $0.1 / $0.5 | platform.claude.com pricing 2026-10-22 (10만 토큰 이하 프롬프트) |
 | newsWrite | claude-sonnet-5-5 | $2 / $10 | platform.claude.com pricing 2026-10-22 |
 | newsJudge | claude-sonnet-5-5 | $2 / $10 | platform.claude.com pricing 2026-10-22 |
+| wordGrow | claude-haiku-5-5 | $0.1 / $0.5 | platform.claude.com pricing 2026-10-22 (10만 토큰 이하 프롬프트) |
+| wordGrowJudge | claude-sonnet-5-5 | $2 / $10 | platform.claude.com pricing 2026-10-22 |
 | 받아쓰기 — 통화·방 한 마디 | scribe_v2 | 분당 $0.0036 | hub/work/drafts/speech-models-2026-10-21.md (한 줄 6초 약 0.5원) |
 | 받아쓰기 — 방 교정 두 번째 의견 | scribe_v2 | 분당 $0.0036 | hub/work/drafts/speech-models-2026-10-21.md (한 줄 6초 약 0.5원) |
 | 받아쓰기 — 영상(자막 없을 때) | scribe_v2 | 분당 $0.0036 | hub/work/drafts/speech-models-2026-10-21.md (한 줄 6초 약 0.5원) |
@@ -215,7 +219,7 @@ Vercel에 `MODEL_ROUTES`·`OPENAI_*_MODEL` 값을 넣었다면 운영은 그 모
 - 모델 단가: https://developers.openai.com/api/docs/pricing (2026-09-04 확인). 1달러 1400원(2026-09-04).
 - 음성 합성 분당 $0.0131 — 통화 비용의 대부분, `cost.ts`에서 가장 약한 숫자.
 - 잰 적 없는 모델 호출 한 번 = 2000/300 토큰. 실측 보고서는 서버가 잰 토큰(`usage:tok:*`)이 20번 넘게 쌓인 기능부터 그 값을 씁니다.
-- 가정으로 값을 매기는 기능 70개: chat, chatReread, chatReply, howToSay, howToSayCard, mediaUpload, boardCheck, iconUpload, randomFrame, chatStart, learnerAsk, expressionInsight, chatVerify, expressionAsk, expressionAskRetry, expressionAskQuick, stageCopy, wordCards, recallPrompts, frameLesson, fixedLesson, wordSenses, preparedCopy, qbankGrow, qbankSeed, qbankJudge, spotMake, newsPick, newsWrite, newsJudge, qbankOffer, wordAdd, stageReadings, learnerObserve, notebookFix, notebookPhrases, notebookLocate, weakRead, weakMission, vocabGloss, learningSpans, translate, tts, videoPrepare, roleplayListen, roomListen, roomFix, roomFixListen, roomGameWord, roomGameJudge, roomGameStory, roleplayCorrect, roleplayContext, roleplayCast, callReplay, roleplayReview, roleplayHint, roleplayPractice, scriptJudge, scriptRecheck, quizTypedCheck, quizOptionNotes, quizBlankNote, expressionUnits, vocabSearch, contentDiscovery, opicListen, opicAnswer, opicReport, opicAgain.
+- 가정으로 값을 매기는 기능 72개: chat, chatReread, chatReply, howToSay, howToSayCard, mediaUpload, boardCheck, iconUpload, randomFrame, chatStart, learnerAsk, expressionInsight, chatVerify, expressionAsk, expressionAskRetry, expressionAskQuick, stageCopy, wordCards, recallPrompts, frameLesson, fixedLesson, wordSenses, preparedCopy, qbankGrow, qbankSeed, qbankJudge, spotMake, newsPick, newsWrite, newsJudge, wordGrow, wordGrowJudge, qbankOffer, wordAdd, stageReadings, learnerObserve, notebookFix, notebookPhrases, notebookLocate, weakRead, weakMission, vocabGloss, learningSpans, translate, tts, videoPrepare, roleplayListen, roomListen, roomFix, roomFixListen, roomGameWord, roomGameJudge, roomGameStory, roleplayCorrect, roleplayContext, roleplayCast, callReplay, roleplayReview, roleplayHint, roleplayPractice, scriptJudge, scriptRecheck, quizTypedCheck, quizOptionNotes, quizBlankNote, expressionUnits, vocabSearch, contentDiscovery, opicListen, opicAnswer, opicReport, opicAgain.
 
 ## 새 기능을 넣을 때
 

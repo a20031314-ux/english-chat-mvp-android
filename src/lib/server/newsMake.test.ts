@@ -3,7 +3,7 @@ import test, { beforeEach } from "node:test";
 import probe from "../reading/newsProbe.json" with { type: "json" };
 import { WORKS } from "../reading/reading.ts";
 import { kvDelete, kvGetJson, kvSetJson } from "./kv.ts";
-import { makeNews } from "./newsMake.ts";
+import { growNews, makeNews } from "./newsMake.ts";
 import { newsPiece, newsTrial, publicNews, removeNews, switchNews } from "./newsStore.ts";
 
 process.env.ANTHROPIC_API_KEY = "test";
@@ -81,4 +81,14 @@ test("멈추기와 내리기 — 내린 기사는 다시 올라오지 않음", a
   assert.equal(await removeNews("gv6", "test"), false);
   assert.equal(await kvGetJson("news:v1:piece:gv6-1"), null);
   assert.deepEqual(await makeNews(meter), { stopped: "no candidates" });
+});
+
+test("올린 기사의 낱말은 한 번만 본다", async () => {
+  fresh = [post(7)];
+  await makeNews(meter);
+  calls = [];
+  // 기사 낱말이 모두 사전에 있어 모델을 부르지 않는다.
+  assert.deepEqual(await growNews(meter), { from: "gv7", grown: [] });
+  assert.equal(await growNews(meter), null);
+  assert.deepEqual(calls, []);
 });

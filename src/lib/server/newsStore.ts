@@ -2,6 +2,7 @@
  * 읽기 탭 뉴스(Global Voices, server/newsMake.ts가 만듦)의 저장소 — 앱이 읽는 목록과 글, 운영자가 내리고 멈추는 것.
  */
 import type { Piece, Work } from "../reading/reading.ts";
+import { droppedWords } from "./wordGrowStore.ts";
 import { kvDelete, kvGetJson, kvSetJson } from "./kv.ts";
 
 /** 열 편을 다 읽고 나서 true로 — 그때부터 하루 한 편씩 보인다. */
@@ -18,7 +19,7 @@ export const PROBE = "news:v1:probe";
 export const pieceKey = (id: string) => `news:v1:piece:${id}`;
 
 /** 저장한 기사 — 앱에 보이는 Work와 점검에만 쓰는 것. */
-export type Row = { work: Work; gv: number; modified: string; hash: string; places: string[] };
+export type Row = { work: Work; gv: number; modified: string; hash: string; places: string[]; /** 이 기사에서 사전에 더한 말(wordGrow.ts). 아직 안 봤으면 없음. */ grown?: string[] };
 export type Gone = { gv: number; why: string; at: string };
 
 export const list = async (): Promise<Row[]> => (await kvGetJson<Row[]>(LIST)) ?? [];
@@ -38,7 +39,8 @@ export async function newsTrial() {
   return { works: rows.map((row) => row.work), pieces, gone: await gone(), probe: await kvGetJson(PROBE), spent: await kvGetJson(SPENT) };
 }
 export async function opsNews() {
-  return { off: Boolean(await kvGetJson(OFF)), open: NEWS_OPEN, works: (await list()).map(({ work }) => ({ id: work.id, title: work.title, date: work.date, added: work.added, url: work.url })), gone: (await gone()).slice(-30).reverse() };
+  const dropped = await droppedWords();
+  return { off: Boolean(await kvGetJson(OFF)), open: NEWS_OPEN, works: (await list()).map(({ work, grown }) => ({ id: work.id, title: work.title, date: work.date, added: work.added, url: work.url, grown: grown?.filter((one) => !dropped.includes(one)) })), gone: (await gone()).slice(-30).reverse() };
 }
 export const switchNews = (off: boolean) => (off ? kvSetJson(OFF, 1) : kvDelete([OFF]));
 /** 글 내리기 — 번호를 남겨 자동 작업이 다시 올리지 않는다. again이면(원문이 고쳐짐) 다시 만들 수 있게 남기지 않는다. */
