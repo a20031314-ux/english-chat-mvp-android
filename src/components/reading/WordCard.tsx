@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { IconButton } from "@/components/Controls";
 import type { Pick } from "@/components/reading/Reader";
 import { Meaning } from "@/components/scenes/SceneParts";
+import { DictNotes } from "@/components/studyMap/DictNotes";
 import { TTSButton } from "@/components/TTSButton";
 import type { Locale, UICopy } from "@/lib/copy";
 import { fetchSenses } from "@/lib/curriculum/dictionaryLoad";
@@ -107,6 +108,7 @@ export function WordCard({ pick, line, part, ui, locale, onReady, onClose }: { p
         </div>
         <TTSButton text={line.t} lang="en-US" ariaLabel={ui.listen} />
       </div>
+      <DictNotes text={line.t} language="en" locale={locale} className="mt-1" />
     </div>
   );
 }

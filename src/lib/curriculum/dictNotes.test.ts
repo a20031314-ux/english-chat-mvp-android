@@ -86,3 +86,37 @@ test("영어: 다른 낱말과 꼴이 같아도 흔한 쪽으로(found → find,
   assert.ok(found.includes("w|find") && !found.includes("w|found") && !found.includes("w|lighter"), found.join());
   assert.ok(keys(dictNotes("en", "The company was founded in 1990.", bank)).includes("w|found"));
 });
+
+test("영어: 떨어져 쓰인 표현도 찾고, 전치사로 쓰인 것과 쉼표를 넘는 것은 안 찾음", async () => {
+  const bank = await loadBank("en");
+  const irregular = irregularForms(JSON.parse(readFileSync("src/lib/curriculum/word-traits/en.json", "utf8")));
+  const of = (text: string) => keys(dictNotes("en", text, bank, irregular, 20));
+  for (const [text, key] of [
+    ["Could you pick it up tonight?", "w|pick up"],
+    ["He put the heavy bags down.", "w|put down"],
+    ["I've never thought of it as work.", "w|think of as"],
+    ["Please wake me up at six.", "w|wake up"],
+    ["I don't want to let my team down.", "w|let someone down"],
+  ]) assert.ok(of(text!).includes(key!), `${text} ${of(text!)}`);
+  // 가운데 낀 낱말도 주석에 남는다.
+  assert.ok(of("He put the heavy bags down.").includes("w|heavy"));
+  for (const [text, key] of [
+    ["I put it on the table.", "w|put on"],
+    ["Give the movie a score out of ten.", "w|give out"],
+    ["She'd come, she said, to keep us company.", "w|be said to"],
+    ["I see two dogs.", "w|I see"],
+  ]) assert.ok(!of(text!).includes(key!), `${text} ${of(text!)}`);
+});
+
+test("넘치면 표현과 드문 낱말을 남기고 문장 차례대로", async () => {
+  const bank = await loadBank("en");
+  const text = "The old teacher quickly explained the difficult question and then ran out of chalk before the nervous students could answer.";
+  const all = keys(dictNotes("en", text, bank, undefined, 99));
+  const few = keys(dictNotes("en", text, bank, undefined, 4));
+  assert.equal(few.length, 4);
+  assert.deepEqual(few, all.filter((one) => few.includes(one)));
+  const spanish = dictNotes("es", "Compré tres libros y dos camisas en la tienda del centro con mi hermana mayor.", await loadBank("es"), undefined, 2);
+  assert.equal(spanish.length, 2);
+  const japanese = dictNotes("ja", "駅で友達に会って、新しい映画を見ました。", await loadBank("ja"), undefined, 2);
+  assert.equal(japanese.length, 2);
+});

@@ -21772,20 +21772,87 @@
       "base": "HEAD",
       "head": "d14c98a0",
       "status": "open"
+    },
+    {
+      "id": "a270101-2-15",
+      "at": "2027-01-01 17:28",
+      "kind": "apply",
+      "from": "2",
+      "to": "1",
+      "what": "사전 주석에 그 문장의 문법 칩이 붙고 한 문장 여덟까지, 떨어져 쓰인 표현도 나옴 — 문장이 나오는 화면에서 칩이 너무 많거나 가리지 않는지",
+      "files": [
+        "src/components/reading/WordCard.tsx",
+        "src/components/reading/Reader.tsx",
+        "src/components/exam/NoteTag.tsx",
+        "src/components/exam/SentenceScreen.tsx",
+        "src/components/exam/opic/Result.tsx",
+        "src/components/reading/ReadingTab.tsx",
+        "src/components/exam/GoalScreen.tsx",
+        "src/components/exam/WordPractice.tsx",
+        "src/components/studyMap/DictionaryScreen.tsx",
+        "src/components/exam/ItemPractice.tsx",
+        "src/lib/sentenceNotes.ts"
+      ],
+      "features": [
+        "통화",
+        "읽기",
+        "시험",
+        "목표 범위",
+        "첫 측정",
+        "배운 것",
+        "오늘의 학습",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "사전",
+        "단어 사전",
+        "넘겨 보기",
+        "소재 수업",
+        "사전 주석",
+        "칸 설명"
+      ],
+      "base": "origin/main",
+      "head": "a7cea1918",
+      "status": "open"
+    },
+    {
+      "id": "a270101-2-16",
+      "at": "2027-01-01 17:28",
+      "kind": "apply",
+      "from": "2",
+      "to": "3",
+      "what": "사전 주석에 그 문장의 문법 칩이 붙고 한 문장 여덟까지, 떨어져 쓰인 표현도 나옴 — 문장이 나오는 화면에서 칩이 너무 많거나 가리지 않는지",
+      "files": [
+        "src/components/conversation/LineTools.tsx",
+        "src/components/videoLearning/CurrentSubtitleCard.tsx",
+        "src/components/roleplay/callHooks.ts",
+        "src/components/RoleplayScreen.tsx",
+        "src/components/CallHost.tsx"
+      ],
+      "features": [
+        "통화",
+        "읽기",
+        "시험",
+        "목표 범위",
+        "첫 측정",
+        "배운 것",
+        "오늘의 학습",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "사전",
+        "단어 사전",
+        "넘겨 보기",
+        "소재 수업",
+        "사전 주석",
+        "칸 설명"
+      ],
+      "base": "origin/main",
+      "head": "a7cea1918",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-12-29 17:51",
-      "from": "1",
-      "base": "b7bb1931",
-      "head": "b7bb1931",
-      "what": "오픽 40분 실전 모의고사 추가",
-      "tabs": [
-        "1"
-      ],
-      "asks": []
-    },
     {
       "at": "2026-12-31 17:14",
       "from": "1",
@@ -22405,6 +22472,22 @@
       ],
       "asks": [
         "a270101-1-23"
+      ]
+    },
+    {
+      "at": "2027-01-01 17:28",
+      "from": "2",
+      "base": "origin/main",
+      "head": "a7cea1918",
+      "what": "사전 주석에 그 문장의 문법 칩이 붙고 한 문장 여덟까지, 떨어져 쓰인 표현도 나옴 — 문장이 나오는 화면에서 칩이 너무 많거나 가리지 않는지",
+      "tabs": [
+        "1",
+        "2",
+        "3"
+      ],
+      "asks": [
+        "a270101-2-15",
+        "a270101-2-16"
       ]
     }
   ],

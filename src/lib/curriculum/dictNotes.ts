@@ -5,14 +5,15 @@
  *
  * 단어는 원래 꼴로 찾는다 — 언어마다 가벼운 규칙(영어 -s·-ed·-ing·불규칙 꼴, 로망스어 복수·생략 부호, 한국어 조사·어미,
  * 일본어 ます꼴 줄기, 아랍어 ال·و, 인도네시아어 -nya). 규칙으로 못 찾는 꼴은 그냥 안 단다(틀린 카드보다 없는 편이 낫다).
- * 기능어(대명사·전치사·관사 등)와 아주 흔한 말(순위 30 안)은 빼고, 한 문장에 최대 MAX_NOTES.
+ * 기능어(대명사·전치사·관사 등)와 아주 흔한 말(순위 30 안)은 빼고, 한 문장에 최대 MAX_NOTES — 넘치면 표현과 드문 낱말을 남긴다.
+ * 떨어져 쓰인 표현(pick it up · think of her as)도 찾는다. 문장 구조는 grammarNotes.ts가 문법 카드로.
  */
 import type { BankWord } from "./vocabBank.ts";
 import { posGroup } from "./vocabBank.ts";
 import { expressionKeysIn } from "./lessonKey.ts";
 import { segmentWords, isSpaceless } from "../wordSegments.ts";
 
-export const MAX_NOTES = 5;
+export const MAX_NOTES = 8;
 /** 이 순위 안은 너무 흔해서 주석으로 안 단다(be·have·하다 같은 것). */
 export const COMMON_RANK = 30;
 
@@ -20,13 +21,13 @@ export type DictNote = { key: string; label: string; rank: number };
 
 type Hit = { w: string; rank: number; pos: string };
 /** phrases = 여러 낱말 표현(품사 phrase)의 첫 낱말 → [표현, 낱말들]. */
-type Index = { byWord: Map<string, Hit>; phrases: Map<string, { hit: Hit; parts: string[] }[]>; irregular: Map<string, string> };
+type Index = { byWord: Map<string, Hit>; phrases: Map<string, { hit: Hit; parts: string[] }[]>; irregular: Map<string, string>; /** 만들 때 받은 불규칙 꼴 — 같은 것이면 다시 만들지 않는다. */ from?: Record<string, string> };
 const indexes = new WeakMap<readonly BankWord[], Index>();
 
 /** 단어 목록 → 찾기 표(소문자 꼴 → 원래 단어·순위). irregular = 불규칙 꼴 → 원래 꼴(영어 word-traits f). */
 export function indexBank(bank: readonly BankWord[], irregular?: Record<string, string>): Index {
   const have = indexes.get(bank);
-  if (have && !irregular) return have;
+  if (have && (!irregular || have.from === irregular)) return have;
   const byWord = new Map<string, Hit>();
   const phrases: Index["phrases"] = new Map();
   bank.forEach((one, rank) => {
@@ -38,9 +39,11 @@ export function indexBank(bank: readonly BankWord[], irregular?: Record<string, 
     // "be tired of"는 문장에서 "I'm tired of"처럼 be가 앞말에 붙어, be를 떼고 찾는다.
     const parts = low.replace(/^be /, "").split(" ");
     phrases.set(parts[0]!, [...(phrases.get(parts[0]!) ?? []), { hit, parts }]);
+    const apart = splitParts(parts);
+    if (apart) phrases.set(parts[0]!, [...phrases.get(parts[0]!)!, { hit, parts: apart }]);
   });
   for (const list of phrases.values()) list.sort((a, b) => b.parts.length - a.parts.length);
-  const index = { byWord, phrases, irregular: new Map(Object.entries(irregular ?? {}).map(([form, base]) => [form.toLocaleLowerCase(), base.toLocaleLowerCase()])) };
+  const index = { byWord, phrases, irregular: new Map(Object.entries(irregular ?? {}).map(([form, base]) => [form.toLocaleLowerCase(), base.toLocaleLowerCase()])), from: irregular };
   indexes.set(bank, index);
   return index;
 }
@@ -102,6 +105,32 @@ const EN_FIRST: Record<string, string> = { found: "find", broke: "break", bore: 
 /** 표현 속 your·someone·something 자리에 오는 말. */
 const WHOSE = /^(?:my|your|his|her|our|their|one's|.+'s)$/;
 const WHOM = /^(?:me|you|him|her|us|them|it|someone|somebody|everyone|people|something)$/;
+
+/** 목적어가 가운데 들어갈 수 있는 구동사(pick it up). 자동사(come back)나 전치사 동사(look at)는 넣지 않는다. */
+const SPLITS: Record<string, string> = {
+  up: "pick wake bring clean build set put take give break wrap warm light fill back cover hold heat tie cut roll lock mix screw use clear look call hang open write wash split pack pull pile speed stock match dress eat save turn",
+  down: "put turn write take cut break calm tear bring shut let wear slow close knock back",
+  out: "find figure work point pick put fill check take carry turn leave try sort hand throw cut give lay bring wear print spell rule let clean clear help write call send pull act dig kick",
+  off: "turn take put call drop pay cut shut switch pull show lay send wash",
+  away: "put throw take give send pass wash",
+  back: "bring give put take call pay send hold write",
+  over: "hand take look pass",
+  on: "put turn switch try pass",
+  in: "turn hand bring fill plug let",
+  together: "put bring piece",
+  apart: "take tear",
+};
+/** 떨어져도 되는 그 밖의 표현 → 목적어가 낀 모양. */
+const SPLIT_TAILS: Record<string, string> = { "think of as": "think of something as", "regard as": "regard something as", "prevent from": "prevent something from", "keep from": "keep something from", "remind of": "remind someone of" };
+const splitParts = (parts: string[]): string[] | null =>
+  parts.length === 2 && SPLITS[parts[1]!]?.split(" ").includes(parts[0]!) ? [parts[0]!, "something", parts[1]!] : (SPLIT_TAILS[parts.join(" ")]?.split(" ") ?? null);
+/** in·on·over는 전치사로도 흔하다(put it on the table) — 뒤에 말이 이어지지 않을 때만 구동사로 본다. */
+const LOOSE = new Set(["in", "on", "over"]);
+const OPENS = /^(?:my|your|his|her|its|our|their|the|a|an|this|that|these|those|some|any|all|both|every|another)$/;
+/** 말이 뒤로 이어지면 글자 그대로의 뜻인 표현(I see two dogs · I take it with milk). */
+const ALONE = new Set(["i see", "i take it"]);
+/** 목적어 안에 올 수 없는 말 — 여기서 끊긴다. */
+const STOPS = /^(?:a|an|the|and|or|but|so|to|of|in|on|at|for|with|from|by|into|up|down|out|off|away|back|over|is|are|was|were|be|if|when|that|who|which|because|i|he|she|we|they)$/;
 
 /** 한 꼴 → 원래 꼴 후보(먼저 것이 우선). */
 export function baseCandidates(language: string, token: string, irregular?: ReadonlyMap<string, string>): string[] {
@@ -182,7 +211,7 @@ export function dictNotes(language: string, text: string, bank: readonly BankWor
   const out: DictNote[] = [];
   const seen = new Set<string>();
   const push = (note: DictNote) => {
-    if (seen.has(note.key) || out.length >= max) return;
+    if (seen.has(note.key)) return;
     seen.add(note.key);
     out.push(note);
   };
@@ -202,33 +231,67 @@ export function dictNotes(language: string, text: string, bank: readonly BankWor
     }
     return null;
   };
+  const lowAt = (at: number) => tokens[at]?.toLocaleLowerCase().replaceAll("’", "'");
+  const plain = clean.replaceAll("’", "'").replace(/["“”‘*]/g, "").toLocaleLowerCase();
+  /** 이 낱말들 사이에 쉼표나 마침표가 없는가(따옴표는 괜찮다). */
+  const joined = (from: number, to: number) => plain.includes(tokens.slice(from, to).join(" ").replaceAll("’", "'").toLocaleLowerCase());
+  /** 표현의 낱말들이 i에서 시작해 어디까지 맞는가(끝 다음 자리, 안 맞으면 0). something 자리는 대명사 하나나 짧은 명사 묶음. */
+  const fit = (parts: string[], i: number): number => {
+    let at = i + 1;
+    for (let p = 1; p < parts.length; p += 1) {
+      const part = parts[p]!;
+      const token = lowAt(at);
+      if (!token) return 0;
+      if (part === "your" || part === "someone's") {
+        if (!WHOSE.test(token)) return 0;
+      } else if (part === "yourself") {
+        if (!/^(?:my|your|him|her|our|them)sel(?:f|ves)$/.test(token)) return 0;
+      } else if (part === "someone" || part === "something") {
+        const next = parts[p + 1];
+        if (WHOM.test(token) && (!next || lowAt(at + 1) === next)) {
+          at += 1;
+          continue;
+        }
+        if (!next || !OPENS.test(token)) return 0;
+        let to = at + 1;
+        while (to < at + 5 && lowAt(to) !== next && lowAt(to) && !STOPS.test(lowAt(to)!)) to += 1;
+        if (to === at + 1 || lowAt(to) !== next || !joined(i, to + 1)) return 0;
+        at = to;
+        continue;
+      } else if (part !== token) return 0;
+      at += 1;
+    }
+    const last = parts.at(-1)!;
+    // "put it on the table"의 on은 구동사가 아니다 — 뒤에 이름씨가 이어지면 안 본다.
+    if (parts[1] === "something" && parts.length === 3) {
+      const after = lowAt(at);
+      if (after && joined(at - 1, at + 1) && (OPENS.test(after) || WHOM.test(after) || (LOOSE.has(last) && !/^(?:and|or|but|so|when|if|before|after|because|for|at|with|again|today|tomorrow|now|first|then|right|by|as|to)$/.test(after)))) return 0;
+    }
+    if (ALONE.has(parts.join(" ")) && lowAt(at) && lowAt(at) !== "that" && joined(at - 1, at + 1)) return 0;
+    return joined(i, at) ? at : 0;
+  };
   /** 이 자리에서 시작하는 여러 낱말 표현(긴 것 먼저). 첫 낱말은 꼴이 바뀔 수 있다(ran out of). */
   const phraseAt = (i: number) => {
     if (!index.phrases.size) return null;
     // 줄인 말(let's·it'd)은 적힌 그대로일 때만(can't wait) — "Let's go"를 let go로 읽지 않게.
-    const head = tokens[i]!.toLocaleLowerCase().replaceAll("’", "'");
+    const head = lowAt(i)!;
+    let best: { hit: Hit; parts: string[]; end: number; apart: boolean } | null = null;
     for (const first of head.includes("'") ? [head] : baseCandidates(language, head, index.irregular)) {
       for (const one of index.phrases.get(first) ?? []) {
-        const fits = one.parts.every((part, at) => {
-          if (at === 0) return true;
-          const token = tokens[i + at]?.toLocaleLowerCase().replaceAll("’", "'");
-          if (!token) return false;
-          if (part === "your" || part === "someone's") return WHOSE.test(token);
-          if (part === "yourself") return /^(?:my|your|him|her|our|them)sel(?:f|ves)$/.test(token);
-          if (part === "someone" || part === "something") return WHOM.test(token);
-          return part === token;
-        });
-        if (fits) return one;
+        const end = fit(one.parts, i);
+        if (end && (!best || end > best.end)) best = { ...one, end, apart: !one.parts.every((part, at) => at === 0 || tokens[i + at]?.toLocaleLowerCase() === part) };
       }
+      if (best) return best;
     }
     return null;
   };
-  for (let i = 0; i < tokens.length && out.length < max; ) {
+  for (let i = 0; i < tokens.length; ) {
     let step = 1;
     const phrase = phraseAt(i);
     if (phrase) {
       if (!seen.has(`e|${phrase.hit.w}`)) push({ key: `w|${phrase.hit.w}`, label: phrase.hit.w, rank: phrase.hit.rank });
-      i += phrase.parts.length;
+      // 떨어져 쓰인 표현은 가운데 낀 낱말도 마저 본다.
+      i = phrase.apart ? i + 1 : phrase.end;
       continue;
     }
     for (let n = Math.min(3, tokens.length - i); n >= 1; n -= 1) {
@@ -241,5 +304,9 @@ export function dictNotes(language: string, text: string, bank: readonly BankWor
     }
     i += step;
   }
-  return out;
+  if (out.length <= max) return out;
+  // 넘치면 여러 낱말 표현, 그다음 드문 낱말을 남기고 문장에 나온 차례로.
+  const weight = (note: DictNote) => (note.rank < 0 || (!spaceless && note.label.includes(" ")) ? Infinity : note.rank);
+  const keep = new Set([...out].sort((a, b) => (weight(b) === weight(a) ? 0 : weight(b) - weight(a))).slice(0, max));
+  return out.filter((one) => keep.has(one));
 }

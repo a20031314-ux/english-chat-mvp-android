@@ -16,6 +16,8 @@ import { noteComprehension } from "@/lib/learner/comprehensionClient";
 import { checkStates } from "@/lib/curriculum/checkState";
 import { dictNotes, type DictNote } from "@/lib/curriculum/dictNotes";
 import { rememberLookup } from "@/lib/curriculum/gaps";
+import { grammarNotes } from "@/lib/curriculum/grammarNotes";
+import { glossFor } from "@/lib/curriculum/stageScripts";
 import { readLedger } from "@/lib/curriculum/logLedger";
 import { loadForms, loadWords } from "@/lib/curriculum/grownWords";
 import { peekBank, type BankWord } from "@/lib/curriculum/vocabBank";
@@ -62,7 +64,11 @@ export function DictNotes({ text, language, locale, className = "", tone = "dark
   const ui = useUiCopy(loc);
   const { bank, irregular } = useBank(lang);
   const [word, setWord] = useState<string | null>(null);
-  const notes = useMemo(() => (lang && bank ? dictNotes(lang, text, bank, irregular).filter((one) => one.key !== skip) : []), [lang, text, bank, irregular, skip]);
+  // 낱말과 표현 다음에 이 문장의 문법(grammarNotes — 누르면 문법 한 장).
+  const notes = useMemo(
+    () => (lang && bank ? [...dictNotes(lang, text, bank, irregular), ...grammarNotes(lang, text).map((card) => ({ key: card.key, label: glossFor(card.name, loc), rank: -1 }))].filter((one) => one.key !== skip) : []),
+    [lang, text, bank, irregular, skip, loc],
+  );
   const ordered = useMemo(() => {
     if (!lang || !notes.length) return [] as (DictNote & { known: boolean })[];
     // 아는 말을 흐리게 하는 것은 단어 퀴즈가 있는 언어만.

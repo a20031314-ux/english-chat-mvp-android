@@ -89,7 +89,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 기사·논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 뉴스 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·그 문장의 해석), 강조된 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 글과 작품은 학습함 표시. 뉴스는 서버가 하루 한 편씩 더함(지금은 시험 중이라 안 보임, newsStore.ts NEWS_OPEN) | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` · `lib/reading/newsText.ts` · `lib/server/newsMake.ts` · `lib/server/newsStore.ts` |  |
+| 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 기사·논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 뉴스 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·그 문장의 해석), 강조된 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 글과 작품은 학습함 표시와 읽은 날. 뉴스는 서버가 하루 한 편씩 더함(지금은 시험 중이라 안 보임, newsStore.ts NEWS_OPEN) | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` · `lib/reading/newsText.ts` · `lib/server/newsMake.ts` · `lib/server/newsStore.ts` |  |
 | 새 글의 단어 자동 추가 | 읽기 뉴스가 올라오면 사전에 없는 낱말과 표현을 서버가 찾아 카드(뜻·예문 둘)를 만들고, 따로 검사해 통과한 것만 사전에 더함(글 하나에 낱말 20 · 표현 5, 하루 글 8편까지) — 사전·사전 주석·읽기의 낱말 찾기에 바로 나옴. 문학·독서처럼 저장소에 넣는 글은 missing.mjs 검사(CI)가 카드 없는 낱말을 막음. 지우기는 /ops → 뉴스 | 1 메인 · 2 My · 3 AI | `lib/server/wordGrow.ts` · `lib/server/wordGrowStore.ts` · `lib/curriculum/grownWords.ts` · `lib/curriculum/missingWords.ts` |  |
 
 ### 홈 탭(영어) — 첫 체크·오늘의 학습·최근에 한 것·추천
@@ -136,7 +136,7 @@
 | 글자·소리 `fcLetters` (화면: 글자) | 글자가 다른 학습 언어 — 단어 사전 첫 줄 칸, 글자부터면 홈 오늘의 학습에 글자 묶음 줄 | 2 My · 3 AI | `components/studyMap/ScriptPractice.tsx` · `lib/curriculum/lettersOpen.ts` |  |
 | 소재 수업 | 어디서나 여는 층(openLesson) — 문장구조 수업 [설명 › 퀴즈 › 대화] · 문법 한 장 · 표현 카드, 배운 것 블록·칩에서는 작은 창(peek — 설명만, 문제 풀이를 누르면 전체 화면) | 2 My | `components/studyMap/LessonHost.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/ExpressionCard.tsx` · `components/studyMap/GrammarExplain.tsx` |  |
 | 같이 배우기 `lbStudyWith` | (시험이 없는 학습 언어만) 칩 최대 셋 → 소재 수업 — 사전 단어 화면(그 단어와 같이) · 채팅 표현 보기 아래 · 통화 대본의 내 줄(하고 싶었던 말에 든 문장구조·표현·문법), 덜 다진 것 먼저, 모델 없음 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/studyMap/StudyChips.tsx` · `lib/curriculum/wordUse.ts` |  |
-| 사전 주석 | 학습 언어 문장 아래 📕 + 그 문장의 단어·표현 칩 → 사전 시트·소재 수업(스크립트·시험 해설·대화 줄·자막·퀴즈 답 뒤) | 1 메인 · 2 My · 3 AI | `components/studyMap/DictNotes.tsx` · `lib/curriculum/dictNotes.ts` | 문장분석 창(문장마다 AI 표현 찾기·질문) |
+| 사전 주석 | 학습 언어 문장 아래 📕 + 그 문장의 단어·표현(pick it up처럼 떨어져 쓰인 것도) 칩 → 사전 시트·소재 수업, 그 문장의 문법 칩(영어, 셋까지) → 문법 한 장(스크립트·시험 해설·읽기 낱말 창·대화 줄·자막·퀴즈 답 뒤) | 1 메인 · 2 My · 3 AI | `components/studyMap/DictNotes.tsx` · `lib/curriculum/dictNotes.ts` · `lib/curriculum/grammarNotes.ts` | 문장분석 창(문장마다 AI 표현 찾기·질문) |
 | 칸 설명 | 퀴즈·배운 것·단어 사전 머리 ? — 사용법 My 장의 그 칸 넘겨 보기로 엶 | 1 메인 · 2 My | `components/notes/NotebookSection.tsx` · `lib/guide/slides.ts` | 칸 설명 시트(옛 Quizbank 탭·단어 시험·Logbank 육각형 글) |
 
 ### 표현 시트·듣기·문장의 뜻 (여러 화면에서 열림)
