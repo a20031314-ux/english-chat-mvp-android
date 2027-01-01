@@ -41,6 +41,7 @@
     "page:/": "shell",
     "components/tutor/": "talk",
     "components/MyTab": "keep",
+    "components/my/Records": "keep",
     "components/studyMap/DictionaryScreen": "keep",
     "components/SoloTalkTab": "talk",
     "components/SentenceFix": "talk",

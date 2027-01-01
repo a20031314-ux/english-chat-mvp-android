@@ -40,6 +40,9 @@ const PATHS = {
   mic: "M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3ZM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3",
   work: "M6 8h12a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 18 19H6a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 6 8ZM9 8V5h6v3M4.500 12.500h15",
   flag: "M6 20.500V4.500M6 5h11.500l-2.500 4 2.500 4H6",
+  exam: "M3 9.500 12 5l9 4.500-9 4.500ZM7 11.700V16c1.500 1.300 3 2 5 2s3.500-.700 5-2v-4.300M21 9.500V15",
+  video: "M4.500 6h15v12h-15ZM10.500 9.500v5l4-2.500Z",
+  search: "M10.500 4.500a6 6 0 1 0 0 12 6 6 0 0 0 0-12ZM15 15l5 5",
   book: "M12 6.500c-2-1.500-4.500-2-8-2V18c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4.500c-3.500 0-6 .5-8 2ZM12 6.500V20",
 } as const;
 export type LineIconName = keyof typeof PATHS;
@@ -190,15 +193,15 @@ export function MenuCards({ children }: { children: ReactNode }) {
   return <div className="flex flex-1 flex-col gap-3">{children}</div>;
 }
 
-/** 보기 전환 — 한 화면에 한 줄. 고른 쪽만 라임 밑줄. */
-export function ViewTabs<T extends string>({ label, value, tabs, onPick, big = false, mark }: { label: string; value: T; tabs: readonly { id: T; name: string }[]; onPick: (id: T) => void; big?: boolean; /** data-<mark>={id} — 점검 스크립트가 찾는 이름. */ mark?: string }) {
+/** 보기 전환 — 한 화면에 한 줄. 고른 쪽만 라임 밑줄. 아이콘을 주면 글 대신 아이콘만, 한 줄을 고르게 나눈다(이름은 aria-label). */
+export function ViewTabs<T extends string>({ label, value, tabs, onPick, big = false, mark }: { label: string; value: T; tabs: readonly { id: T; name: string; icon?: LineIconName }[]; onPick: (id: T) => void; big?: boolean; /** data-<mark>={id} — 점검 스크립트가 찾는 이름. */ mark?: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex gap-6 overflow-x-auto border-b border-line">
+    <div role="radiogroup" aria-label={label} className={`flex border-b border-line ${tabs[0]?.icon ? "" : "gap-6 overflow-x-auto"}`}>
       {tabs.map((tab) => {
         const on = tab.id === value;
         return (
-          <button key={tab.id} type="button" role="radio" aria-checked={on} {...(mark ? { [`data-${mark}`]: tab.id } : {})} onClick={() => onPick(tab.id)} className={`min-h-11 min-w-8 shrink-0 whitespace-nowrap border-b-3 ${big ? "text-title" : "text-chat"} ${on ? "border-pick font-bold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
-            {tab.name}
+          <button key={tab.id} type="button" role="radio" aria-checked={on} aria-label={tab.icon ? tab.name : undefined} title={tab.icon ? tab.name : undefined} {...(mark ? { [`data-${mark}`]: tab.id } : {})} onClick={() => onPick(tab.id)} className={`min-h-11 min-w-8 ${tab.icon ? "grid flex-1 place-items-center" : "shrink-0"} whitespace-nowrap border-b-3 ${big ? "text-title" : "text-chat"} ${on ? "border-pick font-bold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
+            {tab.icon ? <LineIcon name={tab.icon} /> : tab.name}
           </button>
         );
       })}
