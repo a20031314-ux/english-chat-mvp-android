@@ -12,6 +12,7 @@ import { DictionarySheet } from "@/components/studyMap/Dictionary";
 import { TTSButton } from "@/components/TTSButton";
 import { VocabSenseList } from "@/components/VocabSenseList";
 import { openReading, sendAppIntent } from "@/lib/appIntents";
+import { partOf } from "@/lib/reading/reading";
 import type { Locale, UICopy } from "@/lib/copy";
 import { readSolved } from "@/lib/exam/items";
 import { onExamRecords } from "@/lib/exam/marks";
@@ -166,7 +167,7 @@ function SavedLineCard({ line, ui, language, korean }: { line: SavedLine; ui: UI
         <TTSButton text={line.text} ariaLabel={ui.listen} />
       </div>
       {korean && line.ko ? <p className="text-note text-slate-400">{line.ko}</p> : null}
-      {from ? <GoRow data-my-line-source={from.id} lang={language} label={from.title} onClick={() => openReading({ id: from.id, s: from.s })} /> : null}
+      {from && partOf(from.id) ? <GoRow data-my-line-source={from.id} lang={language} label={from.title} onClick={() => openReading({ id: from.id, s: from.s })} /> : null}
     </div>
   );
 }

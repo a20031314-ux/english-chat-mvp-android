@@ -89,7 +89,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 기사·논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 뉴스 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·그 문장의 해석·분석), 밑줄 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 작품은 표시만 | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` |  |
+| 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 기사·논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 뉴스 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·그 문장의 해석·분석), 밑줄 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 작품은 표시만. 뉴스는 서버가 하루 한 편씩 더함(지금은 시험 중이라 안 보임, newsStore.ts NEWS_OPEN) | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` · `lib/reading/newsText.ts` · `lib/server/newsMake.ts` · `lib/server/newsStore.ts` |  |
 
 ### 시험 탭 — 시험 목록과 시험 화면
 

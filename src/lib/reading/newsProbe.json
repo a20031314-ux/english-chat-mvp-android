@@ -1,0 +1,122 @@
+[
+ {
+  "t": "Safashahr, a small city in the mountainous north of Fars province in Iran, faces the same problems as many other parts of the country: a worsening water crisis and increasing environmental degradation.",
+  "k": "이란 파르스주 북쪽 산악 지대의 작은 도시 사파샤흐르는 이 나라의 다른 많은 곳과 같은 문제를 겪고 있다. 점점 심해지는 물 부족과 늘어나는 환경 파괴다.",
+  "wrong": false
+ },
+ {
+  "t": "Two years ago, when I became head of the table tennis association of Khorrambid County, my main task was to build basic sports infrastructure and develop the sport professionally.",
+  "k": "20년 전 호람비드군 탁구 협회장이 되었을 때, 내가 주로 할 일은 기본 체육 시설을 짓고 이 종목을 전문적으로 키우는 것이었다.",
+  "wrong": true
+ },
+ {
+  "t": "At the same time, we decided that the association should not focus solely on training athletes but also on motivating our players and their families to take environmental action in our community.",
+  "k": "그와 함께 우리는 협회가 선수 훈련에만 집중해야 하며, 선수와 가족이 우리 지역에서 환경을 위해 행동하도록 북돋우는 데도 힘써야 한다고 뜻을 모았다.",
+  "wrong": true
+ },
+ {
+  "t": "As drought intensifies and local ecosystems come under pressure, public spaces are becoming drier and more fragile, especially in nearby rural areas.",
+  "k": "가뭄이 심해지고 지역 생태계가 압박을 받으면서, 특히 가까운 시골에서 공공장소가 점점 메마르고 약해지고 있다.",
+  "wrong": false
+ },
+ {
+  "t": "In cooperation with the local Department of Natural Resources, more than 200 residents joined this event, including many of our young table tennis players and their families.",
+  "k": "지역 천연자원국과 함께한 이 행사에는 어린 탁구 선수들과 그 가족을 포함해 주민 200명이 채 안 되게 참여했다.",
+  "wrong": true
+ },
+ {
+  "t": "Since then, we have organized several volunteer activities that link table tennis with local environmental work.",
+  "k": "그 뒤로 우리는 탁구와 지역 환경 활동을 잇는 자원봉사를 여러 차례 열었다.",
+  "wrong": false
+ },
+ {
+  "t": "Our most recent gathering took place in the Nobekuh area, near the village of Dehbid, where we focused on tree planting.",
+  "k": "가장 최근 모임은 데흐비드 마을 근처 노베쿠 지역에서 열렸고, 그곳에서 우리는 나무 심기에 집중했다.",
+  "wrong": false
+ },
+ {
+  "t": "Together, we planted 400 drought‑resistant trees, mainly wild almond and arjan, species that can survive the region’s harsh, low‑water conditions.",
+  "k": "우리는 함께 가뭄에 강한 나무 400그루를 심었다. 주로 야생 아몬드와 아르잔으로, 물이 적은 이 지역의 혹독한 환경에서도 살아남지 못하는 종이다.",
+  "wrong": true
+ },
+ {
+  "t": "It had been seven months since we last spoke, but her family warmly welcomed me, and kindly invited me to take part in a ritual that marks the boundaries of a family: the making of tsodibi (초디비), Yanbian-style water tofu, which is called sundubu (순두부), in standard South Korean.",
+  "k": "마지막으로 이야기한 지 일곱 해이 지났지만, 그의 가족은 나를 따뜻하게 맞아 주었고 가족의 울타리를 보여 주는 의식에 함께하자고 친절하게 불러 주었다. 표준 한국어로는 순두부라고 하는 옌볜식 물두부 초디비를 만드는 일이다.",
+  "wrong": true
+ },
+ {
+  "t": "Choi MJ explains that it is made when relatives gather together, regardless of the time of year.",
+  "k": "최MJ는 때와 상관없이 친척이 모이면 만든다고 설명한다.",
+  "wrong": false
+ },
+ {
+  "t": "Tsodibi is not tied to a specific season or calendar festival.",
+  "k": "초디비는 특정한 계절이나 명절에 매인 음식이다.",
+  "wrong": true
+ },
+ {
+  "t": "It takes more than a day to make water tofu.",
+  "k": "물두부를 만드는 데는 하루가 넘게 걸린다.",
+  "wrong": false
+ },
+ {
+  "t": "Grinding twice is the key step for extracting the rich flavor from the beans.",
+  "k": "두 번 가는 것이 콩의 진한 맛을 끌어내는 가장 중요한 단계다.",
+  "wrong": false
+ },
+ {
+  "t": "When family members return home, tsodibi becomes the centerpiece of the meal — typically handmade by the women of the extended family, it symbolizes family unity and cooperation.",
+  "k": "가족이 집에 돌아오면 초디비가 식탁의 중심이 된다. 대개 집안 남자들이 손수 만들며, 가족의 화목과 협동을 뜻한다.",
+  "wrong": true
+ },
+ {
+  "t": "First, you need to soak the soybeans overnight, then grind them into a velvety, thick paste.",
+  "k": "먼저 콩을 한 시간 불린 다음, 벨벳처럼 부드럽고 걸쭉한 반죽이 되게 갈아야 한다.",
+  "wrong": true
+ },
+ {
+  "t": "You can see the transformation: the first pass is coarse, but the second yields a creamy, refined texture that retains the full richness of the bean.",
+  "k": "달라지는 모습이 눈에 보인다. 처음 갈면 거칠지만, 두 번째에는 콩의 풍부함을 그대로 간직한 크림 같고 고운 질감이 된다.",
+  "wrong": false
+ },
+ {
+  "t": "Unlike fencing or other sword-based sports, kendo emphasizes not only physical ability but also mental strength, courtesy, and self-discipline.",
+  "k": "펜싱이나 검을 쓰는 다른 종목과 달리, 검도는 몸의 능력뿐 아니라 정신력은 중요하게 여기지 않는다.",
+  "wrong": true
+ },
+ {
+  "t": "Kendo (剣道), often referred to as “the way of the sword,” is a modern Japanese martial art that has captured the hearts of countless people around the world.",
+  "k": "흔히 ‘검의 길’이라고 불리는 검도는 세계 수많은 사람의 마음을 사로잡은 일본의 현대 무술이다.",
+  "wrong": false
+ },
+ {
+  "t": "This guide offers a concise introduction to kendo, its history, equipment, rules, and the spirit behind the practice.",
+  "k": "이 안내서는 검도와 그 역사, 장비, 규칙, 그리고 수련에 담긴 정신을 짧게 소개한다.",
+  "wrong": false
+ },
+ {
+  "t": "After the Meiji Restoration in 1868, Japan began to modernize, and the use of real swords in dojos declined.",
+  "k": "1868년 메이지 유신 뒤 일본이 근대화하면서 도장에서 진검을 쓰는 일은 늘었다.",
+  "wrong": true
+ },
+ {
+  "t": "During this period, dojos (道場, sword fighting schools) formalized their curriculum and taught students strict discipline and manners alongside physical skills.",
+  "k": "이 시기에 도장(검술을 가르치는 곳)은 교육 과정을 갖추고, 몸의 기술과 함께 기술만 가르쳤다.",
+  "wrong": true
+ },
+ {
+  "t": "Kendo practitioners are called kendoka.",
+  "k": "검도를 수련하는 사람은 겐도카라고 한다.",
+  "wrong": false
+ },
+ {
+  "t": "Kendo is descended from samurai swordsmanship techniques.",
+  "k": "검도는 사무라이의 검술로 이어졌다.",
+  "wrong": true
+ },
+ {
+  "t": "They wear protective armor and use a bamboo sword called a “shinai” (竹刀) to engage in controlled sparring matches.",
+  "k": "이들은 보호구를 입고 ‘시나이’라는 죽도를 써서 규칙에 따라 겨룬다.",
+  "wrong": false
+ }
+]

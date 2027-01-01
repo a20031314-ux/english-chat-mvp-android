@@ -98,3 +98,17 @@ test("계정에서 받은 것과 합치기 — 다 읽은 글은 더해지고, �
   assert.deepEqual(readPlace(), { now: { id: "dogs-1", s: 2, line: "Dogs.", at: 9 }, done: ["aesop-1", "aesop-2"] });
   assert.deepEqual(readingRows().map(([key]) => key), ["r:now", "r:aesop-1", "r:aesop-2"]);
 });
+
+test("서버가 더한 뉴스 — 목록에 섞이고, 내려가도 읽은 기록은 남고, 읽던 글은 첫 글로", () => {
+  const work = { id: "gv9", kind: "news", title: "T", author: "A", year: 2026, date: "2026-12-30", publisher: "Global Voices", added: "2027-01-02", url: "https://x", license: "CC BY 3.0", level: 2, topic: "culture", words: "basic", grammar: ["past"], parts: [{ first: "One." }] };
+  localStorage.setItem("readNews.v1", JSON.stringify([work, { id: "gv10" }]));
+  assert.equal(findWorks("news", {})[0]!.id, "gv9");
+  assert.equal(partOf("gv10-1"), null);
+  keepSpot("gv9-1", 0, "One.");
+  finishPart("gv9-1");
+  assert.equal(readingNow().id, "gv9-1");
+  assert.notEqual(partOf(nextPart("gv9-1", ["gv9-1"])!)!.work.id, "gv9");
+  localStorage.setItem("readNews.v1", "[]");
+  assert.equal(readingNow().id, FIRST);
+  assert.deepEqual(readPlace().done, ["gv9-1"]);
+});

@@ -8,7 +8,7 @@ import { Reader } from "@/components/reading/Reader";
 import { onAppIntent, takeAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
 import { onExamRecords } from "@/lib/exam/marks";
-import { choicesOf, findWorks, GROUPS, KINDS, partIds, partOf, readingNow, readPlace, workDone, type Filter, type Group, type Kind, type Work } from "@/lib/reading/reading";
+import { choicesOf, findWorks, GROUPS, KINDS, partIds, partOf, readingNow, readPlace, refreshNews, workDone, type Filter, type Group, type Kind, type Work } from "@/lib/reading/reading";
 
 /** 표지 색 — 주제마다. */
 const COVER: Record<string, string> = {
@@ -44,7 +44,9 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     const want = takeAppIntent("openReading");
     return want && partOf(want.id) ? { at: "part", ...want } : null;
   };
-  const [open, setOpen] = useState<Open | null>(asked);
+  const [opened, setOpen] = useState<Open | null>(asked);
+  // 보던 기사가 서버에서 내려갔으면 닫는다.
+  const open = opened && partOf(opened.at === "work" ? `${opened.id}-1` : opened.id) ? opened : null;
   const [now, setNow] = useState(readingNow);
   const [done, setDone] = useState(() => readPlace().done);
   const [kind, setKind] = useState<Kind>(() => partOf(readingNow().id)!.work.kind);
@@ -55,6 +57,7 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     setNow(readingNow());
     setDone(readPlace().done);
   };
+  useEffect(() => void refreshNews().then((fresh) => (fresh ? reload() : undefined)), []);
   useEffect(() => onExamRecords((event) => (event === "synced" ? reload() : undefined)), []);
   useEffect(
     () =>

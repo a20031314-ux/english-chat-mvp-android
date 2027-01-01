@@ -16,6 +16,10 @@
     {
       "path": "/api/curriculum/fixed-lesson/seed",
       "schedule": "7,22,37,52 * * * *"
+    },
+    {
+      "path": "/api/reading/news/make",
+      "schedule": "13 * * * *"
     }
   ]
 }
