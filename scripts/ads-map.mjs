@@ -31,7 +31,7 @@ const PLACES_ONLY = process.argv.includes("--places-only");
 const MOMENTS = {
   callEnd: "끝까지 간 AI 통화(내가 한마디라도 함)의 끝 화면을 ✕·닫기로 닫을 때 — 끝 화면에 들어설 때·중단한 통화·포인트 없음·마이크 거부로 첫 차례에 끝난 통화·글자 숙제로 이어 갈 때는 없음(2026-11-09)",
   roomLeave: "공개 말하는 방에 몇 분(설정 `roomLeaveMinutes`) 넘게 있다 나올 때 — 커뮤니티 숨김 동안 화면이 없어 안 뜸",
-  quizEnd: "퀴즈 10문제를 다 풀고 나온 끝 화면을 닫을 때 — 이어서 하기를 누르거나 문제를 풀다 닫으면 없음",
+  quizEnd: "시험 문제 한 판·퀴즈 10문제를 다 풀고 나온 끝 화면이나, 오픽 한 문제를 말한 뒤의 끝 화면(무료)을 닫을 때 — 이어서 하기를 누르거나 문제를 풀다 닫으면 없음",
   flipEnd: "단어 넘겨 보기를 끝까지 넘기고 끝 화면을 ✕·바깥으로 닫을 때 — ▶ 퀴즈로 이어 갈 때·도중에 닫을 때는 없음",
 };
 
@@ -125,7 +125,7 @@ const feeds = new Set(native.map((n) => n.feed));
 out.push("", `피드 ${feeds.size}개, 자리 ${native.length}개. 플러그인 한도: 한 피드에 광고 3개, 동시에 피드 2개 — 그래서 보이는 탭·맨 위 층에서만 붙이고 키보드가 올라오면 뗀다(\`NativeAdSlot\` \`active\`·층).`, "");
 
 out.push("### 배너 · 앱을 열 때 · 보상형", "");
-out.push("- **배너 · 앱을 열 때 광고**: 없음. 설정과 단위는 Play의 옛 앱(2.80 이하)만 읽는다.");
+out.push("- **배너**: 토익·토플 문제와 단어 풀이 화면의 아래가 넉넉히 비었을 때만(`PracticeBanner`, `lib/bannerRoom.ts`).", "- **앱을 열 때 광고**: 없음. 설정과 단위는 Play의 옛 앱(2.80 이하)만 읽는다.");
 out.push(`- **보상형**: ${DEFAULT_ADS_SETTINGS.rewardedDailyMax > 0 ? `채팅 한도 안내의 "광고 보고 채팅 ${DEFAULT_ADS_SETTINGS.rewardChats}번 더", 하루 ${DEFAULT_ADS_SETTINGS.rewardedDailyMax}번(AdMob 서버 확인 \`/api/ads/ssv\`).` : `**꺼짐**(기본 하루 0번). 켜면 채팅 한도 안내에 "광고 보고 채팅 ${DEFAULT_ADS_SETTINGS.rewardChats}번 더"(AdMob 서버 확인 \`/api/ads/ssv\`).`}`, "");
 
 out.push("## 자동: 설정 (서버 `/api/ads/config`, 앱 빌드 없이 Vercel 환경 변수로)", "", "| 설정 | 기본값 | 환경 변수 | 뜻 |", "|---|---|---|---|");
@@ -133,7 +133,7 @@ for (const [key, value] of Object.entries(DEFAULT_ADS_SETTINGS)) {
   if (!fieldEnv[key]) problems.push(`설정 ${key}의 환경 변수를 못 찾음(ads.ts adsSettings)`);
   out.push(`| \`${key}\` | ${typeof value === "boolean" ? (value ? "켬" : "끔") : value} | \`${fieldEnv[key] ?? "?"}\` | ${esc(fieldNote[key] ?? "")} |`);
 }
-out.push("", "구독자(라이트·플러스·프리미엄)·iOS는 광고 없음, 웹은 목록 자리에 AdSense만(`src/lib/webAds.ts`, 값 넣기 전엔 꺼짐) — 서버가 `enabled: false`, 앱은 `platform.ts` `adsAvailable()`.", "");
+out.push("", "구독자(라이트·플러스·프리미엄)는 광고 없음, iOS는 광고를 넣어 만든 빌드만, 웹은 목록 자리에 AdSense만(`src/lib/webAds.ts`, 값 넣기 전엔 꺼짐) — 서버가 `enabled: false`, 앱은 `platform.ts` `adsAvailable()`.", "");
 
 out.push("## 자동: 광고 단위 (AdMob, `ads.ts` `ADMOB_UNITS`)", "", "| 형식 | 단위 ID |", "|---|---|");
 for (const [kind, id] of Object.entries(ADMOB_UNITS)) out.push(`| ${kind} | \`${id}\` |`);

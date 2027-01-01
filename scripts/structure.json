@@ -135,6 +135,7 @@
     "components/PointStore": "billing",
     "components/PointsIcon": "billing",
     "components/NativeAdSlot": "billing",
+    "components/PracticeBanner": "billing",
     "components/WebAdSlot": "billing",
     "api/entitlement": "billing",
     "api/points/": "billing",

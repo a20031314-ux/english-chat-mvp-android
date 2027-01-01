@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { ADMOB_UNITS, adsApply, adsSettings } from "@/lib/billing/ads";
+import { ADMOB_IOS_UNITS, ADMOB_UNITS, adsApply, adsSettings } from "@/lib/billing/ads";
 import { issueAdRewardToken } from "@/lib/server/adReward";
 import { getAdRewardsToday } from "@/lib/server/entitlementStore";
 import { isIdentified } from "@/lib/server/identity";
@@ -16,6 +16,7 @@ export async function OPTIONS(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   const { userId, tier } = await resolveRequestEntitlement(request);
+  const ios = request.nextUrl.searchParams.get("platform") === "ios";
   const settings = adsSettings();
   const enabled = adsApply(tier, settings);
   const identified = isIdentified(userId);
@@ -24,10 +25,10 @@ export async function GET(request: NextRequest) {
   const rewardToken = enabled && identified ? issueAdRewardToken(userId) : null;
   return jsonWithCors(request, {
     enabled,
-    units: ADMOB_UNITS,
+    units: ios ? ADMOB_IOS_UNITS : ADMOB_UNITS,
     interstitialMinGapSeconds: settings.interstitialMinGapSeconds,
     interstitialDailyMax: settings.interstitialDailyMax,
-    // interstitialAfterChats·appOpen·banner·leave.videoMinutes는 옛 앱(2.80 이하)만 읽는다.
+    // interstitialAfterChats·appOpen·leave.videoMinutes는 옛 앱(2.80 이하)만 읽는다.
     interstitialAfterChats: settings.interstitialAfterChats,
     appOpen: {
       enabled: enabled && settings.appOpenEnabled,
@@ -40,7 +41,7 @@ export async function GET(request: NextRequest) {
     // 나올 때 전면 광고(공개 방·영상): 이만큼 있었어야(분), 0이면 끔.
     leave: { roomMinutes: settings.roomLeaveMinutes, videoMinutes: settings.videoLeaveMinutes },
     rewarded: {
-      enabled: enabled && rewardToken !== null && settings.rewardedDailyMax > 0,
+      enabled: !ios && enabled && rewardToken !== null && settings.rewardedDailyMax > 0,
       chats: settings.rewardChats,
       dailyMax: settings.rewardedDailyMax,
       left: Math.max(0, settings.rewardedDailyMax - rewardsToday),

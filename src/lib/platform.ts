@@ -94,11 +94,16 @@ export function turnDiagnosticsEnabled(): boolean {
 }
 
 /**
- * 광고(AdMob, `lib/ads.ts`). 안드로이드 앱에서만 — iOS는 추적 동의(ATT)·App Store 신고가 따로라 1차에서 뺐고
- * 플러그인도 iOS 빌드에 넣지 않는다(capacitor.config.ts). 웹에는 AdMob이 없다.
+ * 이 iOS 빌드에 광고가 들었는지(사용자 2027-01-01 "ios환경에도 광고 추가해줘"). `NEXT_PUBLIC_IOS_ADS=1`로 만든 빌드만 —
+ * 같은 값이 플러그인(capacitor.config.ts)과 Info.plist의 AdMob 앱 ID(scripts/ios-project.mjs)도 넣는다. App Store 신고와 맞춰 켠다.
  */
-export function adsAvailable(): boolean {
-  return appPlatform() === "android";
+export function iosAdsBuilt(): boolean {
+  return process.env.NEXT_PUBLIC_IOS_ADS?.trim() === "1";
+}
+
+/** 광고(AdMob, `lib/ads.ts`) — 안드로이드 앱과 광고를 넣어 만든 iOS 앱. 웹에는 AdMob이 없다. */
+export function adsAvailable(platform: AppPlatform = appPlatform()): boolean {
+  return platform === "android" || (platform === "ios" && iosAdsBuilt());
 }
 
 /**
@@ -138,9 +143,9 @@ export const NO_CALL_WORDING = {
   accountLogoutConfirm: "accountLogoutConfirmNoCalls",
 } as const;
 
-/** 결제 화면의 "광고 없음" 줄. iOS는 무료에도 광고가 없어 구독의 이점으로 적지 않는다(웹은 AdSense가 있음). */
+/** 결제 화면의 "광고 없음" 줄 — 요금제를 팔고, 무료에 광고가 있는 곳에서만(웹은 AdSense가 있음). */
 export function noAdsIsPerk(platform: AppPlatform = appPlatform()): boolean {
-  return platform !== "ios";
+  return purchasesAvailable(platform) && (platform !== "ios" || iosAdsBuilt());
 }
 
 /**

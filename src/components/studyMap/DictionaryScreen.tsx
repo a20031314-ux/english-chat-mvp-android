@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { GoRow, ViewTabs } from "@/components/Controls";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
+import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { DictionaryHits, DictionaryRow, DictionarySheet, useDictionary, useShortMeanings } from "@/components/studyMap/Dictionary";
 import { SearchFieldIcon } from "@/components/TabIcons";
 import { openLesson } from "@/lib/appIntents";
@@ -80,6 +81,8 @@ export function DictionaryScreen({ ui, language, locale, onClose }: { ui: UICopy
               <div className="flex flex-col">
                 {rows.map((row) => <GoRow key={row.id} data-dictionary-group={row.id} label={row.name} onClick={() => setGroup({ part, id: row.id })} />)}
               </div>
+              {/* 사전 첫 화면의 주제 목록 맨 아래 네이티브 하나. */}
+              <NativeAdSlot feedId="dictionary" slotKey="dictionary-end" spaced />
             </>
           )}
         </Plain>

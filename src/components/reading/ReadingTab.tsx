@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ChoiceRow, GoRow, LineIcon, ViewTabs, LearnedMark } from "@/components/Controls";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { FullScreenLayer, PeekLayer } from "@/components/FullScreenLayer";
+import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { Reader } from "@/components/reading/Reader";
 import { onAppIntent, takeAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
@@ -126,6 +127,8 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
             ))}
           </ul>
         </div>
+        {/* 읽기 탭 맨 아래 네이티브 하나. */}
+        <NativeAdSlot feedId="reading" slotKey="reading-end" />
       </div>
 
       {picking ? (
