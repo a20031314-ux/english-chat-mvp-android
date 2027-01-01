@@ -1,6 +1,6 @@
 import { isChoice, itemsOf, lastSolved, placeInSet, readSolved, setOf, type ExamItem, type ItemExam, type Solved } from "./items.ts";
 import { tellExamRecords } from "./marks.ts";
-import { GOALS, pointsOf } from "./points.ts";
+import { GOALS, goalScore, inGoal, pointsOf } from "./points.ts";
 
 /**
  * 확실히 익힘 — 목표 범위의 항목마다, 서로 다른 날 서로 다른 문제로 세 번 맞히고 마지막은 7일 이상 뒤.
@@ -16,7 +16,7 @@ const REST = [1, 1, 7, 30] as const;
 const BETWEEN = 3;
 
 /** 그날 0시에서 days일 뒤 — 폰의 날짜로 센다. */
-const dayAfter = (at: number, days: number): number => {
+export const dayAfter = (at: number, days: number): number => {
   const day = new Date(at);
   return new Date(day.getFullYear(), day.getMonth(), day.getDate() + days).getTime();
 };
@@ -92,10 +92,13 @@ export function clearProgress(exam: ItemExam): void {
  * 지금 물을 문제들 — 다시 물을 때가 된 항목(먼저 된 것부터) → 오늘 틀려서 한 번 더 볼 항목 → 범위의 다음 새 항목. 없으면 빈 목록(오늘 할 것을 다 함).
  * 지문이나 소리가 있으면 같은 지문에서 지금 물을 수 있는 다른 항목의 문제도 같이 묻는다.
  */
-export function goalUnit(exam: ItemExam, now = Date.now(), progress: ReadonlyMap<string, Progress> = readProgress(exam), solved: readonly Solved[] = readSolved(exam)): ExamItem[] {
-  // 새 항목은 묶음을 돌아가며 — 문법만 이어지지 않게.
-  const groups = GOALS[exam]?.groups.map((group) => group.points.map((one) => one.id)) ?? [];
-  const ids = Array.from({ length: Math.max(0, ...groups.map((group) => group.length)) }, (_, at) => groups.flatMap((group) => group[at] ?? [])).flat();
+export function goalUnit(exam: ItemExam, now = Date.now(), progress: ReadonlyMap<string, Progress> = readProgress(exam), solved: readonly Solved[] = readSolved(exam), score = goalScore(exam)): ExamItem[] {
+  // 새 항목은 낮은 목표의 것부터, 묶음을 돌아가며 — 문법만 이어지지 않게.
+  const goal = GOALS[exam];
+  const ids = (goal?.scores ?? []).filter((one) => one <= score).flatMap((top, level, scores) => {
+    const groups = goal!.groups.map((group) => group.points.filter((one) => inGoal(one, top) && !(level && inGoal(one, scores[level - 1]!))).map((one) => one.id));
+    return Array.from({ length: Math.max(0, ...groups.map((group) => group.length)) }, (_, at) => groups.flatMap((group) => group[at] ?? [])).flat();
+  });
   const due = ids.filter((id) => progress.has(id) && dueAt(progress.get(id)) <= now).sort((a, b) => dueAt(progress.get(a)) - dueAt(progress.get(b)));
   const fresh = ids.filter((id) => !progress.has(id));
   const missed = ids.filter((id) => progress.get(id)?.right === false && dueAt(progress.get(id)) > now).sort((a, b) => progress.get(a)!.at - progress.get(b)!.at);

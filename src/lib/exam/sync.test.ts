@@ -11,6 +11,7 @@ import * as reading from "../reading/reading.ts";
 import { keepVocabulary, loadVocabulary, saveVocabularyWords, saveWithLine } from "../vocabulary.ts";
 import { loadTutors, removeTutor, saveTutor, tutorVoices } from "../tutors/myTutors.ts";
 import { noteProgress, readProgress } from "./mastery.ts";
+import { noteWord, readWordStates } from "./words.ts";
 import { clearExamRecords, flushExamRecords } from "./sync.ts";
 
 /** 폰 하나 = localStorage 하나. 서버는 메모리 저장소(kv.ts). */
@@ -96,6 +97,26 @@ test("두 기기의 기록이 합쳐지고, 고친 것과 지운 것이 따라�
   assert.equal(await sync(), "done");
   assert.deepEqual(loadScripts().map((row) => [row.id, row.lines[0]!.en]), [["s1", "edited"], ["s3", "three"]]);
   assert.deepEqual(readSolved("toeic"), [{ id: "x", right: true, at: 20 }]);
+});
+
+test("두 기기에서 따로 익힌 단어가 모두 합쳐지고, 로그아웃하면 지워진다", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  const some = Array.from({ length: 60 }, (_, n) => `word${n}`);
+  use(one, "A");
+  for (const word of some) noteWord("toeic", word, true, 10);
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  for (const word of some.slice(0, 30)) noteWord("toeic", `${word}x`, false, 20);
+  noteWord("toeic", "word1", false, 30);
+  assert.equal(await sync(), "done");
+  const all = readWordStates("toeic");
+  assert.equal(Object.keys(all).length, 90);
+  assert.equal(all.word1![3], 0);
+  use(one, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(readWordStates("toeic"), all);
+  await clearExamRecords();
+  assert.deepEqual(readWordStates("toeic"), {});
 });
 
 test("만든 튜터가 다른 기기로 따라가고, 바꾼 것과 지운 것도 따라간다", async () => {

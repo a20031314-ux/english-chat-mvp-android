@@ -9,13 +9,17 @@ import { clearReading, mergeReading, readingRows } from "../reading/reading.ts";
 import { clearVocabulary, mergeVocabulary, vocabularyRows } from "../vocabulary.ts";
 import { clearTutors, loadTutors, mergeTutors } from "../tutors/myTutors.ts";
 import { clearProgress, mergeProgress, readProgress } from "./mastery.ts";
+import { clearWords, mergeWords, wordRows } from "./words.ts";
 import { RECORD_LIMITS, type RecordIndex, type RecordRow, type RecordsAnswer, type RecordsRequest } from "./records.ts";
 
 /**
- * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제와 목표 범위에서 익힌 정도, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 회화에서 본 영상, 읽기에서 읽던 자리와 읽은 글, 저장한 단어, 내 튜터.
+ * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제와 목표 범위에서 익힌 정도와 단어, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 회화에서 본 영상, 읽기에서 읽던 자리와 읽은 글, 저장한 단어, 내 튜터.
  * 녹음은 보내지 않는다. 로그인하지 않으면 아무것도 보내지 않는다.
  */
 const EXAMS: readonly ItemExam[] = ["toeic", "toefl"];
+
+/** 단어 여럿이 든 줄 — 나중 것이 통째로 이기면 다른 기기에서 익힌 단어가 사라지므로, 보내기 전에 서버 것을 먼저 받아 합친다. */
+const isBundle = (key: string) => key.startsWith("k:");
 
 /** 이 폰에 있는 줄 전부 — 열쇠마다 바뀐 때와 보낼 값. */
 async function localRows(): Promise<Map<string, RecordRow>> {
@@ -25,6 +29,7 @@ async function localRows(): Promise<Map<string, RecordRow>> {
   for (const exam of EXAMS) for (const one of lastSolved(readSolved(exam))) add(`q:${exam}:${one.id}`, one.at, one);
   for (const exam of EXAMS) for (const one of readProgress(exam).values()) add(`p:${exam}:${one.id}`, one.at, one);
   const markOf = (key: string, at: number) => ((marks[key] ?? 0) > 0 ? marks[key]! : at);
+  for (const exam of EXAMS) for (const [key, value, at] of wordRows(exam)) add(key, markOf(key, at), value);
   for (const one of loadScripts()) add(`s:${one.id}`, markOf(`s:${one.id}`, one.at), one);
   for (const one of await loadAttempts()) {
     const value = forAccount(one);
@@ -43,12 +48,16 @@ async function apply(all: readonly RecordRow[]): Promise<void> {
   const before = readMarks().rows;
   // 표시만 있고 기록이 없는 줄은 그 종류를 모르던 옛 화면이 받은 것 — 다시 받는다.
   const mineAt = (key: string) => ((before[key] ?? 0) > 0 && !held.has(key) ? 0 : Math.abs(before[key] ?? 0));
-  const give = all.filter((row) => mineAt(row.key) < Math.abs(row.at));
+  // 단어 묶음은 이 폰 것이 나중이어도 단어마다 합친다.
+  const give = all.filter((row) => isBundle(row.key) || mineAt(row.key) < Math.abs(row.at));
   const alive = give.filter((row) => row.at > 0);
   const gone = give.filter((row) => row.at < 0).map((row) => row.key);
   // 표시를 먼저 — 받은 것이 자리가 모자라 바로 정리되면 그 지움 표시가 남아야 한다.
   const marks = readMarks();
-  for (const row of alive) if (!/^[qp]:/.test(row.key)) marks.rows[row.key] = row.at;
+  for (const row of alive) {
+    if (isBundle(row.key)) marks.seen = { ...marks.seen, [row.key]: row.at };
+    if (!/^[qp]:/.test(row.key)) marks.rows[row.key] = Math.max(row.at, isBundle(row.key) ? marks.rows[row.key] ?? 0 : 0);
+  }
   for (const key of gone) delete marks.rows[key];
   writeMarks(marks);
   const values = (prefix: string) => alive.filter((row) => row.key.startsWith(prefix)).map((row) => row.value);
@@ -57,6 +66,7 @@ async function apply(all: readonly RecordRow[]): Promise<void> {
     const prefix = `q:${exam}:`;
     mergeSolved(exam, values(prefix), new Map(give.filter((row) => row.at < 0 && row.key.startsWith(prefix)).map((row) => [row.key.slice(prefix.length), -row.at])));
     mergeProgress(exam, values(`p:${exam}:`));
+    mergeWords(exam, alive.map((row) => [row.key, row.value]));
   }
   mergeScripts(values("s:"), ids("s:"));
   await mergeAttempts(values("a:"), ids("a:"));
@@ -71,6 +81,7 @@ export async function clearExamRecords(): Promise<void> {
   for (const exam of EXAMS) {
     clearSolved(exam);
     clearProgress(exam);
+    clearWords(exam);
   }
   clearScripts();
   await clearAttempts();
@@ -106,6 +117,10 @@ async function run(headers: () => Record<string, string>): Promise<SyncResult> {
       const local = await localRows();
       const removed = Object.entries(readMarks().rows).filter(([key, at]) => at < 0 && !local.has(key));
       const have: RecordIndex = { ...given, ...Object.fromEntries(removed), ...Object.fromEntries([...local].map(([key, row]) => [key, row.at])) };
+      // 첫 바퀴에는 단어 묶음을 마지막으로 본 때로 물어, 그 뒤 다른 기기가 바꾼 것을 먼저 받는다.
+      const bundles = round ? [] : [...local.keys()].filter(isBundle);
+      const { seen = {} } = readMarks();
+      for (const key of bundles) have[key] = seen[key] ?? 0;
       const response = await fetch(apiUrl("/api/exam/records"), {
         method: "POST",
         headers: { "Content-Type": "application/json", ...headers() },
@@ -138,7 +153,12 @@ async function run(headers: () => Record<string, string>): Promise<SyncResult> {
         rows.push(row);
         size += length;
       }
-      if (!rows.length && !answer.more) return "done";
+      const sending = rows.filter((row) => isBundle(row.key));
+      if (sending.length) {
+        const marks = readMarks();
+        writeMarks({ ...marks, seen: { ...marks.seen, ...Object.fromEntries(sending.map((row) => [row.key, row.at])) } });
+      }
+      if (!rows.length && !answer.more && !bundles.length) return "done";
     }
     return "failed";
   } catch {

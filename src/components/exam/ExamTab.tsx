@@ -11,7 +11,7 @@ import type { Locale, UICopy } from "@/lib/copy";
 import { ITEM_GROUPS, type ItemExam } from "@/lib/exam/items";
 import { readyGroups, typeName, type ExamKit, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 import { onExamRecords } from "@/lib/exam/marks";
-import { GOALS } from "@/lib/exam/points";
+import { GOALS, goalScore } from "@/lib/exam/points";
 import { EXAMS, type ExamId } from "@/lib/exams";
 
 /**
@@ -22,7 +22,7 @@ import { EXAMS, type ExamId } from "@/lib/exams";
 const itemKit = (exam: ItemExam): ExamKit => ({
   groups: ITEM_GROUPS[exam],
   goal: GOALS[exam] && {
-    score: GOALS[exam].score,
+    score: () => goalScore(exam),
     Screen: function Screen(props) {
       return <GoalScreen exam={exam} {...props} />;
     },
@@ -124,7 +124,7 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
             <span className={`mt-auto ${next.text === undefined ? CALL_BUTTON : ACT_BUTTON}`}>{next.text === undefined ? ui.examListen : ui.lessonToQuiz}</span>
           </button>
         ) : null}
-        {goal ? <MenuCard data-exam-row="goal" icon="flag" tone="orange" label={ui.examGoal.replace("{n}", String(goal.score))} onClick={() => setScreen({ at: "goal" })} /> : null}
+        {goal ? <MenuCard data-exam-row="goal" icon="flag" tone="orange" label={ui.examGoal.replace("{n}", String(goal.score()))} onClick={() => setScreen({ at: "goal" })} /> : null}
         <MenuCard data-exam-row="types" icon="types" tone="sky" label={ui.examTypes} onClick={() => setScreen({ at: "types" })} />
         {Study ? <MenuCard data-exam-row="study" icon="script" tone="violet" label={ui.examStudy} onClick={() => setScreen({ at: "study" })} /> : null}
         {/* 모의고사 화면이 있는 시험에만 생긴다. */}

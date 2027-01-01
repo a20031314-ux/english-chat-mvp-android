@@ -9,7 +9,7 @@ const day = (n: number, hour = 10) => new Date(2027, 0, n, hour).getTime();
 test("목표 범위 — 항목마다 서로 다른 문제가 셋 이상, 모르는 항목을 가리키는 문제가 없음", () => {
   const ids = pointsOf("toeic").map((one) => one.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.equal(GOALS.toeic!.score, 700);
+  assert.deepEqual(GOALS.toeic!.scores.map((score) => pointsOf("toeic", score).length), [63, 90, 105]);
   for (const id of ids) assert.ok(itemsOf("toeic").filter((item) => item.point === id).length >= 3, id);
   for (const item of itemsOf("toeic")) assert.ok(!item.point || ids.includes(item.point), item.id);
 });
@@ -43,7 +43,7 @@ test("날마다 다 맞히면 범위가 끝나고, 한 번도 같은 문제로 �
   let asked = 0;
   for (let n = 1; n <= 9; n += 1)
     for (let now = day(n); ; now += 60_000) {
-      const unit = goalUnit("toeic", now, all, solved);
+      const unit = goalUnit("toeic", now, all, solved, 990);
       if (!unit.length) break;
       assert.ok(unit.every((item) => setOf("toeic", item) === setOf("toeic", unit[0]!)));
       for (const item of unit) {
@@ -57,7 +57,7 @@ test("날마다 다 맞히면 범위가 끝나고, 한 번도 같은 문제로 �
   const total = pointsOf("toeic").length;
   assert.equal([...all.values()].filter((one) => levelOf(one) === "sure").length, total);
   assert.equal(asked, total * 3);
-  assert.deepEqual(goalUnit("toeic", day(10), all, solved), []);
+  assert.deepEqual(goalUnit("toeic", day(10), all, solved, 990), []);
 });
 
 test("틀린 항목 — 다른 항목 셋 뒤에 다른 문제로 다시 묻고, 맞히면 그날은 끝", () => {
@@ -76,4 +76,22 @@ test("틀린 항목 — 다른 항목 셋 뒤에 다른 문제로 다시 묻고,
   assert.ok(again.point === missed.point && again.id !== missed.id);
   assert.notEqual(answer(true).point, missed.point);
   assert.equal(levelOf(all.get(missed.point!)), "none");
+});
+
+test("목표 점수 — 낮은 목표의 항목부터 내고, 고르지 않은 점수의 항목은 내지 않음", () => {
+  const low = new Set(pointsOf("toeic", 700).map((one) => one.id));
+  for (const score of [700, 990]) {
+    const all = new Map<string, Progress>();
+    const order: string[] = [];
+    for (let now = day(1); ; now += 60_000) {
+      const unit = goalUnit("toeic", now, all, [], score);
+      if (!unit.length) break;
+      // 지문 하나를 푸는 김에 같이 묻는 높은 목표의 항목은 빼고 본다.
+      order.push(unit.find((item) => low.has(item.point!))?.point ?? unit[0]!.point!);
+      for (const item of unit) all.set(item.point!, advance(all.get(item.point!), item.point!, item.id, true, now));
+    }
+    assert.equal(all.size, pointsOf("toeic", score).length);
+    const firstHigh = order.findIndex((id) => !low.has(id));
+    assert.ok(score === 700 ? firstHigh < 0 : order.slice(firstHigh).every((id) => !low.has(id)));
+  }
 });

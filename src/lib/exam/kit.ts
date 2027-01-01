@@ -24,7 +24,7 @@ export type ExamKit = {
   /** 전체 화면 풀기 — itemId면 그 문제부터, typeId면 그 유형만. */
   Practice: (props: ExamScreen & { itemId?: string; typeId?: string }) => ReactNode;
   /** 목표 범위 — 그 점수를 목표로 확실히 익힐 것만(points.ts). 정해 둔 시험만. */
-  goal?: { score: number; Screen: (props: ExamScreen) => ReactNode };
+  goal?: { /** 지금 고른 목표 점수. */ score: () => number; Screen: (props: ExamScreen) => ReactNode };
   /** 유형 구조도 대신 쓰는 유형별 학습 화면 — 유형과 주제를 하나든 여럿이든 골라 푼다. */
   Pick?: (props: ExamScreen) => ReactNode;
   /** 실전 모의고사. 없으면 줄도 없음. */
