@@ -6,7 +6,6 @@ import { GoalScreen } from "@/components/exam/GoalScreen";
 import { ItemPast, ItemPractice, itemNext } from "@/components/exam/ItemPractice";
 import { opicKit } from "@/components/exam/opic/OpicExam";
 import { TypeMap } from "@/components/exam/TypeMap";
-import { usePremium } from "@/contexts/PremiumContext";
 import type { Locale, UICopy } from "@/lib/copy";
 import { ITEM_GROUPS, type ItemExam } from "@/lib/exam/items";
 import { readyGroups, typeName, type ExamKit, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
@@ -106,8 +105,6 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
 
   const props: ExamScreen = { ui, locale, onClose: () => setScreen(null) };
   const { goal, Practice, Pick, Mock, Study, Past } = kit;
-  const { isPremium } = usePremium();
-  const locked = Boolean(kit.locks) && !isPremium;
   const back = screen?.at === "practice" && screen.typeId ? () => setScreen({ at: "types" }) : props.onClose;
   return (
     <>
@@ -128,7 +125,7 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
         <MenuCard data-exam-row="types" icon="types" tone="sky" label={ui.examTypes} onClick={() => setScreen({ at: "types" })} />
         {Study ? <MenuCard data-exam-row="study" icon="script" tone="violet" label={ui.examStudy} onClick={() => setScreen({ at: "study" })} /> : null}
         {/* 모의고사 화면이 있는 시험에만 생긴다. */}
-        {Mock ? <MenuCard data-exam-row="mock" icon="mock" tone="orange" label={ui.examMock} locked={locked} onClick={() => setScreen({ at: "mock" })} /> : null}
+        {Mock ? <MenuCard data-exam-row="mock" icon="mock" tone="orange" label={ui.examMock} onClick={() => setScreen({ at: "mock" })} /> : null}
         <MenuCard data-exam-row="past" icon="record" tone="gray" size="small" label={ui.examPast} onClick={() => setScreen({ at: "past" })} />
       </MenuCards>
       {screen?.at === "goal" && goal ? <goal.Screen {...props} /> : null}

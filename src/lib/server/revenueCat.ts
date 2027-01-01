@@ -12,7 +12,7 @@
  * the key is provisioned.
  */
 
-import { isPlanTier, planFromSubscriber, subscribedBeforeChatHidden, type PlanTier } from "@/lib/billing/plans";
+import { CHAT_HIDDEN_FROM, MOCK_ANALYSIS_HIDDEN_FROM, isPlanTier, planFromSubscriber, subscribedBefore, type PlanTier } from "@/lib/billing/plans";
 import { kvGetJson, kvSetJson } from "@/lib/server/kv";
 
 /** Long enough to keep a busy session off the API, short enough that a
@@ -55,14 +55,14 @@ export type NonSubscriptionPurchase = {
   productId: string;
 };
 
-/** 산 요금과, 채팅을 숨기기 전부터 구독 중인지(lib/aiChat.ts). */
-export type SubscriberPlan = { tier: PlanTier; keepsChat: boolean };
+/** 산 요금과, 채팅(lib/aiChat.ts)·모의고사 분석(lib/exam/opic/access.ts)을 숨기기 전부터 구독 중인지. */
+export type SubscriberPlan = { tier: PlanTier; keepsChat: boolean; keepsMock: boolean };
 
-const NOTHING_BOUGHT: SubscriberPlan = { tier: "free", keepsChat: false };
+const NOTHING_BOUGHT: SubscriberPlan = { tier: "free", keepsChat: false, keepsMock: false };
 
 function isSubscriberPlan(value: unknown): value is SubscriberPlan {
   const plan = value as Partial<SubscriberPlan> | null;
-  return typeof plan === "object" && plan !== null && isPlanTier(plan.tier) && typeof plan.keepsChat === "boolean";
+  return typeof plan === "object" && plan !== null && isPlanTier(plan.tier) && typeof plan.keepsChat === "boolean" && typeof plan.keepsMock === "boolean";
 }
 
 /**
@@ -102,7 +102,8 @@ export async function planInRevenueCat(appUserId: string): Promise<SubscriberPla
       startedAt: one.original_purchase_date,
       expiresAt: one.expires_date,
     }));
-    const plan: SubscriberPlan = { tier, keepsChat: tier !== "free" && subscribedBeforeChatHidden(spans) };
+    const keeps = (hiddenFrom: number) => tier !== "free" && subscribedBefore(hiddenFrom, spans);
+    const plan: SubscriberPlan = { tier, keepsChat: keeps(CHAT_HIDDEN_FROM), keepsMock: keeps(MOCK_ANALYSIS_HIDDEN_FROM) };
     await kvSetJson(cacheKey, plan, CACHE_TTL_SECONDS);
     return plan;
   } catch (error) {

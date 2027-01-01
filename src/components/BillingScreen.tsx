@@ -29,7 +29,7 @@ import {
 } from "@/lib/billing/billingService";
 import { formatPoints } from "@/lib/billing/points";
 import { FREE_CATALOG_TRIAL_COUNT, FREE_DAILY_CHAT_LIMIT } from "@/lib/billing/config";
-import { OPIC_MOCK_ANSWERS, PAID_TIERS, termsFor, type PlanTier } from "@/lib/billing/plans";
+import { PAID_TIERS, termsFor, type PlanTier } from "@/lib/billing/plans";
 import { monthlyImportPoints } from "@/lib/billing/videoPrep";
 import { PointsIcon } from "@/components/PointsIcon";
 import { PlanSheet } from "@/components/PlanSheet";
@@ -83,7 +83,7 @@ function planLines(terms: PlanSummary, ui: UICopy, { chat, video }: { chat: bool
     );
   }
   if (terms.monthlyOpicAnswers) {
-    lines.push(ui.planLineOpic.replace("{n}", String(Math.floor(terms.monthlyOpicAnswers / OPIC_MOCK_ANSWERS))).replace("{m}", String(terms.monthlyOpicAnswers)));
+    lines.push(ui.planLineOpic.replace("{n}", String(terms.monthlyOpicAnswers)));
   }
   if (terms.monthlyGrantPoints > 0) {
     lines.push(ui.planLinePoints.replace("{points}", String(terms.monthlyGrantPoints)));

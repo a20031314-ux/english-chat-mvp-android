@@ -29,8 +29,6 @@ export type ExamKit = {
   Pick?: (props: ExamScreen) => ReactNode;
   /** 실전 모의고사. 없으면 줄도 없음. */
   Mock?: (props: ExamScreen) => ReactNode;
-  /** 모의고사와 여럿 고르기가 유료인가 — 무료에게는 자물쇠를 보이고, 누르면 요금제 화면. */
-  locks?: true;
   /** 스크립트. start = 내 스크립트 목록만("mine") 또는 그 스크립트 하나. */
   Study?: (props: ExamScreen & { start?: "mine" | { script: string } }) => ReactNode;
   /** 기록. openId = 그 결과를 바로(오픽). */
