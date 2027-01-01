@@ -1,0 +1,154 @@
+{
+ "items": [
+  {
+   "id": "toefl-sentence-1",
+   "type": "sentence",
+   "lead": "I need to return these books today.",
+   "words": [
+    "do",
+    "you",
+    "know",
+    "when",
+    "the library",
+    "closes"
+   ],
+   "text": "Do you know when the library closes?",
+   "ko": "도서관이 언제 닫는지 아세요?"
+  },
+  {
+   "id": "toefl-sentence-2",
+   "type": "sentence",
+   "lead": "The professor changed the paper topic again.",
+   "words": [
+    "did",
+    "she",
+    "explain",
+    "why",
+    "the topic",
+    "was changed"
+   ],
+   "text": "Did she explain why the topic was changed?",
+   "ko": "주제가 왜 바뀌었는지 설명하셨어요?"
+  },
+  {
+   "id": "toefl-sentence-3",
+   "type": "sentence",
+   "lead": "How was the campus tour?",
+   "words": [
+    "the guide",
+    "who",
+    "showed us",
+    "around",
+    "was",
+    "very friendly"
+   ],
+   "text": "The guide who showed us around was very friendly.",
+   "ko": "우리를 안내해 준 가이드가 아주 친절했어요."
+  },
+  {
+   "id": "toefl-sentence-4",
+   "type": "sentence",
+   "lead": "I heard you joined a new study group.",
+   "words": [
+    "it",
+    "meets",
+    "in the cafeteria",
+    "every Tuesday",
+    "after class"
+   ],
+   "text": "It meets in the cafeteria every Tuesday after class.",
+   "ko": "매주 화요일 수업 뒤에 식당에서 모여요."
+  },
+  {
+   "id": "toefl-sentence-5",
+   "type": "sentence",
+   "lead": "Are you coming to the concert tonight?",
+   "words": [
+    "I",
+    "have to",
+    "finish",
+    "my lab report",
+    "first"
+   ],
+   "text": "I have to finish my lab report first.",
+   "ko": "먼저 실험 보고서를 끝내야 해요."
+  },
+  {
+   "id": "toefl-sentence-6",
+   "type": "sentence",
+   "lead": "My laptop stopped working this morning.",
+   "words": [
+    "have",
+    "you",
+    "asked",
+    "the help desk",
+    "to look at",
+    "it"
+   ],
+   "text": "Have you asked the help desk to look at it?",
+   "ko": "지원 창구에 봐 달라고 했어요?"
+  },
+  {
+   "id": "toefl-sentence-7",
+   "type": "sentence",
+   "lead": "I couldn't find Professor Kim in her office.",
+   "words": [
+    "she",
+    "told us",
+    "that",
+    "she",
+    "would be",
+    "at a conference"
+   ],
+   "text": "She told us that she would be at a conference.",
+   "ko": "학회에 가 계실 거라고 하셨어요."
+  },
+  {
+   "id": "toefl-sentence-8",
+   "type": "sentence",
+   "lead": "Did you enjoy the exhibition?",
+   "words": [
+    "it",
+    "was",
+    "the most interesting",
+    "one",
+    "I",
+    "have seen",
+    "this year"
+   ],
+   "text": "It was the most interesting one I have seen this year.",
+   "ko": "올해 본 것 중에 가장 흥미로웠어요."
+  },
+  {
+   "id": "toefl-sentence-9",
+   "type": "sentence",
+   "lead": "I'm looking for an apartment near campus.",
+   "words": [
+    "could",
+    "you",
+    "tell me",
+    "how much",
+    "you",
+    "want to pay"
+   ],
+   "text": "Could you tell me how much you want to pay?",
+   "ko": "얼마까지 낼 생각인지 말해 줄래요?"
+  },
+  {
+   "id": "toefl-sentence-10",
+   "type": "sentence",
+   "lead": "The bus was late again today.",
+   "words": [
+    "if",
+    "I",
+    "were",
+    "you,",
+    "I",
+    "would take",
+    "the subway"
+   ],
+   "text": "If I were you, I would take the subway.",
+   "ko": "저라면 지하철을 탈 거예요."
+  }
+ ]
+}
