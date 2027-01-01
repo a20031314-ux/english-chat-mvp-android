@@ -1,0 +1,73 @@
+kind: news
+title: Hirotan Forest, an Increasingly Rare ‘Satoyama’ School Connecting Rural Japanese Kids to Nature
+author: Yuko Aoyagi
+publisher: Global Voices
+year: 2014
+url: https://globalvoices.org/2014/10/23/hiros-forest-an-increasingly-rare-satoyama-school-connecting-rural-japanese-kids-to-nature/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: society
+words: basic
+grammar: verbal perfect
+date: 2014-10-23
+translator: Nevin Thompson
+originalUrl: https://jp.globalvoicesonline.org/2014/10/18/32565/
+
+# 
+A satoyama school in rural Toyama Prefecture Japan's Hokuriku “north lands” that was closed down earlier this spring has been given new life.
+= 일본 호쿠리쿠, ‘북쪽 땅’의 도야마현 시골에 있는 사토야마 학교가 올봄 문을 닫았다가 새 생명을 얻었다.
+~ rural=시골의; Prefecture=현(일본의 행정 구역)
+* closed down=문을 닫은:학교나 가게가 아주 없어졌다는 말이에요.
+
+Satoyama is a term rich with meaning in Japan, and broadly refers to an intensively cultivated land that blends in with the surrounding environment.
+= 사토야마는 일본에서 뜻이 깊은 말로, 둘레의 자연과 어우러지게 정성껏 가꾼 땅을 널리 이른다.
+~ broadly=넓게; intensively=집중해서; cultivated=가꾼, 경작한; surrounding=둘레의; environment=환경
+* blends in with=~와 어우러지다:둘레와 섞여 튀지 않는다는 말이에요.
+Much of rural Japan was once such satoyama, where wet rice cultivation not only depended on clean water flowing from the surrounding hills, but the rice fields played a keystone role in supporting a rich, vibrant ecosystem.
+= 한때 일본 시골의 많은 곳이 그런 사토야마였다. 벼농사는 둘레의 산에서 흘러오는 맑은 물에 기댔고, 논은 풍요롭고 생생한 생태계를 떠받치는 핵심 구실을 했다.
+~ cultivation=농사, 재배; keystone=핵심; vibrant=생생한; ecosystem=생태계
+* depended on=~에 기댔다:그것이 없으면 안 된다는 말이에요.
+
+A satoyama school, then, resided at the heart of a community, serving as a method for transferring important lessons about land stewardship to future generations who would continue to live in and help sustain the satoyama.
+= 사토야마 학교는 마을의 한가운데에서, 앞으로 그 땅에 살며 지켜 갈 다음 세대에게 땅을 돌보는 중요한 가르침을 전해 주는 구실을 했다.
+~ resided=자리했다; transferring=전하는; stewardship=맡아 돌봄; generations=세대; sustain=지속시키다
+As Japan's rural population declines, over the past two decades these schools have continued to shut down.
+= 일본 시골 인구가 줄면서, 지난 이십 년 동안 이런 학교는 계속 문을 닫았다.
+~ declines=줄다; population=인구; decades=십 년씩의 기간
+
+In the case of the Toyama school, a group of local parents, caregivers and other volunteers have resurrected the school and have called it Hirotan No Mori, or Hirotan Forest.
+= 도야마 학교의 경우, 그 지역 부모와 돌보는 사람, 자원봉사자들이 학교를 되살리고 ‘히로탄 노 모리’, 곧 히로탄 숲이라고 이름 지었다.
+~ caregivers=돌보는 사람; volunteers=자원봉사자; resurrected=되살린
+* In the case of=~의 경우에는:여럿 가운데 하나를 짚어 말할 때 써요.
+The repurposed school, now a community NGO, posts photos and information about classes and events on their Facebook page.
+= 이제 지역 시민 단체로 쓰임이 바뀐 이 학교는 수업과 행사 사진과 소식을 페이스북에 올린다.
+~ repurposed=쓰임을 바꾼; posts=올리다
+
+The purpose of Hirotan Forest is to provide local children of all ages the opportunity to experience nature.
+= 히로탄 숲의 목적은 나이와 상관없이 그 지역 아이들이 자연을 겪어 볼 기회를 주는 것이다.
+~ purpose=목적; provide=주다; opportunity=기회
+The school is located about 30 minutes by car from the small rural city of Takaoka in Toyama, quite close to the Japan Sea coast.
+= 학교는 도야마의 작은 시골 도시 다카오카에서 차로 30분쯤 떨어져 있고, 동해 바닷가와 꽤 가깝다.
+~ located=자리한; coast=바닷가
+
+Hirotan Forest gives kids a chance to experience the traditional pursuits of rural kids: digging up bamboo shoots, gathering to watch fireflies in June, and making traditional crafts out of bamboo.
+= 히로탄 숲은 아이들에게 시골 아이들이 예부터 하던 일을 해 볼 기회를 준다. 죽순을 캐고, 6월에 모여 반딧불이를 보고, 대나무로 전통 공예품을 만든다.
+~ pursuits=하는 일, 취미; gathering=모이는; fireflies=반딧불이; crafts=공예품; bamboo=대나무
+* bamboo shoots=죽순:땅에서 막 올라온 대나무 싹이에요.
+In November there are plans to give children the opportunity to build a treehouse in the forest.
+= 11월에는 아이들이 숲에 나무 위 집을 지어 볼 기회를 줄 계획이다.
+~ treehouse=나무 위에 지은 집
+
+The idea is to teach children about rural traditions while allowing them to experience a deeper connection with the natural world.
+= 시골의 전통을 가르치면서 아이들이 자연과 더 깊이 이어지게 하자는 생각이다.
+~ traditions=전통; allowing=~하게 하는; connection=이어짐
+The hope is to pass on methods of living within and protect their satoyama and at the same time learn how to enjoy both working and passing time in the surrounding forest.
+= 사토야마 안에서 살며 그것을 지키는 방법을 물려주고, 둘레의 숲에서 일하며 시간을 보내는 즐거움도 배우기를 바란다.
+~ methods=방법; protect=지키다
+* pass on=물려주다:아는 것이나 가진 것을 다음 사람에게 전한다는 말이에요.
+
+Ultimately, the satoyama school and Hirotan Forest are also all about preserving a way of life that is vanishing in the rest of Japan as the population ages.
+= 결국 사토야마 학교와 히로탄 숲은, 인구가 늙어 가면서 일본의 다른 곳에서 사라지고 있는 삶의 방식을 지키는 일이다.
+~ Ultimately=결국; preserving=지키는 것; vanishing=사라지는
+* way of life=삶의 방식:사람들이 살아가는 모습 전체를 말해요.

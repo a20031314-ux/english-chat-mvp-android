@@ -1,0 +1,80 @@
+kind: news
+title: The stork and the fisherman — a real life fable
+author: Arzu Geybullayeva
+publisher: Global Voices
+year: 2023
+url: https://globalvoices.org/2023/03/24/the-stork-and-the-fisherman-a-real-life-fable/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: nature
+words: basic
+grammar: perfect
+date: 2023-03-24
+
+# 
+The story of a Turkish fisherman Adem Yilmaz, also known as “uncle Adem,” and a stork named Yaren might sound like it's straight out of La Fontaine fables — children's fables popular in Western and Eastern Europe — but this relationship couldn't be more real.
+= ‘아뎀 삼촌’이라고도 하는 튀르키예 어부 아뎀 일마즈와 야렌이라는 황새의 이야기는, 서유럽과 동유럽에서 사랑받는 어린이 우화인 라퐁텐 우화에서 곧장 나온 것처럼 들릴지 모른다. 그러나 둘의 사이는 더없이 진짜다.
+~ fisherman=어부; stork=황새; fables=우화
+* couldn't be more=더할 나위 없이 ~이다:더 그럴 수 없을 만큼이라는 말이에요.
+The two have been meeting every year for the past twelve years in Eskikaraağaç village, Turkey.
+= 둘은 지난 열두 해 동안 해마다 튀르키예 에스키카라아치 마을에서 만나 왔다.
+Each year, around March, Yaren, visits Adem on his fishing boat during the stork's annual migration north, and the two pose for what has become an annual photo op.
+= 해마다 3월쯤 야렌은 북쪽으로 이동하는 길에 아뎀의 고깃배를 찾아오고, 둘은 이제 연례 행사가 된 사진을 찍으려고 자세를 잡는다.
+~ annual=해마다 하는; migration=이동; pose=자세를 잡다
+* photo op=사진 찍을 기회:photo opportunity를 줄인 말이에요.
+Adem welcomes Yaren with freshly caught fish from the lake.
+= 아뎀은 호수에서 갓 잡은 물고기로 야렌을 맞이한다.
+~ freshly=갓
+The duo has become a symbol of an unusual friendship but has also turned them into local celebrities.
+= 둘은 남다른 우정의 상징이 되었고, 그 지역의 유명 인사도 되었다.
+~ duo=한 쌍; unusual=남다른; celebrities=유명 인사
+* turned them into=둘을 ~로 만들었다:turn A into B는 A를 B가 되게 한다는 말이에요.
+There is even a documentary film called “Yaren,” that can be watched on YouTube.
+= 유튜브에서 볼 수 있는 ‘야렌’이라는 다큐멘터리 영화까지 있다.
+~ documentary=다큐멘터리
+
+This year, Yaren’s arrival was also a sign of hope and normalcy in the country that was hit by a devastating earthquake on February 6, taking more than 45,000 lives and leaving mass destruction behind.
+= 올해 야렌이 온 것은 희망과 평범한 일상의 신호이기도 했다. 이 나라는 2월 6일 끔찍한 지진을 겪어 4만 5천 명이 넘게 목숨을 잃고 큰 피해를 입었기 때문이다.
+~ arrival=도착; normalcy=평범한 상태; devastating=끔찍한, 파괴적인; earthquake=지진; destruction=파괴
+* was hit by=(재난을) 당했다:지진이나 태풍이 덮쳤을 때 써요.
+The stork arrived much later than expected, and many who have followed the story of Yaren and Adem over the years were growing worried, including the wildlife photographer Alper Tuydes who has been following Adem and Yaren for some time.
+= 황새는 예상보다 훨씬 늦게 왔고, 여러 해 동안 야렌과 아뎀의 이야기를 지켜본 많은 사람이 걱정하고 있었다. 한동안 둘을 따라다닌 야생 사진작가 알페르 튀이데시도 그랬다.
+~ expected=예상한; wildlife=야생 동물; photographer=사진작가
+But Yaren's arrival, albeit late, lifted the spirits of the country and its people.
+= 그러나 늦었을망정 야렌이 오자 온 나라 사람들의 기운이 살아났다.
+~ albeit=비록 ~일지라도
+* lifted the spirits of=~의 기운을 북돋웠다:기분을 밝게 해 주었다는 말이에요.
+“This image, by the nature and wildlife photographer Alper Tuydes, has given us hope for better days to come.
+= “자연과 야생을 찍는 사진작가 알페르 튀이데시의 이 사진은 우리에게 더 나은 날이 오리라는 희망을 주었다.
+~ image=사진, 모습
+Their story of loyalty and warm friendship feels medicinal,” wrote The Magger, a digital platform in Turkey that often writes about travel, culture, art, cinema, and music.
+= 둘의 의리와 따뜻한 우정 이야기는 약처럼 느껴진다.” 여행, 문화, 예술, 영화, 음악 이야기를 자주 다루는 튀르키예의 디지털 매체 더 매거는 이렇게 썼다.
+~ loyalty=의리, 충실함; medicinal=약이 되는
+
+Meanwhile, Yaren and his nesting partner, Nazli, have built a nest in Eskikaraağaç village, Turkey's location in the “European Stork Village Network”.
+= 그동안 야렌과 짝 나즐르는 에스키카라아치 마을에 둥지를 지었다. 이곳은 ‘유럽 황새 마을 네트워크’에 든 튀르키예 마을이다.
+~ Meanwhile=그동안; nesting=둥지를 트는; nest=둥지
+Villages that are part of the network are “designated for their exemplary dedication to the protection of the White Stork.”
+= 네트워크에 든 마을은 ‘황새 보호에 본보기가 될 만큼 힘쓴 곳으로 지정’된 마을이다.
+~ designated=지정된; exemplary=본보기가 되는; dedication=헌신; protection=보호
+They will remain in Eskikaraağaç for the next six months until they migrate back down south.
+= 둘은 다시 남쪽으로 떠날 때까지 앞으로 여섯 달을 에스키카라아치에서 지낼 것이다.
+~ remain=머물다; migrate=이동하다
+The village of Eskikaraağaç in the province of Bursa is on the route for tens of thousands of storks migrating from Africa to European countries via Turkey.
+= 부르사주의 에스키카라아치 마을은, 아프리카에서 튀르키예를 거쳐 유럽 여러 나라로 가는 수만 마리 황새의 길목에 있다.
+~ province=주, 지방; route=길; migrating=이동하는; via=~를 거쳐
+* tens of thousands of=수만의:만 단위의 많은 수를 말해요.
+For fans of Yaren, there is even a live feed overlooking his nest.
+= 야렌의 팬을 위해 둥지를 내려다보는 실시간 영상까지 있다.
+~ overlooking=내려다보는
+* live feed=실시간 영상:카메라가 그대로 내보내는 화면을 말해요.
+Last year, the duo nested three chicks.
+= 지난해 둘은 새끼 세 마리를 길렀다.
+~ nested=둥지에서 길렀다; chicks=새끼 새
+
+Two years ago, photographer Tuydes visited Adem and Yaren in May.
+= 두 해 전 5월에는 사진작가 튀이데시가 아뎀과 야렌을 찾아갔다.
+He filmed candid moments with Adem feeding Yaren and asking about Yaren's babies and his partner.
+= 그는 아뎀이 야렌에게 먹이를 주며 새끼들과 짝의 안부를 묻는 꾸밈없는 순간을 카메라에 담았다.
+~ candid=꾸밈없는; partner=짝

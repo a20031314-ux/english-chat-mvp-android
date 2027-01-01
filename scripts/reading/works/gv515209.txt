@@ -1,0 +1,76 @@
+kind: news
+title: Australian Kids Are Learning the Warumungu Language With a Radio Cockatoo’s Help
+author: Eduardo Avila
+publisher: Global Voices
+year: 2015
+url: https://globalvoices.org/2015/04/03/australian-kids-are-learning-the-warumungu-language-with-radio-cockatoos-help/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: society
+words: basic
+grammar: compare verbal passive
+date: 2015-04-03
+
+# 
+Thanks to the help of a songwriting duo and their fictional white cockatoo named Pinangkarl, the children from the Barkly region in Australia's Northern Territory are singing and laughing their way to learning more about the Warumungu language and culture.
+= 노래를 짓는 두 사람과 그들이 만들어 낸 흰 앵무새 피낭카를 덕분에, 오스트레일리아 노던 준주 바클리 지역 아이들은 노래하고 웃으며 와루뭉구 언어와 문화를 더 배워 가고 있다.
+~ songwriting=노래를 짓는; duo=두 사람; fictional=지어낸; cockatoo=앵무새의 한 종류
+
+The radio program and audio podcast “Pinarra Aku” is the creation of Kathy Burns and Rosemary Plummer, a teacher and traditional owner, who have been working as a team writing songs for educational use since 2011.
+= 라디오 프로그램이자 팟캐스트인 ‘피나라 아쿠’는 교사이자 그 땅의 전통 소유자인 캐시 번스와 로즈메리 플러머가 만들었다. 두 사람은 2011년부터 한 팀으로 교육에 쓸 노래를 지어 왔다.
+~ creation=창작품; educational=교육의; traditional=전통의
+The white cockatoo serves as a central character in the program, introducing the children to the language and culture through interactive songs and short stories.
+= 흰 앵무새는 프로그램의 중심 인물로, 함께 부르는 노래와 짧은 이야기로 아이들에게 언어와 문화를 알려 준다.
+~ central=중심의; introducing=소개하는; interactive=함께 참여하는
+* serves as=~ 구실을 하다:어떤 역할로 쓰인다는 말이에요.
+It is a bird that can be seen flying overhead throughout in the region, and the name “Pinangkarl” means “knowledge and understanding.”
+= 이 새는 그 지역 어디서나 머리 위로 날아가는 것을 볼 수 있고, ‘피낭카를’이라는 이름은 ‘앎과 이해’라는 뜻이다.
+~ overhead=머리 위로; region=지역
+
+Burns and Plummer saw the immediate need for supplemental language learning opportunities because Aboriginal languages are not mandatory subjects in schools.
+= 원주민 언어는 학교 필수 과목이 아니기 때문에, 번스와 플러머는 언어를 더 배울 기회가 당장 필요하다고 보았다.
+~ immediate=당장의; supplemental=보충하는; opportunities=기회; mandatory=의무인
+Focusing on primary school-aged children is also part of the educational strategy.
+= 초등학교 나이 아이들에게 초점을 맞추는 것도 교육 전략의 하나다.
+~ strategy=전략
+
+By producing these fun children shows with special themed episodes, schools and households have better access to regular culturally-sensitive language lessons.
+= 주제가 있는 특별한 편이 담긴 이 재미있는 어린이 프로그램 덕에, 학교와 가정은 문화를 존중하는 언어 수업을 꾸준히 더 쉽게 만날 수 있다.
+~ themed=주제가 있는; episodes=(방송의) 한 편; households=가정; access=이용, 접근
+The program is part of a project by Barkly Regional Arts, and Burns said that they “see language as a living language.
+= 이 프로그램은 바클리 지역 예술 단체가 벌이는 사업의 하나이고, 번스는 이렇게 말했다. “우리는 언어를 살아 있는 것으로 봅니다.
+~ Regional=지역의
+And that's how we approach language, rather than material that becomes shelved/archived.”
+= 우리는 언어를 그렇게 대합니다. 책꽂이에 꽂아 보관해 두는 자료가 아니라요.”
+~ approach=다가가다, 대하다; shelved=책꽂이에 넣어 둔; archived=보관된
+* rather than=~가 아니라:둘 가운데 앞의 것을 고른다는 말이에요.
+
+The program also provides a learning guide that can be downloaded so that children can follow along the program.
+= 아이들이 프로그램을 따라갈 수 있도록 내려받을 수 있는 학습 안내서도 준다.
+~ provides=제공하다; guide=안내서
+* follow along=따라가다:들으면서 같이 읽거나 한다는 말이에요.
+Whenever clapsticks are heard, the children know when to turn the page to continue to the next lesson.
+= 클랩스틱 소리가 들리면 아이들은 책장을 넘겨 다음 과로 갈 때라는 것을 안다.
+~ clapsticks=맞부딪쳐 소리 내는 나무 막대
+Children are able to draw pictures, write the language words, follow along with the lyrics, or read the bedtime stories, written by local community members.
+= 아이들은 그림을 그리고, 그 언어의 낱말을 쓰고, 노랫말을 따라가고, 마을 사람들이 쓴 잠자리 이야기를 읽을 수 있다.
+~ lyrics=노랫말; bedtime=잠잘 시간; community=지역 사회
+
+“Pinarra Aku” currently airs weekly on 8ccc radio located in the town of Tennant Creek, and can be live streamed from the station's website.
+= ‘피나라 아쿠’는 지금 테넌트크리크에 있는 8ccc 라디오에서 매주 방송되고, 방송국 웹사이트에서 실시간으로 들을 수도 있다.
+~ currently=지금; airs=방송되다; located=자리한; streamed=실시간으로 내보내는
+Having the programs available for download on demand is also part of the strategy to reach as many children, parents, and teachers as possible.
+= 원할 때 프로그램을 내려받게 한 것도, 되도록 많은 아이와 부모, 교사에게 닿으려는 전략이다.
+~ available=이용할 수 있는
+* on demand=원할 때 바로:찾는 사람이 바라는 때에 준다는 말이에요.
+The team tries to make the files accessible with the size not too large for download, and so that it can also be sent via email if necessary because of the region's lack of widespread broadband internet.
+= 이 지역에는 빠른 인터넷이 널리 깔려 있지 않아서, 팀은 내려받기에 너무 크지 않고 필요하면 이메일로도 보낼 수 있게 파일을 만들려고 애쓴다.
+~ accessible=이용하기 쉬운; widespread=널리 퍼진
+* lack of=~의 부족:필요한 것이 모자란다는 말이에요.
+
+The success of the program has Burns and Plummer thinking about how to make the program grow.
+= 프로그램이 성공하자 번스와 플러머는 프로그램을 어떻게 키울지 궁리하고 있다.
+“We hope that ‘Pinarra Aku’ inspires more people to become involved with the show, so that other Barkly languages can be taught,” Burns said.
+= 번스는 말했다. “‘피나라 아쿠’를 보고 더 많은 사람이 참여해서 바클리의 다른 언어도 가르칠 수 있게 되기를 바랍니다.”
+~ inspires=마음을 움직이다; involved=참여하는

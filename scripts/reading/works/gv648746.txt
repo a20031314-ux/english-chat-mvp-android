@@ -1,0 +1,91 @@
+kind: news
+title: Why pilgrims from India and Nepal throng to see an orchid that blooms in April
+author: Sanjib Chaudhary
+publisher: Global Voices
+year: 2018
+url: https://globalvoices.org/2018/04/28/why-pilgrims-from-india-and-nepal-throng-to-see-an-orchid-that-blooms-in-april/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: perfect participle passive
+date: 2018-04-28
+
+# 
+An orchid that blooms around mid-April in a garden of historical and cultural significance in Siraha, eastern Nepal attracts hordes of pilgrims from both India and Nepal every year.
+= 네팔 동부 시라하에는 역사와 문화에서 뜻깊은 정원이 있는데, 4월 중순쯤 그곳에 피는 난초를 보러 해마다 인도와 네팔에서 순례자가 떼 지어 온다.
+~ orchid=난초; blooms=피다; significance=중요성, 뜻; attracts=끌다; pilgrims=순례자
+* hordes of=떼 지은:아주 많은 사람이 몰려오는 모습을 말해요.
+
+The locals in the area of the garden, known as the Salahesh Fulbari, believe that the flower blooms on the very first day of the year, 1st of Baishakh (the first month in the Nepali Calendar).
+= 살라헤시 풀바리라고 하는 이 정원 둘레에 사는 사람들은, 그 꽃이 한 해의 첫날인 바이샤크(네팔 달력의 첫 달) 1일에 핀다고 믿는다.
+~ locals=그곳 사람들; Calendar=달력
+According to legend, the orchid symbolizes the garland offered to the folk hero Salahesh by his beloved malin (a Maithili word for a female gardener).
+= 전설에 따르면 이 난초는 민간의 영웅 살라헤시에게 그가 사랑한 말린(여자 정원사를 뜻하는 마이틸리어)이 바친 꽃목걸이를 상징한다.
+~ legend=전설; garland=꽃목걸이; symbolizes=상징하다; folk=민간의; beloved=사랑하는
+
+Not much has been written about Salahesh, also known as Sailesh (the king of mountains) and Jayavardhan.
+= 사일레시(산의 왕), 자야바르단이라고도 하는 살라헤시에 대해서는 글로 남은 것이 많지 않다.
+However, in the southern plains of eastern Nepal and adjoining states in Bihar of India, there are many folklore stories featuring Salahesh and his adventures.
+= 그러나 네팔 동부의 남쪽 평야와 이웃한 인도 비하르주에는 살라헤시와 그의 모험을 담은 옛이야기가 많다.
+~ plains=평야; adjoining=맞닿은; folklore=민간전승; adventures=모험; featuring=나오는
+Different versions of folktales handed down from one generation to the other talk about Salahesh’s bravery and his love for his malin.
+= 세대에서 세대로 전해 내려온 여러 가지 옛이야기가 살라헤시의 용기와 말린을 향한 사랑을 들려준다.
+~ versions=(이야기의) 갈래; folktales=옛이야기; bravery=용기
+* handed down=전해 내려온:할머니가 어머니에게 주듯 뒤로 물려준다는 말이에요.
+
+According to one legend, Salahesh used to visit the Salahesh Fulbari to pick flowers for use in religious rituals after performing his ablutions.
+= 한 전설에 따르면, 살라헤시는 몸을 씻는 의식을 마친 뒤 종교 의식에 쓸 꽃을 따러 살라헤시 풀바리를 찾곤 했다.
+~ religious=종교의; rituals=의식; ablutions=몸을 씻는 의식
+* used to=~하곤 했다:지금은 아니지만 예전에 되풀이한 일을 말해요.
+He would meet four sisters who were gardeners there, and in due course, he fell in love with one of them.
+= 그는 그곳에서 정원사인 네 자매를 만나곤 했고, 이윽고 그 가운데 한 사람을 사랑하게 되었다.
+* in due course=때가 되자:시간이 지나 자연스럽게 일어난 일을 말해요.
+The orchid which blooms in mid-April every year, according to locals, symbolizes that love.
+= 사람들 말로는, 해마다 4월 중순에 피는 난초가 그 사랑을 상징한다.
+Young couples visit the garden on the Nepali New Year’s Day to receive blessings for their love and express hope that their love would last long just like that of Salahesh and his gardener love.
+= 젊은 연인들은 네팔 새해 첫날 이 정원을 찾아 사랑을 축복받고, 살라헤시와 정원사의 사랑처럼 오래가기를 빈다.
+~ couples=연인, 부부; blessings=축복; express=나타내다; last=오래가다
+
+# 
+According to many stories about Salahesh, he was a Dusadh, a member of the so-called untouchable community.
+= 살라헤시에 관한 여러 이야기에서 그는 두사드, 곧 이른바 불가촉천민 집단의 사람이었다.
+~ so-called=이른바; untouchable=불가촉천민(인도와 네팔의 신분 제도에서 차별받던 사람들); community=집단, 공동체
+He is also claimed, however, by the Danuwar community.
+= 그러나 다누와르 사람들도 그가 자기네 사람이라고 한다.
+~ claimed=제 것이라고 주장한
+But Salahesh is worshipped by all, irrespective of caste and ethnicity.
+= 하지만 살라헤시는 신분과 민족을 가리지 않고 모두가 받든다.
+~ worshipped=숭배받는; caste=(힌두교 사회의) 신분; ethnicity=민족
+* irrespective of=~와 상관없이:regardless of와 같은 뜻이에요.
+With time, he has evolved for several communities from a Dalit hero into a demigod.
+= 세월이 흐르며 여러 집단에서 그는 달리트의 영웅에서 반은 신인 존재가 되었다.
+~ evolved=바뀌어 온; several=여러; demigod=반신(반은 신인 존재)
+
+While hundreds of thousands of pilgrims flock to the Salahesh Fulbari each year to get a glimpse of the famous flower and worship Salahesh and malin, science says something else.
+= 해마다 수십만 명의 순례자가 그 유명한 꽃을 한번 보고 살라헤시와 말린을 받들려고 살라헤시 풀바리로 몰려들지만, 과학은 다른 말을 한다.
+~ glimpse=언뜻 봄; worship=숭배하다
+* flock to=~로 몰려들다:새 떼가 모이듯 사람이 모인다는 말이에요.
+
+Although the locals claim that the flower blooms in the early morning on the 1st of Baishakh and wilts in the evening, the orchid blooms appear before the onset of the New Year.
+= 사람들은 이 꽃이 바이샤크 1일 이른 아침에 피고 저녁에 시든다고 하지만, 난초 꽃은 새해가 되기 전에 이미 핀다.
+~ wilts=시들다; onset=시작; appear=나타나다
+
+The Nepali government’s Department of Plant Resources have identified the flower as the orchid Dendrobium aphyllum and the famed tree on which the flowers bloom as bishopwood, locally known as haram.
+= 네팔 정부의 식물 자원국은 이 꽃이 덴드로비움 아필룸이라는 난초이고, 꽃이 피는 그 유명한 나무는 그곳에서 하람이라고 하는 비숍우드라고 밝혔다.
+~ Resources=자원; identified=밝혀낸; famed=이름난
+
+Also known as hooded orchid, this species was discovered by William Roxburgh in southern India.
+= 두건 난초라고도 하는 이 종은 윌리엄 록스버그가 인도 남부에서 발견했다.
+~ hooded=두건을 쓴; species=(생물의) 종; discovered=발견된
+It is found in India, Nepal, Bhutan, Burma, China, Thailand, Laos, Cambodia, Vietnam, and Malaysia.
+= 인도, 네팔, 부탄, 미얀마, 중국, 태국, 라오스, 캄보디아, 베트남, 말레이시아에서 자란다.
+
+While the myth about the flower's species and the timing of its blooming and subsequent wilting in the Salahesh Fulbari has been busted, deep-rooted faith and obeisance to demigod Salahesh keep people from visiting the garden before and after the Nepali New Year's Day.
+= 살라헤시 풀바리에 피는 꽃의 종류와, 꽃이 피고 시드는 때에 대한 믿음은 사실이 아닌 것으로 밝혀졌다. 그래도 반신 살라헤시를 향한 깊은 믿음과 공경 때문에 사람들은 네팔 새해 첫날 앞뒤로는 정원을 찾지 않는다.
+~ myth=사실이 아닌 믿음, 신화; subsequent=뒤이은; busted=거짓으로 드러난; deep-rooted=뿌리 깊은; obeisance=공경
+* keep people from=사람들이 ~하지 않게 하다:keep A from -ing 꼴로 막는다는 뜻이에요.
+And they continue flocking to the Salahesh Fulbari to see this strange and legendary flower that blooms early in the morning and wilts in the evening, only on the 1st day of the Nepali New Year, as per their belief.
+= 그리고 사람들은 네팔 새해 첫날에만, 이른 아침에 피고 저녁에 시든다고 믿는 이 신기한 전설의 꽃을 보러 지금도 살라헤시 풀바리로 몰려든다.
+~ legendary=전설의; belief=믿음

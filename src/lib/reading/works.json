@@ -101,6 +101,36 @@
   ]
  },
  {
+  "id": "gv585446",
+  "kind": "news",
+  "title": "For Migrants of All Kinds, the Football Pitch Can Be a Place of Real Empathy",
+  "author": "Lova Rakotomalala",
+  "publisher": "Global Voices",
+  "year": 2016,
+  "url": "https://globalvoices.org/2016/11/08/for-migrants-of-all-kinds-the-football-pitch-can-be-a-place-of-real-empathy/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 1,
+  "topic": "sports",
+  "words": "basic",
+  "grammar": [
+   "verbal",
+   "modal"
+  ],
+  "date": "2016-11-08",
+  "parts": [
+   {
+    "first": "I have a confession to make: I am horrible at playing football."
+   },
+   {
+    "first": "The games are usually friendly, but still quite competitive."
+   },
+   {
+    "first": "While I was in Madagascar a few weeks ago my cousins and I came across a fierce game of football being played between young kids on the beach at Ramena, a fishing village on the north coast."
+   }
+  ]
+ },
+ {
   "id": "gv834917",
   "kind": "news",
   "title": "‘It was the cow that built your school’: Mama Anna’s grassroots revolution on Mount Meru, Tanzania",
@@ -617,6 +647,552 @@
   ]
  },
  {
+  "id": "gv494993",
+  "kind": "news",
+  "title": "Hirotan Forest, an Increasingly Rare ‘Satoyama’ School Connecting Rural Japanese Kids to Nature",
+  "author": "Yuko Aoyagi",
+  "publisher": "Global Voices",
+  "year": 2014,
+  "url": "https://globalvoices.org/2014/10/23/hiros-forest-an-increasingly-rare-satoyama-school-connecting-rural-japanese-kids-to-nature/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "society",
+  "words": "basic",
+  "grammar": [
+   "verbal",
+   "perfect"
+  ],
+  "date": "2014-10-23",
+  "translator": "Nevin Thompson",
+  "originalUrl": "https://jp.globalvoicesonline.org/2014/10/18/32565/",
+  "parts": [
+   {
+    "first": "A satoyama school in rural Toyama Prefecture Japan's Hokuriku “north lands” that was closed down earlier this spring has been given new life."
+   }
+  ]
+ },
+ {
+  "id": "gv500126",
+  "kind": "news",
+  "title": "A Little Library That's Making a Big Difference in Grenada",
+  "author": "Janine Mendes-Franco",
+  "publisher": "Global Voices",
+  "year": 2014,
+  "url": "https://globalvoices.org/2014/12/04/volunteer-library-mt-zion-makes-difference-in-grenada/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "society",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "relative"
+  ],
+  "date": "2014-12-04",
+  "parts": [
+   {
+    "first": "There's a library in Grenada that's quite out of the ordinary."
+   }
+  ]
+ },
+ {
+  "id": "gv502994",
+  "kind": "news",
+  "title": "Traditional Iñupiaq Story Comes To Life Through Video Game",
+  "author": "Eduardo Avila",
+  "publisher": "Global Voices",
+  "year": 2014,
+  "url": "https://globalvoices.org/2014/12/31/traditional-inupiaq-story-comes-to-life-through-video-game/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "participle",
+   "verbal"
+  ],
+  "date": "2014-12-31",
+  "parts": [
+   {
+    "first": "A traditional Iñupiaq story called Kunuuksaayuka told by Robert Nasruk Cleveland and documented in the book “Stories of the Black River People” has now taken a new life in the form of a video game for PC and other popular gaming consoles."
+   }
+  ]
+ },
+ {
+  "id": "gv515209",
+  "kind": "news",
+  "title": "Australian Kids Are Learning the Warumungu Language With a Radio Cockatoo’s Help",
+  "author": "Eduardo Avila",
+  "publisher": "Global Voices",
+  "year": 2015,
+  "url": "https://globalvoices.org/2015/04/03/australian-kids-are-learning-the-warumungu-language-with-radio-cockatoos-help/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "society",
+  "words": "basic",
+  "grammar": [
+   "compare",
+   "verbal",
+   "passive"
+  ],
+  "date": "2015-04-03",
+  "parts": [
+   {
+    "first": "Thanks to the help of a songwriting duo and their fictional white cockatoo named Pinangkarl, the children from the Barkly region in Australia's Northern Territory are singing and laughing their way to learning more about the Warumungu language and culture."
+   }
+  ]
+ },
+ {
+  "id": "gv539524",
+  "kind": "news",
+  "title": "An Animated History of How the Cherokee Have Adapted Their Language for Technology",
+  "author": "Eduardo Avila",
+  "publisher": "Global Voices",
+  "year": 2015,
+  "url": "https://globalvoices.org/2015/09/10/an-animated-history-of-how-the-cherokee-have-adapted-their-language-for-technology/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "passive",
+   "verbal"
+  ],
+  "date": "2015-09-10",
+  "parts": [
+   {
+    "first": "Throughout history, whenever a new communication technology was introduced into society, the Cherokee people have ensured that their written language could adapt."
+   }
+  ]
+ },
+ {
+  "id": "gv565517",
+  "kind": "news",
+  "title": "Meet the Filipino Scientist Who Invented the Videophone in 1954",
+  "author": "Mong Palatino",
+  "publisher": "Global Voices",
+  "year": 2016,
+  "url": "https://globalvoices.org/2016/04/02/meet-the-filipino-scientist-who-invented-the-videophone-in-1954/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "science",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "verbal",
+   "relative"
+  ],
+  "date": "2016-04-02",
+  "parts": [
+   {
+    "first": "This is neither an April Fools’ joke nor a viral Internet hoax."
+   }
+  ]
+ },
+ {
+  "id": "gv586618",
+  "kind": "news",
+  "title": "Emojis Created for and by Indigenous Peoples in Latin America",
+  "author": "Eduardo Avila",
+  "publisher": "Global Voices",
+  "year": 2016,
+  "url": "https://globalvoices.org/2016/09/20/emojis-created-for-and-by-indigenous-peoples-in-latin-america/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "perfect",
+   "verbal",
+   "participle"
+  ],
+  "date": "2016-09-20",
+  "parts": [
+   {
+    "first": "Across Latin America, indigenous language digital activists are taking the lead by creating culturally diverse emojis available for use in electronic communication as a way to promote their native culture and language."
+   }
+  ]
+ },
+ {
+  "id": "gv599169",
+  "kind": "news",
+  "title": "Explore the Lesser Known Part of Madagascar: The Amber Mountain National Park",
+  "author": "Anthony En Decouverte",
+  "publisher": "Global Voices",
+  "year": 2016,
+  "url": "https://globalvoices.org/2016/12/31/explore-the-lesser-known-part-of-madagascar-the-amber-mountain-national-park/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "compare",
+   "verbal"
+  ],
+  "date": "2016-12-31",
+  "translator": "Clara G",
+  "originalUrl": "https://fr.globalvoices.org/2016/11/25/203827/",
+  "parts": [
+   {
+    "first": "Amber Mountain, Madagascar’s first natural park, is one of the most intriguing protected areas to explore in the country — mainly due to its reputation of being a great centre of biodiversity."
+   }
+  ]
+ },
+ {
+  "id": "gv601127",
+  "kind": "news",
+  "title": "Discarded Plastic Bottles Become Blooming Plant Barricades at an Indian Railway Station",
+  "author": "Rezwan",
+  "publisher": "Global Voices",
+  "year": 2017,
+  "url": "https://globalvoices.org/2017/01/18/discarded-plastic-bottles-become-blooming-plant-barricades-at-an-indian-railway-station/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "environment",
+  "words": "basic",
+  "grammar": [
+   "passive"
+  ],
+  "date": "2017-01-18",
+  "parts": [
+   {
+    "first": "Back in 2002, India banned the use of plastic bags to protect the environment and maintain the free flow of sewers."
+   }
+  ]
+ },
+ {
+  "id": "gv612212",
+  "kind": "news",
+  "title": "How a 1970s Polish TV Cartoon Can Help Promote Science, Technology, Engineering and Math Education Today",
+  "author": "Filip Stojanovski",
+  "publisher": "Global Voices",
+  "year": 2017,
+  "url": "https://globalvoices.org/2017/04/22/how-a-1970s-polish-tv-cartoon-can-help-promote-science-technology-engineering-and-math-education-today/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "participle"
+  ],
+  "date": "2017-04-22",
+  "parts": [
+   {
+    "first": "How can Science, Technology, Engineering and Math or STEM subjects become more appealing to children?"
+   }
+  ]
+ },
+ {
+  "id": "gv612595",
+  "kind": "news",
+  "title": "Hungary's LEGO Love Affair Began with an Animated Cartoon",
+  "author": "Filip Stojanovski",
+  "publisher": "Global Voices",
+  "year": 2017,
+  "url": "https://globalvoices.org/2017/06/12/hungarys-lego-love-affair-began-with-an-animated-cartoon/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "passive",
+   "verbal"
+  ],
+  "date": "2017-06-12",
+  "parts": [
+   {
+    "first": "Decades before the Lego Movie became a global blockbuster, a studio in Communist Hungary was using LEGO bricks to make high-quality animated cartoons."
+   }
+  ]
+ },
+ {
+  "id": "gv619684",
+  "kind": "news",
+  "title": "Photos Capture the Delicate Beauty of Nepal's Butterflies",
+  "author": "Sanjib Chaudhary",
+  "publisher": "Global Voices",
+  "year": 2017,
+  "url": "https://globalvoices.org/2017/06/20/photos-capture-the-delicate-beauty-of-nepals-butterflies/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "verbal",
+   "participle"
+  ],
+  "date": "2017-06-20",
+  "parts": [
+   {
+    "first": "The Himalayan country of Nepal has always fascinated trekkers, climbers, wildlife lovers and adrenaline junkies."
+   }
+  ]
+ },
+ {
+  "id": "gv628451",
+  "kind": "news",
+  "title": "The Population of Nepal’s Naumuthe Cow, One of the World’s Smallest Cattle Breeds, Is Dwindling",
+  "author": "Sanjib Chaudhary",
+  "publisher": "Global Voices",
+  "year": 2017,
+  "url": "https://globalvoices.org/2017/09/08/the-population-of-nepals-naumuthe-cow-one-of-the-worlds-smallest-cattle-breeds-is-dwindling/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "compare"
+  ],
+  "date": "2017-09-08",
+  "parts": [
+   {
+    "first": "The Achhami or “naumuthe” cow is one of the world’s smallest cattle breeds."
+   }
+  ]
+ },
+ {
+  "id": "gv644181",
+  "kind": "news",
+  "title": "An Interactive ‘Garden’ Lets You Travel the World Through Radio Broadcasts",
+  "author": "Thalita Alves",
+  "publisher": "Global Voices",
+  "year": 2018,
+  "url": "https://globalvoices.org/2018/03/03/an-interactive-garden-lets-you-travel-the-world-through-radio-broadcasts/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "science",
+  "words": "basic",
+  "grammar": [
+   "relative"
+  ],
+  "date": "2018-03-03",
+  "parts": [
+   {
+    "first": "There’s a world of sounds out there to explore, and one online project out of the Netherlands lets you do just that."
+   }
+  ]
+ },
+ {
+  "id": "gv648746",
+  "kind": "news",
+  "title": "Why pilgrims from India and Nepal throng to see an orchid that blooms in April",
+  "author": "Sanjib Chaudhary",
+  "publisher": "Global Voices",
+  "year": 2018,
+  "url": "https://globalvoices.org/2018/04/28/why-pilgrims-from-india-and-nepal-throng-to-see-an-orchid-that-blooms-in-april/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "perfect",
+   "participle",
+   "passive"
+  ],
+  "date": "2018-04-28",
+  "parts": [
+   {
+    "first": "An orchid that blooms around mid-April in a garden of historical and cultural significance in Siraha, eastern Nepal attracts hordes of pilgrims from both India and Nepal every year."
+   },
+   {
+    "first": "According to many stories about Salahesh, he was a Dusadh, a member of the so-called untouchable community."
+   }
+  ]
+ },
+ {
+  "id": "gv661464",
+  "kind": "news",
+  "title": "A conversation with Gyani Maiya Sen, one of the last speakers of a dying Nepali language",
+  "author": "Sanjib Chaudhary",
+  "publisher": "Global Voices",
+  "year": 2018,
+  "url": "https://globalvoices.org/2018/11/11/a-conversation-with-gyani-maiya-sen-one-of-the-last-speakers-of-a-dying-nepali-language/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "participle"
+  ],
+  "date": "2018-11-11",
+  "parts": [
+   {
+    "first": "For years, people knew very little about the Kusunda language of western and central Nepal."
+   },
+   {
+    "title": "No hooves, only claws",
+    "first": "As we started talking to Gyani Maiya and she started telling us about their culture and tradition, a stray cow entered the barn."
+   }
+  ]
+ },
+ {
+  "id": "gv690473",
+  "kind": "news",
+  "title": "A favourite Nepali hard cheese finds favour with canines",
+  "author": "Sanjib Chaudhary",
+  "publisher": "Global Voices",
+  "year": 2019,
+  "url": "https://globalvoices.org/2019/11/24/a-favourite-nepali-hard-cheese-finds-favour-with-canines/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "business",
+  "words": "basic",
+  "grammar": [
+   "perfect",
+   "passive"
+  ],
+  "date": "2019-11-24",
+  "parts": [
+   {
+    "first": "As you pass by the misty Kanyam tea gardens in the Ilam District of eastern Nepal, you will come across bunches of hard cheese hanging in most of the shops."
+   }
+  ]
+ },
+ {
+  "id": "gv691702",
+  "kind": "news",
+  "title": "Encounters with devils, angels and saints on the streets of the Czech Republic",
+  "author": "Filip Noubel",
+  "publisher": "Global Voices",
+  "year": 2019,
+  "url": "https://globalvoices.org/2019/12/05/encounters-with-devils-angels-and-saints-on-the-streets-of-the-czech-republic/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "perfect",
+   "passive"
+  ],
+  "date": "2019-12-05",
+  "parts": [
+   {
+    "first": "On the evening of December 5, the streets and squares of the Czech Republic fill with unusual characters: devils, angels and saints wearing tall hats."
+   }
+  ]
+ },
+ {
+  "id": "gv693534",
+  "kind": "news",
+  "title": "Long live Večerníček: The enduring appeal of a 55-year-old Czech children's television show",
+  "author": "Filip Noubel",
+  "publisher": "Global Voices",
+  "year": 2020,
+  "url": "https://globalvoices.org/2020/01/02/long-live-vecernicek-the-enduring-appeal-of-a-55-year-old-czech-childrens-television-show/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "perfect",
+   "participle",
+   "relative"
+  ],
+  "date": "2020-01-02",
+  "parts": [
+   {
+    "first": "Today, January 2, the Czech Republic celebrates the 55th anniversary of Večerníček, one of its most famous children television shows, which has gained cult status and become a major touchstone in Czech identity."
+   }
+  ]
+ },
+ {
+  "id": "gv695182",
+  "kind": "news",
+  "title": "Yorùbá loanwords: How languages evolve",
+  "author": "Aremu Adeola, Jr.",
+  "publisher": "Global Voices",
+  "year": 2020,
+  "url": "https://globalvoices.org/2020/01/21/yoruba-loanwords-how-languages-evolve/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "modal",
+   "passive"
+  ],
+  "date": "2020-01-21",
+  "parts": [
+   {
+    "first": "Relationships between languages have existed for hundreds of years."
+   },
+   {
+    "first": "One of the challenges with the Yorùbá language with regard to loanwords is that native speakers themselves love translating Yorùbá words into English and using them in sentences instead of the original Yorùbá word."
+   }
+  ]
+ },
+ {
+  "id": "gv695390",
+  "kind": "news",
+  "title": "Red palm fruit flourishes in Côte d'Ivoire, despite national shortage",
+  "author": "Jeslyn Lemke",
+  "publisher": "Global Voices",
+  "year": 2020,
+  "url": "https://globalvoices.org/2020/01/27/red-palm-fruit-flourishes-in-cote-divoire-despite-national-shortage/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "business",
+  "words": "basic",
+  "grammar": [
+   "compare"
+  ],
+  "date": "2020-01-27",
+  "parts": [
+   {
+    "first": "Côte d'Ivoire recently announced a plan to triple its palm oil production without endangering more indigenous forests, but the plan “may seem unrealistic” due to low yields and diminishing lands, according to a 2019 article from Radio France Internationale (RFI)."
+   },
+   {
+    "first": "In the busy, sprawling markets, red palm oil is often sold in open-air stands in recycled plastic bottles by women."
+   }
+  ]
+ },
+ {
+  "id": "gv695416",
+  "kind": "news",
+  "title": "A sea of red: Celebrating the Chinese New Year",
+  "author": "Filip Noubel",
+  "publisher": "Global Voices",
+  "year": 2020,
+  "url": "https://globalvoices.org/2020/01/25/a-sea-of-red-celebrating-the-chinese-new-year/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "participle"
+  ],
+  "date": "2020-01-25",
+  "parts": [
+   {
+    "first": "The Chinese New Year is a holiday rooted in agricultural traditions that celebrate the end of the long winter months."
+   },
+   {
+    "first": "The celebration takes its origins from a legend featuring a mythical beast called the Nian that would attack villagers and eat them — until an old man, who happened to be wearing red, announced he would guard the village at night by setting off firecrackers, which scared the monster away."
+   }
+  ]
+ },
+ {
   "id": "gv754568",
   "kind": "news",
   "title": "Enda, Kenya’s first running shoe brand hopes to make it big in the global sports scene",
@@ -640,6 +1216,29 @@
    },
    {
     "first": "By mid-2021, the company had partnered with a local beer manufacturing company to produce a running trainer brand that would endear the general populace, support local businesses, and honor Kenya’s athletes."
+   }
+  ]
+ },
+ {
+  "id": "gv783890",
+  "kind": "news",
+  "title": "The stork and the fisherman — a real life fable",
+  "author": "Arzu Geybullayeva",
+  "publisher": "Global Voices",
+  "year": 2023,
+  "url": "https://globalvoices.org/2023/03/24/the-stork-and-the-fisherman-a-real-life-fable/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "perfect"
+  ],
+  "date": "2023-03-24",
+  "parts": [
+   {
+    "first": "The story of a Turkish fisherman Adem Yilmaz, also known as “uncle Adem,” and a stork named Yaren might sound like it's straight out of La Fontaine fables — children's fables popular in Western and Eastern Europe — but this relationship couldn't be more real."
    }
   ]
  },
@@ -692,6 +1291,36 @@
    },
    {
     "first": "Now, which story do you like the best?"
+   }
+  ]
+ },
+ {
+  "id": "gv813356",
+  "kind": "news",
+  "title": "Chai? Tea? How do Indians take their tea?",
+  "author": "Ameya Nagarajan",
+  "publisher": "Global Voices",
+  "year": 2024,
+  "url": "https://globalvoices.org/2024/05/22/chai-tea-how-do-indians-take-their-tea/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "compare"
+  ],
+  "date": "2024-05-22",
+  "parts": [
+   {
+    "first": "My home state of Tamil Nadu, at the southern end of India, is famous for its coffee."
+   },
+   {
+    "first": "There are three main regions where we grow tea in India: in the northeast, most famously in Darjeeling and Assam; in the north in Kangra, and in the southern Nilgiri hills."
+   },
+   {
+    "first": "I myself am firmly in the “proper chai” camp, where I make my favorite tea — Society Tea, rolled leaves from Assam — by pouring water, milk, sugar and tea leaves into a pan and bringing it to a boil."
    }
   ]
  },
@@ -751,6 +1380,61 @@
   ]
  },
  {
+  "id": "gv815888",
+  "kind": "news",
+  "title": "Six dishes that most represent Hong Kong",
+  "author": "Oiwan Lam",
+  "publisher": "Global Voices",
+  "year": 2024,
+  "url": "https://globalvoices.org/2024/07/04/six-dishes-that-most-represent-hong-kong/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "compare",
+   "passive"
+  ],
+  "date": "2024-07-04",
+  "parts": [
+   {
+    "first": "A recent study conducted by the Centre for Youth Studies of the Hong Kong Federation of Youth Groups (HKFYG) showcased young people’s picks for the dishes that most represented Hong Kong cuisine."
+   },
+   {
+    "first": "Egg waffles became popular in Hong Kong during the post-WWII era."
+   }
+  ]
+ },
+ {
+  "id": "gv817088",
+  "kind": "news",
+  "title": "Kgothatso Montjane’s Wimbledon glory reflects rise of wheelchair tennis in South Africa",
+  "author": "Zita Zage",
+  "publisher": "Global Voices",
+  "year": 2024,
+  "url": "https://globalvoices.org/2024/07/21/kgothatso-montjanes-wimbledon-glory-reflects-rise-of-wheelchair-tennis-in-south-africa/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "sports",
+  "words": "basic",
+  "grammar": [
+   "participle",
+   "verbal",
+   "compare"
+  ],
+  "date": "2024-07-21",
+  "parts": [
+   {
+    "first": "In an awe-inspiring culmination of determination, resilience, and exceptional talent, South Africa’s Kgothatso Montjane made history on July 14, 2024, by winning the Wimbledon Women's Wheelchair Doubles title alongside her partner, Yui Kamiji from Japan."
+   },
+   {
+    "first": "According to Dunlop Sports, Montjane is driven and motivated by her desire to improve, stay active, and remain healthy."
+   }
+  ]
+ },
+ {
   "id": "gv832393",
   "kind": "news",
   "title": "How lemons became Tajikistan’s national brand",
@@ -775,6 +1459,32 @@
    },
    {
     "first": "In addition, Tsulaya and his colleagues developed a new method of growing lemons in the region not suited to citrus plants."
+   }
+  ]
+ },
+ {
+  "id": "gv833757",
+  "kind": "news",
+  "title": "A group of volunteers in Madagascar is dedicated to preserving their national heritage and environment",
+  "author": "Miora",
+  "publisher": "Global Voices",
+  "year": 2025,
+  "url": "https://globalvoices.org/2025/06/01/a-group-of-volunteers-in-madagascar-are-dedicated-to-preserving-their-national-heritage-and-environment/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "environment",
+  "words": "basic",
+  "grammar": [
+   "verbal",
+   "participle"
+  ],
+  "date": "2025-06-01",
+  "translator": "Miora",
+  "originalUrl": "https://mg.globalvoices.org/2025/04/02/174160/",
+  "parts": [
+   {
+    "first": "One day in February, I chanced upon a Facebook post looking for volunteers who wanted to take part in conservation work in the privately run park at Tsarasaotra, also known as “Tsarasaotra Park” or “The Park of the Birds.”"
    }
   ]
  },
@@ -1240,6 +1950,157 @@
    },
    {
     "first": "The Almighty has his own purposes."
+   }
+  ]
+ },
+ {
+  "id": "gv611276",
+  "kind": "news",
+  "title": "‘Lalades,’ the Local Tulips That Signal Spring on Greece's Chios Island",
+  "author": "Artemis Touli",
+  "publisher": "Global Voices",
+  "year": 2017,
+  "url": "https://globalvoices.org/2017/04/25/lalades-the-local-tulips-that-signal-spring-on-greeces-chios-island/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 3,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "passive"
+  ],
+  "date": "2017-04-25",
+  "translator": "Veroniki Bacharidi-Krikoni",
+  "originalUrl": "https://el.globalvoices.org/2017/04/39357",
+  "parts": [
+   {
+    "first": "When you hear the word tulip, you might think of the Netherlands, maybe even the 17th-century tulip mania."
+   }
+  ]
+ },
+ {
+  "id": "gv671751",
+  "kind": "news",
+  "title": "Cote d'Ivoire's chocolate waste spurs second industry in cocoa butter",
+  "author": "Jeslyn Lemke",
+  "publisher": "Global Voices",
+  "year": 2019,
+  "url": "https://globalvoices.org/2019/03/24/cote-divoires-chocolate-waste-spurs-second-industry-in-cocoa-butter/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 3,
+  "topic": "business",
+  "words": "basic",
+  "grammar": [
+   "relative"
+  ],
+  "date": "2019-03-24",
+  "parts": [
+   {
+    "first": "Forty-five-year-old Fatima Traoré, a mother of eight, sells her cocoa butter to soap makers every few months."
+   }
+  ]
+ },
+ {
+  "id": "gv695221",
+  "kind": "news",
+  "title": "For the first time, clouded leopards have been found high up in Nepal's Himalayas. But can they survive climate change?",
+  "author": "Sanjib Chaudhary",
+  "publisher": "Global Voices",
+  "year": 2020,
+  "url": "https://globalvoices.org/2020/01/24/for-the-first-time-clouded-leopards-have-been-found-at-almost-12000-feet-in-nepals-himalayas-but-can-they-survive-climate-change/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 3,
+  "topic": "nature",
+  "words": "academic",
+  "grammar": [
+   "passive",
+   "perfect"
+  ],
+  "date": "2020-01-24",
+  "parts": [
+   {
+    "first": "Clouded leopards, one of the most elusive cats, were found for the first time at an altitude of 3498 meters (11476 feet) above sea level in the Langtang National Park in Nepal."
+   }
+  ]
+ },
+ {
+  "id": "gv715239",
+  "kind": "news",
+  "title": "A rare, golden turtle — first of its kind — discovered in Nepal",
+  "author": "Sanjib Chaudhary",
+  "publisher": "Global Voices",
+  "year": 2020,
+  "url": "https://globalvoices.org/2020/08/08/the-first-time-a-rare-golden-turtle-was-found-was-actually-in-nepal/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 3,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "passive"
+  ],
+  "date": "2020-08-08",
+  "parts": [
+   {
+    "first": "After news of the existence of a yellow turtle in India's eastern state of Odisha went viral this past July, Nepalis wanted to remind the world that they made a similar discovery first — on April 14, 2018, to be exact — when a rare, golden turtle — but a different species — was found for the first time in southeastern Nepal’s Dhanushadham municipality."
+   }
+  ]
+ },
+ {
+  "id": "gv723306",
+  "kind": "news",
+  "title": "Two white snakes, first of their species in the world, found in Nepal",
+  "author": "Sanjib Chaudhary",
+  "publisher": "Global Voices",
+  "year": 2020,
+  "url": "https://globalvoices.org/2020/11/23/two-white-snakes-first-of-their-species-in-the-world-found-in-nepal/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 3,
+  "topic": "nature",
+  "words": "academic",
+  "grammar": [
+   "compare",
+   "passive",
+   "clause"
+  ],
+  "date": "2020-11-23",
+  "parts": [
+   {
+    "first": "According to a research paper published in October 2020, two white-coloured kraits (of the genus Bungarus) discovered during rescue calls in Nepal's southeastern region of Province No. 2, are the first such recorded cases in their species."
+   },
+   {
+    "title": "Venomous snakes of Nepal",
+    "first": "The photographic guide Venomous Snakes of Nepal states that out of the 89 snake species recorded in the country, 17 — including six different species of kraits — are considered highly venomous and dangerous."
+   }
+  ]
+ },
+ {
+  "id": "gv801484",
+  "kind": "news",
+  "title": "How Dominica's designation of the world's first sperm whale sanctuary can help fight climate change",
+  "author": "Janine Mendes-Franco",
+  "publisher": "Global Voices",
+  "year": 2023,
+  "url": "https://globalvoices.org/2023/11/20/how-dominicas-designation-of-the-worlds-first-sperm-whale-sanctuary-can-help-fight-climate-change/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 3,
+  "topic": "environment",
+  "words": "academic",
+  "grammar": [
+   "passive",
+   "clause"
+  ],
+  "date": "2023-11-20",
+  "parts": [
+   {
+    "first": "There's a reason Dominica is called “The Nature Island.”"
+   },
+   {
+    "first": "Dominica's prime minister, Roosevelt Skerrit, who also chairs the Caribbean Community (CARICOM) until the end of 2023, has been very outspoken about the adverse effects of the climate crisis on Small Island Developing States (SIDS)."
    }
   ]
  },

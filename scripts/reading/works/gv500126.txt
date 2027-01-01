@@ -1,0 +1,73 @@
+kind: news
+title: A Little Library That's Making a Big Difference in Grenada
+author: Janine Mendes-Franco
+publisher: Global Voices
+year: 2014
+url: https://globalvoices.org/2014/12/04/volunteer-library-mt-zion-makes-difference-in-grenada/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: society
+words: basic
+grammar: clause relative
+date: 2014-12-04
+
+# 
+There's a library in Grenada that's quite out of the ordinary.
+= 그레나다에는 아주 남다른 도서관이 하나 있다.
+* out of the ordinary=흔하지 않은:보통과 다르다는 말이에요.
+Founded by a writer, a church group and a grassroots, social action collective called Groundation Grenada, Mt. Zion is like the little library that could — promoting a culture of volunteerism that is not common in the Caribbean and encouraging youth to not only get involved, but to learn to love reading.
+= 한 작가와 교회 모임, 그리고 ‘그라운데이션 그레나다’라는 풀뿌리 사회 운동 단체가 세운 마운트 자이언은 작지만 해내는 도서관이다. 카리브 지역에 흔치 않은 자원봉사 문화를 퍼뜨리고, 젊은이가 함께할 뿐 아니라 책 읽기를 사랑하게 되도록 북돋는다.
+~ Founded=세워진; grassroots=풀뿌리의, 시민이 스스로 하는; collective=단체; promoting=퍼뜨리는; volunteerism=자원봉사 정신; encouraging=북돋는; youth=젊은이
+* get involved=함께하다:어떤 일에 직접 참여한다는 말이에요.
+
+The project's focus on young people is especially pertinent in light of a 2009 United Nations Development Programme Human Development report that found Grenada has the highest poverty rate in the English Caribbean countries.
+= 이 사업이 젊은이에게 힘쓰는 것은, 2009년 유엔개발계획 인간개발보고서에서 그레나다가 영어를 쓰는 카리브 나라 가운데 가장 가난한 사람이 많다고 나온 것을 생각하면 더욱 알맞다.
+~ especially=특히; pertinent=알맞은, 관계 깊은; poverty=가난; rate=비율
+* in light of=~를 생각하면:어떤 사실에 비추어 본다는 말이에요.
+Youth are the most adversely affected, with the economic situation having an effect on their schooling and eventual employability.
+= 가장 나쁜 영향을 받는 쪽은 젊은이로, 경제 형편이 학교 공부와 나중에 일자리를 얻는 데까지 영향을 미친다.
+~ adversely=나쁘게; affected=영향을 받은; economic=경제의; schooling=학교 교육; eventual=나중의; employability=일자리를 얻을 힘
+The country's unemployment rate currently stands at around 40 percent.
+= 이 나라의 실업률은 지금 40퍼센트쯤이다.
+~ unemployment=실업; currently=지금
+* stands at=(숫자가) ~이다:지금의 수치를 말할 때 써요.
+
+Mt. Zion, though, is pushing library services as a viable career option, and the bonus is that a whole new generation is becoming passionate about reading.
+= 그래도 마운트 자이언은 도서관 일을 해 볼 만한 직업으로 알리고 있고, 덤으로 새로운 세대가 책 읽기에 푹 빠지고 있다.
+~ viable=해 볼 만한; career=직업; option=선택; bonus=덤; generation=세대; passionate=열정적인
+
+Groundation Grenada shares one such example: 20-year-old Alesia Aird, a musician and artist who looks nothing like the conventional librarian.
+= 그라운데이션 그레나다는 그런 보기를 하나 들려준다. 음악을 하고 그림도 그리는 스무 살 알레시아 에어드로, 흔히 떠올리는 사서와는 전혀 다르게 생겼다.
+~ shares=나누다, 들려주다; conventional=흔히 생각하는; librarian=사서
+She listens to the conscious music of Jamaican reggae icon Peter Tosh, and she looks more Lauryn Hill than Nancy Pearl.
+= 자메이카 레게의 상징 피터 토시의 뜻 깊은 음악을 듣고, 사서 낸시 펄보다는 가수 로린 힐을 닮았다.
+~ conscious=(사회 문제를) 깨우치는; reggae=레게; icon=상징
+Yet, she spends most of her free time volunteering at Mt. Zion and has come to be passionate about West Indian literature and works of science fiction.
+= 그런데도 쉬는 시간 대부분을 마운트 자이언에서 자원봉사로 보내고, 서인도 문학과 공상 과학 소설을 무척 좋아하게 되었다.
+~ volunteering=자원봉사하는; literature=문학
+* come to be=~하게 되다:시간이 지나며 그렇게 되었다는 말이에요.
+
+So how exactly did a non-reader sign up for a gig as a volunteer librarian?
+= 책을 읽지 않던 사람이 도대체 어떻게 자원봉사 사서를 맡게 되었을까?
+~ exactly=정확히; volunteer=자원봉사의
+* sign up for=~를 하겠다고 나서다:이름을 올려 신청한다는 말이에요.
+Bit by bit, as it turns out.
+= 알고 보니 조금씩 그렇게 되었다.
+* Bit by bit=조금씩:천천히 이루어질 때 써요.
+A friend asked her for some help with sorting books.
+= 친구가 책 정리를 도와 달라고 부탁했다.
+~ sorting=정리하는 것
+She obliged, was taken in by the “good vibes” of the people involved, and says that what made her stay were “the smiles of converted non-readers coming upon a book that they loved.”
+= 그는 그러마 했고, 함께하는 사람들의 ‘좋은 기운’에 끌렸다. 계속 남게 된 까닭은 ‘책을 안 읽던 사람이 달라져서, 마음에 드는 책을 만났을 때 짓는 미소’였다고 한다.
+~ obliged=부탁을 들어주었다; vibes=느낌, 기운; involved=함께하는; converted=마음이 바뀐
+* coming upon=우연히 만나는:찾다가 뜻밖에 발견한다는 말이에요.
+
+Aird is convinced that Mt. Zion is special, not simply because of the passion of its volunteers, but because of “its location [in the heart of St. George's] and origins which all give the library its unique characteristic and unorthodox feel.”
+= 에어드는 마운트 자이언이 특별하다고 굳게 믿는다. 그저 자원봉사자의 열정 때문이 아니라, ‘[세인트조지스 한복판이라는] 자리와 시작된 사연이 모두 도서관에 남다른 특징과 틀에 매이지 않은 느낌을 주기’ 때문이다.
+~ convinced=굳게 믿는; passion=열정; location=자리; origins=시작; unique=남다른; characteristic=특징; unorthodox=틀에 매이지 않은
+
+Mt. Zion's popularity continues to grow — reportedly by as much as two new members a day — especially with the younger demographic, who find it a supportive space where they can exchange ideas and be themselves.
+= 마운트 자이언의 인기는 계속 커지고 있다. 하루에 새 회원이 두 명씩 는다고 한다. 특히 젊은 층이, 생각을 나누고 있는 그대로의 자기로 있을 수 있는 든든한 곳이라고 느낀다.
+~ popularity=인기; reportedly=전하는 말로는; demographic=(나이 등으로 나눈) 층; supportive=힘이 되는; exchange=주고받다
+* be themselves=있는 그대로 있다:꾸미지 않고 편하게 지낸다는 말이에요.

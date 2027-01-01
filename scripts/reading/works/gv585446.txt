@@ -1,0 +1,162 @@
+kind: news
+title: For Migrants of All Kinds, the Football Pitch Can Be a Place of Real Empathy
+author: Lova Rakotomalala
+publisher: Global Voices
+year: 2016
+url: https://globalvoices.org/2016/11/08/for-migrants-of-all-kinds-the-football-pitch-can-be-a-place-of-real-empathy/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 1
+topic: sports
+words: basic
+grammar: verbal modal
+date: 2016-11-08
+
+# 
+I have a confession to make: I am horrible at playing football.
+= 고백할 것이 하나 있다. 나는 축구를 끔찍하게 못한다.
+~ confession=고백; horrible=끔찍한
+* have a confession to make=고백할 것이 있다:부끄러운 일을 털어놓기 전에 해요.
+My signature move is to scramble attempting a header while falling on the ground, a move that Phil Jones from Manchester United would shamelessly steal from me later on.
+= 내 대표 기술은 허우적거리며 머리로 공을 받으려다 땅에 넘어지는 것이다. 나중에 맨체스터 유나이티드의 필 존스가 뻔뻔하게 훔쳐 간 기술이다.
+~ signature=그 사람을 대표하는; scramble=허우적거리다; header=머리로 공 받기; shamelessly=뻔뻔하게; steal=훔치다
+My classmates, my cousins and my wife can attest to the fact that I have two left feet.
+= 반 친구도 사촌도 아내도 내가 몸치라는 사실을 증언할 수 있다.
+~ attest=증언하다; cousins=사촌
+* have two left feet=몸이 둔하다:왼발만 둘이라 춤이나 운동이 서투르다는 말이에요.
+
+Still, I always jump at any opportunity to make a fool of myself on the football pitch, along with whoever is charitable enough to play with me.
+= 그래도 나는 나와 축구를 해 줄 만큼 너그러운 사람이 있으면, 축구장에서 바보짓을 할 기회를 절대 놓치지 않는다.
+~ opportunity=기회; pitch=축구장; whoever=누구든; charitable=너그러운
+* make a fool of myself=바보 같은 꼴을 보이다:남 앞에서 우스워진다는 말이에요.
+I usually end up being the designated goalkeeper, as that is where teams tend to put players with limited skills.
+= 나는 보통 골키퍼를 맡게 된다. 실력이 모자란 사람을 두는 자리이기 때문이다.
+~ designated=정해진; goalkeeper=골키퍼; limited=모자란, 제한된
+* end up=결국 ~하게 되다:뜻하지 않아도 끝에 그렇게 된다는 말이에요.
+
+So why do I subject myself to the certain humiliation of being nutmegged by friends and strangers alike?
+= 그런데 왜 나는 친구든 낯선 사람이든 다리 사이로 공을 빼는 창피를 당할 줄 뻔히 알면서 나서는 걸까?
+~ certain=틀림없는; humiliation=창피; nutmegged=다리 사이로 공을 빼앗긴; strangers=낯선 사람; alike=똑같이
+* subject myself to=스스로 ~를 겪다:좋지 않은 일을 일부러 당한다는 말이에요.
+Why do I insist on running around like a headless chicken in pursuit of the elusive ball and almost losing a lung in the process?
+= 왜 잡히지도 않는 공을 쫓아 정신없이 뛰어다니다 숨이 넘어갈 뻔하는 일을 고집할까?
+~ insist=고집하다; elusive=잡히지 않는; lung=폐; process=과정
+* like a headless chicken=정신없이:머리 없는 닭처럼 갈팡질팡한다는 말이에요.
+
+It dates back to my childhood.
+= 이야기는 어린 시절로 거슬러 올라간다.
+~ childhood=어린 시절
+* dates back to=~로 거슬러 올라가다:언제 시작되었는지 말할 때 써요.
+My parents worked for international health agencies, and their jobs required that we relocate every four years, on average.
+= 부모님은 국제 보건 기구에서 일하셨고, 그 일 때문에 우리는 평균 네 해마다 이사를 해야 했다.
+~ agencies=기구; required=필요로 했다; relocate=옮겨 가다
+* on average=평균으로:대체로 얼마인지 말할 때 써요.
+For my sister and me, adapting to new languages and cultures became second nature.
+= 누이와 나에게 새 말과 문화에 맞추는 일은 몸에 밴 습관이 되었다.
+~ adapting=맞추는 것, 적응
+* second nature=몸에 밴 습관:애쓰지 않아도 저절로 되는 일을 말해요.
+
+Many people have their own tips and hacks for habituating themselves to new surroundings and new neighbors.
+= 낯선 곳과 새 이웃에 익숙해지는 저마다의 비결이 많은 사람에게 있다.
+~ tips=비결; hacks=요령; habituating=익숙해지게 하는; surroundings=둘레 환경
+Mine was playing street sports.
+= 나의 비결은 길거리 운동이었다.
+In my experience, there is no faster way to gain an understanding of your social circle than engaging in a bit of chatter during a ball game.
+= 내 경험으로는, 둘레 사람들을 아는 데 공놀이를 하며 수다를 떠는 것보다 빠른 길은 없다.
+~ gain=얻다; understanding=이해; engaging=함께하는 것; chatter=수다
+* social circle=어울려 지내는 사람들:친구와 아는 사람들을 묶어 말해요.
+(I favor playing basketball because of my height, but when traveling around the world you're less likely to stumble upon a basketball game than a game of football).
+= (키 때문에 농구를 더 좋아하지만, 세계를 다니다 보면 농구보다 축구 경기를 만날 가능성이 크다.)
+~ favor=더 좋아하다
+* stumble upon=우연히 만나다:찾지 않았는데 마주친다는 말이에요.
+One of the pick-up games I join from time to time these days takes place just a few yards away from my apartment.
+= 요즘 내가 가끔 끼는 즉석 경기 하나는 우리 아파트에서 겨우 몇 미터 떨어진 곳에서 열린다.
+~ pick-up=그 자리에서 모여 하는; yards=야드(약 0.9미터)
+* from time to time=가끔:sometimes와 비슷해요.
+
+# 
+The games are usually friendly, but still quite competitive.
+= 경기는 보통 정답지만 그래도 꽤 치열하다.
+~ competitive=겨루는 마음이 센
+Participants come from many different countries, so in-game chit-chat is kept to a minimum.
+= 여러 나라에서 온 사람들이 모이기 때문에 경기 중 잡담은 아주 적다.
+~ Participants=참가자; chit-chat=잡담
+* kept to a minimum=아주 적게 하는:꼭 필요한 만큼만 한다는 말이에요.
+A few weeks ago a few Malians joined us for one game.
+= 몇 주 전 말리 사람 몇이 한 경기를 함께했다.
+We chatted a bit after they gave us a sound beating.
+= 그들이 우리를 제대로 이긴 뒤 우리는 잠시 이야기를 나누었다.
+~ chatted=이야기를 나누었다
+* gave us a sound beating=우리를 크게 이겼다:여기서 sound는 제대로 된이라는 뜻이에요.
+The stories they shared of their journey from Mali to Europe across the Mediterranean sea were harrowing.
+= 말리에서 지중해를 건너 유럽까지 온 길에 대해 들려준 이야기는 가슴 아팠다.
+~ journey=긴 여행; harrowing=가슴 아픈, 끔찍한
+Alassane, the elder of the Malian group, is obviously a gifted footballer, but he was limping a bit and was rapidly out of breath.
+= 말리 사람들 가운데 나이가 더 많은 알라산은 한눈에도 축구에 재능이 있었지만, 다리를 조금 절었고 금방 숨이 찼다.
+~ elder=나이가 더 많은 사람; obviously=분명히; gifted=재능 있는; limping=다리를 저는; rapidly=빠르게
+* out of breath=숨이 찬:뛰고 난 뒤의 상태예요.
+He explained that he had come to France to try to provide for his four grandchildren.
+= 그는 손주 넷을 먹여 살리려고 프랑스에 왔다고 했다.
+~ grandchildren=손주
+* provide for=~를 먹여 살리다:필요한 돈과 물건을 마련해 준다는 말이에요.
+He didn't want his sons to have to leave their dependents to look for work abroad, so he made the long journey across the desert to Europe to seek new opportunities and send money back home.
+= 아들들이 딸린 식구를 두고 외국으로 일을 찾아 떠나게 하고 싶지 않았다. 그래서 새 기회를 찾아 집에 돈을 보내려고, 사막을 건너 유럽까지 먼 길을 왔다.
+~ dependents=딸린 식구; desert=사막; opportunities=기회
+He said that a few of the passengers on the truck on which he travelled fell ill during the trip and didn't make it to Morocco, the point from which they were to cross to Spain.
+= 타고 온 트럭의 승객 몇은 가는 길에 병이 나서, 스페인으로 건너갈 곳이던 모로코까지 오지 못했다고 했다.
+~ passengers=승객; travelled=이동했다
+* didn't make it to=~까지 오지 못했다:닿지 못했다는 말로, 죽었다는 뜻을 에둘러 말할 때도 써요.
+Alassane didn't give further details about the journey, but we could tell from the empty look that suddenly came across his face that there were some things he'd rather forget.
+= 알라산은 그 길에 대해 더 자세히 말하지 않았지만, 갑자기 텅 빈 얼굴이 되는 것을 보고 잊고 싶은 일이 있다는 것을 알 수 있었다.
+~ details=자세한 내용; empty=텅 빈
+* he'd rather=차라리 ~하고 싶어 한다:would rather를 줄인 말이에요.
+
+Sport as a vehicle of understanding and empathy is a popular idea.
+= 운동이 서로를 이해하고 공감하게 하는 길이라는 생각은 널리 퍼져 있다.
+~ vehicle=수단; empathy=공감
+The refugees team at the 2016 Olympic Games in Rio is one of the better known instances of the concept.
+= 2016년 리우 올림픽의 난민 팀이 잘 알려진 보기의 하나다.
+~ refugees=난민; instances=보기; concept=생각, 개념
+
+For me playing football is also about reconnecting with a part of my life that I left behind a tad too early.
+= 나에게 축구는, 조금 너무 일찍 두고 온 삶의 한 부분과 다시 이어지는 일이기도 하다.
+~ reconnecting=다시 이어지는 것
+* a tad=조금:a little의 편한 말이에요.
+I grew up in Madagascar, and I left the country when I was 13 years old.
+= 나는 마다가스카르에서 자랐고, 열세 살 때 그 나라를 떠났다.
+I feel like I missed the opportunity to spend my formative years among the friends and relatives who were so important to me in my early years.
+= 어린 시절 나에게 그토록 소중했던 친구와 친척 사이에서 자라날 기회를 놓친 것 같다.
+~ missed=놓쳤다; formative=사람됨이 만들어지는; relatives=친척
+Now, when I go back to Madagascar, it feels both like home and like a different place all at once.
+= 이제 마다가스카르에 돌아가면 고향 같으면서 동시에 낯선 곳 같기도 하다.
+* all at once=한꺼번에:두 가지가 동시에 느껴진다는 말이에요.
+I guess it is really true that you can't go home again.
+= 한번 떠난 고향으로는 다시 돌아갈 수 없다는 말이 정말 맞나 보다.
+
+# 
+While I was in Madagascar a few weeks ago my cousins and I came across a fierce game of football being played between young kids on the beach at Ramena, a fishing village on the north coast.
+= 몇 주 전 마다가스카르에 있을 때, 사촌들과 나는 북쪽 바닷가 어촌 라메나의 해변에서 아이들이 벌이는 치열한 축구 경기를 보게 되었다.
+~ fierce=치열한; coast=바닷가
+* came across=우연히 보았다:찾지 않았는데 마주쳤다는 말이에요.
+We asked if we could join in, and the kids generously agreed.
+= 우리도 끼워 달라고 하자 아이들은 선뜻 그러라고 했다.
+~ generously=너그럽게
+My cousins and I stood out a bit from the rest of the players: we were older and heavier, and the kids were faster and had more stamina.
+= 사촌들과 나는 다른 선수들 사이에서 조금 튀었다. 우리는 나이가 많고 무거웠고, 아이들은 더 빠르고 지칠 줄 몰랐다.
+~ stamina=버티는 힘
+* stood out=눈에 띄었다:다른 것과 달라 튀었다는 말이에요.
+We were worried about making the right passes and not getting hurt, while the kids played freely and let loose of a bit of trash talk towards the “local tourists”.
+= 우리가 공을 제대로 넘기고 다치지 않으려고 애쓰는 동안, 아이들은 마음껏 뛰며 ‘우리 고장 관광객’을 슬쩍 놀리기도 했다.
+~ passes=(공을) 넘김; freely=마음껏; tourists=관광객
+* trash talk=상대를 놀리는 말:경기 중에 기를 꺾으려고 하는 말이에요.
+My cousins and I and those kids live in different worlds, but for 20 minutes we were sons of the same land—of the place that, regardless of differences in age, ethnicity and social status, is our homeland.
+= 사촌들과 나, 그리고 그 아이들은 서로 다른 세상에 산다. 하지만 20분 동안 우리는 같은 땅의 아들이었다. 나이와 민족, 사회적 지위가 달라도 그곳은 우리의 고향이다.
+~ differences=차이; ethnicity=민족; status=지위; homeland=고향, 조국
+* regardless of=~와 상관없이:무엇이든 따지지 않는다는 말이에요.
+
+As migrants, although our struggles differ on many levels, there are two challenges we all encounter: that of adapting to new surroundings, while also not forgetting the places we've come from.
+= 이주한 사람으로서 우리의 어려움은 여러모로 다르지만, 모두가 부딪치는 어려움이 둘 있다. 새로운 곳에 맞추는 것, 그러면서도 떠나온 곳을 잊지 않는 것이다.
+~ migrants=이주한 사람; struggles=어려움; challenges=어려운 과제; encounter=부딪치다
+For me, random games of football have helped alleviate the difficulty of those circumstances in ways that no other program or public policy could have ever achieved.
+= 나에게는 어쩌다 하는 축구 경기가, 다른 어떤 제도나 공공 정책도 할 수 없었을 방식으로 그 어려움을 덜어 주었다.
+~ random=어쩌다 하는; alleviate=덜어 주다; circumstances=처지; policy=정책; achieved=이룬
