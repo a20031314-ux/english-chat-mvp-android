@@ -4088,7 +4088,6 @@
   {
    "id": "toeic-verb-5",
    "type": "verb",
-   "point": "gerund",
    "text": "Mr. Lee suggested ____ the meeting to a larger room.",
    "options": [
     "move",
@@ -4347,7 +4346,6 @@
   {
    "id": "toeic-verb-11",
    "type": "verb",
-   "point": "have-done",
    "text": "The manager had the carpet ____ before the open house.",
    "options": [
     "replacing",
@@ -10510,7 +10508,6 @@
   {
    "id": "toeic-verb-18",
    "type": "verb",
-   "point": "gerund",
    "text": "The volunteers spent the whole afternoon ____ envelopes for the charity auction.",
    "options": [
     "address",
@@ -10548,7 +10545,6 @@
   {
    "id": "toeic-verb-19",
    "type": "verb",
-   "point": "gerund",
    "text": "Travelers are advised to avoid ____ the caves during heavy rain.",
    "options": [
     "visited",
@@ -11486,7 +11482,6 @@
   {
    "id": "toeic-verb-29",
    "type": "verb",
-   "point": "have-done",
    "text": "Mr. Hale had his suit ____ two days before the wedding.",
    "options": [
     "altered",
@@ -11523,7 +11518,6 @@
   {
    "id": "toeic-verb-30",
    "type": "verb",
-   "point": "have-done",
    "text": "Ms. Reyes needs to have her passport ____ before the trip.",
    "options": [
     "renew",
@@ -11554,6 +11548,438 @@
      "o": 2,
      "ko": "주어가 있어야 함",
      "en": "needs its own subject"
+    }
+   ]
+  },
+  {
+   "id": "toeic-verb-31",
+   "type": "verb",
+   "point": "agreement",
+   "text": "The list of approved vendors ____ updated at the end of each quarter.",
+   "options": [
+    "are",
+    "being",
+    "is",
+    "have"
+   ],
+   "answer": 2,
+   "ko": "승인된 업체 목록은 분기가 끝날 때마다 새로 고쳐진다.",
+   "notes": [
+    {
+     "at": "The list of approved vendors is",
+     "ko": "주어는 단수 list",
+     "en": "subject: the list"
+    },
+    {
+     "o": 0,
+     "ko": "복수 주어의 동사",
+     "en": "for a plural subject"
+    },
+    {
+     "o": 1,
+     "ko": "혼자 동사가 못 됨",
+     "en": "not a full verb"
+    },
+    {
+     "o": 3,
+     "ko": "복수 주어의 동사",
+     "en": "for a plural subject"
+    }
+   ]
+  },
+  {
+   "id": "toeic-verb-32",
+   "type": "verb",
+   "point": "agreement",
+   "text": "Visitors to the observatory ____ their own flashlights.",
+   "options": [
+    "brings",
+    "bring",
+    "bringing",
+    "to bring"
+   ],
+   "answer": 1,
+   "ko": "천문대 방문객들은 손전등을 직접 가져온다.",
+   "notes": [
+    {
+     "at": "Visitors to the observatory bring",
+     "ko": "주어는 복수 Visitors",
+     "en": "subject: visitors"
+    },
+    {
+     "o": 0,
+     "ko": "단수 주어의 동사",
+     "en": "for a singular subject"
+    },
+    {
+     "o": 2,
+     "ko": "혼자 동사가 못 됨",
+     "en": "not a full verb"
+    },
+    {
+     "o": 3,
+     "ko": "혼자 동사가 못 됨",
+     "en": "not a full verb"
+    }
+   ]
+  },
+  {
+   "id": "toeic-verb-33",
+   "type": "verb",
+   "point": "agreement",
+   "text": "Every apartment on the upper floors ____ a private balcony.",
+   "options": [
+    "having",
+    "to have",
+    "have",
+    "has"
+   ],
+   "answer": 3,
+   "ko": "위층의 모든 아파트에는 전용 발코니가 있다.",
+   "notes": [
+    {
+     "at": "Every apartment on the upper floors has",
+     "ko": "Every + 단수 동사",
+     "en": "every + singular verb"
+    },
+    {
+     "o": 0,
+     "ko": "혼자 동사가 못 됨",
+     "en": "not a full verb"
+    },
+    {
+     "o": 1,
+     "ko": "혼자 동사가 못 됨",
+     "en": "not a full verb"
+    },
+    {
+     "o": 2,
+     "ko": "복수 주어의 동사",
+     "en": "for a plural subject"
+    }
+   ]
+  },
+  {
+   "id": "toeic-verb-34",
+   "type": "verb",
+   "point": "prep-gerund",
+   "text": "Guests can save ten percent by ____ directly through our Web site.",
+   "options": [
+    "booking",
+    "book",
+    "booked",
+    "to book"
+   ],
+   "answer": 0,
+   "ko": "손님은 웹사이트에서 직접 예약하면 10퍼센트를 아낄 수 있다.",
+   "notes": [
+    {
+     "at": "by booking",
+     "ko": "by + -ing",
+     "en": "by + -ing"
+    },
+    {
+     "o": 1,
+     "ko": "동사원형",
+     "en": "base form"
+    },
+    {
+     "o": 2,
+     "ko": "과거형",
+     "en": "past form"
+    },
+    {
+     "o": 3,
+     "ko": "to부정사",
+     "en": "to do"
+    }
+   ]
+  },
+  {
+   "id": "toeic-verb-35",
+   "type": "verb",
+   "point": "prep-gerund",
+   "text": "After ____ the safety video, new drivers take a short quiz.",
+   "options": [
+    "watch",
+    "watches",
+    "watched",
+    "watching"
+   ],
+   "answer": 3,
+   "ko": "새 운전사는 안전 영상을 본 뒤 짧은 시험을 본다.",
+   "notes": [
+    {
+     "at": "After watching",
+     "ko": "after + -ing",
+     "en": "after + -ing"
+    },
+    {
+     "o": 0,
+     "ko": "동사원형",
+     "en": "base form"
+    },
+    {
+     "o": 1,
+     "ko": "주어가 있어야 함",
+     "en": "needs its own subject"
+    },
+    {
+     "o": 2,
+     "ko": "주어가 있어야 함",
+     "en": "needs its own subject"
+    }
+   ]
+  },
+  {
+   "id": "toeic-verb-36",
+   "type": "verb",
+   "point": "prep-gerund",
+   "text": "Mr. Aziz is responsible for ____ the museum's volunteers.",
+   "options": [
+    "schedules",
+    "scheduling",
+    "schedule",
+    "scheduled"
+   ],
+   "answer": 1,
+   "ko": "아지즈 씨는 박물관 봉사자들의 일정을 짜는 일을 맡고 있다.",
+   "notes": [
+    {
+     "at": "for scheduling",
+     "ko": "for + -ing",
+     "en": "for + -ing"
+    },
+    {
+     "o": 0,
+     "ko": "주어가 있어야 함",
+     "en": "needs its own subject"
+    },
+    {
+     "o": 2,
+     "ko": "동사원형",
+     "en": "base form"
+    },
+    {
+     "o": 3,
+     "ko": "과거형",
+     "en": "past form"
+    }
+   ]
+  },
+  {
+   "id": "toeic-link-27",
+   "type": "link",
+   "point": "prep-about",
+   "text": "Anyone with questions ____ the new parking rules should call the front desk.",
+   "options": [
+    "during",
+    "among",
+    "regarding",
+    "until"
+   ],
+   "answer": 2,
+   "ko": "새 주차 규칙에 관해 궁금한 점이 있으면 안내 데스크로 전화하세요.",
+   "notes": [
+    {
+     "at": "questions regarding",
+     "ko": "~에 관한",
+     "en": "about"
+    },
+    {
+     "o": 0,
+     "ko": "~ 동안",
+     "en": "at the time of"
+    },
+    {
+     "o": 1,
+     "ko": "~ 사이에",
+     "en": "in a group of"
+    },
+    {
+     "o": 3,
+     "ko": "~까지",
+     "en": "up to a time"
+    }
+   ]
+  },
+  {
+   "id": "toeic-link-28",
+   "type": "link",
+   "point": "prep-about",
+   "text": "____ free breakfast, members receive a discount on room upgrades.",
+   "options": [
+    "In addition to",
+    "As a result",
+    "Even if",
+    "Instead"
+   ],
+   "answer": 0,
+   "ko": "회원은 무료 아침 식사에 더해 객실 업그레이드 할인도 받는다.",
+   "notes": [
+    {
+     "at": "In addition to free breakfast",
+     "ko": "~에 더해",
+     "en": "besides"
+    },
+    {
+     "o": 1,
+     "ko": "그 결과 · 명사를 못 받음",
+     "en": "adverb, takes no noun"
+    },
+    {
+     "o": 2,
+     "ko": "비록 ~해도 · 문장이 옴",
+     "en": "needs a full clause"
+    },
+    {
+     "o": 3,
+     "ko": "대신에 · of가 있어야 함",
+     "en": "needs \"of\""
+    }
+   ]
+  },
+  {
+   "id": "toeic-link-29",
+   "type": "link",
+   "point": "prep-about",
+   "text": "The gift shop sells local products ____ honey, soap, and candles.",
+   "options": [
+    "in case",
+    "so that",
+    "as though",
+    "such as"
+   ],
+   "answer": 3,
+   "ko": "기념품 가게는 꿀, 비누, 양초 같은 지역 상품을 판다.",
+   "notes": [
+    {
+     "at": "local products such as honey",
+     "ko": "~ 같은 · 예를 들 때",
+     "en": "gives examples"
+    },
+    {
+     "o": 0,
+     "ko": "~할 때를 대비해",
+     "en": "because it may happen"
+    },
+    {
+     "o": 1,
+     "ko": "~하도록",
+     "en": "for a purpose"
+    },
+    {
+     "o": 2,
+     "ko": "마치 ~처럼 · 문장이 옴",
+     "en": "needs a full clause"
+    }
+   ]
+  },
+  {
+   "id": "toeic-link-30",
+   "type": "link",
+   "point": "clause-noun",
+   "text": "The committee has not decided ____ the festival will be held indoors.",
+   "options": [
+    "despite",
+    "whether",
+    "during",
+    "about"
+   ],
+   "answer": 1,
+   "ko": "위원회는 축제를 실내에서 열지 아직 정하지 않았다.",
+   "notes": [
+    {
+     "at": "decided whether",
+     "ko": "~인지 아닌지",
+     "en": "yes or no"
+    },
+    {
+     "o": 0,
+     "ko": "전치사 · 명사가 옴",
+     "en": "takes a noun"
+    },
+    {
+     "o": 2,
+     "ko": "전치사 · 명사가 옴",
+     "en": "takes a noun"
+    },
+    {
+     "o": 3,
+     "ko": "전치사 · 명사가 옴",
+     "en": "takes a noun"
+    }
+   ]
+  },
+  {
+   "id": "toeic-link-31",
+   "type": "link",
+   "point": "clause-noun",
+   "text": "Ms. Lindqvist asked ____ had left the storage room unlocked.",
+   "options": [
+    "when",
+    "where",
+    "who",
+    "whose"
+   ],
+   "answer": 2,
+   "ko": "린드퀴스트 씨는 누가 창고를 잠그지 않고 나갔는지 물었다.",
+   "notes": [
+    {
+     "at": "asked who had left",
+     "ko": "누가 ~했는지 · 주어",
+     "en": "the person who did it"
+    },
+    {
+     "o": 0,
+     "ko": "뒤에 주어가 있어야 함",
+     "en": "needs a subject after it"
+    },
+    {
+     "o": 1,
+     "ko": "뒤에 주어가 있어야 함",
+     "en": "needs a subject after it"
+    },
+    {
+     "o": 3,
+     "ko": "뒤에 명사가 있어야 함",
+     "en": "needs a noun after it"
+    }
+   ]
+  },
+  {
+   "id": "toeic-link-32",
+   "type": "link",
+   "point": "clause-noun",
+   "text": "Please tell us ____ of the three sample menus you prefer.",
+   "options": [
+    "which",
+    "that",
+    "whether",
+    "while"
+   ],
+   "answer": 0,
+   "ko": "견본 메뉴 셋 가운데 어느 것이 더 좋은지 알려 주세요.",
+   "notes": [
+    {
+     "at": "which of the three sample menus",
+     "ko": "셋 중 어느 것",
+     "en": "one of the three"
+    },
+    {
+     "o": 1,
+     "ko": "of와 같이 못 씀",
+     "en": "not used with \"of\""
+    },
+    {
+     "o": 2,
+     "ko": "~인지 아닌지",
+     "en": "yes or no"
+    },
+    {
+     "o": 3,
+     "ko": "~하는 동안",
+     "en": "at the same time as"
     }
    ]
   },

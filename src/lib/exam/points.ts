@@ -3,6 +3,7 @@ import type { ExamText } from "./kit.ts";
 
 /**
  * 목표 범위 — 그 점수를 목표로 확실히 익힐 항목(시험이 묻는 것 하나하나). 문제는 `point`로 항목을 가리키고, 항목마다 서로 다른 문제가 셋 이상이어야 한다.
+ * 문법은 공식 공개 기출 10회(2022~2026)의 Part 5·6에서 나온 횟수를 세어 맞췄다.
  * 범위를 고치는 곳은 여기 하나: 항목을 더하거나 빼면 화면의 전체 수와 내는 문제가 같이 바뀐다.
  */
 export type Point = { id: string; name: ExamText };
@@ -24,20 +25,22 @@ export const GOALS: Partial<Record<ItemExam, Goal>> = {
           point("complement", "형용사 보어", "Adjectives after verbs"),
           point("adverb", "부사 자리", "Adverbs with verbs"),
           point("adverb-modify", "형용사·분사 앞 부사", "Adverbs before adjectives"),
+          point("agreement", "동사 자리와 수일치", "Verbs that match the subject"),
           point("passive", "수동태", "Passive voice"),
           point("time-clue", "때를 알리는 말과 시제", "Time words and tense"),
           point("perfect", "현재완료", "Present perfect"),
           point("past-perfect", "과거완료", "Past perfect"),
-          point("gerund", "동명사 목적어", "Verbs followed by -ing"),
+          point("prep-gerund", "전치사 뒤 동명사", "Prepositions followed by -ing"),
           point("infinitive", "to부정사 목적어", "Verbs followed by to"),
-          point("have-done", "have + 물건 + 과거분사", "have + thing + participle"),
           point("prep-time", "시간 전치사", "Prepositions of time"),
           point("prep-place", "장소 전치사", "Prepositions of place"),
           point("prep-despite", "양보·제외 전치사", "despite, except, according to"),
+          point("prep-about", "주제·추가·예시 전치사", "regarding, in addition to, such as"),
           point("prep-set", "짝으로 쓰는 전치사", "Fixed prepositions"),
           point("conj-time", "시간 접속사", "Conjunctions of time"),
           point("conj-if", "조건 접속사", "Conjunctions of condition"),
           point("conj-although", "양보 접속사", "although, even though"),
+          point("clause-noun", "명사절 접속사", "whether, who, which"),
           point("link-adverb", "접속부사", "Linking adverbs"),
           point("pair", "대등하게 잇는 말", "and, but, as well as"),
           point("pronoun", "대명사의 격", "Pronoun forms"),
