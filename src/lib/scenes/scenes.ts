@@ -7,6 +7,7 @@
  */
 import { markRecords } from "../exam/marks.ts";
 import { noteStudied } from "../studied.ts";
+import type { TutorScene } from "../tutors/scenes.ts";
 import clips from "./clips.json" with { type: "json" };
 
 export type Purpose = "daily" | "solve" | "work" | "travel" | "interview" | "idiom";
@@ -28,7 +29,9 @@ export type SceneLine = { w: string; t: string; k: string; s?: number; e?: numbe
 export type SceneExpression = { l: number; a: number; b: number; ko: string; n: string };
 /** 트는 구간 [처음, 끝](초) — 사이의 해설은 건너뛴다. */
 export type Span = [number, number];
-export type ClipData = { id: string; video: string; p: Span[]; lines: SceneLine[]; x: SceneExpression[] };
+/** 영상이 끝난 뒤의 통화 상황(한국어, 첫마디만 영어) — scripts/scenes/talk.txt. 관용 표현 영상에는 없다. */
+export type ClipTalk = { title: string; scene: string; open: string };
+export type ClipData = { id: string; video: string; p: Span[]; lines: SceneLine[]; x: SceneExpression[]; c?: ClipTalk };
 
 export const CLIPS = clips as Clip[];
 export const PURPOSES: readonly Purpose[] = ["daily", "solve", "work", "travel", "interview", "idiom"];
@@ -36,6 +39,15 @@ export const PURPOSES: readonly Purpose[] = ["daily", "solve", "work", "travel",
 export function clipOf(id: string): Clip | null {
   return CLIPS.find((clip) => clip.id === id) ?? null;
 }
+
+/** 이 영상의 상황으로 통화할 때 넘기는 장면 — 할 일은 그 상황과 영상의 표현 쓰기. */
+export function callScene(clip: Clip, talk: ClipTalk): TutorScene {
+  return { id: `clip-${clip.id}`, title: talk.title, scene: talk.scene, goals: [talk.title, `"${clip.say}" 쓰기`], open: talk.open };
+}
+
+/** 첫 화면의 두 갈래 — 장면(대화)과 표현(관용 표현). */
+export const SCENE_PURPOSES = PURPOSES.filter((purpose) => purpose !== "idiom");
+export const clipsOf = (group: Group) => CLIPS.filter((clip) => clip.group === group);
 
 export const stillOf = (id: string) => `/scenes/s/${id}.webp`;
 

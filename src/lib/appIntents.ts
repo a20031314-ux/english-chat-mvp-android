@@ -13,11 +13,13 @@ import type { TutorScene } from "./tutors/scenes.ts";
 
 export type AppIntents = {
   /** Switch to a bottom tab. */
-  openTab: { tab: "map" | "log" | "my" | "chat" | "roleplay" | "video" | "vocab" | "reading" };
+  openTab: { tab: "map" | "log" | "my" | "chat" | "roleplay" | "video" | "vocab" | "reading" | "scenes" };
   /** 저장한 영상을 영상 탭에서 연다(홈 "이어 보기"). */
   openVideo: { url: string };
   /** 읽기 탭에서 그 글의 그 문장을 연다(저장한 단어의 문장 · 홈). s가 없으면 읽던 자리. */
   openReading: { id: string; s?: number };
+  /** 영상 회화의 그 영상을 연다(MY 저장한 단어). s = 그 줄부터. */
+  openScene: { id: string; s?: number };
   /**
    * AI 튜터와 통화(2026-10-23, conversation-unify 3단계 — 통화 첫 화면 없이 📞로 바로). `resumeId`면 멈춘 그 통화를 이어서.
    * CallHost가 받는다(앱 어디서나 떠 있는 통화 화면).
@@ -86,6 +88,12 @@ export function onAppIntent<K extends keyof AppIntents>(
   const listener = (event: Event) => handle((event as CustomEvent<AppIntents[K]>).detail);
   window.addEventListener(`${PREFIX}${name}`, listener);
   return () => window.removeEventListener(`${PREFIX}${name}`, listener);
+}
+
+/** 영상 회화 탭으로 가서 그 영상의 그 줄을 연다. */
+export function openScene(detail: AppIntents["openScene"]): void {
+  sendAppIntent("openScene", detail);
+  sendAppIntent("openTab", { tab: "scenes" });
 }
 
 /** 읽기 탭으로 가서 그 글을 연다. */

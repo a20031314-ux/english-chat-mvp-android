@@ -2,12 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { LineText, Meaning, SceneVideo, type SceneVideoHandle } from "@/components/scenes/SceneParts";
+import { CALL_BUTTON, ICON_BUTTON, IconButton, LineIcon } from "@/components/Controls";
+import { ClipRow, LineText, Meaning, meaningOf, SceneVideo, type SceneVideoHandle } from "@/components/scenes/SceneParts";
+import { sendAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
-import { clipOf, finishClip, lineAt, loadClip, nextClip, openClip, piecesOf, readKorean, readPlace, restFrom, spanOf, stillOf, writeKorean, type ClipData } from "@/lib/scenes/scenes";
+import { callScene, clipOf, finishClip, lineAt, loadClip, nextClip, openClip, piecesOf, readKorean, readPlace, restFrom, spanOf, stillOf, writeKorean, type ClipData, type SceneExpression } from "@/lib/scenes/scenes";
+import { studiedDay } from "@/lib/studied";
+import { useStudied } from "@/lib/useStudied";
+import { dropLine, keepVocabulary, loadVocabulary, normalizeVocabHeadword, saveWithLine, vocabularyKey } from "@/lib/vocabulary";
 
-/** 영상 하나 — 위에 영상, 아래에 대사. 열면 처음부터 끝까지 돌고, 대사를 누르면 그 줄만 튼다. */
-export function ScenePlayer({ start, ui, locale, onClose }: { start: string; ui: UICopy; locale: Locale; onClose: () => void }) {
+/** 영상 하나 — 위에 영상, 아래에 대사. 열면 처음부터 끝까지 돌고, 대사를 누르면 그 줄만 틀고 그 줄의 표현과 반복·저장이 나온다. 끝에는 그 상황의 통화와 다음 영상. */
+export function ScenePlayer({ start, line, ui, locale, onClose }: { start: string; /** 이 줄부터 — MY에서 저장한 문장으로 올 때. */ line?: number; ui: UICopy; locale: Locale; onClose: () => void }) {
   const [id, setId] = useState(start);
   const [data, setData] = useState<ClipData | "failed" | null>(null);
   const [tries, setTries] = useState(0);
@@ -27,11 +32,9 @@ export function ScenePlayer({ start, ui, locale, onClose }: { start: string; ui:
 
   return (
     <FullScreenLayer>
-      <header className="flex shrink-0 items-center gap-3 px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <button type="button" onClick={onClose} aria-label={ui.guideClose} className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-title text-slate-400">
-          ✕
-        </button>
-        <h2 dir="ltr" lang="en" className="min-w-0 flex-1 truncate text-body font-semibold text-ink rtl:text-end">
+      <header className="flex shrink-0 items-center gap-1 px-1 pt-[env(safe-area-inset-top)]">
+        <IconButton name="close" label={ui.guideClose} onClick={onClose} />
+        <h2 dir="ltr" lang="en" className="min-w-0 flex-1 truncate text-chat font-semibold text-ink rtl:text-end">
           {clipOf(id)!.say}
         </h2>
         {/* 미리 써 둔 해석은 한국어뿐 — 다른 앱 언어는 누른 줄에만 번역이 붙는다. */}
@@ -44,7 +47,7 @@ export function ScenePlayer({ start, ui, locale, onClose }: { start: string; ui:
               setKorean(!korean);
               writeKorean(!korean);
             }}
-            className={`min-h-10 shrink-0 px-2 text-body ${korean ? "font-semibold text-platinum" : "text-slate-500"}`}
+            className={`min-h-13 shrink-0 px-3 text-chat ${korean ? "font-semibold text-info" : "text-slate-400"}`}
           >
             {ui.translation}
           </button>
@@ -65,6 +68,7 @@ export function ScenePlayer({ start, ui, locale, onClose }: { start: string; ui:
         <Stage
           key={id}
           data={data}
+          from={id === start ? line : undefined}
           korean={korean}
           ui={ui}
           locale={locale}
@@ -72,6 +76,11 @@ export function ScenePlayer({ start, ui, locale, onClose }: { start: string; ui:
             finishClip(id);
             openClip(next);
             setId(next);
+          }}
+          onCall={() => {
+            finishClip(id);
+            onClose();
+            sendAppIntent("startCall", { scene: callScene(clipOf(id)!, data.c!) });
           }}
           onFail={fail}
         />
@@ -83,13 +92,17 @@ export function ScenePlayer({ start, ui, locale, onClose }: { start: string; ui:
   );
 }
 
-function Stage({ data, korean, ui, locale, onNext, onFail }: { data: ClipData; korean: boolean; ui: UICopy; locale: Locale; onNext: (id: string) => void; onFail: () => void }) {
+function Stage({ data, from, korean, ui, locale, onNext, onCall, onFail }: { data: ClipData; from?: number; korean: boolean; ui: UICopy; locale: Locale; onNext: (id: string) => void; onCall: () => void; onFail: () => void }) {
   const video = useRef<SceneVideoHandle>(null);
   const [line, setLine] = useState(-1);
   /** 누른 줄 — 그 줄만 튼다. 이어 볼 때는 없음. */
-  const [open, setOpen] = useState(-1);
+  const [open, setOpen] = useState(from ?? -1);
+  // 켜 두면 누른 줄을 되풀이한다. 다른 줄을 눌러도 이어진다.
+  const [loop, setLoop] = useState(false);
+  const looping = useRef(false);
   const shown = open === -1 ? line : open;
   const now = useRef<HTMLLIElement>(null);
+  const studied = useStudied();
   const next = clipOf(nextClip(data.id, readPlace().seen))!;
 
   const playOn = useCallback(
@@ -99,9 +112,26 @@ function Stage({ data, korean, ui, locale, onNext, onFail }: { data: ClipData; k
     },
     [data],
   );
+  const playLine = useCallback(
+    (index: number) => {
+      setOpen(index);
+      const span = spanOf(data, index);
+      // 소리를 찾을 수 없는 줄이면 돌던 것을 멈춘다 — 그대로 두면 다음 말이 이어진다.
+      if (span) video.current?.play([span], undefined, () => looping.current);
+      else video.current?.pause();
+    },
+    [data],
+  );
+  const toggleLoop = () => {
+    looping.current = !loop;
+    setLoop(!loop);
+    if (!loop) playLine(open);
+  };
   useEffect(() => {
-    video.current?.play(restFrom(data.p, 0), () => finishClip(data.id));
-  }, [data]);
+    const span = from === undefined ? null : spanOf(data, from);
+    video.current?.play(span ? [span] : restFrom(data.p, 0), span ? undefined : () => finishClip(data.id));
+    if (from !== undefined) now.current?.scrollIntoView({ block: "center" });
+  }, [data, from]);
   // 이어 보는 동안에는 지금 말하는 줄을 따라간다. 누른 줄은 이미 보이는 자리라 움직이지 않는다.
   useEffect(() => {
     if (open === -1) now.current?.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -119,42 +149,33 @@ function Stage({ data, korean, ui, locale, onNext, onFail }: { data: ClipData; k
               const chosen = open === index;
               const notes = data.x.filter((expression) => expression.l === index);
               return (
-                <li key={index} ref={index === shown ? now : undefined} data-line={index} className={`px-5 py-3 ${index === shown ? "bg-white/5" : ""}`}>
+                <li key={index} ref={index === shown ? now : undefined} data-line={index} className={`px-4 py-3 ${index === shown ? "bg-surface-raised" : ""}`}>
                   <button
                     type="button"
-                    onClick={() => {
-                      setOpen(index);
-                      const span = spanOf(data, index);
-                      // 소리를 찾을 수 없는 줄이면 돌던 것을 멈춘다 — 그대로 두면 다음 말이 이어진다.
-                      if (span) video.current?.play([span]);
-                      else video.current?.pause();
-                    }}
+                    onClick={() => playLine(index)}
                     className="block w-full text-start"
                   >
                     <span dir="ltr" className="block text-start">
-                      <span dir="auto" className="block text-caption text-slate-500">
+                      <span dir="auto" className="block text-note text-slate-400">
                         {row.w}
                       </span>
                       <span className="block text-title leading-relaxed text-ink">
                         <LineText pieces={piecesOf(data, index)} />
                       </span>
                     </span>
-                    {locale === "ko" && korean ? <span className="mt-0.5 block text-body text-slate-400">{row.k}</span> : null}
+                    {locale === "ko" && korean ? <span className="mt-1 block text-chat text-slate-300">{row.k}</span> : null}
                   </button>
                   {locale !== "ko" && chosen ? <Meaning text={row.t} locale={locale} /> : null}
-                  {locale === "ko" || (chosen && locale !== "en")
+                  {chosen
                     ? notes.map((expression) => {
                         const text = row.t.slice(expression.a, expression.b);
                         return (
-                          <div key={expression.a} data-expression className="mt-2 flex gap-2.5 rounded-xl bg-warn/10 px-3 py-2.5">
-                            <span aria-hidden className="text-body">📕</span>
-                            <div className="min-w-0">
-                              <p dir="ltr" lang="en" className="text-body font-semibold text-ink rtl:text-end">
-                                {text}
-                              </p>
-                              <Meaning text={text} line={row.t} ko={expression.ko} locale={locale} className="text-body text-slate-200" />
-                              {locale === "ko" ? <p className="text-note text-slate-400">{expression.n}</p> : null}
-                            </div>
+                          <div key={expression.a} data-expression className="mt-3 flex flex-col gap-0.5 rounded-xl bg-warn/10 px-3.5 py-3">
+                            <p dir="ltr" lang="en" className="text-chat font-semibold text-ink rtl:text-end">
+                              {text}
+                            </p>
+                            <Meaning text={text} line={row.t} ko={expression.ko} locale={locale} className="text-chat text-ink" />
+                            {locale === "ko" ? <p className="text-note text-slate-300">{expression.n}</p> : null}
                           </div>
                         );
                       })
@@ -171,22 +192,58 @@ function Stage({ data, korean, ui, locale, onNext, onFail }: { data: ClipData; k
                       ))}
                     </p>
                   ) : null}
+                  {chosen ? (
+                    <div className="-mb-2 -ms-2.5 mt-1 flex gap-3">
+                      {spanOf(data, index) ? (
+                        <button type="button" data-scene-loop aria-label={ui.sceneRepeat} title={ui.sceneRepeat} aria-pressed={loop} onClick={toggleLoop} className={loop ? ICON_BUTTON.replace("text-info", "text-pick") : ICON_BUTTON}>
+                          <LineIcon name="again" />
+                        </button>
+                      ) : null}
+                      {notes.length ? <SaveLine key={index} data={data} index={index} notes={notes} ui={ui} locale={locale} /> : null}
+                    </div>
+                  ) : null}
                 </li>
               );
             })}
           </ol>
-          <button type="button" data-next-scene={next.id} onClick={() => onNext(next.id)} className="flex w-full items-center gap-4 border-t border-line px-5 pt-5 text-start">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={stillOf(next.id)} alt="" className="aspect-video w-32 shrink-0 rounded-xl object-cover" />
-            <span className="min-w-0">
-              <span className="block text-caption text-slate-400">{ui.sceneNext}</span>
-              <span dir="ltr" lang="en" className="block text-title font-semibold text-ink rtl:text-end">
-                {next.say}
-              </span>
-            </span>
-          </button>
+          <div className="flex flex-col gap-8 border-t border-line px-4 pt-5">
+            {data.c ? (
+              <section data-scene-call className="flex flex-col gap-3">
+                <h2 dir="auto" className="text-title font-bold text-ink">{locale === "ko" ? data.c.title : clipOf(data.id)!.say}</h2>
+                <button type="button" data-call-door onClick={onCall} className={CALL_BUTTON}>{ui.homeTabCall}</button>
+              </section>
+            ) : null}
+            <section className="flex flex-col gap-3">
+              <h2 className="text-title font-bold text-ink">{ui.sceneNext}</h2>
+              <ClipRow clip={next} data-next-scene={next.id} learned={readPlace().seen.includes(next.id) ? ui.learnedMark : undefined} day={studiedDay(studied("clip", next.id)?.last ?? 0, locale)} onClick={() => onNext(next.id)} />
+            </section>
+          </div>
         </div>
       </div>
     </>
   );
+}
+
+/** 이 줄의 표현을 저장한 단어에 — 이 대사가 예문으로 남고, MY에서 이 줄로 돌아온다. */
+function SaveLine({ data, index, notes, ui, locale }: { data: ClipData; index: number; notes: readonly SceneExpression[]; ui: UICopy; locale: Locale }) {
+  const row = data.lines[index]!;
+  const words = notes.map(({ a, b, ko }) => ({ a, b, ko, text: row.t.slice(a, b), word: normalizeVocabHeadword(row.t.slice(a, b)) }));
+  const kept = () => {
+    const entries = loadVocabulary();
+    return words.every(({ word }) => entries.some((one) => vocabularyKey(one) === vocabularyKey({ word, languageCode: "en" }) && one.lines?.some((line) => line.text === row.t)));
+  };
+  const [saved, setSaved] = useState(kept);
+  const toggle = async () => {
+    if (saved) {
+      keepVocabulary(words.reduce((entries, { word }) => dropLine(entries, word, "en", row.t), loadVocabulary()));
+      return setSaved(false);
+    }
+    const found = await Promise.all(words.map(({ text, ko }) => meaningOf(text, row.t, ko, locale)));
+    const from = { at: "scene" as const, id: data.id, s: index, title: clipOf(data.id)!.say };
+    keepVocabulary(
+      words.reduce((entries, { a, b, word }, n) => (found[n] ? saveWithLine(entries, { word, gloss: found[n] }, "en", { text: row.t, mark: [a, b], ko: row.k, at: Date.now(), from }) : entries), loadVocabulary()),
+    );
+    setSaved(kept());
+  };
+  return <IconButton name="bookmark" data-scene-save={saved} label={saved ? ui.vocabSaved : ui.vocabSave} filled={saved} onClick={() => void toggle()} />;
 }

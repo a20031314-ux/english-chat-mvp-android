@@ -2,29 +2,29 @@
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { Locale, UICopy } from "@/lib/copy";
-import { EXPRESSION_MARK } from "@/components/Controls";
-import type { Piece, Span } from "@/lib/scenes/scenes";
+import { EXPRESSION_MARK, LEARNED_TEXT, LearnedMark } from "@/components/Controls";
+import { stillOf, type Clip, type Piece, type Span } from "@/lib/scenes/scenes";
 import { translateUtterance } from "@/lib/translateUtterance";
 
-export type SceneVideoHandle = { play: (spans: Span[], onEnd?: () => void) => void; pause: () => void; time: () => number };
+export type SceneVideoHandle = { play: (spans: Span[], onEnd?: () => void, again?: () => boolean) => void; pause: () => void; time: () => number };
 
 /**
- * 영상 — 주어진 구간들만 차례로 튼다. 원본은 아래쪽 1/4에 영어 자막이 박혀 있어 그만큼 잘라 넓은 화면으로 보인다.
+ * 영상 — 주어진 구간들만 차례로 튼다. again이 참이면 끝에서 처음으로 돌아가 되풀이한다. 원본은 아래쪽 1/4에 영어 자막이 박혀 있어 그만큼 잘라 넓은 화면으로 보인다.
  * 누르면 멈춤·다시, 구간이 끝난 뒤에 누르면 onMore(이어 볼 곳은 부르는 쪽이 정함).
  */
 export function SceneVideo({ src, poster, ui, ref, onTime, onMore, onFail }: { src: string; poster: string; ui: UICopy; ref: Ref<SceneVideoHandle>; onTime: (seconds: number) => void; onMore: () => void; onFail: () => void }) {
   const video = useRef<HTMLVideoElement>(null);
-  const run = useRef<{ spans: Span[]; at: number; onEnd?: () => void } | null>(null);
+  const run = useRef<{ spans: Span[]; at: number; onEnd?: () => void; again?: () => boolean } | null>(null);
   const time = useRef(onTime);
   useEffect(() => {
     time.current = onTime;
   }, [onTime]);
   const [state, setState] = useState<"still" | "loading" | "on" | "paused" | "ended">("still");
 
-  const play = useCallback((spans: Span[], onEnd?: () => void) => {
+  const play = useCallback((spans: Span[], onEnd?: () => void, again?: () => boolean) => {
     const node = video.current;
     if (!node || !spans.length) return;
-    const now = { spans, at: 0, onEnd };
+    const now = { spans, at: 0, onEnd, again };
     run.current = now;
     const start = () => {
       if (run.current !== now) return;
@@ -52,6 +52,9 @@ export function SceneVideo({ src, poster, ui, ref, onTime, onMore, onFail }: { s
           if (next) {
             now.at += 1;
             node.currentTime = next[0];
+          } else if (now.again?.() && !node.ended) {
+            now.at = 0;
+            node.currentTime = now.spans[0]![0];
           } else {
             run.current = null;
             node.pause();
@@ -108,6 +111,16 @@ export function SceneVideo({ src, poster, ui, ref, onTime, onMore, onFail }: { s
 }
 
 const meanings = new Map<string, string>();
+/** 그 말의 뜻을 한 번 — 저장할 때. 못 받으면 null. */
+export async function meaningOf(text: string, line: string, ko: string, locale: Locale): Promise<string | null> {
+  if (locale === "ko") return ko;
+  if (locale === "en") return text;
+  const kept = meanings.get(`${locale}|${text}`);
+  if (kept) return kept;
+  const value = await translateUtterance({ text, locale, targetLanguage: "en", sourceType: "subtitle", context: line !== text ? [line] : undefined }).catch(() => null);
+  if (value) meanings.set(`${locale}|${text}`, value);
+  return value || null;
+}
 /** 말의 뜻(앱 언어). 한국어 뜻이 있으면 그것, 없으면 번역해 이번 실행 동안만 둔다. 못 받으면 아무것도 안 보인다. */
 export function Meaning({ text, line, ko, locale, className }: { text: string; line?: string; ko?: string; locale: Locale; className?: string }) {
   const ready = locale === "ko" && ko ? ko : meanings.get(`${locale}|${text}`);
@@ -148,5 +161,22 @@ export function LineText({ pieces }: { pieces: readonly Piece[] }) {
         ),
       )}
     </span>
+  );
+}
+
+/** 영상 한 줄 — 그림과 제목. 묶음 안의 목록과 다음 영상. */
+export function ClipRow({ clip, learned, day, onClick, ...data }: { clip: Clip; /** 본 영상이면 `ui.learnedMark`. */ learned?: string; /** 본 날 — `studiedDay`. */ day?: string; onClick: () => void; [key: `data-${string}`]: string | undefined }) {
+  return (
+    <button type="button" data-clip={clip.id} {...data} onClick={onClick} className="flex w-full items-center gap-3.5 text-start">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={stillOf(clip.id)} alt="" loading="lazy" className={`aspect-[7/4] w-34 shrink-0 rounded-xl object-cover ${learned ? "opacity-50" : ""}`} />
+      <span className="min-w-0 flex-1">
+        <span dir="ltr" lang="en" className={`block text-chat font-semibold rtl:text-end ${learned ? LEARNED_TEXT : "text-ink"}`}>
+          {clip.say}
+        </span>
+        {day ? <span className="mt-1 block text-note text-slate-400">{day}</span> : null}
+      </span>
+      {learned ? <LearnedMark label={learned} /> : null}
+    </button>
   );
 }

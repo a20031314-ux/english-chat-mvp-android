@@ -11,8 +11,9 @@ import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { DictionaryScreen } from "@/components/studyMap/DictionaryScreen";
 import { TTSButton } from "@/components/TTSButton";
 import { VocabSenseList } from "@/components/VocabSenseList";
-import { openReading, sendAppIntent } from "@/lib/appIntents";
+import { openReading, openScene, sendAppIntent } from "@/lib/appIntents";
 import { partOf } from "@/lib/reading/reading";
+import { clipOf } from "@/lib/scenes/scenes";
 import type { Locale, UICopy } from "@/lib/copy";
 import { readSolved } from "@/lib/exam/items";
 import { onExamRecords } from "@/lib/exam/marks";
@@ -153,7 +154,7 @@ function SavedWords({ ui, locale, language, onClose }: { ui: UICopy; locale: Loc
   );
 }
 
-/** 저장할 때 읽던 문장 하나 — 그 단어는 라임, 아래 줄을 누르면 읽던 글의 그 문장으로. */
+/** 저장할 때 읽던 문장 하나 — 그 단어는 라임, 아래 줄을 누르면 읽던 글이나 보던 영상의 그 문장으로. */
 function SavedLineCard({ line, ui, language, korean }: { line: SavedLine; ui: UICopy; language: string; korean: boolean }) {
   const { from, mark: [start, end] = [0, 0] } = line;
   return (
@@ -167,7 +168,7 @@ function SavedLineCard({ line, ui, language, korean }: { line: SavedLine; ui: UI
         <TTSButton text={line.text} ariaLabel={ui.listen} />
       </div>
       {korean && line.ko ? <p className="text-note text-slate-400">{line.ko}</p> : null}
-      {from && partOf(from.id) ? <GoRow data-my-line-source={from.id} lang={language} label={from.title} onClick={() => openReading({ id: from.id, s: from.s })} /> : null}
+      {from && (from.at === "scene" ? clipOf(from.id) : partOf(from.id)) ? <GoRow data-my-line-source={from.id} lang={language} label={from.title} onClick={() => (from.at === "scene" ? openScene({ id: from.id, s: from.s }) : openReading({ id: from.id, s: from.s }))} /> : null}
     </div>
   );
 }

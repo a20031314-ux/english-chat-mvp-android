@@ -191,13 +191,13 @@ export function MenuCards({ children }: { children: ReactNode }) {
 }
 
 /** 보기 전환 — 한 화면에 한 줄. 고른 쪽만 라임 밑줄. */
-export function ViewTabs<T extends string>({ label, value, tabs, onPick, big = false, mark }: { label: string; value: T; tabs: readonly { id: T; name: string }[]; onPick: (id: T) => void; big?: boolean; /** data-<mark>={id} — 점검 스크립트가 찾는 이름. */ mark?: string }) {
+export function ViewTabs<T extends string>({ label, value, tabs, onPick, big = false, wide = false, mark }: { label: string; value: T; tabs: readonly { id: T; name: string }[]; onPick: (id: T) => void; big?: boolean; /** 탭 첫 화면의 두 갈래 — 너비를 똑같이 나눈다. */ wide?: boolean; /** data-<mark>={id} — 점검 스크립트가 찾는 이름. */ mark?: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex gap-6 overflow-x-auto border-b border-line">
+    <div role="radiogroup" aria-label={label} className={`flex overflow-x-auto border-b border-line ${wide ? "" : "gap-6"}`}>
       {tabs.map((tab) => {
         const on = tab.id === value;
         return (
-          <button key={tab.id} type="button" role="radio" aria-checked={on} {...(mark ? { [`data-${mark}`]: tab.id } : {})} onClick={() => onPick(tab.id)} className={`min-h-11 min-w-8 shrink-0 whitespace-nowrap border-b-3 ${big ? "text-title" : "text-chat"} ${on ? "border-pick font-bold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
+          <button key={tab.id} type="button" role="radio" aria-checked={on} {...(mark ? { [`data-${mark}`]: tab.id } : {})} onClick={() => onPick(tab.id)} className={`${wide ? "min-h-13 flex-1" : "min-h-11 min-w-8 shrink-0"} whitespace-nowrap border-b-3 ${big ? "text-title" : "text-chat"} ${on ? "border-pick font-bold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
             {tab.name}
           </button>
         );

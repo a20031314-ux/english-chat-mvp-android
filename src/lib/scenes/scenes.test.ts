@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cleanPlace, CLIPS, GROUPS, lineAt, nextClip, piecesOf, PURPOSES, readKorean, restFrom, spanOf, stillOf, writeKorean, type ClipData } from "./scenes.ts";
+import { CAST_LIMITS } from "../roleplay/cast.ts";
+import { callScene, cleanPlace, CLIPS, GROUPS, lineAt, nextClip, piecesOf, PURPOSES, readKorean, restFrom, spanOf, stillOf, writeKorean, type ClipData } from "./scenes.ts";
 
 const root = new URL("../../../public", import.meta.url).pathname;
 const all = new Map(CLIPS.map((clip) => [clip.id, JSON.parse(readFileSync(`${root}/scenes/${clip.id}.json`, "utf8")) as ClipData]));
@@ -102,4 +103,19 @@ test("해석 켜짐이 기본 — 끄면 저장되고, 저장소가 막혀도 �
     if (before) Object.defineProperty(globalThis, "localStorage", before);
     else delete (globalThis as { localStorage?: unknown }).localStorage;
   }
+});
+
+test("대화 영상마다 통화 상황이 있고, 그 안에 영상의 말을 쓰는 목표가 들어감", () => {
+  const titles = new Set<string>();
+  for (const clip of CLIPS) {
+    const talk = all.get(clip.id)!.c;
+    assert.equal(talk === undefined, clip.purpose === "idiom", clip.id);
+    if (!talk) continue;
+    const scene = callScene(clip, talk);
+    assert.ok(hangul.test(scene.title) && hangul.test(scene.scene) && !hangul.test(scene.open), clip.id);
+    assert.ok(scene.scene.length <= CAST_LIMITS.scene && scene.goals.every((goal) => goal.length <= CAST_LIMITS.goal), clip.id);
+    assert.ok(scene.goals[1]!.includes(clip.say));
+    titles.add(scene.title);
+  }
+  assert.equal(titles.size, 245);
 });
