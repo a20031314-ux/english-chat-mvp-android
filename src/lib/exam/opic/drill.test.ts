@@ -2,9 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { ROLEPLAYS, TOPICS } from "./bank.ts";
-import { DRILL_KINDS, drillKindOf, drillPool, pickDrill, questionTopic, weakKinds, type DrillPick } from "./drill.ts";
+import { DRILL_KINDS, drillKindOf, drillPool, pickDrill, questionTopic, type DrillPick } from "./drill.ts";
 import type { Weights } from "./mock.ts";
-import type { Attempt } from "./store.ts";
 import { TOPIC_NAME } from "./survey.ts";
 
 const weights = JSON.parse(readFileSync(new URL("./weights.json", import.meta.url), "utf8")) as Weights;
@@ -39,17 +38,6 @@ test("전에 낸 문항은 남는 것이 있는 한 피한다", () => {
   const first = pickDrill({ ...base, kinds: ["issue"] }, 5, weights).map((question) => question.id);
   const second = pickDrill({ ...base, kinds: ["issue"] }, 5, weights, first).map((question) => question.id);
   assert.ok(!second.some((id) => first.includes(id)));
-});
-
-test("약한 유형은 덜 답한 것부터 둘, 모두 답했으면 없다", () => {
-  const made = (rows: [string, string][]) =>
-    ({ answers: rows.map(([id]) => ({ question: { id } })), report: { answers: rows.map(([, reached]) => ({ reached })) } }) as unknown as Attempt;
-  assert.deepEqual(weakKinds(made([["intro:0", "none"], ["home:D1", "full"], ["home:C1", "part"], ["bank:S1", "none"], ["bank:RP", "part"], ["music:P1", "full"]])), ["solve", "compare"]);
-  assert.deepEqual(weakKinds(made([["home:D1", "full"]])), []);
-  const cut = made([["home:D1", "none"], ["bank:S1", "none"]]);
-  cut.mock = { survey: [], relevel: 0 };
-  cut.answers[0]!.reached = true;
-  assert.deepEqual(weakKinds(cut), ["describe"]);
 });
 
 test("주제마다 화면 이름이 있고, 롤플레이와 자기소개에는 주제가 없다", () => {

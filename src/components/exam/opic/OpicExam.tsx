@@ -120,7 +120,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     }
     if (now?.paid && entry.at === "mock" && now.left < OPIC_MOCK_ANSWERS) return setScreen({ at: "used", left: now.left });
     if (entry.at === "one") return beginOne(list, held?.id === entry.itemId ? held : null);
-    if (entry.at === "many") return void openDrill(null, list);
+    if (entry.at === "many") return void openDrill(list);
     if (entry.at === "mock") weights.current = loadWeights();
     setScreen({ at: entry.at === "mock" ? "sets" : "past" });
   });
@@ -251,13 +251,13 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     return () => window.clearInterval(timer);
   }, [screen.at, endAt]);
 
-  const openDrill = async (kinds: DrillPick["kinds"] | null, list: readonly Attempt[]) => {
+  const openDrill = async (list: readonly Attempt[]) => {
     if (starting) return;
     setStarting(true);
     const table = await (weights.current ??= loadWeights());
     setStarting(false);
     const before = list.find((one) => (one.drill?.count ?? 1) > 1)?.drill;
-    setScreen({ at: "drill", weights: table, start: kinds ? { mode: "only", kinds, topics: [], count: before?.count ?? 5 } : (before ?? { mode: "only", kinds: [], topics: [], count: 1 }) });
+    setScreen({ at: "drill", weights: table, start: before ?? { mode: "only", kinds: [], topics: [], count: 1 } });
   };
 
   const answered = (index: number, recording: Recording | null, timeUp = false) => {
@@ -471,7 +471,6 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
           onStuck={(stuck) => change(index, { stuck }, true)}
           onAgain={() => (paid ? setScreen({ at: "again", index }) : openBilling())}
           onScript={() => setScreen({ at: "advice", index, line: null })}
-          onDrill={(kinds) => void openDrill(kinds, attempts ?? [])}
           onNext={one ? nextOne : undefined}
         />
         <IconButton data-opic-delete name="trash" label={ui.delete} onClick={() => setErasing(true)} className="mt-8 self-end" />
