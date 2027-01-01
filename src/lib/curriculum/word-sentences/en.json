@@ -16585,6 +16585,22 @@
    "src": "made"
   }
  ],
+ "w|botanical": [
+  {
+   "text": "We spent the afternoon in the botanical garden.",
+   "en": "We spent the afternoon in the botanical garden.",
+   "ko": "우리는 식물원에서 오후를 보냈어요.",
+   "blank": "botanical",
+   "src": "made"
+  },
+  {
+   "text": "She collects old botanical drawings.",
+   "en": "She collects old botanical drawings.",
+   "ko": "그분은 오래된 식물 그림을 모아요.",
+   "blank": "botanical",
+   "src": "made"
+  }
+ ],
  "w|both": [
   {
    "text": "I like both cats and dogs.",
@@ -24212,6 +24228,22 @@
    "en": "Birds begin to chirp outside my window at five.",
    "ko": "다섯 시면 창밖에서 새들이 짹짹거리기 시작해요.",
    "blank": "chirp",
+   "src": "made"
+  }
+ ],
+ "w|chisel": [
+  {
+   "text": "He shaped the stone with a chisel.",
+   "en": "He shaped the stone with a chisel.",
+   "ko": "그는 끌로 돌을 다듬었어요.",
+   "blank": "chisel",
+   "src": "made"
+  },
+  {
+   "text": "Keep the chisel sharp and dry.",
+   "en": "Keep the chisel sharp and dry.",
+   "ko": "끌은 날카롭고 마른 상태로 두세요.",
+   "blank": "chisel",
    "src": "made"
   }
  ],
@@ -35958,6 +35990,38 @@
    "blank": "dark"
   }
  ],
+ "w|darken": [
+  {
+   "text": "The sky began to darken before the storm.",
+   "en": "The sky began to darken before the storm.",
+   "ko": "폭풍이 오기 전에 하늘이 어두워지기 시작했어요.",
+   "blank": "darken",
+   "src": "made"
+  },
+  {
+   "text": "You can darken the room with these curtains.",
+   "en": "You can darken the room with these curtains.",
+   "ko": "이 커튼으로 방을 어둡게 할 수 있어요.",
+   "blank": "darken",
+   "src": "made"
+  }
+ ],
+ "w|darkly": [
+  {
+   "text": "The old hall was darkly lit.",
+   "en": "The old hall was darkly lit.",
+   "ko": "그 오래된 홀은 조명이 어두웠어요.",
+   "blank": "darkly",
+   "src": "made"
+  },
+  {
+   "text": "He spoke darkly about the future of the company.",
+   "en": "He spoke darkly about the future of the company.",
+   "ko": "그는 회사의 앞날을 음울하게 말했어요.",
+   "blank": "darkly",
+   "src": "made"
+  }
+ ],
  "w|darkness": [
   {
    "text": "She is afraid of darkness at night.",
@@ -44710,6 +44774,22 @@
    "blank": "easily"
   }
  ],
+ "w|easiness": [
+  {
+   "text": "I was surprised by the easiness of the test.",
+   "en": "I was surprised by the easiness of the test.",
+   "ko": "시험이 쉬워서 놀랐어요.",
+   "blank": "easiness",
+   "src": "made"
+  },
+  {
+   "text": "She talked to everyone with easiness.",
+   "en": "She talked to everyone with easiness.",
+   "ko": "그분은 누구에게나 편안하게 말을 걸었어요.",
+   "blank": "easiness",
+   "src": "made"
+  }
+ ],
  "w|east": [
   {
    "text": "The sun rises in the east every morning.",
@@ -51167,6 +51247,22 @@
    "en": "There's a scar just above his eyebrow.",
    "ko": "그의 눈썹 바로 위에 흉터가 있다.",
    "blank": "eyebrow"
+  }
+ ],
+ "w|eyeliner": [
+  {
+   "text": "She put on eyeliner before the party.",
+   "en": "She put on eyeliner before the party.",
+   "ko": "그분은 파티 전에 아이라이너를 그렸어요.",
+   "blank": "eyeliner",
+   "src": "made"
+  },
+  {
+   "text": "This eyeliner comes off with warm water.",
+   "en": "This eyeliner comes off with warm water.",
+   "ko": "이 아이라이너는 따뜻한 물로 지워져요.",
+   "blank": "eyeliner",
+   "src": "made"
   }
  ],
  "w|eyesight": [
@@ -63628,6 +63724,22 @@
    "blank": "groom"
   }
  ],
+ "w|grooved": [
+  {
+   "text": "The grooved handle is easy to hold.",
+   "en": "The grooved handle is easy to hold.",
+   "ko": "홈이 팬 손잡이라 잡기 쉬워요.",
+   "blank": "grooved",
+   "src": "made"
+  },
+  {
+   "text": "Water runs down the grooved surface.",
+   "en": "Water runs down the grooved surface.",
+   "ko": "물이 홈이 팬 표면을 따라 흘러내려요.",
+   "blank": "grooved",
+   "src": "made"
+  }
+ ],
  "w|gross": [
   {
    "text": "The movie was too gross for me to watch.",
@@ -66388,6 +66500,22 @@
    "en": "The engine heats up quickly.",
    "ko": "엔진은 금방 뜨거워져요.",
    "blank": "heats up",
+   "src": "made"
+  }
+ ],
+ "w|heatedly": [
+  {
+   "text": "They argued heatedly about the budget.",
+   "en": "They argued heatedly about the budget.",
+   "ko": "그들은 예산을 두고 격하게 다퉜어요.",
+   "blank": "heatedly",
+   "src": "made"
+  },
+  {
+   "text": "The plan was heatedly discussed at the meeting.",
+   "en": "The plan was heatedly discussed at the meeting.",
+   "ko": "그 계획은 회의에서 열띠게 논의됐어요.",
+   "blank": "heatedly",
    "src": "made"
   }
  ],
@@ -80312,6 +80440,22 @@
    "en": "That movie has a famous killer scene.",
    "ko": "그 영화에는 유명한 살인 장면이 있어요.",
    "blank": "killer"
+  }
+ ],
+ "w|kiln": [
+  {
+   "text": "The potter put the bowls in the kiln.",
+   "en": "The potter put the bowls in the kiln.",
+   "ko": "도예가가 그릇을 가마에 넣었어요.",
+   "blank": "kiln",
+   "src": "made"
+  },
+  {
+   "text": "The kiln takes a whole day to cool.",
+   "en": "The kiln takes a whole day to cool.",
+   "ko": "가마가 식는 데 꼬박 하루가 걸려요.",
+   "blank": "kiln",
+   "src": "made"
   }
  ],
  "w|kilo": [
@@ -94613,6 +94757,22 @@
    "blank": "nearly"
   }
  ],
+ "w|nearness": [
+  {
+   "text": "We chose the hotel for its nearness to the station.",
+   "en": "We chose the hotel for its nearness to the station.",
+   "ko": "역에서 가까워서 그 호텔을 골랐어요.",
+   "blank": "nearness",
+   "src": "made"
+  },
+  {
+   "text": "The nearness of the sea keeps the town cool.",
+   "en": "The nearness of the sea keeps the town cool.",
+   "ko": "바다가 가까워서 마을이 시원해요.",
+   "blank": "nearness",
+   "src": "made"
+  }
+ ],
  "w|neat": [
   {
    "text": "Your handwriting is very neat and easy to read.",
@@ -108113,6 +108273,22 @@
    "blank": "pocket"
   }
  ],
+ "w|pocketful": [
+  {
+   "text": "He came home with a pocketful of shells.",
+   "en": "He came home with a pocketful of shells.",
+   "ko": "그는 조개껍데기를 주머니 가득 넣고 집에 왔어요.",
+   "blank": "pocketful",
+   "src": "made"
+  },
+  {
+   "text": "She gave the child a pocketful of candy.",
+   "en": "She gave the child a pocketful of candy.",
+   "ko": "그분은 아이에게 사탕을 주머니 가득 줬어요.",
+   "blank": "pocketful",
+   "src": "made"
+  }
+ ],
  "w|pod": [
   {
    "text": "Spanish colonizers of America took cacao pods to Europe, where cacao became appreciated by social groups with political and economic power.",
@@ -118887,6 +119063,22 @@
    "blank": "reliable"
   }
  ],
+ "w|reliably": [
+  {
+   "text": "The old car still starts reliably every morning.",
+   "en": "The old car still starts reliably every morning.",
+   "ko": "그 오래된 차는 아직도 아침마다 어김없이 시동이 걸려요.",
+   "blank": "reliably",
+   "src": "made"
+  },
+  {
+   "text": "We need a system that works reliably.",
+   "en": "We need a system that works reliably.",
+   "ko": "안정적으로 돌아가는 시스템이 필요해요.",
+   "blank": "reliably",
+   "src": "made"
+  }
+ ],
  "w|reliance": [
   {
    "text": "The team's reliance on one player is risky.",
@@ -123080,6 +123272,22 @@
    "en": "The movie starts at roughly eight o'clock.",
    "ko": "영화는 대략 여덟 시에 시작해.",
    "blank": "roughly"
+  }
+ ],
+ "w|roughness": [
+  {
+   "text": "Use sandpaper to remove the roughness.",
+   "en": "Use sandpaper to remove the roughness.",
+   "ko": "사포로 거친 부분을 없애세요.",
+   "blank": "roughness",
+   "src": "made"
+  },
+  {
+   "text": "The roughness of the road slowed us down.",
+   "en": "The roughness of the road slowed us down.",
+   "ko": "길이 울퉁불퉁해서 속도가 느려졌어요.",
+   "blank": "roughness",
+   "src": "made"
   }
  ],
  "w|roulette": [
@@ -139622,6 +139830,22 @@
    "blank": "Sunday"
   }
  ],
+ "w|sunflower": [
+  {
+   "text": "The sunflower turns toward the sun.",
+   "en": "The sunflower turns toward the sun.",
+   "ko": "해바라기는 해를 향해 돌아요.",
+   "blank": "sunflower",
+   "src": "made"
+  },
+  {
+   "text": "She planted a sunflower by the gate.",
+   "en": "She planted a sunflower by the gate.",
+   "ko": "그분은 대문 옆에 해바라기를 심었어요.",
+   "blank": "sunflower",
+   "src": "made"
+  }
+ ],
  "w|sunglasses": [
   {
    "text": "People clapped. A woman in sunglasses actually said \"Bravo.\"",
@@ -142629,6 +142853,22 @@
    "en": "That tall tree can be seen from far away.",
    "ko": "저 키 큰 나무는 멀리서도 보여요.",
    "blank": "tall"
+  }
+ ],
+ "w|tallow": [
+  {
+   "text": "People once made candles from tallow.",
+   "en": "People once made candles from tallow.",
+   "ko": "옛날에는 수지로 양초를 만들었어요.",
+   "blank": "tallow",
+   "src": "made"
+  },
+  {
+   "text": "The soap contains tallow and olive oil.",
+   "en": "The soap contains tallow and olive oil.",
+   "ko": "그 비누에는 수지와 올리브유가 들어 있어요.",
+   "blank": "tallow",
+   "src": "made"
   }
  ],
  "w|tally": [

@@ -33,6 +33,8 @@ jobs:
       - name: Linked features moved together (scripts/links.mjs — hub/app/FEATURES.md "연결 묶음")
         if: github.event_name == 'push'
         run: node scripts/links.mjs --diff "${{ github.event.before }}"
+      - name: Every word in the reading texts has a dictionary card (scripts/vocab-bank/missing.mjs)
+        run: node --experimental-strip-types scripts/vocab-bank/missing.mjs --only reading --check
       - name: Types
         run: npx tsc --noEmit -p .
       - name: Unit tests

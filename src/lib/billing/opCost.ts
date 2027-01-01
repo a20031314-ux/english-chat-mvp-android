@@ -109,6 +109,9 @@ export const OP_COST: Record<string, OpCost> = {
   newsPick: estimated("newsPick", { input: 1200, output: 80 }),
   newsWrite: estimated("newsWrite", { input: 2600, output: 1500 }),
   newsJudge: estimated("newsJudge", { input: 3500, output: 250 }),
+  // 새 글의 단어 카드(server/wordGrow.ts) — 글 하나에 낱말 20 · 표현 5까지 쓰기 / 쓴 카드 검사(어림, 가장 많을 때).
+  wordGrow: estimated("wordGrow", { input: 3000, output: 4000 }),
+  wordGrowJudge: estimated("wordGrowJudge", { input: 3500, output: 250 }),
   qbankOffer: estimated("translate", { input: 300, output: 60 }),
   wordAdd: estimated("translate", { input: 300, output: 120 }),
   // 단계 하나의 줄(약 150~250) 읽는 법 — 60줄 묶음 서너 번(2026-10-29 어림).
