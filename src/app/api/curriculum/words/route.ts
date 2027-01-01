@@ -63,7 +63,7 @@ export async function GET(request: NextRequest) {
     });
     return jsonWithCors(request, { cards });
   }
-  if (!hasBank(language) || !Number.isInteger(chunk) || chunk < 0 || chunk > 200) return jsonWithCors(request, { cards: [], size: BANK_CHUNK });
+  if (!hasBank(language) || !Number.isInteger(chunk) || chunk < 0 || chunk >= 240) return jsonWithCors(request, { cards: [], size: BANK_CHUNK });
   let metered = false;
   const meter = () => {
     if (metered) return;
