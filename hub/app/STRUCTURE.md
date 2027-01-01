@@ -52,7 +52,7 @@
 │          기록 저장: 이 폰 + 로그인했으면 계정(lib/exam/sync.ts → /api/exam/records, AppHome이 앱을 열 때 켬). 바꿀 때마다 marks.ts에 표시 → 계정에서 받으면 열린 화면이 다시 읽음(onExamRecords). 녹음은 이 폰에만, 로그아웃하면 이 폰에서 지움
 │          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(모의고사 결과와 목표 범위 화면만)
 │
-├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 영상(scenePlace.v1 이 폰) · 분야 고르기 → 작은 묶음별 그림 줄(scenes.ts GROUPS·clips.json, 배치·제목은 scripts/scenes/list.json, 본 영상 ✓ = scenePlace.v1 seen)
+├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 영상(scenePlace.v1 이 폰) · 분야 고르기 → 작은 묶음별 그림 줄(scenes.ts GROUPS·clips.json, 배치·제목은 scripts/scenes/list.json, 본 영상 학습함 표시 = scenePlace.v1 seen)
 │          └ ScenePlayer 전체 화면(public/scenes/<편>-<번호>.json, 영상은 VOA 서버) — 영상 + 대사 한 화면: 줄 누르기 = 그 줄만(spanOf), 영상 누르기 = 이어 보기(restFrom), [번역](sceneKorean.v1), 📕 표현 설명 → 다음 영상
 │          자료는 scripts/scenes/build.py(1분 안팎으로 자르기, 해석·표현 설명은 scripts/scenes/ko/)·stills.py(그림)로 만든다.
 │
@@ -142,7 +142,7 @@
 - 화면: `AiConsentGate` · `AppHome` · `Controls` · `FullScreenLayer` · `GuideSheet` · `LanguagePick` · `LearningLanguageFlag` · `Providers` · `ShellUpdate` · `TabIcons` · `UpdateNotice` · `WhatsNewSheet`
 - API: `guide` · `whats-new`
 - 웹 페이지: `/`
-- 다른 영역이 씀: `AppHome` ← 사람 탭, 웹 전용 페이지 · `Controls` ← 여러 영역 12곳 · `FullScreenLayer` ← 여러 영역 13곳 · `TabIcons` ← 여러 영역 7곳
+- 다른 영역이 씀: `AppHome` ← 사람 탭, 웹 전용 페이지 · `Controls` ← 여러 영역 13곳 · `FullScreenLayer` ← 여러 영역 13곳 · `TabIcons` ← 여러 영역 7곳
 
 ### 회화 탭 — 튜터 목록·만들기·상황별 통화·통화 기록 (숨긴 커뮤니티: 1:1 메시지·단체방·팀) `talk`
 - 화면: `SentenceFix` · `SoloTalkTab` · `rooms/MateAsk` · `rooms/MessagesTab` · `rooms/RoomDm` · `rooms/RoomGroups` · `rooms/TeamSpace` · `tutor/TutorList` · `tutor/TutorMaker` · `tutor/TutorPage` · `tutor/TutorPickers` · `tutor/TutorScenes`

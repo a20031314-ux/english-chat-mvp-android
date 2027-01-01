@@ -1,18 +1,10 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
 import type { Locale } from "@/lib/copy";
-import type {
-  EnglishAnalysisTarget,
-  EnglishInputAnalysis,
-} from "@/lib/englishAnalysis";
+import type { EnglishAnalysisTarget } from "@/lib/englishAnalysis";
 import { isSameAnalysisSpan } from "@/lib/englishAnalysis";
-import {
-  clickRangeForText,
-  listClickableSpans,
-  textForClickRange,
-} from "@/lib/learningSpans";
 import { DEFAULT_LEARNING_LANGUAGE_CODE } from "@/lib/learningLanguages";
 import {
   loadSentenceNote,
@@ -26,30 +18,14 @@ export type InspectTab = "sentence" | "word";
 export type EnglishAnalysisSession = {
   target: EnglishAnalysisTarget;
   tab: InspectTab;
-  focusText: string;
-  rangeActive: boolean;
-  rangeStart: number;
-  rangeEnd: number;
-  sentenceAnalysis: EnglishInputAnalysis | null;
-  sentenceLoading: boolean;
-  sentenceFailed: boolean;
+  /** The word or phrase the word screen is on. */
+  word: string;
+  translation: string;
+  loading: boolean;
+  failed: boolean;
 };
 
-function resolveTab(target: EnglishAnalysisTarget): InspectTab {
-  return target.intent === "word" ? "word" : "sentence";
-}
-
-function seedSentenceAnalysis(
-  input: string,
-  translation?: string,
-): EnglishInputAnalysis {
-  return {
-    input,
-    elements: [],
-    chunks: [],
-    ...(translation ? { translation } : {}),
-  };
-}
+const clean = (text: string | undefined) => text?.replace(/\s+/g, " ").trim() ?? "";
 
 export function useEnglishAnalysis(locale: Locale) {
   const learningLanguage = useLearningLanguageOptional();
@@ -57,7 +33,9 @@ export function useEnglishAnalysis(locale: Locale) {
     learningLanguage?.targetLanguage ?? DEFAULT_LEARNING_LANGUAGE_CODE;
   const [session, setSession] = useState<EnglishAnalysisSession | null>(null);
   const sessionRef = useRef(session);
-  sessionRef.current = session;
+  useEffect(() => {
+    sessionRef.current = session;
+  }, [session]);
   const sentenceReqRef = useRef(0);
 
   const close = useCallback(() => {
@@ -67,26 +45,12 @@ export function useEnglishAnalysis(locale: Locale) {
 
   const loadSentence = useCallback(
     async (target: EnglishAnalysisTarget) => {
-      const provided = target.translation?.replace(/\s+/g, " ").trim() || "";
-      if (provided) {
-        setSession((prev) =>
-          prev
-            ? {
-                ...prev,
-                sentenceAnalysis: seedSentenceAnalysis(
-                  target.contextSentence,
-                  provided,
-                ),
-                sentenceLoading: false,
-                sentenceFailed: false,
-              }
-            : prev,
-        );
-        return;
-      }
-
       const req = sentenceReqRef.current + 1;
       sentenceReqRef.current = req;
+      const settle = (next: Partial<EnglishAnalysisSession>) => {
+        if (sentenceReqRef.current !== req) return;
+        setSession((prev) => (prev ? { ...prev, loading: false, ...next } : prev));
+      };
       const identity = {
         sentence: target.contextSentence,
         language: targetLanguage,
@@ -95,24 +59,7 @@ export function useEnglishAnalysis(locale: Locale) {
       // The same sentence opened again reads the translation it got the first
       // time, rather than asking again and getting it worded another way.
       const kept = loadSentenceNote(identity)?.translation;
-      if (kept) {
-        setSession((prev) =>
-          prev
-            ? {
-                ...prev,
-                sentenceAnalysis: seedSentenceAnalysis(target.contextSentence, kept),
-                sentenceLoading: false,
-                sentenceFailed: false,
-              }
-            : prev,
-        );
-        return;
-      }
-      setSession((prev) =>
-        prev
-          ? { ...prev, sentenceLoading: true, sentenceFailed: false }
-          : prev,
-      );
+      if (kept) return settle({ translation: kept });
       try {
         const translation = await translateUtterance({
           text: target.contextSentence,
@@ -124,32 +71,9 @@ export function useEnglishAnalysis(locale: Locale) {
           ...(target.videoId ? { videoId: target.videoId } : {}),
         });
         if (translation) saveSentenceTranslation(identity, translation);
-        if (sentenceReqRef.current !== req) return;
-        setSession((prev) =>
-          prev
-            ? {
-                ...prev,
-                sentenceAnalysis: seedSentenceAnalysis(
-                  target.contextSentence,
-                  translation || undefined,
-                ),
-                sentenceLoading: false,
-                sentenceFailed: false,
-              }
-            : prev,
-        );
+        settle({ translation: translation || "" });
       } catch {
-        if (sentenceReqRef.current !== req) return;
-        setSession((prev) =>
-          prev
-            ? {
-                ...prev,
-                sentenceAnalysis: seedSentenceAnalysis(target.contextSentence),
-                sentenceLoading: false,
-                sentenceFailed: true,
-              }
-            : prev,
-        );
+        settle({ failed: true });
       }
     },
     [locale, targetLanguage],
@@ -157,143 +81,53 @@ export function useEnglishAnalysis(locale: Locale) {
 
   const open = useCallback(
     (next: EnglishAnalysisTarget) => {
-      const selectedText = next.selectedText.replace(/\s+/g, " ").trim();
-      const contextSentence = next.contextSentence.replace(/\s+/g, " ").trim();
+      const selectedText = clean(next.selectedText);
+      const contextSentence = clean(next.contextSentence);
       if (!selectedText || !contextSentence) return;
 
       const target = { ...next, selectedText, contextSentence };
-      const tab = resolveTab(target);
+      const part = !isSameAnalysisSpan(selectedText, contextSentence);
+      // A part of the sentence has its own screen, whether it was tapped or selected.
+      const tab: InspectTab = target.intent === "word" || part ? "word" : "sentence";
       // A word or phrase opened for its meaning is one they did not know.
-      if (tab === "word" && !isSameAnalysisSpan(selectedText, contextSentence)) {
+      if (target.intent === "word" && part) {
         noteComprehension(targetLanguage, { kind: "lookup", text: selectedText });
       }
       const prev = sessionRef.current;
-      const sameSentence =
-        prev != null &&
-        isSameAnalysisSpan(prev.target.contextSentence, contextSentence);
-      const subsetRange =
-        tab === "sentence" && !isSameAnalysisSpan(selectedText, contextSentence)
-          ? clickRangeForText(contextSentence, selectedText, targetLanguage)
-          : null;
-      const words = listClickableSpans(contextSentence, targetLanguage);
-      const partialRange =
-        subsetRange &&
-        words.length > 0 &&
-        !(subsetRange.start === 0 && subsetRange.end === words.length - 1)
-          ? subsetRange
-          : null;
-
-      if (sameSentence && prev && tab === "word") {
+      if (prev && isSameAnalysisSpan(prev.target.contextSentence, contextSentence)) {
         setSession({
           ...prev,
           target: { ...prev.target, ...target, innerUnits: target.innerUnits },
-          tab: "word",
-          focusText: selectedText,
-        });
-        return;
-      }
-
-      const range = partialRange
-        ? partialRange
-        : sameSentence && prev
-          ? { start: prev.rangeStart, end: prev.rangeEnd }
-          : { start: 0, end: 0 };
-      const rangeActive = Boolean(
-        partialRange || (sameSentence && prev?.rangeActive),
-      );
-      const focusText =
-        tab === "word"
-          ? selectedText
-          : partialRange
-            ? textForClickRange(
-                contextSentence,
-                partialRange.start,
-                partialRange.end,
-                targetLanguage,
-              )
-            : sameSentence && prev?.rangeActive
-              ? prev.focusText
-              : contextSentence;
-
-      if (!sameSentence || !prev) {
-        sentenceReqRef.current += 1;
-        const provided = target.translation?.replace(/\s+/g, " ").trim() || "";
-        const needsTranslate = !provided && locale !== targetLanguage;
-        setSession({
-          target,
           tab,
-          focusText,
-          rangeActive: Boolean(partialRange),
-          rangeStart: partialRange?.start ?? 0,
-          rangeEnd: partialRange?.end ?? 0,
-          sentenceAnalysis: seedSentenceAnalysis(
-            contextSentence,
-            provided || undefined,
-          ),
-          sentenceLoading: needsTranslate,
-          sentenceFailed: false,
+          word: selectedText,
         });
-        if (needsTranslate) void loadSentence(target);
         return;
       }
 
+      sentenceReqRef.current += 1;
+      const provided = clean(target.translation);
+      const needsTranslate = !provided && locale !== targetLanguage;
       setSession({
-        ...prev,
-        target: { ...prev.target, ...target, innerUnits: target.innerUnits },
+        target,
         tab,
-        focusText,
-        rangeActive,
-        rangeStart: range.start,
-        rangeEnd: range.end,
+        word: selectedText,
+        translation: provided,
+        loading: needsTranslate,
+        failed: false,
       });
-
-      if (!prev.sentenceAnalysis && !prev.sentenceLoading) {
-        void loadSentence(prev.target);
-      }
+      if (needsTranslate) void loadSentence(target);
     },
     [loadSentence, locale, targetLanguage],
   );
 
-  const setRange = useCallback((start: number, end: number) => {
-    const prev = sessionRef.current;
-    if (!prev) return;
-    const words = listClickableSpans(prev.target.contextSentence, targetLanguage);
-    if (words.length === 0) return;
-    const from = Math.max(0, Math.min(start, end, words.length - 1));
-    const to = Math.min(words.length - 1, Math.max(start, end));
-    const focusText = textForClickRange(
-      prev.target.contextSentence,
-      from,
-      to,
-      targetLanguage,
-    );
-    setSession({
-      ...prev,
-      tab: "sentence",
-      focusText,
-      rangeActive: true,
-      rangeStart: from,
-      rangeEnd: to,
-    });
-  }, [targetLanguage]);
-
-  const setTab = useCallback(
-    (tab: InspectTab) => {
-      const prev = sessionRef.current;
-      if (!prev) return;
-      setSession({ ...prev, tab });
-      if (tab === "sentence" && !prev.sentenceAnalysis && !prev.sentenceLoading) {
-        void loadSentence(prev.target);
-      }
-    },
-    [loadSentence],
-  );
+  const showSentence = useCallback(() => {
+    setSession((prev) => (prev ? { ...prev, tab: "sentence" } : prev));
+  }, []);
 
   return {
     session,
     open,
-    setTab,
-    setRange,
+    showSentence,
     close,
   };
 }

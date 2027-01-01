@@ -1,27 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { UICopy } from "@/lib/copy";
-import type {
-  EnglishAnalysisSession,
-  InspectTab,
-} from "@/hooks/useEnglishAnalysis";
+import type { EnglishAnalysisSession } from "@/hooks/useEnglishAnalysis";
+import { EXPRESSION_MARK, GoRow, IconButton } from "@/components/Controls";
 import { TTSButton } from "@/components/TTSButton";
 import { VocabWordPanel } from "@/components/VocabWordPreview";
 import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
 import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
 import { useVocabPreviewOptional } from "@/contexts/VocabPreviewContext";
 import { isSameAnalysisSpan } from "@/lib/englishAnalysis";
-import { idiomUnitContaining } from "@/lib/expressionUnits";
-import { SentenceAskPanel, SentenceAskThreads } from "@/components/SentenceAskPanel";
+import { locateUnits } from "@/lib/expressionUnits";
+import { SentenceAskPanel } from "@/components/SentenceAskPanel";
 import {
-  clickRangeForText,
   findLearningSpan,
   listClickableSpans,
   peekLearningSpans,
-  type LearningInnerUnit,
 } from "@/lib/learningSpans";
-import { DEFAULT_LEARNING_LANGUAGE_CODE, learningLanguageTextDir } from "@/lib/learningLanguages";
+import { DEFAULT_LEARNING_LANGUAGE_CODE, learningLanguageTextDir, type LearningLanguageCode } from "@/lib/learningLanguages";
 import { loadExpressionUnits } from "@/lib/requestExpressionUnits";
 import { loadLearningSpans } from "@/lib/requestLearningSpans";
 import {
@@ -29,32 +25,62 @@ import {
   loadSentenceNote,
   saveSentenceUnits,
   sentenceNoteKey,
+  threadForWords,
   type SentenceNote,
 } from "@/lib/sentenceNotes";
-import { listWordSpans } from "@/lib/textTokens";
 import { isSentenceVocabUnit } from "@/lib/vocabulary";
 
+/**
+ * 문장분석 창 — 문장 하나가 무슨 뜻이고 왜 그런지 읽는 곳.
+ * 문장(낱말을 누르면 그 낱말) → 뜻 → 듣기 → 표현 → 질문. 낱말·표현은 저마다 한 화면이고, 거기서 그 말에 대해 묻는다.
+ */
 export function EnglishAnalysisViewer({
   session,
   ui,
   locale,
-  onTab,
-  onRange,
+  onSentence,
   onClose,
 }: {
   session: EnglishAnalysisSession;
   ui: UICopy;
   locale: string;
-  onTab: (tab: InspectTab) => void;
-  onRange: (start: number, end: number) => void;
+  onSentence: () => void;
   onClose: () => void;
 }) {
   const vocab = useVocabPreviewOptional();
+  const learningLanguage = useLearningLanguageOptional();
+  const language = learningLanguage?.targetLanguage ?? DEFAULT_LEARNING_LANGUAGE_CODE;
+  const sentence = session.target.contextSentence;
+  const onWord = session.tab === "word";
+  const title = onWord ? ui.vocabSaveFromChat : ui.inspectTabSentence;
+
+  const identity = { sentence, language, uiLanguage: locale };
+  // The note follows the sentence on screen: when the sheet moves to another
+  // sentence, that sentence's note is read in the same render.
+  const noteKey = sentenceNoteKey(sentence, language, locale);
+  const [noteState, setNoteState] = useState<{ key: string; note: SentenceNote | null }>(() => ({ key: noteKey, note: loadSentenceNote(identity) }));
+  if (noteState.key !== noteKey) setNoteState({ key: noteKey, note: loadSentenceNote(identity) });
+  const note = noteState.key === noteKey ? noteState.note : null;
+  const setNote = (next: SentenceNote | null) => setNoteState({ key: noteKey, note: next });
 
   const closeAll = () => {
     vocab?.close();
     onClose();
   };
+  const ask = (selected: string) => (
+    <SentenceAskPanel
+      key={selected}
+      ui={ui}
+      sentence={sentence}
+      selected={selected}
+      note={note}
+      context={session.target.context}
+      uiLanguage={locale}
+      targetLanguage={language}
+      onNote={setNote}
+      onDelete={(threadId) => setNote(deleteAskThread(identity, threadId))}
+    />
+  );
 
   return (
     // data-scene-skip: "My에서 찾기"가 뒤 화면을 찍을 때 이 시트는 빼고(lib/notes/sceneShots.ts snapScene).
@@ -68,536 +94,208 @@ export function EnglishAnalysisViewer({
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="english-analysis-title"
-        className="relative z-10 mt-0 flex max-h-[86vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121212] shadow-xl"
+        aria-label={title}
+        data-analysis={session.tab}
+        className="relative z-10 flex max-h-[86vh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-surface shadow-xl"
         onPointerDown={(event) => event.stopPropagation()}
       >
-        <div className="flex shrink-0 items-center gap-2 px-3 pt-3 pb-1">
-          {session.tab === "word" ? (
-            <>
-              <button
-                type="button"
-                onClick={() => onTab("sentence")}
-                className="rounded-lg px-2 py-1.5 text-sm text-slate-300 hover:bg-white/10 hover:text-white"
-              >
-                ← {ui.inspectTabSentence}
-              </button>
-              <p className="px-1 text-sm font-medium text-slate-100">
-                {ui.vocabSaveFromChat}
-              </p>
-            </>
-          ) : (
-            <p className="px-1 text-sm font-medium text-slate-100">
-              {ui.inspectTabSentence}
-            </p>
-          )}
-          <h2 id="english-analysis-title" className="sr-only">
-            {session.target.contextSentence}
-          </h2>
-          <span className="flex-1" />
-          <button
-            type="button"
-            onClick={closeAll}
-            className="shrink-0 rounded-lg px-2 py-1.5 text-sm text-slate-300 hover:bg-white/10 hover:text-white"
-            aria-label={ui.insightClose}
-          >
-            ✕
-          </button>
+        <div className="flex min-h-13 shrink-0 items-center px-2">
+          {onWord ? <IconButton data-analysis-back name="back" label={ui.inspectTabSentence} onClick={onSentence} /> : null}
+          <h2 className={`min-w-0 flex-1 text-title font-bold text-ink ${onWord ? "" : "ps-2"}`}>{title}</h2>
+          <IconButton name="close" label={ui.insightClose} onClick={closeAll} />
         </div>
-
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-2">
-          {session.tab === "word" ? (
-            <WordTab session={session} ui={ui} />
+        <div key={onWord ? session.word : "sentence"} className="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto px-4 pb-6 pt-2">
+          {onWord ? (
+            <WordTab session={session} ui={ui} ask={ask} />
           ) : (
-            <SentenceTab
-              session={session}
-              ui={ui}
-              locale={locale}
-              onRange={onRange}
-            />
+            <SentenceTab session={session} ui={ui} locale={locale} language={language} note={note} ask={ask} />
           )}
         </div>
       </div>
     </div>
   );
 }
+
+const heading = "text-note font-semibold text-slate-400";
 
 function SentenceTab({
   session,
   ui,
   locale,
-  onRange,
+  language,
+  note,
+  ask,
 }: {
   session: EnglishAnalysisSession;
   ui: UICopy;
   locale: string;
-  onRange: (start: number, end: number) => void;
+  language: LearningLanguageCode;
+  note: SentenceNote | null;
+  ask: (selected: string) => ReactNode;
 }) {
   const analysisApi = useEnglishAnalysisOptional();
-  const learningLanguage = useLearningLanguageOptional();
-  const targetLanguage =
-    learningLanguage?.targetLanguage ?? DEFAULT_LEARNING_LANGUAGE_CODE;
-  const sentence =
-    session.sentenceAnalysis?.input || session.target.contextSentence;
-  const caption =
-    session.target.translation?.replace(/\s+/g, " ").trim() || "";
-  const firstReading =
-    session.target.analysisTranslation?.replace(/\s+/g, " ").trim() || "";
-  const translation =
-    firstReading ||
-    caption ||
-    session.sentenceAnalysis?.translation;
-  const nuance = session.sentenceAnalysis?.nuance;
-  const [spanTick, setSpanTick] = useState(0);
-  const words = listClickableSpans(sentence, targetLanguage);
-  const selected = session.rangeActive ? session.focusText : "";
-  const rangeIsSentence =
-    Boolean(selected) && isSameAnalysisSpan(selected, sentence);
+  const { target } = session;
+  const sentence = target.contextSentence;
+  const meaning = target.analysisTranslation?.replace(/\s+/g, " ").trim() || session.translation;
+  const expressions = useExpressions(sentence, language, locale);
+  const words = listClickableSpans(sentence, language);
+  const spans = language === "en" ? null : peekLearningSpans(sentence, language);
 
-  const drillIns = (session.sentenceAnalysis?.elements ?? []).filter(
-    (element) => !isSameAnalysisSpan(element.text, sentence),
-  );
-  const useIdiomUnderline = targetLanguage === "en";
-  const [unitTexts, setUnitTexts] = useState<string[]>([]);
-  const noteIdentity = {
-    sentence,
-    language: targetLanguage,
-    uiLanguage: locale,
-  };
-  // The note follows the sentence on screen: when the sheet moves to another
-  // sentence, that sentence's note is read in the same render.
-  const noteKey = sentenceNoteKey(sentence, targetLanguage, locale);
-  const [noteState, setNoteState] = useState<{
-    key: string;
-    note: SentenceNote | null;
-  }>(() => ({ key: noteKey, note: loadSentenceNote(noteIdentity) }));
-  if (noteState.key !== noteKey) {
-    setNoteState({ key: noteKey, note: loadSentenceNote(noteIdentity) });
-  }
-  const note = noteState.key === noteKey ? noteState.note : null;
-  const setNote = (next: SentenceNote | null) =>
-    setNoteState({ key: noteKey, note: next });
-
-  useEffect(() => {
-    if (targetLanguage === "en") return;
-    let cancelled = false;
-    void loadLearningSpans(sentence, targetLanguage).then(() => {
-      if (!cancelled) setSpanTick((tick) => tick + 1);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [sentence, targetLanguage]);
-
-  useEffect(() => {
-    if (!useIdiomUnderline) {
-      setUnitTexts([]);
-      return;
-    }
-    let cancelled = false;
-    const extra = drillIns
-      .map((element) => element.text.replace(/\s+/g, " ").trim())
-      .filter((text) => listWordSpans(text).length >= 2);
-    // Units found for this sentence before are read from its note; only a
-    // sentence seen for the first time asks the server.
-    const identity = { sentence, language: targetLanguage, uiLanguage: locale };
-    const kept = loadSentenceNote(identity)?.units;
-    const loading = kept?.length
-      ? Promise.resolve(kept)
-      : loadExpressionUnits(sentence, targetLanguage).then((units) => {
-          if (units.length) saveSentenceUnits(identity, units);
-          return units;
-        });
-    void loading.then((units) => {
-      if (cancelled) return;
-      const seen = new Set<string>();
-      const merged: string[] = [];
-      for (const text of [...units, ...extra]) {
-        const key = text.toLowerCase();
-        if (!text || seen.has(key)) continue;
-        seen.add(key);
-        merged.push(text);
-      }
-      setUnitTexts(merged);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [sentence, targetLanguage, locale, useIdiomUnderline, drillIns.map((element) => element.text).join("|")]);
-
-  const openSpan = (
-    text: string,
-    asIdiom: boolean,
-    extra?: { innerUnits?: LearningInnerUnit[]; allowSave?: boolean },
-  ) => {
-    const cleaned = text.replace(/\s+/g, " ").trim();
-    if (!cleaned) return;
-    if (!asIdiom && isSameAnalysisSpan(cleaned, sentence)) return;
+  const openPart = (text: string, expression: boolean) => {
+    const part = text.replace(/\s+/g, " ").trim();
+    if (!part || (!expression && isSameAnalysisSpan(part, sentence))) return;
+    const inner = findLearningSpan(spans, part)?.inner;
     analysisApi?.open({
-      selectedText: cleaned,
-      contextSentence: sentence,
-      context: session.target.context,
-      sourceType: session.target.sourceType,
-      language: session.target.language,
+      ...target,
+      selectedText: part,
       intent: "word",
-      translation: session.target.translation,
-      analysisTranslation: session.target.analysisTranslation,
-      ...(asIdiom || extra?.allowSave ? { allowVocabSave: true } : {}),
-      ...(extra?.innerUnits?.length ? { innerUnits: extra.innerUnits } : {}),
+      allowVocabSave: expression,
+      innerUnits: inner?.length ? inner : undefined,
     });
   };
 
-  const pieces: Array<{
-    gap: string;
-    text: string;
-    idiom: boolean;
-    active: boolean;
-    first: number;
-    last: number;
-  }> = [];
-  let cursor = 0;
-  let index = 0;
-  while (index < words.length) {
-    const word = words[index];
-    const idiom = useIdiomUnderline
-      ? idiomUnitContaining(sentence, word.start, word.end, unitTexts)
-      : null;
-    const gap = sentence.slice(cursor, idiom ? idiom.start : word.start);
-    if (idiom) {
-      const covered = words.filter(
-        (item) => item.start >= idiom.start && item.end <= idiom.end,
-      );
-      const active = covered.some(
-        (item) =>
-          session.rangeActive &&
-          words.indexOf(item) >= session.rangeStart &&
-          words.indexOf(item) <= session.rangeEnd,
-      );
-      pieces.push({
-        gap,
-        text: sentence.slice(idiom.start, idiom.end),
-        idiom: true,
-        active,
-        first: words.indexOf(covered[0] ?? word),
-        last: words.indexOf(covered[covered.length - 1] ?? word),
-      });
-      cursor = idiom.end;
-      while (index < words.length && words[index]!.start < idiom.end) {
-        index += 1;
-      }
-      continue;
-    }
-    const active =
-      session.rangeActive &&
-      index >= session.rangeStart &&
-      index <= session.rangeEnd;
-    pieces.push({ gap, text: word.text, idiom: false, active, first: index, last: index });
-    cursor = word.end;
-    index += 1;
-  }
-
-  void spanTick;
-  const cachedSpans = peekLearningSpans(sentence, targetLanguage);
-
-  // Words someone asked about carry a mark, numbered in the order the
-  // questions were first asked; the number opens that thread again.
-  const threadMarks = (note?.threads ?? [])
-    .map((thread, threadIndex) => {
-      const whole = isSameAnalysisSpan(thread.selected, sentence);
-      const range = whole
-        ? null
-        : clickRangeForText(sentence, thread.selected, targetLanguage);
-      return range ? { number: threadIndex + 1, selected: thread.selected, ...range } : null;
-    })
-    .filter((mark): mark is { number: number; selected: string; start: number; end: number } => mark !== null);
-  const markOn = (piece: { first: number; last: number }) =>
-    threadMarks.some((mark) => piece.last >= mark.start && piece.first <= mark.end);
-  const marksEndingAt = (piece: { first: number; last: number }) =>
-    threadMarks.filter((mark) => mark.end >= piece.first && mark.end <= piece.last);
-  const openThread = (selectedWords: string) => {
-    if (isSameAnalysisSpan(selectedWords, sentence)) {
-      onRange(0, Math.max(0, words.length - 1));
-      return;
-    }
-    const range = clickRangeForText(sentence, selectedWords, targetLanguage);
-    if (range) onRange(range.start, range.end);
-  };
-  const askWords = selected && !rangeIsSentence ? selected : sentence;
+  const current = threadForWords(note, sentence);
+  const asked = (note?.threads ?? []).filter((thread) => thread.id !== current?.id);
 
   return (
     <>
-      <div className="flex items-start gap-2">
-        <p
-          className="min-w-0 flex-1 text-base font-medium leading-relaxed text-slate-100"
-          dir={learningLanguageTextDir(targetLanguage)}
-        >
-          {pieces.map((piece, pieceIndex) => {
-            const span =
-              targetLanguage === "en"
-                ? null
-                : findLearningSpan(cachedSpans, piece.text);
-            return (
-            <span key={`${pieceIndex}-${piece.text}`}>
-              {piece.gap}
-              <button
-                type="button"
-                onClick={() =>
-                  openSpan(piece.text, piece.idiom, {
-                    innerUnits: span?.inner,
-                    allowSave:
-                      span?.kind === "expression" ||
-                      span?.kind === "grammar_unit",
-                  })
-                }
-                className={`cursor-pointer rounded-sm hover:bg-white/10 ${
-                  piece.idiom
-                    ? "underline decoration-white decoration-2 underline-offset-2"
-                    : markOn(piece)
-                      ? "underline decoration-amber-200/80 decoration-dotted decoration-2 underline-offset-4"
-                      : ""
-                } ${piece.active ? "bg-white/25" : ""}`}
-              >
-                {piece.text}
-              </button>
-              {marksEndingAt(piece).map((mark) => (
-                <button
-                  key={`mark-${mark.number}`}
-                  type="button"
-                  onClick={() => openThread(mark.selected)}
-                  className="ml-0.5 align-super text-[10px] font-semibold text-amber-200/90 hover:text-amber-100"
-                  aria-label={`${ui.askNotesTitle} ${mark.number}`}
-                >
-                  {mark.number}
-                </button>
+      <section className="flex flex-col gap-2">
+        <p data-analysis-sentence lang={language} dir={learningLanguageTextDir(language)} className="text-focus font-bold leading-snug text-ink">
+          {partsOf(sentence, expressions).map((part) => (
+            <span key={part.start} className={part.expression ? EXPRESSION_MARK : undefined}>
+              {words.filter((word) => word.start >= part.start && word.start < part.end).map((word, index, inside) => (
+                <span key={word.start}>
+                  {sentence.slice(inside[index - 1]?.end ?? part.start, word.start)}
+                  <button type="button" data-analysis-word onClick={() => openPart(word.text, expressions.includes(word.text))} className="rounded-sm text-start hover:bg-white/10">
+                    {word.text}
+                  </button>
+                </span>
               ))}
+              {sentence.slice(words.findLast((word) => word.start >= part.start && word.start < part.end)?.end ?? part.start, part.end)}
             </span>
-            );
-          })}
-          {sentence.slice(cursor)}
+          ))}
         </p>
-        <TTSButton text={sentence} ariaLabel={ui.listen} />
-      </div>
+        {meaning ? (
+          <p dir="auto" data-analysis-meaning className="text-chat leading-relaxed text-slate-300">{meaning}</p>
+        ) : session.loading ? (
+          <p className="text-chat text-slate-400">{ui.exploreLoading}</p>
+        ) : session.failed ? (
+          <p className="text-chat text-bad">{ui.exploreFailed}</p>
+        ) : null}
+        <TTSButton text={sentence} ariaLabel={ui.listen} className="-ms-2.5" />
+      </section>
 
-      {translation ? (
-        <section className="mt-3">
-          {firstReading ? (
-            <p className="text-[11px] font-semibold tracking-wide text-slate-500">
-              {ui.analysisSpokenAlso}
-            </p>
-          ) : null}
-          <p
-            className={`text-sm font-medium leading-relaxed text-[#e4e4e0] ${
-              firstReading ? "mt-1" : ""
-            }`}
-          >
-            {translation}
-          </p>
+      {expressions.length ? (
+        <section>
+          <h3 className={heading}>{ui.partExpression}</h3>
+          {expressions.map((text) => (
+            <GoRow key={text} label={text} data-analysis-expression onClick={() => openPart(text, true)} />
+          ))}
         </section>
       ) : null}
-      {nuance ? (
-        <section className="mt-3">
-          <p className="text-[11px] font-semibold tracking-wide text-slate-500">
-            {ui.exploreMeaningHere}
-          </p>
-          <p className="mt-1 text-sm leading-relaxed text-slate-100">{nuance}</p>
+
+      {ask(sentence)}
+
+      {asked.length ? (
+        <section>
+          <h3 className={heading}>{ui.askNotesTitle}</h3>
+          {asked.map((thread) => (
+            <GoRow key={thread.id} label={thread.selected} data-analysis-asked onClick={() => openPart(thread.selected, expressions.includes(thread.selected))} />
+          ))}
         </section>
       ) : null}
-      {session.sentenceAnalysis?.correctionNote ? (
-        <p className="mt-2 text-sm leading-relaxed text-slate-500">
-          {session.sentenceAnalysis.correctionNote}
-        </p>
-      ) : null}
-
-      {session.sentenceLoading && !translation ? (
-        <p className="mt-4 text-sm text-slate-300">{ui.exploreLoading}</p>
-      ) : session.sentenceFailed && !translation ? (
-        <p className="mt-4 text-sm text-rose-300">{ui.exploreFailed}</p>
-      ) : null}
-
-      <WordRangeGauge
-        count={words.length}
-        start={session.rangeStart}
-        end={session.rangeEnd}
-        active={session.rangeActive}
-        onRange={onRange}
-      />
-
-      {selected && !rangeIsSentence ? (
-        <div className="mt-3 flex items-start gap-2">
-          <p className="min-w-0 flex-1 text-xl font-semibold leading-snug text-slate-100">
-            {selected}
-          </p>
-          <TTSButton text={selected} ariaLabel={ui.listen} />
-        </div>
-      ) : null}
-
-      <SentenceAskPanel
-        key={askWords}
-        ui={ui}
-        sentence={sentence}
-        selected={askWords}
-        wholeSentence={askWords === sentence}
-        note={note}
-        context={session.target.context}
-        uiLanguage={locale}
-        targetLanguage={targetLanguage}
-        onNote={setNote}
-        onDelete={(threadId) => setNote(deleteAskThread(noteIdentity, threadId))}
-      />
-      <SentenceAskThreads
-        ui={ui}
-        note={note}
-        current={askWords}
-        onOpen={openThread}
-        onDelete={(threadId) => setNote(deleteAskThread(noteIdentity, threadId))}
-      />
     </>
   );
 }
 
-function WordTab({
-  session,
-  ui,
-}: {
-  session: EnglishAnalysisSession;
-  ui: UICopy;
-}) {
+/** 문장을 표현인 곳과 아닌 곳으로 나눈다. 겹치는 표현은 한 덩어리. */
+function partsOf(sentence: string, expressions: string[]): { start: number; end: number; expression: boolean }[] {
+  const parts: { start: number; end: number; expression: boolean }[] = [];
+  let at = 0;
+  for (const { start, end } of locateUnits(sentence, expressions)) {
+    const last = parts.at(-1);
+    if (last && start < at) {
+      last.end = at = Math.max(at, end);
+      continue;
+    }
+    if (start > at) parts.push({ start: at, end: start, expression: false });
+    parts.push({ start, end, expression: true });
+    at = end;
+  }
+  if (at < sentence.length) parts.push({ start: at, end: sentence.length, expression: false });
+  return parts;
+}
+
+/** 이 문장에 든 표현. 영어는 표현 찾기(문장 노트에 남은 것 먼저), 그 밖은 낱말 나누기에서 표현·문법으로 나온 것. */
+function useExpressions(sentence: string, language: LearningLanguageCode, locale: string): string[] {
+  const key = `${language}:${sentence}`;
+  const [found, setFound] = useState<{ key: string; list: string[] } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    const identity = { sentence, language, uiLanguage: locale };
+    const load = async (): Promise<string[]> => {
+      if (language !== "en") {
+        await loadLearningSpans(sentence, language);
+        return (peekLearningSpans(sentence, language) ?? []).filter((span) => span.kind !== "word").map((span) => span.text);
+      }
+      // Units found for this sentence before are read from its note; only a
+      // sentence seen for the first time asks the server.
+      const kept = loadSentenceNote(identity)?.units;
+      if (kept?.length) return kept;
+      const units = await loadExpressionUnits(sentence, language);
+      if (units.length) saveSentenceUnits(identity, units);
+      return units;
+    };
+    void load().then((list) => {
+      if (cancelled) return;
+      const seen = new Map(list.filter((text) => text && !isSameAnalysisSpan(text, sentence)).map((text) => [text.toLowerCase(), text]));
+      setFound({ key, list: [...seen.values()] });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [key, sentence, language, locale]);
+  return found?.key === key ? found.list : [];
+}
+
+function WordTab({ session, ui, ask }: { session: EnglishAnalysisSession; ui: UICopy; ask: (selected: string) => ReactNode }) {
   const analysisApi = useEnglishAnalysisOptional();
   const vocab = useVocabPreviewOptional();
-  const word = session.focusText;
-  const sentence = session.target.contextSentence;
-  const innerUnits = session.target.innerUnits ?? [];
+  const { word, target } = session;
+  const sentence = target.contextSentence;
   const wholeSentence = isSameAnalysisSpan(word, sentence);
-  const blockedSentence =
-    wholeSentence && session.target.allowVocabSave !== true;
+  const blockedSentence = wholeSentence && target.allowVocabSave !== true;
   const allowSave =
-    !blockedSentence &&
-    (session.target.allowVocabSave === true ||
-      session.target.intent === "word") &&
-    (session.target.allowVocabSave === true ||
-      !isSentenceVocabUnit(word, sentence));
+    target.allowVocabSave === true ||
+    (!wholeSentence && target.intent === "word" && !isSentenceVocabUnit(word, sentence));
 
   useEffect(() => {
     if (!word || blockedSentence) return;
-    vocab?.open(
-      word,
-      isSameAnalysisSpan(word, sentence) ? undefined : sentence,
-    );
+    vocab?.open(word, wholeSentence ? undefined : sentence);
     // Intentionally omit vocab.open from deps to avoid refetch loops.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [word, sentence, blockedSentence]);
 
-  // 고른 낱말이 없으면 비워 둔다(쓰는 법 설명은 사용법 창에, 2026-10-22 사용자).
   if (!word || blockedSentence) return null;
   return (
-    <VocabWordPanel
-      word={vocab?.word || word}
-      detail={vocab?.detail ?? null}
-      isLoading={vocab?.isLoading ?? true}
-      isSaving={vocab?.isSaving ?? false}
-      loadFailed={vocab?.loadFailed ?? false}
-      alreadySaved={vocab?.alreadySaved ?? false}
-      allowSave={allowSave}
-      innerUnits={innerUnits}
-      ui={ui}
-      onSave={() => vocab?.save()}
-      onInnerClick={(text) => {
-        if (!text || isSameAnalysisSpan(text, word)) return;
-        analysisApi?.open({
-          selectedText: text,
-          contextSentence: sentence,
-          context: session.target.context,
-          sourceType: session.target.sourceType,
-          language: session.target.language,
-          intent: "word",
-          translation: session.target.translation,
-          analysisTranslation: session.target.analysisTranslation,
-        });
-      }}
-    />
-  );
-}
-
-function WordRangeGauge({
-  count,
-  start,
-  end,
-  active,
-  onRange,
-}: {
-  count: number;
-  start: number;
-  end: number;
-  active: boolean;
-  onRange: (start: number, end: number) => void;
-}) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const dragOrigin = useRef<number | null>(null);
-
-  if (count <= 0) return null;
-
-  const indexAt = (clientX: number) => {
-    const el = trackRef.current;
-    if (!el) return null;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0) return 0;
-    const t = (clientX - rect.left) / rect.width;
-    return Math.max(0, Math.min(count - 1, Math.floor(t * count)));
-  };
-
-  return (
-    <div
-      ref={trackRef}
-      role="slider"
-      aria-valuemin={0}
-      aria-valuemax={count - 1}
-      aria-valuenow={active ? start : 0}
-      className="relative mt-3 flex h-8 w-full cursor-pointer touch-none select-none items-stretch overflow-hidden rounded-full bg-white/10"
-      onPointerDown={(event) => {
-        const index = indexAt(event.clientX);
-        if (index == null) return;
-        event.preventDefault();
-        event.currentTarget.setPointerCapture(event.pointerId);
-        dragOrigin.current = index;
-        onRange(index, index);
-      }}
-      onPointerMove={(event) => {
-        if (dragOrigin.current == null) return;
-        const index = indexAt(event.clientX);
-        if (index == null) return;
-        onRange(dragOrigin.current, index);
-      }}
-      onPointerUp={() => {
-        dragOrigin.current = null;
-      }}
-      onPointerCancel={() => {
-        dragOrigin.current = null;
-      }}
-    >
-      {active ? (
-        <div
-          className="pointer-events-none absolute inset-y-1 rounded-full bg-white/70"
-          style={{
-            left: `${(start / count) * 100}%`,
-            width: `${((end - start + 1) / count) * 100}%`,
-          }}
-        />
-      ) : null}
-      {Array.from({ length: count }, (_, index) => {
-        const on = active && index >= start && index <= end;
-        return (
-          <span
-            key={index}
-            className="relative z-10 flex flex-1 items-center justify-center"
-          >
-            <span
-              className={`h-2.5 w-2.5 rounded-full ${
-                on ? "bg-[#e8e8e4]" : "bg-white/25"
-              }`}
-            />
-          </span>
-        );
-      })}
-    </div>
+    <>
+      <VocabWordPanel
+        word={vocab?.word || word}
+        detail={vocab?.detail ?? null}
+        isLoading={vocab?.isLoading ?? true}
+        isSaving={vocab?.isSaving ?? false}
+        loadFailed={vocab?.loadFailed ?? false}
+        alreadySaved={vocab?.alreadySaved ?? false}
+        allowSave={allowSave}
+        innerUnits={target.innerUnits}
+        ui={ui}
+        onSave={() => vocab?.save()}
+        onInnerClick={(text) => {
+          if (!text || isSameAnalysisSpan(text, word)) return;
+          analysisApi?.open({ ...target, selectedText: text, intent: "word", allowVocabSave: undefined, innerUnits: undefined });
+        }}
+      />
+      {ask(word)}
+    </>
   );
 }

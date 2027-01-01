@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChoiceRow, GoRow, LineIcon, StateMark, ViewTabs } from "@/components/Controls";
+import { ChoiceRow, GoRow, LineIcon, ViewTabs, LearnedMark } from "@/components/Controls";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { FullScreenLayer, PeekLayer } from "@/components/FullScreenLayer";
 import { Reader } from "@/components/reading/Reader";
@@ -30,7 +30,7 @@ type Open = { at: "work"; id: string } | { at: "part"; id: string; s?: number; /
 
 /**
  * 읽기 탭(영어만) — 맨 위 큰 카드 하나가 읽던 글(없으면 첫 글), 아래로 자료 종류(문학·독서·논문)마다 표지. 수준·주제·단어·문법으로 고른다.
- * 점수·개수·진척 표시는 두지 않는다. 다 읽은 작품은 ✓.
+ * 점수·개수·진척 표시는 두지 않는다. 다 읽은 글과 작품은 학습함 표시.
  */
 export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
   const asked = (): Open | null => {
@@ -102,11 +102,9 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
               <li key={work.id}>
                 <button type="button" data-work={work.id} onClick={() => openWork(work)} dir="ltr" lang="en" className={`relative flex aspect-[3/4] w-full flex-col justify-between gap-3 overflow-hidden rounded-2xl p-4 text-start ${COVER[work.topic] ?? COVER.society}`}>
                   <span className={`line-clamp-6 font-serif font-semibold text-ink ${work.title.length > 40 ? "text-chat" : "text-title"}`}>{work.title}</span>
-                  <span className="line-clamp-2 pe-6 text-note">{work.author}</span>
+                  <span className="line-clamp-2 pe-8 text-note">{work.author}</span>
                   {workDone(work, done) ? (
-                    <span className="absolute bottom-4 end-4">
-                      <StateMark mark="full" name={ui.readDone} />
-                    </span>
+                    <LearnedMark label={ui.learnedMark} className="absolute bottom-3 end-3" />
                   ) : null}
                 </button>
               </li>
@@ -144,7 +142,7 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
                   data-part={id}
                   lang="en"
                   label={inWork.parts[index]!.title ?? inWork.parts[index]!.first}
-                  mark={<StateMark mark={done.includes(id) ? "full" : "empty"} name={done.includes(id) ? ui.readDone : undefined} />}
+                  learned={done.includes(id) ? ui.learnedMark : undefined}
                   onClick={() => setOpen({ at: "part", id, from: inWork.id })}
                 />
               ))}

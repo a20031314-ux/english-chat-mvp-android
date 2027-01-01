@@ -83,13 +83,13 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 1분 안팎의 대화 영상 245개로. 지금 볼 영상 그림 하나 → 분야(일상·문제 해결·정보·비즈니스·여행·면접) 고르기 → 작은 묶음 24개의 그림 줄(제목 = 나오는 말 영어 그대로, 본 영상은 ✓) → 영상과 대사 한 화면(줄마다 한국어 해석, 강조한 표현은 📕 뜻·언제 쓰는 말, 줄을 누르면 그 줄만 재생). 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` | 장면 보기 · 표현 · 역할 맡기 차례 · 다시 볼 표현 · 다른 장면에서 |
+| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 1분 안팎의 대화 영상 245개로. 지금 볼 영상 그림 하나 → 분야(일상·문제 해결·정보·비즈니스·여행·면접) 고르기 → 작은 묶음 24개의 그림 줄(제목 = 나오는 말 영어 그대로, 본 영상은 학습함 표시) → 영상과 대사 한 화면(줄마다 한국어 해석, 강조한 표현은 📕 뜻·언제 쓰는 말, 줄을 누르면 그 줄만 재생). 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` | 장면 보기 · 표현 · 역할 맡기 차례 · 다시 볼 표현 · 다른 장면에서 |
 
 ### 읽기 탭 — 서적·논문
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·그 문장의 해석·분석), 밑줄 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 작품은 표시만 | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` |  |
+| 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·그 문장의 해석·분석), 밑줄 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 글과 작품은 학습함 표시 | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` |  |
 
 ### 시험 탭 — 시험 목록과 시험 화면
 
@@ -132,7 +132,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 문장분석 | 채팅·통화 돌아보기·영상의 문장 → 분석 시트 | 1 메인 | `components/EnglishAnalysisViewer.tsx` |  |
+| 문장분석 | 채팅·통화 돌아보기·영상·읽기·시험의 문장 → 분석 시트: 문장(낱말을 누르면 그 낱말) → 뜻 → 듣기 → 표현 → 질문. 낱말·표현은 저마다 한 화면(뜻·듣기·저장·그 말에 대한 질문) | 1 메인 | `components/EnglishAnalysisViewer.tsx` | 낱말 범위를 고르는 막대 · 질문 번호 표시 |
 | 표현 시트 | 표현을 누르면 — 뜻·이 문장에서·쓰임 | 1 메인 | `components/ExpressionInsightSheet.tsx` · `components/ExpressionInsightProvider.tsx` |  |
 
 ### 요금·포인트·광고
@@ -237,7 +237,7 @@
 - "쓰기" — `replayType`, `tlWrite`
 - "여행" — `discoverTopicTravel`, `selfUseTravel`
 - "예문" — `dictionaryExample`, `example`
-- "이 문장에서는" — `exploreMeaningHere`, `insightInSentence`
+- "" — `exploreMeaningHere`, `insightInSentence`
 - "읽기" — `discoverOpenRead`, `discoverTypeReading`
 - "자막" — `discoverCaptionsLabel`, `roleplayCaptions`
 - "표현" — `partExpression`, `reportStatExpressions`, `vocabFilterPhrases`

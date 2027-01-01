@@ -94,8 +94,7 @@ export function EnglishAnalysisProvider({
             session={analysis.session}
             ui={ui}
             locale={locale}
-            onTab={analysis.setTab}
-            onRange={analysis.setRange}
+            onSentence={analysis.showSentence}
             onClose={analysis.close}
           />
         ) : null}
