@@ -6,6 +6,10 @@
   ],
   "same": [
     [
+      "gramCompare",
+      "opicCompare"
+    ],
+    [
       "opicPickReading",
       "readGeneral"
     ],

@@ -181,7 +181,11 @@ export function dictNotes(language: string, text: string, bank: readonly BankWor
     seen.add(note.key);
     out.push(note);
   };
-  for (const key of expressionKeysIn(language, clean, max)) push({ key, label: key.slice(2), rank: -1 });
+  for (const key of expressionKeysIn(language, clean, max)) {
+    // 사전에 표현 카드가 있으면 그 카드로 — 같은 표현을 두 곳에 두지 않는다.
+    const card = index.byWord.get(key.slice(2).toLocaleLowerCase());
+    push(card?.pos === "phrase" ? { key: `w|${card.w}`, label: card.w, rank: card.rank } : { key, label: key.slice(2), rank: -1 });
+  }
   const spaceless = isSpaceless(clean);
   const tokens = segmentWords(clean, language)
     .map((one) => one.replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu, ""))

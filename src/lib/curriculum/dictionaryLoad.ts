@@ -37,6 +37,7 @@ async function build(language: string): Promise<DictEntry[]> {
       pos: word.pos,
       ...(word.reading ? { reading: word.reading } : {}),
       stage: stageOfRank(language, index),
+      ...(word.topic ? { topic: word.topic } : {}),
       ...(meaning ? { gloss: meaning } : {}),
       ...(line?.text ? { line: line.text, ...(line.ko ? { lineKo: line.ko } : {}), ...(line.en ? { lineEn: line.en } : {}) } : {}),
       ...(second?.text ? { line2: { text: second.text, ...(second.ko ? { ko: second.ko } : {}), ...(second.en ? { en: second.en } : {}) } } : {}),
