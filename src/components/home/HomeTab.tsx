@@ -19,7 +19,7 @@ import { OPIC_GROUPS } from "@/lib/exam/opic/kit";
 import { loadScripts } from "@/lib/exam/opic/scripts";
 import { loadAttempts, type Attempt } from "@/lib/exam/opic/store";
 import { fill } from "@/lib/exam/opic/study";
-import { loadStudy, studyNow, type StudyData } from "@/lib/exam/opic/studyData";
+import { loadStudy, scriptsNow, type Scripts } from "@/lib/exam/opic/models";
 import type { ExamId } from "@/lib/exams";
 import { goalOf, readLevel, scriptGrade, type LearnGoals } from "@/lib/home/goals";
 import { callTimes, clipsFor, readsFor, readyScenesNow } from "@/lib/home/plan";
@@ -187,7 +187,7 @@ type Line = { id: string; label: string; text: string; learned: boolean; open: O
 /** 고른 시험의 다른 유형 — 유형마다 다음 문제의 글 한 줄, 오픽은 유형마다 스크립트의 첫 문장. 소리로만 나오는 유형은 시험 탭에서. */
 function ExamShelf({ ui, locale, goals, plan, tick, onOpen }: { ui: UICopy; locale: Locale; goals: LearnGoals; plan: Plan | null; tick: number; onOpen: (open: Open) => void }) {
   const opic = goals.exams.some((one) => one.id === "opic");
-  const [study, setStudy] = useState<StudyData | null>(studyNow);
+  const [study, setStudy] = useState<Scripts | null>(scriptsNow);
   useEffect(() => {
     if (!opic || study) return;
     let gone = false;

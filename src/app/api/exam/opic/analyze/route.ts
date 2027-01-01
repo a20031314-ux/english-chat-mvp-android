@@ -99,7 +99,8 @@ export async function POST(request: NextRequest) {
 
   // 분석은 유료에만(몫은 받아쓸 때 이미 썼다). 채점 비교 점검만, 운영자 키가 있어야 요금 없이 부른다.
   const who = await resolveRequestEntitlement(request);
-  if (who.terms.monthlyOpicAnswers === 0) {
+  // 등급(report)은 모의고사에만 있어, 모의고사 분석을 빼기 전부터 구독 중인 사람만.
+  if (who.terms.monthlyOpicAnswers === 0 || (part === "report" && !who.keepsMock)) {
     const allowed = part !== "again" && isSimRequest(request) && canOperate(request.headers.get("x-ops-key")) && (await opicCheckAllowed(part));
     if (!allowed) return jsonWithCors(request, { error: "OPIC_PAID" }, { status: 402 });
   } else {

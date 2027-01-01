@@ -2,14 +2,13 @@
 
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { useBillingUi } from "@/components/BillingScreen";
-import { FreeEnd } from "@/components/exam/opic/Doors";
 import { DrillSetup } from "@/components/exam/opic/Drill";
 import { ExamFrame, NextButton, Plain, PlainButton } from "@/components/exam/opic/ExamParts";
 import { Announce, BeginScreen, RelevelScreen, SetsScreen, SurveyScreen } from "@/components/exam/opic/Mock";
 import { QuestionScreen } from "@/components/exam/opic/QuestionScreen";
 import { ResultScreen, ScriptAdvice, baseKindName, kindName } from "@/components/exam/opic/Result";
 import { DeviceScreen, LevelButton, LevelScreen } from "@/components/exam/opic/Setup";
-import { Study } from "@/components/exam/opic/Study";
+import { Study, type OneModel } from "@/components/exam/opic/Study";
 import { GoRow, IconButton } from "@/components/Controls";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { usePremium } from "@/contexts/PremiumContext";
@@ -29,15 +28,15 @@ import { analyzed, loadAttempts, removeAttempt, saveAttempt, type Attempt } from
 import type { Recording } from "@/lib/exam/opic/recorder";
 import { MOCK_SETS, setPlan, type MockSet } from "@/lib/exam/opic/sets";
 import { surveyTopics } from "@/lib/exam/opic/survey";
-import { loadStudy } from "@/lib/exam/opic/studyData";
+import { loadStudy } from "@/lib/exam/opic/models";
 import { studiedDay, studiedOn } from "@/lib/studied";
-import { OPIC_MOCK_ANSWERS } from "@/lib/billing/plans";
 
 /**
  * 오픽 — 시험 탭(ExamTab)이 여는 전체 화면 넷. 시작하는 곳만 다르고 문항 화면·분석·기록은 하나다.
- * 실전 모의고사: 회차 고르기(sets.ts, 1회부터) → 난이도, 또는 내 설문 → 난이도 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(7번 뒤 난이도 다시 고르기) → 답안 분석.
- * 한 문제 연습(문제 카드·유형 하나): 바로 그 문항 → 분석 → 고친 문장 → 이어서 하기. 여럿 고르기: 유형·주제 → 난이도 → 3·5·10문항 → 분석.
- * 분석은 유료다(server/opicAccess.ts). 무료는 한 문제를 말해 본 뒤 광고를 끝까지 보면 그 답을 분석받고(AdDoor), 모의고사·여럿 고르기·다시 말하기는 요금제 화면으로.
+ * 실전 모의고사: 회차 고르기(sets.ts, 1~3회 무료) → 난이도, 또는 내 설문(유료) → 난이도 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(7번 뒤 난이도 다시 고르기) → 문항마다 내 녹음과 모범답안. 분석과 예상 등급은 없다(사용자 2027-01-01).
+ * 한 문제 연습(문제 카드·유형 하나): 바로 그 문항 → 분석 → 고친 문장 → 다음 문제. 여럿 고르기: 유형·주제 → 난이도 → 3·5·10문항 → 분석.
+ * 분석은 유료다(server/opicAccess.ts). 무료는 한 문제를 말한 뒤 내 녹음과 모범답안까지, 4회부터의 모의고사·여럿 고르기·다시 말하기는 요금제 창으로.
+ * 모의고사 분석을 빼기 전부터 구독 중인 사람(access.keepsMock)은 구독이 끝날 때까지 모의고사도 분석과 예상 등급을 받는다.
  * 녹음은 이 폰에만, 답·분석은 로그인했으면 계정에도(lib/exam/opic/store.ts). 저절로 뜨는 광고는 없다.
  */
 
@@ -101,8 +100,8 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   const [asking, setAsking] = useState(false);
   /** 결과를 지울지 다시 묻는 중. */
   const [erasing, setErasing] = useState(false);
-  /** 무료의 끝 화면에서 연 스크립트. */
-  const [studying, setStudying] = useState<DrillKind | null>(null);
+  /** 결과에서 연 모범답안. */
+  const [studying, setStudying] = useState<OneModel | null>(null);
   /** 지금 보는 것의 최신 값 — 문항을 넘기는 동안 뒤에서 받아쓴 결과가 서로 덮지 않게. */
   const latest = useRef<Attempt | null>(null);
   const hearing = useRef<Promise<void>[]>([]);
@@ -119,25 +118,18 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     if (now) setAccess(now);
     return now;
   };
+  /** 이 답을 분석하나 — 한 문제와 여럿 고르기는 유료면, 모의고사는 분석을 빼기 전부터 구독 중인 사람만(몫이 남아 있을 때). */
+  const reads = (one: Attempt): boolean => paid && (!one.mock || (Boolean(access?.keepsMock) && (one.answers.some((answer) => answer.heard) || access!.left >= one.answers.length)));
   /** 서버가 분석을 막았을 때 — 몫을 다 쓴 유료인지, 구독이 없는지. */
   const short = (now: OpicAccess | null, name: string) => (now?.paid ? fewLeft(now.left) : needsPlan(name));
   const askAccessNow = useEffectEvent(askAccess);
-  const enter = useEffectEvent((list: Attempt[], now: OpicAccess | null) => {
-    if (entry.at === "mock" && !(now?.paid ?? isPremium)) {
-      needsPlan(ui.examMock);
-      return onClose();
-    }
-    // 몫이 모자라면 말하기 전에 알린다.
-    if (now?.paid && entry.at === "mock" && now.left < OPIC_MOCK_ANSWERS) {
-      fewLeft(now.left);
-      return onClose();
-    }
+  const enter = useEffectEvent((list: Attempt[]) => {
     if (entry.at === "one") return beginOne(list, held?.id === entry.itemId ? held : null);
     if (entry.at === "many") return void openDrill(list);
     const asked = entry.at === "past" && entry.id ? list.find((one) => one.id === entry.id) : undefined;
     if (asked) {
       openAttempt(asked);
-      return setScreen(opened(asked));
+      return setScreen(opened(asked, reads(asked)));
     }
     if (entry.at === "mock") weights.current = loadWeights();
     setScreen({ at: entry.at === "mock" ? "sets" : "past" });
@@ -146,10 +138,10 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     let gone = false;
     const asked = askAccessNow();
     // 한 문제와 기록은 기다리지 않는다 — 몫은 분석할 때 본다.
-    void Promise.all([loadAttempts(), entry.at === "mock" || entry.at === "many" ? asked : null]).then(([list, now]) => {
+    void Promise.all([loadAttempts(), entry.at === "mock" || entry.at === "many" ? asked : null]).then(([list]) => {
       if (gone) return;
       setAttempts(list);
-      enter(list, now);
+      enter(list);
     });
     return () => {
       gone = true;
@@ -260,7 +252,11 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   const finish = (just: "done" | "time") => {
     setEndAt(null);
     setAsking(false);
-    setScreen({ at: "end", just: latest.current?.mock ? just : undefined });
+    const done = latest.current;
+    if (done && !done.mock && !reads(done)) return setScreen({ at: "result", index: 0 });
+    setScreen({ at: "end", just: done?.mock ? just : undefined });
+    // 시작할 때 몫을 못 물어봤으면 다시.
+    if (done?.mock && isPremium && !access) void askAccess();
   };
   // 난이도를 고르는 동안에도 시계는 간다.
   const relevelTimeUp = useEffectEvent(() => {
@@ -291,8 +287,8 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     // 말하기 전에 시간이 끝난 문항은 넘긴 것이 아니다.
     change(index, { recording, ...(timeUp && !recording ? {} : { reached: true as const }) }, last);
     // 다음 문항을 듣는 동안 앞 답을 받아쓴다. 실패는 분석할 때 다시.
-    // 무료는 받아쓰지 않는다 — 녹음은 이 폰에서 들어 본다.
-    if (paid) hearing.current.push(
+    // 분석하지 않을 답은 받아쓰지 않는다 — 녹음은 이 폰에서 들어 본다.
+    if (latest.current && reads(latest.current)) hearing.current.push(
       hear(recording, isPremium).then(
         (heard) => {
           if (latest.current?.id === id) change(index, { heard }, latest.current!.answers.every((one, at) => at === index || one.recording || one.heard));
@@ -328,7 +324,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     const now = await askAccess();
     if (latest.current?.id !== id) return;
     if (outcome === "paid") short(now, ui.opicAnalyze);
-    if (!outcome) setScreen(opened(latest.current));
+    if (!outcome) setScreen(opened(latest.current, true));
   };
 
   const againDone = async (index: number, recording: Recording | null) => {
@@ -395,7 +391,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   } else if (screen.at === "sets") {
     body = (
       <Plain title={ui.examMock} back={ui.guideClose} onBack={goHome}>
-        <SetsScreen ui={ui} dayOf={(set) => studiedDay(studiedOn("mock", `opic:${set}`)?.last ?? 0, locale)} done={(attempts ?? []).flatMap((past) => past.mock?.set ?? [])} onSet={(set) => setScreen({ at: "level", by: { set } })} onSurvey={() => setScreen({ at: "survey" })} />
+        <SetsScreen ui={ui} dayOf={(set) => studiedDay(studiedOn("mock", `opic:${set}`)?.last ?? 0, locale)} done={(attempts ?? []).flatMap((past) => past.mock?.set ?? [])} paid={paid} onPlans={() => needsPlan(ui.examMock)} onSet={(set) => setScreen({ at: "level", by: { set } })} onSurvey={() => setScreen({ at: "survey" })} />
       </Plain>
     );
   } else if (screen.at === "survey") {
@@ -449,30 +445,18 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
         onClose={() => setScreen({ at: "result", index: screen.index })}
       />
     );
-  } else if (screen.at === "end" && attempt && !paid) {
-    // 무료 — 말해 본 답을 듣고, 분석(유료)·스크립트·다음 문제로.
-    body = (
-      <Plain title={attemptName(ui, attempt)} back={ui.guideClose} onBack={goHome}>
-        <FreeEnd
-          ui={ui}
-          attempt={attempt}
-          onStudy={() => setStudying(drillKindOf(attempt.answers[0]!.question.id))}
-          onPlans={() => needsPlan(ui.opicAnalyze)}
-          onNext={nextOne}
-        />
-      </Plain>
-    );
   } else if (screen.at === "end" && attempt) {
+    const reading = reads(attempt);
     const heardCount = attempt.answers.filter((answer) => answer.heard).length;
     const label = work === "failed" ? ui.opicFailed : work === "limit" ? ui.opicLimit : work === "paid" ? ui.opicLeft.replace("{n}", String(access?.left ?? 0)) : heardCount < total ? ui.opicHearing.replace("{n}", String(heardCount)).replace("{m}", String(total)) : ui.opicAnalyzing;
     body = (
       <ExamFrame
         title={attemptName(ui, attempt)}
         footer={
-          <>
+          reading ? <>
             <PlainButton disabled={work === "busy"} onClick={goHome}>{ui.guideClose}</PlainButton>
             <NextButton label={work === "failed" ? ui.opicRetry : ui.opicAnalyze} disabled={work === "busy" || work === "limit"} onClick={() => void analyze()} />
-          </>
+          </> : <NextButton onClick={() => setScreen({ at: "result", index: 0 })} />
         }
       >
         {screen.just ? <Announce text="This is the end of the test. Thank you." /> : null}
@@ -503,6 +487,12 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
           onStuck={(stuck) => change(index, { stuck }, true)}
           onAgain={() => (paid ? setScreen({ at: "again", index }) : needsPlan(ui.opicAgain))}
           onScript={() => setScreen({ at: "advice", index, line: null })}
+          onModel={setStudying}
+          onAnalyze={attempt.mock ? undefined : () => {
+            if (!paid) return needsPlan(ui.opicAnalyze);
+            setScreen({ at: "end" });
+            void analyze();
+          }}
           onNext={one ? nextOne : undefined}
         />
         <IconButton data-opic-delete name="trash" label={ui.delete} onClick={() => setErasing(true)} className="mt-8 self-end" />
@@ -523,7 +513,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
                   onClick={() => {
                     openAttempt(past);
                     hearing.current = [];
-                    setScreen(opened(past));
+                    setScreen(opened(past, reads(past)));
                   }}
                 />
               ))}
@@ -571,9 +561,9 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
 /** 한 문제씩 푸는 연습인가 — 끝 화면과 문항 줄을 건너뛰고 그 문항만 보인다. */
 const isOne = (attempt: Attempt | null): boolean => attempt?.drill?.count === 1;
 
-/** 기록 하나를 열 때의 화면. 분석이 덜 됐으면 이어서 할 수 있게 끝 화면으로. */
-function opened(attempt: Attempt): Screen {
-  if (!analyzed(attempt)) return { at: "end" };
+/** 기록 하나를 열 때의 화면. 분석하는 답인데 덜 됐으면 이어서 할 수 있게 끝 화면으로. */
+function opened(attempt: Attempt, reads: boolean): Screen {
+  if (reads && !analyzed(attempt)) return { at: "end" };
   return { at: "result", index: 0 };
 }
 
@@ -587,7 +577,6 @@ const why = (error: unknown): "failed" | "limit" | "paid" => (error instanceof O
 
 /** 시험 탭에 내주는 오픽 하나. */
 export const opicKit: ExamKit = {
-  locks: true,
   amounts: { scripts: async () => (await loadStudy())?.models.length ?? 0, mocks: MOCK_SETS.length },
   groups: OPIC_GROUPS,
   next: opicNext,

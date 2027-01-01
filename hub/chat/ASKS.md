@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (384)
+## 탭이 확인할 것 (387)
 
 ### 탭 1 메인
 
@@ -482,6 +482,10 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-17 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-18** 🔧 고칠 것 (2026-11-01 00:00, 변경 감시) src/lib/curriculum/scriptChoice.ts:13 — fillBlank가 띄어쓰기 언어면 빈칸 앞뒤에 늘 공백 — 낱말 중간에서 끊기는 줄(ko 조사 등)은 정답도 틀림, 원문 경계에 공백이 있을 때만
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-18 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-1-17** (2027-01-01 16:47, 탭 1 · 4d18057d6) 오픽 모의고사는 분석·예상 등급 없이 내 녹음과 모범답안, 결제 화면의 오픽 줄이 '모의고사 전체, 답안 분석 월 n개'로, subscribedBeforeChatHidden → subscribedBefore(때, 구독들)
+  - 기능: 시작 화면 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 사전 주석 · 칸 설명 · 문장분석 · 결제 화면 · 요금제 창 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/studyMap/Dictionary.tsx` · `components/studyMap/QuizEnd.tsx` · `components/notes/NotebookSection.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/QuizPlayer.tsx` · `components/studyMap/Quizbank.tsx` · `components/studyMap/ScriptPractice.tsx` · `components/studyMap/StudyMapTab.tsx` · `app/api/notebook/route.ts` · `app/api/curriculum/ask/route.ts` … 27개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-11** (2027-01-01 16:46, 탭 1 · 1cc60d199) 하단 탭이 홈·시험·회화·영상 학습·읽기·MY로, 상단바는 홈에만, 계정·앱 언어는 MY 설정으로, 회화 첫 화면은 마지막 튜터와 바로 통화
   - 기능: 시작 화면 · 사용법 · 공지·제보 · 회화 첫 화면 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · Room · 옛 영상 학습 · 영상 학습 · 읽기 · 첫 체크 · 홈 추천 줄 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 설정 · 오늘의 학습 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 문장분석 · 결제 화면 · 요금제 창 · 계정 카드·로그인 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/studyMap/Dictionary.tsx` · `components/studyMap/QuizEnd.tsx` · `components/studyMap/StudyMapTab.tsx`
@@ -857,6 +861,10 @@
   - 기능: 시작 화면 · 사용법 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 시험 기록 계정 저장 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 칸 설명 · 문장분석 · 요금제 창 · 계정 카드·로그인 · 표현 시트
   - 볼 곳: `components/CallList.tsx` · `components/ChatHistoryPanel.tsx` · `components/RoleplayPast.tsx` · `components/RoleplayReview.tsx` · `components/contentDiscovery/ContentDiscoveryPanel.tsx` · `components/roleplay/CallParts.tsx` · `components/roleplay/CallReplay.tsx` · `components/videoLearning/SavedVideoSessions.tsx` · `components/CallHost.tsx`
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a270101-1-18** (2027-01-01 16:47, 탭 1 · 4d18057d6) 오픽 모의고사는 분석·예상 등급 없이 내 녹음과 모범답안, 결제 화면의 오픽 줄이 '모의고사 전체, 답안 분석 월 n개'로, subscribedBeforeChatHidden → subscribedBefore(때, 구독들)
+  - 기능: 시작 화면 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 사전 주석 · 칸 설명 · 문장분석 · 결제 화면 · 요금제 창 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/ChatWindow.tsx` · `components/RoleplayScreen.tsx` · `components/videoLearning/VideoLearningTab.tsx` · `components/CallList.tsx` · `components/ChatHistoryPanel.tsx` · `components/RoleplayPast.tsx` · `components/RoleplayReview.tsx` · `components/contentDiscovery/ContentDiscoveryPanel.tsx` · `components/roleplay/CallParts.tsx` · `components/roleplay/CallReplay.tsx` … 25개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-12** (2027-01-01 16:46, 탭 1 · 1cc60d199) 하단 탭이 홈·시험·회화·영상 학습·읽기·MY로, 상단바는 홈에만, 계정·앱 언어는 MY 설정으로, 회화 첫 화면은 마지막 튜터와 바로 통화
   - 기능: 시작 화면 · 사용법 · 공지·제보 · 회화 첫 화면 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · Room · 옛 영상 학습 · 영상 학습 · 읽기 · 첫 체크 · 홈 추천 줄 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 설정 · 오늘의 학습 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 문장분석 · 결제 화면 · 요금제 창 · 계정 카드·로그인 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/ChatWindow.tsx` · `components/RoleplayScreen.tsx` · `components/videoLearning/VideoLearningTab.tsx` · `components/CallList.tsx` · `components/ChatHistoryPanel.tsx` · `components/RoleplayPast.tsx` · `components/RoleplayReview.tsx` · `components/contentDiscovery/ContentDiscoveryPanel.tsx` · `components/roleplay/CallParts.tsx` · `components/roleplay/CallReplay.tsx` … 1개 더
@@ -1049,6 +1057,10 @@
 - **a270101-2-14** (2027-01-01 16:48, 탭 2 · cd2fd848c) MY 첫 화면이 날짜순 기록으로 바뀜, 통화 기록의 글이 로그인한 사람의 계정에도 저장됨, 시험 기록이 틀린 문제나 그날에서 열림, 보기 전환 줄에 아이콘만 쓰기 더함
   - 기능: 시작 화면 · 사용법 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 시험 기록 계정 저장 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 칸 설명 · 문장분석 · 요금제 창 · 계정 카드·로그인 · 표현 시트
   - 볼 곳: `components/SoloTalkTab.tsx` · `components/tutor/TutorList.tsx` · `components/tutor/TutorMaker.tsx` · `components/tutor/TutorPage.tsx` · `components/tutor/TutorScenes.tsx` · `components/invite/InviteWelcome.tsx` · `app/invite/page.tsx` · `components/rooms/IconPacks.tsx` · `components/rooms/BoardView.tsx`
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a270101-1-19** (2027-01-01 16:47, 탭 1 · 4d18057d6) 오픽 모의고사는 분석·예상 등급 없이 내 녹음과 모범답안, 결제 화면의 오픽 줄이 '모의고사 전체, 답안 분석 월 n개'로, subscribedBeforeChatHidden → subscribedBefore(때, 구독들)
+  - 기능: 시작 화면 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 사전 주석 · 칸 설명 · 문장분석 · 결제 화면 · 요금제 창 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/SentenceFix.tsx` · `components/rooms/IconPacks.tsx` · `components/SoloTalkTab.tsx` · `components/tutor/TutorList.tsx` · `components/tutor/TutorMaker.tsx` · `components/tutor/TutorPage.tsx` · `components/tutor/TutorScenes.tsx` · `app/api/social/route.ts` · `app/api/board/route.ts` · `app/api/dm/route.ts` … 32개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-13** (2027-01-01 16:46, 탭 1 · 1cc60d199) 하단 탭이 홈·시험·회화·영상 학습·읽기·MY로, 상단바는 홈에만, 계정·앱 언어는 MY 설정으로, 회화 첫 화면은 마지막 튜터와 바로 통화
   - 기능: 시작 화면 · 사용법 · 공지·제보 · 회화 첫 화면 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · Room · 옛 영상 학습 · 영상 학습 · 읽기 · 첫 체크 · 홈 추천 줄 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 설정 · 오늘의 학습 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 문장분석 · 결제 화면 · 요금제 창 · 계정 카드·로그인 · 아이콘·짤 · 랜덤 연결 · 표현 시트

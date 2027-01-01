@@ -8,7 +8,6 @@ import { ItemPast, ItemPractice, itemNext } from "@/components/exam/ItemPractice
 import { opicKit } from "@/components/exam/opic/OpicExam";
 import { ItemFace, OpicFace } from "@/components/exam/QuestionFace";
 import { TypeMap } from "@/components/exam/TypeMap";
-import { usePremium } from "@/contexts/PremiumContext";
 import type { Locale, UICopy } from "@/lib/copy";
 import { ITEM_GROUPS, itemsOf, type ItemExam } from "@/lib/exam/items";
 import { readyGroups, typeName, type ExamKit, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
@@ -95,7 +94,6 @@ function ExamPart({ id, name, kit, ui, locale }: { id: ExamId; name: string; kit
 
   const props: ExamScreen = { ui, locale, onClose: () => setScreen(null) };
   const { goal, List, Practice, Pick, Mock, Study, amounts } = kit;
-  const { isPremium } = usePremium();
   const groups = readyGroups(kit.groups);
   const item = id === "opic" ? undefined : itemsOf(id).find((one) => one.id === next?.itemId);
   const count = (text: string, n: number) => (n ? text.replace("{n}", String(n)) : "");
@@ -103,7 +101,7 @@ function ExamPart({ id, name, kit, ui, locale }: { id: ExamId; name: string; kit
     ...(goal ? [<Cell key="goal" mark="goal" icon="flag" tone="text-menu-orange" label={ui.examGoal.replace("{n}", String(goal.score()))} onClick={() => setScreen({ at: "goal" })} />] : []),
     <Cell key="types" mark="types" icon="types" tone="text-menu-violet" label={ui.examTypes} amount={count(ui.examTypesN, groups.flatMap((group) => group.types).length)} onClick={() => setScreen({ at: "types" })} />,
     ...(Study ? [<Cell key="study" mark="study" icon="script" tone="text-menu-sky" label={ui.examStudy} amount={count(ui.examScriptsN, scripts)} onClick={() => setScreen({ at: "study" })} />] : []),
-    ...(Mock ? [<Cell key="mock" mark="mock" icon="mock" tone="text-menu-orange" label={ui.examMock} amount={count(ui.examMocksN, amounts?.mocks ?? 0)} locked={Boolean(kit.locks) && !isPremium} onClick={() => setScreen({ at: "mock" })} />] : []),
+    ...(Mock ? [<Cell key="mock" mark="mock" icon="mock" tone="text-menu-orange" label={ui.examMock} amount={count(ui.examMocksN, amounts?.mocks ?? 0)} onClick={() => setScreen({ at: "mock" })} />] : []),
   ];
   return (
     <section data-exam={id} className="flex flex-col gap-3">
@@ -130,13 +128,12 @@ function ExamPart({ id, name, kit, ui, locale }: { id: ExamId; name: string; kit
 }
 
 /** 시험 하나의 기능 칸 — 아이콘 · 이름 · 몇 개인지(사용자 2027-01-01 "문제몇개, 모의고사 등등이 보이게"). 유료면 모서리에 자물쇠. */
-function Cell({ mark, icon, tone, label, amount, locked = false, onClick }: { mark: string; icon: LineIconName; tone: string; label: ReactNode; amount?: string; locked?: boolean; onClick: () => void }) {
+function Cell({ mark, icon, tone, label, amount, onClick }: { mark: string; icon: LineIconName; tone: string; label: ReactNode; amount?: string; onClick: () => void }) {
   return (
-    <button type="button" data-exam-row={mark} onClick={onClick} className="relative flex min-h-28 flex-col items-center justify-center gap-1 rounded-2xl bg-surface-raised px-2 py-3 text-center hover:bg-white/10">
+    <button type="button" data-exam-row={mark} onClick={onClick} className="flex min-h-28 flex-col items-center justify-center gap-1 rounded-2xl bg-surface-raised px-2 py-3 text-center hover:bg-white/10">
       <LineIcon name={icon} className={`mb-1 size-8 ${tone}`} />
       <span dir="auto" className="text-chat font-bold text-ink">{label}</span>
       {amount ? <span dir="auto" className="text-note text-slate-400">{amount}</span> : null}
-      {locked ? <LineIcon name="lock" className="absolute end-2.5 top-2.5 size-4 text-warn" /> : null}
     </button>
   );
 }

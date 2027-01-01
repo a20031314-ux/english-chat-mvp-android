@@ -5,7 +5,7 @@ import { loadWeights } from "@/lib/exam/opic/client";
 import { pickOne } from "@/lib/exam/opic/kit";
 import { loadAttempts } from "@/lib/exam/opic/store";
 import { fill } from "@/lib/exam/opic/study";
-import { loadStudy, modelFor } from "@/lib/exam/opic/studyData";
+import { loadStudy, modelFor } from "@/lib/exam/opic/models";
 import { allWorks, partIds, partOf, readPlace, type Work } from "@/lib/reading/reading";
 import { readCalls } from "@/lib/roleplay/callStore";
 import { CLIPS, clipOf, type Clip, type Purpose } from "@/lib/scenes/scenes";
@@ -65,7 +65,7 @@ export function readsFor(level: number, study: boolean): string[] {
 async function opicTasks(goals: LearnGoals): Promise<Task[]> {
   const [attempts, weights, study] = await Promise.all([loadAttempts(), loadWeights(), loadStudy()]);
   const question = pickOne(attempts, weights);
-  const model = modelFor(study, question.id);
+  const model = modelFor(study.models, question.id);
   const grade = scriptGrade(goalOf(goals, "opic")?.goal);
   const lines = model?.answers[grade]?.lines ?? [];
   return [
