@@ -1,10 +1,11 @@
 import { ROLEPLAYS, TOPICS, type Angle, type RolePlay, type Topic } from "./bank.ts";
 import type { Kind, Level, Question } from "./question.ts";
+import { inExam, kindShare, leanOf } from "./levels.ts";
 import { INTRO, chooser, listed, topicOfQuestion, type Weights } from "./mock.ts";
 
 /**
  * 골라 연습 — 고른 유형·주제만, 또는 그것만 빼고. 질문과 비중은 모의고사와 같은 것을 쓴다(순수 모듈).
- * 유형을 골고루 돌아가며 뽑고, 한 번 안에서 같은 주제와 전에 낸 문항은 남는 것이 있는 한 피한다.
+ * 고른 난이도의 시험에 나오는 문제만(levels.ts). 유형을 골랐으면 골고루, 안 골랐으면 그 난이도의 시험에 나오는 만큼 뽑고, 한 번 안에서 같은 주제와 전에 낸 문항은 남는 것이 있는 한 피한다.
  */
 
 export const DRILL_KINDS = ["describe", "routine", "compare", "past", "ask", "solve", "issue"] as const satisfies readonly Kind[];
@@ -42,10 +43,9 @@ export function drillPool(pick: DrillPick, level: Level, weights: Weights): Item
   const lines = (topic: Topic) => Object.keys(topic.full).flatMap((key): Item[] => {
     const angle = key as Angle;
     const kind = KIND[angle[0]!]!;
-    // 쉬운 문장이 아예 없는 유형(비교·이슈·묻기)은 고른 사람에게 보통 문장으로 낸다.
-    const text = easy && !["compare", "issue", "ask"].includes(kind) ? topic.easy[angle] : topic.full[angle];
-    if (!wants(kind) || !text) return [];
-    const weight = (weights.topic[topic.id] ?? 0.01) * (weights.angleByTopic[topic.id]?.[angle] ?? weights.angle[angle] ?? 0.05);
+    const text = easy ? topic.easy[angle] : topic.full[angle];
+    if (!wants(kind) || !text || !inExam(`${topic.id}:${angle}`, level)) return [];
+    const weight = (weights.topic[topic.id] ?? 0.01) * (weights.angleByTopic[topic.id]?.[angle] ?? weights.angle[angle] ?? 0.05) * leanOf(`${topic.id}:${angle}`, level);
     return [{ kind, about: topic.id, weight, question: { id: `${topic.id}:${angle}`, kind, text: angle === "Q1" ? text : `Let's talk about ${topic.say}. ${text}` } }];
   });
   const acts = (play: RolePlay): Item[] => {
@@ -73,11 +73,15 @@ export function pickDrill(pick: DrillPick, level: Level, weights: Weights, avoid
   const choose = chooser(random);
   const seen = new Set(avoid);
   let pool = drillPool(pick, level, weights);
-  const kinds = [...new Set(pool.map((item) => item.kind))].map((kind) => ({ kind, order: random() })).sort((a, b) => a.order - b.order).map((one) => one.kind);
+  const even = pick.mode === "only" && pick.kinds.length > 0;
+  const share = kindShare(level, weights);
   const out: Item[] = [];
-  for (let turn = 0; out.length < pick.count && pool.length; turn += 1) {
-    const mine = pool.filter((item) => item.kind === kinds[turn % kinds.length]);
-    if (!mine.length) continue;
+  while (out.length < pick.count && pool.length) {
+    const taken = (kind: DrillKind) => out.filter((item) => item.kind === kind).length;
+    const left = [...new Set(pool.map((item) => item.kind))];
+    const least = Math.min(...left.map(taken));
+    const kind = even ? choose(left.filter((one) => taken(one) === least), () => 1) : choose(left, (one) => (share[one] ?? 0.1) / (1 + taken(one)));
+    const mine = pool.filter((item) => item.kind === kind);
     const about = new Set(out.map((item) => item.about));
     const fresh = mine.filter((item) => !seen.has(item.question.id));
     const list = [fresh.filter((item) => !about.has(item.about)), fresh, mine.filter((item) => !about.has(item.about)), mine].find((one) => one.length)!;

@@ -3,18 +3,23 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { ROLEPLAYS, TOPICS } from "./bank.ts";
 import { DRILL_KINDS, drillKindOf, drillPool, pickDrill, questionTopic, type DrillPick } from "./drill.ts";
+import { inExam } from "./levels.ts";
 import type { Weights } from "./mock.ts";
 import { TOPIC_NAME } from "./survey.ts";
 
 const weights = JSON.parse(readFileSync(new URL("./weights.json", import.meta.url), "utf8")) as Weights;
 const base: DrillPick = { mode: "only", kinds: [], topics: [], count: 5 };
 
-test("고른 유형만, 어느 난이도에서나", () => {
+test("고른 유형만, 그 난이도의 시험에 나오는 문제만", () => {
   for (const kind of DRILL_KINDS) {
-    for (const level of [1, 5] as const) {
+    for (const level of [1, 3, 5] as const) {
+      if ((kind === "issue" && level < 5) || (kind === "compare" && level < 3)) {
+        assert.deepEqual(pickDrill({ ...base, kinds: [kind] }, level, weights), []);
+        continue;
+      }
       const questions = pickDrill({ ...base, kinds: [kind], count: 10 }, level, weights);
       assert.equal(questions.length, 10, `${kind} ${level}`);
-      assert.ok(questions.every((question) => question.kind === kind && drillKindOf(question.id) === kind && !question.text.includes("undefined")));
+      assert.ok(questions.every((question) => question.kind === kind && drillKindOf(question.id) === kind && inExam(question.id, level) && !question.text.includes("undefined")));
       assert.equal(new Set(questions.map((question) => question.id)).size, 10);
     }
   }

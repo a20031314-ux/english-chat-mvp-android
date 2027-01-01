@@ -1,7 +1,8 @@
 import type { ExamGroup, ExamType } from "../kit.ts";
-import { DRILL_KINDS, drillKindOf, pickDrill, type DrillKind, type DrillPick } from "./drill.ts";
+import { DRILL_KINDS, drillKindOf, drillPool, pickDrill, type DrillKind, type DrillPick } from "./drill.ts";
+import { chosenLevel } from "./levels.ts";
 import type { Weights } from "./mock.ts";
-import type { Level, Question } from "./question.ts";
+import { LEVELS, type Level, type Question } from "./question.ts";
 import type { Attempt } from "./store.ts";
 
 /** 오픽을 시험 탭(lib/exam/kit.ts)에 내주는 것 — 유형 묶음과 지금 풀 문제 고르기(순수 모듈). */
@@ -28,8 +29,14 @@ export const isDrillKind = (id: string | undefined): id is DrillKind => DRILL_KI
 /** 한 문제씩 푸는 연습에서 고른 것. */
 export const oneOf = (kind?: DrillKind): DrillPick => ({ mode: "only", kinds: kind ? [kind] : [], topics: [], count: 1 });
 
-/** 말하기 수준은 마지막에 고른 것. 아직 없으면 보통 질문. */
-export const levelOf = (attempts: readonly Attempt[]): Level => attempts[0]?.level ?? 3;
+/** 난이도는 마지막에 고른 것(이 폰) → 마지막 기록의 것 → 3. */
+export const levelOf = (attempts: readonly Attempt[]): Level => chosenLevel() ?? attempts[0]?.level ?? 3;
+
+/** 고른 것에 낼 문제가 있는 난이도들 — 사회 이슈는 5~6에만, 비교는 3부터. */
+export const levelsFor = (pick: DrillPick, weights: Weights): Level[] => LEVELS.filter((level) => drillPool(pick, level, weights).length > 0);
+/** 고른 것이 그 난이도의 시험에 없으면 나오는 난이도 가운데 가장 가까운 것. */
+export const fitLevel = (pick: DrillPick, level: Level, weights: Weights): Level =>
+  levelsFor(pick, weights).reduce((best, one) => (Math.abs(one - level) < Math.abs(best - level) ? one : best), levelsFor(pick, weights)[0] ?? level);
 
 const seenOf = (attempts: readonly Attempt[]): string[] => attempts.flatMap((one) => one.answers.map((answer) => answer.question.id)).slice(0, 60);
 
@@ -37,7 +44,7 @@ export function pickOne(attempts: readonly Attempt[], weights: Weights, kind?: D
   const last = kind ? null : drillKindOf(attempts[0]?.answers.at(-1)?.question.id ?? "");
   // 방금 푼 유형은 잇달아 내지 않는다.
   const pick: DrillPick = last ? { mode: "except", kinds: [last], topics: [], count: 1 } : oneOf(kind);
-  return pickDrill(pick, levelOf(attempts), weights, seenOf(attempts), random)[0]!;
+  return pickDrill(pick, fitLevel(pick, levelOf(attempts), weights), weights, seenOf(attempts), random)[0]!;
 }
 
 export const pickMany = (pick: DrillPick, level: Level, attempts: readonly Attempt[], weights: Weights): Question[] => pickDrill(pick, level, weights, seenOf(attempts));
