@@ -20,7 +20,7 @@ export function SetsScreen({ ui, done, onSet, onSurvey }: { ui: UICopy; done: re
     <>
       <GoRow data-opic-own label={ui.opicOwnSurvey} onClick={onSurvey} />
       <div className="mt-8">
-        {sets.map((set) => <GoRow key={set} data-opic-set={set} label={ui.opicSet.replace("{n}", String(set))} onClick={() => onSet(set)} />)}
+        {sets.map((set) => <GoRow key={set} data-opic-set={set} label={ui.opicSet.replace("{n}", String(set))} learned={done.includes(set) ? ui.learnedMark : undefined} onClick={() => onSet(set)} />)}
       </div>
       {next ? (
         <BottomBar>
