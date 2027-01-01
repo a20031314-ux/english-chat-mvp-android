@@ -37,6 +37,7 @@
 ├ 시험 exam(영어만) ─ exam/ExamTab — 첫 화면은 시험마다 정사각형 카드 한 줄(lib/exams.ts 목록·이름·열림) → 고른 시험의 ExamKit(lib/exam/kit.ts, ExamTab KITS에 등록 — 토익·토플은 lib/exam/items.ts 문제 — 자료 toeic.json·toefl.json, 소리·사진 public/exam/<시험>/, 오픽은 opic/OpicExam)
 │          ├ 지금 풀 문제 카드(kit.next) → Practice 전체 화면(exam/ItemPractice — 한 문장 문제는 QuestionView, 지문·소리·단어 완성은 exam/SetQuestion, 지문 하나는 끝까지 이어 풀고 다섯 문제가 넘으면 끝 화면 ✓·✗)
 │          │    답한 뒤: 근거 칠하기와 주석(lib/exam/notes.ts pieces — proof·notes, exam/NoteTag → 사전 시트·소재 수업) · 칠한 문장 → exam/SentenceLayer(exam/SentenceScreen SentenceBody — 뜻·듣기·따라 말하기·분석)
+│          ├ 목표 범위(kit.goal이 있는 시험만 — 지금 TOEIC 700) → exam/GoalScreen(확실히 익힌 수 · 항목 목록, 범위는 lib/exam/points.ts) → 지금 물을 것만 Practice(lib/exam/mastery.ts goalUnit, examPoints.v1.<시험>, 계정 열쇠 p:)
 │          ├ 유형별 학습 → exam/TypeMap 유형 구조도(kit.groups) → 그 유형만 Practice
 │          ├ 스크립트(kit.Study — 오픽만)
 │          ├ 실전 모의고사(kit.Mock이 있는 시험만 · kit.locks면 무료에는 🔒 → 요금제 창)
@@ -49,14 +50,14 @@
 │              스크립트 opic/Study: 유형 일곱 → 시험 질문 → 스크립트 전체(등급 탭, study.json) → 문장 하나(뜻·듣기·분석 시트·DictNotes·따라 말하기 sayLine compareOnly·상황 문장 study.ts framesFor) → 내 스크립트(scripts.ts opicScripts.v1, 같은 두 화면)
 │              기록: 모의고사 · 연습 목록 → 그 결과. IndexedDB opicExam(store.ts)
 │          기록 저장: 이 폰 + 로그인했으면 계정(lib/exam/sync.ts → /api/exam/records, AppHome이 앱을 열 때 켬). 바꿀 때마다 marks.ts에 표시 → 계정에서 받으면 열린 화면이 다시 읽음(onExamRecords). 녹음은 이 폰에만, 로그아웃하면 이 폰에서 지움
-│          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(모의고사 결과만)
+│          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(모의고사 결과와 목표 범위 화면만)
 │
 ├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 영상(scenePlace.v1 이 폰) · 분야 고르기 → 작은 묶음별 그림 줄(scenes.ts GROUPS·clips.json, 배치·제목은 scripts/scenes/list.json, 본 영상 ✓ = scenePlace.v1 seen)
 │          └ ScenePlayer 전체 화면(public/scenes/<편>-<번호>.json, 영상은 VOA 서버) — 영상 + 대사 한 화면: 줄 누르기 = 그 줄만(spanOf), 영상 누르기 = 이어 보기(restFrom), [번역](sceneKorean.v1), 📕 표현 설명 → 다음 영상
 │          자료는 scripts/scenes/build.py(1분 안팎으로 자르기, 해석·표현 설명은 scripts/scenes/ko/)·stills.py(그림)로 만든다.
 │
 ├ MY my(영어만) ─ MyTab — 맨 위 마지막에 남긴 것 하나(내 스크립트 · 오픽 결과 · 통화) · 메뉴 카드(MenuCard, 있는 것만, 내 스크립트·오픽 기록·단어 사전은 늘 — 앞의 셋이 큰 칸): 내 스크립트(kit.Study start) · 시험마다 기록(kit.Past) · 통화 기록(openCall) · 저장한 단어(SavedWords, lib/vocabulary.ts) · 단어 사전(DictionarySheet, 늘) · 로그인 카드(AccountCard row)
-│          저장: 이 폰 + 로그인했으면 계정, 시험 기록과 같은 길(lib/exam/sync.ts) — 줄 열쇠 q: s: a: v: x: w: t:(lib/exam/records.ts)
+│          저장: 이 폰 + 로그인했으면 계정, 시험 기록과 같은 길(lib/exam/sync.ts) — 줄 열쇠 q: p: s: a: v: x: w: t:(lib/exam/records.ts)
 │
 ├ 회화 talk ─ SoloTalkTab: 튜터 목록(tutor/TutorList — 기본 튜터 하나 · 만든 튜터들 · 끝에 + 카드) · 영어에 통화가 없으면 AI 튜터 체험(TutorDemo) · 통화 기록 줄(시험이 없는 언어는 지난 통화 다섯 CallRow도) → 통화 기록
 │           │   ├ (숨김 lib/sentenceFixOpen.ts) 문장 고치기 SentenceFix(lib/sentenceFix.ts) — 학습 언어 줄 → /api/chat fixOnly(교정만, 채팅 한 통으로 셈) → 위험한 교정은 /api/chat/verify · 편한 말 줄 → 표현 보기(how_to_say) → 카드 LineTools(듣기·분석·📕), 마지막 세 줄 + [고친 문장 ›] 전체(쉰 줄) fixedLines.v1 이 폰
@@ -190,7 +191,7 @@
 - 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, 영상 학습 탭, 시험 탭 · `studyMap/Dictionary` ← 문장분석·표현 시트, 시험 탭, MY 탭 · `studyMap/Growth` ← AI 통화 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화, 시험 탭 · `studyMap/QuizPlayer` ← AI 통화, 시험 탭 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀 · `studyMap/bankTone` ← 시험 탭
 
 ### 시험 탭 — 시험 목록과 시험 화면 `exam`
-- 화면: `exam/ExamTab` · `exam/ItemPractice` · `exam/NoteTag` · `exam/SentenceLayer` · `exam/SentenceScreen` · `exam/SetQuestion` · `exam/TypeMap` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study`
+- 화면: `exam/ExamTab` · `exam/GoalScreen` · `exam/ItemPractice` · `exam/NoteTag` · `exam/SentenceLayer` · `exam/SentenceScreen` · `exam/SetQuestion` · `exam/TypeMap` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study`
 - API: `exam/opic/access` · `exam/opic/analyze` · `exam/opic/listen` · `exam/opic/weights` · `exam/records`(앱 틀, 계정·로그인, 친구 초대·보상)
 - 다른 영역이 씀: `exam/ExamTab` ← 앱 틀, MY 탭 · `exam/opic/ExamParts` ← 회화 탭, MY 탭 · `exam/opic/OpicExam` ← MY 탭 · `exam/opic/Result` ← MY 탭
 

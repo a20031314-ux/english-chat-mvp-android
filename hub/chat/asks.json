@@ -18557,27 +18557,84 @@
       "base": "origin/main",
       "head": "49cd2c36",
       "status": "open"
+    },
+    {
+      "id": "a270101-1-1",
+      "at": "2027-01-01 14:44",
+      "kind": "apply",
+      "from": "1",
+      "to": "3",
+      "what": "시험 탭에 목표 범위(TOEIC 700)를 더하고 계정 저장에 p: 줄을 더함 — 로그인·로그아웃 때 같이 맞추고 지우는 것만 닿음",
+      "files": [
+        "src/components/ChatWindow.tsx",
+        "src/components/roleplay/CallParts.tsx",
+        "src/lib/pack/pack.ts",
+        "src/lib/roleplay/linePlayer.ts"
+      ],
+      "features": [
+        "공지·제보 게시판",
+        "AI 채팅",
+        "통화 설명",
+        "통화 끝 화면",
+        "1:1 메시지",
+        "단체방",
+        "사람",
+        "Room",
+        "시험",
+        "목표 범위",
+        "오픽 실전 모의고사",
+        "스크립트",
+        "MY",
+        "시험 기록 계정 저장",
+        "계정 카드·로그인",
+        "랜덤 연결"
+      ],
+      "base": "HEAD",
+      "head": "6936c846",
+      "status": "open"
+    },
+    {
+      "id": "a270101-1-2",
+      "at": "2027-01-01 14:44",
+      "kind": "apply",
+      "from": "1",
+      "to": "4",
+      "what": "시험 탭에 목표 범위(TOEIC 700)를 더하고 계정 저장에 p: 줄을 더함 — 로그인·로그아웃 때 같이 맞추고 지우는 것만 닿음",
+      "files": [
+        "src/components/invite/InviteWelcome.tsx",
+        "src/components/rooms/MessagesTab.tsx",
+        "src/components/rooms/PeopleTab.tsx",
+        "src/components/rooms/RandomScreen.tsx",
+        "src/components/rooms/RoomCall.tsx",
+        "src/components/rooms/RoomDm.tsx",
+        "src/components/rooms/RoomGroups.tsx",
+        "src/components/rooms/RoomsScreen.tsx",
+        "src/app/invite/page.tsx"
+      ],
+      "features": [
+        "공지·제보 게시판",
+        "AI 채팅",
+        "통화 설명",
+        "통화 끝 화면",
+        "1:1 메시지",
+        "단체방",
+        "사람",
+        "Room",
+        "시험",
+        "목표 범위",
+        "오픽 실전 모의고사",
+        "스크립트",
+        "MY",
+        "시험 기록 계정 저장",
+        "계정 카드·로그인",
+        "랜덤 연결"
+      ],
+      "base": "HEAD",
+      "head": "6936c846",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-11-26 03:56",
-      "from": "2",
-      "base": "3eda19391a1527ad0f8007871111b4ec1a7fd35b",
-      "head": "a0c3e85",
-      "what": "Quizbank 고르기 답 뒤 보기 설명: 고른 틀린 보기만 열고 나머지는 눌러야 열림(QuizPlayer ChooseView) · 설명 말투 짧은 해요체 한 줄(option-notes quiznotes:v3)",
-      "tabs": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "asks": [
-        "a261126-2-1",
-        "a261126-2-2",
-        "a261126-2-3"
-      ]
-    },
     {
       "at": "2026-11-26 04:52",
       "from": "3",
@@ -19200,9 +19257,26 @@
         "a270101-1-2",
         "a270101-1-3"
       ]
+    },
+    {
+      "at": "2027-01-01 14:44",
+      "from": "1",
+      "base": "HEAD",
+      "head": "6936c846",
+      "what": "시험 탭에 목표 범위(TOEIC 700)를 더하고 계정 저장에 p: 줄을 더함 — 로그인·로그아웃 때 같이 맞추고 지우는 것만 닿음",
+      "tabs": [
+        "1",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a270101-1-1",
+        "a270101-1-2"
+      ]
     }
   ],
   "seq": {
-    "270101-watch": 2
+    "270101-watch": 2,
+    "270101-1": 2
   }
 }

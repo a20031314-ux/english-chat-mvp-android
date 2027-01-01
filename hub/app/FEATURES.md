@@ -5,7 +5,7 @@
 > **쓰는 탭**은 코드에서 자동(`node scripts/scope.mjs <기능 id>`로 파일까지) — 둘 이상인 기능을 고치면 끝내기 훅이 그 탭들에 확인 요청을 만들게 한다(`hub/chat/ASKS.md`).
 > 기능을 빼면 줄을 지우고 코드·문구 14개 언어·사용법·문서를 같은 커밋에서 지운다. 옛 앱이 쓰는 서버만 "옛 앱 전용"으로 남기고 지울 조건을 적는다.
 
-## 지금 앱 (59)
+## 지금 앱 (60)
 
 ### 앱 틀 — 상단바·하단 탭·업데이트·새로워진 점·사용법
 
@@ -91,11 +91,12 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 시험 `examTitle` | 영어를 배울 때만 첫 탭 — 첫 화면 정사각형 카드로 시험 고르기(오픽·토익·토플, 화면이 있는 시험만) → 지금 풀 문제 카드(토익·토플은 실제 문제, 오픽은 글 없이 유형과 [답변 시작] — 누르면 전체 화면으로 풀기 — 토익·토플은 다섯 문제 한 판(지문·소리 하나는 끝까지, 대본과 뜻은 마지막 문제 뒤), 답하면 근거를 칠하고 짧은 주석 📕, 칠한 문장을 누르면 문장 하나 화면, 오픽은 말하고 바로 교정) · 유형별 학습(유형 구조도, 오픽은 유형·주제 고르기) · 실전 모의고사(화면이 있는 시험만) · 기록. 잘함·개수·막대 같은 측정 표시 없음(모의고사 결과만 예외) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/exam/ExamTab.tsx` · `components/exam/TypeMap.tsx` · `components/exam/ItemPractice.tsx` · `components/exam/SetQuestion.tsx` · `components/exam/NoteTag.tsx` · `components/exam/SentenceScreen.tsx` · `components/exam/SentenceLayer.tsx` · `lib/exam/notes.ts` · `lib/exams.ts` · `lib/exam/kit.ts` · `lib/exam/items.ts` |  |
+| 시험 `examTitle` | 영어를 배울 때만 첫 탭 — 첫 화면 정사각형 카드로 시험 고르기(오픽·토익·토플, 화면이 있는 시험만) → 지금 풀 문제 카드(토익·토플은 실제 문제, 오픽은 글 없이 유형과 [답변 시작] — 누르면 전체 화면으로 풀기 — 토익·토플은 다섯 문제 한 판(지문·소리 하나는 끝까지, 대본과 뜻은 마지막 문제 뒤), 답하면 근거를 칠하고 짧은 주석 📕, 칠한 문장을 누르면 문장 하나 화면, 오픽은 말하고 바로 교정) · 유형별 학습(유형 구조도, 오픽은 유형·주제 고르기) · 실전 모의고사(화면이 있는 시험만) · 기록. 잘함·개수·막대 같은 측정 표시 없음(모의고사 결과와 목표 범위만 예외) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/exam/ExamTab.tsx` · `components/exam/TypeMap.tsx` · `components/exam/ItemPractice.tsx` · `components/exam/SetQuestion.tsx` · `components/exam/NoteTag.tsx` · `components/exam/SentenceScreen.tsx` · `components/exam/SentenceLayer.tsx` · `lib/exam/notes.ts` · `lib/exams.ts` · `lib/exam/kit.ts` · `lib/exam/items.ts` |  |
+| 목표 범위 `examGoal` (화면: 목표 {n}점) | 시험 화면의 카드(지금 TOEIC 700점만) — 그 점수를 목표로 확실히 익힐 항목 61개와 익힌 수 → [문제 풀이]는 다시 물을 때가 된 항목, 그다음 새 항목. 서로 다른 날 서로 다른 문제로 세 번 맞히고 마지막은 7일 이상 뒤여야 확실히 익힘, 틀리면 처음부터, 익힌 것도 30일 뒤 다시. 범위는 points.ts 한 파일 | 1 메인 | `components/exam/GoalScreen.tsx` · `lib/exam/points.ts` · `lib/exam/mastery.ts` |  |
 | 오픽 실전 모의고사 `examMock` (화면: 실전 모의고사) | 유료(무료는 🔒 → 요금제 창) — 1~5회(회차끼리 같은 질문 없음, 난이도 3~6) 또는 내 설문으로 풀기(배경 설문) → 말하기 수준 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(난이도 1~2는 12문항, 3~6은 15문항, 7번 뒤 난이도 다시 고르기, 40분이 되면 끝) → 예상 등급 범위 · 다시 볼 문항(나머지는 전체 문항) · 문항마다 [문장 교정 \| 다듬은 답안 \| 내 답변] · 다시 답변. 문항은 최근 출제 비중(weights.json, 서버가 내줌)대로, 지난 두 번의 주제는 피함. 기록 40개, 녹음 최근 3회는 이 폰에만 | 1 메인 · 4 사람 | `components/exam/opic/OpicExam.tsx` · `components/exam/opic/Mock.tsx` · `lib/exam/opic/mock.ts` · `lib/exam/opic/sets.ts` · `lib/exam/opic/survey.ts` · `lib/exam/opic/question.ts` · `lib/exam/opic/analysis.ts` · `lib/exam/opic/rules.ts` · `lib/exam/opic/store.ts` | 오픽 짧은 진단(5문항) |
 | 오픽 유형 연습 | 분석과 여럿 고르기는 유료(무료는 한 문제를 말하고 내 녹음까지) — 문제 카드나 유형 하나 = 한 문제 말하고 바로 분석 → 고칠 문장·다듬은 답 → 다음 문제. 유형별 학습 한 화면에서 유형 일곱·설문 주제·돌발 주제를 고르고(고른 것 빼고도) 1·3·5·10문항 → 말하기 수준 → 모의고사와 같은 문항 화면·분석. 등급·답한 정도·말한 시간 같은 재는 표시 없음. 모의고사 결과의 [약한 유형 연습]에서도 열림. 기록 50개, 녹음 최근 5회는 이 폰에만 | 1 메인 | `components/exam/opic/Drill.tsx` · `lib/exam/opic/drill.ts` · `lib/exam/opic/kit.ts` | 오픽 골라 연습 시작 칸 · 유형·주제 여러 개 고르기 화면 |
 | 스크립트 `examStudy` | 무료 — 오픽 유형 일곱 → 시험 질문 → 스크립트 전체(등급마다) → 문장 하나(뜻 · 듣기 · 분석 · 📕 · 쓸 표현 · 따라 말하기, 점선 자리는 다른 말이나 내 말로). 상황마다 쓸 문장은 그 문장 아래 주석으로. 내 스크립트로 만들면 같은 화면에서 고치기 · 순서 · 상황 문장 넣기 | 1 메인 | `components/exam/opic/Study.tsx` · `lib/exam/opic/study.ts` · `lib/exam/opic/scripts.ts` |  |
-| 시험 기록 계정 저장 | 로그인하면 푼 문제, 오픽 결과(답의 글·분석), 내 스크립트, 본 영상, 저장한 단어, 만든 튜터가 계정에 저장돼 다른 기기에서 이어짐 — 녹음은 이 폰에만. 로그인 전 기록은 합쳐지고, 로그아웃하면 계정에 넣은 뒤 이 폰에서 지움 | 1 메인 · 2 My · 3 AI · 4 사람 | `lib/exam/sync.ts` · `lib/exam/records.ts` · `lib/exam/marks.ts` |  |
+| 시험 기록 계정 저장 | 로그인하면 푼 문제, 목표 범위에서 익힌 정도, 오픽 결과(답의 글·분석), 내 스크립트, 본 영상, 저장한 단어, 만든 튜터가 계정에 저장돼 다른 기기에서 이어짐 — 녹음은 이 폰에만. 로그인 전 기록은 합쳐지고, 로그아웃하면 계정에 넣은 뒤 이 폰에서 지움 | 1 메인 · 2 My · 3 AI · 4 사람 | `lib/exam/sync.ts` · `lib/exam/records.ts` · `lib/exam/marks.ts` |  |
 
 ### MY 탭 — 내가 남긴 것 다시 열기
 

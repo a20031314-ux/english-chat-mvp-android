@@ -10,6 +10,7 @@ import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
 import { byDay } from "@/lib/exam/days";
 import { dropSolved, ITEM_GROUPS, isChoice, isOrder, isWords, itemsOf, lastSolved, lineOf, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
+import { goalUnit, noteProgress } from "@/lib/exam/mastery";
 import { typeName, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 import { stopTts } from "@/lib/ttsPlayer";
 
@@ -21,13 +22,14 @@ type Done = { id: string; right: boolean };
 
 export function itemNext(exam: ItemExam): ExamNext | null {
   const item = pickItem(itemsOf(exam), readSolved(exam));
-  return item ? { itemId: item.id, typeId: item.type, text: lineOf(exam, item) } : null;
+  return item ? { itemId: item.id, typeId: item.type, text: lineOf(exam, item) ?? "" } : null;
 }
 
 /** onDelete — 기록에서 연 문제를 답하기 전에만 지울 수 있다(답하면 새 기록). */
-export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDelete }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string; onDelete?: () => void }) {
+export function ItemPractice({ exam, ui, locale, itemId, typeId, goal, onClose, onDelete }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string; /** 목표 범위에서 지금 물을 것만 — 다 물으면 끝. */ goal?: { name: string }; onDelete?: () => void }) {
   const items = itemsOf(exam);
   const pick = (): ExamItem[] => {
+    if (goal) return goalUnit(exam);
     const item = pickItem(items, readSolved(exam), typeId);
     return item ? unitOf(exam, item) : [];
   };
@@ -49,7 +51,11 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDele
     if (ended) void maybeShowInterstitial("quizEnd");
     onClose();
   };
-  const fresh = () => setUnit((now) => ({ serial: now.serial + 1, at: 0, items: pick() }));
+  const fresh = () => {
+    const items = pick();
+    if (!items.length) return setEnded(true);
+    setUnit((now) => ({ serial: now.serial + 1, at: 0, items }));
+  };
   const next = () => {
     setSolved(false);
     if (unit.at + 1 < unit.items.length) setUnit({ ...unit, at: unit.at + 1 });
@@ -58,7 +64,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDele
   };
   const item = unit.items[unit.at];
   const set = item ? setOf(exam, item) : null;
-  const name = typeId ? typeName(ITEM_GROUPS[exam], typeId, locale) : (ui[exam === "toeic" ? "examToeic" : "examToefl"] as string);
+  const name = goal ? goal.name : typeId ? typeName(ITEM_GROUPS[exam], typeId, locale) : (ui[exam === "toeic" ? "examToeic" : "examToefl"] as string);
   return (
     <ExamLayer title={name} close={ui.billingClose} onClose={close}>
       <div ref={top} className="-mt-4 scroll-mt-4" aria-hidden />
@@ -67,15 +73,19 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDele
           ui={ui}
           exam={exam}
           done={done}
-          onContinue={() => {
-            setEnded(false);
-            setDone([]);
-            fresh();
-          }}
+          onContinue={
+            goal && !pick().length
+              ? undefined
+              : () => {
+                  setEnded(false);
+                  setDone([]);
+                  fresh();
+                }
+          }
         />
       ) : item ? (
         <>
-          {set ? <SetView key={unit.serial} exam={exam} set={set} ui={ui} locale={locale} upto={unit.at + placeInSet(exam, unit.items[0]!) - (solved ? 0 : 1)} explain={solved ? item : undefined} /> : null}
+          {set ? <SetView key={unit.serial} exam={exam} set={set} ui={ui} locale={locale} upto={placeInSet(exam, item) - (solved ? 0 : 1)} explain={solved ? item : undefined} /> : null}
           <Question
             key={`${unit.serial}-${unit.at}`}
             exam={exam}
@@ -86,6 +96,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDele
             onResult={(right) => {
               setSolved(true);
               noteSolved(exam, item.id, right);
+              noteProgress(exam, item, right);
               setDone((now) => [...now, { id: item.id, right }]);
             }}
             onNext={next}
@@ -147,7 +158,7 @@ function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: It
   );
 }
 
-function End({ ui, exam, done, onContinue }: { ui: UICopy; exam: ItemExam; done: readonly Done[]; onContinue: () => void }) {
+function End({ ui, exam, done, onContinue }: { ui: UICopy; exam: ItemExam; done: readonly Done[]; /** 없으면 지금 더 풀 것이 없다. */ onContinue?: () => void }) {
   return (
     <div data-exam-end className="flex flex-col gap-5">
       {[false, true].map((right) => {
@@ -167,7 +178,7 @@ function End({ ui, exam, done, onContinue }: { ui: UICopy; exam: ItemExam; done:
           </section>
         );
       })}
-      <button type="button" data-exam-continue onClick={onContinue} className={ACT_BUTTON}>{ui.mapContinue}</button>
+      {onContinue ? <button type="button" data-exam-continue onClick={onContinue} className={ACT_BUTTON}>{ui.mapContinue}</button> : <p className="text-center text-note text-slate-400">{ui.examGoalRest}</p>}
       {/* 시험 문제를 한 판 푼 끝 화면, 버튼 아래 네이티브 하나. */}
       <NativeAdSlot feedId="results" slotKey="exam-end" spaced />
     </div>
