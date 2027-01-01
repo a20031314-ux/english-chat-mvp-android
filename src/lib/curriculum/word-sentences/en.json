@@ -1562,6 +1562,22 @@
    "blank": "adaptation"
   }
  ],
+ "w|adapter": [
+  {
+   "text": "You need an adapter to use your charger abroad.",
+   "en": "You need an adapter to use your charger abroad.",
+   "ko": "해외에서 충전기를 쓰려면 어댑터가 필요해요.",
+   "blank": "adapter",
+   "src": "made"
+  },
+  {
+   "text": "I left my adapter in the hotel room.",
+   "en": "I left my adapter in the hotel room.",
+   "ko": "호텔 방에 어댑터를 두고 왔어요.",
+   "blank": "adapter",
+   "src": "made"
+  }
+ ],
  "w|adaptive": [
   {
    "text": "The human body is adaptive, but change takes time.",
@@ -2250,6 +2266,22 @@
    "en": "The advertisement made the product look amazing.",
    "ko": "그 광고는 제품을 멋지게 보이게 만들었다.",
    "blank": "advertisement"
+  }
+ ],
+ "w|advertiser": [
+  {
+   "text": "The website lost its biggest advertiser.",
+   "en": "The website lost its biggest advertiser.",
+   "ko": "그 웹사이트는 가장 큰 광고주를 잃었어요.",
+   "blank": "advertiser",
+   "src": "made"
+  },
+  {
+   "text": "Advertisers pay more during the holidays.",
+   "en": "Advertisers pay more during the holidays.",
+   "ko": "명절에는 광고주가 돈을 더 내요.",
+   "blank": "Advertisers",
+   "src": "made"
   }
  ],
  "w|advertising": [
@@ -3081,6 +3113,22 @@
    "en": "The air feels cool this morning.",
    "ko": "오늘 아침은 공기가 시원해.",
    "blank": "air"
+  }
+ ],
+ "w|air conditioner": [
+  {
+   "text": "Could you turn on the air conditioner?",
+   "en": "Could you turn on the air conditioner?",
+   "ko": "에어컨 좀 켜 주실래요?",
+   "blank": "air conditioner",
+   "src": "made"
+  },
+  {
+   "text": "The air conditioner broke on the hottest day.",
+   "en": "The air conditioner broke on the hottest day.",
+   "ko": "가장 더운 날에 에어컨이 고장 났어요.",
+   "blank": "air conditioner",
+   "src": "made"
   }
  ],
  "w|airborne": [
@@ -13185,6 +13233,22 @@
    "blank": "bomb"
   }
  ],
+ "w|bomber": [
+  {
+   "text": "An old bomber hangs in the museum.",
+   "en": "An old bomber hangs in the museum.",
+   "ko": "박물관에 낡은 폭격기가 매달려 있어요.",
+   "blank": "bomber",
+   "src": "made"
+  },
+  {
+   "text": "The police caught the bomber at the airport.",
+   "en": "The police caught the bomber at the airport.",
+   "ko": "경찰은 공항에서 폭파범을 잡았어요.",
+   "blank": "bomber",
+   "src": "made"
+  }
+ ],
  "w|bond": [
   {
    "text": "We share a strong bond.",
@@ -13591,6 +13655,22 @@
    "en": "I forgot my pen, so I need to borrow one.",
    "ko": "나는 펜을 깜빡해서 하나 빌려야 해.",
    "blank": "borrow"
+  }
+ ],
+ "w|borrower": [
+  {
+   "text": "The borrower has to pay the bank back in ten years.",
+   "en": "The borrower has to pay the bank back in ten years.",
+   "ko": "빌린 사람은 십 년 안에 은행에 갚아야 해요.",
+   "blank": "borrower",
+   "src": "made"
+  },
+  {
+   "text": "Borrowers can keep library books for two weeks.",
+   "en": "Borrowers can keep library books for two weeks.",
+   "ko": "빌린 사람은 도서관 책을 이 주 동안 볼 수 있어요.",
+   "blank": "Borrowers",
+   "src": "made"
   }
  ],
  "w|bosom": [
@@ -18084,6 +18164,22 @@
    "en": "They cater special meals for people with allergies.",
    "ko": "그들은 알레르기가 있는 사람들을 위해 특별식을 제공합니다.",
    "blank": "cater"
+  }
+ ],
+ "w|caterer": [
+  {
+   "text": "The caterer needs the number of guests by Friday.",
+   "en": "The caterer needs the number of guests by Friday.",
+   "ko": "출장 음식 업체가 금요일까지 손님 수를 알려 달래요.",
+   "blank": "caterer",
+   "src": "made"
+  },
+  {
+   "text": "We hired a caterer for the wedding.",
+   "en": "We hired a caterer for the wedding.",
+   "ko": "우리는 결혼식에 출장 음식 업체를 불렀어요.",
+   "blank": "caterer",
+   "src": "made"
   }
  ],
  "w|caterpillar": [
@@ -23110,6 +23206,22 @@
    "blank": "commute"
   }
  ],
+ "w|commuter": [
+  {
+   "text": "The train was full of tired commuters.",
+   "en": "The train was full of tired commuters.",
+   "ko": "기차는 지친 통근자들로 가득했어요.",
+   "blank": "commuters",
+   "src": "made"
+  },
+  {
+   "text": "The new bus line will help commuters from the suburbs.",
+   "en": "The new bus line will help commuters from the suburbs.",
+   "ko": "새 버스 노선은 교외에서 오는 통근자에게 도움이 될 거예요.",
+   "blank": "commuters",
+   "src": "made"
+  }
+ ],
  "w|compact": [
   {
    "text": "This compact car is easy to park in the city.",
@@ -24224,6 +24336,22 @@
    "en": "Their support is conditional on results.",
    "ko": "그들의 지원은 성과를 조건으로 해요.",
    "blank": "conditional",
+   "src": "made"
+  }
+ ],
+ "w|conditioner": [
+  {
+   "text": "Leave the conditioner in your hair for a minute.",
+   "en": "Leave the conditioner in your hair for a minute.",
+   "ko": "린스를 머리에 바르고 잠깐 두세요.",
+   "blank": "conditioner",
+   "src": "made"
+  },
+  {
+   "text": "The hotel provides shampoo but no conditioner.",
+   "en": "The hotel provides shampoo but no conditioner.",
+   "ko": "그 호텔은 샴푸는 주지만 린스는 없어요.",
+   "blank": "conditioner",
    "src": "made"
   }
  ],
@@ -26698,6 +26826,22 @@
    "en": "He found it difficult to cope after losing his job.",
    "ko": "그는 일자리를 잃은 후에 견디기 힘들었어.",
    "blank": "cope"
+  }
+ ],
+ "w|copier": [
+  {
+   "text": "The copier is out of paper again.",
+   "en": "The copier is out of paper again.",
+   "ko": "복사기에 종이가 또 떨어졌어요.",
+   "blank": "copier",
+   "src": "made"
+  },
+  {
+   "text": "Who was the last person to use the copier?",
+   "en": "Who was the last person to use the copier?",
+   "ko": "복사기를 마지막으로 쓴 사람이 누구예요?",
+   "blank": "copier",
+   "src": "made"
   }
  ],
  "w|copper": [
@@ -43538,6 +43682,22 @@
    "blank": "export"
   }
  ],
+ "w|exporter": [
+  {
+   "text": "The country is a major exporter of coffee.",
+   "en": "The country is a major exporter of coffee.",
+   "ko": "그 나라는 주요 커피 수출국이에요.",
+   "blank": "exporter",
+   "src": "made"
+  },
+  {
+   "text": "Exporters are worried about the new tax.",
+   "en": "Exporters are worried about the new tax.",
+   "ko": "수출업자들은 새 세금을 걱정해요.",
+   "blank": "Exporters",
+   "src": "made"
+  }
+ ],
  "w|expose": [
   {
    "text": "Don't expose your skin to the sun for too long.",
@@ -47392,6 +47552,22 @@
    "blank": "fly"
   }
  ],
+ "w|flyer": [
+  {
+   "text": "We handed out flyers in front of the station.",
+   "en": "We handed out flyers in front of the station.",
+   "ko": "우리는 역 앞에서 전단지를 나눠 줬어요.",
+   "blank": "flyers",
+   "src": "made"
+  },
+  {
+   "text": "I saw the class on a flyer at the library.",
+   "en": "I saw the class on a flyer at the library.",
+   "ko": "도서관에 있는 전단지에서 그 수업을 봤어요.",
+   "blank": "flyer",
+   "src": "made"
+  }
+ ],
  "w|foam": [
   {
    "text": "Three and four are lessons: foam boards, terror, a whistle.",
@@ -47950,6 +48126,22 @@
    "en": "The sales forecast looks promising this year.",
    "ko": "올해 매출 전망이 밝아 보인다.",
    "blank": "forecast"
+  }
+ ],
+ "w|forecaster": [
+  {
+   "text": "Forecasters say it will snow tonight.",
+   "en": "Forecasters say it will snow tonight.",
+   "ko": "예보관들은 오늘 밤 눈이 올 거라고 해요.",
+   "blank": "Forecasters",
+   "src": "made"
+  },
+  {
+   "text": "The forecaster was wrong about the weekend.",
+   "en": "The forecaster was wrong about the weekend.",
+   "ko": "예보관의 주말 예보는 틀렸어요.",
+   "blank": "forecaster",
+   "src": "made"
   }
  ],
  "w|forehead": [
@@ -48539,6 +48731,22 @@
    "blank": "foul"
   }
  ],
+ "w|found": [
+  {
+   "text": "She wants to found a school for girls.",
+   "en": "She wants to found a school for girls.",
+   "ko": "그 사람은 여학교를 설립하고 싶어 해요.",
+   "blank": "found",
+   "src": "made"
+  },
+  {
+   "text": "The company was founded by two brothers.",
+   "en": "The company was founded by two brothers.",
+   "ko": "그 회사는 형제 둘이 설립했어요.",
+   "blank": "founded",
+   "src": "made"
+  }
+ ],
  "w|foundation": [
   {
    "text": "The foundation of this building is very strong.",
@@ -49036,6 +49244,22 @@
    "en": "Moving freight is a big part of this company’s business.",
    "ko": "화물 운송이 이 회사 사업의 큰 부분이야.",
    "blank": "freight"
+  }
+ ],
+ "w|freighter": [
+  {
+   "text": "A freighter was waiting outside the harbor.",
+   "en": "A freighter was waiting outside the harbor.",
+   "ko": "화물선 한 척이 항구 밖에서 기다리고 있었어요.",
+   "blank": "freighter",
+   "src": "made"
+  },
+  {
+   "text": "The freighter carries cars across the ocean.",
+   "en": "The freighter carries cars across the ocean.",
+   "ko": "그 화물선은 바다 건너로 자동차를 실어 날라요.",
+   "blank": "freighter",
+   "src": "made"
   }
  ],
  "w|french": [
@@ -50635,6 +50859,22 @@
    "en": "Some diseases are genetically inherited.",
    "ko": "일부 질병은 유전적으로 물려받아요.",
    "blank": "genetically"
+  }
+ ],
+ "w|genetics": [
+  {
+   "text": "She teaches genetics at the university.",
+   "en": "She teaches genetics at the university.",
+   "ko": "그 사람은 대학에서 유전학을 가르쳐요.",
+   "blank": "genetics",
+   "src": "made"
+  },
+  {
+   "text": "Genetics explains why twins look so similar.",
+   "en": "Genetics explains why twins look so similar.",
+   "ko": "유전학은 쌍둥이가 왜 그렇게 닮았는지 설명해 줘요.",
+   "blank": "Genetics",
+   "src": "made"
   }
  ],
  "w|genie": [
@@ -52309,6 +52549,22 @@
    "blank": "goodnight"
   }
  ],
+ "w|goods": [
+  {
+   "text": "The goods arrived in perfect condition.",
+   "en": "The goods arrived in perfect condition.",
+   "ko": "물품이 완벽한 상태로 도착했어요.",
+   "blank": "goods",
+   "src": "made"
+  },
+  {
+   "text": "All sale goods are on the second floor.",
+   "en": "All sale goods are on the second floor.",
+   "ko": "할인 상품은 모두 이 층에 있어요.",
+   "blank": "goods",
+   "src": "made"
+  }
+ ],
  "w|goodwill": [
   {
    "text": "He donated money as an act of goodwill.",
@@ -52960,6 +53216,22 @@
    "en": "The movie had some graphic scenes.",
    "ko": "그 영화에는 다소 생생한 장면이 있었어요.",
    "blank": "graphic"
+  }
+ ],
+ "w|graphics": [
+  {
+   "text": "The graphics in this game look real.",
+   "en": "The graphics in this game look real.",
+   "ko": "이 게임의 그래픽은 진짜 같아요.",
+   "blank": "graphics",
+   "src": "made"
+  },
+  {
+   "text": "Add some simple graphics to your slides.",
+   "en": "Add some simple graphics to your slides.",
+   "ko": "슬라이드에 간단한 도표를 넣으세요.",
+   "blank": "graphics",
+   "src": "made"
   }
  ],
  "w|grasp": [
@@ -57995,6 +58267,22 @@
    "src": "made"
   }
  ],
+ "w|housekeeping": [
+  {
+   "text": "Please call housekeeping for more towels.",
+   "en": "Please call housekeeping for more towels.",
+   "ko": "수건이 더 필요하시면 객실 관리팀에 전화하세요.",
+   "blank": "housekeeping",
+   "src": "made"
+  },
+  {
+   "text": "He does the cooking, and I do the housekeeping.",
+   "en": "He does the cooking, and I do the housekeeping.",
+   "ko": "그 사람은 요리를 하고 나는 집안일을 해요.",
+   "blank": "housekeeping",
+   "src": "made"
+  }
+ ],
  "w|housemate": [
   {
    "text": "My housemate forgot to lock the door again.",
@@ -60887,6 +61175,22 @@
    "blank": "income"
   }
  ],
+ "w|incoming": [
+  {
+   "text": "All incoming calls go to the front desk.",
+   "en": "All incoming calls go to the front desk.",
+   "ko": "걸려 오는 전화는 모두 안내 데스크로 가요.",
+   "blank": "incoming",
+   "src": "made"
+  },
+  {
+   "text": "The incoming manager starts on Monday.",
+   "en": "The incoming manager starts on Monday.",
+   "ko": "새로 올 관리자는 월요일부터 일해요.",
+   "blank": "incoming",
+   "src": "made"
+  }
+ ],
  "w|incompetent": [
   {
    "text": "He was fired because he was incompetent at his job.",
@@ -62741,6 +63045,22 @@
    "src": "made"
   }
  ],
+ "w|insider": [
+  {
+   "text": "An insider told the press about the deal.",
+   "en": "An insider told the press about the deal.",
+   "ko": "한 내부자가 그 거래를 언론에 알렸어요.",
+   "blank": "insider",
+   "src": "made"
+  },
+  {
+   "text": "Only an insider could have known the code.",
+   "en": "Only an insider could have known the code.",
+   "ko": "내부자만 그 암호를 알 수 있었을 거예요.",
+   "blank": "insider",
+   "src": "made"
+  }
+ ],
  "w|insight": [
   {
    "text": "Her insight helped us solve the problem.",
@@ -63259,6 +63579,22 @@
    "en": "I want to insure my house against fire.",
    "ko": "나는 집을 화재에 대비해 보험에 들고 싶다.",
    "blank": "insure"
+  }
+ ],
+ "w|insurer": [
+  {
+   "text": "The insurer paid for the broken window.",
+   "en": "The insurer paid for the broken window.",
+   "ko": "보험 회사가 깨진 창문 값을 냈어요.",
+   "blank": "insurer",
+   "src": "made"
+  },
+  {
+   "text": "Report the accident to your insurer today.",
+   "en": "Report the accident to your insurer today.",
+   "ko": "오늘 보험 회사에 사고를 알리세요.",
+   "blank": "insurer",
+   "src": "made"
   }
  ],
  "w|insurgency": [
@@ -65004,6 +65340,22 @@
    "en": "The magazine will cover that issue next month.",
    "ko": "그 잡지는 다음 달에 그 문제를 다룰 거예요.",
    "blank": "issue"
+  }
+ ],
+ "w|issuer": [
+  {
+   "text": "Call the card issuer if you lose your card.",
+   "en": "Call the card issuer if you lose your card.",
+   "ko": "카드를 잃어버리면 발행한 회사에 전화하세요.",
+   "blank": "issuer",
+   "src": "made"
+  },
+  {
+   "text": "The issuer of the bond is a small bank.",
+   "en": "The issuer of the bond is a small bank.",
+   "ko": "그 채권을 발행한 곳은 작은 은행이에요.",
+   "blank": "issuer",
+   "src": "made"
   }
  ],
  "w|it": [
@@ -69157,6 +69509,22 @@
    "blank": "lighten"
   }
  ],
+ "w|lighter": [
+  {
+   "text": "Do you have a lighter for the candles?",
+   "en": "Do you have a lighter for the candles?",
+   "ko": "촛불 켤 라이터 있어요?",
+   "blank": "lighter",
+   "src": "made"
+  },
+  {
+   "text": "You cannot pack a lighter in your suitcase.",
+   "en": "You cannot pack a lighter in your suitcase.",
+   "ko": "여행 가방에 라이터를 넣으면 안 돼요.",
+   "blank": "lighter",
+   "src": "made"
+  }
+ ],
  "w|lighthouse": [
   {
    "text": "The lighthouse guided ships safely to shore.",
@@ -71851,6 +72219,22 @@
    "blank": "makeover"
   }
  ],
+ "w|maker": [
+  {
+   "text": "The car maker recalled thousands of vehicles.",
+   "en": "The car maker recalled thousands of vehicles.",
+   "ko": "그 자동차 제조사는 차량 수천 대를 회수했어요.",
+   "blank": "maker",
+   "src": "made"
+  },
+  {
+   "text": "My uncle is a furniture maker.",
+   "en": "My uncle is a furniture maker.",
+   "ko": "삼촌은 가구를 만드는 사람이에요.",
+   "blank": "maker",
+   "src": "made"
+  }
+ ],
  "w|makeup": [
   {
    "text": "She forgot her makeup bag at home.",
@@ -72601,6 +72985,22 @@
    "en": "The idea is clever but not marketable.",
    "ko": "그 발상은 기발하지만 상품성이 없어요.",
    "blank": "marketable",
+   "src": "made"
+  }
+ ],
+ "w|marketer": [
+  {
+   "text": "A good marketer listens to customers first.",
+   "en": "A good marketer listens to customers first.",
+   "ko": "좋은 마케팅 담당자는 손님 말을 먼저 들어요.",
+   "blank": "marketer",
+   "src": "made"
+  },
+  {
+   "text": "She works as a marketer for a shoe company.",
+   "en": "She works as a marketer for a shoe company.",
+   "ko": "그 사람은 신발 회사에서 마케팅 일을 해요.",
+   "blank": "marketer",
    "src": "made"
   }
  ],
@@ -73504,6 +73904,22 @@
    "en": "The athlete proudly displayed his medal.",
    "ko": "운동선수는 자신의 메달을 자랑스럽게 보여주었다.",
    "blank": "medal"
+  }
+ ],
+ "w|media": [
+  {
+   "text": "The story got a lot of media attention.",
+   "en": "The story got a lot of media attention.",
+   "ko": "그 이야기는 언론의 큰 관심을 받았어요.",
+   "blank": "media",
+   "src": "made"
+  },
+  {
+   "text": "The media arrived before the police did.",
+   "en": "The media arrived before the police did.",
+   "ko": "경찰보다 언론이 먼저 도착했어요.",
+   "blank": "media",
+   "src": "made"
   }
  ],
  "w|median": [
@@ -75013,6 +75429,22 @@
    "en": "They discovered a new mineral in the mine.",
    "ko": "그들은 광산에서 새로운 광물을 발견했어요.",
    "blank": "mineral"
+  }
+ ],
+ "w|mini": [
+  {
+   "text": "The room has a mini fridge.",
+   "en": "The room has a mini fridge.",
+   "ko": "그 방에는 작은 냉장고가 있어요.",
+   "blank": "mini",
+   "src": "made"
+  },
+  {
+   "text": "She made mini pizzas for the kids.",
+   "en": "She made mini pizzas for the kids.",
+   "ko": "그 사람은 아이들에게 작은 피자를 만들어 줬어요.",
+   "blank": "mini",
+   "src": "made"
   }
  ],
  "w|miniature": [
@@ -80893,6 +81325,22 @@
    "en": "He walked oddly after twisting his ankle.",
    "ko": "그는 발목을 접질린 뒤에 이상하게 걸었다.",
    "blank": "oddly"
+  }
+ ],
+ "w|odds": [
+  {
+   "text": "The odds of winning are very small.",
+   "en": "The odds of winning are very small.",
+   "ko": "이길 가능성은 아주 작아요.",
+   "blank": "odds",
+   "src": "made"
+  },
+  {
+   "text": "What are the odds of meeting you here?",
+   "en": "What are the odds of meeting you here?",
+   "ko": "여기서 만날 확률이 얼마나 되겠어요?",
+   "blank": "odds",
+   "src": "made"
   }
  ],
  "w|of": [
@@ -91810,6 +92258,22 @@
    "blank": "prime"
   }
  ],
+ "w|primer": [
+  {
+   "text": "This book is a good primer on wine.",
+   "en": "This book is a good primer on wine.",
+   "ko": "이 책은 와인을 배우기 좋은 입문서예요.",
+   "blank": "primer",
+   "src": "made"
+  },
+  {
+   "text": "Put on a coat of primer before you paint the wall.",
+   "en": "Put on a coat of primer before you paint the wall.",
+   "ko": "벽을 칠하기 전에 밑칠을 한 번 하세요.",
+   "blank": "primer",
+   "src": "made"
+  }
+ ],
  "w|primitive": [
   {
    "text": "They discovered primitive tools in the cave.",
@@ -93412,6 +93876,22 @@
    "blank": "protestant"
   }
  ],
+ "w|protester": [
+  {
+   "text": "Protesters blocked the main road.",
+   "en": "Protesters blocked the main road.",
+   "ko": "시위자들이 큰길을 막았어요.",
+   "blank": "Protesters",
+   "src": "made"
+  },
+  {
+   "text": "One protester held a sign above her head.",
+   "en": "One protester held a sign above her head.",
+   "ko": "한 시위자가 머리 위로 팻말을 들고 있었어요.",
+   "blank": "protester",
+   "src": "made"
+  }
+ ],
  "w|protocol": [
   {
    "text": "It all happens in the elevator, between the ninth floor and the ground, and there's a protocol.",
@@ -94180,6 +94660,22 @@
    "blank": "purchase"
   }
  ],
+ "w|purchaser": [
+  {
+   "text": "The purchaser must sign the contract.",
+   "en": "The purchaser must sign the contract.",
+   "ko": "구매자가 계약서에 서명해야 해요.",
+   "blank": "purchaser",
+   "src": "made"
+  },
+  {
+   "text": "Every purchaser gets a free bag.",
+   "en": "Every purchaser gets a free bag.",
+   "ko": "구매하신 분께는 모두 가방을 드려요.",
+   "blank": "purchaser",
+   "src": "made"
+  }
+ ],
  "w|pure": [
   {
    "text": "This water is pure and safe to drink.",
@@ -94276,6 +94772,22 @@
    "en": "My purse is full of receipts.",
    "ko": "내 지갑에는 영수증이 가득해요.",
    "blank": "purse"
+  }
+ ],
+ "w|purser": [
+  {
+   "text": "The purser welcomed us on board.",
+   "en": "The purser welcomed us on board.",
+   "ko": "사무장이 탑승한 우리를 맞이했어요.",
+   "blank": "purser",
+   "src": "made"
+  },
+  {
+   "text": "Ask the purser if you want to change cabins.",
+   "en": "Ask the purser if you want to change cabins.",
+   "ko": "객실을 바꾸고 싶으면 사무장에게 물어보세요.",
+   "blank": "purser",
+   "src": "made"
   }
  ],
  "w|pursuant": [
@@ -96622,6 +97134,22 @@
    "blank": "receive"
   }
  ],
+ "w|receiver": [
+  {
+   "text": "He picked up the receiver and dialed.",
+   "en": "He picked up the receiver and dialed.",
+   "ko": "그 사람은 수화기를 들고 번호를 눌렀어요.",
+   "blank": "receiver",
+   "src": "made"
+  },
+  {
+   "text": "The receiver gets a signal from the satellite.",
+   "en": "The receiver gets a signal from the satellite.",
+   "ko": "수신기는 위성에서 신호를 받아요.",
+   "blank": "receiver",
+   "src": "made"
+  }
+ ],
  "w|recent": [
   {
    "text": "I read a recent article about climate change.",
@@ -97130,6 +97658,22 @@
    "blank": "recruit"
   }
  ],
+ "w|recruiter": [
+  {
+   "text": "A recruiter called me about a job in Busan.",
+   "en": "A recruiter called me about a job in Busan.",
+   "ko": "채용 담당자가 부산 일자리 때문에 전화했어요.",
+   "blank": "recruiter",
+   "src": "made"
+  },
+  {
+   "text": "The recruiter asked why I left my last job.",
+   "en": "The recruiter asked why I left my last job.",
+   "ko": "채용 담당자는 왜 지난 직장을 그만뒀는지 물었어요.",
+   "blank": "recruiter",
+   "src": "made"
+  }
+ ],
  "w|recruitment": [
   {
    "text": "The recruitment process can take several weeks to complete.",
@@ -97569,6 +98113,22 @@
    "en": "People are protesting for political reform.",
    "ko": "사람들이 정치 개혁을 위해 시위하고 있어요.",
    "blank": "reform"
+  }
+ ],
+ "w|reformer": [
+  {
+   "text": "The reformer fought for better schools.",
+   "en": "The reformer fought for better schools.",
+   "ko": "그 개혁가는 더 나은 학교를 위해 싸웠어요.",
+   "blank": "reformer",
+   "src": "made"
+  },
+  {
+   "text": "Young reformers want to change the party.",
+   "en": "Young reformers want to change the party.",
+   "ko": "젊은 개혁가들은 당을 바꾸고 싶어 해요.",
+   "blank": "reformers",
+   "src": "made"
   }
  ],
  "w|reformist": [
@@ -98790,6 +99350,22 @@
    "src": "made"
   }
  ],
+ "w|reminder": [
+  {
+   "text": "I set a reminder to call my mother.",
+   "en": "I set a reminder to call my mother.",
+   "ko": "어머니께 전화하려고 알림을 맞춰 뒀어요.",
+   "blank": "reminder",
+   "src": "made"
+  },
+  {
+   "text": "This is a reminder that the office closes early today.",
+   "en": "This is a reminder that the office closes early today.",
+   "ko": "오늘은 사무실이 일찍 닫는다는 알림이에요.",
+   "blank": "reminder",
+   "src": "made"
+  }
+ ],
  "w|reminiscent": [
   {
    "text": "The music is reminiscent of my childhood.",
@@ -99047,6 +99623,22 @@
    "en": "The rental price is higher during holidays.",
    "ko": "휴일에는 임대료가 더 비싸.",
    "blank": "rental"
+  }
+ ],
+ "w|renter": [
+  {
+   "text": "The renter upstairs plays the drums.",
+   "en": "The renter upstairs plays the drums.",
+   "ko": "위층 세입자는 드럼을 쳐요.",
+   "blank": "renter",
+   "src": "made"
+  },
+  {
+   "text": "Renters must return the car with a full tank.",
+   "en": "Renters must return the car with a full tank.",
+   "ko": "차를 빌린 사람은 기름을 가득 채워 돌려줘야 해요.",
+   "blank": "Renters",
+   "src": "made"
   }
  ],
  "w|reopen": [
@@ -100800,6 +101392,22 @@
    "en": "She read every review before booking the hotel.",
    "ko": "그녀는 호텔 예약 전에 모든 리뷰를 읽었어요.",
    "blank": "review"
+  }
+ ],
+ "w|reviewer": [
+  {
+   "text": "One reviewer called the film a waste of time.",
+   "en": "One reviewer called the film a waste of time.",
+   "ko": "한 평론가는 그 영화를 시간 낭비라고 했어요.",
+   "blank": "reviewer",
+   "src": "made"
+  },
+  {
+   "text": "Three reviewers will read your report.",
+   "en": "Three reviewers will read your report.",
+   "ko": "검토자 세 명이 보고서를 읽을 거예요.",
+   "blank": "reviewers",
+   "src": "made"
   }
  ],
  "w|revise": [
@@ -103690,6 +104298,22 @@
    "blank": "save"
   }
  ],
+ "w|saver": [
+  {
+   "text": "My sister is a saver, and I am a spender.",
+   "en": "My sister is a saver, and I am a spender.",
+   "ko": "언니는 저축하는 사람이고 나는 쓰는 사람이에요.",
+   "blank": "saver",
+   "src": "made"
+  },
+  {
+   "text": "The dishwasher is a real time saver.",
+   "en": "The dishwasher is a real time saver.",
+   "ko": "식기세척기는 정말 시간을 아껴 줘요.",
+   "blank": "saver",
+   "src": "made"
+  }
+ ],
  "w|savings": [
   {
    "text": "I keep my savings in a separate account.",
@@ -105422,6 +106046,22 @@
    "en": "I will send the package tomorrow.",
    "ko": "내일 소포를 보낼게.",
    "blank": "send"
+  }
+ ],
+ "w|sender": [
+  {
+   "text": "The package was returned to the sender.",
+   "en": "The package was returned to the sender.",
+   "ko": "소포가 보낸 사람에게 되돌아갔어요.",
+   "blank": "sender",
+   "src": "made"
+  },
+  {
+   "text": "Do not open mail from an unknown sender.",
+   "en": "Do not open mail from an unknown sender.",
+   "ko": "모르는 사람이 보낸 메일은 열지 마세요.",
+   "blank": "sender",
+   "src": "made"
   }
  ],
  "w|senior": [
@@ -113173,6 +113813,22 @@
    "blank": "staple"
   }
  ],
+ "w|stapler": [
+  {
+   "text": "Can I borrow your stapler?",
+   "en": "Can I borrow your stapler?",
+   "ko": "스테이플러 좀 빌려주실래요?",
+   "blank": "stapler",
+   "src": "made"
+  },
+  {
+   "text": "The stapler is in the top drawer.",
+   "en": "The stapler is in the top drawer.",
+   "ko": "스테이플러는 맨 위 서랍에 있어요.",
+   "blank": "stapler",
+   "src": "made"
+  }
+ ],
  "w|star": [
   {
    "text": "A star shone above us.",
@@ -113416,6 +114072,22 @@
    "en": "Statistically, that outcome is very unlikely.",
    "ko": "통계적으로, 그 결과는 매우 가능성이 낮아요.",
    "blank": "Statistically"
+  }
+ ],
+ "w|statistics": [
+  {
+   "text": "Statistics show that fewer people smoke now.",
+   "en": "Statistics show that fewer people smoke now.",
+   "ko": "통계를 보면 이제 담배 피우는 사람이 줄었어요.",
+   "blank": "Statistics",
+   "src": "made"
+  },
+  {
+   "text": "She studied statistics in college.",
+   "en": "She studied statistics in college.",
+   "ko": "그 사람은 대학에서 통계학을 공부했어요.",
+   "blank": "statistics",
+   "src": "made"
   }
  ],
  "w|statue": [
@@ -115193,6 +115865,22 @@
    "en": "Don't forget to subscribe for updates.",
    "ko": "업데이트를 받으려면 구독하는 걸 잊지 마세요.",
    "blank": "subscribe"
+  }
+ ],
+ "w|subscriber": [
+  {
+   "text": "Subscribers can read the whole article.",
+   "en": "Subscribers can read the whole article.",
+   "ko": "구독자는 기사 전체를 읽을 수 있어요.",
+   "blank": "Subscribers",
+   "src": "made"
+  },
+  {
+   "text": "The magazine lost half its subscribers in a year.",
+   "en": "The magazine lost half its subscribers in a year.",
+   "ko": "그 잡지는 한 해에 구독자 절반을 잃었어요.",
+   "blank": "subscribers",
+   "src": "made"
   }
  ],
  "w|subscription": [
@@ -118232,6 +118920,22 @@
    "en": "The takeover changed the business completely.",
    "ko": "인수로 인해 사업이 완전히 바뀌었다.",
    "blank": "takeover"
+  }
+ ],
+ "w|taker": [
+  {
+   "text": "I offered my old sofa for free, but there were no takers.",
+   "en": "I offered my old sofa for free, but there were no takers.",
+   "ko": "낡은 소파를 공짜로 내놓았지만 가져갈 사람이 없었어요.",
+   "blank": "takers",
+   "src": "made"
+  },
+  {
+   "text": "She is a giver, not a taker.",
+   "en": "She is a giver, not a taker.",
+   "ko": "그 사람은 받기보다 베푸는 사람이에요.",
+   "blank": "taker",
+   "src": "made"
   }
  ],
  "w|tale": [
@@ -121938,6 +122642,22 @@
    "en": "Please use a polite tone when you speak.",
    "ko": "말할 때 공손한 어조를 써 주세요.",
    "blank": "tone"
+  }
+ ],
+ "w|toner": [
+  {
+   "text": "The printer needs new toner.",
+   "en": "The printer needs new toner.",
+   "ko": "프린터 토너를 갈아야 해요.",
+   "blank": "toner",
+   "src": "made"
+  },
+  {
+   "text": "We ordered toner and two boxes of paper.",
+   "en": "We ordered toner and two boxes of paper.",
+   "ko": "토너와 종이 두 상자를 주문했어요.",
+   "blank": "toner",
+   "src": "made"
   }
  ],
  "w|tongue": [
@@ -131950,6 +132670,22 @@
    "en": "He bought fruit at wholesale to save money.",
    "ko": "그는 돈을 아끼려고 과일을 도매로 샀어요.",
    "blank": "wholesale"
+  }
+ ],
+ "w|wholesaler": [
+  {
+   "text": "We buy our flowers from a wholesaler.",
+   "en": "We buy our flowers from a wholesaler.",
+   "ko": "우리는 도매업자에게서 꽃을 사요.",
+   "blank": "wholesaler",
+   "src": "made"
+  },
+  {
+   "text": "The wholesaler only sells by the box.",
+   "en": "The wholesaler only sells by the box.",
+   "ko": "그 도매업자는 상자로만 팔아요.",
+   "blank": "wholesaler",
+   "src": "made"
   }
  ],
  "w|wholly": [

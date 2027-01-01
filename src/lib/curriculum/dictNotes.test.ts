@@ -79,3 +79,10 @@ test("표현 찾기는 영어 카드에만: 일본어·스페인어 문장은 �
   assert.ok(keys(dictNotes("ja", "駅で友達に会いました。", await loadBank("ja"))).every((one) => !one.includes(" ")));
   assert.ok(keys(dictNotes("es", "Compré tres libros.", await loadBank("es"))).includes("w|libro"));
 });
+
+test("영어: 다른 낱말과 꼴이 같아도 흔한 쪽으로(found → find, lighter → light), 설립하다는 founded에서만", async () => {
+  const bank = await loadBank("en");
+  const found = keys(dictNotes("en", "I found a lighter bag.", bank));
+  assert.ok(found.includes("w|find") && !found.includes("w|found") && !found.includes("w|lighter"), found.join());
+  assert.ok(keys(dictNotes("en", "The company was founded in 1990.", bank)).includes("w|found"));
+});
