@@ -1,0 +1,359 @@
+## meetup:RP
+? 누구와 어디에 갔나요? / 무엇이 계획과 달랐나요? / 그때 누가 무엇을 했나요? / 끝은 어땠나요?
+@IM2
+2 Last fall, I went to {an amusement park} with three friends. | 작년 가을에 친구 셋과 놀이공원에 갔어요.
+5 We wanted to ride {the big roller coaster}, but it was closed. | 큰 롤러코스터를 타고 싶었는데 운행을 안 했어요.
+5 {Many school trips} came that day, so every line was long. | 그날 수학여행 온 학교가 많아서 줄이 다 길었어요.
+5 We rode only {two rides} in five hours. | 다섯 시간 동안 놀이 기구를 두 개밖에 못 탔어요.
+5 So we sat on the grass and played {card games}. | 그래서 잔디밭에 앉아 카드놀이를 했어요.
+20 It wasn't our plan, but we had fun. | 계획과는 달랐지만 재미있었어요.
++ ride a roller coaster = 롤러코스터를 타다 ; school trip = 수학여행, 현장 학습
+@IH
+2 Last {October}, three friends and I took a day off to go to {an amusement park}. | 작년 10월에 친구 셋과 하루 휴가를 내고 놀이공원에 갔어요.
+9 We picked {a Thursday} because we thought it would be empty. | 한산할 줄 알고 일부러 목요일로 골랐어요.
+5 When we got there, the parking lot was full of {school buses}. | 그런데 도착해 보니 주차장이 학교 버스로 꽉 차 있었어요.
+5 It was {field trip season}, and there were thousands of students. | 현장 학습 철이라 학생이 몇천 명은 됐어요.
+-
+5 We waited {ninety minutes} for the first ride, and just before our turn, they closed it for {a safety check}. | 첫 놀이 기구를 90분 기다렸는데, 바로 우리 차례 앞에서 안전 점검을 한다고 멈췄어요.
+5 {Yuna} was so upset that she almost cried, and nobody knew what to say. | 유나는 속상해서 거의 울 뻔했고, 다들 뭐라고 해야 할지 몰랐어요.
+5 Then {Jun} bought {a deck of cards} at the gift shop, and we found a spot under a tree. | 그때 준이가 기념품 가게에서 카드를 사 왔고, 우리는 나무 밑에 자리를 잡았어요.
+-
+5 We played until the park closed, and {the loser had to wear rabbit ears}. | 문 닫을 때까지 카드를 쳤고, 진 사람은 토끼 머리띠를 써야 했어요.
+20 We hardly rode anything, but that's the photo we all still have on our phones. | 탄 건 거의 없는데, 그때 찍은 사진은 다들 아직도 휴대폰에 갖고 있어요.
++ take a day off = 하루 휴가를 내다 ; find a spot = 자리를 잡다 ; hardly = 거의 ~않다
+@AL
+0 That would be the day we paid full price to {an amusement park} and ended up playing cards. | 놀이공원에 제값을 다 내고 들어가서 카드만 치다 온 날이 있어요.
+2 There were four of us, and getting everyone's day off to line up had taken {two months}. | 네 명이었는데, 휴가 날짜를 맞추는 데만 두 달이 걸렸어요.
+9 We'd gone for {a Thursday in October}, on the theory that nobody would be there. | 아무도 없을 거라는 계산으로 10월의 목요일을 골랐고요.
+5 The first thing we saw was {forty school buses}. | 도착해서 처음 본 게 학교 버스 마흔 대였어요.
+-
+5 The worst moment came after {an hour and a half} in line. | 최악의 순간은 한 시간 반이나 줄을 선 다음에 왔어요.
+5 We were literally next, close enough to choose our seats, when they shut the ride down for {a safety check}. | 말 그대로 바로 다음 차례여서 어디 앉을지 고르고 있는데, 안전 점검이라며 운행을 멈춘 거예요.
+5 {Yuna}, who had been looking forward to it more than anyone, went completely quiet. | 누구보다 기대했던 유나가 입을 꾹 다물어 버렸어요.
+5 And you know how it goes, once one person is down, the whole group sinks. | 왜, 한 명이 가라앉으면 다 같이 가라앉잖아요.
+-
+5 What saved us was {Jun}, who disappeared and came back with {a deck of cards and one pair of rabbit ears}. | 분위기를 살린 건 준이였어요. 사라졌다가 카드 한 벌이랑 토끼 머리띠 하나를 들고 왔거든요.
+5 The loser had to wear them to {buy the next round of snacks}, and I bought a lot of snacks. | 진 사람이 그걸 쓰고 간식을 사 오기로 했는데, 간식은 거의 제가 샀어요.
+17 I've thought about why that day worked, and I think it's because nobody tried to rescue the plan. | 그날이 왜 좋았나 생각해 보면, 아무도 원래 계획을 살리려고 애쓰지 않아서였던 것 같아요.
+19 We just let it go, and something better had room to happen. | 그냥 놓아 버리니까 더 좋은 일이 생길 자리가 난 거죠.
++ end up doing = 결국 ~하게 되다 ; line up = 날짜가 맞다 ; look forward to = 기대하다 ; let it go = 미련 없이 놓다
+
+## holidays:D3
+? 가장 큰 명절 둘은 무엇인가요? / 그날 무엇을 하고 먹나요? / 둘은 어떻게 다른가요? / 어느 쪽을 더 좋아하나요?
+@IM2
+0 There are two big holidays in {Korea}. | 한국에는 큰 명절이 두 개 있어요.
+3 The first one is {Seollal}. It's {the New Year's holiday}. | 첫 번째는 설날이에요. 새해 명절이에요.
+3 We eat {rice cake soup}, and children bow to older people and get money. | 떡국을 먹고, 아이들은 어른께 세배하고 돈을 받아요.
+3 The second one is {Chuseok}. It's {in the fall}. | 두 번째는 추석이에요. 가을에 있어요.
+3 We visit our family and eat {fresh fruit and songpyeon}. | 가족을 만나고 햇과일과 송편을 먹어요.
+20 I like {Seollal} more because {it's a new start}. | 저는 새로 시작하는 느낌이 들어서 설날이 더 좋아요.
++ bow to = ~에게 절하다 ; a new start = 새로운 시작
+@IH
+0 The two biggest ones in {Korea} are {Seollal} and {Chuseok}, and on both of them half the country is on the road. | 한국에서 가장 큰 명절은 설날과 추석인데, 두 번 다 온 나라 사람 절반이 길 위에 있어요.
+3 {Seollal} is {the lunar New Year, in January or February}. | 설날은 음력 새해로 1월이나 2월에 있어요.
+3 In the morning, children bow to the oldest people in the family, and they get {some money in an envelope}. | 아침에 아이들이 집안 어른께 세배를 하면 봉투에 든 세뱃돈을 받아요.
+3 Then everyone eats {rice cake soup}, and people joke that you turn a year older when you finish the bowl. | 그다음 다 같이 떡국을 먹는데, 한 그릇 다 먹으면 한 살 더 먹는다고 농담을 해요.
+-
+3 {Chuseok} comes in {September or October}, and it's more about giving thanks for {the harvest}. | 추석은 9월이나 10월에 있고, 수확에 감사하는 날에 가까워요.
+3 Families visit {their ancestors' graves}, cut the grass there, and share {fruit and songpyeon, a small rice cake}. | 가족끼리 성묘를 가서 풀을 베고, 과일과 송편을 나눠 먹어요.
+3 At night, people go out to look at {the full moon} and make a wish. | 밤에는 밖에 나가 보름달을 보며 소원을 빌어요.
+11 If {Seollal} is about the year ahead, {Chuseok} is about looking back and saying thank you. | 설날이 앞으로의 한 해를 위한 날이라면, 추석은 돌아보고 감사하는 날이에요.
++ on the road = 이동 중인 ; turn a year older = 한 살 더 먹다 ; make a wish = 소원을 빌다 ; the year ahead = 앞으로의 한 해
+@AL
+0 The two that really matter are {Seollal}, in winter, and {Chuseok}, in fall. | 정말 중요한 명절은 겨울의 설날과 가을의 추석 두 개예요.
+2 On paper they look similar: long drives, too much food, and relatives asking about {your love life}. | 겉으로는 비슷해요. 오래 운전하고, 너무 많이 먹고, 친척들이 연애는 하느냐고 묻고요.
+11 But they have a different mood. | 그런데 분위기가 달라요.
+-
+3 {Seollal} is {the lunar New Year}, and there's something formal about it. | 설날은 음력 새해라 조금 격식이 있어요.
+3 The younger ones line up and bow to {the grandparents}, who give them a few words of advice and an envelope of cash. | 아랫사람들이 차례로 할아버지 할머니께 세배하면 덕담 몇 마디와 세뱃돈을 주세요.
+10 Ask any Korean child which part they listen to. | 아이들이 덕담과 세뱃돈 중 어느 쪽에 관심이 있는지는 말 안 해도 아시겠죠.
+3 Then comes {rice cake soup}, and with it, officially, one more year of age. | 그러고 나서 떡국을 먹으면 정식으로 한 살을 더 먹는 거예요.
+-
+3 {Chuseok} is softer. | 추석은 좀 더 푸근해요.
+3 The weather is perfect, the new rice and pears are in, and families go out together to tidy {the graves of their ancestors}. | 날씨는 더없이 좋고, 햅쌀과 배가 나오고, 가족이 함께 산소를 돌보러 가요.
+3 It might sound sad, but it usually turns into a kind of picnic. | 슬프게 들릴 수도 있는데, 대개는 소풍처럼 돼요.
+-
+12 These days plenty of people skip all of it and {fly somewhere warm}, and older relatives have mostly stopped complaining. | 요즘은 다 건너뛰고 따뜻한 나라로 떠나는 사람도 많고, 어른들도 이제는 별말씀 안 하세요.
+20 I go home for both, though, and if I had to keep only one, it'd be {Chuseok}, just for the moon. | 그래도 저는 두 번 다 집에 가요. 하나만 남긴다면 추석이에요. 그 달 때문에요.
++ on paper = 겉으로만 보면 ; line up = 줄을 서다 ; turn into = ~이 되다 ; plenty of people = 많은 사람들
+
+## home:C1
+? 어릴 때 살던 집은 어디였나요? / 지금 집과 가장 다른 점 둘은? / 소리나 냄새는 어떻게 달랐나요? / 어느 쪽이 더 편한가요?
+@IM2
+11 My old home and my home now are very different. | 예전 집과 지금 집은 아주 달라요.
+3 When I was young, I lived in {a house with a yard}. | 어릴 때는 마당이 있는 집에 살았어요.
+3 We had {a persimmon tree} and {two dogs}. | 감나무와 개 두 마리가 있었어요.
+3 It was cold in winter, but it was big. | 겨울에는 추웠지만 넓었어요.
+3 Now I live in {an apartment on the tenth floor}. | 지금은 아파트 10층에 살아요.
+3 It's small, but it's warm and clean. | 작지만 따뜻하고 깨끗해요.
+20 My home now is easier, but I miss {the yard}. | 지금 집이 더 편하지만 마당이 그리워요.
++ a house with a yard = 마당 있는 집 ; on the tenth floor = 10층에
+@IH
+0 They're almost opposites. | 두 집은 거의 정반대예요.
+3 I grew up in {an old house in the countryside}, with {a yard} and {a persimmon tree} right outside my window. | 저는 시골의 오래된 집에서 자랐는데, 마당이 있고 제 창문 바로 밖에 감나무가 있었어요.
+3 The walls were thin, so in winter {we all slept in one room}, and in summer we heard frogs all night. | 벽이 얇아서 겨울에는 온 식구가 한방에서 잤고, 여름에는 밤새 개구리 소리가 들렸어요.
+-
+11 Now I'm on {the tenth floor of an apartment building}, where everything works. | 지금은 아파트 10층에 사는데, 뭐든 고장 없이 잘 돌아가요.
+3 I press a button and the floor gets warm, and {packages wait for me downstairs}. | 버튼만 누르면 바닥이 따뜻해지고, 택배는 아래층에 와 있어요.
+11 On the other hand, I've lived here for {three years}, and I know only {one neighbor}. | 반면에 여기서 3년을 살았는데 아는 이웃은 한 명뿐이에요.
+11 Back then, people just walked into our yard without calling. | 그때는 사람들이 전화도 없이 그냥 마당으로 들어왔어요.
+-
+20 I wouldn't want to go back to those cold mornings, but I do miss having {a tree of my own}. | 그 추운 아침으로 돌아가고 싶진 않지만, 우리 집 나무가 있던 건 그리워요.
++ almost opposites = 거의 정반대 ; on the other hand = 반면에 ; of my own = 나만의
+@AL
+0 The simplest way to put it is that my childhood home was full of noise, and my current one is full of buttons. | 간단히 말하면 어릴 때 집은 소리로 가득했고, 지금 집은 버튼으로 가득해요.
+3 We had {a drafty old house in the countryside}, and nothing in it was private. | 시골에 있는 외풍 심한 낡은 집이었는데, 혼자만의 공간이라는 게 없었어요.
+3 You could hear {my father snoring} from the yard. | 아버지 코 고는 소리가 마당까지 들렸어요.
+3 In winter, all {five of us} slept in the one warm room, lined up like {pencils}. | 겨울이면 다섯 식구가 따뜻한 방 하나에 연필처럼 나란히 누워 잤고요.
+-
+11 My apartment now is the exact reverse. | 지금 아파트는 정확히 반대예요.
+3 It's {ten floors up}, silent, and always {twenty-two degrees}. | 10층이고, 조용하고, 늘 22도예요.
+3 If I didn't open the window, I wouldn't know what season it was. | 창문을 안 열면 무슨 계절인지도 모를 거예요.
+14 And I'm grateful for that, because I remember what it was like to {wash my face with ice water}. | 그래도 고마운 일이죠. 얼음장 같은 물로 세수하던 게 어땠는지 기억하니까요.
+-
+11 What I didn't see coming was how the people would change. | 미처 몰랐던 건 사람 사이가 이렇게 달라질 거라는 점이었어요.
+3 Neighbors used to walk in with {a bowl of something}, stay for an hour, and leave without saying why they came. | 예전에는 이웃들이 뭘 한 그릇 들고 와서 한 시간쯤 앉아 있다가 왜 왔는지도 말하지 않고 갔어요.
+3 Now we nod at each other in the elevator and stare at the numbers. | 지금은 엘리베이터에서 고개만 까딱하고 층수만 쳐다봐요.
+15 So if I ever get to build my own place, I'd take the heating from here and {the front door} from there, the one nobody ever locked. | 언젠가 집을 짓게 된다면, 난방은 지금 집에서, 대문은 아무도 잠그지 않던 그 집에서 가져오고 싶어요.
++ the exact reverse = 정확히 반대 ; not see it coming = 미처 예상 못 하다 ; nod at = ~에게 고개를 끄덕이다
+
+## restaurantorder:RA
+? 몇 명이 먹나요? / 못 먹는 음식이 있나요? / 꼭 물어볼 것 셋은? / 언제까지 필요한가요?
+@IM2
+0 Hello, I'd like to order dinner. | 안녕하세요, 저녁을 주문하고 싶은데요.
+2 This is my first time. | 처음 주문해요.
+7 What is your most popular dish? | 가장 인기 있는 메뉴가 뭐예요?
+7 Is it spicy? I can't eat {spicy food}. | 매운가요? 제가 매운 걸 못 먹어요.
+7 How much is it for {two people}? | 2인분은 얼마예요?
+7 And how long does it take? | 그리고 얼마나 걸려요?
+24 Okay, I'll take {the noodles}, please. Thank you. | 네, 그럼 국수로 할게요. 감사합니다.
++ this is my first time = 처음이에요 ; I'll take ... = ~로 할게요
+@IH
+0 Hi, I'd like to order dinner for {three}, but I've never tried your restaurant, so I could use some help. | 안녕하세요, 3인분 저녁을 주문하려는데, 이 식당이 처음이라 좀 도와주시면 좋겠어요.
+7 What do people usually order the first time? | 처음 오는 분들은 보통 뭘 시키나요?
+7 The {grilled chicken} looks good in the picture. What comes with it? | 사진에서는 구운 닭이 맛있어 보이던데, 뭐가 같이 나오나요?
+-
+7 I also need to ask about the ingredients, because {my roommate} is allergic to {peanuts}. | 재료도 여쭤봐야 하는데, 룸메이트가 땅콩 알레르기가 있어요.
+7 Are there any nuts in the sauce, and could you leave them out if there are? | 소스에 견과류가 들어가나요? 들어간다면 빼 주실 수 있나요?
+-
+7 How much would it be for three people, including delivery? | 배달비까지 해서 3인분이면 얼마쯤인가요?
+7 And if I order now, how long will it take to get to {the station area}? | 지금 주문하면 역 근처까지 얼마나 걸리나요?
+2 We have {a movie to catch at eight}, so it would have to be here by {seven}. | 여덟 시에 영화를 보러 가야 해서 일곱 시까지는 와야 해요.
+24 All right, let's go with the chicken for three. Thank you so much. | 네, 그럼 닭 3인분으로 할게요. 정말 감사합니다.
++ could use some help = 도움이 좀 필요하다 ; be allergic to = ~에 알레르기가 있다 ; leave it out = 빼다 ; go with = ~로 하다
+@AL
+0 Hi! A friend keeps telling me your place is the best in {the neighborhood}, so tonight I'm finally giving it a try. | 안녕하세요! 친구가 이 동네에서 여기가 제일 맛있다고 하도 그래서, 오늘 드디어 주문해 보려고요.
+2 There are {four of us}, and we're all pretty hungry. | 네 명인데 다들 배가 많이 고파요.
+7 If you were ordering for your own family, what would you get? | 가족이 먹을 거라면 뭘 시키시겠어요?
+7 I'm torn between {the grilled chicken} and {the seafood stew}. | 구운 닭이랑 해물탕 중에 고민하고 있거든요.
+7 Would the two go well together, or is that too much food? | 둘을 같이 시키면 잘 어울릴까요, 아니면 양이 너무 많을까요?
+-
+2 One thing I have to be careful about is {peanuts}. | 한 가지 꼭 조심해야 하는 게 땅콩이에요.
+2 {My roommate} can't have even a trace of them. | 룸메이트는 조금만 들어가도 안 되거든요.
+7 Do you use {peanut oil} anywhere, or cook anything with nuts in the same pan? | 땅콩기름을 쓰는 데가 있나요? 아니면 견과류 들어간 음식을 같은 팬에 조리하시나요?
+8 If there's any doubt, just point me to something safe and I'll order that instead. | 조금이라도 애매하면 안전한 메뉴를 알려 주세요. 그걸로 시킬게요.
+-
+7 And how's the kitchen doing right now? Realistically, when could it be here? | 지금 주방은 많이 바쁜가요? 솔직히 언제쯤 받을 수 있을까요?
+14 I don't mind waiting a bit, as long as it shows up hot. | 따뜻하게만 오면 조금 기다려도 괜찮아요.
+24 Perfect, let's do both, then. I'll pay by {card}, and thanks for being so patient with me. | 좋아요, 그럼 둘 다 할게요. 카드로 결제할게요. 친절하게 알려 주셔서 감사해요.
++ give it a try = 한번 해 보다 ; be torn between = ~ 사이에서 고민하다 ; go well together = 잘 어울리다 ; even a trace of = 아주 조금이라도
+
+## restaurantorder:S2
+? 무엇을 주문했나요? / 음식 상태가 어떤가요? / 바라는 것과, 안 되면 다른 방법은? / 언제까지 해결돼야 하나요?
+@IM2
+0 Hello, I ordered {soup and rice} from you {thirty minutes ago}. | 안녕하세요, 30분 전에 국밥을 주문했는데요.
+6 The food came, but it's cold. | 음식이 왔는데 식었어요.
+6 And the soup tastes {strange}. | 그리고 국 맛이 이상해요.
+2 I'm sorry, but I can't eat it. | 죄송하지만 못 먹겠어요.
+8 Can you make it again and send it? | 다시 만들어서 보내 주실 수 있나요?
+8 Or can I get my money back? | 아니면 환불받을 수 있을까요?
+24 Please tell me which is better for you. Thank you. | 어느 쪽이 편하신지 알려 주세요. 감사합니다.
++ taste strange = 맛이 이상하다 ; get my money back = 환불받다
+@IH
+0 Hi, this is about an order I just got, {a beef stew and a side of rice}. | 안녕하세요, 방금 받은 음식 때문에 전화했어요. 소고기 스튜랑 밥이요.
+6 I'm afraid there are two problems with it. | 죄송한데 문제가 두 가지 있어요.
+6 First, it was completely cold when I opened it, even though the driver came quickly. | 우선, 배달은 빨리 왔는데 열어 보니 완전히 식어 있었어요.
+6 I could have warmed it up, but the stew also has {a sour taste}, and I'm worried that {the meat has gone bad}. | 데워 먹을 수도 있는데, 스튜에서 신맛이 나서 고기가 상한 건 아닌지 걱정돼요.
+-
+2 It's my first time ordering from you, so I don't know how it's supposed to taste. | 처음 시켜 본 거라 원래 맛이 어떤지는 잘 몰라요.
+8 Could you ask {the kitchen} to check the rest of that pot? | 주방에 같은 냄비에 남은 걸 확인해 달라고 해 주시겠어요?
+8 As for my dinner, I'd be happy with {a different dish}, if you can send it within {half an hour}. | 제 저녁은 30분 안에 보내 주실 수 있으면 다른 메뉴도 괜찮아요.
+8 If you're too busy for that, please just cancel the order and return my payment. | 바빠서 어려우시면 주문을 취소하고 환불해 주세요.
+-
+24 I haven't thrown anything away, so I can send you a photo if you need one. | 음식은 안 버렸으니 필요하시면 사진을 보내 드릴게요.
++ warm it up = 데우다 ; go bad = 상하다 ; be supposed to = 원래 ~해야 하다 ; as for = ~은, ~에 대해서는
+@AL
+0 Hi, I'm calling about the order you delivered to {Maple Street} a few minutes ago. | 안녕하세요, 몇 분 전에 메이플 스트리트로 배달된 음식 때문에 전화했어요.
+14 The driver was great, so this isn't about him. | 기사님은 아주 친절하셨으니까 그분 문제는 아니에요.
+6 It's the {beef stew}. It arrived stone cold, and once I'd heated it up, it had a sourness that I don't think belongs there. | 소고기 스튜가 문제예요. 완전히 식어서 왔고, 데워 보니 나면 안 될 것 같은 신맛이 나더라고요.
+-
+2 Now, I've never had your stew before, so I may be wrong. | 스튜를 처음 먹어 보는 거라 제가 틀렸을 수도 있어요.
+14 Maybe there's {lemon} or {vinegar} in it, and it's meant to be like that. | 레몬이나 식초가 들어가서 원래 그런 맛일 수도 있고요.
+8 But if there isn't, you'd want to take a look before anyone else gets a bowl. | 하지만 그게 아니라면, 다른 손님이 드시기 전에 확인해 보셔야 할 것 같아요.
+-
+8 For tonight, here's what would work for me. | 오늘 저녁은 이렇게 해 주시면 돼요.
+8 If the kitchen can manage {something simple, like the fried rice}, in the next {thirty minutes}, let's swap it and call it even. | 볶음밥처럼 간단한 걸 30분 안에 해 주실 수 있으면, 그걸로 바꾸고 끝내요.
+8 If you're slammed, that's fine too, just refund the stew and I'll {make myself some toast}. | 너무 바쁘시면 그것도 괜찮아요. 스튜값만 환불해 주시면 토스트나 해 먹을게요.
+-
+9 I'm not trying to get a free meal out of this. | 공짜로 먹으려고 이러는 건 아니에요.
+9 A friend swears by your food, and I'd honestly like to find out why. | 친구가 여기 음식을 극찬해서, 저도 왜 그런지 정말 알고 싶거든요.
+24 So, which would be easier for you right now? | 그럼 지금은 어느 쪽이 더 편하세요?
++ stone cold = 완전히 식은 ; take a look = 한번 보다 ; call it even = 그걸로 없던 일로 하다 ; swear by = ~을 극찬하다, 굳게 믿다
+
+## restaurantorder:RP
+? 어디서, 누구와 있었나요? / 무엇이 잘못됐나요? / 뭐라고 말했나요? / 식당은 어떻게 했나요?
+@IM2
+2 Last month, I had lunch at {a noodle shop} with {my coworker}. | 지난달에 동료와 국숫집에서 점심을 먹었어요.
+5 We waited for {forty minutes}, but our food didn't come. | 40분을 기다렸는데 음식이 안 나왔어요.
+5 Other people came later and ate first. | 나중에 온 사람들이 먼저 먹었어요.
+5 I asked {the waiter}, and he said, "I'm sorry, I forgot your order." | 직원에게 물어보니 "죄송해요, 주문을 깜빡했어요"라고 했어요.
+5 He gave us {free dumplings}. | 만두를 서비스로 주셨어요.
+20 I was angry at first, but the dumplings were really good. | 처음에는 화가 났는데 만두가 정말 맛있었어요.
++ forget an order = 주문을 깜빡하다 ; at first = 처음에는
+@IH
+2 This was {last month}, at {a small noodle shop} near my office. | 지난달 회사 근처 작은 국숫집에서 있었던 일이에요.
+2 {A coworker} and I had only {an hour} for lunch, and we picked it because it's usually fast. | 점심시간이 한 시간뿐이라, 동료와 평소 빨리 나오는 그 집을 골랐어요.
+5 We ordered and started chatting, and after a while I noticed that the table next to us was already paying. | 주문하고 얘기를 나누다가 문득 보니 옆 테이블은 벌써 계산을 하고 있었어요.
+5 They had come in after us. | 우리보다 늦게 온 분들이었어요.
+-
+5 I don't like complaining, so I waited another {ten minutes} before I raised my hand. | 따지는 걸 싫어해서 10분을 더 기다렸다가 손을 들었어요.
+5 The waiter looked at his notes, and his face went red. | 직원이 메모를 보더니 얼굴이 빨개졌어요.
+5 He had written down our order but never given it to {the kitchen}. | 주문을 적어 놓고 주방에 전달을 안 한 거예요.
+-
+5 He was so sorry that I ended up comforting him. | 어찌나 미안해하는지 오히려 제가 달래 줬어요.
+5 He packed the noodles for us to take back to work and added {a box of dumplings} for free. | 국수는 회사에 가져가서 먹게 포장해 주고, 만두도 한 상자 그냥 줬어요.
+20 We ate at our desks, but it was a better lunch than usual. | 자리에서 먹었지만 평소보다 더 맛있는 점심이었어요.
++ after a while = 한참 뒤에 ; raise my hand = 손을 들다 ; for free = 공짜로 ; than usual = 평소보다
+@AL
+2 Yes, and I handled it badly for the first {forty minutes}. | 네, 그런데 처음 40분은 제가 잘못 대처했어요.
+2 I was at {a noodle shop} with {a coworker}, on a day when we had exactly {an hour}. | 점심시간이 딱 한 시간뿐인 날, 동료와 국숫집에 갔어요.
+5 Tables that had sat down after us were already on their last bite, and I kept saying, "It'll be here any minute." | 우리보다 늦게 앉은 테이블이 벌써 거의 다 먹어 가는데, 저는 "금방 나오겠지"라는 말만 했어요.
+9 I hate making a fuss, you see. | 제가 유난 떠는 걸 정말 싫어하거든요.
+-
+5 Finally {my coworker}, who has no such problem, waved the waiter over. | 결국 그런 데 거리낌이 없는 동료가 직원을 불렀어요.
+5 He checked his notepad and just froze. | 직원이 메모장을 보더니 그대로 얼어붙었어요.
+5 It was {his second day}, and our order had never left his pocket. | 출근 이틀째였는데, 우리 주문이 주머니에서 나온 적이 없었던 거예요.
+5 I could see him trying to work out how much trouble he was in. | 얼마나 혼날지 머릿속으로 계산하는 게 보일 정도였어요.
+-
+5 So instead of complaining, we asked if he could make it to go. | 그래서 따지는 대신 포장해 줄 수 있느냐고 물었어요.
+5 He packed everything himself, slipped in {some dumplings}, and ran after us because {he'd forgotten the chopsticks}. | 직접 다 포장하고 만두까지 슬쩍 넣더니, 젓가락을 빠뜨렸다고 쫓아 나왔어요.
+17 If I'd spoken up at twenty minutes, it would've been easier on everybody, him included. | 20분쯤 됐을 때 말했다면 그 직원까지 포함해서 모두가 편했을 거예요.
+19 These days I ask early, and I ask nicely. | 이제는 일찍, 그리고 좋게 물어봐요.
++ any minute = 금방이라도 ; make a fuss = 유난을 떨다 ; make it to go = 포장해 주다 ; speak up = 할 말을 하다
+
+## freetime:P3
+? 언제였나요? / 무엇을 했나요, 또는 안 했나요? / 가장 좋았던 순간은? / 왜 그렇게 좋았나요?
+@IM2
+2 My best free day was {last May}. | 가장 좋았던 쉬는 날은 작년 5월이었어요.
+2 It was {a Tuesday}, and I didn't have to work. | 화요일이었는데 일을 안 해도 됐어요.
+5 I slept until {ten}. | 열 시까지 잤어요.
+5 Then I went to {a small bookstore} and bought {a comic book}. | 그다음 작은 서점에 가서 만화책을 샀어요.
+5 I read it {on a bench by the river} all afternoon. | 오후 내내 강가 벤치에서 읽었어요.
+5 Nobody called me. | 아무한테도 전화가 안 왔어요.
+20 It was so good because I didn't have a plan. | 계획이 없어서 더 좋았어요.
++ all afternoon = 오후 내내 ; not have to work = 일을 안 해도 되다
+@IH
+2 It was {a Tuesday last May}, when my office suddenly closed because of {a problem with the water}. | 작년 5월 어느 화요일이었는데, 수도에 문제가 생겨서 회사가 갑자기 문을 닫았어요.
+5 I was already on the bus when I got the message, so I got off at the next stop with no idea what to do. | 이미 버스를 타고 가다가 연락을 받아서, 뭘 할지도 모른 채 다음 정류장에서 내렸어요.
+-
+5 It was a part of the city I'd only ever seen through the window. | 창밖으로만 보던 동네였어요.
+5 I walked around, had {a bowl of soup} in a place with no sign, and found {a used bookstore} that sold {old comics}. | 여기저기 걷다가 간판도 없는 집에서 국밥을 먹고, 옛날 만화를 파는 헌책방도 찾았어요.
+5 I bought {the whole series I used to read in middle school} and read it by the river until the sun went down. | 중학교 때 보던 만화를 전권 사서 해가 질 때까지 강가에서 읽었어요.
+-
+9 What made it so good was that everyone else was at work. | 그렇게 좋았던 건 다른 사람들은 다 일하고 있었기 때문이에요.
+20 It felt like {a day somebody had given me by mistake}. | 누가 실수로 저한테 하루를 준 것 같았어요.
++ with no idea what to do = 뭘 할지도 모른 채 ; get off = 내리다 ; by mistake = 실수로
+@AL
+0 My best free day was one I never asked for. | 가장 좋았던 쉬는 날은 제가 바란 적도 없는 날이었어요.
+2 I was on the bus to work {last May} when a message came in: {a pipe had burst}, the office was closed, stay home. | 작년 5월 출근 버스에서 메시지를 받았어요. 수도관이 터져서 회사 문을 닫으니 집에 있으라고요.
+2 For a second I actually felt annoyed, because I'd ironed {a shirt}. | 셔츠까지 다려 입고 나왔는데 싶어서 잠깐은 짜증이 났어요.
+-
+5 Then I looked out and realized I'd been passing this neighborhood every day for {four years} without ever setting foot in it. | 그러다 밖을 보니, 4년 동안 매일 지나치면서 한 번도 내려 본 적 없는 동네더라고요.
+5 So I got off. | 그래서 내렸어요.
+5 I ate {soup} next to {a table of taxi drivers}, who argued about {baseball} the entire time and somehow pulled me into it. | 택시 기사님들 옆에서 국밥을 먹었는데, 내내 야구 얘기로 다투시더니 어느새 저까지 끼게 됐어요.
+5 Around the corner there was {a used bookstore}, and on the bottom shelf, {the comics I'd sold when I was fifteen}. | 모퉁이를 돌자 헌책방이 있었고, 맨 아래 칸에 제가 열다섯 살 때 팔았던 만화가 있었어요.
+15 They weren't my actual copies, of course, but I bought them as if they were. | 물론 제가 갖고 있던 그 책은 아니지만, 꼭 그런 것처럼 샀어요.
+-
+5 I read by the river until it was too dark to see the page. | 글자가 안 보일 때까지 강가에서 읽었어요.
+17 When I plan a day off, I treat it like {a to-do list}, and I judge it at the end. | 쉬는 날을 계획하면 할 일 목록처럼 여기고, 끝나면 점수를 매기게 돼요.
+11 That day had nothing to live up to, and I think that's why it was perfect. | 그날은 기대할 게 아무것도 없어서 완벽했던 것 같아요.
++ set foot in = 발을 들이다 ; the entire time = 내내 ; as if = 마치 ~인 것처럼 ; live up to = 기대에 부응하다
+
+## health:P3
+? 왜 시작했나요? / 무엇을 했나요? / 언제 가장 힘들었나요? / 지금은 어떤가요?
+@IM2
+2 Two years ago, I was always tired. | 2년 전에는 늘 피곤했어요.
+2 My doctor told me to {sleep more} and {drink less soda}. | 의사 선생님이 잠을 더 자고 탄산음료를 줄이라고 했어요.
+5 So I went to bed at {eleven} every night. | 그래서 매일 밤 열한 시에 잤어요.
+5 I also drank {water} and not {cola}. | 콜라 대신 물을 마셨어요.
+5 The first week was very hard, and I had {headaches}. | 첫 주는 정말 힘들었고 머리가 아팠어요.
+5 But after {two months}, I felt much better. | 그런데 두 달 뒤에는 훨씬 나아졌어요.
+19 Now I drink {cola} only on my birthday. | 지금은 콜라를 생일에만 마셔요.
++ go to bed = 자다 ; feel much better = 훨씬 나아지다
+@IH
+2 Two years ago, I had a health check at work, and the doctor didn't look happy. | 2년 전 회사 건강 검진에서 의사 선생님 표정이 안 좋았어요.
+2 I was drinking {three cans of cola a day} and sleeping about {five hours}. | 그때 저는 콜라를 하루 세 캔씩 마시고 다섯 시간쯤 잤거든요.
+2 He said that if I didn't change, I'd need {medicine} before I turned {thirty}. | 안 바꾸면 서른도 되기 전에 약을 먹게 될 거라고 하셨어요.
+-
+5 So I made two rules: no {cola} on weekdays, and in bed by {eleven}. | 그래서 규칙을 두 개 정했어요. 평일에는 콜라를 안 마시고, 열한 시에는 눕기로요.
+5 The first ten days were awful. | 처음 열흘은 끔찍했어요.
+5 I had headaches, and I was so short with people that {my sister} offered to buy me a can. | 머리가 아프고 어찌나 예민하게 굴었는지, 여동생이 콜라를 사 주겠다고 할 정도였어요.
+5 The sleeping part was easier, because I left my phone charging in {the kitchen}. | 자는 건 더 쉬웠어요. 휴대폰을 부엌에 두고 충전했거든요.
+-
+5 After {three months}, I went back, and my numbers were almost normal. | 석 달 뒤에 다시 가 보니 수치가 거의 정상이었어요.
+20 I was proud, but what surprised me more was that {mornings didn't hurt anymore}. | 뿌듯했는데, 더 놀라운 건 아침에 일어나는 게 더는 괴롭지 않다는 거였어요.
++ a health check = 건강 검진 ; be short with = ~에게 퉁명스럽게 굴다 ; go back = 다시 가다
+@AL
+2 It started with a doctor putting down his pen, which is never a good sign. | 의사 선생님이 펜을 내려놓으시는 데서 시작됐어요. 절대 좋은 신호가 아니죠.
+2 He asked how much {cola} I drank, I said "{the normal amount}," and he waited until I said "{three cans a day}." | 콜라를 얼마나 마시느냐고 하셔서 "보통 정도요"라고 했더니, "하루 세 캔이요"라는 말이 나올 때까지 기다리셨어요.
+2 I was {twenty-seven}, and my blood test looked like it belonged to {my uncle}. | 스물일곱이었는데 피 검사 결과는 삼촌 것 같았어요.
+-
+5 I've always failed at big plans, so I kept it almost stupidly small. | 거창한 계획은 늘 실패해서, 이번에는 바보 같을 만큼 작게 잡았어요.
+5 No {cola} from Monday to Friday, and my phone sleeps in {the kitchen}. | 월요일부터 금요일까지 콜라 안 마시기, 그리고 휴대폰은 부엌에서 재우기.
+5 That was the whole program. | 그게 전부였어요.
+5 The {cola} part was brutal, though. | 그런데 콜라 끊기가 정말 지독했어요.
+5 For {ten days} I had headaches and the patience of a wasp, and I apologized to {my sister} twice. | 열흘 동안 머리가 아프고 벌처럼 예민해서, 여동생한테 두 번이나 사과했어요.
+-
+5 {Three months} later, the same doctor picked his pen back up. | 석 달 뒤에는 그 선생님이 다시 펜을 드셨어요.
+12 The numbers were better, but the bigger change was sleep, because once I was rested, I stopped needing the sugar. | 수치도 좋아졌지만 더 큰 변화는 잠이었어요. 푹 자고 나니 단 게 당기지 않더라고요.
+12 I'd been treating the wrong problem for years. | 몇 년 동안 엉뚱한 걸 문제라고 생각했던 거죠.
+14 I still have a can on {Saturdays}, and I don't feel bad about it. | 토요일에는 아직도 한 캔 마시는데, 죄책감은 없어요.
+19 A rule I can keep beats a perfect one I can't. | 못 지킬 완벽한 규칙보다 지킬 수 있는 규칙이 나으니까요.
++ never a good sign = 절대 좋은 신호가 아닌 ; fail at = ~에 실패하다 ; though = 그런데, 하지만 ; feel bad about = ~에 죄책감을 느끼다
+
+## staycation:D2
+? 집에서 쉴 때 누가 오나요? / 같이 무엇을 하나요? / 하루가 어떤 순서로 흘러가나요? / 여행과 무엇이 다른가요?
+@IM2
+4 When I have a vacation at home, I meet {my two best friends}. | 집에서 휴가를 보낼 때는 가장 친한 친구 둘을 만나요.
+4 They come to my place {around noon}. | 친구들은 정오쯤 우리 집에 와요.
+4 We cook {pasta} together and eat a lot. | 같이 파스타를 만들어서 많이 먹어요.
+4 After lunch, we watch {old TV shows} on the sofa. | 점심을 먹고 소파에서 옛날 방송을 봐요.
+4 In the evening, we take a walk and buy {ice cream}. | 저녁에는 산책하고 아이스크림을 사요.
+20 It's simple, but I love those days. | 별거 없지만 그런 날이 참 좋아요.
++ around noon = 정오쯤 ; take a walk = 산책하다
+@IH
+3 When I stay home for my vacation, it's usually {my two friends from high school} who show up. | 휴가 때 집에 있으면 보통 고등학교 친구 둘이 찾아와요.
+3 They live close by, and they know they don't have to {bring anything or dress up}. | 가까이 살고, 빈손에 편한 옷으로 와도 된다는 걸 알아요.
+-
+4 They come around {noon}, and the first job is lunch. | 정오쯤 오면 먼저 할 일은 점심이에요.
+4 One of us cuts, one of us stirs, and the third one sits on the counter and {plays music}. | 한 명은 썰고, 한 명은 볶고, 나머지 한 명은 조리대에 걸터앉아 음악을 틀어요.
+4 After we eat, we get out {a thousand-piece puzzle}, which we never finish, and talk about everything from {work} to {our parents' health}. | 먹고 나면 천 조각짜리 퍼즐을 꺼내 놓고, 회사 얘기부터 부모님 건강 얘기까지 다 해요. 퍼즐은 한 번도 완성한 적이 없어요.
+4 When it gets cooler, we walk to {the market} for {fruit}, and they stay until the last bus. | 날이 선선해지면 시장까지 걸어가 과일을 사고, 친구들은 막차 시간까지 있다 가요.
+-
+11 On a trip I'm always checking the time, but on a day like that I forget what day it is. | 여행을 가면 계속 시계를 보는데, 그런 날은 무슨 요일인지도 잊어요.
++ close by = 가까이에 ; dress up = 차려입다 ; get out = 꺼내다 ; the last bus = 막차
+@AL
+0 A vacation at home sounds lonely, but mine tend to get crowded. | 집에서 보내는 휴가라고 하면 외로울 것 같지만, 제 휴가는 사람들로 북적이는 편이에요.
+3 The regulars are {two friends from high school}, and we've known each other long enough that nobody rings the bell. | 단골손님은 고등학교 친구 둘인데, 워낙 오래된 사이라 초인종도 안 눌러요.
+3 {Hana} brings {vegetables from her mother's garden}, {Jin} brings {nothing, proudly}, and I provide {the pots}. | 하나는 어머니 텃밭에서 난 채소를 가져오고, 진이는 당당하게 빈손으로 오고, 저는 냄비를 내놓아요.
+-
+4 Lunch takes about {three hours}, mostly because we argue about {salt}. | 점심에만 세 시간쯤 걸리는데, 주로 소금 때문에 싸우느라 그래요.
+4 Afterwards somebody dumps {a jigsaw puzzle} on the table. | 다 먹으면 누군가 식탁에 퍼즐을 쏟아 놔요.
+17 The puzzle isn't really the point. | 사실 퍼즐이 중요한 건 아니에요.
+9 It just gives us something to look at, and people say more when they're not looking at each other. | 그냥 눈 둘 곳이 생기는 건데, 사람은 서로 안 쳐다볼 때 더 많은 얘기를 하거든요.
+10 That's how I found out {Jin} was {changing careers}, over a corner piece of {sky}. | 진이가 직업을 바꾼다는 것도 하늘 모서리 조각을 맞추다가 알았어요.
+-
+4 By evening we're usually on {the roof} with {a box of fried chicken}, saying we should really go somewhere next year. | 저녁이면 보통 옥상에서 치킨을 먹으면서, 내년엔 정말 어디 좀 가자고 해요.
+14 We've been saying it for {six years}, and I don't think any of us means it. | 6년째 하는 말인데, 진심인 사람은 없는 것 같아요.
+11 A trip gives me photos, while these days give me {the actual people}. | 여행은 사진을 남기지만, 이런 날은 사람을 남겨요.
++ tend to = ~하는 편이다 ; not the point = 중요한 게 아닌 ; find out = 알게 되다 ; mean it = 진심이다

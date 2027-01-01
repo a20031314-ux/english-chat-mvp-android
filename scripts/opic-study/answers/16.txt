@@ -1,0 +1,829 @@
+## jobs:I3
+? 어느 쪽인지? / 가장 큰 이유는? / 반대쪽 말은? / 내 결론은?
+@IM2
+1 I think a four-day work week is good. | 저는 주 4일 근무가 좋다고 생각해요.
+9 People are too tired now. | 지금은 다들 너무 피곤해요.
+9 With one more free day, they can {rest and see their family}. | 하루 더 쉬면 쉬면서 가족도 볼 수 있어요.
+10 {My cousin's company} tried it last year. | 사촌 회사가 작년에 해 봤어요.
+10 The workers were happier, and they finished the same work. | 직원들은 더 행복했고 일은 똑같이 끝냈어요.
+14 It's hard for {hospitals and small shops}, I know. | 병원이나 작은 가게는 어렵다는 거 알아요.
+1 But I still want it! | 그래도 저는 원해요!
++ one more free day = 쉬는 날 하루 더 ; the same work = 똑같은 일
+@IH
+1 I'm for it, but I don't think it would work in the same way for everybody. | 저는 찬성인데, 모두에게 똑같이 통하진 않을 거라고 생각해요.
+9 My main reason is that a lot of office work isn't really work. | 가장 큰 이유는, 사무실 일의 상당 부분이 사실은 일이 아니기 때문이에요.
+10 {My cousin's company} makes {maps}, and last year they closed on Fridays for six months. | 사촌 회사는 지도를 만드는데, 작년에 여섯 달 동안 금요일에 쉬었어요.
+10 They made the same number of maps. | 만든 지도 수는 똑같았고요.
+10 What disappeared was {meetings}, and nobody could remember what the meetings had been about. | 사라진 건 회의였는데, 무슨 회의였는지 아무도 기억을 못 했대요.
+-
+14 On the other hand, {my mother} is a nurse, and you can't tell sick people to wait until Monday. | 반면에 우리 엄마는 간호사인데, 아픈 사람한테 월요일까지 기다리라고 할 수는 없어요.
+14 Her hospital would have to hire more people, and that costs money. | 병원은 사람을 더 뽑아야 하고, 그건 돈이 들죠.
+14 So when people say it would hurt the economy, I understand what they mean. | 그래서 경제에 나쁘다는 말도 이해가 돼요.
+-
+1 Still, I'd start with the places where it's easy, and see what we learn. | 그래도 쉬운 곳부터 시작해서 뭘 배우는지 보면 좋겠어요.
+17 When we stopped working on {Saturdays}, people said the same things. | 토요일 근무를 없앨 때도 똑같은 말이 나왔거든요.
+20 I was a child, and I remember that suddenly my father was home, and he didn't know where we kept {the cups}. | 저는 어렸는데, 갑자기 아빠가 집에 계셨고, 컵이 어디 있는지 모르시던 게 기억나요.
++ be for it = 찬성하다 ; on the other hand = 반면에 ; hire more people = 사람을 더 뽑다 ; start with = ~부터 시작하다
+@AL
+1 I'm in favor, with one large reservation, and she's called {my mother}. | 찬성이에요. 큰 단서가 하나 있는데, 바로 우리 엄마예요.
+9 First the case for it. | 먼저 찬성하는 이유요.
+10 {My cousin} works for a firm that draws {maps}, and for half of last year they simply shut on Fridays. | 사촌은 지도 만드는 회사에 다니는데, 작년 반년 동안 금요일에 그냥 문을 닫았어요.
+10 Output didn't move. What went missing was {eleven hours of meetings}, and when they tried to reinstate them in the autumn no one could say what they'd been for. | 생산량은 그대로였어요. 없어진 건 회의 열한 시간이었는데, 가을에 되살리려니 무슨 회의였는지 아무도 말을 못 했대요.
+17 A good deal of the fifth day, in offices, is people proving that they're there. | 사무실의 다섯째 날은 상당 부분, 자리에 있다는 걸 증명하는 시간이에요.
+-
+14 But {my mother} is a nurse, and a ward doesn't have a Friday. | 하지만 엄마는 간호사이고, 병동에는 금요일이 없어요.
+14 For her to work four days somebody else has to work the fifth, and there isn't a somebody else; they've been advertising since spring. | 엄마가 나흘 일하려면 누가 닷새째를 맡아야 하는데, 그럴 사람이 없어요. 봄부터 구인 중이거든요.
+14 When economists say it'd hurt, I think she's what they mean, or she ought to be. | 경제학자들이 해롭다고 할 때, 그건 엄마 얘기거나, 그래야 한다고 생각해요.
+17 I'd hate it to become one more nice thing that happens to people with chairs. | 의자에 앉아 일하는 사람들만 누리는 좋은 일이 하나 더 느는 건 싫어요.
+-
+1 So yes, and hire the nurses first. | 그러니 찬성이고, 간호사부터 더 뽑자는 거예요.
+17 I remember the last time we did this. I was {nine}, and they took away {Saturday} mornings, and the newspapers said the country would stop. | 지난번에도 이랬던 게 기억나요. 제가 아홉 살 때 토요일 오전 근무가 없어졌는데, 신문에서는 나라가 멈출 거라고 했죠.
+20 What happened was that a man appeared in our kitchen, on a Saturday, and asked us, rather shyly, where the cups were. | 실제로 일어난 일은, 토요일에 웬 남자가 우리 부엌에 나타나서 조금 수줍게 컵이 어디 있느냐고 물은 거였어요.
+20 It took him about a month. He got quite good. | 아빠는 한 달쯤 걸리셨고, 꽤 잘하게 되셨어요.
++ in favor = 찬성하는 ; a good deal of = 상당 부분의 ; take away = 없애다 ; go missing = 없어지다
+
+## chores:I1
+? 무엇으로 다투나요? / 왜 생기나요? / 우리 집의 예는? / 어떻게 푸나요?
+@IM2
+0 Couples fight about {who does more}. | 부부는 누가 더 많이 하는지로 싸워요.
+9 Both people work, so both are tired. | 둘 다 일하니까 둘 다 피곤해요.
+9 One person sees the dirty floor. | 한 사람은 더러운 바닥이 보여요.
+9 The other person doesn't see it. | 다른 사람은 안 보여요.
+10 In my house, I see it, and {my husband} doesn't. | 우리 집은 저는 보이고 남편은 안 보여요.
+4 So we made {a list} together. | 그래서 같이 목록을 만들었어요.
+4 He cooks, and I clean. | 남편은 요리하고 저는 청소해요.
+20 Now we fight about {the thermostat}! | 이제는 온도 때문에 싸워요!
++ do more = 더 많이 하다 ; make a list = 목록을 만들다
+@IH
+0 I think the biggest fight isn't about the work itself but about who has to notice it. | 가장 큰 싸움은 일 자체가 아니라, 누가 그 일을 알아차려야 하느냐인 것 같아요.
+9 In a lot of homes, both people do things, but only one of them is the manager. | 많은 집에서 둘 다 일은 하지만, 관리자는 한 사람이에요.
+9 That person knows when {the rice} will run out and which child needs {white socks} on Thursday. | 그 사람은 쌀이 언제 떨어지는지, 목요일에 어느 아이에게 흰 양말이 필요한지 알죠.
+9 The other one says, "Just tell me what to do," and he thinks he's being nice. | 다른 사람은 "뭘 할지 말만 해" 하면서 다정하다고 생각하고요.
+-
+10 {My sister} was the manager, and one weekend she got so tired of it that she went to {a hotel}, alone, and left no instructions. | 언니가 그 관리자였는데, 어느 주말 너무 지쳐서 아무 설명도 없이 혼자 호텔로 가 버렸어요.
+10 {Her husband} called {nine times} on the first day. | 형부는 첫날 아홉 번 전화했고요.
+10 By Sunday he'd stopped calling, because he'd started writing things down. | 일요일쯤엔 전화가 없었어요. 스스로 적기 시작했거든요.
+-
+4 Now they've divided the thinking, not only the work. | 이제는 일만이 아니라 생각도 나눴어요.
+4 Food is his, all of it, including knowing that there's no milk. | 음식은 전부 형부 일이에요. 우유가 떨어진 걸 아는 것까지요.
+4 School is hers. | 학교는 언니 일이고요.
+4 If he forgets, they have {dry cereal}, and she says nothing. | 형부가 깜빡하면 마른 시리얼을 먹고, 언니는 아무 말도 안 해요.
+20 She told me that saying nothing was the hardest housework of all. | 언니 말로는 아무 말 안 하는 게 제일 힘든 집안일이래요.
++ run out = 떨어지다 ; get tired of = ~에 지치다 ; write things down = 적어 두다 ; of all = 그중에서도
+@AL
+0 It presents as dishes, and it's never the dishes. | 겉으로는 설거지 싸움인데, 설거지 때문인 적은 없어요.
+9 It's about who's carrying the list in their head. | 머릿속에 그 목록을 넣고 다니는 게 누구냐의 문제예요.
+9 You can split the tasks right down the middle and still have one person who knows that the {rice} will last till Thursday, that the small one's outgrown {his gym shoes}, and that it's somebody's mother's birthday, and another who says, in perfect good faith, "You only had to ask." | 일을 정확히 반으로 나눠도, 쌀이 목요일까지 간다는 것, 막내 운동화가 작아졌다는 것, 누구 어머니 생신이라는 걸 아는 사람은 한 명이고, 다른 한 명은 진심으로 "말만 하지 그랬어" 해요.
+17 That sentence has ended marriages. | 그 한마디로 끝난 결혼도 있어요.
+-
+10 {My sister} heard it once too often, two winters ago, packed a small bag, and went to {a hotel} by the station. | 언니는 재작년 겨울에 그 말을 한 번 더 듣고는, 작은 가방을 싸서 역 앞 호텔로 갔어요.
+10 She left no notes. That was the cruel part. | 메모도 안 남겼어요. 그게 무서운 점이었죠.
+10 {My brother-in-law} rang nine times on the Saturday: where's the, which one's the, does he eat. | 형부는 토요일에 아홉 번 전화했어요. 그건 어디 있어, 어느 게 그거야, 얘가 이거 먹어?
+10 On the Sunday, nothing. She lay there, she told me, listening to the phone not ring, and was almost offended. | 일요일에는 조용했어요. 언니는 누워서 안 울리는 전화를 듣고 있자니 좀 서운하기까지 했대요.
+-
+4 What they do now is divide the worrying. | 이제 두 사람은 걱정을 나눠요.
+4 Food's his, from the noticing to the washing up. If there's no milk, he's the one it's happened to. | 음식은 알아차리는 것부터 설거지까지 형부 일이에요. 우유가 없으면 그건 형부한테 생긴 일이죠.
+4 She's got school, and {the dentist}. | 언니는 학교와 치과를 맡았고요.
+14 The price of it is that she mustn't help. | 대신 언니는 도와주면 안 돼요.
+4 There've been evenings of {dry cereal}, and she's sat there and praised the crunch. | 마른 시리얼로 저녁을 때운 날도 있는데, 언니는 앉아서 바삭하다고 칭찬했대요.
+20 She says it's the heaviest thing she's ever not lifted. | 안 들어 본 것 중에 제일 무거웠다고 하더라고요.
++ in good faith = 진심으로 ; once too often = 한 번 더, 도를 넘게 ; right down the middle = 정확히 반으로 ; the price of it = 그 대가
+
+## neighborhood:Q1
+? 무엇이 가장 달라졌는지? / 이웃과는 어떤지? / 제일 좋아하는 곳은? / 마무리로 할 말은?
+@IM2
+0 Ten years is a long time! | 10년이면 긴 시간이네요!
+7 Do you know all your neighbors? | 이웃을 다 아세요?
+7 What changed the most? | 뭐가 제일 많이 변했어요?
+7 What is your favorite place there? | 거기서 제일 좋아하는 곳이 어디예요?
+2 I move every {two years}. | 저는 2년마다 이사해요.
+2 I don't know anybody on my street. | 우리 골목에는 아는 사람이 없어요.
+7 Is it a safe place for {children}? | 아이들에게 안전한 곳이에요?
+7 Do you want to live there forever? | 거기서 계속 살고 싶으세요?
+24 Maybe I should move there, too! | 저도 거기로 이사 가야겠네요!
++ change the most = 제일 많이 변하다 ; every two years = 2년마다
+@IH
+0 Ten years! I've never lived anywhere long enough to see {a tree} get taller. | 10년이요! 저는 나무가 크는 걸 볼 만큼 한곳에 오래 살아 본 적이 없어요.
+7 What did it look like when you first moved in, and what do you miss that isn't there now? | 처음 이사 왔을 때는 어땠고, 지금은 없어서 그리운 게 뭐예요?
+-
+7 I'd love to know about the people. | 사람들 얘기도 궁금해요.
+7 Is there somebody that everybody knows? | 모두가 아는 사람이 있어요?
+2 On my last street it was {a man who swept the whole road every morning}, not just his own part. | 제가 살던 골목에는 매일 아침 자기 집 앞만이 아니라 길 전체를 쓰는 아저씨가 계셨어요.
+7 And have you become one of those people yourself? | 그리고 이제 본인이 그런 사람이 되셨어요?
+7 Do new neighbors come to you with questions? | 새로 온 이웃들이 물어보러 와요?
+-
+7 My last question is why you've stayed. | 마지막은 왜 계속 사시는지예요.
+7 Did you decide to, or did ten years just go by? | 그러기로 하신 거예요, 아니면 그냥 10년이 지난 거예요?
+9 I ask because I always think the next place will be the one, and then I don't even open {the last box}. | 저는 늘 다음 집이 진짜일 거라고 생각하면서, 마지막 상자는 열어 보지도 않거든요.
+24 If a room ever becomes free on your street, please think of me. | 혹시 그 골목에 방이 나면 저를 떠올려 주세요.
+24 I'd be glad to sweep. | 길은 기꺼이 쓸게요.
++ move in = 이사 들어오다 ; go by = (시간이) 지나다 ; think of me = 나를 떠올리다 ; long enough to = ~할 만큼 오래
+@AL
+0 Ten years; so you've outlasted at least one {hairdresser} and the good bakery. | 10년이면 미용실 하나와 맛있는 빵집 하나쯤은 먼저 보내셨겠네요.
+7 What's gone that you still walk towards by mistake? | 없어졌는데 아직도 무심코 그쪽으로 걸어가는 곳이 있어요?
+9 I'm told that's how you know you live somewhere. | 그래야 그 동네 사람인 거라고 하던데요.
+2 I've never had one. I've moved {seven times}, and there's {a box} I haven't opened since the third. | 저는 그런 곳이 없어요. 일곱 번 이사했고, 세 번째 이사 이후로 안 열어 본 상자도 있어요.
+-
+7 Who holds it together? | 동네를 지탱하는 사람은 누구예요?
+9 There's always somebody, and it's never the person with the title. | 늘 누가 있는데, 직함이 있는 사람은 아니더라고요.
+2 On my last street it was {an old man with a broom}, who did the whole road at six, everybody's, and if he missed a morning people came out in their slippers to see. | 제가 살던 골목에서는 여섯 시에 온 길을 다 쓰시는 할아버지였는데, 하루라도 안 보이면 사람들이 슬리퍼 바람으로 나와 봤어요.
+7 Do you have one of those, and has it crossed your mind that it might be you? | 그런 분이 있으세요? 혹시 본인일 수도 있다는 생각은 해 보셨고요?
+-
+7 And is it a decision, still? | 그리고 지금도 '선택'인가요?
+7 Do you look at other places sometimes, late, on your phone, the way people look up an ex? | 가끔 늦은 밤에, 옛 애인 찾아보듯이 다른 동네를 검색해 보기도 하세요?
+9 I'm not trying to unsettle you. | 마음을 흔들려는 건 아니에요.
+17 It's that I've been thinking lately that a place isn't something you find, it's something that happens to you if you don't leave. | 요즘 드는 생각인데, 동네는 찾는 게 아니라, 떠나지 않으면 생기는 것 같거든요.
+24 Would you ask around about a room? | 방이 있는지 한번 물어봐 주시겠어요?
+24 I'm quiet, I own a broom, and I've promised myself I'd open the box. | 저는 조용하고, 빗자루가 있고, 이번에는 상자를 열기로 다짐했어요.
++ by mistake = 무심코, 실수로 ; cross your mind = 생각이 들다 ; ask around = 여기저기 물어보다 ; hold it together = 지탱하다
+
+## tv:P3
+? 어떤 장면인가요? / 그때 누구와 봤나요? / 무슨 일이 일어났나요? / 왜 기억에 남나요?
+@IM2
+2 I will never forget {the last show} of a drama about {a village doctor}. | 시골 의사 드라마의 마지막 회를 잊을 수 없어요.
+2 I watched it with {my mother}. | 엄마와 같이 봤어요.
+5 The old doctor closed his {small hospital}. | 나이 든 의사가 작은 병원 문을 닫았어요.
+5 Everyone from the village came with {food}. | 마을 사람들이 다 음식을 들고 왔어요.
+5 He didn't say anything. | 의사는 아무 말도 안 했어요.
+5 He just ate and cried. | 그냥 먹으면서 울었어요.
+5 My mother and I cried, too! | 엄마와 저도 울었어요!
+20 It was very simple, and it felt real. | 아주 단순했는데 진짜 같았어요.
++ not say anything = 아무 말도 안 하다 ; feel real = 진짜 같다
+@IH
+2 It's the last ten minutes of a drama about {a country doctor}, and I tell everybody about it. | 시골 의사가 나오는 드라마의 마지막 10분인데, 만나는 사람마다 얘기해요.
+2 It ran for {two years}, when I was in {middle school}, and my mother and I watched every episode with a plate of {tangerines} between us. | 중학교 때 2년 동안 했고, 엄마와 저는 사이에 귤 접시를 놓고 한 회도 안 빼고 봤어요.
+-
+5 In the last one, the doctor is old and has decided to close his clinic. | 마지막 회에서 의사는 나이가 들어서 병원 문을 닫기로 해요.
+5 He turns off the lights, he locks the door, and he hears something behind him. | 불을 끄고, 문을 잠그는데, 뒤에서 무슨 소리가 나요.
+5 The whole village is standing there in the snow, and nobody has made a speech. | 온 마을 사람이 눈 속에 서 있는데, 아무도 연설을 준비하지 않았어요.
+5 Each person is holding a bowl with a plate on top to keep it warm. | 다들 식지 않게 접시로 덮은 그릇을 하나씩 들고 있어요.
+5 He unlocks the door again. That's the end. | 의사가 다시 문을 열어요. 그걸로 끝이에요.
+-
+9 It stayed because no one explained it. | 아무도 설명하지 않아서 마음에 남은 것 같아요.
+10 My mother said nothing; she went to the kitchen, covered {a bowl of soup}, and took it to the man downstairs, whose wife had died that spring. | 엄마도 아무 말씀이 없으셨어요. 부엌에 가서 국 한 그릇을 덮더니, 그해 봄에 아내분이 돌아가신 아랫집 아저씨께 갖다드렸어요.
+20 I don't remember the actor's name, but I remember her slippers. | 배우 이름은 기억 안 나지만, 엄마의 슬리퍼 소리는 기억나요.
++ keep it warm = 식지 않게 하다  ; make a speech = 연설하다 ; turn off = 끄다
+@AL
+2 There was a drama about {a country doctor}, when I was {thirteen}, that ran so long the little girl in it grew up and married. | 열세 살 때 시골 의사 드라마가 있었는데, 하도 오래 해서 극 중 꼬마가 커서 결혼까지 했어요.
+2 {My mother} and I watched it on Sundays, with a plate of tangerines, not speaking. | 엄마와 저는 일요일마다 귤 한 접시를 놓고 말없이 봤어요.
+2 It was the longest conversation we had in those years. | 그 시절 우리가 나눈 제일 긴 대화였죠.
+-
+5 What I'd like to describe is the end. | 말하고 싶은 건 마지막 장면이에요.
+5 He's old, he's closing the practice. | 의사는 늙었고, 병원 문을 닫아요.
+5 You see him do it in real time: lights, tap, coat, key. | 그 과정을 그대로 보여 줘요. 불, 수도꼭지, 외투, 열쇠.
+5 He turns round on the step, and it's snowing, and there they are, all of them, the whole cast, each one holding {a bowl with a saucer on it}. | 계단에서 돌아서면 눈이 오고, 거기 다들 있어요. 출연자 전부가, 접시로 덮은 그릇을 하나씩 들고요.
+5 You wait for somebody to say it. | 누가 말해 주길 기다리게 돼요.
+5 No one does. One of the children sneezes. | 아무도 안 해요. 아이 하나가 재채기를 하고요.
+5 And he looks at them for what must be fifteen seconds, which on television is a year, and gets the key out again. | 의사는 15초쯤 그들을 바라봐요. 텔레비전에서는 1년이죠. 그리고 열쇠를 다시 꺼내요.
+-
+17 I've seen better things since, cleverer things. | 그 뒤로 더 좋은 것도, 더 영리한 것도 봤어요.
+17 But that one leaked. | 하지만 그건 화면 밖으로 새어 나왔어요.
+10 The music was still going when {my mother} got up, ladled out some soup, put a saucer over it, and went down to {Mr. Bang} on the second floor, who'd been a widower since April and to whom, as far as I knew, she'd never spoken. | 음악이 끝나기도 전에 엄마가 일어나 국을 뜨고, 접시를 덮어서, 2층 방 아저씨 댁으로 내려가셨어요. 4월에 아내를 여읜 분인데, 제가 알기로 말 한번 나눈 적 없는 사이였죠.
+20 I couldn't tell you who played the doctor. | 의사 역이 누구였는지는 몰라요.
+20 I could draw you those stairs, though, and tell you which one creaked. | 하지만 그 계단은 그릴 수도 있고, 몇 번째 칸이 삐걱거렸는지도 말할 수 있어요.
++ in real time = 실시간으로, 그대로 ; as far as I knew = 내가 알기로는 ; turn round = 돌아서다 ; the whole cast = 출연자 전부
+
+## games:R2
+? 얼마나 자주, 얼마 동안? / 언제 어디서 하나요? / 누구와 하나요? / 하고 나면?
+@IM2
+4 I play games {four days a week}. | 저는 일주일에 네 번 게임을 해요.
+4 I usually play for {one hour}. | 보통 한 시간 해요.
+4 I start at {nine}, after dinner. | 저녁 먹고 아홉 시에 시작해요.
+4 I play on {the living room floor} with a big pillow. | 큰 쿠션을 깔고 거실 바닥에서 해요.
+4 {My younger brother} plays with me. | 남동생이 같이 해요.
+4 He lives in {another city}, so we talk online. | 다른 도시에 살아서 온라인으로 얘기해요.
+4 He always shouts! | 늘 소리를 질러요!
+20 After the game, I feel good, and I sleep well. | 게임하고 나면 기분이 좋고 잠도 잘 와요.
++ four days a week = 일주일에 네 번 ; sleep well = 잘 자다
+@IH
+4 I play on {Tuesdays and Thursdays} from nine to ten thirty, and yes, it's in my calendar. | 화요일과 목요일 아홉 시부터 열 시 반까지 해요. 네, 달력에 적어 놨어요.
+9 When I had no rule, I once looked up and it was {the next day}. | 규칙이 없을 때는 고개를 들어 보니 다음 날이었던 적도 있거든요.
+4 I play in {the corner of my bedroom}, with headphones on and the light off, and I've got {a chair} that cost more than my bed. | 방 한쪽에서 헤드폰을 쓰고 불을 끄고 하는데, 침대보다 비싼 의자가 있어요.
+-
+4 There are {four of us}, and we've known each other since {the army}. | 넷이서 하는데, 군대 때부터 아는 사이예요.
+4 One is a teacher, one drives a truck, and one has {twins}, so we never know if he'll be there. | 한 명은 교사, 한 명은 트럭 기사, 한 명은 쌍둥이 아빠라 올 수 있을지 늘 몰라요.
+4 We play badly, but we've been doing it for {eight years}. | 다들 못하는데 8년째 하고 있어요.
+-
+4 At ten thirty somebody says "last one," and then we play two more. | 열 시 반이 되면 누가 "막판" 하고, 그러고 두 판을 더 해요.
+17 To be honest, I think the game is just what our hands do while we talk. | 솔직히 게임은 얘기하는 동안 손이 하는 일일 뿐인 것 같아요.
+10 The week the teacher's father died, we all came online at nine as usual, and nobody pressed start. | 교사 친구의 아버지가 돌아가신 주에도 우리는 평소처럼 아홉 시에 접속했고, 아무도 시작을 안 눌렀어요.
+20 We stayed until two. That one wasn't in the calendar. | 새벽 두 시까지 있었어요. 그건 달력에 없던 일이었죠.
++ as usual = 평소처럼 ; to be honest = 솔직히 ; with headphones on = 헤드폰을 쓰고 
+@AL
+4 {Tuesdays and Thursdays}, nine till half past ten, and it's in the calendar as "dentist," because my colleagues can see my calendar. | 화요일과 목요일, 아홉 시부터 열 시 반까지예요. 달력에는 '치과'로 돼 있어요. 동료들이 제 달력을 볼 수 있거든요.
+9 There used to be no hours. Then one night I got up for a glass of water, and there were people going to work. | 예전에는 정해진 시간이 없었어요. 그러다 어느 날 물 마시러 일어났는데, 밖에 출근하는 사람들이 있더라고요.
+4 So, hours. | 그래서 시간을 정했죠.
+4 And {a proper chair}, in the corner of the bedroom, about which I've been told I speak too warmly. | 그리고 방구석의 제대로 된 의자요. 제가 그 의자 얘기를 너무 다정하게 한대요.
+-
+4 It's the same {four} it's been since {the army}. | 군대 때부터 같은 네 명이에요.
+4 There's a primary school teacher, {a man who drives a refrigerated truck}, me, and Dongha, who has {twins} and plays the entire evening in a whisper, so that you'll be under heavy fire and hear, very softly, "Behind you." | 초등학교 교사, 냉동 트럭 기사, 저, 그리고 쌍둥이 아빠 동하예요. 동하는 저녁 내내 속삭여서, 총알이 빗발치는데 아주 나직하게 "뒤에" 하는 소리가 들려요.
+14 We're bad. I should make that clear. | 우리는 못해요. 분명히 해 둘게요.
+14 In {eight years} we've come up against children who apologized to us. | 8년 동안 상대편 아이들이 미안하다고 한 적도 있어요.
+-
+4 At ten thirty somebody says "last one," and it's never been true. | 열 시 반에 누가 "막판" 하는데, 진짜였던 적은 없어요.
+17 My wife asked me what we find to do in there for so long, and I tried to think what we'd actually played. | 아내가 거기서 그렇게 오래 뭘 하느냐고 묻길래, 실제로 무슨 게임을 했나 떠올려 봤어요.
+17 What I remembered was the truck driver's divorce, and the twins' first tooth. | 기억나는 건 트럭 기사 친구의 이혼, 쌍둥이의 첫 이였어요.
+10 In {March} the teacher lost his father. Nine o'clock came, we were all there, four little green lights, and no one pressed start. | 3월에 교사 친구가 아버지를 여의었어요. 아홉 시가 됐고, 우리는 다 있었어요. 초록 불 네 개. 아무도 시작을 안 눌렀죠.
+20 It got to two in the morning. I put it in as "dentist." It had taken a while. | 새벽 두 시가 됐어요. 달력에는 '치과'라고 적었어요. 오래 걸린 치료였죠.
++ make that clear = 분명히 해 두다 ; come up against = ~을 상대하다 ; take a while = 시간이 걸리다 ; the entire evening = 저녁 내내
+
+## chores:Q1
+? 누가 무엇을 하는지? / 규칙이 있는지? / 안 하면 어떻게 되는지? / 마무리로 할 말은?
+@IM2
+0 Three people! That's a good team. | 세 명이요! 좋은 팀이네요.
+7 Who does {the dishes}? | 설거지는 누가 해요?
+7 Do you like {your job}? | 맡은 일이 마음에 드세요?
+7 Do you change jobs {every week}? | 매주 바꿔서 해요?
+2 I live alone, so I do everything. | 저는 혼자 살아서 다 해요.
+2 I really hate {cleaning the bathroom}. | 화장실 청소가 정말 싫어요.
+7 What happens when someone forgets? | 누가 깜빡하면 어떻게 돼요?
+7 Who is the laziest person? | 누가 제일 게을러요?
+24 You don't have to answer that one! | 그건 대답 안 하셔도 돼요!
++ change jobs = 맡은 일을 바꾸다 ; do everything = 다 하다
+@IH
+0 I'm jealous already, because in my house the person who should have done it is always me. | 벌써 부럽네요. 우리 집에서 그 일을 했어야 할 사람은 늘 저거든요.
+7 How did you decide who does what? | 누가 뭘 할지 어떻게 정하셨어요?
+7 Did you sit down and talk about it, or did it just happen? | 앉아서 얘기하셨어요, 아니면 저절로 정해졌어요?
+2 With my old roommates we used {a wheel made of a pizza box}, and it always stopped on the same person. | 예전 룸메이트들과는 피자 상자로 만든 돌림판을 썼는데, 늘 같은 사람한테 멈췄어요.
+-
+7 Which job does nobody want? | 아무도 안 하려는 일은 뭐예요?
+7 In that case, how do you make it fair? | 그럴 땐 어떻게 공평하게 해요?
+7 And do all three of you mean the same thing when you say "clean"? | 그리고 세 분이 말하는 '깨끗하다'가 같은 뜻이에요?
+9 That's where our trouble started. | 우리는 거기서 문제가 시작됐거든요.
+-
+7 I'm also curious about what happens when somebody doesn't do their part. | 누가 자기 몫을 안 하면 어떻게 되는지도 궁금해요.
+7 Do you say it, do you write a note, or do you just wash things very loudly? | 말을 해요, 쪽지를 써요, 아니면 아주 시끄럽게 설거지를 해요?
+2 I was {a loud washer}. | 저는 시끄럽게 하는 쪽이었어요.
+24 If you've found a better way, please tell me, and I'll send it to two people I used to live with. | 더 좋은 방법이 있으면 알려 주세요. 예전에 같이 살던 두 사람한테 보낼게요.
++ who does what = 누가 뭘 하는지 ; in that case = 그럴 때는 ; do their part = 자기 몫을 하다 ; make it fair = 공평하게 하다
+@AL
+0 Three's the interesting number. With two it's an argument; with three there's a jury. | 셋이라는 게 재미있네요. 둘이면 말싸움인데, 셋이면 배심원이 생기잖아요.
+7 How's it organized, and by whom? | 어떻게 나누고, 누가 정했어요?
+7 Is there a chart, or is there simply one of you who can't bear it first? | 표가 있어요, 아니면 그냥 먼저 못 참는 한 사람이 있어요?
+2 I lived with two others for {four years}, and we had {a wheel}, made from the lid of a pizza box, which over time developed a strong preference for {Minho}. | 저는 4년 동안 셋이 살았는데, 피자 상자 뚜껑으로 만든 돌림판이 점점 민호만 가리키게 됐어요.
+-
+7 Then the question I'd put to each of you separately: what counts as done? | 그다음은 세 분께 따로따로 묻고 싶은 거예요. 어디까지 하면 다 한 거예요?
+9 Because I've known people who'd wash a pan and leave the sponge in it, and sleep. | 냄비를 씻고 수세미를 그 안에 둔 채로 잘 자는 사람도 봤거든요.
+7 Is there a job so awful that it's got its own name? | 너무 끔찍해서 이름까지 붙은 일이 있어요?
+2 Ours was "{the drain}," and one said it quietly. | 우리는 '하수구'였는데, 다들 작은 소리로 말했어요.
+-
+7 And when somebody lets the side down, what form does it take? | 그리고 누가 자기 몫을 안 하면, 어떤 식으로 표현해요?
+7 Words, notes, or the slightly too loud putting away of plates? | 말로, 쪽지로, 아니면 접시를 살짝 시끄럽게 치우는 걸로?
+2 I was plates. | 저는 접시 쪽이었어요.
+17 I regret it now, since I've had my own kitchen for {two years}, and it's spotless, and there's nobody to be furious with. | 지금은 후회해요. 2년째 제 부엌이 있는데, 티끌 하나 없고, 화낼 사람도 없거든요.
+24 Do tell me what works, and I'll pass it on to Minho. | 잘되는 방법이 있으면 꼭 알려 주세요. 민호한테 전할게요.
+24 He's kept the wheel. He says he misses being chosen. | 민호가 돌림판을 갖고 있어요. 뽑히던 때가 그립대요.
++ count as done = 다 한 것으로 치다 ; pass it on = 전해 주다 ; over time = 시간이 지나면서 ; let the side down = 자기 몫을 못 하다
+
+## holidays:Q1
+? 어떤 명절인지? / 가족은 무엇을 하는지? / 무엇을 먹는지? / 마무리로 할 말은?
+@IM2
+0 A big holiday next month? Tell me about it! | 다음 달에 큰 명절이요? 얘기해 주세요!
+7 What is the name of the holiday? | 명절 이름이 뭐예요?
+7 How many days do you rest? | 며칠 쉬어요?
+7 What food do people make? | 어떤 음식을 만들어요?
+2 In my country, we make {dumplings}. | 우리나라에서는 만두를 만들어요.
+2 Mine are always ugly. | 제 만두는 늘 못생겼어요.
+7 Do children get {money or presents}? | 아이들은 돈이나 선물을 받아요?
+7 Will you visit your family? | 가족을 만나러 가세요?
+24 I hope you have a wonderful holiday! | 즐거운 명절 보내세요!
++ get presents = 선물을 받다 ; visit your family = 가족을 만나러 가다
+@IH
+0 I collect other countries' holidays, so I'm very happy that you brought this up. | 저는 다른 나라 명절 얘기를 모으는 사람이라, 말씀해 주셔서 정말 반가워요.
+7 What's it called, and what are people celebrating? | 이름이 뭐고, 무엇을 기념하는 날이에요?
+7 Does the whole country stop, or do the shops stay open? | 온 나라가 쉬어요, 아니면 가게는 열어요?
+-
+7 What does your kitchen look like at {ten in the morning} on that day? | 그날 아침 열 시, 댁의 부엌은 어떤 모습이에요?
+7 Who's in charge, and who's pretending to help? | 누가 지휘하고, 누가 돕는 척해요?
+2 In my family it's {my uncle} who pretends. He's been peeling the same {pear} since 2010. | 우리 집은 삼촌이에요. 2010년부터 같은 배를 깎고 계세요.
+7 Is there a dish that nobody really likes but everybody makes? | 아무도 안 좋아하는데 다들 만드는 음식도 있어요?
+-
+7 Finally, if a visitor came next month, what mistake would they make? | 마지막으로, 다음 달에 외국인이 가면 어떤 실수를 할까요?
+2 In Korea, people come for {our New Year} and find that every restaurant they wanted is closed. | 한국에서는 설에 놀러 왔다가, 가려던 식당이 다 문을 닫은 걸 알게 되거든요.
+24 I hope there's a lot of noise at your house. | 댁이 아주 시끌벅적하면 좋겠어요.
+24 If there's an extra dish nobody likes, I'd be glad to try it. | 아무도 안 좋아하는 음식이 남으면 제가 먹어 볼게요.
++ bring this up = 이 얘기를 꺼내다 ; be in charge = 지휘하다 ; pretend to help = 돕는 척하다 ; stay open = 계속 문을 열다
+@AL
+0 Next month! Then somewhere a person's already making a list and sighing. | 다음 달이요! 그럼 어디선가 벌써 누군가 목록을 만들며 한숨을 쉬고 있겠네요.
+7 Which holiday is it, and what's it officially about? | 어떤 명절이고, 공식적으로는 무슨 날이에요?
+7 And unofficially? | 비공식적으로는요?
+9 Ours is officially about ancestors and unofficially about {traffic}. | 우리 명절은 공식적으로는 조상님, 비공식적으로는 교통 체증에 관한 날이거든요.
+-
+7 Take me into a kitchen, about ten, on the day itself. | 당일 아침 열 시쯤의 부엌으로 데려가 주세요.
+7 Who's giving orders, who's crying over the onions, and who's found a small task and is making it last? | 누가 지시하고, 누가 양파 때문에 울고, 누가 작은 일 하나를 붙잡고 시간을 끌어요?
+2 That's {my uncle}, at ours. He peels {a pear}. It comes off in one ribbon and takes him until lunch. | 우리 집은 삼촌이에요. 배를 하나 깎는데, 껍질이 한 줄로 끊기지 않고 나오고, 점심때까지 걸려요.
+7 And is there a dish on every table in the country that not one person would defend? | 그리고 온 나라 상에 오르는데 아무도 편들지 않는 음식도 있어요?
+-
+7 What I'd like best, though, is the part that isn't in the guidebook. | 하지만 제일 듣고 싶은 건 여행 책에 안 나오는 얘기예요.
+7 What do you do the day after, for instance, when it's over and there's all that food? | 이를테면 다 끝나고 음식만 잔뜩 남은 다음 날에는 뭘 하세요?
+9 I think that's the real holiday. | 저는 그게 진짜 명절 같거든요.
+2 At ours, the whole family lies on one floor in yesterday's clothes, eating cold {pancakes}, and nobody's anybody's daughter-in-law. | 우리 집은 온 식구가 어제 입은 옷 그대로 바닥에 누워 식은 전을 먹어요. 그날은 누구도 누구의 며느리가 아니에요.
+7 Is there room for a stranger on the day after? | 그 다음 날, 낯선 사람 한 명 낄 자리가 있을까요?
+24 I'd miss the ceremony gladly. I'd come for the floor. | 행사는 놓쳐도 좋아요. 저는 바닥에 누우러 갈게요.
++ on the day itself = 바로 당일에 ; make it last = 오래 끌다 ; for instance = 이를테면 ; the day after = 그 다음 날
+
+## instrument:R2
+? 언제, 얼마나 연습하나요? / 어디서 하나요? / 무엇부터 하나요? / 하기 싫은 날은?
+@IM2
+4 I practice {the ukulele} every evening. | 저는 매일 저녁 우쿨렐레를 연습해요.
+4 I play for {thirty minutes} in my room. | 방에서 30분 동안 쳐요.
+4 First, I warm up my fingers. | 먼저 손가락을 풀어요.
+4 Next, I play {an easy song}. | 그다음 쉬운 곡을 쳐요.
+4 Then I practice {a hard song} very slowly. | 그리고 어려운 곡을 아주 천천히 연습해요.
+4 I make a lot of mistakes. | 많이 틀려요.
+4 On tired days, I play only one song. | 피곤한 날에는 한 곡만 쳐요.
+20 My dog leaves when I start! | 제가 시작하면 강아지가 나가요!
++ warm up = 풀다, 준비 운동을 하다 ; make a lot of mistakes = 많이 틀리다
+@IH
+4 I practice {the clarinet} between seven and seven forty in the evening, because the woman upstairs goes to {her choir} then. | 저녁 일곱 시부터 일곱 시 사십 분까지 클라리넷을 연습해요. 윗집 분이 그때 합창단에 가시거든요.
+4 I do it {five days a week}, because a little every day is better than three hours on Sunday. | 일주일에 닷새 해요. 매일 조금이 일요일 세 시간보다 낫거든요.
+-
+4 I play in {the bathroom}. | 저는 화장실에서 연습해요.
+9 The sound is beautiful in there, and I need that at the beginning. | 거기서는 소리가 예쁘게 나는데, 시작할 때는 그게 필요해요.
+4 For the first ten minutes I only play long notes, which is boring for everybody. | 처음 10분은 긴 음만 부는데, 누구한테나 지루한 소리예요.
+4 Then I choose the four worst bars of a piece and repeat them until my mouth is tired. | 그다음 곡에서 제일 안 되는 네 마디를 골라 입이 지칠 때까지 반복해요.
+4 The last five minutes are for something I can already play, so that I finish happy. | 마지막 5분은 이미 불 줄 아는 걸 해서, 기분 좋게 끝내요.
+-
+4 There are days when I don't want to do it. | 하기 싫은 날도 있어요.
+4 On those days I make a deal with myself: just put it together and play one note. | 그런 날에는 저 자신과 약속해요. 조립해서 딱 한 음만 불자고요.
+4 I've never stopped after one. | 한 음에서 멈춘 적은 없어요.
+20 Last month the woman upstairs told me that she'd quit the choir in {March}. She just goes for a walk. | 지난달에 윗집 분이 합창단은 3월에 그만뒀다고 하시더라고요. 그냥 산책을 나가신대요.
++ make a deal with = ~와 약속하다 ; put it together = 조립하다 ; a little every day = 매일 조금씩 ; go for a walk = 산책 가다
+@AL
+4 {Seven till seven forty}, five evenings a week, and the time was chosen by {the woman upstairs}, though I didn't know it. | 일주일에 닷새, 일곱 시부터 일곱 시 사십 분까지예요. 이 시간은 윗집 분이 정한 셈인데, 저는 몰랐어요.
+4 It's {a clarinet}. I took it up at {thirty-eight}. | 클라리넷이고, 서른여덟에 시작했어요.
+-
+4 I do it in {the bathroom}, standing in the dry bath, because tiles are generous. | 화장실의 마른 욕조 안에 서서 해요. 타일은 너그럽거든요.
+4 First come the long notes, ten minutes, one breath each. | 먼저 긴 음을 10분, 한 음에 한 숨씩 불어요.
+17 It's like sweeping. | 비질 같은 거예요.
+4 Then the bad place. Every piece has one, three or four bars where I hurry, and I go round and round in there, slower each time, until it stops being frightening and is only a few notes. | 그다음은 안 되는 자리예요. 곡마다 제가 서두르는 서너 마디가 있는데, 거기를 점점 느리게 돌고 또 돌면, 어느새 무섭지 않고 그냥 음 몇 개가 돼요.
+4 And I finish on something I could play in my sleep. | 마지막은 자면서도 불 수 있는 걸로 끝내요.
+9 A teacher told me that. You ought to leave the room wanting to come back to it. | 선생님이 알려 주셨어요. 다시 오고 싶은 마음으로 방을 나서야 한다고요.
+-
+4 On the evenings I can't face it, the rule is one note. | 도저히 못 하겠는 저녁에는 한 음이 규칙이에요.
+4 I've to put it together, wet the reed, and play one note, and then I'm free to go. | 조립하고, 리드를 적시고, 한 음을 불면, 가도 돼요.
+4 I've never once gone. | 한 번도 가 버린 적은 없어요.
+5 I always told people how lucky I was that {Mrs. Seo} had choir at seven. | 저는 서 여사님이 일곱 시에 합창단에 가셔서 운이 좋다고 늘 말하고 다녔어요.
+5 In {June} I met her on the stairs and asked what they were singing. | 6월에 계단에서 만나 요즘 무슨 노래를 하시느냐고 여쭤봤죠.
+5 She'd left the choir two years before. "I walk," she said. "It's done me a lot of good." | 합창단은 2년 전에 그만두셨대요. "그냥 걸어요. 덕분에 건강해졌어요" 하시더라고요.
+20 I've got the bad place nearly right now. She came to hear it. She asked to stand in the hall. | 이제 안 되던 자리도 거의 돼요. 서 여사님이 들으러 오셨는데, 복도에서 듣겠다고 하셨어요.
++ take it up = (취미로) 시작하다 ; in my sleep = 자면서도 ; do me good = 나에게 좋다 ; can't face it = 도저히 못 하겠다
+
+## freetime:I1
+? 왜 시간이 없나요? / 무엇이 시간을 뺏나요? / 주변의 예는? / 어떻게 하면 좋을까요?
+@IM2
+0 People don't have free time because they work a lot. | 일을 많이 해서 여유 시간이 없어요.
+9 Many people work until {eight}. | 여덟 시까지 일하는 사람이 많아요.
+9 Going home takes {one hour}. | 집에 가는 데 한 시간이 걸려요.
+9 Then they cook and clean. | 그다음 요리하고 청소해요.
+10 {My brother} has two free hours a day. | 형은 하루에 자유 시간이 두 시간이에요.
+10 He looks at {his phone} for two hours! | 그 두 시간 동안 휴대폰을 봐요!
+4 I leave my phone in {my bag}. | 저는 휴대폰을 가방에 둬요.
+20 Then the evening feels longer. | 그러면 저녁이 더 길게 느껴져요.
++ feel longer = 더 길게 느껴지다 ; take one hour = 한 시간이 걸리다
+@IH
+0 The simple answer is long hours, but we actually work less than {our parents} did. | 간단히 말하면 근무 시간이 길어서지만, 사실 부모님 세대보다는 덜 일하거든요.
+9 I think the problem is that free time has been cut into small pieces. | 문제는 여유 시간이 잘게 쪼개졌다는 거라고 생각해요.
+9 You have {ten minutes} here and {fifteen minutes} there, and at the end of the day somebody from work sends a message with "no rush" in it. | 여기 10분, 저기 15분이 생기고, 하루가 끝날 때쯤 회사에서 "급한 건 아니에요"라는 메시지가 와요.
+-
+10 {A friend of mine} wrote down everything she did for one week. | 친구가 일주일 동안 한 일을 다 적어 봤어요.
+10 She had told everybody that she had no time at all, and it came to {nineteen hours}. | 시간이 하나도 없다고 했었는데, 합쳐 보니 열아홉 시간이었어요.
+10 The longest piece was {twenty-two minutes}. | 제일 긴 조각은 22분이었고요.
+-
+4 So she started to protect one evening. | 그래서 저녁 하나를 지키기 시작했어요.
+4 On {Wednesdays} she turns her phone off at seven, and people know it. | 수요일에는 일곱 시에 휴대폰을 끄고, 다들 그걸 알아요.
+14 Not everybody can do that, of course, and somebody with {two jobs} needs money, not advice. | 물론 모두가 할 수 있는 건 아니고, 두 가지 일을 하는 사람에게는 조언이 아니라 돈이 필요하죠.
+20 But she's built {a small boat} in her living room, and she's now looking for a way to get it out. | 하지만 친구는 거실에서 작은 배를 만들었고, 지금은 그걸 꺼낼 방법을 찾고 있어요.
++ cut into pieces = 조각으로 쪼개다 ; at the end of the day = 하루가 끝날 때 ; no rush = 급하지 않다 ; get it out = 꺼내다
+@AL
+0 If you'd asked {my father}, he'd have said he had none, and he'd have been right; he worked six days and slept the seventh. | 아빠한테 물었다면 여유 시간이 없다고 하셨을 거고, 맞는 말이에요. 엿새 일하고 이레째는 주무셨으니까요.
+9 I work five, and I say it too, and I'm not sure I've the right. | 저는 닷새 일하는데도 같은 말을 하고, 그럴 자격이 있는지는 모르겠어요.
+9 What's happened to mine is that it's been crumbled. | 제 시간은 부스러졌거든요.
+9 It's all there. It's just that no piece of it is large enough to pick up. | 다 있긴 한데, 집어 들 만큼 큰 조각이 없어요.
+-
+10 {A friend}, who's an accountant and couldn't help herself, logged a week of it in quarter hours. | 회계사인 친구가 직업병을 못 참고 일주일을 15분 단위로 기록했어요.
+10 She'd have sworn to nothing. It was {nineteen hours}. | 하나도 없다고 장담했는데, 열아홉 시간이었어요.
+10 The longest unbroken stretch was {twenty-two minutes}, and she'd spent it, according to the log, "looking for something to watch." | 끊기지 않은 제일 긴 시간이 22분이었고, 기록에 따르면 그때 "볼 것을 고르고" 있었대요.
+9 And the rest had been nibbled at the edges, by messages that say "no rush." | 나머지는 "급한 건 아니에요"라는 메시지가 가장자리부터 갉아 먹었고요.
+9 Nothing's so tiring as a thing that isn't urgent and has been mentioned. | 급하지 않은데 일단 들어 버린 일만큼 피곤한 것도 없어요.
+-
+4 Her solution was {Wednesday}. | 친구의 해법은 수요일이었어요.
+4 From seven o'clock she's unreachable, and it's so well known that people have begun to say "Wednesday" as a verb. | 일곱 시부터는 연락이 안 되는데, 하도 유명해서 다들 '수요일하다'라고 말할 정도예요.
+14 I don't offer it as a cure. If you're on two jobs and a night bus, what you're short of isn't discipline. | 만병통치약이라는 건 아니에요. 두 가지 일을 하고 심야 버스를 타는 사람에게 모자란 건 의지가 아니니까요.
+17 But for those of us who were robbed of it in small coins, one whole note's worth guarding. | 하지만 잔돈으로 조금씩 도둑맞은 우리 같은 사람에게는, 지폐 한 장은 지킬 가치가 있어요.
+20 She's built {a boat}. It's in the living room, it's beautiful, and it's eleven centimeters wider than the door. | 친구는 배를 만들었어요. 거실에 있고, 아름답고, 문보다 11센티미터 넓어요.
++ be short of = ~이 모자라다 ; according to = ~에 따르면 ; can't help herself = 참지 못하다 ; worth guarding = 지킬 가치가 있는
+
+## hiking:D1
+? 어떤 산인가요? / 어떻게 가나요? / 올라가는 길은? / 꼭대기에는 무엇이 있나요?
+@IM2
+0 My favorite mountain is {Mount Gyeyang}. | 제가 제일 좋아하는 산은 계양산이에요.
+3 It's {twenty minutes} from my house by bus. | 집에서 버스로 20분이에요.
+3 It isn't very high. | 별로 높지 않아요.
+3 The path starts next to {a temple}. | 길은 절 옆에서 시작돼요.
+3 There are many {pine trees}, and the air smells good. | 소나무가 많고 공기 냄새가 좋아요.
+3 Near the top, there are {a lot of stairs}. | 정상 근처에는 계단이 많아요.
+3 From the top, I can see {the airport}. | 꼭대기에서는 공항이 보여요.
+20 I like to watch the planes and eat {an orange}. | 비행기를 보면서 귤 먹는 걸 좋아해요.
++ next to = ~ 옆에 ; near the top = 정상 근처에
+@IH
+0 It's a hill, if I'm honest, but I've been up it more than {two hundred times}, so I call it my mountain. | 솔직히 언덕인데, 200번 넘게 올라가서 제 산이라고 불러요.
+3 It's at the end of {the number 9 bus line}, so you can't miss it: when the driver turns off the engine, you're there. | 9번 버스 종점에 있어서 놓칠 수가 없어요. 기사님이 시동을 끄면 도착한 거예요.
+3 The path begins behind {a hardware store}, between vegetable gardens. | 길은 철물점 뒤에서 시작돼서 텃밭 사이를 걸어요.
+-
+3 Then the trees close over your head, and it gets quiet and about three degrees cooler. | 그러다 나무가 머리 위를 덮으면, 조용해지고 3도쯤 시원해져요.
+3 In the middle there's a spring where somebody has left {six plastic cups} on a branch, and they've been the same six for years. | 중간에 약수터가 있는데, 누가 나뭇가지에 플라스틱 컵 여섯 개를 걸어 놨고, 몇 년째 그 여섯 개예요.
+-
+3 The last part is steep rock with a rope. | 마지막은 밧줄이 있는 가파른 바위예요.
+3 At the top there's no big sign, only {a flat stone} for about four people. | 꼭대기에는 큰 표지도 없고, 네 명쯤 앉을 평평한 돌만 있어요.
+3 You can see {the river} on one side and my apartment on the other. | 한쪽으로는 강이, 다른 쪽으로는 우리 아파트가 보여요.
+20 I always look for my window, and once I'd left the light on, and I was strangely happy to see it. | 늘 우리 집 창문을 찾는데, 한번은 불을 켜 두고 나와서, 그 불빛을 보고 이상하게 기뻤어요.
++ if I'm honest = 솔직히 말하면 ; can't miss it = 놓칠 수가 없다 ; get quiet = 조용해지다 ; leave the light on = 불을 켜 두다
+@AL
+0 No one's ever written a poem about it, and on some maps it's just {a number}. | 이 산을 두고 시를 쓴 사람은 없고, 어떤 지도에는 그냥 숫자로 나와요.
+3 {Two hundred and twelve meters}. | 212미터요.
+3 You take {the number 9} until the driver switches off the engine and looks at you in his mirror, and then you go round behind {a hardware store}, past some cabbages, and it begins without saying so. | 9번 버스를 타고 기사님이 시동을 끄고 거울로 쳐다볼 때까지 간 다음, 철물점 뒤로 돌아 배추밭을 지나면, 아무 표시도 없이 시작돼요.
+-
+3 It's about eleven minutes up. There's a bend, the oaks close over you, and it's as if somebody had shut a window: no road, no school bell, three degrees cooler. | 11분쯤 올라가면 굽이가 하나 있고, 참나무가 머리 위를 덮는데, 누가 창문을 닫은 것 같아요. 차 소리도 학교 종도 없고 3도쯤 시원해요.
+3 Farther on there's a spring, with {six plastic cups} hung on a branch. | 조금 더 가면 약수터가 있고, 나뭇가지에 플라스틱 컵 여섯 개가 걸려 있어요.
+17 They've been there all the years I've been going, they've never been stolen, and I've never seen who washes them. | 제가 다닌 내내 있었는데, 도둑맞은 적도 없고, 누가 씻는지 본 적도 없어요.
+-
+3 Then a rope, which is mostly for show, and you're up. | 그다음은 거의 장식인 밧줄이고, 그러면 정상이에요.
+3 There's {one flat stone}. It seats four, or two who've quarreled. | 평평한 돌이 하나 있는데, 네 명이 앉거나, 싸운 두 명이 앉아요.
+3 The river's on the left, very grand, and nobody looks at it, because on the right you can see where you live. | 왼쪽의 강은 아주 웅장한데 아무도 안 봐요. 오른쪽에 자기 집이 보이거든요.
+10 Everyone who gets up there does the same thing: they point, and they count windows. | 올라온 사람은 다 똑같이 해요. 손가락으로 가리키고, 창문을 세죠.
+10 One winter evening I found mine by the lamp I'd forgotten to turn off. | 어느 겨울 저녁에는 끄는 걸 잊은 등 덕분에 우리 집을 찾았어요.
+20 I'd been in a low sort of mood, and it looked exactly like a place where someone was expecting me. | 좀 가라앉은 날이었는데, 꼭 누가 저를 기다리는 집 같았어요.
+20 I leave it on now, on purpose, when I go. | 이제는 갈 때 일부러 켜 두고 가요.
++ on purpose = 일부러 ; as if = 마치 ~인 것처럼 ; for show = 보여 주기용으로 ; farther on = 더 가면
+
+## banks:I1
+? 가장 큰 걱정은? / 왜 그런가요? / 주변의 예는? / 어떻게 하고 있나요?
+@IM2
+0 People worry about {fake bank messages}. | 사람들은 가짜 은행 메시지를 걱정해요.
+9 Everything is on the phone now. | 이제 모든 게 휴대폰에 있어요.
+9 One wrong click can take {your money}. | 한 번 잘못 누르면 돈이 나갈 수 있어요.
+10 {My aunt} got a message about {a package}. | 이모가 택배 메시지를 받으셨어요.
+10 She clicked it, and {500 dollars} disappeared. | 눌렀더니 500달러가 사라졌어요.
+4 Now she doesn't open links. | 이제 이모는 링크를 안 여세요.
+4 She calls me first! | 먼저 저한테 전화하세요!
+20 I don't mind, because we talk more now. | 괜찮아요. 얘기를 더 많이 하게 됐거든요.
++ one wrong click = 한 번 잘못 누르는 것 ; I don't mind = 괜찮다
+@IH
+0 With banking apps, I think the deepest worry is that there's nobody there. | 은행 앱에서 가장 큰 걱정은, 거기 사람이 없다는 것 같아요.
+9 If something goes wrong with your money, you get a list of common questions, and yours isn't on it. | 돈에 문제가 생기면 자주 묻는 질문 목록이 나오는데, 내 질문은 거기 없거든요.
+9 And if you press the wrong name, the money's gone in a second. | 이름을 잘못 누르면 돈은 1초 만에 가 버리고요.
+-
+10 {My grandfather} feels this more than anybody. | 할아버지가 누구보다 그걸 크게 느끼세요.
+10 He used to go to the bank on the first of every month, in a tie, to have his bankbook printed. | 예전에는 매달 1일에 넥타이를 매고 은행에 가서 통장을 정리하셨어요.
+10 When {the branch in his town} closed, I put the app on his phone and showed him his money. | 동네 지점이 문을 닫자, 제가 휴대폰에 앱을 깔고 잔액을 보여 드렸어요.
+10 He looked at it politely and asked, "But who checks it?" | 할아버지는 예의 바르게 보시고 "근데 이건 누가 확인하니?" 하셨어요.
+-
+4 People deal with it in small ways. | 사람들은 작은 방법으로 대처해요.
+4 They set {a daily limit}, they keep their savings in a different bank from the app, and they send one dollar first and call to ask if it came. | 하루 이체 한도를 정하고, 저축은 앱과 다른 은행에 두고, 먼저 1달러를 보낸 뒤 들어왔느냐고 전화해요.
+4 As for my grandfather, now I'm the one who checks. | 할아버지는, 이제 제가 확인해 드려요.
+20 He still wears the tie on the first. | 1일이면 지금도 넥타이를 매세요.
++ go wrong = 문제가 생기다 ; deal with = ~에 대처하다 ; as for = ~은 말하자면 ; in a second = 1초 만에
+@AL
+0 The worry's meant to be hackers, and I dare say it should be, but what I hear people come back to is simpler: there's nobody in there. | 해커를 걱정해야 맞겠지만, 사람들이 자꾸 돌아오는 얘기는 더 단순해요. 앱 안에 아무도 없다는 거죠.
+9 An app's marvelous until the day something odd happens, and then it's a locked shop with the lights on. | 앱은 훌륭하다가도, 이상한 일이 생기는 날이면 불만 켜진 잠긴 가게가 돼요.
+9 You press Help, and it asks you whether you've tried Help. | 도움말을 누르면, 도움말을 눌러 봤느냐고 물어요.
+-
+10 I didn't understand that properly till I set one up for {my grandfather}. | 저는 할아버지께 앱을 깔아 드리고서야 그걸 제대로 이해했어요.
+10 For fifty years he'd gone down on the first of the month, in {a tie}, and handed over the little book, and the machine went zzt, and he'd read the line and say, "Well, there it is." | 50년 동안 매달 1일에 넥타이를 매고 가서 작은 통장을 내밀면, 기계가 지익 소리를 냈고, 한 줄을 읽고 "음, 들어왔네" 하셨어요.
+10 {In April} the branch shut. I put it all on a telephone. | 4월에 지점이 문을 닫았고, 제가 휴대폰에 다 넣어 드렸어요.
+10 He considered his own money for some time and said, "And who's seen this, besides me?" | 당신 돈을 한참 보시더니 "이걸 나 말고 누가 봤니?" 하셨죠.
+17 What he'd had, it turned out, was a witness. | 할아버지에게 있었던 건 증인이었던 거예요.
+-
+4 So people invent their own. | 그래서 사람들은 각자 증인을 만들어 내요.
+4 They send {one dollar} ahead, like a canary, and ring up to ask if it's arrived. They print things. They keep the real savings somewhere with a door. | 카나리아처럼 1달러를 먼저 보내고 도착했는지 전화하고, 종이로 뽑아 두고, 진짜 저축은 문이 있는 곳에 둬요.
+14 It's not very modern, and I used to smile at it. | 요즘 방식은 아니라서, 예전에는 웃었어요.
+4 Now I go down on the first. | 이제는 제가 1일에 내려가요.
+20 He puts on the tie, he shows me the screen, and I say, "Well, there it is." Then he buys lunch. | 할아버지가 넥타이를 매고 화면을 보여 주시면, 제가 "음, 들어왔네요" 해요. 그러면 점심을 사 주세요.
++ come back to = ~으로 돌아오다 ; it turned out = 알고 보니 ; besides me = 나 말고 ; for some time = 한참 동안
+
+## reading:P1
+? 언제 어떻게 시작했나요? / 기억나는 첫 책은? / 누가 줬거나 읽어 줬나요? / 그 뒤로는?
+@IM2
+2 I started reading when I was {ten}. | 저는 열 살 때 책을 읽기 시작했어요.
+2 I broke {my leg}, so I couldn't play outside. | 다리가 부러져서 밖에서 못 놀았거든요.
+5 {My father} gave me a book about {pirates}. | 아빠가 해적 책을 주셨어요.
+5 It was {his book} when he was young. | 아빠가 어릴 때 보시던 책이었어요.
+5 There was {a map} on the first page. | 첫 장에 지도가 있었어요.
+5 I read it {three times}! | 세 번 읽었어요!
+5 Then I asked him for another book. | 그리고 다른 책도 달라고 했어요.
+20 My leg is fine now, and I still read every night. | 이제 다리는 멀쩡하고, 저는 지금도 매일 밤 읽어요.
++ play outside = 밖에서 놀다 ; ask him for = 그에게 ~을 달라고 하다
+@IH
+2 I became a reader because of {a broken television}. | 저는 고장 난 텔레비전 때문에 책을 읽게 됐어요.
+2 I was {eight}, it was the first week of the summer vacation, and my parents said they'd fix it soon. | 여덟 살 여름방학 첫 주였고, 부모님은 곧 고친다고 하셨어요.
+5 After three days of complaining, I found a book on my pillow. | 사흘을 투덜댔더니, 베개 위에 책이 한 권 있었어요.
+5 It was about {a girl who lives in a lighthouse}, and it belonged to {my older sister}, who never lent me anything. | 등대에 사는 여자아이 이야기였는데, 저한테 뭘 빌려준 적이 없는 누나 책이었어요.
+-
+5 She had written "Start at page nine" on a piece of paper. | 종이에 "9쪽부터 읽어"라고 적어 뒀더라고요.
+5 The first eight pages were about the weather, and she knew me. | 첫 여덟 쪽은 날씨 얘기였는데, 누나는 저를 알았던 거죠.
+5 On page nine a ship hits the rocks, and I didn't hear my mother call me for dinner. | 9쪽에서 배가 바위에 부딪히는데, 저는 엄마가 저녁 먹으라고 부르는 소리도 못 들었어요.
+5 By the end of the summer I'd read {everything on her shelf}, always with a note. | 여름이 끝날 때쯤엔 누나 책장을 다 읽었고, 늘 쪽지가 있었어요.
+-
+4 I still start a lot of books at page nine. | 저는 지금도 많은 책을 9쪽부터 읽어요.
+20 Last year I asked my parents about the television. There had been nothing wrong with it. | 작년에 부모님께 그 텔레비전 얘기를 여쭤봤어요. 고장 난 게 아니었대요.
++ belong to = ~의 것이다 ; by the end of the summer = 여름이 끝날 때쯤 ; nothing wrong with = ~에 문제가 없는 ; a piece of paper = 종이 한 장
+@AL
+2 It started with a lie, though I didn't know that until last year. | 시작은 거짓말이었는데, 작년에야 알았어요.
+2 The summer I was {eight}, {our television} broke. | 여덟 살 여름에 텔레비전이 고장 났어요.
+2 My parents were very sorry about it, and they'd get a man in. | 부모님은 아주 안타까워하시며 기사님을 부르겠다고 하셨죠.
+2 I sulked for three days, out loud, in every room, and on the fourth there was a book on my pillow. | 저는 사흘 동안 온 방을 돌며 티 나게 삐쳐 있었고, 나흘째에 베개 위에 책이 있었어요.
+-
+5 It was {my sister's}. She was {twelve}, and she'd once charged me for a pencil. | 누나 거였어요. 열두 살이던 누나는 연필 한 자루에도 저한테 돈을 받던 사람이었는데요.
+5 It was about {a girl who keeps a lighthouse}, and there was a slip of paper in it: "Skip to 9. It's boring till then." | 등대를 지키는 여자아이 이야기였고, 쪽지가 끼워져 있었어요. "9쪽부터 봐. 그 전은 지루해."
+5 I skipped to nine. | 저는 9쪽으로 넘어갔어요.
+5 The next thing I knew, somebody was turning on a lamp over my head. It'd got dark. I'd been out in a boat. | 정신을 차려 보니 누가 머리 위 등을 켜고 있었어요. 날은 어두워졌고, 저는 배를 타고 나가 있었고요.
+5 After that they simply arrived, one at a time, each with its instructions: "Sad dog, be careful." "Don't tell Mom about this one." | 그 뒤로 책이 한 권씩 왔고, 저마다 안내문이 있었어요. "개가 슬퍼, 조심해." "이건 엄마한테 말하지 마."
+-
+17 People talk about falling in love with books, and I suppose I did, but what I'd fallen for first was being known that well by somebody who pretended she couldn't stand me. | 다들 책과 사랑에 빠졌다고 하고 저도 그랬겠지만, 먼저 빠진 건, 저를 못 견디는 척하는 사람이 저를 그렇게 잘 안다는 거였어요.
+5 {Last autumn} I helped my parents move, and there was the television, in the attic. I plugged it in for a joke. | 작년 가을 부모님 이사를 돕는데, 다락에 그 텔레비전이 있길래 장난으로 꽂아 봤어요.
+5 It worked perfectly. My mother found something to do in the other room. | 멀쩡히 나오더라고요. 엄마는 갑자기 다른 방에 볼일이 생기셨고요.
+20 My sister just said, "Page nine," and carried on packing. | 누나는 "9쪽" 한마디 하고 계속 짐을 쌌어요.
++ the next thing I knew = 정신을 차려 보니 ; one at a time = 한 번에 하나씩 ; carry on = 계속하다 ; for a joke = 장난으로
+
+## abroad:Q1
+? 어디로, 언제 가는지? / 준비는 어떤지? / 걱정되는 것은? / 마무리로 할 말은?
+@IM2
+0 A trip to another country? How exciting! | 다른 나라에 가세요? 정말 설레시겠어요!
+7 Which country are you going to? | 어느 나라에 가세요?
+7 How long will you stay? | 얼마나 계세요?
+7 Are you going alone? | 혼자 가세요?
+7 Do you have {your passport}? | 여권은 있으세요?
+2 I forgot mine {last year}. | 저는 작년에 깜빡했어요.
+2 I had to run home! | 집까지 뛰어가야 했어요!
+7 What do you want to eat first? | 제일 먼저 뭘 먹고 싶으세요?
+24 Please send me a picture! | 저한테 사진 보내 주세요!
++ how long = 얼마나 오래 ; run home = 집으로 뛰어가다
+@IH
+0 I envy you a little, because {the month before} a trip is the part I like best. | 조금 부러워요. 저는 떠나기 전 한 달이 제일 좋거든요.
+7 Where are you going, and why there? | 어디로 가시고, 왜 거기예요?
+7 Was it a dream for a long time, or was it a cheap ticket? | 오랜 꿈이었어요, 아니면 표가 쌌어요?
+9 Both are good reasons. | 둘 다 좋은 이유예요.
+-
+7 How are you getting ready for it? | 준비는 어떻게 하고 계세요?
+7 Have you learned some words, like "please" and "without onions"? | '부탁합니다', '양파 빼고' 같은 말은 배우셨어요?
+7 And what's in your bag so far? | 지금까지 가방에는 뭘 넣으셨어요?
+2 On my first trip I took {eleven T-shirts and no socks}. | 저는 첫 여행에 티셔츠 열한 장을 챙기고 양말은 안 챙겼어요.
+-
+7 I'd also like to ask what you're nervous about. | 뭐가 긴장되시는지도 여쭤보고 싶어요.
+7 Is it the flight, the language, or something small that you haven't told anybody? | 비행기요, 말이요, 아니면 아무한테도 말 안 한 작은 거예요?
+9 For me it was {the moving walkway} at the airport, honestly. | 저는 솔직히 공항의 무빙워크였어요.
+24 Whatever happens, keep one ticket or one receipt. | 무슨 일이 있든 표나 영수증 하나는 간직하세요.
+24 Mine's from {a bakery in Prague}, and it's better than all my photos. | 제 건 프라하의 빵집 영수증인데, 사진을 다 합친 것보다 좋아요.
++ get ready for = ~을 준비하다 ; so far = 지금까지 ; whatever happens = 무슨 일이 있든 ; for a long time = 오랫동안
+@AL
+0 Next month! I'm trying not to be unbearable about it, but do you know how lucky you are? | 다음 달이요! 호들갑 떨지 않으려고 하는데, 얼마나 행운인지 아세요?
+9 Everything's going to be strange, even {the light switches}. | 전등 스위치까지, 모든 게 낯설 거예요.
+7 Where's it to be, and who chose it, you or a sale? | 어디로 가시고, 누가 골랐어요? 본인이요, 할인 행사요?
+9 I've no prejudice either way; {the best city of my life} was the cheapest one on a Tuesday. | 어느 쪽이든 좋아요. 제 인생 최고의 도시도 화요일에 제일 싼 곳이었거든요.
+-
+7 How far have you got? | 준비는 어디까지 하셨어요?
+7 Is there a list, is there a list of the lists? | 목록이 있어요, 목록의 목록도 있어요?
+7 Are you a person who's packed already and is now living out of the suitcase? | 벌써 짐을 다 싸서 여행 가방에서 꺼내 입고 사는 분이세요?
+2 I took {eleven shirts and no socks}, so I bought socks in a language I didn't have, by pointing at my own feet, and I've never felt so capable. | 저는 셔츠 열한 장에 양말은 한 켤레도 안 챙겨서, 할 줄 모르는 말로 제 발을 가리켜 양말을 샀어요. 그렇게 유능한 기분은 처음이었죠.
+7 Do you have a phrase yet? | 외운 문장은 있으세요?
+8 I'd learn "I'm sorry, it's my first day." It opens every door. | 저라면 "죄송해요, 오늘이 첫날이에요"를 외우겠어요. 어디서나 통해요.
+-
+7 And what's the silly fear? | 그리고 남들이 웃을 만한 걱정은 뭐예요?
+9 Everyone's got the sensible ones. | 그럴듯한 걱정은 다들 있잖아요.
+2 I was afraid of {the moving walkway}. I walked beside it for four hundred meters with a bag. | 저는 무빙워크가 무서워서, 가방을 들고 그 옆을 400미터 걸었어요.
+7 You can tell me, I'm no one. | 저한테는 말해도 돼요. 아무도 아니니까요.
+24 One bit of advice, and then I'll let you go. | 조언 하나만 하고 놔드릴게요.
+24 Keep something worthless, a receipt, a sugar packet. | 하찮은 걸 하나 간직하세요. 영수증이나 설탕 봉지 같은 거요.
+24 Mine says "2 rolls, 9:14." I couldn't tell you where one of my photographs was taken, but I was there at 9:14. | 제 건 "롤빵 2개, 9시 14분"이라고 돼 있어요. 사진은 어디서 찍었는지도 모르겠는데, 9시 14분에 거기 있었던 건 확실하거든요.
++ either way = 어느 쪽이든 ; how far have you got = 어디까지 했나요 ; live out of the suitcase = 여행 가방에서 꺼내 입고 살다 ; let you go = 놔주다
+
+## cycling:R2
+? 얼마나 자주, 언제 타나요? / 얼마나 멀리 가나요? / 누구와 타나요? / 타고 나서는?
+@IM2
+4 I ride my bike {three times a week}. | 저는 일주일에 세 번 자전거를 타요.
+4 I like {the early morning}, because there are no cars. | 차가 없는 이른 아침이 좋아요.
+4 I go about {five kilometers}. | 5킬로미터쯤 가요.
+4 I turn around at {the old bridge}. | 오래된 다리에서 돌아와요.
+4 On Sundays, I ride with {my uncle}. | 일요일에는 삼촌과 타요.
+4 He is {sixty}, and he is faster than me! | 예순이신데 저보다 빨라요!
+4 After riding, we drink {cold milk}. | 타고 나서는 찬 우유를 마셔요.
+20 It's the best milk of the week. | 일주일 중 제일 맛있는 우유예요.
++ turn around = 돌아서다 ; three times a week = 일주일에 세 번
+@IH
+4 From {April} to November I ride almost every weekday, because I've finally admitted that it's faster than the bus. | 4월부터 11월까지는 평일에 거의 매일 타요. 버스보다 빠르다는 걸 드디어 인정했거든요.
+4 It's {eight kilometers} each way. | 편도 8킬로미터예요.
+4 I leave at {seven ten}, and I'm at my desk by a quarter to eight with my hair flat on one side. | 일곱 시 10분에 나서면, 한쪽 머리가 눌린 채로 여덟 시 15분 전에 자리에 앉아요.
+4 Those rides are alone, and I like them that way. | 그건 혼자 타는데, 그래서 좋아요.
+-
+4 Saturdays are different. | 토요일은 달라요.
+4 I ride with {five people from my street}, and the rule is that the slowest one goes in front. | 우리 골목 사람 다섯 명과 타는데, 제일 느린 사람이 앞에 서는 게 규칙이에요.
+4 So nobody races, and we talk, and we go about {twenty kilometers} to a place with {bean soup}. | 그래서 아무도 경주를 안 하고, 얘기하면서 20킬로미터쯤 콩국집까지 가요.
+4 Nobody has ever been left behind. | 뒤처진 사람은 한 번도 없어요.
+-
+4 When I get home, I wipe the bike before I wash myself. | 집에 오면 저보다 자전거를 먼저 닦아요.
+20 My wife has pointed out that I've never done that for the car, or for the children. | 아내 말로는 차한테도, 애들한테도 그런 적이 없대요.
++ get home = 집에 도착하다 ; point out = 짚어 말하다 ; go in front = 앞에 서다 ; each way = 편도로
+@AL
+4 On weekdays it's transport, and on Saturdays it's something closer to church. | 평일에는 교통수단이고, 토요일에는 예배에 가까워요.
+4 The weekday one's {ten past seven}, alone, {eight kilometers}, {April} till the frost. | 평일은 일곱 시 10분, 혼자, 8킬로미터, 4월부터 서리가 내릴 때까지요.
+4 I've got thirty-five minutes in which nobody can ask me anything, and I arrive with one side of my hair flat and a plan for the day. | 아무도 저한테 뭘 물을 수 없는 35분이고, 한쪽 머리가 눌린 채 하루 계획을 갖고 도착해요.
+4 I also arrive with my right trouser leg in my sock, in memory of {a gray pair} that the chain ate outside {a bank}. | 오른쪽 바짓단을 양말에 넣은 채로 도착하기도 하는데, 은행 앞에서 체인에 먹힌 회색 바지를 추모하는 거예요.
+-
+4 Then Saturday, and there are {six of us}, all from the one street, and it's {ten kilometers} out along the river and ten back. | 토요일에는 같은 골목 여섯 명이, 강을 따라 10킬로미터를 갔다가 10킬로미터를 돌아와요.
+4 We've a single rule, which is that the slowest rides in front. | 규칙은 제일 느린 사람이 앞에 선다는 것 하나예요.
+17 It sounds like kindness, but it was {Mr. Yeo's} idea, and he's the slowest. | 배려 같지만, 제안한 여 선생님이 제일 느린 분이에요.
+17 What it does is remarkable: no one's ever left behind, nobody's showing off, and at that speed you can have a conversation all the way to {the bean soup}. | 그런데 효과가 대단해요. 아무도 뒤처지지 않고, 뽐내는 사람도 없고, 그 속도면 콩국집까지 내내 얘기할 수 있거든요.
+-
+4 I'm home by one, and I wipe the bicycle down before I've taken off my shoes. | 한 시면 집에 와서, 신발도 벗기 전에 자전거부터 닦아요.
+20 My wife watches this from the window. She says she'd like to come back as something with gears. | 아내는 창문으로 보면서, 다음 생에는 기어 달린 걸로 태어나고 싶대요.
++ in memory of = ~을 추모하여 ; all the way to = ~까지 내내 ; left behind = 뒤처진 ; show off = 뽐내다
+
+## weather:Q1
+? 어떤 날씨인지? / 가장 힘든 때는? / 사람들은 어떻게 지내는지? / 마무리로 할 말은?
+@IM2
+0 Really? How is it different? | 정말요? 어떻게 달라요?
+7 Is it hot or cold there now? | 거기는 지금 더워요, 추워요?
+7 How cold does it get in winter? | 겨울에는 얼마나 추워져요?
+7 Does it rain a lot? | 비가 많이 와요?
+2 In my city, it snows {five times a year}. | 우리 도시에는 1년에 다섯 번 눈이 와요.
+2 In summer, it's hot and wet every day. | 여름에는 매일 덥고 습해요.
+7 What is the best month there? | 거기서 제일 좋은 달은 언제예요?
+7 What do people do on bad days? | 날씨가 나쁜 날에는 뭘 해요?
+24 I want to visit in the best month! | 제일 좋은 달에 가 보고 싶어요!
++ how cold does it get = 얼마나 추워지나요 ; the best month = 제일 좋은 달
+@IH
+0 Different how? I hope you're going to say that it's better, because it's been raining here for {nine days}. | 어떻게 다른데요? 더 좋다고 해 주시면 좋겠어요. 여기는 아흐레째 비가 오거든요.
+7 Do you have four seasons, or is it more or less the same all year? | 사계절이 있어요, 아니면 1년 내내 비슷해요?
+2 We have four, and we're very proud of them, although {spring} is now about two weeks long. | 우리는 사계절이 있고 아주 자랑스러워해요. 봄이 이제 2주쯤이긴 하지만요.
+-
+7 What's the hardest month where you live? | 사시는 곳에서 제일 힘든 달은 언제예요?
+7 And how do people get through it? | 다들 그걸 어떻게 견뎌요?
+7 Do you stay in, or do you just put on the right coat and go? | 집에 있어요, 아니면 맞는 외투를 입고 그냥 나가요?
+2 At my school we stayed in if it was {minus five}, and I'm a little embarrassed to tell you that. | 우리 학교는 영하 5도면 안에 있었는데, 말씀드리기 좀 부끄럽네요.
+-
+7 I'd also like to know if the weather makes people different. | 날씨 때문에 사람도 다른지 궁금해요.
+7 Are they slower, or friendlier, or always late? | 더 느긋하거나, 더 친절하거나, 늘 늦어요?
+7 And what would surprise me most if I came tomorrow? | 제가 내일 가면 뭐가 제일 놀라울까요?
+24 Tell me what to pack. I'll bring you some of our rain. | 뭘 챙겨 가야 하는지 알려 주세요. 우리 비를 좀 가져다드릴게요.
++ get through = 견디다 ; all year = 1년 내내 ; stay in = 집에 있다 ; more or less = 거의, 대체로
+@AL
+0 Different from mine? You've no idea how low a bar that is; {it's rained here since Thursday}. | 제가 사는 곳과 다르다고요? 그건 기준이 아주 낮은데요. 여기는 목요일부터 비가 오거든요.
+7 Which way is it different: hotter, colder, or merely better organized? | 어느 쪽으로 달라요? 더 더워요, 더 추워요, 아니면 그냥 더 질서 있어요?
+7 If I looked out of your window at this minute, what would people be wearing? | 지금 그쪽 창문을 내다보면, 사람들이 뭘 입고 있을까요?
+-
+7 I want the practical things. | 실용적인 게 궁금해요.
+7 What's the month you all dread? | 다들 두려워하는 달은 언제예요?
+7 What's in the cupboard by the front door? | 현관 옆 벽장에는 뭐가 들어 있어요?
+9 You can tell a climate from that. | 그걸 보면 기후를 알 수 있거든요.
+2 Mine's got {eleven umbrellas}, nine of them other people's. | 우리 집에는 우산이 열한 개인데, 아홉 개는 남의 거예요.
+7 And is there a point at which they shut the schools? | 그리고 학교가 쉬는 기준이 있어요?
+2 We were kept indoors at {minus five}, with hot milk, like invalids, and I'd rather you didn't tell your friends. | 우리는 영하 5도면 환자처럼 따뜻한 우유를 받고 실내에 있었어요. 친구분들께는 말하지 말아 주세요.
+-
+7 But mainly I'm wondering what it does to people. | 하지만 제일 궁금한 건, 그게 사람을 어떻게 만드느냐예요.
+9 I've a theory that warm places have acquaintances, and cold ones have friends. | 따뜻한 곳에는 아는 사람이 있고 추운 곳에는 친구가 있다는 게 제 생각이거든요.
+7 Does that hold where you are? | 사시는 곳도 그래요?
+7 And if you moved to somewhere like this, what would you be homesick for, on a gray afternoon, in {February}? | 여기 같은 곳으로 이사하면, 2월의 흐린 오후에 뭐가 그리울까요?
+24 I'd like to come and see for myself. | 직접 가서 보고 싶어요.
+24 I can offer you a swap: a week of yours for a month of this. | 맞바꾸기를 제안할게요. 그쪽 날씨 일주일과 여기 날씨 한 달이요.
++ see for myself = 직접 보다 ; I'd rather you didn't = 안 하셨으면 좋겠다 ; be homesick for = ~이 그립다 ; you've no idea = 상상도 못 하실 거예요
+
+## workplace:Q1
+? 어떤 일인지? / 동료와 자리는? / 가장 어려운 것은? / 마무리로 할 말은?
+@IM2
+0 A new job! Congratulations! | 새 직장이요! 축하드려요!
+7 What do you do there? | 거기서 무슨 일을 하세요?
+7 Are {your coworkers} nice? | 동료들은 친절해요?
+7 How do you get to work? | 어떻게 출근하세요?
+2 On my first day, I sat at {the wrong desk}. | 저는 첫날 남의 자리에 앉았어요.
+2 It was my boss's desk! | 부장님 자리였어요!
+7 What is the hardest thing? | 뭐가 제일 어려워요?
+7 Do you eat lunch with someone? | 점심은 누구와 드세요?
+24 I hope you like it there! | 거기가 마음에 드시면 좋겠어요!
++ get to work = 출근하다 ; the hardest thing = 제일 어려운 것
+@IH
+0 Two months is an interesting time, because people have stopped being nice to you just because you're new. | 두 달이면 재미있는 때네요. 새로 왔다는 이유만으로 잘해 주는 시기는 끝났으니까요.
+7 What's the job, and is it what they told you at the interview? | 무슨 일이고, 면접 때 들은 그대로예요?
+9 Mine wasn't. They said "some travel," and in the first month I slept in {six different towns}. | 저는 아니었거든요. '출장 약간'이라더니, 첫 달에 여섯 도시에서 잤어요.
+-
+7 Who do you sit near, and have you worked out who really runs the place? | 누구 옆에 앉으시고, 실제로 회사를 움직이는 사람이 누군지 알아내셨어요?
+2 In our office it's {the woman at the front desk}. | 우리 사무실은 안내 데스크 직원분이에요.
+7 Have you made a mistake yet, a good one? | 실수는 해 보셨어요, 제대로 된 걸로요?
+2 I sent {a birthday song} to the whole company in my second week. | 저는 둘째 주에 회사 전체에 생일 노래를 보냈어요.
+-
+7 And what do you miss about the old job? | 전 직장에서 그리운 건 뭐예요?
+7 Is it a person, or the lunch, or just knowing where everything was? | 사람이에요, 점심이에요, 아니면 뭐가 어디 있는지 다 알던 거예요?
+9 I think it takes about six months to feel at home. | 편해지는 데 여섯 달쯤 걸리는 것 같거든요.
+24 Until then, learn everybody's name, and never touch the plant by the window. | 그때까지는 모두의 이름을 외우시고, 창가 화분은 절대 만지지 마세요.
++ work out = 알아내다 ; feel at home = 편하다 ; just because = 단지 ~라는 이유로 ; until then = 그때까지
+@AL
+0 Two months; so you know where the good stapler is, but not yet whose it is. | 두 달이면, 좋은 스테이플러가 어디 있는지는 아는데 누구 건지는 아직 모르는 때네요.
+7 What is it you do, and how far is it from what the advertisement said? | 무슨 일을 하시고, 채용 공고와는 얼마나 달라요?
+2 Mine promised "occasional travel." I got to know {six station hotels} by the smell. | 제 공고에는 '가끔 출장'이라고 돼 있었는데, 역 앞 호텔 여섯 곳을 냄새로 구별하게 됐어요.
+-
+7 Now the real questions. | 이제 진짜 질문이에요.
+7 Who runs it? | 누가 회사를 움직여요?
+9 I don't mean the name on the door. | 문에 적힌 이름 말고요.
+2 At ours it's {Mrs. Ma}, on reception, who's outlived five directors, and if she likes you your parcels arrive. | 우리는 안내 데스크의 마 여사님인데, 사장 다섯 명을 겪으셨고, 그분 마음에 들면 택배가 제때 와요.
+7 Have you found out which kitchen cup you mustn't use? | 탕비실에서 절대 쓰면 안 되는 컵이 뭔지는 알아내셨어요?
+7 And have you disgraced yourself yet? | 그리고 망신은 당해 보셨어요?
+2 I did it in week two: {a birthday song}, with gestures, to four hundred people instead of one. | 저는 둘째 주에 했어요. 율동까지 넣은 생일 노래를, 한 명 대신 400명에게 보냈죠.
+17 It was the best thing I could have done. Everybody knew my name by lunch. | 돌이켜 보면 제일 잘한 일이었어요. 점심때는 다들 제 이름을 알았거든요.
+-
+7 One more, if I may. Do you ever start walking to the old one? | 하나만 더요. 옛 직장 쪽으로 걸어갈 때는 없으세요?
+9 I'm told that it's not loyalty, it's the feet. | 의리가 아니라 발이 그러는 거래요.
+7 And what's the first thing you'd tell whoever's got your old chair? | 전 자리에 앉은 사람에게 제일 먼저 해 줄 말은 뭐예요?
+24 Give it till spring before you decide anything. | 봄까지는 아무것도 결정하지 마세요.
+24 By then you'll have stopped being new, and somebody else will be sitting at the wrong desk, and you can be the one who's kind about it. | 그때쯤이면 새 사람이 아닐 거고, 다른 누가 남의 자리에 앉아 있을 텐데, 그때 친절하게 말해 주는 사람이 되실 수 있어요.
++ get to know = 알게 되다 ; if I may = 괜찮으시다면 ; by then = 그때쯤이면 ; find out = 알아내다
+
+## swimming:C1
+? 어릴 때는 어디서 수영했나요? / 그때는 어땠나요? / 지금은 어떻게 다른가요? / 어느 쪽이 더 좋은가요?
+@IM2
+11 As a child, I swam in {the river} near my house. | 어릴 때는 집 근처 강에서 수영했어요.
+4 I didn't have {swimming goggles}. | 물안경도 없었어요.
+4 I just jumped in with {my friends}. | 그냥 친구들과 뛰어들었어요.
+11 It was cold and really fun. | 차갑고 정말 재미있었어요.
+11 Now I swim in {a clean pool}. | 지금은 깨끗한 수영장에서 해요.
+4 I wear {a cap}, and I follow the line. | 모자를 쓰고 선을 따라가요.
+4 I count every lap. | 한 바퀴씩 세요.
+20 I swim better now, but I laughed more then. | 지금 수영은 더 잘하지만 그때 더 많이 웃었어요.
++ jump in = 뛰어들다 ; laugh more = 더 많이 웃다
+@IH
+11 As a child I went into the water to play, and now I go in to finish. | 어릴 때는 놀려고 물에 들어갔는데, 지금은 끝내려고 들어가요.
+2 I learned in {a reservoir} behind my grandfather's farm, from {my older cousins}, and their method was to throw a watermelon in and tell me it was mine if I got it. | 할아버지 농장 뒤 저수지에서 사촌 형들한테 배웠는데, 방법은 수박을 던지고 잡으면 제 거라고 하는 거였어요.
+4 We stayed in until our lips were blue, and nobody knew the name of any stroke. | 입술이 파래질 때까지 놀았고, 영법 이름은 아무도 몰랐어요.
+-
+11 These days I've got {a membership, a cap, and a watch} that counts for me. | 요즘은 회원권, 모자, 그리고 횟수를 세 주는 시계가 있어요.
+11 I do {forty laps}, the water is always twenty-seven degrees, and the person in my lane and I have never spoken. | 마흔 바퀴를 도는데, 물은 늘 27도이고, 같은 레인 사람과는 말해 본 적이 없어요.
+-
+14 I wouldn't let my own child swim in that reservoir, so I'm not saying the old way was right. | 제 아이라면 그 저수지에 안 보낼 테니, 옛날이 옳다는 건 아니에요.
+17 But I noticed something last month. | 그런데 지난달에 깨달은 게 있어요.
+10 A small boy fell in by mistake, came up, and screamed with joy, and all the serious people in their lanes stopped and looked at him. | 꼬마 하나가 실수로 빠졌다가 올라와서 신나게 소리를 질렀는데, 진지하던 사람들이 다 멈추고 쳐다봤어요.
+20 I think we were jealous. | 다들 부러웠던 것 같아요.
++ these days = 요즘 ; by mistake = 실수로 ; come up = (물 위로) 올라오다 
+@AL
+11 I learned to swim for {a watermelon}, and now I do it for my back. | 수박 때문에 수영을 배웠고, 지금은 허리 때문에 해요.
+2 There was {a reservoir} behind my grandfather's place, brown, bottomless, certainly forbidden, and {my cousins} had a system. | 할아버지 댁 뒤에 누렇고, 바닥이 안 보이고, 당연히 들어가면 안 되는 저수지가 있었는데, 사촌들에게는 방식이 있었어요.
+2 They'd heave a melon in, and it would go down, and think, and come bobbing up a long way out, and whoever got to it kept it. | 수박을 힘껏 던지면, 가라앉았다가, 생각 좀 하다가, 저 멀리서 둥실 떠오르고, 먼저 닿는 사람이 갖는 거예요.
+2 I was {six}. I didn't swim so much as disagree with drowning. | 저는 여섯 살이었어요. 수영이라기보다 빠지는 걸 거부한 거였죠.
+-
+11 Now there's {a card that beeps}. | 지금은 삑 소리 나는 카드가 있어요.
+11 Forty lengths, twenty-seven degrees, a black line. | 마흔 바퀴, 27도, 검은 선 하나.
+11 {A young woman with a whistle} devoted most of last year to my left arm, and it's a lovely arm now, I'm told it enters the water like a letter going into a box. | 호루라기를 든 젊은 선생님이 작년 내내 제 왼팔에 공을 들이셔서, 이제 편지가 우체통에 들어가듯 물에 들어간대요.
+11 I share a lane with a man on Mondays, and in two years we've exchanged one nod, and I think he regretted it. | 월요일마다 같은 레인을 쓰는 아저씨가 있는데, 2년 동안 고갯짓 한 번 나눴고, 후회하시는 것 같았어요.
+-
+14 I know what that reservoir was. I'd not let a child of mine near it. | 그 저수지가 어떤 곳인지 알아요. 제 아이라면 근처에도 안 보내죠.
+10 But in {May} a boy of about four slipped off the edge at the shallow end, went under, came up, and shrieked, "AGAIN!" | 그런데 5월에 네 살쯤 된 아이가 얕은 쪽에서 미끄러져 빠졌다가 올라오더니 "또!" 하고 소리쳤어요.
+10 And six lanes of adults, with their caps and their watches, stood up in the water and looked. | 모자에 시계까지 찬 어른들이 여섯 레인에서 다 물속에 서서 쳐다봤죠.
+20 Nobody said anything. But the man in my lane, I swear, was thinking about a melon. | 아무도 말은 안 했어요. 하지만 맹세코 우리 레인 아저씨는 수박 생각을 하고 있었어요.
++ not so much A as B = A라기보다 B ; a long way out = 저 멀리 ; go under = 물속으로 가라앉다 ; I'm told = ~라고들 한다
+
+## banks:Q1
+? 왜 갔는지? / 안은 어떤지? / 직원과 대기는? / 마무리로 할 말은?
+@IM2
+0 A new bank near your home? That's useful! | 집 근처에 새 은행이요? 편하겠네요!
+7 Why did you go there? | 왜 가셨어요?
+7 Did you open {an account}? | 계좌를 만드셨어요?
+7 Was it busy? | 사람이 많았어요?
+7 Were the workers kind? | 직원들은 친절했어요?
+2 My bank is {forty minutes} away. | 제 은행은 40분 거리예요.
+2 They give me {free candy}, so I still go. | 공짜 사탕을 줘서 그래도 가요.
+7 Did they give you {a present}? | 선물도 줬어요?
+24 Maybe I'll go there next week! | 저도 다음 주에 가 볼까 봐요!
++ open an account = 계좌를 만들다 ; next week = 다음 주
+@IH
+0 A bank that's opening? In my neighborhood they only close, so I have a lot of questions. | 새로 여는 은행이요? 우리 동네는 닫기만 해서 궁금한 게 많아요.
+7 What did you go in for? | 무슨 일로 가셨어요?
+7 Did you need something, or were you just curious about the balloons? | 볼일이 있으셨어요, 아니면 그냥 풍선이 궁금하셨어요?
+-
+7 What's it like inside? | 안은 어때요?
+7 Are there real people behind the desks, or is it all {screens}? | 창구에 진짜 사람이 있어요, 아니면 다 화면이에요?
+9 I ask because I do everything on an app, but when {a machine in Daegu} swallowed my card, I really wanted a person. | 저는 다 앱으로 하는데, 대구에서 기계가 카드를 삼켰을 때는 정말 사람이 필요했거든요.
+7 How long did you have to wait, and were the chairs comfortable? | 얼마나 기다리셨고, 의자는 편했어요?
+-
+7 And are you going to change banks, or stay with your old one? | 은행을 바꾸실 거예요, 아니면 쓰던 데를 계속 쓰실 거예요?
+7 Did they offer you anything good? | 좋은 조건을 주던가요?
+10 {My cousin} was so happy with {a free umbrella} that she signed something, and she couldn't take her money out for three years. | 사촌은 공짜 우산에 너무 기뻐서 뭔가에 서명했다가, 3년 동안 돈을 못 뺐어요.
+24 So read everything twice, and enjoy the umbrella. | 그러니 뭐든 두 번 읽으시고, 우산은 잘 쓰세요.
++ take money out = 돈을 빼다 ; stay with = 계속 쓰다 ; how long = 얼마나 오래 ; change banks = 은행을 바꾸다
+@AL
+0 They're opening one? I thought that had been outlawed. | 은행을 새로 열어요? 금지된 줄 알았어요.
+9 Round here a bank's a thing that turns into {a gym}. | 우리 동네에서 은행은 헬스장으로 바뀌는 거거든요.
+7 So what took you in, business or nosiness? | 무슨 일로 들어가셨어요? 볼일이요, 호기심이요?
+9 There's no shame in it. I'd have gone in for the smell of the carpet. | 부끄러울 것 없어요. 저라면 새 카펫 냄새만으로도 들어갔을 거예요.
+-
+7 Describe it to me. | 어땠는지 말해 주세요.
+7 Is there a counter, with a human being at it, who looks up? | 창구가 있고, 거기 고개를 들어 주는 사람이 있어요?
+9 I was all for doing it from the sofa, until {a cash machine in Daegu} ate my card, on a Sunday, in the rain, and a very friendly voice asked me to describe my feelings from one to five. | 저도 소파에서 다 하는 게 좋았는데, 비 오는 일요일에 대구의 현금 인출기가 카드를 먹더니, 아주 친절한 목소리가 만족도를 1에서 5로 말해 달라고 하더라고요.
+7 Do they still have the little numbers, and the pens on chains? | 아직도 번호표랑 줄 달린 볼펜이 있어요?
+7 Who else was waiting? | 또 누가 기다리고 있었어요?
+9 You learn who your neighbors are in a bank; it's the last place where everyone has to sit down. | 은행에 가면 이웃이 누군지 알게 돼요. 다들 앉아야 하는 마지막 장소니까요.
+-
+7 And did they try to win you over? | 그리고 손님으로 모시려고 애쓰던가요?
+7 Was there a gift? | 선물이 있었어요?
+10 Beware of the gift. {My cousin} went into a new branch for change and came out with {an umbrella}, very pleased, having locked up her savings for three years. | 선물을 조심하세요. 사촌은 새 지점에 잔돈을 바꾸러 갔다가, 저축을 3년 동안 묶어 놓고 우산을 들고 아주 기뻐하며 나왔어요.
+7 Would you leave your old bank for them? | 쓰던 은행을 떠날 만해요?
+24 I'd go back once more, at {ten}, on a Tuesday, when nobody's about. | 저라면 아무도 없는 화요일 열 시에 한 번 더 가 보겠어요.
+24 If they remember your name, stay. If they remember your balance, run. | 이름을 기억하면 남으시고, 잔액을 기억하면 도망치세요.
++ win you over = 당신 마음을 얻다 ; be all for = ~에 대찬성이다 ; once more = 한 번 더 ; turn into = ~로 바뀌다
