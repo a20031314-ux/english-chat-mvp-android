@@ -127,7 +127,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
   } else if (at.at === "model" && data) {
     const { model, line } = at;
     const answer = model.answers[grade]!;
-    title = `${baseKindName(ui, model.kind)} · ${topicName(ui, model.topic)}`;
+    title = [baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ");
     if (line === undefined) {
       back = at.back;
       body = (
