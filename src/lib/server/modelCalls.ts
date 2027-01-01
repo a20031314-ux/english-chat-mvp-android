@@ -85,8 +85,6 @@ export const MODEL_CALLS_PER_REQUEST = {
   // 새 글의 단어 카드(server/wordGrow.ts) — 글 하나에 쓰기 한 번, 검사 한 번. 하루 글 8편까지.
   wordGrow: 1,
   wordGrowJudge: 1,
-  // 출시 초반 문제은행 미리 채우기(예약 작업 /api/curriculum/qbank/seed) — 예문 없는 열쇠마다 만들기 1, 한 번에 30개·2시간마다, 다 돌면 0.
-  qbankSeed: 1,
   // 대화에서 온 튜터 줄 판정(앱이 거른 줄만, Quizbank를 열 때 다섯씩 네 번까지·전체 하루 1000까지, 사용자가 끄면 0).
   qbankOffer: 1,
   // 단어장에서 찾은 낱말이 은행에 없을 때(server/wordExtras.ts) — 확인·카드 만들기 1, 사람마다 하루 30번·언어마다 3,000개까지.

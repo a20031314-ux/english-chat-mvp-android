@@ -7,15 +7,15 @@
  * 어디서 오나(앞이 이김):
  *  1. 저장소 원고(curriculum/fixedLessons/<학습>.<앱>.json — 사람이 보고 고친 것)
  *  2. 서버 저장(`fixedlesson:v1:<학습>:<앱>:<틀>`, 만료 없음) — Sonnet이 쓰고 검사기를 통과한 것만
- *     · 앱 언어 한국어·영어는 예약 작업이 미리 다 만든다(seedFixedLessons, /api/curriculum/fixed-lesson/seed)
+ *     · 앱 언어 한국어·영어는 이미 만들어 둔 것만 쓴다(새로 만들지 않음)
  *     · 그 밖의 앱 언어는 누가 처음 열 때 뒤에서 만든다(그동안은 예전 수업)
- * 학습자 글은 받지 않는다. 멈추기: Vercel `FIXED_LESSON_SEED=off`(미리 만들기만) · `FIXED_LESSON_MAKE=off`(새로 만들기 전부).
+ * 학습자 글은 받지 않는다. 멈추기: Vercel `FIXED_LESSON_MAKE=off`.
  */
 import { EXPLAIN_TONE } from "../explainTone.ts";
 import { kvGetJson, kvGetJsonMany, kvHashGetAll, kvHashIncrMany, kvSetJson } from "./kv.ts";
 import { completeChat } from "./llm.ts";
 import { getOpenAIClient } from "./openai.ts";
-import { allFramesFor, framesFor, type Frame } from "../curriculum/frames.ts";
+import { framesFor, type Frame } from "../curriculum/frames.ts";
 import { ladderFor } from "../curriculum/stages/index.ts";
 import { glossFor } from "../curriculum/stageScripts.ts";
 import { loadBank } from "../curriculum/vocabBank.ts";
@@ -23,10 +23,10 @@ import { tooEarlyWords } from "../curriculum/lessonWords.ts";
 import { checkLesson, type FixedLesson, type CheckIssue } from "../curriculum/fixedLessons/check.ts";
 import { staticFixedLesson, FIXED_EXAMPLE } from "../curriculum/fixedLessons/index.ts";
 import type { FrameLesson } from "../curriculum/frameLesson.ts";
-import { INTERFACE_LANGUAGE_LABELS, SUPPORTED_LEARNING_LANGUAGES } from "../learningLanguages.ts";
+import { INTERFACE_LANGUAGE_LABELS } from "../learningLanguages.ts";
 
-/** 미리 다 만드는 앱 언어(2026-11-02 정함 — 지금 사용자 대부분). 나머지는 첫 열기 때. */
-export const SEED_UIS = ["ko", "en"] as const;
+/** 새로 만들지 않는 앱 언어 — 만들어 둔 것이 없으면 예전 수업. */
+const STORED_ONLY_UIS = ["ko", "en"] as const;
 const keyOf = (language: string, ui: string, id: string) => `fixedlesson:v1:${language}:${ui}:${id}`;
 const failKeyOf = (language: string, ui: string, id: string) => `fixedlesson:v1:fail:${language}:${ui}:${id}`;
 /** 같은 틀을 몇 번까지 다시 만들어 볼지(넘으면 사람이 볼 때까지 예전 수업). */
@@ -174,13 +174,13 @@ async function makeAndStore(language: string, ui: string, frame: Frame, onMake?:
 }
 
 /**
- * 수업을 열 때: 고정 수업이 있으면 그것. 없고 미리 만드는 앱 언어가 아니면 뒤에서 만들기 시작(이번엔 null — 예전 수업으로).
+ * 수업을 열 때: 고정 수업이 있으면 그것. 없고 한국어·영어 앱이 아니면 뒤에서 만들기 시작(이번엔 null — 예전 수업으로).
  * later = 응답을 보낸 뒤 할 일(next/server after).
  */
 export async function fixedLessonFor(language: string, ui: string, frame: Frame, later?: (job: () => Promise<unknown>) => void, onMake?: () => void): Promise<FixedLesson | null> {
   const have = await storedFixedLesson(language, ui, frame.id);
   if (have) return have;
-  if (!makeOff() && later && !(SEED_UIS as readonly string[]).includes(ui)) later(() => makeAndStore(language, ui, frame, onMake));
+  if (!makeOff() && later && !(STORED_ONLY_UIS as readonly string[]).includes(ui)) later(() => makeAndStore(language, ui, frame, onMake));
   return null;
 }
 
@@ -197,87 +197,9 @@ export function asFrameLesson(lesson: FixedLesson, frame: Frame): FrameLesson {
   return { explain: [], meaning: lesson.meaning, parts, usage: lesson.slot, turns: lesson.turns };
 }
 
-export type SeedResult = { made: number; failed: number; at: number; total: number; pass: number; off?: boolean };
-
-type SeedItem = { language: string; ui: string; frame: Frame };
-
-/** 미리 만들 차례: 단계(1 → 5) · 앱 언어(ko → en) · 학습 언어 · 틀 순서. 앱 언어와 같은 학습 언어는 뺌. */
-export function seedOrder(): SeedItem[] {
-  const out: SeedItem[] = [];
-  for (const stage of [1, 2, 3, 4, 5]) {
-    for (const ui of SEED_UIS) {
-      for (const { code } of SUPPORTED_LEARNING_LANGUAGES) {
-        if (code === ui) continue;
-        for (const frame of allFramesFor(code).filter((one) => one.stage === stage)) out.push({ language: code, ui, frame });
-      }
-    }
-  }
-  return out;
-}
-
-const CURSOR_KEY = "fixedlesson:v1:seed:cursor";
-const SEED_PARALLEL = 8;
-const SEED_BUDGET_MS = 170_000;
-
-/**
- * 예약 작업: 차례표를 커서로 앞에서부터 — 저장된 것·원고가 있는 것은 넘기고 없는 것을 한 번에 batch개(넷씩 나란히) 만든다.
- * KV를 매번 다 훑지 않게 커서(at)와 몇 바퀴 돌았는지(pass)만 남긴다. 실패가 MAX_FAILS 넘은 것은 사람이 볼 때까지 건너뜀, 두 바퀴 돌면 멈춤.
- */
-export async function seedFixedLessons(batch = 16, onMake?: () => void): Promise<SeedResult> {
-  const order = seedOrder();
-  const cursor = (await kvGetJson<{ at: number; pass: number }>(CURSOR_KEY).catch(() => null)) ?? { at: 0, pass: 0 };
-  if (process.env.FIXED_LESSON_SEED?.trim() === "off" || makeOff() || cursor.pass >= 2) return { made: 0, failed: 0, at: cursor.at, total: order.length, pass: cursor.pass, off: true };
-  const take: (SeedItem & { idx: number })[] = [];
-  let at = cursor.at;
-  let pass = cursor.pass;
-  while (take.length < batch && pass < 2) {
-    if (at >= order.length) {
-      at = 0;
-      pass += 1;
-      continue;
-    }
-    const window = order
-      .slice(at, at + 40)
-      .map((one, k) => ({ ...one, idx: at + k }))
-      .filter((one) => !staticFixedLesson(one.language, one.ui, one.frame.id));
-    const [stored, fails] = await Promise.all([
-      kvGetJsonMany<unknown>(window.map((one) => keyOf(one.language, one.ui, one.frame.id))).catch(() => window.map(() => null)),
-      kvGetJsonMany<number>(window.map((one) => failKeyOf(one.language, one.ui, one.frame.id))).catch(() => window.map(() => null)),
-    ]);
-    let used = 0;
-    for (let i = 0; i < window.length && take.length < batch; i += 1) {
-      used = i + 1;
-      if (!stored[i] && (fails[i] ?? 0) < MAX_FAILS) take.push(window[i]!);
-    }
-    // 창을 다 봤으면 40칸, 중간에 다 찼으면 거기까지(원고로 뺀 것까지 넉넉히 셈 — 다음에 다시 봐도 저장돼 있어 넘어감).
-    at += take.length >= batch ? Math.max(used, 1) : 40;
-  }
-  let made = 0;
-  let failed = 0;
-  // 예약 작업 한 번은 300초까지 — 수업 하나가 다시 쓰기까지 하면 1~2분이라, 170초가 지나면 새 묶음을 시작하지 않고
-  // 커서를 그 자리로 되돌려 다음 번에 이어 간다(넘겨 버리면 두 번째 바퀴까지 미뤄짐).
-  const started = Date.now();
-  for (let i = 0; i < take.length; i += SEED_PARALLEL) {
-    if (i > 0 && Date.now() - started > SEED_BUDGET_MS) {
-      at = take[i]!.idx;
-      // 커서 앞쪽 칸이면 차례표를 한 바퀴 넘어 모은 것.
-      pass = at >= cursor.at ? cursor.pass : cursor.pass + 1;
-      break;
-    }
-    const results = await Promise.all(take.slice(i, i + SEED_PARALLEL).map((one) => makeAndStore(one.language, one.ui, one.frame, onMake)));
-    for (const ok of results) {
-      if (ok) made += 1;
-      else failed += 1;
-    }
-  }
-  await kvSetJson(CURSOR_KEY, { at, pass }).catch(() => undefined);
-  return { made, failed, at, total: order.length, pass };
-}
-
 const COUNT_KEY = "fixedlesson:v1:count";
 
-/** 얼마나 됐나(수동 확인용, 해시 하나): 학습.앱 짝마다 만든 수·포기한 수 + 미리 만들 전체. */
-export async function fixedLessonStatus(): Promise<{ total: number; counts: Record<string, number>; cursor: { at: number; pass: number } | null }> {
-  const [counts, cursor] = await Promise.all([kvHashGetAll(COUNT_KEY).catch(() => ({})), kvGetJson<{ at: number; pass: number }>(CURSOR_KEY).catch(() => null)]);
-  return { total: seedOrder().length, counts, cursor };
+/** 만들어 둔 수(수동 확인용, 해시 하나): 학습.앱 짝마다 만든 수·포기한 수. */
+export async function fixedLessonStatus(): Promise<{ counts: Record<string, number> }> {
+  return { counts: await kvHashGetAll(COUNT_KEY).catch(() => ({})) };
 }
