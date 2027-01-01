@@ -251,7 +251,7 @@ function ModelRows({ ui, locale, models, onModel }: { ui: UICopy; locale: ExamSc
       {models.map((model) => (
         <GoRow
           key={model.id}
-          mark={dayOf(model) ? <StateMark mark="full" /> : undefined}
+          mark={studied("script", model.id) ? <StateMark mark="full" /> : undefined}
           data-study-model={model.id}
           onClick={() => onModel(model)}
           label={

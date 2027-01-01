@@ -74,7 +74,7 @@ export function TutorScenes({ locale, tutor, onClose, onCall }: { locale: string
             {list === "offline" ? <IconButton name="again" label={t.scenes} onClick={() => { setList(null); setTries(tries + 1); }} /> : null}
           </div>
         ) : null}
-        {Array.isArray(list) ? <div data-tutor-scenes={list.length}>{list.map((one) => <GoRow key={one.id} data-tutor-scene={one.id} mark={dayOf(one) ? <StateMark mark="full" /> : undefined} label={dayOf(one) ? <>{one.title}<span className="block text-note font-normal text-slate-400">{dayOf(one)}</span></> : one.title} onClick={() => setPicked(one)} />)}</div> : null}
+        {Array.isArray(list) ? <div data-tutor-scenes={list.length}>{list.map((one) => <GoRow key={one.id} data-tutor-scene={one.id} mark={studied("scene", sceneStudyId(one), tutor.lang) ? <StateMark mark="full" /> : undefined} label={dayOf(one) ? <>{one.title}<span className="block text-note font-normal text-slate-400">{dayOf(one)}</span></> : one.title} onClick={() => setPicked(one)} />)}</div> : null}
       </Plain>
     </FullScreenLayer>
   );
