@@ -34,6 +34,7 @@ import { loadSpots, spotsFor } from "@/lib/curriculum/spotLoad";
 import { pieceIn, type LessonScene } from "@/lib/curriculum/lessonKey";
 import { growBank } from "@/lib/curriculum/qbank";
 import { noteQuizLog } from "@/lib/curriculum/quizLogStore";
+import { grammarCard, loadGrammarPage } from "@/lib/curriculum/grammarBook/en";
 import { glossFor, quizGloss, SCRIPT_VOICES, type ScriptGloss } from "@/lib/curriculum/stageScripts";
 import { learningLanguageSpeechTag, type LearningLanguageCode } from "@/lib/learningLanguages";
 import { useAllStageGlosses } from "@/lib/curriculum/useStageGlosses";
@@ -98,6 +99,7 @@ export function FrameLesson({
   const [fixed, setFixed] = useState<Fixed | null>(null);
   /** 문법 칸: 검사한 문법 한 장(server/grammarLesson.ts, 2026-11-03) — 있으면 설명·퀴즈·대화가 이것으로. */
   const [grammarPage, setGrammarPage] = useState<GrammarLesson | null>(null);
+  const [pageExamples, setPageExamples] = useState<Example[] | null>(null);
   useEffect(() => {
     let alive = true;
     const url = frame
@@ -112,12 +114,22 @@ export function FrameLesson({
           if (alive && body?.grammar) setGrammarPage(body.grammar);
           return body?.lesson ?? null;
         });
+    // 영어 문법은 한국어 설명을 넣어 두었다(grammarBook) — 서버에 묻지 않는다.
+    void loadGrammarPage(language, locale, key).catch(() => null).then((page) => {
+      if (!alive) return;
+      if (page) {
+        setGrammarPage({ ...page, key, name: glossFor(grammarCard(language, key)!.name, locale), quiz: [], turns: [] });
+        setPageExamples(page.examples.map(({ text, ko }) => ({ text, gloss: { en: text, ko } })));
+        setLesson(null);
+        return;
+      }
     // 처음 만드는 틀은 모델이 한 번 실패할 수 있어 한 번만 다시 묻는다(만든 뒤엔 저장된 것이 바로 옴).
     void get()
       .then((first) => first ?? new Promise<Lesson | null>((resolve) => window.setTimeout(() => void get().then(resolve), 1500)))
       .then((lessonNow) => {
         if (alive) setLesson(lessonNow);
       });
+    });
     return () => {
       alive = false;
     };
@@ -136,6 +148,7 @@ export function FrameLesson({
   const [grown, setGrown] = useState(0);
   const onExplain = useRef(true);
   useEffect(() => {
+    if (!wordQuizOpen(language)) return;
     void growBank(language, locale, [{ key, stage: stageOf }], (count) => {
       if (count && onExplain.current) setGrown((n) => n + 1);
     });
@@ -146,12 +159,15 @@ export function FrameLesson({
   // 표현·문법 칸 예문: 그 소재 재료 중 내 줄 넷(소재 자리 칠함) — 문장구조는 틀 예문 넷.
   const shownExamples = useMemo<Example[]>(() => {
     if (frame) return frame.examples;
-    return quizSources(language, key)
+    if (pageExamples) return pageExamples;
+    const found = quizSources(language, key)
       .filter((source) => source.who !== "them" && source.piece && (source.stage === 0 || source.stage <= stageOf + 1))
       .slice(0, 4)
       // 표현은 그 표현을 칠하고, 문법 칸은 칠하지 않는다(재료의 조각은 다른 문장구조 조각이라 엉뚱한 곳이 칠해짐).
       .map((source) => ({ text: source.text, gloss: source.gloss, slot: key.startsWith("e|") ? (pieceOf(source.text, key.slice(2)) ?? undefined) : undefined }));
-  }, [frame, language, key, stageOf]);
+    const card = found.length ? null : grammarCard(language, key);
+    return card ? [{ text: card.example, gloss: { en: card.example } }] : found;
+  }, [frame, language, key, stageOf, pageExamples]);
   // Quizbank와 같은 재료(연결 묶음 quiz-make): 넣어 둔 칸(까닭 붙은 고르기)·틀린 곳 문항.
   const prepared = usePrepared(language, locale);
   const [spotsReady, setSpotsReady] = useState(0);
@@ -449,7 +465,7 @@ export function FrameLesson({
             {/* Structured explanation (2026-10-30, user): meaning → structure (each fixed part and what it does) → usage → examples. */}
             {grammarPage ? (
               <GrammarExplain page={grammarPage} ui={ui} language={language} />
-            ) : lesson === undefined && !meaningText ? null : (
+            ) : !lesson?.meaning && !meaningText ? null : (
             <section data-lesson-meaning>
               <h3 className="text-meta font-semibold text-slate-400">{ui.aboutMeaning}</h3>
               <p dir="auto" className="mt-0.5 text-note text-ink">

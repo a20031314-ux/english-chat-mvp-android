@@ -14,7 +14,7 @@ import { APP_LOCALE_STORAGE_KEY, isLocale, type Locale } from "@/lib/copy";
 import { wordQuizOpen } from "@/lib/exams";
 import { checkStates } from "@/lib/curriculum/checkState";
 import { dictNotes, irregularForms, type DictNote } from "@/lib/curriculum/dictNotes";
-import { noteLedger, readLedger } from "@/lib/curriculum/logLedger";
+import { readLedger } from "@/lib/curriculum/logLedger";
 import { loadBank, peekBank, type BankWord } from "@/lib/curriculum/vocabBank";
 import { loadWordTraits } from "@/lib/curriculum/wordTraits";
 import { DictionarySheet } from "@/components/studyMap/Dictionary";
@@ -73,10 +73,7 @@ export function DictNotes({ text, language, locale, className = "", tone = "dark
   const open = (event: MouseEvent, note: DictNote) => {
     event.stopPropagation();
     if (note.key.startsWith("w|")) setWord(note.key.slice(2));
-    else {
-      noteLedger(lang, [{ k: note.key, src: "dict", r: "look" }]);
-      openLesson({ language: lang, key: note.key, above: true });
-    }
+    else openLesson({ language: lang, key: note.key, above: true });
   };
   return (
     <div data-dict-notes className={`flex flex-wrap items-center gap-1 ${className}`} onClick={(event) => event.stopPropagation()}>

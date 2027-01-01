@@ -10,6 +10,7 @@ import { completeChat } from "./llm.ts";
 import { getOpenAIClient } from "./openai.ts";
 import { allFramesFor } from "../curriculum/frames.ts";
 import { ladderFor } from "../curriculum/stages/index.ts";
+import { grammarCard } from "../curriculum/grammarBook/en.ts";
 import { checkGrammarLesson, type GrammarLesson } from "../curriculum/fixedLessons/grammar.ts";
 import type { CheckIssue } from "../curriculum/fixedLessons/check.ts";
 import { INTERFACE_LANGUAGE_LABELS } from "../learningLanguages.ts";
@@ -20,13 +21,19 @@ const MAX_FAILS = 3;
 const making = new Set<string>();
 const makeOff = () => process.env.FIXED_LESSON_MAKE?.trim() === "off";
 
+/** 단계 밖 문법 카드(grammarBook)에 쓰는 낱말 수준. */
+const CARD_STAGE = 3;
+
 type Item = { key: string; stage: number; name: string; example: string; frames: { pattern: string; core: string[] }[] };
 
 export function grammarItem(language: string, key: string): Item | null {
   if (!key.startsWith("g|")) return null;
   const [stage, index] = key.slice(2).split(":").map(Number);
   const grammar = ladderFor(language)?.stages.find((one) => one.order === stage)?.grammar[index ?? -1];
-  if (!grammar || !stage) return null;
+  if (!grammar || !stage) {
+    const card = grammarCard(language, key);
+    return card ? { key, stage: CARD_STAGE, name: card.name.en, example: card.example, frames: [] } : null;
+  }
   const frames = allFramesFor(language)
     .filter((frame) => frame.stage === stage && (frame.grammar ?? []).includes(index!))
     .map((frame) => ({ pattern: frame.pattern, core: frame.core }));

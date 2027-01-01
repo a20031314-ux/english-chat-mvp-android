@@ -26,7 +26,7 @@ const SOURCES = [
   ["reading", "public/reading/"],
 ];
 /** 글이 아닌 칸(열쇠·파일 이름·말한 사람). */
-const NOT_TEXT = new Set(["id", "type", "image", "audio", "video", "kind", "kinds", "w", "topic", "set", "script", "frames"]);
+const NOT_TEXT = new Set(["id", "type", "point", "image", "audio", "video", "kind", "kinds", "w", "topic", "set", "script", "frames"]);
 const KOREAN = /[가-힣]/;
 
 function texts(value, out = []) {

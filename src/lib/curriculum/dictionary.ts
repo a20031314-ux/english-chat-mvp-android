@@ -10,6 +10,7 @@ export type DictEntry = {
   pos: string;
   reading?: string;
   stage: number;
+  topic?: string;
   /** 짧은 뜻. 있는 언어·있는 낱말만. */
   gloss?: string;
   line?: string;

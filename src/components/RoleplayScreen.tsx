@@ -72,9 +72,10 @@ import { useBillingUiOptional } from "@/components/BillingScreen";
 import { defaultTutorGender } from "@/lib/chatPartner";
 import { CAST_HELLO, withCastVoice, withTutorGender } from "@/lib/roleplay/justTalk";
 import type { Cast, Twist } from "@/lib/roleplay/cast";
-import type { TutorScene } from "@/lib/tutors/scenes";
+import { sceneStudyId, type TutorScene } from "@/lib/tutors/scenes";
 import { castOf, isBase, levelFor, saveTalk, saveTutor, spokenVoice, voiceGender, type MyTutor } from "@/lib/tutors/myTutors";
 import { setCallSpeed } from "@/lib/tutorSpeed";
+import { noteStudied } from "@/lib/studied";
 
 /** How long to wait for the rest of a sentence the pause cut off. */
 const REST_OF_SENTENCE_MS = 3500;
@@ -1115,6 +1116,7 @@ export function RoleplayScreen({
     // 통화 카드(문장 없이 — 원문이 20통 밖으로 밀려나도 Logbank에 남음, lib/roleplay/callNotes.ts, 2026-11-06).
     const tally = tallyCall(said);
     const openTalk = Boolean(scenario.openEnded);
+    if (who?.scene) noteStudied("scene", sceneStudyId(who.scene), language);
     if (callId) {
       saveCallNote(language, {
         id: callId,

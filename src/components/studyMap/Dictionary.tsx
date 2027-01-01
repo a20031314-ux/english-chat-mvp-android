@@ -1,8 +1,8 @@
 "use client";
 
 import { DictNotesToggle } from "@/components/studyMap/DictNotes";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { noteLedger, readLedger } from "@/lib/curriculum/logLedger";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { readLedger } from "@/lib/curriculum/logLedger";
 import { dayOfSeconds } from "@/lib/curriculum/checkState";
 import { knowTag, type KnowTag } from "@/lib/curriculum/studyTimeline";
 import { BodyLayer } from "@/components/FullScreenLayer";
@@ -10,6 +10,10 @@ import { TTSButton } from "@/components/TTSButton";
 import { useBankTone } from "@/components/studyMap/bankTone";
 import type { UICopy } from "@/lib/copy";
 import { wordQuizOpen } from "@/lib/exams";
+import { openLesson } from "@/lib/appIntents";
+import { searchGrammar } from "@/lib/curriculum/grammarBook/en";
+import { noteOpened, useLearned } from "@/lib/curriculum/learned";
+import { LEARNED_TEXT, LearnedMark } from "@/components/Controls";
 import { searchDictionary, type DictEntry } from "@/lib/curriculum/dictionary";
 import { fetchSenses, loadDictionary, type WordSense } from "@/lib/curriculum/dictionaryLoad";
 import { BANK_CHUNK, posGroup, wordKey } from "@/lib/curriculum/vocabBank";
@@ -19,12 +23,84 @@ import { glossFor } from "@/lib/curriculum/stageScripts";
 import { studyWith, talkCounts } from "@/lib/curriculum/wordUse";
 import { StudyChipRow } from "@/components/studyMap/StudyChips";
 import { SearchFieldIcon } from "@/components/TabIcons";
+import { studiedDay, type Studied } from "@/lib/studied";
 
 /**
  * Quizbank 어휘 탭의 단어 사전(2026-11-04). 빈도 목록을 단어·뜻으로 찾고, 항목은 품사·단계·짧은 뜻·예문 둘.
  * 예문 파일에 둘이 안 되는 낱말은 열 때 퀴즈와 같은 문제은행(lib/curriculum/qbank.ts growBank, 열쇠 w|낱말)이 만들어 채운다
  * (2026-11-06 사용자 "검색 후 열었을 때 생성하는 흐름도") — 모두가 같이 쓴다.
  */
+
+/** 그 언어의 사전 목록(처음 한 번 불러옴). */
+export function useDictionary(language: string): DictEntry[] | null {
+  const [entries, setEntries] = useState<DictEntry[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    void loadDictionary(language).then((list) => live && setEntries(list));
+    return () => {
+      live = false;
+    };
+  }, [language]);
+  return entries;
+}
+
+/** 찾기·목록의 뜻: 한국어 앱은 넣어 둔 짧은 뜻, 그 밖은 이 폰에 받아 둔 카드 뜻(퀴즈·사전에서 연 묶음) — 앱 언어 아닌 뜻은 섞지 않는다. */
+export function useShortMeanings(entries: readonly DictEntry[] | null, language: string, locale: string, more?: Record<string, string>): DictEntry[] | null {
+  return useMemo(() => {
+    if (!entries) return null;
+    const saved = cachedGlosses(language, locale, Math.ceil(entries.length / BANK_CHUNK));
+    return entries.map((entry) => ({ ...entry, gloss: (locale === "ko" ? entry.gloss : undefined) || more?.[entry.word] || saved.get(entry.word) }));
+  }, [entries, language, locale, more]);
+}
+
+/** 사전 목록의 한 줄 — 낱말이나 표현과 짧은 뜻, 또는 문법 이름. 한 번 학습했으면 표시와 그 날짜. */
+export function DictionaryRow({ ui, locale, name, lang, gloss, learned, onClick, ...data }: { ui: UICopy; locale: string; name: string; lang?: string; gloss?: string; learned: Studied | null; onClick: () => void; [key: `data-${string}`]: string | undefined }) {
+  const under = [learned && studiedDay(learned.last, locale), gloss].filter(Boolean).join(" · ");
+  return (
+    <button type="button" {...data} onClick={onClick} className="flex min-h-12 w-full items-center gap-3 border-b border-line py-2 text-start hover:bg-white/5">
+      {learned ? <LearnedMark small label={ui.learnedMark} /> : null}
+      <span className="min-w-0 flex-1">
+        <bdi lang={lang} dir="auto" className={`text-chat font-semibold ${learned ? LEARNED_TEXT : "text-ink"}`}>{name}</bdi>
+        {under ? <span dir="auto" className="ms-3 text-note text-slate-400">{under}</span> : null}
+      </span>
+    </button>
+  );
+}
+
+const HITS = 20;
+
+/** 찾은 것 — 단어 · 표현 · 문법을 한 번에. 나온 종류만 제목을 단다. */
+export function DictionaryHits({ ui, language, locale, entries, more, query, onWord, above = false }: { ui: UICopy; language: string; locale: string; entries: readonly DictEntry[] | null; more?: Record<string, string>; query: string; onWord: (entry: DictEntry) => void; above?: boolean }) {
+  const shaped = useShortMeanings(entries, language, locale, more);
+  const learned = useLearned(language);
+  const [words, phrases] = useMemo(
+    () => [false, true].map((phrase) => searchDictionary((shaped ?? []).filter((one) => (one.pos === "phrase") === phrase), query, HITS)) as [DictEntry[], DictEntry[]],
+    [shaped, query],
+  );
+  const grammar = searchGrammar(language, query);
+  if (!query.trim() || !shaped) return null;
+  if (!words.length && !phrases.length && !grammar.length) return <p className="py-2 text-note text-slate-400">{ui.dictionaryEmpty}</p>;
+  const row = (entry: DictEntry) => <DictionaryRow key={entry.word} ui={ui} locale={locale} data-dictionary-row={entry.word} name={entry.word} lang={language} gloss={entry.gloss} learned={learned(wordKey(entry.word))} onClick={() => onWord(entry)} />;
+  return (
+    <div className="flex flex-col gap-8">
+      {words.length ? <HitGroup name={ui.partVocab}>{words.map(row)}</HitGroup> : null}
+      {phrases.length ? <HitGroup name={ui.partExpression}>{phrases.map(row)}</HitGroup> : null}
+      {grammar.length ? (
+        <HitGroup name={ui.partGrammar}>
+          {grammar.map((one) => <DictionaryRow key={one.key} ui={ui} locale={locale} data-dictionary-row={one.key} name={glossFor(one.name, locale)} learned={learned(one.key)} onClick={() => openLesson({ language, key: one.key, above })} />)}
+        </HitGroup>
+      ) : null}
+    </div>
+  );
+}
+
+const HitGroup = ({ name, children }: { name: string; children: ReactNode }) => (
+  <section>
+    <h3 className="text-note text-slate-400">{name}</h3>
+    {children}
+  </section>
+);
+
 type Shown = { text: string; gloss?: string };
 
 /** 문제은행 예문 → 보일 줄(앱 언어 뜻). */
@@ -73,10 +149,9 @@ function blankIn(text: string, word: string): string | null {
   return at < 0 ? null : `${text.slice(0, at)}＿＿＿${text.slice(at + word.length)}`;
 }
 
-export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, search = true, mask, above = false }: { ui: UICopy; language: string; locale: string; word?: string | null; onIndex?: () => void; onPick?: (word: string) => void; search?: boolean; mask?: CardMask; /** 시트 안(z-90·z-130) — 같이 배우기 수업을 맨 위 층(z-130)으로, 기본 수업 층(z-70)은 시트 뒤에 숨는다. */ above?: boolean }) {
+export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, search = true, back = true, mask, above = false }: { ui: UICopy; language: string; locale: string; word?: string | null; onIndex?: () => void; onPick?: (word: string) => void; search?: boolean; /** 낱말 화면의 ‹ — 목록 위에 겹쳐 연 창에는 없다(닫으면 목록). */ back?: boolean; mask?: CardMask; /** 시트 안(z-90·z-130) — 같이 배우기 수업을 맨 위 층(z-130)으로, 기본 수업 층(z-70)은 시트 뒤에 숨는다. */ above?: boolean }) {
   const tone = useBankTone();
-  const open = true;
-  const [entries, setEntries] = useState<DictEntry[] | null>(null);
+  const entries = useDictionary(language);
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState<DictEntry | null>(null);
   // 연 낱말의 아는 정도 표시 — 낱말이 바뀔 때만 장부를 읽는다.
@@ -103,7 +178,7 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
     setPicked(entry);
     wantRef.current = entry.word;
     onPick?.(entry.word);
-    noteLedger(language, [{ k: wordKey(entry.word), src: "dict", r: "look" }]);
+    noteOpened(language, wordKey(entry.word));
     if (!senses[entry.word]) {
       void fetchSenses(language, locale, entry.word).then((list) => {
         if (list.length) setSenses((now) => ({ ...now, [entry.word]: list }));
@@ -134,16 +209,6 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
     if (hit) openEntry(hit);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [word, entries]);
-  useEffect(() => {
-    if (!open || entries) return;
-    let live = true;
-    void loadDictionary(language).then((list) => {
-      if (live) setEntries(list);
-    });
-    return () => {
-      live = false;
-    };
-  }, [open, entries, language]);
   const posName: Record<string, string> = { noun: ui.posNoun, verb: ui.posVerb, adj: ui.posAdj, adv: ui.posAdv, function: ui.posFunction };
   const veiled = (part: CardMask["hide"]) => Boolean(mask && !mask.shown && mask.hide === part);
   const anyVeil = Boolean(mask && !mask.shown);
@@ -157,16 +222,6 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
     if (!veiled("word") && !veiled("example")) return text;
     return blankIn(text, word) ?? (veiled("example") ? "＿＿＿" : text);
   };
-  // 찾기·목록의 뜻: 한국어 앱은 넣어 둔 짧은 뜻, 그 밖은 이 폰에 받아 둔 카드 뜻(퀴즈·사전에서 연 묶음) — 앱 언어 아닌 뜻은 섞지 않는다.
-  const shaped = useMemo(() => {
-    if (!entries) return null;
-    const saved = cachedGlosses(language, locale, Math.ceil(entries.length / BANK_CHUNK));
-    return entries.map((entry) => {
-      const gloss = (locale === "ko" ? entry.gloss : undefined) || cardGloss[entry.word] || saved.get(entry.word);
-      return { ...entry, gloss };
-    });
-  }, [entries, language, locale, cardGloss]);
-  const hits = shaped ? searchDictionary(shaped, query) : [];
   // 예문 뜻은 한국어·영어만 있다 — 한국어가 아닌 앱 언어에는 한국어를 보이지 않는다.
   const lineGloss = (entry: DictEntry) => lineGloss2[entry.line ?? ""] || (locale === "ko" ? entry.lineKo || entry.lineEn : entry.lineEn);
   return (
@@ -195,7 +250,7 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
               ) : null}
               {picked ? (
                 <div data-dictionary-entry className="mt-3 min-h-0 overflow-y-auto">
-                  {mask ? null : <button
+                  {mask || !back ? null : <button
                     type="button"
                     data-dictionary-back
                     onClick={() => {
@@ -208,7 +263,7 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                     <span aria-hidden className="rtl:rotate-180">‹ </span>
                     {ui.dictionaryTitle}
                   </button>}
-                  <div data-dictionary-card="1" className="mt-2 rounded-xl border border-line p-3">
+                  <div data-dictionary-card="1" className="mt-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <p dir="auto" data-card-word className="text-xl font-semibold text-ink">{veiled("word") ? <button type="button" data-flip-veil onClick={mask?.onShow} aria-label={ui.flipReveal} className="text-slate-500">＿＿＿</button> : picked.word}</p>
                     {veiled("word") ? null : <TTSButton text={picked.word} ariaLabel={ui.listen} />}
@@ -264,7 +319,7 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                     const busy = making === picked.word;
                     if (!shown.length && !busy) return null;
                     return (
-                      <div data-dictionary-examples className="mt-3 rounded-xl bg-white/[0.04] px-3 py-2">
+                      <div data-dictionary-examples className="mt-4">
                         <p className="text-meta text-slate-500">{ui.dictionaryExample}</p>
                         {shown.map((one) => (
                           <div key={one.text} className="mt-1.5 flex flex-wrap items-start gap-x-1 first-of-type:mt-0.5">
@@ -290,28 +345,16 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                   </div>
                 </div>
               ) : (
-                <ul className="mt-3 flex min-h-0 flex-col gap-1 overflow-y-auto">
-                  {query.trim() && entries && hits.length === 0 ? <li className="px-1 py-2 text-meta text-slate-500">{ui.dictionaryEmpty}</li> : null}
-                  {hits.map((entry) => (
-                    <li key={entry.word}>
-                      <button
-                        type="button"
-                        onClick={() => openEntry(entry)}
-                        className="flex w-full items-baseline gap-2 rounded-xl px-2 py-1.5 text-start hover:bg-white/[0.06]"
-                      >
-                        <bdi dir="auto" className="text-chat text-ink">{entry.word}</bdi>
-                        {entry.gloss ? <span dir="auto" className="min-w-0 truncate text-meta text-slate-400">{entry.gloss}</span> : null}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-3 min-h-0 overflow-y-auto">
+                  <DictionaryHits ui={ui} language={language} locale={locale} entries={entries} more={cardGloss} query={query} onWord={openEntry} above={above} />
+                </div>
               )}
     </>
   );
 }
 
-/** 사전 시트 — 📕 단어 사전, 그리고 개편 Quizbank 문제의 사전 문(word를 주면 그 낱말 화면부터). */
-export function DictionarySheet({ ui, language, locale, word, title, onClose, above = false }: { ui: UICopy; language: string; locale: string; word?: string; title?: string; onClose: () => void; /** 대화·통화(z-[95]) 위에서 열 때. */ above?: boolean }) {
+/** 사전 시트 — 낱말 하나의 화면. 둘러보는 사전은 studyMap/DictionaryScreen. */
+export function DictionarySheet({ ui, language, locale, word, title, onClose, back = true, above = false }: { ui: UICopy; language: string; locale: string; word: string; title?: string; onClose: () => void; back?: boolean; /** 대화·통화(z-[95]) 위에서 열 때. */ above?: boolean }) {
   const [pick, setPick] = useState<string | undefined>(word);
   return (
     <BodyLayer>
@@ -329,11 +372,7 @@ export function DictionarySheet({ ui, language, locale, word, title, onClose, ab
               ✕
             </button>
           </div>
-          {word ? (
-            <DictionaryBody ui={ui} language={language} locale={locale} word={pick} onIndex={() => setPick(undefined)} onPick={setPick} above />
-          ) : (
-            <DictionaryBody ui={ui} language={language} locale={locale} above />
-          )}
+          <DictionaryBody ui={ui} language={language} locale={locale} word={pick} back={back} onIndex={() => setPick(undefined)} onPick={setPick} above />
           {/* 사전 시트 아래 네이티브 하나(읽는 시트 끝 — My·Quizbank에서 열 때만, 대화·통화 위(above)에서는 없음: 쓰고 말하는 흐름 위라서). */}
         </div>
       </div>

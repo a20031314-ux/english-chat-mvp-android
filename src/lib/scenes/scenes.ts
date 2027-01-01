@@ -6,6 +6,7 @@
  * - 보던 영상과 본 표시는 이 폰에(로그인했으면 계정에도). 점수·개수는 화면에 내지 않는다.
  */
 import { markRecords } from "../exam/marks.ts";
+import { noteStudied } from "../studied.ts";
 import clips from "./clips.json" with { type: "json" };
 
 export type Purpose = "daily" | "solve" | "work" | "travel" | "interview";
@@ -139,6 +140,7 @@ export function openClip(id: string): void {
 }
 /** 끝까지 봤거나 다음 영상으로 넘어갔을 때 — 다음에 볼 영상도 옮긴다. */
 export function finishClip(id: string): void {
+  noteStudied("clip", id);
   const had = readPlace().seen;
   const seen = [...new Set([...had, id])];
   write(PLACE_KEY, { id: nextClip(id, seen), seen });

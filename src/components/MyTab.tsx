@@ -8,7 +8,7 @@ import { Plain } from "@/components/exam/opic/ExamParts";
 import { attemptName } from "@/components/exam/opic/OpicExam";
 import { baseKindName } from "@/components/exam/opic/Result";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { DictionarySheet } from "@/components/studyMap/Dictionary";
+import { DictionaryScreen } from "@/components/studyMap/DictionaryScreen";
 import { TTSButton } from "@/components/TTSButton";
 import { VocabSenseList } from "@/components/VocabSenseList";
 import { openReading, sendAppIntent } from "@/lib/appIntents";
@@ -107,7 +107,7 @@ export function MyTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: Loca
       {open?.at === "scripts" && Study ? <Study ui={ui} locale={locale} start={open.id ? { script: open.id } : kept.scripts.length ? "mine" : undefined} onClose={close} /> : null}
       {open?.at === "past" && Past ? <Past ui={ui} locale={locale} openId={open.id} onClose={close} /> : null}
       {open?.at === "words" ? <SavedWords ui={ui} locale={locale} language={targetLanguage} onClose={close} /> : null}
-      {open?.at === "dictionary" ? <DictionarySheet ui={ui} language={targetLanguage} locale={locale} onClose={close} /> : null}
+      {open?.at === "dictionary" ? <DictionaryScreen ui={ui} language={targetLanguage} locale={locale} onClose={close} /> : null}
     </div>
   );
 }

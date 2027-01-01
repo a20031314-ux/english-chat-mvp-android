@@ -345,7 +345,7 @@ async function playPcmStream(
   state: StreamState,
   gen: number,
   onStart?: () => void,
-): Promise<void> {
+): Promise<boolean> {
   const ctx = getAudioContext();
   await resumeBriefly(ctx);
   let chunkIndex = 0;
@@ -375,7 +375,7 @@ async function playPcmStream(
     await waitForChunk(state, chunkIndex);
   }
 
-  if (gen !== playGen || !lastSource) return;
+  if (gen !== playGen || !lastSource) return false;
 
   await new Promise<void>((resolve) => {
     // 이 줄을 시작한 컨텍스트로 잰다. getAudioContext()는 방해 상태면 새 컨텍스트(시간 0)를 돌려줘
@@ -398,6 +398,7 @@ async function playPcmStream(
     lastSource.addEventListener("ended", () => resolve(), { once: true });
     finish();
   });
+  return gen === playGen;
 }
 
 /**
@@ -431,20 +432,22 @@ export function prefetchTts(text: string, lang: string, voice?: string) {
  * covering the fetch and the playing together, so it could only wait long
  * enough for the slowest line it ever meant to play — half a minute of a
  * conversation sitting still, which reads as broken rather than as slow.
+ *
+ * 끝까지 들렸으면 true, 멈추거나 다른 줄로 넘어갔으면 false.
  */
 export async function playTts(
   text: string,
   lang: string,
   voice?: string,
   onStart?: () => void,
-): Promise<void> {
+): Promise<boolean> {
   const spoken = spokenFormForTts(text, lang);
-  if (!spoken) return;
+  if (!spoken) return false;
   stopTts();
   const gen = playGen;
   await unlockAudio();
-  if (gen !== playGen) return;
+  if (gen !== playGen) return false;
   const key = cacheKey(lang, spoken, voice);
   const state = startNow(key, spoken, lang, voice);
-  await playPcmStream(state, gen, onStart);
+  return playPcmStream(state, gen, onStart);
 }

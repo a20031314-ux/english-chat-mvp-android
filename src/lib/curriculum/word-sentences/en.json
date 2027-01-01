@@ -13,6 +13,22 @@
    "blank": "a"
   }
  ],
+ "w|a bit expensive": [
+  {
+   "text": "It's nice, but it's a bit expensive.",
+   "en": "It's nice, but it's a bit expensive.",
+   "ko": "좋긴 한데 조금 비싸요.",
+   "blank": "a bit expensive",
+   "src": "made"
+  },
+  {
+   "text": "That hotel looks a bit expensive for us.",
+   "en": "That hotel looks a bit expensive for us.",
+   "ko": "그 호텔은 우리한테 조금 비싸 보여요.",
+   "blank": "a bit expensive",
+   "src": "made"
+  }
+ ],
  "w|a blessing in disguise": [
   {
    "text": "Losing that job was a blessing in disguise.",
@@ -75,6 +91,22 @@
    "blank": "a great deal"
   }
  ],
+ "w|a grey area": [
+  {
+   "text": "The law is a grey area here.",
+   "en": "The law is a grey area here.",
+   "ko": "이 부분은 법이 모호해요.",
+   "blank": "a grey area",
+   "src": "made"
+  },
+  {
+   "text": "Working from abroad is still a grey area.",
+   "en": "Working from abroad is still a grey area.",
+   "ko": "해외에서 일하는 건 아직 기준이 모호해요.",
+   "blank": "a grey area",
+   "src": "made"
+  }
+ ],
  "w|a kind of": [
   {
    "text": "When prices rose, it was a kind of miracle.",
@@ -88,6 +120,22 @@
    "en": "It might sound sad, but it usually turns into a kind of picnic.",
    "ko": "슬프게 들릴 수도 있는데, 대개는 소풍처럼 돼요.",
    "blank": "a kind of",
+   "src": "made"
+  }
+ ],
+ "w|a little cheaper": [
+  {
+   "text": "Do you have anything a little cheaper?",
+   "en": "Do you have anything a little cheaper?",
+   "ko": "조금 더 싼 거 있어요?",
+   "blank": "a little cheaper",
+   "src": "made"
+  },
+  {
+   "text": "The train is a little cheaper than the bus.",
+   "en": "The train is a little cheaper than the bus.",
+   "ko": "기차가 버스보다 조금 더 싸요.",
+   "blank": "a little cheaper",
    "src": "made"
   }
  ],
@@ -120,6 +168,22 @@
    "en": "Please give our speaker a round of applause.",
    "ko": "연사께 큰 박수 부탁드려요.",
    "blank": "a round of applause",
+   "src": "made"
+  }
+ ],
+ "w|a tight deadline": [
+  {
+   "text": "We're working to a tight deadline.",
+   "en": "We're working to a tight deadline.",
+   "ko": "빠듯한 마감에 맞춰 일하고 있어요.",
+   "blank": "a tight deadline",
+   "src": "made"
+  },
+  {
+   "text": "She finished it despite a tight deadline.",
+   "en": "She finished it despite a tight deadline.",
+   "ko": "마감이 빠듯한데도 끝냈어요.",
+   "blank": "a tight deadline",
    "src": "made"
   }
  ],
@@ -4516,6 +4580,22 @@
    "blank": "alpha"
   }
  ],
+ "w|alphabetical": [
+  {
+   "text": "The names are in alphabetical order.",
+   "en": "The names are in alphabetical order.",
+   "ko": "이름은 알파벳순으로 되어 있어요.",
+   "blank": "alphabetical",
+   "src": "made"
+  },
+  {
+   "text": "Please make an alphabetical list of guests.",
+   "en": "Please make an alphabetical list of guests.",
+   "ko": "손님 명단을 알파벳순으로 만들어 주세요.",
+   "blank": "alphabetical",
+   "src": "made"
+  }
+ ],
  "w|alpine": [
   {
    "text": "He went skiing in the alpine region last winter.",
@@ -7105,6 +7185,22 @@
    "en": "My brother is an ardent supporter of the local team.",
    "ko": "우리 형은 지역 팀의 열렬한 팬이에요.",
    "blank": "ardent",
+   "src": "made"
+  }
+ ],
+ "w|are you free on": [
+  {
+   "text": "Are you free on Friday night?",
+   "en": "Are you free on Friday night?",
+   "ko": "금요일 밤에 시간 있어요?",
+   "blank": "Are you free on",
+   "src": "made"
+  },
+  {
+   "text": "Are you free on Sunday for lunch?",
+   "en": "Are you free on Sunday for lunch?",
+   "ko": "일요일에 점심 먹을 시간 있어요?",
+   "blank": "Are you free on",
    "src": "made"
   }
  ],
@@ -12464,6 +12560,22 @@
    "src": "made"
   }
  ],
+ "w|be that as it may": [
+  {
+   "text": "Be that as it may, the rules are the rules.",
+   "en": "Be that as it may, the rules are the rules.",
+   "ko": "그렇다 해도 규칙은 규칙이에요.",
+   "blank": "Be that as it may",
+   "src": "made"
+  },
+  {
+   "text": "He apologized. Be that as it may, we lost the client.",
+   "en": "He apologized. Be that as it may, we lost the client.",
+   "ko": "사과는 했어요. 그렇다 해도 고객은 잃었죠.",
+   "blank": "Be that as it may",
+   "src": "made"
+  }
+ ],
  "w|be tired of": [
   {
    "text": "I am sick and tired of the both of you!!",
@@ -12639,6 +12751,22 @@
    "en": "The bear was looking for food near the river.",
    "ko": "그 곰은 강 근처에서 먹이를 찾고 있었어.",
    "blank": "bear"
+  }
+ ],
+ "w|bear in mind": [
+  {
+   "text": "Bear in mind that the shop closes at six.",
+   "en": "Bear in mind that the shop closes at six.",
+   "ko": "가게가 여섯 시에 닫는다는 걸 기억해 두세요.",
+   "blank": "Bear in mind",
+   "src": "made"
+  },
+  {
+   "text": "Please bear in mind that prices may change.",
+   "en": "Please bear in mind that prices may change.",
+   "ko": "가격이 바뀔 수 있으니 염두에 두세요.",
+   "blank": "bear in mind",
+   "src": "made"
   }
  ],
  "w|beard": [
@@ -13565,6 +13693,22 @@
    "en": "The dog is sleeping beside the bed.",
    "ko": "강아지가 침대 옆에서 자고 있다.",
    "blank": "beside"
+  }
+ ],
+ "w|beside the point": [
+  {
+   "text": "That's true, but it's beside the point.",
+   "en": "That's true, but it's beside the point.",
+   "ko": "맞는 말이지만 요점에서 벗어났어요.",
+   "blank": "beside the point",
+   "src": "made"
+  },
+  {
+   "text": "Who started it is beside the point.",
+   "en": "Who started it is beside the point.",
+   "ko": "누가 시작했는지는 중요한 게 아니에요.",
+   "blank": "beside the point",
+   "src": "made"
   }
  ],
  "w|besides": [
@@ -18587,6 +18731,22 @@
    "blank": "by accident"
   }
  ],
+ "w|by and large": [
+  {
+   "text": "By and large, people liked the change.",
+   "en": "By and large, people liked the change.",
+   "ko": "대체로 사람들은 그 변화를 좋아했어요.",
+   "blank": "By and large",
+   "src": "made"
+  },
+  {
+   "text": "The trip was, by and large, a success.",
+   "en": "The trip was, by and large, a success.",
+   "ko": "여행은 대체로 성공적이었어요.",
+   "blank": "by and large",
+   "src": "made"
+  }
+ ],
  "w|by chance": [
   {
    "text": "We met by chance at a bus stop.",
@@ -19476,6 +19636,22 @@
    "en": "The campaign raised money for the homeless.",
    "ko": "그 캠페인은 노숙자를 위한 기금을 모았어요.",
    "blank": "campaign"
+  }
+ ],
+ "w|campground": [
+  {
+   "text": "The campground is next to a lake.",
+   "en": "The campground is next to a lake.",
+   "ko": "야영장은 호수 옆에 있어요.",
+   "blank": "campground",
+   "src": "made"
+  },
+  {
+   "text": "We booked a campground for the weekend.",
+   "en": "We booked a campground for the weekend.",
+   "ko": "주말에 쓸 야영장을 예약했어요.",
+   "blank": "campground",
+   "src": "made"
   }
  ],
  "w|campout": [
@@ -47745,6 +47921,22 @@
    "blank": "Excuse"
   }
  ],
+ "w|excuse me": [
+  {
+   "text": "Excuse me, is this seat taken?",
+   "en": "Excuse me, is this seat taken?",
+   "ko": "실례합니다, 이 자리 있어요?",
+   "blank": "Excuse me",
+   "src": "made"
+  },
+  {
+   "text": "Excuse me, could I get past?",
+   "en": "Excuse me, could I get past?",
+   "ko": "죄송한데 좀 지나갈게요.",
+   "blank": "Excuse me",
+   "src": "made"
+  }
+ ],
  "w|execute": [
   {
    "text": "We need to execute the plan today.",
@@ -49248,6 +49440,22 @@
    "en": "She has a fair chance of winning.",
    "ko": "그녀는 이길 공정한 기회가 있어요.",
    "blank": "fair"
+  }
+ ],
+ "w|fair enough": [
+  {
+   "text": "You're tired? Fair enough, we can go tomorrow.",
+   "en": "You're tired? Fair enough, we can go tomorrow.",
+   "ko": "피곤해요? 알겠어요, 내일 가요.",
+   "blank": "Fair enough",
+   "src": "made"
+  },
+  {
+   "text": "Fair enough. It's your money.",
+   "en": "Fair enough. It's your money.",
+   "ko": "그래요. 당신 돈이니까요.",
+   "blank": "Fair enough",
+   "src": "made"
   }
  ],
  "w|fairly": [
@@ -51067,6 +51275,22 @@
    "blank": "fifteen"
   }
  ],
+ "w|fifteenth": [
+  {
+   "text": "The meeting is on the fifteenth of June.",
+   "en": "The meeting is on the fifteenth of June.",
+   "ko": "회의는 6월 15일이에요.",
+   "blank": "fifteenth",
+   "src": "made"
+  },
+  {
+   "text": "Her office is on the fifteenth floor.",
+   "en": "Her office is on the fifteenth floor.",
+   "ko": "그분 사무실은 15층이에요.",
+   "blank": "fifteenth",
+   "src": "made"
+  }
+ ],
  "w|fifth": [
   {
    "text": "This is the fifth time I've tried.",
@@ -51149,6 +51373,22 @@
    "en": "Did you figure how to fix it?",
    "ko": "어떻게 고치는지 알아냈어?",
    "blank": "figure"
+  }
+ ],
+ "w|figure it out": [
+  {
+   "text": "Don't tell me. I'll figure it out.",
+   "en": "Don't tell me. I'll figure it out.",
+   "ko": "말해 주지 마요. 내가 알아낼게요.",
+   "blank": "figure it out",
+   "src": "made"
+  },
+  {
+   "text": "We'll figure it out together.",
+   "en": "We'll figure it out together.",
+   "ko": "우리 같이 해결해 봐요.",
+   "blank": "figure it out",
+   "src": "made"
   }
  ],
  "w|figure out": [
@@ -52732,6 +52972,22 @@
    "src": "made"
   }
  ],
+ "w|fluency": [
+  {
+   "text": "She speaks Spanish with great fluency.",
+   "en": "She speaks Spanish with great fluency.",
+   "ko": "그분은 스페인어를 아주 유창하게 해요.",
+   "blank": "fluency",
+   "src": "made"
+  },
+  {
+   "text": "The job requires fluency in two languages.",
+   "en": "The job requires fluency in two languages.",
+   "ko": "그 일은 두 가지 언어를 유창하게 해야 해요.",
+   "blank": "fluency",
+   "src": "made"
+  }
+ ],
  "w|fluent": [
   {
    "text": "The translator is fluent in five languages.",
@@ -53459,6 +53715,22 @@
    "blank": "for fun"
   }
  ],
+ "w|for here or to go": [
+  {
+   "text": "Is that for here or to go?",
+   "en": "Is that for here or to go?",
+   "ko": "드시고 가세요, 포장이세요?",
+   "blank": "for here or to go",
+   "src": "made"
+  },
+  {
+   "text": "One latte, please. For here or to go?",
+   "en": "One latte, please. For here or to go?",
+   "ko": "라테 한 잔 주세요. 드시고 가세요, 포장이세요?",
+   "blank": "For here or to go",
+   "src": "made"
+  }
+ ],
  "w|for hours": [
   {
    "text": "Members of the legislature debated for hours.",
@@ -53652,6 +53924,22 @@
    "en": "They met for the purpose of signing the deal.",
    "ko": "그 사람들은 계약을 맺으려고 만났어요.",
    "blank": "for the purpose of",
+   "src": "made"
+  }
+ ],
+ "w|for the record": [
+  {
+   "text": "For the record, I never agreed to this.",
+   "en": "For the record, I never agreed to this.",
+   "ko": "분명히 말해 두는데, 저는 여기에 동의한 적 없어요.",
+   "blank": "For the record",
+   "src": "made"
+  },
+  {
+   "text": "Just for the record, it wasn't my idea.",
+   "en": "Just for the record, it wasn't my idea.",
+   "ko": "그냥 말해 두자면, 제 생각은 아니었어요.",
+   "blank": "for the record",
    "src": "made"
   }
  ],
@@ -57184,6 +57472,22 @@
    "blank": "Get back to"
   }
  ],
+ "w|get back to me": [
+  {
+   "text": "Please get back to me by Monday.",
+   "en": "Please get back to me by Monday.",
+   "ko": "월요일까지 다시 연락 주세요.",
+   "blank": "get back to me",
+   "src": "made"
+  },
+  {
+   "text": "They never get back to me on time.",
+   "en": "They never get back to me on time.",
+   "ko": "그쪽은 제때 다시 연락을 주는 법이 없어요.",
+   "blank": "get back to me",
+   "src": "made"
+  }
+ ],
  "w|get better": [
   {
    "text": "Is there one place that really got better?",
@@ -59240,6 +59544,22 @@
    "en": "That's a good idea.",
    "ko": "그거 좋은 생각이야.",
    "blank": "good"
+  }
+ ],
+ "w|good morning": [
+  {
+   "text": "Good morning! Did you sleep well?",
+   "en": "Good morning! Did you sleep well?",
+   "ko": "좋은 아침! 잘 잤어요?",
+   "blank": "Good morning",
+   "src": "made"
+  },
+  {
+   "text": "She always says good morning to the driver.",
+   "en": "She always says good morning to the driver.",
+   "ko": "그 사람은 늘 기사님께 아침 인사를 해요.",
+   "blank": "good morning",
+   "src": "made"
   }
  ],
  "w|goodbye": [
@@ -62398,6 +62718,22 @@
    "src": "made"
   }
  ],
+ "w|have a nice day": [
+  {
+   "text": "Here's your change. Have a nice day!",
+   "en": "Here's your change. Have a nice day!",
+   "ko": "거스름돈이에요. 좋은 하루 보내세요!",
+   "blank": "Have a nice day",
+   "src": "made"
+  },
+  {
+   "text": "Thank you for calling, and have a nice day.",
+   "en": "Thank you for calling, and have a nice day.",
+   "ko": "전화 주셔서 감사합니다. 좋은 하루 보내세요.",
+   "blank": "have a nice day",
+   "src": "made"
+  }
+ ],
  "w|have fun": [
   {
    "text": "And she also said that we should have fun.",
@@ -62459,6 +62795,38 @@
    "en": "My job has to do with water safety.",
    "ko": "내 일은 물 안전과 관련이 있어요.",
    "blank": "has to do with",
+   "src": "made"
+  }
+ ],
+ "w|have you ever been": [
+  {
+   "text": "Have you ever been to Canada?",
+   "en": "Have you ever been to Canada?",
+   "ko": "캐나다에 가 본 적 있어요?",
+   "blank": "Have you ever been",
+   "src": "made"
+  },
+  {
+   "text": "Have you ever been on a cruise?",
+   "en": "Have you ever been on a cruise?",
+   "ko": "크루즈 타 본 적 있어요?",
+   "blank": "Have you ever been",
+   "src": "made"
+  }
+ ],
+ "w|having said that": [
+  {
+   "text": "It's a small flat. Having said that, it's very bright.",
+   "en": "It's a small flat. Having said that, it's very bright.",
+   "ko": "작은 집이에요. 그렇긴 해도 아주 환해요.",
+   "blank": "Having said that",
+   "src": "made"
+  },
+  {
+   "text": "He's strict. Having said that, he's fair.",
+   "en": "He's strict. Having said that, he's fair.",
+   "ko": "엄격한 분이에요. 그렇긴 하지만 공정해요.",
+   "blank": "Having said that",
    "src": "made"
   }
  ],
@@ -65579,6 +65947,70 @@
    "en": "How about you give Anna a tour and I will make some lunch?",
    "ko": "네가 애나한테 집을 보여 줄래? 나는 점심을 만들게.",
    "blank": "How about",
+   "src": "made"
+  }
+ ],
+ "w|how about you": [
+  {
+   "text": "I'm from Busan. How about you?",
+   "en": "I'm from Busan. How about you?",
+   "ko": "저는 부산에서 왔어요. 당신은요?",
+   "blank": "How about you",
+   "src": "made"
+  },
+  {
+   "text": "I'll have the soup. How about you?",
+   "en": "I'll have the soup. How about you?",
+   "ko": "저는 수프로 할게요. 당신은요?",
+   "blank": "How about you",
+   "src": "made"
+  }
+ ],
+ "w|how long does it take": [
+  {
+   "text": "How long does it take by subway?",
+   "en": "How long does it take by subway?",
+   "ko": "지하철로 얼마나 걸려요?",
+   "blank": "How long does it take",
+   "src": "made"
+  },
+  {
+   "text": "How long does it take to get a refund?",
+   "en": "How long does it take to get a refund?",
+   "ko": "환불받는 데 얼마나 걸려요?",
+   "blank": "How long does it take",
+   "src": "made"
+  }
+ ],
+ "w|how much is this": [
+  {
+   "text": "How much is this, please?",
+   "en": "How much is this, please?",
+   "ko": "이거 얼마예요?",
+   "blank": "How much is this",
+   "src": "made"
+  },
+  {
+   "text": "Excuse me, how much is this scarf?",
+   "en": "Excuse me, how much is this scarf?",
+   "ko": "저기요, 이 스카프 얼마예요?",
+   "blank": "how much is this",
+   "src": "made"
+  }
+ ],
+ "w|how was your weekend": [
+  {
+   "text": "Hi, Jane! How was your weekend?",
+   "en": "Hi, Jane! How was your weekend?",
+   "ko": "안녕, 제인! 주말 어땠어?",
+   "blank": "How was your weekend",
+   "src": "made"
+  },
+  {
+   "text": "How was your weekend in Busan?",
+   "en": "How was your weekend in Busan?",
+   "ko": "부산에서 보낸 주말 어땠어요?",
+   "blank": "How was your weekend",
    "src": "made"
   }
  ],
@@ -74386,6 +74818,22 @@
    "blank": "it"
   }
  ],
+ "w|it depends": [
+  {
+   "text": "Do you like spicy food? It depends.",
+   "en": "Do you like spicy food? It depends.",
+   "ko": "매운 음식 좋아해요? 그때그때 달라요.",
+   "blank": "It depends",
+   "src": "made"
+  },
+  {
+   "text": "It depends on the weather.",
+   "en": "It depends on the weather.",
+   "ko": "날씨에 따라 달라요.",
+   "blank": "It depends",
+   "src": "made"
+  }
+ ],
  "w|it doesn't count": [
   {
    "text": "You had help, so it doesn't count.",
@@ -74402,6 +74850,38 @@
    "src": "made"
   }
  ],
+ "w|it must have been": [
+  {
+   "text": "It must have been hard for you.",
+   "en": "It must have been hard for you.",
+   "ko": "분명 힘들었겠어요.",
+   "blank": "It must have been",
+   "src": "made"
+  },
+  {
+   "text": "It must have been a long flight.",
+   "en": "It must have been a long flight.",
+   "ko": "비행이 길었겠어요.",
+   "blank": "It must have been",
+   "src": "made"
+  }
+ ],
+ "w|it seems to me": [
+  {
+   "text": "It seems to me that we need more staff.",
+   "en": "It seems to me that we need more staff.",
+   "ko": "제가 보기에는 직원이 더 필요해요.",
+   "blank": "It seems to me",
+   "src": "made"
+  },
+  {
+   "text": "It seems to me you're working too hard.",
+   "en": "It seems to me you're working too hard.",
+   "ko": "제가 보기엔 일을 너무 많이 하는 것 같아요.",
+   "blank": "It seems to me",
+   "src": "made"
+  }
+ ],
  "w|it turned out": [
   {
    "text": "It turned out the shop was closed on Mondays.",
@@ -74414,6 +74894,86 @@
    "en": "It turned out to be a lamp for a dollhouse.",
    "ko": "알고 보니 인형 집에 놓는 조명이었어요.",
    "blank": "It turned out"
+  }
+ ],
+ "w|it was fun": [
+  {
+   "text": "I tried surfing, and it was fun.",
+   "en": "I tried surfing, and it was fun.",
+   "ko": "서핑을 해 봤는데 재미있었어요.",
+   "blank": "it was fun",
+   "src": "made"
+  },
+  {
+   "text": "It was fun, but I'm really tired now.",
+   "en": "It was fun, but I'm really tired now.",
+   "ko": "재미있었지만 지금은 정말 피곤해요.",
+   "blank": "It was fun",
+   "src": "made"
+  }
+ ],
+ "w|it's hard to say": [
+  {
+   "text": "It's hard to say who will win.",
+   "en": "It's hard to say who will win.",
+   "ko": "누가 이길지 말하기 어려워요.",
+   "blank": "It's hard to say",
+   "src": "made"
+  },
+  {
+   "text": "It's hard to say without more information.",
+   "en": "It's hard to say without more information.",
+   "ko": "정보가 더 없으면 말하기 어려워요.",
+   "blank": "It's hard to say",
+   "src": "made"
+  }
+ ],
+ "w|it's not worth it": [
+  {
+   "text": "Don't argue with him. It's not worth it.",
+   "en": "Don't argue with him. It's not worth it.",
+   "ko": "그 사람이랑 다투지 마요. 그럴 가치가 없어요.",
+   "blank": "It's not worth it",
+   "src": "made"
+  },
+  {
+   "text": "The ticket is too expensive, so it's not worth it.",
+   "en": "The ticket is too expensive, so it's not worth it.",
+   "ko": "표가 너무 비싸서 그만한 값을 못 해요.",
+   "blank": "it's not worth it",
+   "src": "made"
+  }
+ ],
+ "w|it's up to you": [
+  {
+   "text": "We can eat in or go out. It's up to you.",
+   "en": "We can eat in or go out. It's up to you.",
+   "ko": "집에서 먹어도 되고 나가도 돼요. 당신이 정해요.",
+   "blank": "It's up to you",
+   "src": "made"
+  },
+  {
+   "text": "It's up to you whether we stay.",
+   "en": "It's up to you whether we stay.",
+   "ko": "더 있을지는 당신이 정하세요.",
+   "blank": "It's up to you",
+   "src": "made"
+  }
+ ],
+ "w|it's worth trying": [
+  {
+   "text": "It may not work, but it's worth trying.",
+   "en": "It may not work, but it's worth trying.",
+   "ko": "안 될 수도 있지만 해 볼 만해요.",
+   "blank": "it's worth trying",
+   "src": "made"
+  },
+  {
+   "text": "I think it's worth trying at least once.",
+   "en": "I think it's worth trying at least once.",
+   "ko": "적어도 한 번은 해 볼 만한 것 같아요.",
+   "blank": "it's worth trying",
+   "src": "made"
   }
  ],
  "w|italian": [
@@ -75626,6 +76186,22 @@
    "blank": "just in case"
   }
  ],
+ "w|just this one": [
+  {
+   "text": "Just this one, thanks.",
+   "en": "Just this one, thanks.",
+   "ko": "이것만 주세요, 감사합니다.",
+   "blank": "Just this one",
+   "src": "made"
+  },
+  {
+   "text": "Do you need anything else? No, just this one.",
+   "en": "Do you need anything else? No, just this one.",
+   "ko": "더 필요하세요? 아니요, 이것만요.",
+   "blank": "just this one",
+   "src": "made"
+  }
+ ],
  "w|justice": [
   {
    "text": "Everyone deserves justice in court.",
@@ -76461,6 +77037,22 @@
    "blank": "knee"
   }
  ],
+ "w|kneel": [
+  {
+   "text": "You have to kneel to see under the desk.",
+   "en": "You have to kneel to see under the desk.",
+   "ko": "책상 밑을 보려면 무릎을 꿇어야 해요.",
+   "blank": "kneel",
+   "src": "made"
+  },
+  {
+   "text": "Please kneel on the mat.",
+   "en": "Please kneel on the mat.",
+   "ko": "매트 위에 무릎을 꿇어 주세요.",
+   "blank": "kneel",
+   "src": "made"
+  }
+ ],
  "w|knife": [
   {
    "text": "Be careful with the sharp knife in the kitchen.",
@@ -77249,6 +77841,22 @@
    "en": "We watched a movie last night.",
    "ko": "우리는 어젯밤에 영화를 봤어요.",
    "blank": "last"
+  }
+ ],
+ "w|last night": [
+  {
+   "text": "I slept badly last night.",
+   "en": "I slept badly last night.",
+   "ko": "어젯밤에 잠을 잘 못 잤어요.",
+   "blank": "last night",
+   "src": "made"
+  },
+  {
+   "text": "Did you watch the game last night?",
+   "en": "Did you watch the game last night?",
+   "ko": "어젯밤에 경기 봤어요?",
+   "blank": "last night",
+   "src": "made"
   }
  ],
  "w|last of all": [
@@ -78599,6 +79207,38 @@
    "src": "made"
   }
  ],
+ "w|let me check": [
+  {
+   "text": "Let me check my calendar.",
+   "en": "Let me check my calendar.",
+   "ko": "일정표를 확인해 볼게요.",
+   "blank": "Let me check",
+   "src": "made"
+  },
+  {
+   "text": "Is it in stock? Let me check.",
+   "en": "Is it in stock? Let me check.",
+   "ko": "재고 있어요? 확인해 볼게요.",
+   "blank": "Let me check",
+   "src": "made"
+  }
+ ],
+ "w|let me know": [
+  {
+   "text": "Let me know when you get home.",
+   "en": "Let me know when you get home.",
+   "ko": "집에 도착하면 알려 줘요.",
+   "blank": "Let me know",
+   "src": "made"
+  },
+  {
+   "text": "If you need anything, just let me know.",
+   "en": "If you need anything, just let me know.",
+   "ko": "필요한 거 있으면 그냥 알려 줘요.",
+   "blank": "let me know",
+   "src": "made"
+  }
+ ],
  "w|let out": [
   {
    "text": "He let out a long sigh after the meeting.",
@@ -78626,6 +79266,22 @@
    "en": "Let's face it, nobody reads the instructions.",
    "ko": "솔직히 설명서를 읽는 사람은 없잖아요.",
    "blank": "Let's face it",
+   "src": "made"
+  }
+ ],
+ "w|let's meet at": [
+  {
+   "text": "Let's meet at the main gate.",
+   "en": "Let's meet at the main gate.",
+   "ko": "정문에서 만나요.",
+   "blank": "Let's meet at",
+   "src": "made"
+  },
+  {
+   "text": "Let's meet at six, before the movie.",
+   "en": "Let's meet at six, before the movie.",
+   "ko": "영화 전에 여섯 시에 만나요.",
+   "blank": "Let's meet at",
    "src": "made"
   }
  ],
@@ -79567,6 +80223,20 @@
    "en": "Growth in this company has been mostly linear.",
    "ko": "이 회사의 성장은 대부분 선형적이었어요.",
    "blank": "linear"
+  }
+ ],
+ "w|linen": [
+  {
+   "text": "The hotel changes the bed linen every morning.",
+   "en": "The hotel changes the bed linen every morning.",
+   "ko": "그 호텔은 매일 아침 침구를 갈아요.",
+   "blank": "linen"
+  },
+  {
+   "text": "She bought a linen shirt for the summer.",
+   "en": "She bought a linen shirt for the summer.",
+   "ko": "그 사람은 여름에 입을 리넨 셔츠를 샀어요.",
+   "blank": "linen"
   }
  ],
  "w|lingerie": [
@@ -84048,6 +84718,22 @@
    "blank": "Maybe"
   }
  ],
+ "w|maybe next time": [
+  {
+   "text": "I can't tonight. Maybe next time.",
+   "en": "I can't tonight. Maybe next time.",
+   "ko": "오늘 밤은 안 돼요. 다음에요.",
+   "blank": "Maybe next time",
+   "src": "made"
+  },
+  {
+   "text": "We missed the show, but maybe next time.",
+   "en": "We missed the show, but maybe next time.",
+   "ko": "공연은 놓쳤지만 다음에 보면 되죠.",
+   "blank": "maybe next time",
+   "src": "made"
+  }
+ ],
  "w|mayo": [
   {
    "text": "Could you pass me the mayo for my sandwich?",
@@ -84074,6 +84760,22 @@
    "en": "Our town elected a new mayor.",
    "ko": "우리 마을은 새 시장을 선출했어요.",
    "blank": "mayor"
+  }
+ ],
+ "w|me too": [
+  {
+   "text": "I love this song. Me too!",
+   "en": "I love this song. Me too!",
+   "ko": "이 노래 정말 좋아. 나도!",
+   "blank": "Me too",
+   "src": "made"
+  },
+  {
+   "text": "You're tired? Me too. Let's go home.",
+   "en": "You're tired? Me too. Let's go home.",
+   "ko": "피곤해? 나도. 집에 가자.",
+   "blank": "Me too",
+   "src": "made"
   }
  ],
  "w|meadow": [
@@ -84551,6 +85253,22 @@
    "en": "We try to meet expectations every time.",
    "ko": "우리는 매번 기대에 부응하려고 해요.",
    "blank": "meet expectations",
+   "src": "made"
+  }
+ ],
+ "w|meet halfway": [
+  {
+   "text": "Let's meet halfway on the price.",
+   "en": "Let's meet halfway on the price.",
+   "ko": "값은 서로 조금씩 양보하죠.",
+   "blank": "meet halfway",
+   "src": "made"
+  },
+  {
+   "text": "You live far away, so let's meet halfway.",
+   "en": "You live far away, so let's meet halfway.",
+   "ko": "멀리 사니까 중간에서 만나요.",
+   "blank": "meet halfway",
    "src": "made"
   }
  ],
@@ -89621,6 +90339,22 @@
    "blank": "needless"
   }
  ],
+ "w|needless to say": [
+  {
+   "text": "Needless to say, we were late.",
+   "en": "Needless to say, we were late.",
+   "ko": "말할 필요도 없이 우리는 늦었어요.",
+   "blank": "Needless to say",
+   "src": "made"
+  },
+  {
+   "text": "It rained all day. Needless to say, nobody came.",
+   "en": "It rained all day. Needless to say, nobody came.",
+   "ko": "하루 종일 비가 왔어요. 당연히 아무도 안 왔죠.",
+   "blank": "Needless to say",
+   "src": "made"
+  }
+ ],
  "w|needy": [
   {
    "text": "They collected food for the needy.",
@@ -90279,6 +91013,38 @@
    "src": "made"
   }
  ],
+ "w|next to the bank": [
+  {
+   "text": "The pharmacy is next to the bank.",
+   "en": "The pharmacy is next to the bank.",
+   "ko": "약국은 은행 옆에 있어요.",
+   "blank": "next to the bank",
+   "src": "made"
+  },
+  {
+   "text": "Let's meet at the café next to the bank.",
+   "en": "Let's meet at the café next to the bank.",
+   "ko": "은행 옆 카페에서 만나요.",
+   "blank": "next to the bank",
+   "src": "made"
+  }
+ ],
+ "w|next weekend": [
+  {
+   "text": "We're moving next weekend.",
+   "en": "We're moving next weekend.",
+   "ko": "우리는 다음 주말에 이사해요.",
+   "blank": "next weekend",
+   "src": "made"
+  },
+  {
+   "text": "Do you have plans for next weekend?",
+   "en": "Do you have plans for next weekend?",
+   "ko": "다음 주말에 계획 있어요?",
+   "blank": "next weekend",
+   "src": "made"
+  }
+ ],
  "w|nibble": [
   {
    "text": "And the rest had been nibbled at the edges, by messages that say \"no rush.\"",
@@ -90307,6 +91073,22 @@
    "en": "She has a nice smile.",
    "ko": "그녀는 멋진 미소를 가지고 있어.",
    "blank": "nice"
+  }
+ ],
+ "w|nice to meet you": [
+  {
+   "text": "Hi, I'm Emma. Nice to meet you.",
+   "en": "Hi, I'm Emma. Nice to meet you.",
+   "ko": "안녕하세요, 저는 에마예요. 만나서 반가워요.",
+   "blank": "Nice to meet you",
+   "src": "made"
+  },
+  {
+   "text": "It was nice to meet you today.",
+   "en": "It was nice to meet you today.",
+   "ko": "오늘 만나서 반가웠어요.",
+   "blank": "nice to meet you",
+   "src": "made"
   }
  ],
  "w|nicely": [
@@ -90603,6 +91385,22 @@
    "src": "made"
   }
  ],
+ "w|no problem": [
+  {
+   "text": "No problem, I can wait.",
+   "en": "No problem, I can wait.",
+   "ko": "괜찮아요, 기다릴 수 있어요.",
+   "blank": "No problem",
+   "src": "made"
+  },
+  {
+   "text": "Can you open the window? Sure, no problem.",
+   "en": "Can you open the window? Sure, no problem.",
+   "ko": "창문 좀 열어 줄래요? 네, 그럼요.",
+   "blank": "no problem",
+   "src": "made"
+  }
+ ],
  "w|no sooner said than done": [
   {
    "text": "\"Could you close the window?\" \"No sooner said than done.\"",
@@ -90648,6 +91446,22 @@
    "en": "There's no way to justify that kind of behavior.",
    "ko": "그런 행동을 정당화할 방법이 없어요.",
    "blank": "no way"
+  }
+ ],
+ "w|no wonder": [
+  {
+   "text": "You skipped lunch? No wonder you're hungry.",
+   "en": "You skipped lunch? No wonder you're hungry.",
+   "ko": "점심을 걸렀어요? 어쩐지 배고프겠네요.",
+   "blank": "No wonder",
+   "src": "made"
+  },
+  {
+   "text": "No wonder the store is full. It's a holiday.",
+   "en": "No wonder the store is full. It's a holiday.",
+   "ko": "어쩐지 가게가 꽉 찼더라. 휴일이네요.",
+   "blank": "No wonder",
+   "src": "made"
   }
  ],
  "w|nobility": [
@@ -91141,6 +91955,38 @@
    "src": "made"
   }
  ],
+ "w|not bad at all": [
+  {
+   "text": "The food was cheap and not bad at all.",
+   "en": "The food was cheap and not bad at all.",
+   "ko": "음식이 싸고 꽤 괜찮았어요.",
+   "blank": "not bad at all",
+   "src": "made"
+  },
+  {
+   "text": "This seat is not bad at all.",
+   "en": "This seat is not bad at all.",
+   "ko": "이 자리 꽤 괜찮네요.",
+   "blank": "not bad at all",
+   "src": "made"
+  }
+ ],
+ "w|not really": [
+  {
+   "text": "Are you hungry? Not really.",
+   "en": "Are you hungry? Not really.",
+   "ko": "배고파요? 별로요.",
+   "blank": "Not really",
+   "src": "made"
+  },
+  {
+   "text": "Not really, but I can try.",
+   "en": "Not really, but I can try.",
+   "ko": "딱히 그렇진 않지만 해 볼게요.",
+   "blank": "Not really",
+   "src": "made"
+  }
+ ],
  "w|not the end of the world": [
   {
    "text": "Well, losing your wallet is bad, but it's not the end of the world, Ashley.",
@@ -91154,6 +92000,22 @@
    "en": "Missing one bus is not the end of the world.",
    "ko": "버스 한 대 놓쳤다고 큰일 나는 건 아니에요.",
    "blank": "not the end of the world",
+   "src": "made"
+  }
+ ],
+ "w|not to mention": [
+  {
+   "text": "It's far, not to mention expensive.",
+   "en": "It's far, not to mention expensive.",
+   "ko": "비싼 건 말할 것도 없고 멀기도 해요.",
+   "blank": "not to mention",
+   "src": "made"
+  },
+  {
+   "text": "He speaks French and Spanish, not to mention English.",
+   "en": "He speaks French and Spanish, not to mention English.",
+   "ko": "영어는 말할 것도 없고 프랑스어와 스페인어도 해요.",
+   "blank": "not to mention",
    "src": "made"
   }
  ],
@@ -93483,6 +94345,22 @@
    "src": "made"
   }
  ],
+ "w|on the fence": [
+  {
+   "text": "I'm still on the fence about the job.",
+   "en": "I'm still on the fence about the job.",
+   "ko": "그 일을 할지 아직 못 정했어요.",
+   "blank": "on the fence",
+   "src": "made"
+  },
+  {
+   "text": "Many voters are on the fence.",
+   "en": "Many voters are on the fence.",
+   "ko": "많은 유권자가 마음을 못 정했어요.",
+   "blank": "on the fence",
+   "src": "made"
+  }
+ ],
  "w|on the go": [
   {
    "text": "With three kids, she's always on the go.",
@@ -93540,6 +94418,22 @@
    "en": "He fell asleep on the job.",
    "ko": "그 사람은 근무 중에 잠이 들었어요.",
    "blank": "on the job",
+   "src": "made"
+  }
+ ],
+ "w|on the left": [
+  {
+   "text": "The elevator is on the left.",
+   "en": "The elevator is on the left.",
+   "ko": "엘리베이터는 왼쪽에 있어요.",
+   "blank": "on the left",
+   "src": "made"
+  },
+  {
+   "text": "You'll see a bakery on the left.",
+   "en": "You'll see a bakery on the left.",
+   "ko": "왼쪽에 빵집이 보일 거예요.",
+   "blank": "on the left",
    "src": "made"
   }
  ],
@@ -111529,6 +112423,22 @@
    "blank": "referral"
   }
  ],
+ "w|refill": [
+  {
+   "text": "Could you refill my glass, please?",
+   "en": "Could you refill my glass, please?",
+   "ko": "잔을 다시 채워 주시겠어요?",
+   "blank": "refill",
+   "src": "made"
+  },
+  {
+   "text": "Who is going to refill the printer?",
+   "en": "Who is going to refill the printer?",
+   "ko": "누가 프린터에 종이를 다시 채울 거예요?",
+   "blank": "refill",
+   "src": "made"
+  }
+ ],
  "w|refinance": [
   {
    "text": "We refinanced our home at a lower rate.",
@@ -113356,6 +114266,22 @@
    "en": "The reorganization saved money but confused everyone.",
    "ko": "조직 개편으로 돈은 아꼈지만 모두 혼란스러워했어요.",
    "blank": "reorganization",
+   "src": "made"
+  }
+ ],
+ "w|reorganize": [
+  {
+   "text": "We need to reorganize the storage room.",
+   "en": "We need to reorganize the storage room.",
+   "ko": "창고를 다시 정리해야 해요.",
+   "blank": "reorganize",
+   "src": "made"
+  },
+  {
+   "text": "The company plans to reorganize its sales team.",
+   "en": "The company plans to reorganize its sales team.",
+   "ko": "회사는 영업팀을 재편할 계획이에요.",
+   "blank": "reorganize",
    "src": "made"
   }
  ],
@@ -118446,6 +119372,22 @@
    "blank": "say"
   }
  ],
+ "w|say that again": [
+  {
+   "text": "Could you say that again, please?",
+   "en": "Could you say that again, please?",
+   "ko": "다시 한번 말씀해 주시겠어요?",
+   "blank": "say that again",
+   "src": "made"
+  },
+  {
+   "text": "Sorry, can you say that again more slowly?",
+   "en": "Sorry, can you say that again more slowly?",
+   "ko": "죄송해요, 좀 더 천천히 다시 말해 줄래요?",
+   "blank": "say that again",
+   "src": "made"
+  }
+ ],
  "w|scale": [
   {
    "text": "Please step on the scale.",
@@ -118897,6 +119839,22 @@
    "en": "A group of schoolchildren visited the museum.",
    "ko": "학생들 한 무리가 박물관을 찾았어요.",
    "blank": "schoolchildren",
+   "src": "made"
+  }
+ ],
+ "w|schoolteacher": [
+  {
+   "text": "My aunt is a retired schoolteacher.",
+   "en": "My aunt is a retired schoolteacher.",
+   "ko": "저희 이모는 퇴직한 학교 교사예요.",
+   "blank": "schoolteacher",
+   "src": "made"
+  },
+  {
+   "text": "He worked as a schoolteacher for ten years.",
+   "en": "He worked as a schoolteacher for ten years.",
+   "ko": "그분은 10년 동안 학교 교사로 일했어요.",
+   "blank": "schoolteacher",
    "src": "made"
   }
  ],
@@ -119886,6 +120844,38 @@
    "en": "The curtains are so thin you can see through them.",
    "ko": "커튼이 너무 얇아서 안이 다 비쳐요.",
    "blank": "see through",
+   "src": "made"
+  }
+ ],
+ "w|see you later": [
+  {
+   "text": "I have to go now. See you later!",
+   "en": "I have to go now. See you later!",
+   "ko": "이제 가야 해. 나중에 봐!",
+   "blank": "See you later",
+   "src": "made"
+  },
+  {
+   "text": "See you later at the party.",
+   "en": "See you later at the party.",
+   "ko": "이따 파티에서 봐요.",
+   "blank": "See you later",
+   "src": "made"
+  }
+ ],
+ "w|see you then": [
+  {
+   "text": "Three o'clock is fine. See you then!",
+   "en": "Three o'clock is fine. See you then!",
+   "ko": "세 시 좋아요. 그때 봐요!",
+   "blank": "See you then",
+   "src": "made"
+  },
+  {
+   "text": "I'll be there early, so see you then.",
+   "en": "I'll be there early, so see you then.",
+   "ko": "일찍 가 있을게요. 그때 봐요.",
+   "blank": "see you then",
    "src": "made"
   }
  ],
@@ -122407,6 +123397,22 @@
    "en": "Should I bring anything else?",
    "ko": "다른 것도 가져올까요?",
    "blank": "Should"
+  }
+ ],
+ "w|should have known": [
+  {
+   "text": "I should have known better.",
+   "en": "I should have known better.",
+   "ko": "내가 더 잘 알았어야 했어요.",
+   "blank": "should have known",
+   "src": "made"
+  },
+  {
+   "text": "We should have known it would rain.",
+   "en": "We should have known it would rain.",
+   "ko": "비가 올 줄 알았어야 했어요.",
+   "blank": "should have known",
+   "src": "made"
   }
  ],
  "w|shoulder": [
@@ -126437,6 +127443,22 @@
    "src": "made"
   }
  ],
+ "w|sort it out": [
+  {
+   "text": "There was a mistake, but we'll sort it out.",
+   "en": "There was a mistake, but we'll sort it out.",
+   "ko": "실수가 있었지만 저희가 해결할게요.",
+   "blank": "sort it out",
+   "src": "made"
+  },
+  {
+   "text": "Can you sort it out before lunch?",
+   "en": "Can you sort it out before lunch?",
+   "ko": "점심 전에 정리해 줄 수 있어요?",
+   "blank": "sort it out",
+   "src": "made"
+  }
+ ],
  "w|sort of": [
   {
    "text": "With no edge to it, the time just sort of spilled.",
@@ -126495,6 +127517,22 @@
    "en": "The sound was very loud.",
    "ko": "소리가 아주 컸어.",
    "blank": "sound"
+  }
+ ],
+ "w|sounds good": [
+  {
+   "text": "Pizza at seven? Sounds good.",
+   "en": "Pizza at seven? Sounds good.",
+   "ko": "일곱 시에 피자? 좋아.",
+   "blank": "Sounds good",
+   "src": "made"
+  },
+  {
+   "text": "That sounds good to me.",
+   "en": "That sounds good to me.",
+   "ko": "저는 좋아요.",
+   "blank": "sounds good",
+   "src": "made"
   }
  ],
  "w|soundtrack": [
@@ -136905,6 +137943,22 @@
    "blank": "thanks"
   }
  ],
+ "w|thanks a lot": [
+  {
+   "text": "Thanks a lot for your help.",
+   "en": "Thanks a lot for your help.",
+   "ko": "도와줘서 정말 고마워요.",
+   "blank": "Thanks a lot",
+   "src": "made"
+  },
+  {
+   "text": "You fixed it already? Thanks a lot!",
+   "en": "You fixed it already? Thanks a lot!",
+   "ko": "벌써 고쳤어요? 정말 고마워요!",
+   "blank": "Thanks a lot",
+   "src": "made"
+  }
+ ],
  "w|thanks to": [
   {
    "text": "Thanks to you, I was able to study hard again today.",
@@ -136949,6 +138003,22 @@
    "src": "made"
   }
  ],
+ "w|that makes sense": [
+  {
+   "text": "Oh, that makes sense now.",
+   "en": "Oh, that makes sense now.",
+   "ko": "아, 이제 이해돼요.",
+   "blank": "that makes sense",
+   "src": "made"
+  },
+  {
+   "text": "You were sick? That makes sense.",
+   "en": "You were sick? That makes sense.",
+   "ko": "아팠어요? 그럼 이해되네요.",
+   "blank": "That makes sense",
+   "src": "made"
+  }
+ ],
  "w|that said": [
   {
    "text": "That said, I do have standards.",
@@ -136962,6 +138032,38 @@
    "en": "That said, I've got one.",
    "ko": "그래도 저도 하나 있어요.",
    "blank": "That said",
+   "src": "made"
+  }
+ ],
+ "w|that's a good point": [
+  {
+   "text": "That's a good point. I hadn't thought of it.",
+   "en": "That's a good point. I hadn't thought of it.",
+   "ko": "좋은 지적이에요. 그 생각은 못 했어요.",
+   "blank": "That's a good point",
+   "src": "made"
+  },
+  {
+   "text": "Yes, that's a good point about the cost.",
+   "en": "Yes, that's a good point about the cost.",
+   "ko": "네, 비용에 관해 좋은 지적이에요.",
+   "blank": "that's a good point",
+   "src": "made"
+  }
+ ],
+ "w|that's too bad": [
+  {
+   "text": "You lost your wallet? That's too bad.",
+   "en": "You lost your wallet? That's too bad.",
+   "ko": "지갑을 잃어버렸어요? 안됐네요.",
+   "blank": "That's too bad",
+   "src": "made"
+  },
+  {
+   "text": "That's too bad. I hope you feel better soon.",
+   "en": "That's too bad. I hope you feel better soon.",
+   "ko": "안됐네요. 빨리 나으면 좋겠어요.",
+   "blank": "That's too bad",
    "src": "made"
   }
  ],
@@ -136979,6 +138081,22 @@
    "blank": "the"
   }
  ],
+ "w|the bottom line": [
+  {
+   "text": "The bottom line is that we can't afford it.",
+   "en": "The bottom line is that we can't afford it.",
+   "ko": "결론은 우리가 그럴 형편이 안 된다는 거예요.",
+   "blank": "The bottom line",
+   "src": "made"
+  },
+  {
+   "text": "Just tell me the bottom line.",
+   "en": "Just tell me the bottom line.",
+   "ko": "결론만 말해 주세요.",
+   "blank": "the bottom line",
+   "src": "made"
+  }
+ ],
  "w|the day before": [
   {
    "text": "I packed the day before the trip.",
@@ -136992,6 +138110,22 @@
    "en": "We had met just the day before.",
    "ko": "우리는 바로 전날 만났어요.",
    "blank": "the day before",
+   "src": "made"
+  }
+ ],
+ "w|the elephant in the room": [
+  {
+   "text": "Let's talk about the elephant in the room.",
+   "en": "Let's talk about the elephant in the room.",
+   "ko": "다들 알면서 말 안 하는 그 문제를 이야기해 봅시다.",
+   "blank": "the elephant in the room",
+   "src": "made"
+  },
+  {
+   "text": "Money was the elephant in the room at dinner.",
+   "en": "Money was the elephant in the room at dinner.",
+   "ko": "저녁 식사 내내 돈 문제는 다들 알면서도 입 밖에 내지 않았어요.",
+   "blank": "the elephant in the room",
    "src": "made"
   }
  ],
@@ -137056,6 +138190,22 @@
    "en": "I thought he was her boss, but it is the other way around.",
    "ko": "그 사람이 상사인 줄 알았는데 반대예요.",
    "blank": "the other way around",
+   "src": "made"
+  }
+ ],
+ "w|the thing is": [
+  {
+   "text": "I'd love to go, but the thing is, I'm broke.",
+   "en": "I'd love to go, but the thing is, I'm broke.",
+   "ko": "가고 싶은데, 실은 돈이 없어요.",
+   "blank": "the thing is",
+   "src": "made"
+  },
+  {
+   "text": "The thing is, we don't have enough time.",
+   "en": "The thing is, we don't have enough time.",
+   "ko": "문제는 시간이 모자란다는 거예요.",
+   "blank": "The thing is",
    "src": "made"
   }
  ],
@@ -138904,6 +140054,22 @@
    "src": "made"
   }
  ],
+ "w|to put it mildly": [
+  {
+   "text": "The flat was messy, to put it mildly.",
+   "en": "The flat was messy, to put it mildly.",
+   "ko": "좋게 말해서 집이 좀 어질러져 있었어요.",
+   "blank": "to put it mildly",
+   "src": "made"
+  },
+  {
+   "text": "To put it mildly, he was not pleased.",
+   "en": "To put it mildly, he was not pleased.",
+   "ko": "좋게 말해도 그 사람은 기분이 좋지 않았어요.",
+   "blank": "To put it mildly",
+   "src": "made"
+  }
+ ],
  "w|to some extent": [
   {
    "text": "To some extent, I agree with you.",
@@ -139414,6 +140580,22 @@
    "en": "You need the right tool for the job.",
    "ko": "일을 하려면 적절한 도구가 필요해.",
    "blank": "tool"
+  }
+ ],
+ "w|toolbox": [
+  {
+   "text": "He keeps a toolbox in his car.",
+   "en": "He keeps a toolbox in his car.",
+   "ko": "그 사람은 차에 공구함을 둬요.",
+   "blank": "toolbox",
+   "src": "made"
+  },
+  {
+   "text": "The toolbox is under the sink.",
+   "en": "The toolbox is under the sink.",
+   "ko": "공구함은 싱크대 아래에 있어요.",
+   "blank": "toolbox",
+   "src": "made"
   }
  ],
  "w|tooth": [
@@ -149538,6 +150720,86 @@
    "blank": "what"
   }
  ],
+ "w|what are you up to": [
+  {
+   "text": "What are you up to this weekend?",
+   "en": "What are you up to this weekend?",
+   "ko": "이번 주말에 뭐 해요?",
+   "blank": "What are you up to",
+   "src": "made"
+  },
+  {
+   "text": "Hey, what are you up to right now?",
+   "en": "Hey, what are you up to right now?",
+   "ko": "야, 지금 뭐 해?",
+   "blank": "what are you up to",
+   "src": "made"
+  }
+ ],
+ "w|what do you do": [
+  {
+   "text": "So, what do you do for a living?",
+   "en": "So, what do you do for a living?",
+   "ko": "그런데 무슨 일을 하세요?",
+   "blank": "what do you do",
+   "src": "made"
+  },
+  {
+   "text": "What do you do when you're not studying?",
+   "en": "What do you do when you're not studying?",
+   "ko": "공부 안 할 때는 뭐 해요?",
+   "blank": "What do you do",
+   "src": "made"
+  }
+ ],
+ "w|what do you mean": [
+  {
+   "text": "What do you mean by that?",
+   "en": "What do you mean by that?",
+   "ko": "그게 무슨 뜻이에요?",
+   "blank": "What do you mean",
+   "src": "made"
+  },
+  {
+   "text": "Sorry, what do you mean exactly?",
+   "en": "Sorry, what do you mean exactly?",
+   "ko": "죄송한데 정확히 무슨 뜻이에요?",
+   "blank": "what do you mean",
+   "src": "made"
+  }
+ ],
+ "w|what happened": [
+  {
+   "text": "You look upset. What happened?",
+   "en": "You look upset. What happened?",
+   "ko": "속상해 보여요. 무슨 일 있었어요?",
+   "blank": "What happened",
+   "src": "made"
+  },
+  {
+   "text": "Tell me what happened at work.",
+   "en": "Tell me what happened at work.",
+   "ko": "회사에서 무슨 일 있었는지 말해 줘요.",
+   "blank": "what happened",
+   "src": "made"
+  }
+ ],
+ "w|what time is it": [
+  {
+   "text": "What time is it in London now?",
+   "en": "What time is it in London now?",
+   "ko": "지금 런던은 몇 시예요?",
+   "blank": "What time is it",
+   "src": "made"
+  },
+  {
+   "text": "My phone died. What time is it?",
+   "en": "My phone died. What time is it?",
+   "ko": "휴대폰이 꺼졌어요. 지금 몇 시예요?",
+   "blank": "What time is it",
+   "src": "made"
+  }
+ ],
  "w|whatever": [
   {
    "text": "Do whatever makes you happy.",
@@ -149664,6 +150926,38 @@
    "blank": "where"
   }
  ],
+ "w|where are you from": [
+  {
+   "text": "Where are you from, if you don't mind my asking?",
+   "en": "Where are you from, if you don't mind my asking?",
+   "ko": "실례가 안 된다면 어디에서 오셨어요?",
+   "blank": "Where are you from",
+   "src": "made"
+  },
+  {
+   "text": "I like your accent. Where are you from?",
+   "en": "I like your accent. Where are you from?",
+   "ko": "억양이 멋지네요. 어디에서 오셨어요?",
+   "blank": "Where are you from",
+   "src": "made"
+  }
+ ],
+ "w|where is the station": [
+  {
+   "text": "Excuse me, where is the station?",
+   "en": "Excuse me, where is the station?",
+   "ko": "실례합니다, 역이 어디예요?",
+   "blank": "where is the station",
+   "src": "made"
+  },
+  {
+   "text": "Where is the station from here?",
+   "en": "Where is the station from here?",
+   "ko": "여기서 역이 어디예요?",
+   "blank": "Where is the station",
+   "src": "made"
+  }
+ ],
  "w|whereabouts": [
   {
    "text": "Do you know the whereabouts of your old friend?",
@@ -149776,6 +151070,22 @@
    "en": "Which one do you want to eat?",
    "ko": "어느 것을 먹고 싶어요?",
    "blank": "Which"
+  }
+ ],
+ "w|which one is better": [
+  {
+   "text": "The red one or the blue one? Which one is better?",
+   "en": "The red one or the blue one? Which one is better?",
+   "ko": "빨간 거랑 파란 거 중에 어느 게 더 나아요?",
+   "blank": "Which one is better",
+   "src": "made"
+  },
+  {
+   "text": "I can't decide which one is better.",
+   "en": "I can't decide which one is better.",
+   "ko": "어느 게 더 나은지 못 정하겠어요.",
+   "blank": "which one is better",
+   "src": "made"
   }
  ],
  "w|whichever": [
@@ -150712,6 +152022,38 @@
    "en": "I made this cake with my mom.",
    "ko": "나는 이 케이크를 엄마랑 만들었어.",
    "blank": "with"
+  }
+ ],
+ "w|with all due respect": [
+  {
+   "text": "With all due respect, I disagree.",
+   "en": "With all due respect, I disagree.",
+   "ko": "외람되지만 저는 생각이 달라요.",
+   "blank": "With all due respect",
+   "src": "made"
+  },
+  {
+   "text": "With all due respect, that isn't what we agreed.",
+   "en": "With all due respect, that isn't what we agreed.",
+   "ko": "실례지만 그건 우리가 합의한 내용이 아니에요.",
+   "blank": "With all due respect",
+   "src": "made"
+  }
+ ],
+ "w|with oat milk": [
+  {
+   "text": "Can I get a latte with oat milk?",
+   "en": "Can I get a latte with oat milk?",
+   "ko": "라테를 귀리 우유로 주시겠어요?",
+   "blank": "with oat milk",
+   "src": "made"
+  },
+  {
+   "text": "I made the pancakes with oat milk.",
+   "en": "I made the pancakes with oat milk.",
+   "ko": "팬케이크를 귀리 우유로 만들었어요.",
+   "blank": "with oat milk",
+   "src": "made"
   }
  ],
  "w|with regard to": [
@@ -152344,6 +153686,38 @@
    "en": "I saw you at the store yesterday.",
    "ko": "너 어제 가게에서 봤어.",
    "blank": "you"
+  }
+ ],
+ "w|you might be right": [
+  {
+   "text": "You might be right about the traffic.",
+   "en": "You might be right about the traffic.",
+   "ko": "교통에 관해서는 당신 말이 맞을지도 몰라요.",
+   "blank": "You might be right",
+   "src": "made"
+  },
+  {
+   "text": "Hmm, you might be right.",
+   "en": "Hmm, you might be right.",
+   "ko": "음, 당신 말이 맞을지도 모르겠네요.",
+   "blank": "you might be right",
+   "src": "made"
+  }
+ ],
+ "w|you're welcome": [
+  {
+   "text": "You're welcome. It was nothing.",
+   "en": "You're welcome. It was nothing.",
+   "ko": "천만에요. 별거 아니었어요.",
+   "blank": "You're welcome",
+   "src": "made"
+  },
+  {
+   "text": "Thanks for the ride. You're welcome!",
+   "en": "Thanks for the ride. You're welcome!",
+   "ko": "태워 줘서 고마워요. 천만에요!",
+   "blank": "You're welcome",
+   "src": "made"
   }
  ],
  "w|young": [
