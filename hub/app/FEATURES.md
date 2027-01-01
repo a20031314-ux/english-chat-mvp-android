@@ -89,7 +89,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 시험 `examTitle` | 영어를 배울 때만 첫 탭 — 첫 화면 정사각형 카드로 시험 고르기(오픽·토익·토플, 화면이 있는 시험만) → 지금 풀 문제 카드(토익·토플은 실제 문제, 오픽은 글 없이 유형과 [답변 시작] — 누르면 전체 화면으로 풀기 — 토익·토플은 다섯 문제 한 판(지문·소리 하나는 끝까지, 대본과 뜻은 마지막 문제 뒤), 오픽은 말하고 바로 교정) · 유형별 학습(유형 구조도, 오픽은 유형·주제 고르기) · 실전 모의고사(화면이 있는 시험만) · 기록. 잘함·개수·막대 같은 측정 표시 없음(모의고사 결과만 예외) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/exam/ExamTab.tsx` · `components/exam/TypeMap.tsx` · `components/exam/ItemPractice.tsx` · `components/exam/SetQuestion.tsx` · `lib/exams.ts` · `lib/exam/kit.ts` · `lib/exam/items.ts` |  |
+| 시험 `examTitle` | 영어를 배울 때만 첫 탭 — 첫 화면 정사각형 카드로 시험 고르기(오픽·토익·토플, 화면이 있는 시험만) → 지금 풀 문제 카드(토익·토플은 실제 문제, 오픽은 글 없이 유형과 [답변 시작] — 누르면 전체 화면으로 풀기 — 토익·토플은 다섯 문제 한 판(지문·소리 하나는 끝까지, 대본과 뜻은 마지막 문제 뒤), 답하면 근거를 칠하고 짧은 주석 📕, 칠한 문장을 누르면 문장 하나 화면, 오픽은 말하고 바로 교정) · 유형별 학습(유형 구조도, 오픽은 유형·주제 고르기) · 실전 모의고사(화면이 있는 시험만) · 기록. 잘함·개수·막대 같은 측정 표시 없음(모의고사 결과만 예외) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/exam/ExamTab.tsx` · `components/exam/TypeMap.tsx` · `components/exam/ItemPractice.tsx` · `components/exam/SetQuestion.tsx` · `components/exam/NoteTag.tsx` · `components/exam/SentenceScreen.tsx` · `components/exam/SentenceLayer.tsx` · `lib/exam/notes.ts` · `lib/exams.ts` · `lib/exam/kit.ts` · `lib/exam/items.ts` |  |
 | 오픽 실전 모의고사 `examMock` (화면: 실전 모의고사) | 유료(무료는 🔒 → 요금제 창) — 1~5회(회차끼리 같은 질문 없음, 난이도 3~6) 또는 내 설문으로 풀기(배경 설문) → 말하기 수준 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(난이도 1~2는 12문항, 3~6은 15문항, 7번 뒤 난이도 다시 고르기, 40분이 되면 끝) → 결과 한 화면: 예상 등급 범위 → 문항 이동 → 발화 분석(말한 글에 고친 말, 사전 이름) → 추천 스크립트(문장마다 상황·사전 주석, 책갈피로 저장) → 같은 질문 재도전. 총평 문장 없음. 문항은 최근 출제 비중(weights.json, 서버가 내줌)대로, 지난 두 번의 주제는 피함. 기록 40개, 녹음 최근 3회는 이 폰에만 | 1 메인 · 4 사람 | `components/exam/opic/OpicExam.tsx` · `components/exam/opic/Mock.tsx` · `lib/exam/opic/mock.ts` · `lib/exam/opic/sets.ts` · `lib/exam/opic/survey.ts` · `lib/exam/opic/question.ts` · `lib/exam/opic/analysis.ts` · `lib/exam/opic/speech.ts` · `lib/exam/opic/rules.ts` · `lib/exam/opic/store.ts` | 오픽 짧은 진단(5문항) |
 | 오픽 유형 연습 | 분석과 여럿 고르기는 유료(무료는 한 문제를 말하고 내 녹음까지) — 문제 카드나 유형 하나 = 한 문제 말하고 바로 발화 분석 → 추천 스크립트 → 다음 문제. 유형별 학습 한 화면에서 유형 일곱·설문 주제·돌발 주제를 고르고(고른 것 빼고도) 1·3·5·10문항 → 말하기 수준 → 모의고사와 같은 문항 화면·분석. 등급·답한 정도·말한 시간 같은 재는 표시 없음. 기록 50개, 녹음 최근 5회는 이 폰에만 | 1 메인 | `components/exam/opic/Drill.tsx` · `lib/exam/opic/drill.ts` · `lib/exam/opic/kit.ts` | 오픽 골라 연습 시작 칸 · 유형·주제 여러 개 고르기 화면 |
 | 스크립트 `examStudy` | 무료 — 등급 고르기 → 먼저 볼 것(자주 나오는 질문) 또는 유형·주제 → 스크립트 전체(상황 326개, 등급마다) → 문장 하나(뜻 · 듣기 · 분석 · 📕 · 쓸 표현 · 따라 말하기, 점선 자리는 다른 말이나 내 말로). 상황마다 쓸 문장은 그 문장 아래 주석으로. 제목 옆 책갈피로 내 스크립트에 저장하면 같은 화면에서 고치기 · 순서 · 상황 문장 넣기 | 1 메인 | `components/exam/opic/Study.tsx` · `lib/exam/opic/study.ts` · `lib/exam/opic/scripts.ts` |  |
@@ -175,7 +175,7 @@
 | 통화 화면 `call-screen` | 얼굴 칸·자막·🙉·버튼 줄·끝내기 — AI 통화와 사람 통화(1:1·Room)가 같은 화면인지 | 통화 `components/roleplay/CallParts.tsx` / 1:1 메시지 `components/rooms/RoomCall.tsx` / Room `components/rooms/VideoStage.tsx`·`components/rooms/RoomView.tsx` / 공용 `components/speech/CallKit.tsx` |  |
 | 사전 열기 `dict-open` | 낱말·표현을 누르면 사전 시트·소재 수업 — 사전 주석·단어 사전이 같은 시트·같은 순서인지 | 사전 주석 `components/studyMap/DictNotes.tsx`·`lib/curriculum/dictNotes.ts` / 단어 사전 `components/studyMap/LanguageBank.tsx` / 공용 `components/studyMap/Dictionary.tsx` |  |
 
-## 부품 (59) — 기능 줄에 딸린 화면 코드
+## 부품 (58) — 기능 줄에 딸린 화면 코드
 
 > 화면 코드는 모두 기능 줄 code나 여기에 있다(`--check`). 기능을 지우면 그 부품도 같이 지운다.
 
@@ -191,7 +191,7 @@
 - 소재 수업 — `studyMap/FixedExplain.tsx`
 - 배운 것 — `studyMap/Growth.tsx`
 - 오픽 실전 모의고사 — `exam/opic/Doors.tsx` · `exam/opic/ExamParts.tsx` · `exam/opic/QuestionScreen.tsx` · `exam/opic/Setup.tsx` · `exam/opic/Result.tsx`
-- 스크립트 — `exam/SentenceScreen.tsx` · `exam/opic/SwapLine.tsx`
+- 스크립트 — `exam/opic/SwapLine.tsx`
 - 사람 — `SuspendedNotice.tsx` · `rooms/MateAsk.tsx`
 - 퀴즈 — `studyMap/QuizPlayer.tsx`
 - Room — `rooms/RoomParts.tsx` · `rooms/VideoStage.tsx`

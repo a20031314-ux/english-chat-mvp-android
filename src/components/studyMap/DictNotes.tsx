@@ -80,7 +80,7 @@ export function DictNotes({ text, language, locale, className = "", tone = "dark
   };
   return (
     <div data-dict-notes className={`flex flex-wrap items-center gap-1 ${className}`} onClick={(event) => event.stopPropagation()}>
-      <span aria-hidden className="text-meta">📕</span>
+      <NoteMark />
       {ordered.map((note) => (
         <button
           key={note.key}
@@ -96,6 +96,9 @@ export function DictNotes({ text, language, locale, className = "", tone = "dark
     </div>
   );
 }
+
+/** 사전 주석의 표시 — 시험 해설의 이름표(exam/NoteTag)도 같이 쓴다. */
+export const NoteMark = () => <span aria-hidden className="text-meta">📕</span>;
 
 /** 예문 옆 📕 — 누르면 그 예문의 주석을 펼침(카드·수업·사전 예문). */
 export function DictNotesToggle({ text, language, locale, label }: { text: string; language?: string; locale?: Locale; label: string }) {

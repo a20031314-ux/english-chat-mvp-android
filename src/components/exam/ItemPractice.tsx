@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ACT_BUTTON, GoRow, IconButton, LineIcon, ViewTabs } from "@/components/Controls";
-import { SetChoice, SetView, WordsQuestion } from "@/components/exam/SetQuestion";
+import { ChoiceQuestion, NoteList, SetView, WordsQuestion } from "@/components/exam/SetQuestion";
 import { ExamLayer } from "@/components/exam/TypeMap";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { QuestionView, type Answer } from "@/components/studyMap/QuizPlayer";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
 import { byDay } from "@/lib/exam/days";
-import { dropSolved, ITEM_GROUPS, isChoice, isWords, itemsOf, lastSolved, lineOf, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
+import { dropSolved, ITEM_GROUPS, isChoice, isOrder, isWords, itemsOf, lastSolved, lineOf, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
 import { typeName, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 import { stopTts } from "@/lib/ttsPlayer";
 
@@ -36,6 +36,8 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDele
     const first = items.find((one) => one.id === itemId);
     return { serial: 0, at: 0, items: first ? unitOf(exam, first) : pick() };
   });
+  /** 지금 문제에 답했는가 — 지문에 근거와 이름표가 붙는 때. */
+  const [solved, setSolved] = useState(false);
   const [done, setDone] = useState<Done[]>([]);
   const [ended, setEnded] = useState(false);
   const top = useRef<HTMLDivElement>(null);
@@ -49,6 +51,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDele
   };
   const fresh = () => setUnit((now) => ({ serial: now.serial + 1, at: 0, items: pick() }));
   const next = () => {
+    setSolved(false);
     if (unit.at + 1 < unit.items.length) setUnit({ ...unit, at: unit.at + 1 });
     else if (done.length >= ROUND) setEnded(true);
     else fresh();
@@ -72,7 +75,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDele
         />
       ) : item ? (
         <>
-          {set ? <SetView key={unit.serial} exam={exam} set={set} ui={ui} /> : null}
+          {set ? <SetView key={unit.serial} exam={exam} set={set} ui={ui} locale={locale} upto={unit.at + placeInSet(exam, unit.items[0]!) - (solved ? 0 : 1)} explain={solved ? item : undefined} /> : null}
           <Question
             key={`${unit.serial}-${unit.at}`}
             exam={exam}
@@ -81,6 +84,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDele
             ui={ui}
             locale={locale}
             onResult={(right) => {
+              setSolved(true);
               noteSolved(exam, item.id, right);
               setDone((now) => [...now, { id: item.id, right }]);
             }}
@@ -102,13 +106,22 @@ function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: It
     onResult(value.correct);
   };
   const set = setOf(exam, item);
-  if (!isWords(item) && !set) return <QuestionView ui={ui} locale={locale} language="en" question={questionOf(item, locale)} answered={answer} onAnswer={give} onNext={onNext} autoAdvance={false} />;
+  if (isOrder(item))
+    return (
+      <>
+        <QuestionView ui={ui} locale={locale} language="en" question={questionOf(item)} answered={answer} onAnswer={give} onNext={onNext} autoAdvance={false} />
+        {answer ? <NoteList explain={item} locale={locale} /> : null}
+      </>
+    );
   return (
     <section data-exam-item={item.id} className="flex flex-col gap-4">
       {isWords(item) ? (
-        <WordsQuestion item={item} ui={ui} locale={locale} answered={Boolean(answer)} onAnswer={(correct) => give({ correct })} />
-      ) : isChoice(item) && set ? (
-        <SetChoice
+        <>
+          <WordsQuestion item={item} ui={ui} locale={locale} answered={Boolean(answer)} onAnswer={(correct) => give({ correct })} />
+          {answer ? <NoteList explain={item} locale={locale} /> : null}
+        </>
+      ) : (
+        <ChoiceQuestion
           item={item}
           set={set}
           blank={placeInSet(exam, item)}
@@ -121,7 +134,7 @@ function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: It
             give({ correct: at === item.answer });
           }}
         />
-      ) : null}
+      )}
       {answer ? (
         <div className="flex flex-col gap-3">
           <span role="status" className={`text-note font-semibold ${answer.correct ? "text-good" : "text-bad"}`}>{answer.correct ? `✓ ${ui.quizRight}` : ui.quizWrong}</span>

@@ -3,15 +3,21 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useBankTone } from "@/components/studyMap/bankTone";
 import { apiUrl } from "@/lib/apiBase";
-import type { UICopy } from "@/lib/copy";
-import type { Choice, ExamSet, ItemExam, Words } from "@/lib/exam/items";
+import { filled, textsOf, type Choice, type ExamSet, type ItemExam, type Words } from "@/lib/exam/items";
+import { pieces, type Explain } from "@/lib/exam/notes";
+import type { Locale, UICopy } from "@/lib/copy";
+import { SentenceLayer } from "@/components/exam/SentenceLayer";
+import { NoteTag, OptionNote } from "@/components/exam/NoteTag";
+import { TTSButton } from "@/components/TTSButton";
+import { SCRIPT_VOICES } from "@/lib/curriculum/stageScripts";
+import { useUiCopy } from "@/hooks/useUiCopy";
 import { stopTts } from "@/lib/ttsPlayer";
 
 /** 지문이나 소리를 보고 듣고 푸는 문제, 문단 속 단어 완성 — 토익·토플이 같이 쓴다. 결과에 점수나 개수는 두지 않는다. */
 
-/** 지문·소리 — 같은 지문의 문제를 푸는 동안 그대로 두고 아래 문제만 바뀐다. */
-export function SetView({ exam, set, ui }: { exam: ItemExam; set: ExamSet; ui: UICopy }) {
-  const bodies = set.body === undefined ? [] : Array.isArray(set.body) ? set.body : [set.body];
+/** 지문·소리 — 같은 지문의 문제를 푸는 동안 그대로 두고 아래 문제만 바뀐다. 답하면 그 문제의 근거와 이름표가 지문에 붙는다. */
+export function SetView({ exam, set, ui, locale, upto, explain }: { exam: ItemExam; set: ExamSet; ui: UICopy; locale: string; /** 여기까지 답한 장문 빈칸은 채워서. */ upto: number; explain?: Explain }) {
+  const bodies = set.body === undefined ? [] : textsOf(exam, { ...set, lines: undefined }, upto);
   return (
     <div data-exam-set={set.id} className="flex flex-col gap-3">
       {set.image ? (
@@ -22,12 +28,14 @@ export function SetView({ exam, set, ui }: { exam: ItemExam; set: ExamSet; ui: U
       {bodies.map((body, at) => (
         <article key={at} lang="en" dir="ltr" className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 text-chat leading-relaxed text-ink">
           {at === 0 && set.title ? <h3 className="font-semibold">{set.title}</h3> : null}
-          <Passage text={body} />
+          <Passage text={body} explain={explain} locale={locale} />
         </article>
       ))}
     </div>
   );
 }
+
+type Sentence = { en: string; ko?: string };
 
 /** 처음 열릴 때 한 번 저절로 나오고, 누르면 처음부터 다시 듣거나 멈춘다. */
 function Sound({ src, label }: { src: string; label: string }) {
@@ -68,13 +76,29 @@ function Sound({ src, label }: { src: string; label: string }) {
   );
 }
 
-/** **굵게** · *기울임* */
-function Inline({ text }: { text: string }) {
+/** 글 한 덩어리 — 근거는 칠하고(누르면 그 문장 화면: 뜻·듣기), 이름표는 그 자리 바로 뒤에. line은 대본의 한 줄 — 화면에 그 줄 전체와 해석을 넘긴다. */
+function Noted({ text, explain, locale, line }: { text: string; explain?: Explain; locale: string; line?: Sentence }) {
+  const ui = useUiCopy(locale as Locale);
+  const [open, setOpen] = useState<Sentence | null>(null);
   return (
     <>
-      {text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, at) =>
-        part.startsWith("**") ? <strong key={at} className="font-semibold">{part.slice(2, -2)}</strong> : part.startsWith("*") && part.length > 2 ? <em key={at}>{part.slice(1, -1)}</em> : <Fragment key={at}>{part}</Fragment>,
-      )}
+      {pieces(text, explain).map((piece, at) => {
+        const look = `${piece.bold ? "font-semibold" : ""} ${piece.italic ? "italic" : ""} ${piece.under ? "underline decoration-slate-400 underline-offset-4" : ""}`;
+        const { proof } = piece;
+        const show = proof ? () => setOpen(line ?? { en: proof.at, ko: proof.ko }) : undefined;
+        return (
+          <Fragment key={at}>
+            {show ? (
+              // 여러 줄로 이어지는 글이라 <button>이 아니라 글자 그대로 둔다.
+              <span role="button" tabIndex={0} data-exam-proof onClick={show} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); show(); } }} className={`cursor-pointer bg-pick/20 ${look}`}>{piece.text}</span>
+            ) : (
+              <span className={look}>{piece.text}</span>
+            )}
+            {piece.note ? <NoteTag note={piece.note} locale={locale} /> : null}
+          </Fragment>
+        );
+      })}
+      {open ? <SentenceLayer ui={ui} locale={locale as Locale} en={open.en} ko={open.ko} onClose={() => setOpen(null)} /> : null}
     </>
   );
 }
@@ -82,7 +106,7 @@ function Inline({ text }: { text: string }) {
 const cells = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
 
 /** 빈 줄로 나눈 덩어리마다 문단 · 표(`| a | b |`) · 목록(`- `). */
-function Passage({ text }: { text: string }) {
+function Passage({ text, explain, locale }: { text: string; explain?: Explain; locale: string }) {
   return (
     <>
       {text.split(/\n\n+/).map((block, at) => {
@@ -92,29 +116,41 @@ function Passage({ text }: { text: string }) {
           return (
             <div key={at} className="overflow-x-auto">
               <table className="w-full border-collapse text-start text-body">
-                <thead><tr>{head?.map((cell, i) => <th key={i} scope="col" className="border border-line px-2 py-1.5 text-start font-semibold"><Inline text={cell} /></th>)}</tr></thead>
-                <tbody>{rest.map((row, r) => <tr key={r}>{row.map((cell, i) => <td key={i} className="border border-line px-2 py-1.5 align-top"><Inline text={cell} /></td>)}</tr>)}</tbody>
+                <thead><tr>{head?.map((cell, i) => <th key={i} scope="col" className="border border-line px-2 py-1.5 text-start font-semibold"><Noted text={cell} explain={explain} locale={locale} /></th>)}</tr></thead>
+                <tbody>{rest.map((row, r) => <tr key={r}>{row.map((cell, i) => <td key={i} className="border border-line px-2 py-1.5 align-top"><Noted text={cell} explain={explain} locale={locale} /></td>)}</tr>)}</tbody>
               </table>
             </div>
           );
         }
         if (rows.every((row) => row.startsWith("- "))) {
-          return <ul key={at} className="flex list-disc flex-col gap-1 ps-5">{rows.map((row, i) => <li key={i}><Inline text={row.slice(2)} /></li>)}</ul>;
+          return <ul key={at} className="flex list-disc flex-col gap-1 ps-5">{rows.map((row, i) => <li key={i}><Noted text={row.slice(2)} explain={explain} locale={locale} /></li>)}</ul>;
         }
-        return <p key={at} className="whitespace-pre-line"><Inline text={block} /></p>;
+        return <p key={at} className="whitespace-pre-line"><Noted text={block} explain={explain} locale={locale} /></p>;
       })}
     </>
   );
 }
 
-/** 고르기 하나 — 답하면 까닭, 그 지문의 마지막 문제면 대본이나 지문의 뜻까지(먼저 보이면 다음 문제의 답이 샌다). */
-export function SetChoice({ item, set, blank, ui, locale, last, picked, onPick }: { item: Choice; set: ExamSet; /** 장문 빈칸 — 지문 속 ___(n)의 n. */ blank: number; ui: UICopy; locale: string; last: boolean; picked: number | null; onPick: (at: number) => void }) {
+/** 고르기 하나 — 답하면 보기마다 이름표, 한 문장이면 그 문장에도. 대본은 답한 문제의 근거 줄만 열고, 그 대본의 마지막 문제면 전체와 지문의 뜻까지(먼저 보이면 다음 문제의 답이 샌다). */
+export function ChoiceQuestion({ item, set, blank, ui, locale, last, picked, onPick }: { item: Choice; set: ExamSet | null; /** 장문 빈칸 — 지문 속 ___(n)의 n. */ blank: number; ui: UICopy; locale: string; last: boolean; picked: number | null; onPick: (at: number) => void }) {
   const answered = picked !== null;
   const veiled = Boolean(item.hidden) && !answered;
   const korean = locale === "ko";
+  const lines = set?.lines?.filter(([, line]) => last || item.proof?.some((one) => line.includes(one.at))) ?? [];
+  const [before = "", after = ""] = item.text.split("____");
   return (
     <div className="flex flex-col gap-3">
-      {veiled ? null : item.text ? (
+      {!set ? (
+        <>
+          <div className="flex items-start gap-2">
+            <p data-exam-ask lang="en" dir="ltr" className="min-w-0 flex-1 text-chat leading-loose text-ink">
+              {answered ? <Noted text={filled(item)} explain={item} locale={locale} /> : <>{before}<strong className="font-semibold">＿＿＿</strong>{after}</>}
+            </p>
+            {answered ? <TTSButton text={filled(item)} lang="en-US" voice={SCRIPT_VOICES.me} className="shrink-0" /> : null}
+          </div>
+          {answered && korean && item.ko ? <p data-exam-gloss className="text-note text-slate-400">{item.ko}</p> : null}
+        </>
+      ) : veiled ? null : item.text ? (
         <p data-exam-ask lang="en" dir="ltr" className="text-chat font-semibold leading-relaxed text-ink">{item.text}</p>
       ) : set.image ? null : (
         <p dir="auto" className="text-note font-semibold text-slate-300">{set.audio ? ui.quizAskReply : `(${blank}) ${ui.quizAskBlank}`}</p>
@@ -122,32 +158,56 @@ export function SetChoice({ item, set, blank, ui, locale, last, picked, onPick }
       <div className="flex flex-col gap-2">
         {item.options.map((option, at) => {
           const right = at === item.answer;
-          const style = !answered ? "border-line text-ink hover:bg-white/5" : right ? "border-good bg-good/10 text-ink" : picked === at ? "border-bad text-bad" : "border-line text-slate-400";
+          const box = "flex min-h-12 items-start gap-3 rounded-xl border px-3 py-2.5 text-start text-chat";
+          const letter = <span className="shrink-0 text-slate-400">({"ABCD"[at]})</span>;
+          if (!answered)
+            return (
+              <button key={at} type="button" data-exam-option={at} lang="en" dir="ltr" onClick={() => onPick(at)} className={`${box} border-line text-ink hover:bg-white/5`}>
+                {letter}
+                {veiled ? null : <span className="min-w-0 flex-1">{option}</span>}
+              </button>
+            );
           return (
-            <button key={at} type="button" data-exam-option={at} lang="en" dir="ltr" disabled={answered} onClick={() => onPick(at)} className={`flex min-h-12 items-start gap-3 rounded-xl border px-3 py-2.5 text-start text-chat ${style}`}>
-              <span className="shrink-0 text-slate-400">({"ABCD"[at]})</span>
-              {veiled ? null : <span className="min-w-0 flex-1">{option}</span>}
-              {answered && (right || picked === at) ? <span aria-label={right ? ui.quizRight : ui.quizWrong} className="shrink-0">{right ? "✓" : "✗"}</span> : null}
-            </button>
+            <div key={at} data-exam-option={at} lang="en" dir="ltr" className={`${box} ${right ? "border-good bg-good/10 text-ink" : picked === at ? "border-bad text-bad" : "border-line text-slate-300"}`}>
+              {letter}
+              <span className="min-w-0 flex-1">
+                {option}
+                {item.notes?.filter((note) => note.o === at).map((note) => <OptionNote key={note.ko} note={note} locale={locale} />)}
+              </span>
+              {right || picked === at ? <span aria-label={right ? ui.quizRight : ui.quizWrong} className="shrink-0">{right ? "✓" : "✗"}</span> : null}
+            </div>
           );
         })}
       </div>
-      {answered ? <p data-quiz-why dir="auto" className="text-note leading-relaxed text-slate-300">{korean ? item.why.ko : item.why.en}</p> : null}
-      {answered && last && set.lines ? (
+      {answered && item.why ? <p data-exam-why dir="auto" className="text-body leading-relaxed text-slate-300">{korean ? item.why.ko : item.why.en}</p> : null}
+      {answered && lines.length ? (
         <ol data-exam-script className="flex flex-col gap-2 border-t border-line pt-3">
-          {set.lines.map(([who, line, ko], at) => (
+          {lines.map(([who, line, ko], at) => (
             <li key={at} className="flex gap-2">
               {who ? <span className="w-5 shrink-0 text-note font-semibold text-slate-400">{who}</span> : null}
               <span className="min-w-0 flex-1">
-                <span lang="en" dir="ltr" className="block text-body leading-relaxed text-ink">{line}</span>
+                <span lang="en" dir="ltr" className="block text-body leading-relaxed text-ink"><Noted text={line} explain={item} locale={locale} line={{ en: line, ko }} /></span>
                 {korean ? <span className="block text-note text-slate-400">{ko}</span> : null}
               </span>
             </li>
           ))}
         </ol>
       ) : null}
-      {answered && last && set.ko && korean ? <p data-exam-gloss className="whitespace-pre-line border-t border-line pt-3 text-note leading-relaxed text-slate-400">{set.ko}</p> : null}
+      {answered && last && set?.ko && korean ? <p data-exam-gloss className="whitespace-pre-line border-t border-line pt-3 text-note leading-relaxed text-slate-400">{set.ko}</p> : null}
     </div>
+  );
+}
+
+/** 문장 만들기와 단어 완성 — 문제 화면이 정답을 이미 보여 주므로 이름표가 달린 조각만. */
+export function NoteList({ explain, locale }: { explain: Explain; locale: string }) {
+  const notes = explain.notes?.filter((note) => note.at);
+  if (!notes?.length) return null;
+  return (
+    <ul data-exam-notes className="flex flex-col gap-1.5">
+      {notes.map((note) => (
+        <li key={note.at} lang="en" dir="ltr" className="text-body text-ink">{note.at}<NoteTag note={note} locale={locale} /></li>
+      ))}
+    </ul>
   );
 }
 
