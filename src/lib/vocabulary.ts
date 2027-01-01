@@ -13,6 +13,11 @@ export type VocabSense = {
   example?: string;
 };
 
+/** 저장할 때 읽던 문장 — 그 단어 카드의 예문. mark = 그 문장에서 그 단어가 있는 자리, from = 어느 글의 몇 번째 문장인지(다시 열 때). */
+export type SavedLine = { text: string; mark?: [number, number]; ko?: string; at: number; from?: { at: "read"; id: string; s: number; title: string } };
+/** 한 단어에 남기는 문장 수 — 넘으면 오래된 것부터 지운다. */
+const LINES_MAX = 5;
+
 export type VocabularyEntry = {
   id: string;
   /** Headword in the learning (target) language */
@@ -23,6 +28,8 @@ export type VocabularyEntry = {
   senses?: VocabSense[];
   /** Optional example sentence in the target language */
   example?: string;
+  /** 저장한 자리의 문장, 새것부터 */
+  lines?: SavedLine[];
   /** Optional part of speech for the primary sense */
   partOfSpeech?: string;
   /** Reading / pronunciation (kanji, pinyin, …) */
@@ -121,6 +128,26 @@ export function assembleVocabLookup(
   };
 }
 
+function normalizeLines(raw: unknown): SavedLine[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.slice(0, LINES_MAX).flatMap((one: Partial<SavedLine> | null): SavedLine[] => {
+    const text = asOptionalLine(one?.text);
+    if (!text) return [];
+    const ko = asOptionalLine(one?.ko);
+    const from = one?.from;
+    const [start, end] = Array.isArray(one?.mark) ? one.mark : [];
+    return [
+      {
+        text,
+        ...(Number.isInteger(start) && Number.isInteger(end) && start! >= 0 && end! > start! && end! <= text.length ? { mark: [start!, end!] as [number, number] } : {}),
+        ...(ko ? { ko } : {}),
+        at: typeof one?.at === "number" ? one.at : 0,
+        ...(from?.at === "read" && typeof from.id === "string" && Number.isInteger(from.s) && typeof from.title === "string" ? { from: { at: "read" as const, id: from.id, s: from.s, title: from.title } } : {}),
+      },
+    ];
+  });
+}
+
 function normalizeEntry(raw: unknown): VocabularyEntry | null {
   if (!raw || typeof raw !== "object") return null;
   const o = raw as Record<string, unknown>;
@@ -132,6 +159,7 @@ function normalizeEntry(raw: unknown): VocabularyEntry | null {
       ? o.createdAt
       : Date.now();
   const senses = normalizeVocabSenses(o.senses);
+  const lines = normalizeLines(o.lines);
   return {
     id: o.id,
     word: o.word.trim(),
@@ -148,6 +176,7 @@ function normalizeEntry(raw: unknown): VocabularyEntry | null {
       ? { reading: o.reading.trim() }
       : {}),
     ...(senses.length > 0 ? { senses } : {}),
+    ...(lines.length > 0 ? { lines } : {}),
   };
 }
 
@@ -210,13 +239,14 @@ export function vocabularyKey(entry: Pick<VocabularyEntry, "word" | "languageCod
   return `w:${entry.languageCode}.${(4294967296 * (2097151 & b) + (a >>> 0)).toString(36)}`;
 }
 
-/** 새 목록(새것부터)을 남기고, 더하고 지운 단어를 표시한다. */
+/** 새 목록(새것부터)을 남기고, 더하거나 바꾸거나 지운 단어를 표시한다. */
 export function keepVocabulary(entries: readonly VocabularyEntry[]): void {
-  const before = new Set(loadVocabulary().map(vocabularyKey));
+  const print = (one: VocabularyEntry) => JSON.stringify(normalizeEntry(one));
+  const before = new Map(loadVocabulary().map((one) => [vocabularyKey(one), print(one)]));
   const kept = entries.slice(0, VOCABULARY_MAX);
   persistVocabulary(kept);
-  const keys = new Set(kept.map(vocabularyKey));
-  markRecords([...keys].filter((key) => !before.has(key)), [...before].filter((key) => !keys.has(key)));
+  const after = new Map(kept.map((one) => [vocabularyKey(one), print(one)]));
+  markRecords([...after].filter(([key, text]) => before.get(key) !== text).map(([key]) => key), [...before.keys()].filter((key) => !after.has(key)));
 }
 
 export const vocabularyRows = (): [string, VocabularyEntry][] => loadVocabulary().map((one) => [vocabularyKey(one), one]);
@@ -535,3 +565,24 @@ export function saveVocabularyWords(
   return next;
 }
 
+/** 단어를 그 문장과 함께 저장한다. 이미 저장한 단어면 문장만 더한다(같은 문장은 한 번). */
+export function saveWithLine(existing: VocabularyEntry[], item: VocabLookupResult, languageCode: LearningLanguageCode, line: SavedLine): VocabularyEntry[] {
+  const key = vocabularyKey({ word: normalizeVocabHeadword(item.word) || item.word, languageCode });
+  const had = existing.some((one) => vocabularyKey(one) === key);
+  return saveVocabularyWords(existing, [item], languageCode).map((one) =>
+    vocabularyKey(one) === key ? { ...one, ...(had ? {} : { createdAt: line.at }), lines: [line, ...(one.lines ?? []).filter((old) => old.text !== line.text)].slice(0, LINES_MAX) } : one,
+  );
+}
+
+/** 그 문장을 뺀다. 문장과 함께 처음 저장한 단어는 남은 문장이 없으면 단어도 지운다. */
+export function dropLine(existing: VocabularyEntry[], word: string, languageCode: LearningLanguageCode, text: string): VocabularyEntry[] {
+  const key = vocabularyKey({ word, languageCode });
+  return existing.flatMap((one) => {
+    const gone = vocabularyKey(one) === key ? one.lines?.find((line) => line.text === text) : undefined;
+    if (!gone) return [one];
+    const lines = one.lines!.filter((line) => line !== gone);
+    const first = one.createdAt === gone.at;
+    if (first && !lines.length) return [];
+    return [{ ...one, ...(first ? { createdAt: lines.at(-1)!.at } : {}), lines: lines.length ? lines : undefined }];
+  });
+}

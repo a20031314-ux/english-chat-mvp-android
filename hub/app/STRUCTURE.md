@@ -10,7 +10,7 @@
 
 ## 화면 흐름 (손으로 씀)
 
-> **커뮤니티 숨김**(사용자 2026-12-29): 스위치 하나 `src/lib/community.ts` `COMMUNITY_OPEN`(지금 false) → `platform.ts` `socialFeaturesEnabled()`. 하단은 **시험 │ 회화 │ 영상 회화 │ MY**(사용자 2026-12-29 · 12-31).
+> **커뮤니티 숨김**(사용자 2026-12-29): 스위치 하나 `src/lib/community.ts` `COMMUNITY_OPEN`(지금 false) → `platform.ts` `socialFeaturesEnabled()`. 하단은 **시험 │ 회화 │ 영상 회화 │ 읽기 │ MY**(사용자 2026-12-29 · 12-31).
 > **영어 밖의 언어 배우기도 숨김**(사용자 2026-12-31): 스위치 `src/lib/otherLanguages.ts` → 배우는 언어는 누구나 영어(`learningLanguages.ts` readStoredTargetLanguage). 아래에서 "시험이 없는 언어만"인 **홈 │ 기록**은 켠 빌드(`NEXT_PUBLIC_ALL_LANGUAGES=1`)에서만 보인다.
 > 아래 그림의 1:1·단체방·사람·Room·친구 초대·창구는 코드와 서버만 남아 있고 화면에는 없다(점검용으로 켠 빌드: `NEXT_PUBLIC_COMMUNITY=1`).
 > 옛 링크 `?screen=people·rooms·messages` → 회화, `vocab` → 기록, 영어면 홈·기록(`map`·`log`·`vocab`) → 시험. 창구 주소 첫 화면·`/door/…` → 본 앱(307, `next.config.ts`). 초대 링크 환영 시트와 초대 보상·소식도 커뮤니티와 같이 숨김(`socialFeaturesEnabled`).
@@ -22,7 +22,7 @@
 상단바   (다른 언어를 열었을 때만 — 내 배울 언어 국기, 누르면 그 언어로 · 지금 국기 → 배울 언어 고르기, LanguageSettingsButton·lib/myLanguages.ts) · 요금제(남은 포인트가 있으면 포인트도) → 결제 화면 · 💬 공지·제보 게시판(NoticeBoard — 공지 · 제보와 운영자 답변 · 제보 작성 FeedbackSheet, /api/notice-board, 운영자는 /ops 게시판) · 계정(AccountCard compact — 창 맨 위에 앱 언어 줄 AppLanguageRow, 로그인하지 않아도)
 │        └ (숨김 lib/guideOpen.ts) ? 사용법 GuideSheet — 상단바·퀴즈·기록 머리의 ?, 새로워진 점 "자세히". 장마다 칸 칩 + 넘겨 보기 SlideDeck(lib/guide/slides.ts·/api/guide slides=1, 14개 앱 언어)
 │        └ 업데이트 배너
-하단 탭  영어 = 시험 │ 회화 │ 영상 회화 │ MY · 그 밖 = 홈 │ 회화 │ 기록   (아이콘만, features.ts bottomTabs — 맨 앞이 첫 화면, 영어인지는 exams.ts hasExams. 새 탭은 bottomTabs에 id 하나 + AppHome labelOf·화면 한 칸)
+하단 탭  영어 = 시험 │ 회화 │ 영상 회화 │ 읽기 │ MY · 그 밖 = 홈 │ 회화 │ 기록   (아이콘만, features.ts bottomTabs — 맨 앞이 첫 화면, 영어인지는 exams.ts hasExams. 새 탭은 bottomTabs에 id 하나 + AppHome labelOf·화면 한 칸)
 │
 ├ 홈 map(시험이 없는 언어만) ─ StudyMapTab view="home"
 │          처음(서버에 단계 없음) → 첫 측정 studyMap/FirstCheck(글자 → 단계 문단 [어려워요 · 딱 맞아요 · 쉬워요] → 시작 단계, curriculum/firstCheck.ts·spotLoad loadParas — 다시 재지 않고 퀴즈로 고쳐 감. 기록 탭도 같음)
@@ -56,8 +56,14 @@
 │          └ ScenePlayer 전체 화면(public/scenes/<편>-<번호>.json, 영상은 VOA 서버) — 영상 + 대사 한 화면: 줄 누르기 = 그 줄만(spanOf), 영상 누르기 = 이어 보기(restFrom), [번역](sceneKorean.v1), 📕 표현 설명 → 다음 영상
 │          자료는 scripts/scenes/build.py(1분 안팎으로 자르기, 해석·표현 설명은 scripts/scenes/ko/)·stills.py(그림)로 만든다.
 │
-├ MY my(영어만) ─ MyTab — 맨 위 마지막에 남긴 것 하나(내 스크립트 · 오픽 결과 · 통화) · 메뉴 카드(MenuCard, 있는 것만, 내 스크립트·오픽 기록·단어 사전은 늘 — 앞의 셋이 큰 칸): 내 스크립트(kit.Study start) · 시험마다 기록(kit.Past) · 통화 기록(openCall) · 저장한 단어(SavedWords, lib/vocabulary.ts) · 단어 사전(DictionarySheet, 늘) · 로그인 카드(AccountCard row)
-│          저장: 이 폰 + 로그인했으면 계정, 시험 기록과 같은 길(lib/exam/sync.ts) — 줄 열쇠 q: p: s: a: v: x: w: t:(lib/exam/records.ts)
+├ 읽기 reading(영어만) ─ reading/ReadingTab — 읽던 글 카드(readPlace.v1 이 폰, readingNow) · [문학 | 독서 | 논문] 표지 · 수준·주제·단어·문법 고르기(PeekLayer 시트, reading.ts findWorks·choicesOf)
+│          ├ 여러 편인 작품 → 차례(Plain + GoRow) → Reader
+│          └ Reader 전체 화면(public/reading/<작품>-<번호>.json) — 낱말 누르기 = 아래 작은 사전 WordCard(뜻 차례: 글에 써 둔 주석·낱말 뜻 → 단어 사전 lookup.ts → 서버 curriculum/words·vocab/gloss) · [번역](readKorean.v1, 한국어 앱만) · 글 끝 출처 → 다음 글
+│               책갈피 = 저장한 단어 + 그 문장(vocabulary.ts SavedLine) → MY 저장한 단어 → openReading으로 그 문장에
+│          자료는 scripts/reading/works/*.txt(영어·해석·낱말·주석) → scripts/reading/build.mjs가 만든다.
+│
+├ MY my(영어만) ─ MyTab — 맨 위 마지막에 남긴 것 하나(내 스크립트 · 오픽 결과 · 통화) · 메뉴 카드(MenuCard, 있는 것만, 내 스크립트·오픽 기록·단어 사전은 늘 — 앞의 셋이 큰 칸): 내 스크립트(kit.Study start) · 시험마다 기록(kit.Past) · 통화 기록(openCall) · 저장한 단어(SavedWords, lib/vocabulary.ts — 저장할 때 읽던 문장 → openReading) · 단어 사전(DictionarySheet, 늘) · 로그인 카드(AccountCard row)
+│          저장: 이 폰 + 로그인했으면 계정, 시험 기록과 같은 길(lib/exam/sync.ts) — 줄 열쇠 q: p: s: a: v: r: w: t:(lib/exam/records.ts)
 │
 ├ 회화 talk ─ SoloTalkTab: 튜터 목록(tutor/TutorList — 기본 튜터 하나 · 만든 튜터들 · 끝에 + 카드) · 통화 기록 줄(시험이 없는 언어는 지난 통화 다섯 CallRow도) → 통화 기록
 │           │   ├ (숨김 lib/sentenceFixOpen.ts) 문장 고치기 SentenceFix(lib/sentenceFix.ts) — 학습 언어 줄 → /api/chat fixOnly(교정만, 채팅 한 통으로 셈) → 위험한 교정은 /api/chat/verify · 편한 말 줄 → 표현 보기(how_to_say) → 카드 LineTools(듣기·분석·📕), 마지막 세 줄 + [고친 문장 ›] 전체(쉰 줄) fixedLines.v1 이 폰
@@ -124,7 +130,7 @@
 
 ## 자동: 하단 탭 (`src/lib/features.ts` bottomTabs)
 
-- 지금(커뮤니티 숨김 `lib/community.ts`): 시험이 없는 언어 홈`map` · 회화`talk` · 영상 학습`video` · 기록`log` — 영어(`lib/exams.ts` hasExams) 시험`exam` · 회화`talk` · 영상 회화`scenes` · 영상 학습`video` · MY`my`
+- 지금(커뮤니티 숨김 `lib/community.ts`): 시험이 없는 언어 홈`map` · 회화`talk` · 영상 학습`video` · 기록`log` — 영어(`lib/exams.ts` hasExams) 시험`exam` · 회화`talk` · 영상 회화`scenes` · 영상 학습`video` · 읽기`reading` · MY`my`
 - 커뮤니티를 열면 더해짐: 사람`people` · Room`rooms`
 
 ## 자동: 영역별 코드
@@ -136,7 +142,7 @@
 - 화면: `AiConsentGate` · `AppHome` · `Controls` · `FullScreenLayer` · `GuideSheet` · `LanguagePick` · `LearningLanguageFlag` · `Providers` · `ShellUpdate` · `TabIcons` · `UpdateNotice` · `WhatsNewSheet`
 - API: `guide` · `whats-new`
 - 웹 페이지: `/`
-- 다른 영역이 씀: `AppHome` ← 사람 탭, 웹 전용 페이지 · `Controls` ← 여러 영역 11곳 · `FullScreenLayer` ← 여러 영역 12곳 · `TabIcons` ← 여러 영역 7곳
+- 다른 영역이 씀: `AppHome` ← 사람 탭, 웹 전용 페이지 · `Controls` ← 여러 영역 12곳 · `FullScreenLayer` ← 여러 영역 13곳 · `TabIcons` ← 여러 영역 7곳
 
 ### 회화 탭 — 튜터 목록·만들기·상황별 통화·통화 기록 (숨긴 커뮤니티: 1:1 메시지·단체방·팀) `talk`
 - 화면: `SentenceFix` · `SoloTalkTab` · `rooms/MateAsk` · `rooms/MessagesTab` · `rooms/RoomDm` · `rooms/RoomGroups` · `rooms/TeamSpace` · `tutor/TutorList` · `tutor/TutorMaker` · `tutor/TutorPage` · `tutor/TutorPickers` · `tutor/TutorScenes`
@@ -159,11 +165,11 @@
 
 ### 문장분석·표현 시트 (여러 화면에서 열림) `sheet`
 - 화면: `AnalyzableEnglish` · `EnglishAnalysisProvider` · `EnglishAnalysisViewer` · `ExpressionInsightProvider` · `ExpressionInsightSheet` · `SelectableEnglishText` · `SentenceAskPanel` · `TTSButton` · `VocabPreviewProvider` · `VocabSenseList` · `VocabWordPreview`
-- API: `expression-ask` · `expression-insight` · `expression-units` · `learning-spans` · `translate`(여러 영역 8곳) · `tts`(여러 영역 7곳) · `vocab/gloss` · `vocab`
-- 다른 영역이 씀: `AnalyzableEnglish` ← 회화 탭, AI 채팅, 영상 학습 탭 · `EnglishAnalysisProvider` ← 앱 틀 · `ExpressionInsightProvider` ← 앱 틀 · `SelectableEnglishText` ← AI 채팅 · `TTSButton` ← 여러 영역 6곳 · `VocabSenseList` ← MY 탭
+- API: `expression-ask` · `expression-insight` · `expression-units` · `learning-spans` · `translate`(여러 영역 8곳) · `tts`(여러 영역 8곳) · `vocab/gloss`(읽기 탭) · `vocab`(읽기 탭)
+- 다른 영역이 씀: `AnalyzableEnglish` ← 회화 탭, AI 채팅, 영상 학습 탭 · `EnglishAnalysisProvider` ← 앱 틀 · `ExpressionInsightProvider` ← 앱 틀 · `SelectableEnglishText` ← AI 채팅 · `TTSButton` ← 여러 영역 7곳 · `VocabSenseList` ← MY 탭
 
 ### 학습 기록 공통 — 표현 장부·튜터 요약 (여러 화면이 같이 씀) `learner`
-- API: `learner/brief` · `learner/comprehension`(문장분석·표현 시트, 영상 학습 탭) · `learner/growth` · `learner/ledger`(회화 탭, AI 채팅, AI 통화) · `learner/next` · `learner/self-check`(홈·기록 탭)
+- API: `learner/brief` · `learner/comprehension`(문장분석·표현 시트, 영상 학습 탭, 읽기 탭) · `learner/growth` · `learner/ledger`(회화 탭, AI 채팅, AI 통화) · `learner/next` · `learner/self-check`(홈·기록 탭)
 
 ### 영상 학습 탭 `video`
 - 화면: `contentDiscovery/ContentDiscoveryPanel` · `videoLearning/CatalogLibrary` · `videoLearning/CurrentSubtitleCard` · `videoLearning/SavedVideoSessions` · `videoLearning/SegmentPlayButton` · `videoLearning/StudyMaterialsList` · `videoLearning/SubtitleDebugPanel` · `videoLearning/SubtitleGenerationStatus` · `videoLearning/VideoLearningTab` · `videoLearning/VideoPlayer` · `videoLearning/VideoUrlInput` · `videoLearning/VideoWatchFullscreenDock` · `videoLearning/relayPlayer`
@@ -187,17 +193,21 @@
 
 ### 홈·기록 탭 — 계정 카드·퀴즈·오늘의 학습·배운 것·단어 사전·첫 측정·소재 수업 `my`
 - 화면: `notes/NotebookSection` · `studyMap/BankFlip` · `studyMap/DictNotes` · `studyMap/Dictionary` · `studyMap/ExpressionCard` · `studyMap/FirstCheck` · `studyMap/FixedExplain` · `studyMap/FrameLesson` · `studyMap/GrammarExplain` · `studyMap/Growth` · `studyMap/InlineQuiz` · `studyMap/LanguageBank` · `studyMap/LessonHost` · `studyMap/LineParts` · `studyMap/Logbank` · `studyMap/QuizEnd` · `studyMap/QuizPlayer` · `studyMap/Quizbank` · `studyMap/ScriptPractice` · `studyMap/StudyChips` · `studyMap/StudyMapTab` · `studyMap/TodayCards` · `studyMap/bankTone`
-- API: `curriculum/ask` · `curriculum/blank-note` · `curriculum/fixed-lesson` · `curriculum/frame-lesson` · `curriculum/item-lesson` · `curriculum/option-notes` · `curriculum/qbank` · `curriculum/quiz-stats` · `curriculum/recall` · `curriculum`(AI 통화) · `curriculum/script` · `curriculum/scripts`(AI 통화) · `curriculum/spots` · `curriculum/stages` · `curriculum/typed-check` · `curriculum/words` · `notebook`
+- API: `curriculum/ask` · `curriculum/blank-note` · `curriculum/fixed-lesson` · `curriculum/frame-lesson` · `curriculum/item-lesson` · `curriculum/option-notes` · `curriculum/qbank` · `curriculum/quiz-stats` · `curriculum/recall` · `curriculum`(AI 통화, 읽기 탭) · `curriculum/script` · `curriculum/scripts`(AI 통화) · `curriculum/spots` · `curriculum/stages` · `curriculum/typed-check` · `curriculum/words`(읽기 탭) · `notebook`
 - 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, 영상 학습 탭, 시험 탭 · `studyMap/Dictionary` ← 시험 탭, MY 탭 · `studyMap/Growth` ← AI 통화 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화, 시험 탭 · `studyMap/QuizPlayer` ← 시험 탭 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀 · `studyMap/bankTone` ← 시험 탭
 
 ### 시험 탭 — 시험 목록과 시험 화면 `exam`
 - 화면: `exam/ExamTab` · `exam/GoalScreen` · `exam/ItemPractice` · `exam/NoteTag` · `exam/SentenceLayer` · `exam/SentenceScreen` · `exam/SetQuestion` · `exam/TypeMap` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study` · `exam/opic/SwapLine`
 - API: `exam/opic/access` · `exam/opic/analyze` · `exam/opic/listen` · `exam/opic/weights` · `exam/records`(앱 틀, 계정·로그인, 친구 초대·보상)
-- 다른 영역이 씀: `exam/ExamTab` ← 앱 틀, MY 탭 · `exam/opic/ExamParts` ← 회화 탭, MY 탭 · `exam/opic/OpicExam` ← MY 탭 · `exam/opic/Result` ← MY 탭
+- 다른 영역이 씀: `exam/ExamTab` ← 앱 틀, MY 탭 · `exam/opic/ExamParts` ← 회화 탭, 읽기 탭, MY 탭 · `exam/opic/OpicExam` ← MY 탭 · `exam/opic/Result` ← MY 탭
 
 ### 영상 회화 탭 — VOA 대화 장면 `scenes`
 - 화면: `scenes/SceneParts` · `scenes/ScenePlayer` · `scenes/ScenesTab`
-- 다른 영역이 씀: `scenes/ScenesTab` ← 앱 틀
+- 다른 영역이 씀: `scenes/SceneParts` ← 읽기 탭 · `scenes/ScenesTab` ← 앱 틀
+
+### 읽기 탭 — 서적·논문 `reading`
+- 화면: `reading/Reader` · `reading/ReadingTab` · `reading/WordCard`
+- 다른 영역이 씀: `reading/ReadingTab` ← 앱 틀
 
 ### MY 탭 — 내가 남긴 것 다시 열기 `keep`
 - 화면: `MyTab`
@@ -210,7 +220,7 @@
 
 ### 요금·포인트·광고 `billing`
 - 화면: `BillingScreen` · `NativeAdSlot` · `PlanSheet` · `PointStore` · `PointsIcon` · `WebAdSlot`
-- API: `ads/config`(여러 영역 6곳) · `ads/ssv` · `ads/txt` · `entitlement`(여러 영역 14곳) · `points/sync`(여러 영역 14곳)
+- API: `ads/config`(여러 영역 6곳) · `ads/ssv` · `ads/txt` · `entitlement`(여러 영역 15곳) · `points/sync`(여러 영역 15곳)
 - 웹 페이지: `/subscribe`
 - 다른 영역이 씀: `BillingScreen` ← 여러 영역 7곳 · `NativeAdSlot` ← 여러 영역 6곳 · `PointsIcon` ← 영상 학습 탭, 공지·제보 게시판·반영 소식
 
@@ -238,6 +248,7 @@
 |---|---|---|
 | `openTab` | 회화 탭, AI 통화, 홈·기록 탭 | 앱 틀 |
 | `openVideo` | 홈·기록 탭 | 영상 학습 탭 |
+| `openReading` | — | 읽기 탭 |
 | `startCall` | 앱 틀, 회화 탭, AI 통화 | AI 통화 |
 | `openCall` | 회화 탭, AI 통화, 홈·기록 탭, MY 탭 | AI 통화 |
 | `openNotes` | 앱 틀 | 홈·기록 탭 |

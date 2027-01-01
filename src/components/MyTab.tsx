@@ -11,7 +11,7 @@ import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { DictionarySheet } from "@/components/studyMap/Dictionary";
 import { TTSButton } from "@/components/TTSButton";
 import { VocabSenseList } from "@/components/VocabSenseList";
-import { sendAppIntent } from "@/lib/appIntents";
+import { openReading, sendAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
 import { readSolved } from "@/lib/exam/items";
 import { onExamRecords } from "@/lib/exam/marks";
@@ -19,7 +19,7 @@ import { loadScripts } from "@/lib/exam/opic/scripts";
 import { loadAttempts, type Attempt } from "@/lib/exam/opic/store";
 import { EXAMS, type ExamId } from "@/lib/exams";
 import { readCalls, readCallsOnServer, subscribeCalls } from "@/lib/roleplay/callStore";
-import { keepVocabulary, loadVocabulary, vocabSensesOf, type VocabularyEntry } from "@/lib/vocabulary";
+import { keepVocabulary, loadVocabulary, vocabSensesOf, type SavedLine, type VocabularyEntry } from "@/lib/vocabulary";
 
 /**
  * MY — 내가 남긴 것을 다시 여는 곳(영어). 맨 위 카드 하나가 마지막에 남긴 것, 아래는 종류마다 메뉴 카드 하나.
@@ -106,14 +106,14 @@ export function MyTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: Loca
       </div>
       {open?.at === "scripts" && Study ? <Study ui={ui} locale={locale} start={open.id ? { script: open.id } : kept.scripts.length ? "mine" : undefined} onClose={close} /> : null}
       {open?.at === "past" && Past ? <Past ui={ui} locale={locale} openId={open.id} onClose={close} /> : null}
-      {open?.at === "words" ? <SavedWords ui={ui} language={targetLanguage} onClose={close} /> : null}
+      {open?.at === "words" ? <SavedWords ui={ui} locale={locale} language={targetLanguage} onClose={close} /> : null}
       {open?.at === "dictionary" ? <DictionarySheet ui={ui} language={targetLanguage} locale={locale} onClose={close} /> : null}
     </div>
   );
 }
 
-/** 저장한 단어(문장분석에서) — 새것부터, 누르면 그 단어의 뜻과 예문. */
-function SavedWords({ ui, language, onClose }: { ui: UICopy; language: string; onClose: () => void }) {
+/** 저장한 단어(문장분석 · 읽기에서) — 새것부터, 누르면 그 단어의 뜻과 저장할 때 읽던 문장. */
+function SavedWords({ ui, locale, language, onClose }: { ui: UICopy; locale: Locale; language: string; onClose: () => void }) {
   const [words, setWords] = useState(() => loadVocabulary().filter((one) => one.languageCode === language));
   const [picked, setPicked] = useState<VocabularyEntry | null>(null);
   const remove = (gone: VocabularyEntry) => {
@@ -134,6 +134,9 @@ function SavedWords({ ui, language, onClose }: { ui: UICopy; language: string; o
           {picked.reading ? <p dir="auto" className="text-note text-slate-400">{picked.reading}</p> : null}
           <VocabSenseList senses={vocabSensesOf(picked)} otherLabel={ui.vocabOtherSenses} listenLabel={ui.listen} />
           {picked.example && picked.example !== vocabSensesOf(picked)[0]?.example ? <p lang={language} dir="auto" className="text-chat text-slate-200">{picked.example}</p> : null}
+          {picked.lines?.map((line) => (
+            <SavedLineCard key={line.text} line={line} ui={ui} language={language} korean={locale === "ko"} />
+          ))}
           <IconButton name="trash" data-my-word-delete label={ui.delete} onClick={() => remove(picked)} className="mt-8 self-end" />
         </Plain>
       ) : (
@@ -146,5 +149,24 @@ function SavedWords({ ui, language, onClose }: { ui: UICopy; language: string; o
         </Plain>
       )}
     </FullScreenLayer>
+  );
+}
+
+/** 저장할 때 읽던 문장 하나 — 그 단어는 라임, 아래 줄을 누르면 읽던 글의 그 문장으로. */
+function SavedLineCard({ line, ui, language, korean }: { line: SavedLine; ui: UICopy; language: string; korean: boolean }) {
+  const { from, mark: [start, end] = [0, 0] } = line;
+  return (
+    <div data-my-line className="flex flex-col gap-1">
+      <div className="flex items-start gap-1">
+        <p lang={language} dir="auto" className="min-w-0 flex-1 py-2 text-chat leading-relaxed text-slate-200">
+          {line.text.slice(0, start)}
+          <b className="font-bold text-pick">{line.text.slice(start, end)}</b>
+          {line.text.slice(end)}
+        </p>
+        <TTSButton text={line.text} ariaLabel={ui.listen} />
+      </div>
+      {korean && line.ko ? <p className="text-note text-slate-400">{line.ko}</p> : null}
+      {from ? <GoRow data-my-line-source={from.id} lang={language} label={from.title} onClick={() => openReading({ id: from.id, s: from.s })} /> : null}
+    </div>
   );
 }

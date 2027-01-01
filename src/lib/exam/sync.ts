@@ -5,13 +5,14 @@ import { onExamRecords, readMarks, tellExamRecords, writeMarks } from "./marks.t
 import { clearScripts, loadScripts, mergeScripts } from "./opic/scripts.ts";
 import { clearAttempts, forAccount, loadAttempts, mergeAttempts } from "./opic/store.ts";
 import { clearScenes, mergePlace, placeRows } from "../scenes/scenes.ts";
+import { clearReading, mergeReading, readingRows } from "../reading/reading.ts";
 import { clearVocabulary, mergeVocabulary, vocabularyRows } from "../vocabulary.ts";
 import { clearTutors, loadTutors, mergeTutors } from "../tutors/myTutors.ts";
 import { clearProgress, mergeProgress, readProgress } from "./mastery.ts";
 import { RECORD_LIMITS, type RecordIndex, type RecordRow, type RecordsAnswer, type RecordsRequest } from "./records.ts";
 
 /**
- * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제와 목표 범위에서 익힌 정도, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 회화에서 본 영상, 저장한 단어, 내 튜터.
+ * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제와 목표 범위에서 익힌 정도, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 회화에서 본 영상, 읽기에서 읽던 자리와 읽은 글, 저장한 단어, 내 튜터.
  * 녹음은 보내지 않는다. 로그인하지 않으면 아무것도 보내지 않는다.
  */
 const EXAMS: readonly ItemExam[] = ["toeic", "toefl"];
@@ -30,7 +31,7 @@ async function localRows(): Promise<Map<string, RecordRow>> {
     if (value) add(`a:${one.id}`, markOf(`a:${one.id}`, one.at), value);
   }
   // 때를 스스로 갖지 않는 것 — 표시가 생기기 전에 남긴 것은 가장 오래된 것으로.
-  for (const [key, value] of placeRows()) add(key, markOf(key, 1), value);
+  for (const [key, value] of [...placeRows(), ...readingRows()]) add(key, markOf(key, 1), value);
   for (const [key, one] of vocabularyRows()) add(key, markOf(key, one.createdAt), one);
   for (const one of loadTutors()) add(`t:${one.id}`, markOf(`t:${one.id}`, one.at), one);
   return rows;
@@ -60,6 +61,7 @@ async function apply(all: readonly RecordRow[]): Promise<void> {
   mergeScripts(values("s:"), ids("s:"));
   await mergeAttempts(values("a:"), ids("a:"));
   mergePlace(alive.filter((row) => row.key.startsWith("v:")).map((row) => [row.key, row.value]));
+  mergeReading(alive.filter((row) => row.key.startsWith("r:")).map((row) => [row.key, row.value]));
   mergeTutors(values("t:"), ids("t:"));
   mergeVocabulary(values("w:"), gone.filter((key) => key.startsWith("w:")));
 }
@@ -73,6 +75,7 @@ export async function clearExamRecords(): Promise<void> {
   clearScripts();
   await clearAttempts();
   clearScenes();
+  clearReading();
   clearVocabulary();
   clearTutors();
   writeMarks({ owner: null, rows: {} });

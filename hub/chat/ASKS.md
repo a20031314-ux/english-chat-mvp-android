@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (356)
+## 탭이 확인할 것 (359)
 
 ### 탭 1 메인
 
@@ -456,6 +456,10 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-17 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-18** 🔧 고칠 것 (2026-11-01 00:00, 변경 감시) src/lib/curriculum/scriptChoice.ts:13 — fillBlank가 띄어쓰기 언어면 빈칸 앞뒤에 늘 공백 — 낱말 중간에서 끊기는 줄(ko 조사 등)은 정답도 틀림, 원문 경계에 공백이 있을 때만
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-18 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-1-6** (2027-01-01 14:36, 탭 1 · f29ed26b) 저장한 단어에 읽던 문장(lines)이 붙고, 단어 뜻 받기가 lib/vocabGloss.ts 하나로 모임. 읽기 탭 추가
+  - 기능: 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · Room · 영상 학습 · 영상 회화 · 읽기 · 시험 · 스크립트 · MY · 시험 기록 계정 저장 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 같이 배우기 · 사전 주석 · 칸 설명 · 문장분석 · 사전 검색 · 계정 카드·로그인 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/studyMap/Dictionary.tsx` · `components/studyMap/StudyMapTab.tsx` · `components/notes/NotebookSection.tsx` · `components/studyMap/DictNotes.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/GrammarExplain.tsx` · `components/studyMap/LanguageBank.tsx` · `components/studyMap/LessonHost.tsx` · `components/studyMap/Logbank.tsx` · `components/studyMap/QuizEnd.tsx` … 8개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-1** (2027-01-01 12:35, 탭 1 · 49cd2c36) 퀴즈 고르기 문제에서 시험만 쓰던 표시(meaningLater)를 지움 — 퀴즈·수업·통화 쪽 동작은 그대로. 사전 주석 📕 표시를 NoteMark 하나로
   - 기능: 튜터 화면 · AI 채팅 · 통화 · 이렇게도 말할 수 있었어요 · 시험 · 스크립트 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명 · 사전 검색
   - 볼 곳: `components/studyMap/DictNotes.tsx` · `components/studyMap/QuizPlayer.tsx` · `components/studyMap/Dictionary.tsx` · `components/studyMap/ExpressionCard.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/InlineQuiz.tsx` · `components/studyMap/Logbank.tsx` · `app/api/curriculum/item-lesson/route.ts` · `components/studyMap/Quizbank.tsx` · `components/studyMap/BankFlip.tsx` … 12개 더
@@ -815,6 +819,10 @@
   - 기능: 공지·제보 게시판 · AI 채팅 · 통화 설명 · 통화 끝 화면 · 1:1 메시지 · 단체방 · 사람 · Room · 시험 · 목표 범위 · 오픽 실전 모의고사 · 스크립트 · MY · 시험 기록 계정 저장 · 계정 카드·로그인 · 랜덤 연결
   - 볼 곳: `components/ChatWindow.tsx` · `components/roleplay/CallParts.tsx` · `lib/pack/pack.ts` · `lib/roleplay/linePlayer.ts`
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a270101-1-7** (2027-01-01 14:36, 탭 1 · f29ed26b) 저장한 단어에 읽던 문장(lines)이 붙고, 단어 뜻 받기가 lib/vocabGloss.ts 하나로 모임. 읽기 탭 추가
+  - 기능: 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · Room · 영상 학습 · 영상 회화 · 읽기 · 시험 · 스크립트 · MY · 시험 기록 계정 저장 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 같이 배우기 · 사전 주석 · 칸 설명 · 문장분석 · 사전 검색 · 계정 카드·로그인 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/contentDiscovery/ContentDiscoveryPanel.tsx` · `components/videoLearning/VideoLearningTab.tsx` · `components/CallHost.tsx` · `components/CallList.tsx` · `components/roleplay/CallRecap.tsx` · `components/conversation/LineTools.tsx` · `components/videoLearning/CurrentSubtitleCard.tsx` · `components/roleplay/CallReplay.tsx` · `components/ExpressionPeek.tsx` · `components/RoleplayScreen.tsx` … 4개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-2** (2027-01-01 12:35, 탭 1 · 49cd2c36) 퀴즈 고르기 문제에서 시험만 쓰던 표시(meaningLater)를 지움 — 퀴즈·수업·통화 쪽 동작은 그대로. 사전 주석 📕 표시를 NoteMark 하나로
   - 기능: 튜터 화면 · AI 채팅 · 통화 · 이렇게도 말할 수 있었어요 · 시험 · 스크립트 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명 · 사전 검색
   - 볼 곳: `components/conversation/LineTools.tsx` · `components/videoLearning/CurrentSubtitleCard.tsx` · `components/roleplay/CallReplay.tsx` · `components/TutorSettings.tsx` · `components/RoleplayPast.tsx` · `components/roleplay/callHooks.ts` · `components/ChatWindow.tsx` · `components/CallHost.tsx` · `components/RoleplayScreen.tsx` · `lib/pack/pack.ts` … 2개 더
@@ -971,6 +979,10 @@
 - **a270101-1-5** (2027-01-01 14:44, 탭 1 · 6936c846) 시험 탭에 목표 범위(TOEIC 700)를 더하고 계정 저장에 p: 줄을 더함 — 로그인·로그아웃 때 같이 맞추고 지우는 것만 닿음
   - 기능: 공지·제보 게시판 · AI 채팅 · 통화 설명 · 통화 끝 화면 · 1:1 메시지 · 단체방 · 사람 · Room · 시험 · 목표 범위 · 오픽 실전 모의고사 · 스크립트 · MY · 시험 기록 계정 저장 · 계정 카드·로그인 · 랜덤 연결
   - 볼 곳: `components/invite/InviteWelcome.tsx` · `components/rooms/MessagesTab.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/RandomScreen.tsx` · `components/rooms/RoomCall.tsx` · `components/rooms/RoomDm.tsx` · `components/rooms/RoomGroups.tsx` · `components/rooms/RoomsScreen.tsx` · `app/invite/page.tsx`
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a270101-1-8** (2027-01-01 14:36, 탭 1 · f29ed26b) 저장한 단어에 읽던 문장(lines)이 붙고, 단어 뜻 받기가 lib/vocabGloss.ts 하나로 모임. 읽기 탭 추가
+  - 기능: 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · Room · 영상 학습 · 영상 회화 · 읽기 · 시험 · 스크립트 · MY · 시험 기록 계정 저장 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 같이 배우기 · 사전 주석 · 칸 설명 · 문장분석 · 사전 검색 · 계정 카드·로그인 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/rooms/MessagesTab.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/RandomScreen.tsx` · `components/rooms/RoomsScreen.tsx` · `components/SoloTalkTab.tsx` · `components/tutor/TutorPage.tsx` · `components/tutor/TutorList.tsx` · `components/invite/InviteWelcome.tsx` · `components/SentenceFix.tsx` · `components/rooms/RoomCall.tsx` … 4개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-3** (2027-01-01 12:35, 탭 1 · 49cd2c36) 퀴즈 고르기 문제에서 시험만 쓰던 표시(meaningLater)를 지움 — 퀴즈·수업·통화 쪽 동작은 그대로. 사전 주석 📕 표시를 NoteMark 하나로
   - 기능: 튜터 화면 · AI 채팅 · 통화 · 이렇게도 말할 수 있었어요 · 시험 · 스크립트 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명 · 사전 검색
