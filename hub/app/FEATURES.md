@@ -83,7 +83,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 1분 안팎의 대화 영상 245개로, English in a Minute 208편은 관용 표현으로. 지금 볼 영상 그림 하나 → [장면 \| 표현] — 장면은 분야마다(일상·문제 해결·정보·비즈니스·여행·면접) 묶음 카드 한 줄, 표현은 관용 표현 묶음 카드 → 그 묶음의 영상 목록(제목 = 나오는 말 영어 그대로, 본 영상은 학습함 표시) → 영상과 대사 한 화면. 줄을 누르면 그 줄만 재생되고 표현의 뜻·언제 쓰는 말 · 반복 · 저장(저장한 단어에, MY에서 그 줄로 돌아옴). 끝에 그 영상의 상황으로 통화 · 다음 영상. 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` | 장면 보기 · 표현 · 역할 맡기 차례 · 다시 볼 표현 · 다른 장면에서 |
+| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 1분 안팎의 대화 영상 245개로, English in a Minute 208편은 관용 표현으로, YouTube의 CC BY 대화 15편(면접 · 직장 · 학교)은 25개로 나눠 YouTube 플레이어로. 지금 볼 영상 그림 하나 → [장면 \| 표현] — 장면은 분야마다(일상·문제 해결·정보·비즈니스·여행·면접) 묶음 카드 한 줄, 표현은 관용 표현 묶음 카드 → 그 묶음의 영상 목록(제목 = 나오는 말 영어 그대로, 본 영상은 학습함 표시) → 영상과 대사 한 화면. 줄을 누르면 그 줄만 재생되고 표현의 뜻·언제 쓰는 말 · 반복 · 저장(저장한 단어에, MY에서 그 줄로 돌아옴). 끝에 그 영상의 상황으로 통화 · 다음 영상. 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `components/scenes/YouTubeVideo.tsx` · `lib/scenes/scenes.ts` | 장면 보기 · 표현 · 역할 맡기 차례 · 다시 볼 표현 · 다른 장면에서 |
 
 ### 읽기 탭 — 서적·논문
 

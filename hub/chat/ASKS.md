@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (375)
+## 탭이 확인할 것 (376)
 
 ### 탭 1 메인
 
@@ -839,6 +839,10 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261127-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261126-watch-1** 🔧 고칠 것 (2026-11-26 05:27, 변경 감시) src/components/roleplay/CallReplay.tsx:620 — 대화 시뮬레이션 틀린 줄 판단(fetchPractice)을 받는 중에도 '다음'이 눌려 onDone이 옛 ok로 한 번만 보고 → 화면은 ✓인데 저장 점수·숙제 결과(noteReplayResult)는 틀림 (받는 중엔 다음을 막거나 모든 판단 뒤에 끝 보고)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261126-watch-1 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-1-14** (2027-01-01 16:37, 탭 1 · d14c98a0) 영상 회화에 YouTube 대화 25개, VideoPlayer의 loadYouTubeApi를 같이 씀
+  - 기능: 영상 학습 · 영상 회화 · 읽기 · MY
+  - 볼 곳: `components/videoLearning/VideoPlayer.tsx` · `components/videoLearning/VideoLearningTab.tsx`
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-12** (2027-01-01 16:24, 탭 1 · bd413317) 영상 회화를 시안대로: [장면|표현] 묶음 카드, 누른 줄 반복·저장(저장한 단어에서 영상으로 돌아옴, SavedLine at scene), 영상 상황으로 기본 튜터 통화, ViewTabs wide
   - 기능: 시작 화면 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 같이 배우기 · 사전 주석 · 칸 설명 · 문장분석 · 요금제 창 · 계정 카드·로그인 · 표현 시트
   - 볼 곳: `components/CallList.tsx` · `components/ChatHistoryPanel.tsx` · `components/RoleplayPast.tsx` · `components/RoleplayReview.tsx` · `components/contentDiscovery/ContentDiscoveryPanel.tsx` · `components/roleplay/CallParts.tsx` · `components/roleplay/CallReplay.tsx` · `components/videoLearning/SavedVideoSessions.tsx` · `components/CallHost.tsx` · `components/videoLearning/VideoLearningTab.tsx` … 6개 더

@@ -54,9 +54,9 @@
 │          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(모의고사 결과와 목표 범위 화면만)
 │
 ├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 영상(scenePlace.v1 이 폰) · [장면 | 표현] 묶음 카드(scenes.ts GROUPS·clips.json, 배치·제목은 scripts/scenes/list.json) → 묶음의 영상 목록(Plain + ClipRow, 본 영상 ✓ = scenePlace.v1 seen)
-│          └ ScenePlayer 전체 화면(public/scenes/<편>-<번호>.json, 영상은 VOA 서버) — 영상 + 대사 한 화면: 줄 누르기 = 그 줄만(spanOf) + 표현 설명·반복·책갈피(저장한 단어 vocabulary.ts SavedLine at "scene" → MY에서 openScene으로 그 줄에), 영상 누르기 = 이어 보기(restFrom), [번역](sceneKorean.v1)
+│          └ ScenePlayer 전체 화면(public/scenes/<편>-<번호>.json, 영상은 VOA 서버, yt-는 YouTube 플레이어 scenes/YouTubeVideo) — 영상 + 대사 한 화면: 줄 누르기 = 그 줄만(spanOf) + 표현 설명·반복·책갈피(저장한 단어 vocabulary.ts SavedLine at "scene" → MY에서 openScene으로 그 줄에), 영상 누르기 = 이어 보기(restFrom), [번역](sceneKorean.v1)
 │               끝: 그 상황의 통화(json의 c = scripts/scenes/talk.txt → talk.py, callScene → startCall scene) · 다음 영상
-│          자료는 scripts/scenes/build.py(1분 안팎으로 자르기, 해석·표현 설명은 scripts/scenes/ko/)·minute.py(관용 표현 em-, 원본 minute.txt)·stills.py(그림)로 만든다.
+│          자료는 scripts/scenes/build.py(1분 안팎으로 자르기, 해석·표현 설명은 scripts/scenes/ko/)·minute.py(관용 표현 em-, 원본 minute.txt)·yt.py(YouTube CC BY yt-, 원본 yt.txt·yt-sources.json)·stills.py(그림)로 만든다.
 │
 ├ 읽기 reading(영어만) ─ reading/ReadingTab — 읽던 글 카드(readPlace.v1 이 폰, readingNow) · [문학 | 독서 | 뉴스 | 논문] 표지 · 수준·주제·단어·문법 고르기(PeekLayer 시트, reading.ts findWorks·choicesOf)
 │          ├ 여러 편인 작품 → 차례(Plain + GoRow) → Reader
@@ -179,7 +179,7 @@
 ### 영상 학습 탭 `video`
 - 화면: `contentDiscovery/ContentDiscoveryPanel` · `videoLearning/CatalogLibrary` · `videoLearning/CurrentSubtitleCard` · `videoLearning/SavedVideoSessions` · `videoLearning/SegmentPlayButton` · `videoLearning/StudyMaterialsList` · `videoLearning/SubtitleDebugPanel` · `videoLearning/SubtitleGenerationStatus` · `videoLearning/VideoLearningTab` · `videoLearning/VideoPlayer` · `videoLearning/VideoUrlInput` · `videoLearning/VideoWatchFullscreenDock` · `videoLearning/relayPlayer`
 - API: `content-discovery/avatar` · `content-discovery/channels` · `content-discovery` · `video-library` · `video-subtitles/prepare` · `video-subtitles/prepare-from-stt` · `video-subtitles/transcribe-chunk`
-- 다른 영역이 씀: `videoLearning/VideoLearningTab` ← 앱 틀
+- 다른 영역이 씀: `videoLearning/VideoLearningTab` ← 앱 틀 · `videoLearning/VideoPlayer` ← 영상 회화 탭 · `videoLearning/relayPlayer` ← 영상 회화 탭
 
 ### 사람 탭 — 프로필 목록·게시판·사진 `people`
 - 화면: `ProfileFrame` · `SuspendedNotice` · `rooms/BoardView` · `rooms/IconEditor` · `rooms/IconPacks` · `rooms/MediaImage` · `rooms/PeopleTab` · `rooms/RoomPeople`
@@ -207,7 +207,7 @@
 - 다른 영역이 씀: `exam/ExamTab` ← 앱 틀, MY 탭 · `exam/opic/ExamParts` ← 회화 탭, 영상 회화 탭, 읽기 탭, MY 탭 · `exam/opic/OpicExam` ← MY 탭 · `exam/opic/Result` ← MY 탭
 
 ### 영상 회화 탭 — VOA 대화 장면 `scenes`
-- 화면: `scenes/SceneParts` · `scenes/ScenePlayer` · `scenes/ScenesTab`
+- 화면: `scenes/SceneParts` · `scenes/ScenePlayer` · `scenes/ScenesTab` · `scenes/YouTubeVideo`
 - 다른 영역이 씀: `scenes/SceneParts` ← 읽기 탭 · `scenes/ScenesTab` ← 앱 틀
 
 ### 읽기 탭 — 서적·논문 `reading`

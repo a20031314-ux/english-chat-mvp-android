@@ -20775,23 +20775,30 @@
       "base": "origin/main",
       "head": "bd413317",
       "status": "open"
+    },
+    {
+      "id": "a270101-1-14",
+      "at": "2027-01-01 16:37",
+      "kind": "apply",
+      "from": "1",
+      "to": "3",
+      "what": "영상 회화에 YouTube 대화 25개, VideoPlayer의 loadYouTubeApi를 같이 씀",
+      "files": [
+        "src/components/videoLearning/VideoPlayer.tsx",
+        "src/components/videoLearning/VideoLearningTab.tsx"
+      ],
+      "features": [
+        "영상 학습",
+        "영상 회화",
+        "읽기",
+        "MY"
+      ],
+      "base": "HEAD",
+      "head": "d14c98a0",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-11-28 14:25",
-      "from": "2",
-      "base": "17bfb1357dc20cb9156124b68ba6bdd11e692138",
-      "head": "5cf3ba8",
-      "what": "대화 채우기 빈칸 줄 뜻을 답하기 전부터 보임(QuizPlayer TalkView)",
-      "tabs": [
-        "2",
-        "3"
-      ],
-      "asks": [
-        "a261128-2-6"
-      ]
-    },
     {
       "at": "2026-11-28 14:43",
       "from": "2",
@@ -21402,12 +21409,26 @@
         "a270101-1-12",
         "a270101-1-13"
       ]
+    },
+    {
+      "at": "2027-01-01 16:37",
+      "from": "1",
+      "base": "HEAD",
+      "head": "d14c98a0",
+      "what": "영상 회화에 YouTube 대화 25개, VideoPlayer의 loadYouTubeApi를 같이 씀",
+      "tabs": [
+        "1",
+        "3"
+      ],
+      "asks": [
+        "a270101-1-14"
+      ]
     }
   ],
   "seq": {
     "270101-watch": 2,
     "270101-3": 3,
-    "270101-1": 13,
+    "270101-1": 14,
     "270101-2": 11
   }
 }

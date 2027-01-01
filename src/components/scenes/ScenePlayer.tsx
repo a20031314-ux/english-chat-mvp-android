@@ -4,9 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { CALL_BUTTON, ICON_BUTTON, IconButton, LineIcon } from "@/components/Controls";
 import { ClipRow, LineText, Meaning, meaningOf, SceneVideo, type SceneVideoHandle } from "@/components/scenes/SceneParts";
+import { YouTubeVideo } from "@/components/scenes/YouTubeVideo";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
-import { callScene, clipOf, finishClip, lineAt, loadClip, nextClip, openClip, piecesOf, readKorean, readPlace, restFrom, spanOf, stillOf, writeKorean, type ClipData, type SceneExpression } from "@/lib/scenes/scenes";
+import { callScene, clipOf, finishClip, lineAt, loadClip, nextClip, openClip, piecesOf, readKorean, readPlace, restFrom, spanOf, stillOf, together, writeKorean, type ClipData, type SceneExpression } from "@/lib/scenes/scenes";
 import { studiedDay } from "@/lib/studied";
 import { useStudied } from "@/lib/useStudied";
 import { dropLine, keepVocabulary, loadVocabulary, normalizeVocabHeadword, saveWithLine, vocabularyKey } from "@/lib/vocabulary";
@@ -140,7 +141,11 @@ function Stage({ data, from, korean, ui, locale, onNext, onCall, onFail }: { dat
   return (
     <>
       <div className="mx-auto w-full max-w-3xl shrink-0">
-        <SceneVideo ref={video} src={data.video} poster={stillOf(data.id)} ui={ui} onTime={(seconds) => setLine(lineAt(data.lines, seconds))} onMore={() => playOn(video.current?.time() ?? 0)} onFail={onFail} />
+        {data.yt ? (
+          <YouTubeVideo ref={video} id={data.yt} onTime={(seconds) => setLine(lineAt(data.lines, seconds))} onMore={() => playOn(video.current?.time() ?? 0)} onFail={onFail} />
+        ) : (
+          <SceneVideo ref={video} src={data.video!} poster={stillOf(data.id)} ui={ui} onTime={(seconds) => setLine(lineAt(data.lines, seconds))} onMore={() => playOn(video.current?.time() ?? 0)} onFail={onFail} />
+        )}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto w-full max-w-3xl">
@@ -149,16 +154,18 @@ function Stage({ data, from, korean, ui, locale, onNext, onCall, onFail }: { dat
               const chosen = open === index;
               const notes = data.x.filter((expression) => expression.l === index);
               return (
-                <li key={index} ref={index === shown ? now : undefined} data-line={index} className={`px-4 py-3 ${index === shown ? "bg-surface-raised" : ""}`}>
+                <li key={index} ref={index === shown ? now : undefined} data-line={index} className={`px-4 py-3 ${together(data, index, shown) ? "bg-surface-raised" : ""}`}>
                   <button
                     type="button"
                     onClick={() => playLine(index)}
                     className="block w-full text-start"
                   >
                     <span dir="ltr" className="block text-start">
-                      <span dir="auto" className="block text-note text-slate-400">
-                        {row.w}
-                      </span>
+                      {row.w ? (
+                        <span dir="auto" className="block text-note text-slate-400">
+                          {row.w}
+                        </span>
+                      ) : null}
                       <span className="block text-title leading-relaxed text-ink">
                         <LineText pieces={piecesOf(data, index)} />
                       </span>
@@ -207,6 +214,21 @@ function Stage({ data, from, korean, ui, locale, onNext, onCall, onFail }: { dat
             })}
           </ol>
           <div className="flex flex-col gap-8 border-t border-line px-4 pt-5">
+            {data.by ? (
+              <footer data-scene-source className="-mb-2 text-note text-slate-400">
+                <p dir="ltr" lang="en" className="rtl:text-end">
+                  {data.by.name}.{" "}
+                  <a href={`https://www.youtube.com/watch?v=${data.yt}`} target="_blank" rel="noreferrer" className="text-info underline underline-offset-4">
+                    {data.by.title}
+                  </a>
+                  {". "}
+                  <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer" className="text-info underline underline-offset-4">
+                    CC BY 3.0
+                  </a>
+                </p>
+                <p>{ui.sceneChanged}</p>
+              </footer>
+            ) : null}
             {data.c ? (
               <section data-scene-call className="flex flex-col gap-3">
                 <h2 dir="auto" className="text-title font-bold text-ink">{locale === "ko" ? data.c.title : clipOf(data.id)!.say}</h2>

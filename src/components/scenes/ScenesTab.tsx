@@ -32,6 +32,7 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     favors: ui.sceneGroupFavors,
     health: ui.sceneGroupHealth,
     learning: ui.sceneGroupLearning,
+    school: ui.sceneGroupSchool,
     first: ui.sceneGroupFirst,
     plans: ui.sceneGroupPlans,
     news: ui.sceneGroupNews,
@@ -47,7 +48,8 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     depart: ui.sceneGroupDepart,
     sights: ui.sceneGroupSights,
     local: ui.sceneGroupLocal,
-    interview: ui.purposeInterview,
+    answers: ui.sceneGroupAnswers,
+    interview: ui.sceneGroupJobHunt,
     nerves: ui.sceneIdiomNerves,
     joy: ui.sceneIdiomJoy,
     upset: ui.sceneIdiomUpset,
@@ -116,10 +118,7 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
               <section key={purpose} data-purpose={purpose} className="flex flex-col gap-3">
                 <h2 className="px-4 text-title font-bold text-ink">{names[purpose]}</h2>
                 <div className="flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 *:w-39 *:shrink-0 *:snap-start">
-                  {/* 묶음이 하나뿐인 분야는 묶음을 거치지 않고 영상이 바로 나온다. */}
-                  {GROUPS[purpose].length > 1
-                    ? GROUPS[purpose].map(groupCard)
-                    : clipsOf(GROUPS[purpose][0]!).map((clip) => <ImageCard key={clip.id} data-clip={clip.id} still={clip.id} name={clip.say} english learned={seen(clip) ? ui.learnedMark : undefined} day={dayOf(clip)} onClick={() => start(clip.id)} />)}
+                  {GROUPS[purpose].map(groupCard)}
                 </div>
               </section>
             ))}
@@ -145,19 +144,18 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
   );
 }
 
-/** 그림과 이름 — 묶음이나 영상 하나. */
-function ImageCard({ still, name, english = false, learned, day, onClick, ...data }: { still: string; name: string; english?: boolean; /** 다 본 것이면 `ui.learnedMark`. */ learned?: string; /** 본 날 — `studiedDay`. */ day?: string; onClick: () => void; [key: `data-${string}`]: string | undefined }) {
+/** 그림과 이름 — 묶음 하나. */
+function ImageCard({ still, name, learned, onClick, ...data }: { still: string; name: string; /** 다 본 것이면 `ui.learnedMark`. */ learned?: string; onClick: () => void; [key: `data-${string}`]: string | undefined }) {
   return (
-    <button type="button" {...data} onClick={onClick} className="block w-full text-start">
+    <button type="button" {...data} onClick={onClick} className="block w-full self-start text-start">
       <span className="relative block">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={stillOf(still)} alt="" loading="lazy" className={`aspect-video w-full rounded-xl object-cover ${learned ? "opacity-50" : ""}`} />
         {learned ? <LearnedMark label={learned} className="absolute end-2 top-2" /> : null}
       </span>
-      <span dir={english ? "ltr" : "auto"} lang={english ? "en" : undefined} className={`mt-2 block text-chat font-semibold ${english ? "rtl:text-end" : ""} ${learned ? LEARNED_TEXT : "text-ink"}`}>
+      <span dir="auto" className={`mt-2 block text-chat font-semibold ${learned ? LEARNED_TEXT : "text-ink"}`}>
         {name}
       </span>
-      {day ? <span className="mt-1 block text-note text-slate-400">{day}</span> : null}
     </button>
   );
 }
