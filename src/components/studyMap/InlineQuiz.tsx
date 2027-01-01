@@ -42,8 +42,6 @@ export function InlineQuiz({
   dictDoor = false,
   adKey,
   renderEnd,
-  round = TODAY_GOAL,
-  plain = false,
   head,
 }: {
   ui: UICopy;
@@ -64,11 +62,7 @@ export function InlineQuiz({
   dictDoor?: boolean;
   /** 있으면 문제 아래 네이티브 광고 하나(문제가 바뀔 때 60초 넘었으면 새 광고). */
   adKey?: string;
-  /** 한 판의 문제 수 — 이만큼 풀면 끝 화면. */
-  round?: number;
-  /** 단어·문법 퀴즈가 아닌 문제(시험) — 문제은행 셈·낸 문장 기억 없이, 맞혀도 저절로 안 넘어감. */
-  plain?: boolean;
-  /** 있으면 한 판(round)마다 끝 화면. */
+  /** 있으면 한 판(TODAY_GOAL)마다 끝 화면. */
   renderEnd?: (end: QuizRoundEnd) => React.ReactNode;
   /** 문제 위 줄(난이도·오늘 수) — 끝 화면에서는 뺀다. */
   head?: React.ReactNode;
@@ -147,7 +141,7 @@ export function InlineQuiz({
       </>
     );
   const next = () => {
-    if (renderEnd && answers.length >= round) setEnded(true);
+    if (renderEnd && answers.length >= TODAY_GOAL) setEnded(true);
     else advance();
   };
   return (
@@ -175,8 +169,7 @@ export function InlineQuiz({
           else onResult({ key: batch.keys[index] ?? "", correct: value.correct, skipped: Boolean(value.skipped), seen: question.kind === "meaning" && Boolean(question.picture), ...quizShapeOf(question, value, (text) => segmentWords(text, language)) });
         }}
         onNext={next}
-        bankKey={plain ? undefined : batch.keys[index]}
-        autoAdvance={!plain}
+        bankKey={batch.keys[index]}
         explainLink={explainLink}
         dictDoor={dictDoor}
       />
