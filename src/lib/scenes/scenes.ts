@@ -1,34 +1,38 @@
 /**
- * 영상 학습 — VOA Let's Learn English를 1분 안팎의 대화 영상으로 나눈 것(사용자 2026-12-31 "한편당 1분내외로")과 English in a Minute의 관용 표현 영상(em-, 한 편에 표현 하나).
+ * 영상 학습 — VOA Let's Learn English를 1분 안팎의 대화 영상으로 나눈 것(사용자 2026-12-31 "한편당 1분내외로")과 English in a Minute의 관용 표현 영상(em-, 한 편에 표현 하나), YouTube의 CC BY 대화 영상(yt-).
  *
- * - 자르기·제목·해석은 scripts/scenes/build.py(대화)·minute.py(관용 표현). 인사말은 자를 때 뺐다.
- * - 목록은 clips.json(앱에 듦), 영상 하나의 대사·표현은 public/scenes/<id>.json(열 때 받음), 영상은 VOA 서버에서 바로.
+ * - 자르기·제목·해석은 scripts/scenes/build.py(대화)·minute.py(관용 표현)·yt.py(YouTube). 인사말은 자를 때 뺐다.
+ * - 목록은 clips.json(앱에 듦), 영상 하나의 대사·표현은 public/scenes/<id>.json(열 때 받음), 영상은 VOA 서버나 YouTube에서 바로.
  * - 보던 영상과 본 표시는 이 폰에(로그인했으면 계정에도). 점수·개수는 화면에 내지 않는다.
  */
 import { markRecords } from "../exam/marks.ts";
 import { noteStudied } from "../studied.ts";
+import type { TutorScene } from "../tutors/scenes.ts";
 import clips from "./clips.json" with { type: "json" };
 
 export type Purpose = "daily" | "solve" | "work" | "travel" | "interview" | "idiom";
-/** 분야 안의 작은 묶음. 순서 = 화면 순서. 면접은 묶음이 하나(머리 없음). */
+/** 분야 안의 작은 묶음. 순서 = 화면 순서. */
 export const GROUPS = {
   daily: ["first", "plans", "news", "feelings", "home", "clothes", "hobby", "exercise", "opinion"],
-  solve: ["shops", "road", "phone", "favors", "health", "learning"],
+  solve: ["shops", "road", "phone", "favors", "health", "learning", "school"],
   work: ["coworker", "meeting", "tasks", "report", "media"],
   travel: ["depart", "sights", "local"],
-  interview: ["interview"],
+  interview: ["answers", "interview"],
   idiom: ["nerves", "joy", "upset", "person", "relation", "talk", "trust", "know", "decide", "timing", "try", "effort", "success", "fail", "trouble", "money"],
 } as const satisfies Record<Purpose, readonly string[]>;
 export type Group = (typeof GROUPS)[Purpose][number];
-/** 영상 하나. id = 원본 편-번호(관용 표현은 em-편), say = 제목(그 영상에 나오는 말을 앱 언어와 상관없이 영어 그대로, 사용자 2026-12-31). 같은 원본은 목록에서 이어진다. */
+/** 영상 하나. id = 원본 편-번호(관용 표현은 em-편, YouTube는 yt-영상-번호), say = 제목(그 영상에 나오는 말을 앱 언어와 상관없이 영어 그대로, 사용자 2026-12-31). 같은 원본은 목록에서 이어진다. */
 export type Clip = { id: string; purpose: Purpose; group: Group; say: string };
-/** 대사 한 줄. k = 한국어 해석, s·e(초)가 없으면 소리와 못 맞춘 줄 — 글로만 보인다. v = 이 줄의 낱말 [영어, 한국어 뜻]. */
+/** 대사 한 줄. w = 말하는 사람(모르면 빈칸), k = 한국어 해석, s·e(초)가 없으면 소리와 못 맞춘 줄 — 글로만 보인다. v = 이 줄의 낱말 [영어, 한국어 뜻]. */
 export type SceneLine = { w: string; t: string; k: string; s?: number; e?: number; v?: [string, string][] };
 /** 표현: l번째 줄의 a~b 글자, ko = 한국어 뜻, n = 언제 쓰는 말인지(한국어). */
 export type SceneExpression = { l: number; a: number; b: number; ko: string; n: string };
 /** 트는 구간 [처음, 끝](초) — 사이의 해설은 건너뛴다. */
 export type Span = [number, number];
-export type ClipData = { id: string; video: string; p: Span[]; lines: SceneLine[]; x: SceneExpression[] };
+/** 영상이 끝난 뒤의 통화 상황(한국어, 첫마디만 영어) — scripts/scenes/talk.txt. 관용 표현 영상에는 없다. */
+export type ClipTalk = { title: string; scene: string; open: string };
+/** video(VOA) 아니면 yt(YouTube 영상 id)와 by(만든 곳·원제목 — CC BY 표기). yt의 s·e는 줄이 아니라 자막 토막의 것이라 같은 토막의 줄은 시간이 같다. */
+export type ClipData = { id: string; video?: string; yt?: string; by?: { name: string; title: string }; p: Span[]; lines: SceneLine[]; x: SceneExpression[]; c?: ClipTalk };
 
 export const CLIPS = clips as Clip[];
 export const PURPOSES: readonly Purpose[] = ["daily", "solve", "work", "travel", "interview", "idiom"];
@@ -37,7 +41,20 @@ export function clipOf(id: string): Clip | null {
   return CLIPS.find((clip) => clip.id === id) ?? null;
 }
 
-export const stillOf = (id: string) => `/scenes/s/${id}.webp`;
+/** 이 영상의 상황으로 통화할 때 넘기는 장면 — 할 일은 그 상황과 영상의 표현 쓰기. */
+export function callScene(clip: Clip, talk: ClipTalk): TutorScene {
+  return { id: `clip-${clip.id}`, title: talk.title, scene: talk.scene, goals: [talk.title, `"${clip.say}" 쓰기`], open: talk.open };
+}
+
+/** 첫 화면의 두 갈래 — 장면(대화)과 표현(관용 표현). */
+export const SCENE_PURPOSES = PURPOSES.filter((purpose) => purpose !== "idiom");
+export const clipsOf = (group: Group) => CLIPS.filter((clip) => clip.group === group);
+
+/** 영상의 그림. YouTube 영상은 YouTube의 그림 — 나눈 영상은 둘째부터 그쯤의 장면. */
+export function stillOf(id: string): string {
+  const youtube = /^yt-(.+)-(\d)$/.exec(id);
+  return youtube ? `https://i.ytimg.com/vi/${youtube[1]}/mq${youtube[2] === "1" ? "default" : youtube[2]}.jpg` : `/scenes/s/${id}.webp`;
+}
 
 const loaded = new Map<string, Promise<ClipData>>();
 export function loadClip(id: string): Promise<ClipData> {
@@ -66,9 +83,11 @@ export function lineAt(lines: readonly SceneLine[], time: number): number {
  * 그 줄만 트는 구간 — 앞뒤로 조금 여유를 두되 다음 줄의 소리는 넣지 않는다.
  * 시간이 없는 줄은 시간이 있는 앞뒤 줄 사이, 그 사이가 없으면(바로 붙음·장면이 바뀜) null.
  */
-export function spanOf(data: Pick<ClipData, "lines" | "p">, index: number): Span | null {
+export function spanOf(data: Pick<ClipData, "lines" | "p" | "yt">, index: number): Span | null {
   const line = data.lines[index];
   if (!line) return null;
+  // YouTube 자막은 토막이 시작하는 때(초 단위)뿐이라 토막을 통째로, 끝말이 잘리지 않게 조금 더.
+  if (data.yt) return [line.s!, line.e! + 0.4];
   const next = data.lines.slice(index + 1).find((row) => row.s !== undefined)?.s ?? Infinity;
   if (line.s === undefined || line.e === undefined) {
     const before = data.lines.slice(0, index).reverse().find((row) => row.e !== undefined)?.e ?? 0;
@@ -85,6 +104,11 @@ export function spanOf(data: Pick<ClipData, "lines" | "p">, index: number): Span
 export function restFrom(spans: readonly Span[], time: number): Span[] {
   const rest = spans.filter(([, b]) => b > time + 0.3).map(([a, b]): Span => [Math.max(a, time), b]);
   return rest.length ? rest : spans.map(([a, b]): Span => [a, b]);
+}
+
+/** 함께 틀고 함께 밝히는 줄 — 같은 줄이거나, YouTube 영상에서 같은 자막 토막. */
+export function together(data: Pick<ClipData, "lines" | "yt">, a: number, b: number): boolean {
+  return a === b || (data.yt !== undefined && data.lines[a] !== undefined && data.lines[a]!.s === data.lines[b]?.s);
 }
 
 export type Piece = { text: string; x: number | null };

@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (387)
+## 탭이 확인할 것 (391)
 
 ### 탭 1 메인
 
@@ -494,6 +494,10 @@
   - 기능: 공지·제보 게시판 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 대화 시뮬레이션 · 1:1 메시지 · 단체방 · 사람 · 게시판 · Room · 방 게임 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 배운 것 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명 · 다른 앱에서 보낸 글 · 결제 화면 · 계정 카드·로그인 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/studyMap/DictNotes.tsx` · `components/studyMap/Dictionary.tsx` · `components/studyMap/Growth.tsx` · `components/studyMap/Quizbank.tsx` · `components/studyMap/FixedExplain.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/GrammarExplain.tsx` · `components/studyMap/Logbank.tsx` · `components/studyMap/QuizPlayer.tsx` · `components/studyMap/ExpressionCard.tsx` … 7개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a270101-1-20** (2027-01-01 16:24, 탭 1 · bd413317) 영상 회화를 시안대로: [장면|표현] 묶음 카드, 누른 줄 반복·저장(저장한 단어에서 영상으로 돌아옴, SavedLine at scene), 영상 상황으로 기본 튜터 통화, ViewTabs wide
+  - 기능: 시작 화면 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 같이 배우기 · 사전 주석 · 칸 설명 · 문장분석 · 요금제 창 · 계정 카드·로그인 · 표현 시트
+  - 볼 곳: `components/studyMap/Dictionary.tsx` · `components/studyMap/QuizEnd.tsx` · `components/notes/NotebookSection.tsx` · `components/studyMap/DictNotes.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/GrammarExplain.tsx` · `components/studyMap/LanguageBank.tsx` · `components/studyMap/LessonHost.tsx` · `components/studyMap/Logbank.tsx` · `components/studyMap/QuizPlayer.tsx` … 9개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-9** (2027-01-01 16:14, 탭 1 · 4d442cfe) 영상 회화에 관용 표현 208편, 단어 사전에 영상 속 단어 49개
   - 기능: 통화 · 영상 회화 · 시험 · 목표 범위 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명
   - 볼 곳: `app/api/curriculum/words/route.ts` · `components/studyMap/BankFlip.tsx` · `components/studyMap/DictNotes.tsx` · `components/studyMap/Dictionary.tsx` · `components/studyMap/FirstCheck.tsx` · `components/studyMap/LanguageBank.tsx` · `components/studyMap/Quizbank.tsx` · `components/studyMap/ExpressionCard.tsx` · `components/notes/NotebookSection.tsx` · `components/studyMap/FrameLesson.tsx` … 7개 더
@@ -869,9 +873,17 @@
   - 기능: 시작 화면 · 사용법 · 공지·제보 · 회화 첫 화면 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · Room · 옛 영상 학습 · 영상 학습 · 읽기 · 첫 체크 · 홈 추천 줄 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 설정 · 오늘의 학습 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 문장분석 · 결제 화면 · 요금제 창 · 계정 카드·로그인 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/ChatWindow.tsx` · `components/RoleplayScreen.tsx` · `components/videoLearning/VideoLearningTab.tsx` · `components/CallList.tsx` · `components/ChatHistoryPanel.tsx` · `components/RoleplayPast.tsx` · `components/RoleplayReview.tsx` · `components/contentDiscovery/ContentDiscoveryPanel.tsx` · `components/roleplay/CallParts.tsx` · `components/roleplay/CallReplay.tsx` … 1개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a270101-1-23** (2027-01-01 16:37, 탭 1 · d14c98a0) 영상 회화에 YouTube 대화 25개, VideoPlayer의 loadYouTubeApi를 같이 씀
+  - 기능: 영상 학습 · 영상 회화 · 읽기 · MY
+  - 볼 곳: `components/videoLearning/VideoPlayer.tsx` · `components/videoLearning/VideoLearningTab.tsx`
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-15** (2027-01-01 16:36, 탭 1 · 3f413530) 문장분석 창과 질문을 없애고 사전 주석으로(문장을 누르면 뜻, 📕)
   - 기능: 공지·제보 게시판 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 대화 시뮬레이션 · 1:1 메시지 · 단체방 · 사람 · 게시판 · Room · 방 게임 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 배운 것 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명 · 다른 앱에서 보낸 글 · 결제 화면 · 계정 카드·로그인 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/ChatWindow.tsx` · `components/MessageBubble.tsx` · `components/RoleplayPast.tsx` · `components/RoleplayReview.tsx` · `components/RoleplayScreen.tsx` · `components/conversation/FixedLine.tsx` · `components/conversation/LineTools.tsx` · `components/roleplay/CallEnd.tsx` · `components/roleplay/CallParts.tsx` · `components/roleplay/CallReplay.tsx` … 6개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a270101-1-21** (2027-01-01 16:24, 탭 1 · bd413317) 영상 회화를 시안대로: [장면|표현] 묶음 카드, 누른 줄 반복·저장(저장한 단어에서 영상으로 돌아옴, SavedLine at scene), 영상 상황으로 기본 튜터 통화, ViewTabs wide
+  - 기능: 시작 화면 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 같이 배우기 · 사전 주석 · 칸 설명 · 문장분석 · 요금제 창 · 계정 카드·로그인 · 표현 시트
+  - 볼 곳: `components/CallList.tsx` · `components/ChatHistoryPanel.tsx` · `components/RoleplayPast.tsx` · `components/RoleplayReview.tsx` · `components/contentDiscovery/ContentDiscoveryPanel.tsx` · `components/roleplay/CallParts.tsx` · `components/roleplay/CallReplay.tsx` · `components/videoLearning/SavedVideoSessions.tsx` · `components/CallHost.tsx` · `components/videoLearning/VideoLearningTab.tsx` … 6개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-10** (2027-01-01 16:14, 탭 1 · 4d442cfe) 영상 회화에 관용 표현 208편, 단어 사전에 영상 속 단어 49개
   - 기능: 통화 · 영상 회화 · 시험 · 목표 범위 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명
@@ -1069,6 +1081,10 @@
 - **a270101-1-16** (2027-01-01 16:36, 탭 1 · 3f413530) 문장분석 창과 질문을 없애고 사전 주석으로(문장을 누르면 뜻, 📕)
   - 기능: 공지·제보 게시판 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 대화 시뮬레이션 · 1:1 메시지 · 단체방 · 사람 · 게시판 · Room · 방 게임 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 배운 것 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명 · 다른 앱에서 보낸 글 · 결제 화면 · 계정 카드·로그인 · 아이콘·짤 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/SentenceFix.tsx` · `components/rooms/RoomParts.tsx` · `components/rooms/IconPacks.tsx` · `components/SoloTalkTab.tsx` · `components/rooms/BoardView.tsx` · `components/rooms/MateAsk.tsx` · `components/rooms/RoomCall.tsx` · `components/rooms/RoomDm.tsx` · `components/rooms/RoomGame.tsx` · `components/rooms/RoomGroups.tsx` … 10개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
+- **a270101-1-22** (2027-01-01 16:24, 탭 1 · bd413317) 영상 회화를 시안대로: [장면|표현] 묶음 카드, 누른 줄 반복·저장(저장한 단어에서 영상으로 돌아옴, SavedLine at scene), 영상 상황으로 기본 튜터 통화, ViewTabs wide
+  - 기능: 시작 화면 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 같이 배우기 · 사전 주석 · 칸 설명 · 문장분석 · 요금제 창 · 계정 카드·로그인 · 표현 시트
+  - 볼 곳: `components/SoloTalkTab.tsx` · `components/tutor/TutorList.tsx` · `components/tutor/TutorMaker.tsx` · `components/tutor/TutorPage.tsx` · `components/tutor/TutorScenes.tsx` · `components/SentenceFix.tsx` · `components/rooms/IconPacks.tsx`
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-2-11** (2027-01-01 16:14, 탭 2 · db97e425) 새 글의 낱말 카드가 사전에 저절로 더해짐 — 사전 목록은 loadDictionary·loadWords, 불규칙 꼴은 loadForms로 읽기(loadBank만 읽으면 더해진 카드가 빠짐)
   - 기능: 시작 화면 · 사용법 · 새로워진 점 · 공지·제보 게시판 · 튜터 목록 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · AI 채팅 · 문장 고치기 · 통화 설명 · 통화 · 통화 끝 화면 · 이렇게도 말할 수 있었어요 · 통화 기록 · 1:1 메시지 · 단체방 · 사람 · 게시판 · 친구 초대 · Room · 방 게임 · 영상 학습 · 영상 회화 · 읽기 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 새 글의 단어 자동 추가 · 사전 · 단어 사전 · 넘겨 보기 · 글자·소리 · 소재 수업 · 사전 주석 · 칸 설명 · 문장분석 · 결제 화면 · 요금제 창 · 광고 · 계정 카드·로그인 · 업데이트 알림 · AI 데이터 동의 · 아이콘·짤 · 랜덤 연결 · 표현 시트

@@ -52,3 +52,9 @@ test("문장을 빼면 — 문장과 함께 저장한 단어는 마지막 문장
   assert.equal(back[0]!.lines, undefined);
   assert.equal(dropLine(more, "corazón", "en", "Cantaba de corazón.").length, 1);
 });
+
+test("영상에서 저장한 표현은 그 영상의 줄로 돌아갈 곳을 지님", () => {
+  const from = { at: "scene" as const, id: "2-10-1", s: 4, title: "I wish I could, but I can't" };
+  keepVocabulary(saveWithLine([], { word: "I wish I could, but I can't", gloss: "그러고 싶지만 안 돼" }, "en", { text: "I wish I could, but I can't.", mark: [0, 27], at: 5, from }));
+  assert.deepEqual(loadVocabulary()[0]!.lines![0]!.from, from);
+});

@@ -201,13 +201,13 @@ export function MenuCards({ children }: { children: ReactNode }) {
 }
 
 /** 보기 전환 — 한 화면에 한 줄. 고른 쪽만 라임 밑줄. 아이콘을 주면 글 대신 아이콘만, 한 줄을 고르게 나눈다(이름은 aria-label). */
-export function ViewTabs<T extends string>({ label, value, tabs, onPick, big = false, mark }: { label: string; value: T; tabs: readonly { id: T; name: string; icon?: LineIconName }[]; onPick: (id: T) => void; big?: boolean; /** data-<mark>={id} — 점검 스크립트가 찾는 이름. */ mark?: string }) {
+export function ViewTabs<T extends string>({ label, value, tabs, onPick, big = false, wide = false, mark }: { label: string; value: T; tabs: readonly { id: T; name: string; icon?: LineIconName }[]; onPick: (id: T) => void; big?: boolean; /** 탭 첫 화면의 두 갈래 — 너비를 똑같이 나눈다. */ wide?: boolean; /** data-<mark>={id} — 점검 스크립트가 찾는 이름. */ mark?: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className={`flex border-b border-line ${tabs[0]?.icon ? "" : "gap-6 overflow-x-auto"}`}>
+    <div role="radiogroup" aria-label={label} className={`flex border-b border-line ${tabs[0]?.icon ? "" : wide ? "overflow-x-auto" : "gap-6 overflow-x-auto"}`}>
       {tabs.map((tab) => {
         const on = tab.id === value;
         return (
-          <button key={tab.id} type="button" role="radio" aria-checked={on} aria-label={tab.icon ? tab.name : undefined} title={tab.icon ? tab.name : undefined} {...(mark ? { [`data-${mark}`]: tab.id } : {})} onClick={() => onPick(tab.id)} className={`min-h-11 min-w-8 ${tab.icon ? "grid flex-1 place-items-center" : "shrink-0"} whitespace-nowrap border-b-3 ${big ? "text-title" : "text-chat"} ${on ? "border-pick font-bold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
+          <button key={tab.id} type="button" role="radio" aria-checked={on} aria-label={tab.icon ? tab.name : undefined} title={tab.icon ? tab.name : undefined} {...(mark ? { [`data-${mark}`]: tab.id } : {})} onClick={() => onPick(tab.id)} className={`${wide ? "min-h-13 flex-1" : `min-h-11 min-w-8 ${tab.icon ? "grid flex-1 place-items-center" : "shrink-0"}`} whitespace-nowrap border-b-3 ${big ? "text-title" : "text-chat"} ${on ? "border-pick font-bold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
             {tab.icon ? <LineIcon name={tab.icon} /> : tab.name}
           </button>
         );

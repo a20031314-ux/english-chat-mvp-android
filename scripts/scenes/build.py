@@ -8,7 +8,7 @@
 - 표현은 그 편에서 그 말이 처음 나오는 줄에 한 번만.
 - 영상 하나: 이어지는 장면을 1분 안팎으로 묶는다(사용자 2026-12-31 "한편당 1분내외"). 장면 사이가 조용하면 그대로 이어 틀고, 해설이 끼면 건너뛴다(p = 트는 구간들).
 - 한국어 해석과 표현 설명은 ko/*.txt — "#편" 아래 그 편의 줄 번호대로 "번호 해석"(-는 대화가 아니라 뺄 줄), "x번호 언제 쓰는 말인지".
-나옴: public/scenes/<편>-<번호>.json · src/lib/scenes/clips.json. 그림(public/scenes/s)은 stills.py. 분야·묶음과 제목(그 영상에 나오는 말, 영어 그대로)은 list.json.
+나옴: public/scenes/<편>-<번호>.json · src/lib/scenes/clips.json. 그림(public/scenes/s)은 stills.py. 분야·묶음과 제목(그 영상에 나오는 말, 영어 그대로)은 list.json. 이어서 할 통화 상황은 talk.txt — 다시 만든 뒤에는 talk.py와 yt.py도 돌린다.
 """
 import glob, json, os, re, sys
 from collections import Counter
