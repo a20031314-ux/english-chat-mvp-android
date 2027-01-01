@@ -35,7 +35,7 @@ test("자료가 원본과 같고, 모든 문장에 해석이 있고, 낱말 뜻�
 test("출처 — CC BY는 이용 조건 주소가 있고, 같은 조건 공유(SA)나 비영리(NC)는 없음", () => {
   for (const work of WORKS) {
     assert.match(work.url, /^https:\/\//);
-    assert.match(work.license, /^(public domain|CC BY( 4\.0)?)$/, work.id);
+    assert.match(work.license, /^(public domain|CC BY( [34]\.0)?)$/, work.id);
     assert.equal(Boolean(work.licenseUrl), work.license !== "public domain", work.id);
   }
 });

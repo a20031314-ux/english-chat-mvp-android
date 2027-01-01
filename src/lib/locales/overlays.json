@@ -776,6 +776,7 @@
     "opicWhole": "全文を見る",
     "readLiterature": "文学",
     "readGeneral": "教養書",
+    "readNews": "ニュース",
     "readPapers": "論文",
     "readLevel": "レベル",
     "readEasy": "やさしい",
@@ -796,7 +797,14 @@
     "readNext": "次の文章",
     "readDone": "読了",
     "readNoMeaning": "意味が見つかりませんでした。",
-    "readChanged": "原文から一部を抜粋し、引用記号を省いています。翻訳と注釈は原文にはありません。"
+    "readTopicCulture": "文化",
+    "readTopicBusiness": "経済",
+    "readPerfect": "現在完了",
+    "readModal": "助動詞",
+    "readParticiple": "分詞",
+    "readVerbal": "不定詞・動名詞",
+    "readClause": "名詞節",
+    "readChanged": "原文を短く分け、一部の文章と画像、引用記号を省いています。翻訳と注釈は原文にはありません。"
   },
   "zh": {
     "paywallNativeOnly": "请在应用内订阅。用同一账号登录，网页版也能照常使用。",
@@ -1575,6 +1583,7 @@
     "opicWhole": "查看全文",
     "readLiterature": "文学",
     "readGeneral": "科普读物",
+    "readNews": "新闻",
     "readPapers": "论文",
     "readLevel": "难度",
     "readEasy": "容易",
@@ -1595,7 +1604,14 @@
     "readNext": "下一篇",
     "readDone": "已读",
     "readNoMeaning": "没有找到释义。",
-    "readChanged": "节选自原文，并去掉了引用标记。翻译和注释不属于原文。"
+    "readTopicCulture": "文化",
+    "readTopicBusiness": "经济",
+    "readPerfect": "现在完成时",
+    "readModal": "情态动词",
+    "readParticiple": "分词",
+    "readVerbal": "不定式和动名词",
+    "readClause": "名词性从句",
+    "readChanged": "将原文分成短篇，并去掉了部分文字、图片和引用标记。翻译和注释不属于原文。"
   },
   "vi": {
     "paywallNativeOnly": "Đăng ký trong ứng dụng. Đăng nhập cùng tài khoản là gói của bạn dùng được cả trên web.",
@@ -2377,6 +2393,7 @@
     "opicWhole": "Xem toàn bộ",
     "readLiterature": "Văn học",
     "readGeneral": "Sách kiến thức",
+    "readNews": "Tin tức",
     "readPapers": "Bài báo khoa học",
     "readLevel": "Trình độ",
     "readEasy": "Dễ",
@@ -2397,7 +2414,14 @@
     "readNext": "Bài tiếp theo",
     "readDone": "Đã đọc",
     "readNoMeaning": "Không tìm thấy nghĩa.",
-    "readChanged": "Trích từ bản gốc, đã bỏ ký hiệu trích dẫn. Bản dịch và chú thích không có trong bản gốc."
+    "readTopicCulture": "Văn hóa",
+    "readTopicBusiness": "Kinh tế",
+    "readPerfect": "Hiện tại hoàn thành",
+    "readModal": "Động từ khuyết thiếu",
+    "readParticiple": "Phân từ",
+    "readVerbal": "Động từ nguyên mẫu và danh động từ",
+    "readClause": "Mệnh đề danh từ",
+    "readChanged": "Chia bản gốc thành phần ngắn, đã bỏ một số đoạn, hình ảnh và ký hiệu trích dẫn. Bản dịch và chú thích không có trong bản gốc."
   },
   "fr": {
     "paywallNativeOnly": "Abonnez-vous dans l’app. Connectez-vous avec le même compte et votre formule marche aussi ici, sur le web.",
@@ -3181,6 +3205,7 @@
     "opicWhole": "Script entier",
     "readLiterature": "Littérature",
     "readGeneral": "Essais",
+    "readNews": "Actualités",
     "readPapers": "Articles",
     "readLevel": "Niveau",
     "readEasy": "Facile",
@@ -3201,7 +3226,14 @@
     "readNext": "Texte suivant",
     "readDone": "Lu",
     "readNoMeaning": "Aucun sens trouvé.",
-    "readChanged": "Extrait, sans les appels de citation. La traduction et les notes ne font pas partie de l'original."
+    "readTopicCulture": "Culture",
+    "readTopicBusiness": "Économie",
+    "readPerfect": "Present perfect",
+    "readModal": "Verbes modaux",
+    "readParticiple": "Participes",
+    "readVerbal": "Infinitifs et gérondifs",
+    "readClause": "Propositions nominales",
+    "readChanged": "Découpé en parties courtes, sans certains passages, images et appels de citation. La traduction et les notes ne font pas partie de l'original."
   },
   "it": {
     "billingClose": "Chiudi",
@@ -4119,6 +4151,7 @@
     "opicWhole": "Copione intero",
     "readLiterature": "Letteratura",
     "readGeneral": "Saggistica",
+    "readNews": "Notizie",
     "readPapers": "Articoli",
     "readLevel": "Livello",
     "readEasy": "Facile",
@@ -4139,7 +4172,15 @@
     "readNext": "Testo successivo",
     "readDone": "Letto",
     "readNoMeaning": "Significato non trovato.",
-    "readChanged": "Estratto senza i rimandi alle citazioni. La traduzione e le note non fanno parte dell'originale."
+    "readTopicCulture": "Cultura",
+    "readTopicBusiness": "Economia",
+    "readPerfect": "Present perfect",
+    "readModal": "Verbi modali",
+    "readParticiple": "Participi",
+    "readVerbal": "Infiniti e gerundi",
+    "readClause": "Proposizioni sostantive",
+    "discoverTopicSports": "Sport",
+    "readChanged": "Diviso in parti brevi, senza alcuni testi, immagini e rimandi alle citazioni. La traduzione e le note non fanno parte dell'originale."
   },
   "pt": {
     "paywallNativeOnly": "Subscreva na app. Inicie sessão com a mesma conta e o seu plano funciona também aqui na web.",
@@ -4922,6 +4963,7 @@
     "opicWhole": "Roteiro completo",
     "readLiterature": "Literatura",
     "readGeneral": "Não ficção",
+    "readNews": "Notícias",
     "readPapers": "Artigos",
     "readLevel": "Nível",
     "readEasy": "Fácil",
@@ -4942,7 +4984,14 @@
     "readNext": "Próximo texto",
     "readDone": "Lido",
     "readNoMeaning": "Significado não encontrado.",
-    "readChanged": "Trecho sem as marcas de citação. A tradução e as notas não fazem parte do original."
+    "readTopicCulture": "Cultura",
+    "readTopicBusiness": "Economia",
+    "readPerfect": "Present perfect",
+    "readModal": "Verbos modais",
+    "readParticiple": "Particípios",
+    "readVerbal": "Infinitivos e gerúndios",
+    "readClause": "Orações substantivas",
+    "readChanged": "Dividido em partes curtas, sem alguns trechos, imagens e marcas de citação. A tradução e as notas não fazem parte do original."
   },
   "ru": {
     "billingClose": "Закрыть",
@@ -5858,6 +5907,7 @@
     "opicWhole": "Весь текст",
     "readLiterature": "Литература",
     "readGeneral": "Нон-фикшн",
+    "readNews": "Новости",
     "readPapers": "Статьи",
     "readLevel": "Уровень",
     "readEasy": "Лёгкие",
@@ -5878,7 +5928,15 @@
     "readNext": "Следующий текст",
     "readDone": "Прочитано",
     "readNoMeaning": "Значение не найдено.",
-    "readChanged": "Отрывок без ссылок на источники. Перевода и примечаний в оригинале нет."
+    "readTopicCulture": "Культура",
+    "readTopicBusiness": "Экономика",
+    "readPerfect": "Present Perfect",
+    "readModal": "Модальные глаголы",
+    "readParticiple": "Причастия",
+    "readVerbal": "Инфинитив и герундий",
+    "readClause": "Придаточные изъяснительные",
+    "discoverTopicSports": "Спорт",
+    "readChanged": "Текст разделён на короткие части, убраны некоторые фрагменты, изображения и ссылки на источники. Перевода и примечаний в оригинале нет."
   },
   "id": {
     "paywallNativeOnly": "Berlangganan di aplikasi. Masuk dengan akun yang sama, paketmu juga berlaku di web.",
@@ -6662,6 +6720,7 @@
     "opicWhole": "Lihat semua",
     "readLiterature": "Sastra",
     "readGeneral": "Nonfiksi",
+    "readNews": "Berita",
     "readPapers": "Makalah",
     "readLevel": "Tingkat",
     "readEasy": "Mudah",
@@ -6682,7 +6741,14 @@
     "readNext": "Bacaan berikutnya",
     "readDone": "Sudah dibaca",
     "readNoMeaning": "Arti tidak ditemukan.",
-    "readChanged": "Cuplikan tanpa tanda kutipan. Terjemahan dan catatan bukan bagian dari teks asli."
+    "readTopicCulture": "Budaya",
+    "readTopicBusiness": "Ekonomi",
+    "readPerfect": "Present perfect",
+    "readModal": "Kata kerja modal",
+    "readParticiple": "Partisip",
+    "readVerbal": "Infinitif dan gerund",
+    "readClause": "Klausa nomina",
+    "readChanged": "Dibagi menjadi bagian pendek, tanpa sebagian teks, gambar, dan tanda kutipan. Terjemahan dan catatan bukan bagian dari teks asli."
   },
   "ar": {
     "paywallNativeOnly": "اشترك من التطبيق. سجّل الدخول بالحساب نفسه وستعمل خطتك هنا على الويب أيضًا.",
@@ -7461,6 +7527,7 @@
     "opicWhole": "النص الكامل",
     "readLiterature": "أدب",
     "readGeneral": "كتب معرفية",
+    "readNews": "أخبار",
     "readPapers": "أبحاث",
     "readLevel": "المستوى",
     "readEasy": "سهل",
@@ -7481,7 +7548,14 @@
     "readNext": "النص التالي",
     "readDone": "تمت قراءته",
     "readNoMeaning": "لم يُعثر على المعنى.",
-    "readChanged": "مقتطف من الأصل بعد حذف علامات الاقتباس. الترجمة والملاحظات ليست من النص الأصلي."
+    "readTopicCulture": "الثقافة",
+    "readTopicBusiness": "الاقتصاد",
+    "readPerfect": "المضارع التام",
+    "readModal": "الأفعال الناقصة",
+    "readParticiple": "اسم الفاعل والمفعول",
+    "readVerbal": "المصدر واسم الفعل",
+    "readClause": "الجمل الاسمية",
+    "readChanged": "قُسّم النص الأصلي إلى أجزاء قصيرة مع حذف بعض النصوص والصور وعلامات الاقتباس. الترجمة والملاحظات ليست من النص الأصلي."
   },
   "th": {
     "paywallNativeOnly": "สมัครสมาชิกในแอป เข้าสู่ระบบด้วยบัญชีเดียวกันแล้วใช้แพ็กเกจบนเว็บได้เลย",
@@ -8260,6 +8334,7 @@
     "opicWhole": "ดูทั้งหมด",
     "readLiterature": "วรรณกรรม",
     "readGeneral": "สารคดี",
+    "readNews": "ข่าว",
     "readPapers": "งานวิจัย",
     "readLevel": "ระดับ",
     "readEasy": "ง่าย",
@@ -8280,7 +8355,14 @@
     "readNext": "บทความถัดไป",
     "readDone": "อ่านแล้ว",
     "readNoMeaning": "ไม่พบความหมาย",
-    "readChanged": "คัดบางส่วนจากต้นฉบับและตัดเครื่องหมายอ้างอิงออก คำแปลและหมายเหตุไม่ได้อยู่ในต้นฉบับ"
+    "readTopicCulture": "วัฒนธรรม",
+    "readTopicBusiness": "เศรษฐกิจ",
+    "readPerfect": "Present perfect",
+    "readModal": "กริยาช่วย",
+    "readParticiple": "พาร์ทิซิเพิล",
+    "readVerbal": "Infinitive และ gerund",
+    "readClause": "อนุประโยคนาม",
+    "readChanged": "แบ่งต้นฉบับเป็นตอนสั้น ๆ และตัดข้อความบางส่วน รูปภาพ และเครื่องหมายอ้างอิงออก คำแปลและหมายเหตุไม่ได้อยู่ในต้นฉบับ"
   },
   "hi": {
     "paywallNativeOnly": "सदस्यता ऐप में लें। उसी खाते से साइन इन करें, तो आपका प्लान यहाँ वेब पर भी चलेगा।",
@@ -9059,6 +9141,7 @@
     "opicWhole": "पूरी स्क्रिप्ट",
     "readLiterature": "साहित्य",
     "readGeneral": "ज्ञानवर्धक",
+    "readNews": "समाचार",
     "readPapers": "शोधपत्र",
     "readLevel": "स्तर",
     "readEasy": "आसान",
@@ -9079,6 +9162,13 @@
     "readNext": "अगला पाठ",
     "readDone": "पढ़ लिया",
     "readNoMeaning": "अर्थ नहीं मिला।",
-    "readChanged": "मूल से चुना गया अंश, उद्धरण चिह्न हटाए गए हैं। अनुवाद और टिप्पणियाँ मूल में नहीं हैं।"
+    "readTopicCulture": "संस्कृति",
+    "readTopicBusiness": "अर्थव्यवस्था",
+    "readPerfect": "Present perfect",
+    "readModal": "सहायक क्रियाएँ (modal)",
+    "readParticiple": "कृदंत",
+    "readVerbal": "Infinitive और gerund",
+    "readClause": "संज्ञा उपवाक्य",
+    "readChanged": "मूल को छोटे हिस्सों में बाँटा गया है और कुछ पाठ, चित्र व उद्धरण चिह्न हटाए गए हैं। अनुवाद और टिप्पणियाँ मूल में नहीं हैं।"
   }
 }

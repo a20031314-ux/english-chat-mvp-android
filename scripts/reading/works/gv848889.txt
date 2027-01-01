@@ -1,0 +1,173 @@
+kind: news
+title: A Korean-Chinese woman’s handmade Yanbian-style water tofu symbolizes family unity
+author: Jo Carter
+publisher: Global Voices
+year: 2026
+url: https://globalvoices.org/2026/01/21/a-korean-chinese-womens-handmade-yanbian-style-water-tofu-symbolizes-family-unity/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: compare
+date: 2026-01-21
+
+#
+On December 28, 2025, I visited Helan village in Yanbian, the homeland of Lee YJ, a Korean-Chinese woman whose story was shared on Global Voices this past October.
+= 2025년 12월 28일, 나는 옌볜의 헬란 마을을 찾았다. 지난 10월 글로벌 보이시스에 이야기가 실린 조선족 여성 이YJ의 고향이다.
+~ homeland=고향; shared=나누어진, 소개된
+It had been seven months since we last spoke, but her family warmly welcomed me, and kindly invited me to take part in a ritual that marks the boundaries of a family: the making of tsodibi (초디비), Yanbian-style water tofu, which is called sundubu (순두부), in standard South Korean.
+= 마지막으로 이야기한 지 일곱 달이 지났지만, 그의 가족은 나를 따뜻하게 맞아 주었고 가족의 울타리를 보여 주는 의식에 함께하자고 친절하게 불러 주었다. 표준 한국어로는 순두부라고 하는 옌볜식 물두부 초디비를 만드는 일이다.
+~ warmly=따뜻하게; ritual=의식; boundaries=경계; tofu=두부
+* take part in=~에 참여하다:행사나 활동에 함께할 때 써요.
+
+Tsodibi is not tied to a specific season or calendar festival.
+= 초디비는 특정한 계절이나 명절에 매인 음식이 아니다.
+~ specific=특정한; calendar=달력; festival=축제, 명절
+* tied to=~에 매인:어떤 것과 떼어 놓을 수 없이 이어져 있다는 말이에요.
+Choi MJ explains that it is made when relatives gather together, regardless of the time of year.
+= 최MJ는 때와 상관없이 친척이 모이면 만든다고 설명한다.
+~ explains=설명하다; relatives=친척; gather=모이다
+* regardless of=~와 상관없이:무엇이 어떻든 달라지지 않는다는 말이에요.
+When family members return home, tsodibi becomes the centerpiece of the meal — typically handmade by the women of the extended family, it symbolizes family unity and cooperation.
+= 가족이 집에 돌아오면 초디비가 식탁의 중심이 된다. 대개 집안 여자들이 손수 만들며, 가족의 화목과 협동을 뜻한다.
+~ centerpiece=중심이 되는 것; symbolizes=상징하다; unity=하나됨; cooperation=협동
+* extended family=친척까지 아우른 대가족:부모와 아이만인 가족은 nuclear family라고 해요.
+
+It takes more than a day to make water tofu.
+= 물두부를 만드는 데는 하루가 넘게 걸린다.
+* It takes=(시간이) 걸리다:무엇을 하는 데 드는 시간을 말할 때 It takes ~ to 꼴로 써요.
+First, you need to soak the soybeans overnight, then grind them into a velvety, thick paste.
+= 먼저 콩을 하룻밤 불린 다음, 벨벳처럼 부드럽고 걸쭉한 반죽이 되게 갈아야 한다.
+~ soak=물에 불리다; soybeans=콩; overnight=하룻밤 동안; grind=갈다; thick=걸쭉한; paste=반죽
+
+Grinding twice is the key step for extracting the rich flavor from the beans.
+= 두 번 가는 것이 콩의 진한 맛을 끌어내는 가장 중요한 단계다.
+~ key=가장 중요한; extracting=뽑아내는; rich=진한; flavor=맛
+You can see the transformation: the first pass is coarse, but the second yields a creamy, refined texture that retains the full richness of the bean.
+= 달라지는 모습이 눈에 보인다. 처음 갈면 거칠지만, 두 번째에는 콩의 풍부함을 그대로 간직한 크림 같고 고운 질감이 된다.
+~ transformation=변화; coarse=거친; yields=만들어 내다; refined=고운; texture=질감; retains=간직하다
+We added hot water to make it smoother and easier to strain.
+= 더 부드럽고 거르기 쉽게 뜨거운 물을 넣었다.
+~ smoother=더 부드러운; strain=거르다
+
+The second step is straining.
+= 두 번째 단계는 거르기다.
+~ straining=거르기
+“You’re doing this job too,” Lee invited me to work together on this step.
+= “이 일은 자네도 해.” 이 씨가 이 단계를 함께하자고 나를 불렀다.
+~ invited=초대했다, 청했다
+
+We put the bean paste into a cloth bag, and I pressed and squeezed the soybase out while Lee held the opening.
+= 우리는 콩 반죽을 천 자루에 담았고, 이 씨가 입구를 잡고 있는 동안 내가 눌러 짜서 콩물을 뺐다.
+~ cloth=천; pressed=눌렀다; squeezed=짰다; opening=입구
+We then transferred the liquid into a finer-meshed bag for a second straining.
+= 그런 다음 콩물을 더 촘촘한 자루에 옮겨 한 번 더 걸렀다.
+~ transferred=옮겼다; liquid=액체
+It was physically demanding work, especially given that most women in Lee’s family were over seventy.
+= 힘이 많이 드는 일이었다. 이 씨 집안 여자들 대부분이 일흔을 넘겼다는 것을 생각하면 더욱 그랬다.
+~ physically=육체적으로; demanding=힘든
+* given that=~을 생각하면:판단의 바탕이 되는 사실을 꺼낼 때 써요.
+Yet they handled it with strength and patience, which they have cultivated from decades of experience.
+= 그런데도 그들은 수십 년의 경험으로 길러 온 힘과 참을성으로 일을 해냈다.
+~ handled=해냈다; patience=참을성; cultivated=길러 온; decades=수십 년
+
+Then came the heating.
+= 그다음은 끓이기였다.
+~ heating=데우기
+In their traditional kitchen, a large pot sits atop a furnace, which also serves as a floor-heating system.
+= 그들의 전통 부엌에는 아궁이 위에 큰 솥이 놓여 있는데, 이 아궁이는 온돌 구실도 한다.
+~ atop=~의 위에; furnace=아궁이, 화덕
+* serves as=~의 구실을 하다:본래 쓰임 말고 다른 쓰임도 할 때 써요.
+
+“We have a modern kitchen, too, but we don’t use it much,” Lee’s youngest sister, Lee YN, commented proudly.
+= 이 씨의 막냇동생 이YN이 자랑스럽게 말했다. “우리도 현대식 부엌이 있지만 별로 안 써요.
+~ modern=현대식의; commented=말했다; proudly=자랑스럽게
+“Our traditional way is more efficient and eco-friendly.”
+= 우리 전통 방식이 더 효율적이고 환경에도 좋거든요.”
+~ efficient=효율적인; eco-friendly=환경에 좋은
+(Though I noticed she eventually slipped into the modern kitchen to prepare the extra side dishes!)
+= (하지만 나는 결국 그가 반찬을 더 만들려고 현대식 부엌으로 슬그머니 들어가는 것을 보았다!)
+~ eventually=결국; prepare=준비하다; extra=추가의
+* slipped into=~로 슬그머니 들어갔다:남의 눈에 띄지 않게 조용히 들어갈 때 써요.
+* side dishes=반찬:주된 음식에 곁들이는 음식을 말해요.
+
+#
+Lee’s brother, CS, went down to light the furnace.
+= 이 씨의 오빠 CS가 아궁이에 불을 붙이러 내려갔다.
+~ light=불을 붙이다
+Tsodibi is traditionally prepared by women in Yanbian, and men’s involvement is usually limited to practical tasks such as tending the fire.
+= 옌볜에서 초디비는 전통적으로 여자들이 만들고, 남자들은 보통 불을 지키는 것 같은 일만 거든다.
+~ involvement=참여; practical=실무적인; tasks=일
+* limited to=~에 한정된:그 밖의 것은 하지 않는다는 말이에요.
+* tending the fire=불을 돌보는 것:tend는 꺼지거나 상하지 않게 보살핀다는 뜻이에요.
+
+While the pot slowly warmed, Lee and her sisters started cooking side dishes on the iron plate next to it, mostly fried kimchi made from various wild plants.
+= 솥이 천천히 데워지는 동안 이 씨와 자매들은 옆의 철판에서 반찬을 만들기 시작했다. 대부분 갖가지 산나물로 담근 김치를 볶은 것이었다.
+~ iron=쇠; plate=판; mostly=대부분; wild=야생의
+Outside of Korean culture, many people believe kimchi refers only to spicy fermented cabbage, but in reality, it just means “pickles,” so the vegetables used can vary widely, and the resulting dishes are not necessarily spicy.
+= 한국 문화 밖에서는 김치라고 하면 매운 발효 배추만 떠올리는 사람이 많지만, 사실은 그저 ‘절인 것’이라는 뜻이라 쓰는 채소가 아주 다양하고, 만든 음식이 꼭 맵지도 않다.
+~ refers=가리키다; fermented=발효된; cabbage=배추; pickles=절인 채소; vary=다양하다; necessarily=반드시
+* in reality=실제로는:사람들이 생각하는 것과 사실이 다를 때 써요.
+
+Lee’s family took the soybase out before the pot boiled.
+= 이 씨 가족은 솥이 끓어오르기 전에 콩물을 덜어 냈다.
+~ boiled=끓었다
+She quickly skimmed the foam that had risen to the top of the soybase mixture and added bittern (a coagulant).
+= 그는 콩물 위로 떠오른 거품을 재빨리 걷어 내고 간수(굳히는 것)를 넣었다.
+~ skimmed=걷어 냈다; foam=거품; mixture=섞은 것; bittern=간수; coagulant=굳히는 것
+As she gently stirred, the magic happened: liquid began to clump into snowy white curds.
+= 살살 젓자 마법 같은 일이 일어났다. 콩물이 눈처럼 하얀 덩어리로 엉기기 시작한 것이다.
+~ gently=살살; stirred=저었다; clump=엉기다; curds=엉긴 덩어리
+She kept stirring, occasionally lifting out the tofu skin that bloomed on the surface like parchment.
+= 그는 계속 저으면서, 양피지처럼 표면에 피어오른 두부 껍질을 이따금 건져 냈다.
+~ occasionally=이따금; surface=표면; parchment=양피지
+
+To serve, you scoop away the excess water and serve it with a homemade sauce.
+= 낼 때는 남는 물을 떠내고 집에서 만든 양념장을 곁들인다.
+~ excess=남는; homemade=집에서 만든; sauce=양념장
+* scoop away=떠내다:국자나 숟가락으로 퍼서 없앨 때 써요.
+The sauce was a mix of soy sauce and chopped fragrant vegetables such as onion, garlic, and chilli.
+= 양념장은 간장에 양파, 마늘, 고추 같은 향긋한 채소를 다져 섞은 것이었다.
+~ chopped=잘게 썬; fragrant=향긋한; garlic=마늘
+
+Freshly made Tsodibi has a tender, cloud-like softness, offering a rich, nutty flavor that store-bought tofu simply cannot replicate.
+= 갓 만든 초디비는 구름처럼 부드럽고, 가게에서 산 두부로는 도저히 흉내 낼 수 없는 진하고 고소한 맛을 낸다.
+~ tender=부드러운; nutty=고소한; replicate=똑같이 만들다; store-bought=가게에서 산
+“The best way to enjoy tofu is to make it yourself, isn’t it?” said YN.
+= YN이 말했다. “두부를 가장 맛있게 먹는 법은 직접 만드는 거지요, 안 그래요?”
+~ enjoy=즐기다
+* isn’t it=안 그래요?:말끝에 붙여 상대의 맞장구를 바라는 말이에요.
+
+Lee’s daughter, Choi MJ, explained that Tsodibi is usually served with a light sauce, because its flavour is already rich and nutty on its own.
+= 이 씨의 딸 최MJ는 초디비가 그 자체로 이미 진하고 고소해서 보통 가벼운 양념장과 낸다고 설명했다.
+~ already=이미
+* on its own=그것만으로:다른 것을 더하지 않아도 그렇다는 말이에요.
+This is different from Chinese-style water tofu, which is more commonly stir-fried or cooked with spices and other ingredients.
+= 이것은 볶거나 향신료와 다른 재료를 넣어 요리하는 일이 더 많은 중국식 물두부와 다르다.
+~ commonly=흔히; stir-fried=볶은; spices=향신료; ingredients=재료
+The Yanbian water tofu can also only be made in a traditional kitchen, using the traditional iron plate.
+= 또 옌볜 물두부는 전통 부엌에서 전통 철판을 써야만 만들 수 있다.
+~ traditional=전통의
+“Modern equipment simply does not produce the same result,” said Choi.
+= 최 씨는 말했다. “현대식 기구로는 같은 맛이 도무지 나오지 않아요.”
+~ equipment=기구; result=결과
+
+To preserve the tofu, we ladled the curds into a square, cloth-lined box.
+= 두부를 보관하려고 우리는 엉긴 덩어리를 천을 깐 네모난 상자에 국자로 떠 담았다.
+~ preserve=보관하다; ladled=국자로 펐다; square=네모난
+Then filled another bowl with excess water and pressed the tofu into a solid, meaty block.
+= 그런 다음 다른 그릇에 남는 물을 담아 두부를 눌러 단단하고 속이 꽉 찬 모가 되게 했다.
+~ solid=단단한; block=덩어리
+
+The name “water tofu” best depicts the nature of Tsodibi.
+= ‘물두부’라는 이름은 초디비의 성질을 가장 잘 그려 낸다.
+~ depicts=그려 내다; nature=성질
+Like the women who make it, the dish possesses a fluid tenderness underpinned by a quiet, solid strength.
+= 그것을 만드는 여자들처럼 이 음식에는 조용하고 단단한 힘이 받쳐 주는 물 같은 부드러움이 있다.
+~ possesses=지니다; fluid=물 흐르는 듯한; tenderness=부드러움
+* underpinned by=~이 밑에서 받쳐 주는:겉으로 보이지 않는 바탕이 있다는 말이에요.
+As the winter chill settled outside, the warmth of the furnace and the rich, nutty aroma of the soybeans reminded me that the most indulgent meals often aren’t found in luxury restaurants, but in the slow, patient hands of those who remember where they came from.
+= 바깥에 겨울 추위가 내려앉는 동안, 아궁이의 온기와 콩의 진하고 고소한 냄새를 맡으며 나는 떠올렸다. 가장 호사스러운 식사는 고급 식당이 아니라, 자기가 어디서 왔는지 기억하는 이들의 느리고 참을성 있는 손에서 나올 때가 많다는 것을.
+~ chill=추위; aroma=향; indulgent=호사스러운; luxury=고급의; patient=참을성 있는
+* reminded me that=나에게 ~을 떠올리게 했다:보거나 겪은 것이 잊고 있던 생각을 불러낼 때 써요.

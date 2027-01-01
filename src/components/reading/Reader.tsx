@@ -6,7 +6,7 @@ import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { WordCard } from "@/components/reading/WordCard";
 import type { Locale, UICopy } from "@/lib/copy";
 import { loadBook } from "@/lib/reading/lookup";
-import { finishPart, keepSpot, loadPiece, nextPart, partOf, readKorean, readPlace, segmentsOf, writeKorean, type Piece, type ReadLine } from "@/lib/reading/reading";
+import { finishPart, keepSpot, loadPiece, nextPart, partOf, readKorean, readPlace, segmentsOf, writeKorean, type Piece, type ReadLine, type Work } from "@/lib/reading/reading";
 
 /** 누른 낱말 — s번째 문장의 at 자리, 주석 위면 note. */
 export type Pick = { s: number; at: number; form: string; note: number | null };
@@ -88,6 +88,7 @@ export function Reader({ id, start, ui, locale, onNext, onClose }: { id: string;
     if (word) box!.scrollTop += Math.max(0, word.getBoundingClientRect().bottom + 24 - top);
   };
 
+  const news = part.work.kind === "news";
   /** 문단마다 첫 문장의 번호. */
   const firsts = (ready?.ps ?? []).map((_, index) => ready!.ps.slice(0, index).reduce((sum, one) => sum + one.length, 0));
   return (
@@ -129,11 +130,12 @@ export function Reader({ id, start, ui, locale, onNext, onClose }: { id: string;
         <div ref={scroller} onScroll={onScroll} data-reader={id} className={`min-h-0 flex-1 overflow-y-auto ${pick ? "pb-80" : "pb-[max(1.5rem,env(safe-area-inset-bottom))]"}`}>
           {ready ? (
             <article className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-5 pt-6">
-              {part.title ? (
+              {part.title || news ? (
                 <h3 dir="ltr" lang="en" className="font-serif text-focus font-bold text-ink">
-                  {part.title}
+                  {part.title ?? part.work.title}
                 </h3>
               ) : null}
+              {news ? <Byline work={part.work} locale={locale} /> : null}
               <div onClick={onPick} className="flex flex-col gap-6">
                 {ready.ps.map((paragraph, index) => {
                   const first = firsts[index]!;
@@ -207,6 +209,23 @@ const Paragraph = memo(function Paragraph({ lines, first, s, at }: { lines: Read
     </p>
   );
 });
+
+/** 기사 맨 위 — 글쓴이(옮긴이) · 매체(원문 링크) · 날짜. Global Voices 이용 지침이 글 위에 두라고 한다. */
+function Byline({ work, locale }: { work: Work; locale: Locale }) {
+  return (
+    <p data-read-byline className="text-note text-slate-400">
+      <span dir="ltr" lang="en">
+        {[work.author, work.translator].filter(Boolean).join(" · ")}
+      </span>
+      {" · "}
+      <a href={work.url} target="_blank" rel="noreferrer" className="text-info underline underline-offset-4">
+        {work.publisher}
+      </a>
+      {" · "}
+      <time dateTime={work.date} className="inline-block">{new Date(`${work.date}T00:00:00Z`).toLocaleDateString(locale, { dateStyle: "medium", timeZone: "UTC" })}</time>
+    </p>
+  );
+}
 
 /** 출처 — CC BY는 글쓴이·제목·이용 조건·원문 주소와 고쳤다는 것을 글이 보이는 자리에 밝혀야 한다. */
 function Source({ part, ui }: { part: NonNullable<ReturnType<typeof partOf>>; ui: UICopy }) {
