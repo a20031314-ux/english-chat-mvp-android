@@ -50,11 +50,11 @@
 │          기록 저장: 이 폰 + 로그인했으면 계정(lib/exam/sync.ts → /api/exam/records, AppHome이 앱을 열 때 켬). 바꿀 때마다 marks.ts에 표시 → 계정에서 받으면 열린 화면이 다시 읽음(onExamRecords). 녹음은 이 폰에만, 로그아웃하면 이 폰에서 지움
 │          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(모의고사 결과만)
 │
-├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 장면(scenePlace.v1 이 폰) · 표현 복습(sceneAgain.v1, 있을 때만 → AgainPlayer) · 분야 고르기 → 작은 묶음별 그림 줄(scenes.ts GROUPS·episodes.json, 배치·제목은 scripts/scenes/list.json, 다 본 편 ✓ = scenePlace.v1 seen)
-│          └ ScenePlayer 전체 화면(public/scenes/<편>.json, 영상은 VOA 서버) — 장면마다 [장면 보기(자막 켜고 끄기) → 표현 → 역할 맡기] → 다음 장면 → 다음 이야기
-│          자료는 scripts/scenes/build.py(장면 자르기)·stills.py(그림)로 만든다. 문장 하나 말하기는 listenOnce + compareToTarget(서버 판단 없음)
+├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 영상(scenePlace.v1 이 폰) · 분야 고르기 → 작은 묶음별 그림 줄(scenes.ts GROUPS·clips.json, 배치·제목은 scripts/scenes/list.json, 본 영상 ✓ = scenePlace.v1 seen)
+│          └ ScenePlayer 전체 화면(public/scenes/<편>-<번호>.json, 영상은 VOA 서버) — 영상 + 대사 한 화면: 줄 누르기 = 그 줄만(spanOf), 영상 누르기 = 이어 보기(restFrom), [번역](sceneKorean.v1), 📕 표현 설명 → 다음 영상
+│          자료는 scripts/scenes/build.py(1분 안팎으로 자르기, 해석·표현 설명은 scripts/scenes/ko/)·stills.py(그림)로 만든다.
 │
-├ MY my(영어만) ─ MyTab — 맨 위 마지막에 남긴 것 하나(내 스크립트 · 오픽 결과 · 통화) · 메뉴 카드(MenuCard, 있는 것만, 내 스크립트·오픽 기록·단어 사전은 늘 — 앞의 셋이 큰 칸): 내 스크립트(kit.Study start) · 시험마다 기록(kit.Past) · 통화 기록(openCall) · 표현 복습(AgainPlayer) · 저장한 단어(SavedWords, lib/vocabulary.ts) · 단어 사전(DictionarySheet, 늘) · 로그인 카드(AccountCard row)
+├ MY my(영어만) ─ MyTab — 맨 위 마지막에 남긴 것 하나(내 스크립트 · 오픽 결과 · 통화) · 메뉴 카드(MenuCard, 있는 것만, 내 스크립트·오픽 기록·단어 사전은 늘 — 앞의 셋이 큰 칸): 내 스크립트(kit.Study start) · 시험마다 기록(kit.Past) · 통화 기록(openCall) · 저장한 단어(SavedWords, lib/vocabulary.ts) · 단어 사전(DictionarySheet, 늘) · 로그인 카드(AccountCard row)
 │          저장: 이 폰 + 로그인했으면 계정, 시험 기록과 같은 길(lib/exam/sync.ts) — 줄 열쇠 q: s: a: v: x: w: t:(lib/exam/records.ts)
 │
 ├ 회화 talk ─ SoloTalkTab: 튜터 목록(tutor/TutorList — 기본 튜터 하나 · 만든 튜터들 · 끝에 + 카드) · 영어에 통화가 없으면 AI 튜터 체험(TutorDemo) · 통화 기록 줄(시험이 없는 언어는 지난 통화 다섯 CallRow도) → 통화 기록
@@ -148,16 +148,16 @@
 
 ### AI 통화 (어디서나 뜨는 층 CallHost — 회화 탭·튜터 화면) `call`
 - 화면: `CallHost` · `CallList` · `RoleplayPast` · `RoleplayReview` · `RoleplayScreen` · `roleplay/CallParts` · `roleplay/CallRecap` · `roleplay/CallReplay` · `roleplay/TurnDiagBox` · `roleplay/callHooks`
-- API: `roleplay/cast`(회화 탭) · `roleplay/context`(홈·기록 탭, 시험 탭, 영상 회화 탭) · `roleplay/listen`(여러 영역 7곳) · `roleplay/practice`(홈·기록 탭, 시험 탭, 영상 회화 탭) · `roleplay/replay` · `roleplay/review`(홈·기록 탭, 시험 탭, 영상 회화 탭) · `roleplay/turn`(홈·기록 탭, 시험 탭, 영상 회화 탭)
+- API: `roleplay/cast`(회화 탭) · `roleplay/context`(홈·기록 탭, 시험 탭) · `roleplay/listen`(여러 영역 6곳) · `roleplay/practice`(홈·기록 탭, 시험 탭) · `roleplay/replay` · `roleplay/review`(홈·기록 탭, 시험 탭) · `roleplay/turn`(홈·기록 탭, 시험 탭)
 - 다른 영역이 씀: `CallHost` ← 앱 틀 · `CallList` ← 회화 탭 · `RoleplayReview` ← 홈·기록 탭, 시험 탭 · `roleplay/CallParts` ← 홈·기록 탭
 
 ### 말하기·통화 공용 부품 — 한 줄 말해 보기, 통화 화면 조각·말풍선 얼굴 자리 (AI 통화·사람 통화·채팅·My가 같이 씀) `speech`
 - 화면: `TutorSettings` · `speech/Attempt` · `speech/CallKit`
-- 다른 영역이 씀: `TutorSettings` ← 회화 탭, AI 채팅 · `speech/Attempt` ← AI 통화, 홈·기록 탭, 시험 탭, 영상 회화 탭 · `speech/CallKit` ← 회화 탭, AI 채팅, AI 통화, Room 탭
+- 다른 영역이 씀: `TutorSettings` ← 회화 탭, AI 채팅 · `speech/Attempt` ← AI 통화, 홈·기록 탭, 시험 탭 · `speech/CallKit` ← 회화 탭, AI 채팅, AI 통화, Room 탭
 
 ### 문장분석·표현 시트 (여러 화면에서 열림) `sheet`
 - 화면: `AnalyzableEnglish` · `EnglishAnalysisProvider` · `EnglishAnalysisViewer` · `ExpressionInsightProvider` · `ExpressionInsightSheet` · `FindInMy` · `SelectableEnglishText` · `SentenceAskPanel` · `TTSButton` · `VocabPreviewProvider` · `VocabSenseList` · `VocabWordPreview`
-- API: `expression-ask` · `expression-insight` · `expression-units` · `learning-spans` · `translate`(여러 영역 8곳) · `tts`(여러 영역 8곳) · `vocab/gloss` · `vocab`
+- API: `expression-ask` · `expression-insight` · `expression-units` · `learning-spans` · `translate`(여러 영역 8곳) · `tts`(여러 영역 7곳) · `vocab/gloss` · `vocab`
 - 다른 영역이 씀: `AnalyzableEnglish` ← 회화 탭, AI 채팅, 영상 학습 탭 · `EnglishAnalysisProvider` ← 앱 틀 · `ExpressionInsightProvider` ← 앱 틀 · `FindInMy` ← AI 통화 · `SelectableEnglishText` ← AI 채팅 · `TTSButton` ← 여러 영역 6곳 · `VocabSenseList` ← MY 탭
 
 ### 학습 기록 공통 — 표현 장부·튜터 요약 (여러 화면이 같이 씀) `learner`
@@ -195,7 +195,7 @@
 
 ### 영상 회화 탭 — VOA 대화 장면 `scenes`
 - 화면: `scenes/SceneParts` · `scenes/ScenePlayer` · `scenes/ScenesTab`
-- 다른 영역이 씀: `scenes/ScenePlayer` ← MY 탭 · `scenes/ScenesTab` ← 앱 틀
+- 다른 영역이 씀: `scenes/ScenesTab` ← 앱 틀
 
 ### MY 탭 — 내가 남긴 것 다시 열기 `keep`
 - 화면: `MyTab`
@@ -208,13 +208,13 @@
 
 ### 요금·포인트·광고 `billing`
 - 화면: `BillingScreen` · `NativeAdSlot` · `PlanSheet` · `PointStore` · `PointsIcon` · `WebAdSlot`
-- API: `ads/config`(여러 영역 6곳) · `ads/ssv` · `ads/txt` · `entitlement`(여러 영역 15곳) · `points/sync`(여러 영역 15곳)
+- API: `ads/config`(여러 영역 6곳) · `ads/ssv` · `ads/txt` · `entitlement`(여러 영역 14곳) · `points/sync`(여러 영역 14곳)
 - 웹 페이지: `/subscribe`
 - 다른 영역이 씀: `BillingScreen` ← 여러 영역 7곳 · `NativeAdSlot` ← 여러 영역 6곳 · `PointsIcon` ← 영상 학습 탭, 공지·제보 게시판·반영 소식
 
 ### 친구 초대·보상 `invite`
 - 화면: `invite/InviteButton` · `invite/InviteRewards` · `invite/InviteWelcome`
-- API: `invite`(여러 영역 10곳)
+- API: `invite`(여러 영역 9곳)
 - 웹 페이지: `/invite`
 - 다른 영역이 씀: `invite/InviteButton` ← 사람 탭, Room 탭 · `invite/InviteRewards` ← 앱 틀, 사람 탭 · `invite/InviteWelcome` ← 앱 틀
 

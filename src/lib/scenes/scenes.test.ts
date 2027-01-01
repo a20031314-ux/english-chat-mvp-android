@@ -1,90 +1,99 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cleanPlace, EPISODES, GROUPS, isSeen, lineAt, missedIn, nextEpisode, piecesOf, PURPOSES, rolesOf, stillOf, turnsOf, type EpisodeData } from "./scenes.ts";
+import { cleanPlace, CLIPS, GROUPS, lineAt, nextClip, piecesOf, PURPOSES, readKorean, restFrom, spanOf, stillOf, writeKorean, type ClipData } from "./scenes.ts";
 
 const root = new URL("../../../public", import.meta.url).pathname;
-const read = (id: string) => JSON.parse(readFileSync(`${root}/scenes/${id}.json`, "utf8")) as EpisodeData;
-const all = new Map(EPISODES.map((episode) => [episode.id, read(episode.id)]));
+const all = new Map(CLIPS.map((clip) => [clip.id, JSON.parse(readFileSync(`${root}/scenes/${clip.id}.json`, "utf8")) as ClipData]));
+const hangul = /\p{Script=Hangul}/u;
 
-test("장면 자료 — 82편, 그림이 다 있고 시간·표현 자리가 맞음", () => {
-  assert.equal(EPISODES.length, 82);
-  for (const episode of EPISODES) {
-    const data = all.get(episode.id)!;
-    assert.equal(data.scenes.length, episode.scenes, episode.id);
-    assert.ok((GROUPS[episode.purpose] as readonly string[]).includes(episode.group), episode.id);
+test("영상 자료 — 1분 안팎, 그림이 있고 시간·표현 자리가 맞고 모든 줄에 해석이 있음", () => {
+  assert.equal(CLIPS.length, 245);
+  assert.equal(readdirSync(`${root}/scenes/s`).length, CLIPS.length);
+  for (const clip of CLIPS) {
+    const data = all.get(clip.id)!;
+    assert.ok((GROUPS[clip.purpose] as readonly string[]).includes(clip.group), clip.id);
     assert.match(data.video, /^https:\/\/voa-video\.voanews\.eu\/.+\.mp4$/);
-    assert.ok(existsSync(root + stillOf(episode.id)), episode.id);
-    data.scenes.forEach((scene, index) => {
-      const at = `${episode.id} ${index}`;
-      assert.ok(existsSync(root + stillOf(episode.id, index)), at);
-      assert.ok(scene.b > scene.a && scene.b - scene.a < 80, at);
-      let last = 0;
-      for (const line of scene.lines) {
-        if (line.s === undefined) continue;
-        assert.ok(line.s >= last - 0.3 && line.e! > line.s && line.s >= scene.a - 0.01 && line.e! <= scene.b + 0.01, `${at} ${line.t}`);
-        last = line.s;
-      }
-      for (const x of scene.x) {
-        assert.ok(scene.lines[x.l]?.s !== undefined && x.b > x.a && x.b <= scene.lines[x.l]!.t.length && x.ko, at);
-        if (x.o) assert.ok(all.get(x.o[0])?.scenes[x.o[1]]?.lines[x.o[2]]?.s !== undefined, `${at} 다른 장면`);
-      }
-      for (const who of rolesOf(scene)) assert.ok(turnsOf(scene, who).length, at);
-    });
+    assert.ok(existsSync(root + stillOf(clip.id)), clip.id);
+    const long = data.p.reduce((sum, [a, b]) => sum + b - a, 0);
+    assert.ok(long >= 24 && long < 100, `${clip.id} ${long}`);
+    let last = 0;
+    for (const line of data.lines) {
+      assert.ok(line.k && line.k !== "-", `${clip.id} ${line.t}`);
+      if (line.s === undefined) continue;
+      assert.ok(line.s >= last - 0.3 && line.e! > line.s && data.p.some(([a, b]) => line.s! >= a - 0.01 && line.e! <= b + 0.01), `${clip.id} ${line.t}`);
+      last = line.s;
+    }
+    for (const x of data.x) assert.ok(data.lines[x.l]?.s !== undefined && x.b > x.a && x.b <= data.lines[x.l]!.t.length && x.ko && hangul.test(x.n), clip.id);
   }
 });
 
-test("묶음마다 두 편에서 여섯 편, 제목은 그 편에 나오는 표현 그대로이고 겹치지 않음", () => {
+test("묶음은 열넷까지, 같은 원본은 이어지고, 제목은 그 영상에 나오는 말 그대로이고 겹치지 않음", () => {
   for (const purpose of PURPOSES) for (const group of GROUPS[purpose]) {
-    const size = EPISODES.filter((episode) => episode.group === group).length;
-    assert.ok(size >= 2 && size <= 6, `${group} ${size}`);
+    const size = CLIPS.filter((clip) => clip.group === group).length;
+    assert.ok(size >= 5 && size <= 14, `${group} ${size}`);
   }
-  const plain = (text: string) => text.toLowerCase().replace(/[^a-z' ]/g, "");
-  for (const episode of EPISODES) {
-    const said = all.get(episode.id)!.scenes.flatMap((scene) => scene.x.map((x) => plain(scene.lines[x.l]!.t.slice(x.a, x.b))));
-    assert.ok(said.includes(plain(episode.say)), `${episode.id} ${episode.say}`);
-  }
-  assert.equal(new Set(EPISODES.map((episode) => episode.say)).size, EPISODES.length);
+  const plain = (text: string) => ` ${text.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean).join(" ")} `;
+  CLIPS.forEach((clip, index) => {
+    assert.ok(plain(all.get(clip.id)!.lines.map((line) => line.t).join(" ")).includes(plain(clip.say)), `${clip.id} ${clip.say}`);
+    const [film, part] = [clip.id.slice(0, 4), Number(clip.id.slice(5))];
+    if (part > 1) assert.equal(CLIPS[index - 1]!.id, `${film}-${part - 1}`);
+  });
+  assert.equal(new Set(CLIPS.map((clip) => clip.say)).size, CLIPS.length);
 });
 
 test("조각은 이어 붙이면 원문 그대로", () => {
-  for (const data of all.values()) for (const scene of data.scenes) scene.lines.forEach((line, index) => assert.equal(piecesOf(scene, index).map((piece) => piece.text).join(""), line.t));
+  for (const data of all.values()) data.lines.forEach((line, index) => assert.equal(piecesOf(data, index).map((piece) => piece.text).join(""), line.t));
 });
 
-test("차례는 말하기 좋은 길이로 나뉘고, 남의 줄을 건너 묶지 않음", () => {
-  const scene = { a: 0, b: 20, x: [], lines: [
-    { w: "A", t: "Hi there.", s: 1, e: 2 },
-    { w: "A", t: "How are you?", s: 2, e: 3 },
-    { w: "B", t: "Fine.", s: 4, e: 5 },
-    { w: "A", t: "one two three four five six seven eight nine ten", s: 6, e: 9 },
-    { w: "A", t: "eleven twelve thirteen", s: 9, e: 11 },
-    { w: "A", t: "no time" },
-  ] };
-  assert.deepEqual(turnsOf(scene, "A").map((turn) => [turn.from, turn.to]), [[0, 1], [3, 3], [4, 4]]);
-  assert.equal(lineAt(scene.lines, 4.5), 2);
-  assert.equal(lineAt(scene.lines, 0), -1);
+test("줄을 누르면 그 줄만 — 다음 줄 소리는 안 들어감, 이어 보기는 남은 구간만", () => {
+  const lines = [
+    { w: "A", t: "Hi.", k: "안녕.", s: 1, e: 2 },
+    { w: "B", t: "Hello.", k: "안녕.", s: 2.1, e: 3 },
+    { w: "A", t: "no time", k: "소리 없음" },
+    { w: "A", t: "Bye.", k: "잘 가.", s: 9, e: 10 },
+  ];
+  const span = (index: number) => spanOf({ lines }, index)?.map((time) => Number(time.toFixed(2)));
+  assert.deepEqual(span(0), [0.92, 2.05]);
+  assert.deepEqual(span(1), [2.02, 3.2]);
+  assert.equal(spanOf({ lines }, 2), null);
+  assert.equal(lineAt(lines, 2.5), 1);
+  assert.equal(lineAt(lines, 0), -1);
+  assert.deepEqual(restFrom([[0, 4], [8, 11]], 3), [[3, 4], [8, 11]]);
+  assert.deepEqual(restFrom([[0, 4], [8, 11]], 4), [[8, 11]]);
+  assert.deepEqual(restFrom([[0, 4], [8, 11]], 11), [[0, 4], [8, 11]]);
 });
 
-test("표현이 들린 말에 그대로 있으면 막힌 것이 아님", () => {
-  assert.equal(missedIn("What's going on", "Hi Anna, what’s going on?"), false);
-  assert.equal(missedIn("do you wanna", "Hey, do you want to see a movie"), false);
-  assert.equal(missedIn("Speaking of", "Speaking friends"), true);
-});
-
-test("본 영상은 장면을 다 봤을 때만, 다음 이야기는 같은 묶음 → 같은 분야 → 전체의 안 본 편", () => {
-  const full = (ids: string[]) => cleanPlace({ done: ids }).seen;
-  const sights = EPISODES.filter((episode) => episode.group === "sights").map((episode) => episode.id);
-  const travel = EPISODES.filter((episode) => episode.purpose === "travel").map((episode) => episode.id);
-  assert.ok(sights.includes(nextEpisode(sights[0]!, full([sights[0]!]))));
-  const outside = nextEpisode(sights[0]!, full(sights));
+test("다음 영상은 같은 묶음 → 같은 분야 → 전체의 안 본 것", () => {
+  const sights = CLIPS.filter((clip) => clip.group === "sights").map((clip) => clip.id);
+  const travel = CLIPS.filter((clip) => clip.purpose === "travel").map((clip) => clip.id);
+  assert.equal(nextClip(sights[0]!, [sights[0]!]), sights[1]);
+  const outside = nextClip(sights[0]!, sights);
   assert.ok(travel.includes(outside) && !sights.includes(outside));
-  assert.ok(!travel.includes(nextEpisode(sights[0]!, full(travel))));
-  assert.ok(EPISODES.some((episode) => episode.id === nextEpisode("2-30", full(EPISODES.map((row) => row.id)))));
+  assert.ok(!travel.includes(nextClip(sights[0]!, travel)));
+  assert.equal(nextClip("1-01-1", CLIPS.map((clip) => clip.id)), CLIPS[1]!.id);
 
-  const movie = EPISODES.find((episode) => episode.id === "1-17")!;
-  assert.equal(isSeen(movie, { "1-17": [0, 1, 2] }), false);
-  assert.equal(isSeen(movie, { "1-17": [3, 0, 1, 2] }), true);
-  assert.deepEqual(cleanPlace({ ep: "9-99", scene: 3 }), { ep: "1-01", scene: 0, seen: {} });
-  assert.deepEqual(cleanPlace({ ep: "1-17", scene: 99, seen: { "9-99": [0], "1-17": [0, 0, 9, "x"] } }), { ep: "1-17", scene: 3, seen: { "1-17": [0] } });
-  assert.deepEqual(cleanPlace({ ep: "1-17", scene: 0, done: ["x", "1-17"] }).seen, { "1-17": [0, 1, 2, 3] });
+  assert.deepEqual(cleanPlace({ id: "9-99-1", seen: ["9-99-1", "1-17-1", "1-17-1", 3] }), { id: "1-01-1", seen: ["1-17-1"] });
+  // 첫 판(2026-12-31)이 남긴 모양 — 처음부터.
+  assert.deepEqual(cleanPlace({ ep: "1-17", scene: 2, seen: { "1-17": [0] } }), { id: "1-01-1", seen: [] });
+});
+
+test("해석 켜짐이 기본 — 끄면 저장되고, 저장소가 막혀도 켜짐으로 이어 감", () => {
+  const before = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const kept = new Map<string, string>();
+  const storage = (get: () => unknown) => Object.defineProperty(globalThis, "localStorage", { configurable: true, get });
+  try {
+    storage(() => ({ getItem: (key: string) => kept.get(key) ?? null, setItem: (key: string, value: string) => void kept.set(key, value) }));
+    assert.equal(readKorean(), true);
+    writeKorean(false);
+    assert.equal(readKorean(), false);
+    storage(() => {
+      throw new Error("SecurityError");
+    });
+    writeKorean(false);
+    assert.equal(readKorean(), true);
+  } finally {
+    if (before) Object.defineProperty(globalThis, "localStorage", before);
+    else delete (globalThis as { localStorage?: unknown }).localStorage;
+  }
 });

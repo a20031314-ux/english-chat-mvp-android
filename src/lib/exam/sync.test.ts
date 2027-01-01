@@ -6,7 +6,7 @@ import { compareRecords, RECORD_LIMITS, type RecordsRequest } from "./records.ts
 import { loadScripts, saveScripts, withScript } from "./opic/scripts.ts";
 import { forAccount, KEEP, loadAttempts, removeAttempt, saveAttempt, withAudioOf, type Attempt } from "./opic/store.ts";
 import type { MyScript } from "./opic/study.ts";
-import { addAgain, dropAgain, EPISODES, markSeen, readAgain, readPlace, saveScene } from "../scenes/scenes.ts";
+import { CLIPS, finishClip, openClip, readPlace } from "../scenes/scenes.ts";
 import { keepVocabulary, loadVocabulary, saveVocabularyWords } from "../vocabulary.ts";
 import { loadTutors, removeTutor, saveTutor, tutorVoices } from "../tutors/myTutors.ts";
 import { clearExamRecords, flushExamRecords } from "./sync.ts";
@@ -233,45 +233,24 @@ test("오픽 결과가 다른 기기로 가고, 고친 것·지운 것이 따라
   assert.equal((await loadAttempts()).length, KEEP.drill.all);
 });
 
-test("영상 회화에서 본 장면은 두 기기 것을 더하고, 이어 볼 자리와 표현 복습이 따라간다", async () => {
+test("영상 회화에서 본 영상은 두 기기 것을 더하고, 이어 볼 자리가 따라간다", async () => {
   const [one, two] = [new Phone(), new Phone()];
+  const [a, b, c] = CLIPS.map((clip) => clip.id) as [string, string, string];
   use(one, "A");
-  saveScene("1-01", 0);
-  markSeen("1-01", 0);
-  addAgain({ ep: "1-01", scene: 0, x: 1 });
-  addAgain({ ep: "1-02", scene: 0, x: 0 });
+  openClip(a);
+  finishClip(a);
   assert.equal(await sync(), "done");
   use(two, "A");
-  markSeen("1-02", 0);
+  finishClip(b);
   assert.equal(await sync(), "done");
-  assert.deepEqual(readPlace().seen, { "1-01": [0], "1-02": [0] });
-  assert.equal(readAgain().length, 2);
-  dropAgain({ ep: "1-01", scene: 0, x: 1 });
-  saveScene("1-03", 0);
+  assert.deepEqual([...readPlace().seen].sort(), [a, b].sort());
+  openClip(c);
   assert.equal(await sync(), "done");
   use(one, "A");
   assert.equal(await sync(), "done");
-  assert.deepEqual(readAgain(), [{ ep: "1-02", scene: 0, x: 0 }]);
-  assert.deepEqual([readPlace().ep, readPlace().seen], ["1-03", { "1-01": [0], "1-02": [0] }]);
+  assert.deepEqual([readPlace().id, [...readPlace().seen].sort()], [c, [a, b].sort()]);
   await clearExamRecords();
-  assert.deepEqual([readPlace().seen, readAgain()], [{}, []]);
-});
-
-test("같은 편의 다른 장면을 두 기기에서 보면 둘 다 본 것", async () => {
-  const [one, two] = [new Phone(), new Phone()];
-  const ep = EPISODES.find((row) => row.scenes > 2)!.id;
-  use(one, "A");
-  markSeen(ep, 0);
-  assert.equal(await sync(), "done");
-  use(two, "A");
-  markSeen(ep, 2);
-  for (const phone of [two, one, two, one]) {
-    use(phone, "A");
-    assert.equal(await sync(), "done");
-  }
-  assert.deepEqual([...readPlace().seen[ep]!].sort(), [0, 2]);
-  use(two, "A");
-  assert.deepEqual([...readPlace().seen[ep]!].sort(), [0, 2]);
+  assert.deepEqual(readPlace().seen, []);
 });
 
 test("저장한 단어는 언어마다 한 줄, 지우면 다른 기기에서도 없어진다", async () => {

@@ -8,7 +8,6 @@ import { Plain } from "@/components/exam/opic/ExamParts";
 import { attemptName } from "@/components/exam/opic/OpicExam";
 import { baseKindName } from "@/components/exam/opic/Result";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { AgainPlayer } from "@/components/scenes/ScenePlayer";
 import { DictionarySheet } from "@/components/studyMap/Dictionary";
 import { TTSButton } from "@/components/TTSButton";
 import { VocabSenseList } from "@/components/VocabSenseList";
@@ -20,19 +19,17 @@ import { loadScripts } from "@/lib/exam/opic/scripts";
 import { loadAttempts, type Attempt } from "@/lib/exam/opic/store";
 import { EXAMS, type ExamId } from "@/lib/exams";
 import { readCalls, readCallsOnServer, subscribeCalls } from "@/lib/roleplay/callStore";
-import { readAgain, type Again } from "@/lib/scenes/scenes";
 import { keepVocabulary, loadVocabulary, vocabSensesOf, type VocabularyEntry } from "@/lib/vocabulary";
 
 /**
  * MY — 내가 남긴 것을 다시 여는 곳(영어). 맨 위 카드 하나가 마지막에 남긴 것, 아래는 종류마다 메뉴 카드 하나.
  * 남긴 것이 있는 카드만 보이되 내 스크립트 · 오픽 기록 · 단어 사전은 늘 있어 처음에도 화면이 비지 않는다(스크립트가 없으면 스크립트 화면을 연다), 점수·개수·막대는 두지 않는다. 여기서 새로 시작하는 버튼도 없다.
- * 화면은 저마다의 자리에 있는 것을 그대로 연다 — 시험은 KITS, 통화는 openCall, 표현 복습은 AgainPlayer.
+ * 화면은 저마다의 자리에 있는 것을 그대로 연다 — 시험은 KITS, 통화는 openCall.
  * 로그인했으면 계정과 맞춘다(lib/exam/sync.ts).
  */
 type Open =
   | { at: "scripts"; id?: string }
   | { at: "past"; exam: ExamId; id?: string }
-  | { at: "again"; rows: Again[] }
   | { at: "words" }
   | { at: "dictionary" };
 
@@ -57,7 +54,7 @@ export function MyTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: Loca
     };
   }, [version]);
   const kept = useMemo(
-    () => ({ scripts: loadScripts(), solved: { toeic: readSolved("toeic").length > 0, toefl: readSolved("toefl").length > 0 }, again: readAgain(), words: loadVocabulary().some((one) => one.languageCode === targetLanguage) }),
+    () => ({ scripts: loadScripts(), solved: { toeic: readSolved("toeic").length > 0, toefl: readSolved("toefl").length > 0 }, words: loadVocabulary().some((one) => one.languageCode === targetLanguage) }),
     // version은 저장한 것이 바뀌었다는 표시.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [version, targetLanguage],
@@ -87,7 +84,6 @@ export function MyTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: Loca
     ...(calls.length ? [{ mark: "calls", icon: "phone" as const, label: ui.callRecordsTitle, onClick: () => sendAppIntent("openCall", {}) }] : []),
     ...(kept.words ? [{ mark: "words", icon: "bookmark" as const, label: ui.vocabSavedTitle, onClick: () => setOpen({ at: "words" }) }] : []),
     ...exams.map((one) => ({ mark: one.id, icon: "record" as const, label: `${ui[one.name] as string} ${ui.examPast}`, onClick: () => setOpen({ at: "past", exam: one.id }) })),
-    ...(kept.again.length ? [{ mark: "again", icon: "again" as const, label: ui.sceneAgain, onClick: () => setOpen({ at: "again", rows: kept.again }) }] : []),
     { mark: "dictionary", icon: "book", label: ui.dictionaryTitle, onClick: () => setOpen({ at: "dictionary" }) },
   ];
 
@@ -110,7 +106,6 @@ export function MyTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: Loca
       </div>
       {open?.at === "scripts" && Study ? <Study ui={ui} locale={locale} start={open.id ? { script: open.id } : kept.scripts.length ? "mine" : undefined} onClose={close} /> : null}
       {open?.at === "past" && Past ? <Past ui={ui} locale={locale} openId={open.id} onClose={close} /> : null}
-      {open?.at === "again" ? <AgainPlayer rows={open.rows} ui={ui} locale={locale} onClose={close} /> : null}
       {open?.at === "words" ? <SavedWords ui={ui} language={targetLanguage} onClose={close} /> : null}
       {open?.at === "dictionary" ? <DictionarySheet ui={ui} language={targetLanguage} locale={locale} onClose={close} /> : null}
     </div>

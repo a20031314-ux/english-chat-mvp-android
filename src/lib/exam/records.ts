@@ -2,7 +2,7 @@
  * 기록을 계정과 맞추는 규칙 — 앱과 서버가 같이 쓴다(순수 모듈).
  *
  * 한 줄 = 열쇠 하나: 푼 문제 `q:<시험>:<문제>`, 내 스크립트 `s:<id>`, 오픽 결과 `a:<id>`,
- * 영상 회화에서 본 장면 `v:<편>.<장면>`과 이어 볼 자리 `v:now`, 표현 복습 `x:<편>.<장면>.<표현>`, 저장한 단어 `w:<언어>.<단어 해시>`, 내 튜터 `t:<id>`.
+ * 영상 회화에서 본 영상 `v:<영상>`과 이어 볼 자리 `v:now`, 저장한 단어 `w:<언어>.<단어 해시>`, 내 튜터 `t:<id>`.
  * 새로 저장할 것이 생기면 저장소를 새로 만들지 않고 여기 종류를 더한다.
  * 줄마다 마지막으로 바뀐 때(at)를 두고 늦은 쪽이 남는다. 지운 것은 at을 음수로 — 다른 기기에서 되살아나지 않게.
  */
@@ -16,7 +16,7 @@ export type RecordsAnswer = { give: RecordRow[]; want: string[]; more: boolean }
 /** 한 줄의 글자 수 · 한 번에 싣는 글자 수 · 요청 전체 · 계정 하나의 줄 수. */
 export const RECORD_LIMITS = { row: 400_000, batch: 500_000, request: 1_200_000, keys: 5000 } as const;
 
-export const isRecordKey = (key: string): boolean => /^(q:(toeic|toefl)|[savxwt]):[\w.-]{1,60}$/.test(key);
+export const isRecordKey = (key: string): boolean => /^(q:(toeic|toefl)|[savwt]):[\w.-]{1,60}$/.test(key);
 
 /** 어느 쪽이 새것인지. drop은 서버에서도 지울 것(이 기기에서 지움). */
 export function compareRecords(server: RecordIndex, have: RecordIndex): { give: string[]; gone: string[]; want: string[]; drop: string[] } {
