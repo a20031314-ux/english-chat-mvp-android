@@ -60,12 +60,23 @@ export function lineAt(lines: readonly SceneLine[], time: number): number {
   return at;
 }
 
-/** 그 줄만 트는 구간 — 앞뒤로 조금 여유를 두되 다음 줄의 소리는 넣지 않는다. 시간이 없는 줄은 null. */
-export function spanOf(data: Pick<ClipData, "lines">, index: number): Span | null {
+/**
+ * 그 줄만 트는 구간 — 앞뒤로 조금 여유를 두되 다음 줄의 소리는 넣지 않는다.
+ * 시간이 없는 줄은 시간이 있는 앞뒤 줄 사이, 그 사이가 없으면(바로 붙음·장면이 바뀜) null.
+ */
+export function spanOf(data: Pick<ClipData, "lines" | "p">, index: number): Span | null {
   const line = data.lines[index];
-  if (line?.s === undefined || line.e === undefined) return null;
+  if (!line) return null;
   const next = data.lines.slice(index + 1).find((row) => row.s !== undefined)?.s ?? Infinity;
-  return [Math.max(0, line.s - 0.08), Math.max(line.e, Math.min(line.e + 0.2, next - 0.05))];
+  if (line.s === undefined || line.e === undefined) {
+    const before = data.lines.slice(0, index).reverse().find((row) => row.e !== undefined)?.e ?? 0;
+    const home = data.p.find(([a, b]) => b > before + 0.4 && a < next);
+    if (!home) return null;
+    const span: Span = [Math.max(home[0], before), Math.min(home[1], next - 0.1)];
+    return span[1] - span[0] >= 0.4 ? span : null;
+  }
+  // 다음 줄이 바로 붙어 있으면 조금 먼저 끊는다 — 적힌 끝은 말이 끝난 뒤까지 넉넉하다.
+  return [Math.max(0, line.s - 0.08), Math.max(line.e - 0.12, Math.min(line.e + 0.2, next - 0.12))];
 }
 
 /** 그때(초)부터 끝까지 남은 구간들. 끝이면 처음부터. */
