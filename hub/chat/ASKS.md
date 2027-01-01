@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (401)
+## 탭이 확인할 것 (404)
 
 ### 탭 1 메인
 
@@ -488,6 +488,10 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-17 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-18** 🔧 고칠 것 (2026-11-01 00:00, 변경 감시) src/lib/curriculum/scriptChoice.ts:13 — fillBlank가 띄어쓰기 언어면 빈칸 앞뒤에 늘 공백 — 낱말 중간에서 끊기는 줄(ko 조사 등)은 정답도 틀림, 원문 경계에 공백이 있을 때만
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-18 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-1-24** (2027-01-01 18:33, 탭 1 · f834e5765) ViewTabs의 wide 속성을 지움(영상 학습 첫 화면만 쓰던 것), 영상 대사의 해석은 누른 줄에서만 펴짐
+  - 기능: 시작 화면 · 사용법 · 공지·제보 · 회화 첫 화면 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · 통화 설명 · 통화 끝 화면 · 대화 시뮬레이션 · 통화 기록 · 사람 · Room · 옛 영상 학습 · 영상 학습 · 읽기 · 첫 체크 · 홈 추천 줄 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 설정 · 오늘의 학습 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 다른 앱에서 보낸 글 · 결제 화면 · 요금제 창 · 계정 카드·로그인 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/studyMap/Dictionary.tsx` · `components/studyMap/QuizEnd.tsx` · `components/studyMap/StudyMapTab.tsx` · `lib/curriculum/quiz.ts` · `lib/curriculum/useExpressionCards.ts`
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-14** (2027-01-01 18:30, 탭 1 · ed99edc9d) 아이콘 하나는 기능 하나에만(Controls PATHS), MY 저장 칸에 사전 펼침(DictionaryBoard)
   - 기능: 시작 화면 · 사용법 · 공지·제보 · 회화 첫 화면 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · 통화 설명 · 통화 끝 화면 · 대화 시뮬레이션 · 통화 기록 · 사람 · Room · 옛 영상 학습 · 영상 학습 · 읽기 · 첫 체크 · 홈 추천 줄 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 설정 · 오늘의 학습 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 다른 앱에서 보낸 글 · 결제 화면 · 요금제 창 · 계정 카드·로그인 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/studyMap/Dictionary.tsx` · `components/studyMap/QuizEnd.tsx` · `components/studyMap/StudyMapTab.tsx` · `components/studyMap/LanguageBank.tsx`
@@ -879,6 +883,10 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261127-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261126-watch-1** 🔧 고칠 것 (2026-11-26 05:27, 변경 감시) src/components/roleplay/CallReplay.tsx:620 — 대화 시뮬레이션 틀린 줄 판단(fetchPractice)을 받는 중에도 '다음'이 눌려 onDone이 옛 ok로 한 번만 보고 → 화면은 ✓인데 저장 점수·숙제 결과(noteReplayResult)는 틀림 (받는 중엔 다음을 막거나 모든 판단 뒤에 끝 보고)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261126-watch-1 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-1-25** (2027-01-01 18:33, 탭 1 · f834e5765) ViewTabs의 wide 속성을 지움(영상 학습 첫 화면만 쓰던 것), 영상 대사의 해석은 누른 줄에서만 펴짐
+  - 기능: 시작 화면 · 사용법 · 공지·제보 · 회화 첫 화면 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · 통화 설명 · 통화 끝 화면 · 대화 시뮬레이션 · 통화 기록 · 사람 · Room · 옛 영상 학습 · 영상 학습 · 읽기 · 첫 체크 · 홈 추천 줄 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 설정 · 오늘의 학습 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 다른 앱에서 보낸 글 · 결제 화면 · 요금제 창 · 계정 카드·로그인 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/CallList.tsx` · `components/ChatHistoryPanel.tsx` · `components/RoleplayReview.tsx` · `components/contentDiscovery/ContentDiscoveryPanel.tsx` · `components/roleplay/CallEnd.tsx` · `components/roleplay/CallParts.tsx` · `components/roleplay/CallReplay.tsx` · `components/speech/Attempt.tsx` · `components/videoLearning/CurrentSubtitleCard.tsx` · `components/videoLearning/SavedVideoSessions.tsx` … 1개 더
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-15** (2027-01-01 18:30, 탭 1 · ed99edc9d) 아이콘 하나는 기능 하나에만(Controls PATHS), MY 저장 칸에 사전 펼침(DictionaryBoard)
   - 기능: 시작 화면 · 사용법 · 공지·제보 · 회화 첫 화면 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · 통화 설명 · 통화 끝 화면 · 대화 시뮬레이션 · 통화 기록 · 사람 · Room · 옛 영상 학습 · 영상 학습 · 읽기 · 첫 체크 · 홈 추천 줄 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 설정 · 오늘의 학습 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 다른 앱에서 보낸 글 · 결제 화면 · 요금제 창 · 계정 카드·로그인 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/roleplay/CallReplay.tsx` · `components/CallList.tsx` · `components/ChatHistoryPanel.tsx` · `components/RoleplayReview.tsx` · `components/contentDiscovery/ContentDiscoveryPanel.tsx` · `components/roleplay/CallEnd.tsx` · `components/roleplay/CallParts.tsx` · `components/speech/Attempt.tsx` · `components/videoLearning/CurrentSubtitleCard.tsx` · `components/videoLearning/SavedVideoSessions.tsx` … 1개 더
@@ -1100,6 +1108,10 @@
 
 - **a261125-watch-97** 🔧 고칠 것 (2026-11-02 00:00, 변경 감시) src/components/AiTutorProfile.tsx:22 — 앱 언어 값이 localStorage에 없으면 튜터 프로필이 en으로 — readAppLocale() 쓰거나 locale prop
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-97 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-1-26** (2027-01-01 18:33, 탭 1 · f834e5765) ViewTabs의 wide 속성을 지움(영상 학습 첫 화면만 쓰던 것), 영상 대사의 해석은 누른 줄에서만 펴짐
+  - 기능: 시작 화면 · 사용법 · 공지·제보 · 회화 첫 화면 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · 통화 설명 · 통화 끝 화면 · 대화 시뮬레이션 · 통화 기록 · 사람 · Room · 옛 영상 학습 · 영상 학습 · 읽기 · 첫 체크 · 홈 추천 줄 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 설정 · 오늘의 학습 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 다른 앱에서 보낸 글 · 결제 화면 · 요금제 창 · 계정 카드·로그인 · 랜덤 연결 · 표현 시트
+  - 볼 곳: `components/SoloTalkTab.tsx` · `components/tutor/TutorList.tsx` · `components/tutor/TutorMaker.tsx` · `components/tutor/TutorPage.tsx` · `components/tutor/TutorScenes.tsx` · `components/rooms/MessagesTab.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/RandomScreen.tsx` · `components/rooms/RoomsScreen.tsx` · `components/rooms/IconPacks.tsx`
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-16** (2027-01-01 18:30, 탭 1 · ed99edc9d) 아이콘 하나는 기능 하나에만(Controls PATHS), MY 저장 칸에 사전 펼침(DictionaryBoard)
   - 기능: 시작 화면 · 사용법 · 공지·제보 · 회화 첫 화면 · 튜터 화면 · 튜터 만들기 · 상황별 통화 · 통화 설명 · 통화 끝 화면 · 대화 시뮬레이션 · 통화 기록 · 사람 · Room · 옛 영상 학습 · 영상 학습 · 읽기 · 첫 체크 · 홈 추천 줄 · 시험 · 목표 범위 · 오픽 실전 모의고사 · 오픽 유형 연습 · 스크립트 · MY · 설정 · 오늘의 학습 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 다른 앱에서 보낸 글 · 결제 화면 · 요금제 창 · 계정 카드·로그인 · 랜덤 연결 · 표현 시트
   - 볼 곳: `components/tutor/TutorList.tsx` · `components/tutor/TutorScenes.tsx` · `components/SoloTalkTab.tsx` · `components/tutor/TutorMaker.tsx` · `components/tutor/TutorPage.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/MessagesTab.tsx` · `components/rooms/RandomScreen.tsx` · `components/rooms/RoomsScreen.tsx` · `components/rooms/IconPacks.tsx`
