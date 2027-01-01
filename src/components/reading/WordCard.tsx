@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { IconButton, INLINE_BUTTON } from "@/components/Controls";
+import { IconButton } from "@/components/Controls";
 import type { Pick } from "@/components/reading/Reader";
 import { Meaning } from "@/components/scenes/SceneParts";
 import { TTSButton } from "@/components/TTSButton";
-import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
 import type { Locale, UICopy } from "@/lib/copy";
 import { fetchSenses } from "@/lib/curriculum/dictionaryLoad";
 import { noteComprehension } from "@/lib/learner/comprehensionClient";
@@ -55,7 +54,6 @@ function savedLine(line: ReadLine, pick: Pick, part: Part): SavedLine {
 export function WordCard({ pick, line, part, ui, locale, onReady, onClose }: { pick: Pick; line: ReadLine; part: Part; ui: UICopy; locale: Locale; onReady: (top: number) => void; onClose: () => void }) {
   const [found, setFound] = useState<Found | null>(null);
   const [entries, setEntries] = useState(loadVocabulary);
-  const analysis = useEnglishAnalysisOptional();
   const box = useRef<HTMLDivElement>(null);
   const ready = useRef(onReady);
   useEffect(() => {
@@ -108,11 +106,6 @@ export function WordCard({ pick, line, part, ui, locale, onReady, onClose }: { p
           <Meaning text={line.t} ko={line.k} locale={locale} className="text-note text-slate-300" />
         </div>
         <TTSButton text={line.t} lang="en-US" ariaLabel={ui.listen} />
-        {analysis ? (
-          <button type="button" data-read-analyze onClick={() => analysis.open({ selectedText: line.t, contextSentence: line.t, sourceType: "example", language: "en", intent: "sentence" })} className={`${INLINE_BUTTON} shrink-0 px-2`}>
-            {ui.insightAnalyze}
-          </button>
-        ) : null}
       </div>
     </div>
   );

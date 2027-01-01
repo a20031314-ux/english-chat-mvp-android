@@ -1597,7 +1597,6 @@ export function ChatWindow({
                   undefined;
             const assistantLabels = {
               listen: ui.listen,
-              analyze: ui.insightAnalyze,
               report: ui.reportContent,
               ...(assistantReading ? { reading: ui.chatReading } : {}),
             };
@@ -1641,7 +1640,7 @@ export function ChatWindow({
                     face={<MyAvatarFace size={CHAT_FACE_SIZE} />}
                     message={turn.userMessage}
                     imageUrl={turn.attachmentUrl}
-                    analyzeUserLine={
+                    learningUserLine={
                       turn.mode === "chat" &&
                       writtenInLearningLanguage(
                         turn.userMessage,
@@ -1675,7 +1674,6 @@ export function ChatWindow({
                     }
                     labels={{
                       listen: ui.listen,
-                      analyze: ui.insightAnalyze,
                     }}
                   />
                 ) : null}

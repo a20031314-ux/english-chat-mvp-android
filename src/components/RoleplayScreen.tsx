@@ -10,7 +10,6 @@ import { useCallRecap, useCallTimeLine, useStoredToggle } from "@/components/rol
 import { CALL_CAPTIONS_KEY, CALL_MEANING_KEY } from "@/components/speech/CallKit";
 import { readLettersFirst } from "@/lib/curriculum/lettersFirst";
 import { TurnDiagBox } from "@/components/roleplay/TurnDiagBox";
-import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
 import { usePremium } from "@/contexts/PremiumContext";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
@@ -191,7 +190,6 @@ export function RoleplayScreen({
     setTutor(next);
     saveTutor(next);
   };
-  const analysis = useEnglishAnalysisOptional();
   const [state, setState] = useState<SessionState | null>(null);
   const [instruction, setInstruction] = useState<Instruction | null>(null);
   const [said, setSaid] = useState<Spoken[]>([]);
@@ -1157,17 +1155,7 @@ export function RoleplayScreen({
   if (callOver && !overAt) setOverAt(Date.now());
   if (!scenario) return null;
 
-  // Lines open in the sentence sheet once the scene is over and the
-  // microphone is shut for good; while it is going they stay as they are.
   const sceneOver = callOver;
-  const analyzeLine = (text: string) =>
-    analysis?.open({
-      selectedText: text,
-      contextSentence: text,
-      sourceType: "conversation",
-      language: scenario.language,
-      intent: "sentence",
-    });
 
   if (sceneOver) {
     return (
@@ -1185,7 +1173,6 @@ export function RoleplayScreen({
           lines={said}
           replay={scenario.openEnded ? { callId: savedId.current, level: state?.difficulty.level ?? 2 } : undefined}
           isPremium={isPremium}
-          onAnalyze={analyzeLine}
           onSayAgain={(target) => sayLine(target, { targetLanguage: scenario.language, nativeLanguage, isPremium })}
           onReview={openReview}
           onLetters={lettersBeginner && scenario.openEnded ? () => { onClose(); openLettersBank(scenario.language); } : undefined}

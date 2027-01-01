@@ -5,7 +5,6 @@ import type { InsightTarget } from "@/hooks/useExpressionInsight";
 
 export type ExpressionInsightContextValue = {
   open: (target: InsightTarget) => void;
-  analyzeLabel: string;
 };
 
 export const ExpressionInsightContext =

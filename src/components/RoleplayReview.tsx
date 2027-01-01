@@ -4,14 +4,15 @@ import { ChatFaceSlot } from "@/components/speech/CallKit";
 import { useRef, useState, type ReactNode } from "react";
 import { CALL_BUTTON, IconButton, INLINE_BUTTON } from "@/components/Controls";
 import { FixedLine } from "@/components/conversation/FixedLine";
+import { LineMeaning } from "@/components/conversation/LineMeaning";
+import { DictNotes } from "@/components/studyMap/DictNotes";
 import { BodyLayer } from "@/components/FullScreenLayer";
 import { ReportContentDialog } from "@/components/ReportContentDialog";
 import { TTSButton } from "@/components/TTSButton";
 import { SayItBack } from "@/components/speech/Attempt";
 import type { Practice } from "@/lib/roleplay/practice";
 import type { Review, StuckTurn, TranscriptLine } from "@/lib/roleplay/review";
-import type { UICopy } from "@/lib/copy";
-import { splitSentences } from "@/lib/splitSentences";
+import type { Locale, UICopy } from "@/lib/copy";
 import { correctedHighlightParts, originalHighlightParts } from "@/lib/textDiff";
 
 /**
@@ -74,70 +75,52 @@ export type { TranscriptLine } from "@/lib/roleplay/review";
 
 /**
  * 끝난 통화의 대본 한 줄 — 넘겨 보는 장(CallPages) 안이라 펼치는 것이 없다(사용자 2026-11-01).
- * 글을 누르면 그 문장의 분석. 튜터 줄에는 듣기와 신고, 고친 내 줄은 그 자리에 맞는 말. 까닭과 다시 말하기는 통화 끝 화면의 고친 문장에.
+ * 글을 누르면 그 줄의 뜻과 사전 주석. 튜터 줄에는 듣기와 신고, 고친 내 줄은 그 자리에 맞는 말. 까닭과 다시 말하기는 통화 끝 화면의 고친 문장에.
  */
-export function RoleplayLine({ line, ui, face, voice, report, onReview, onAnalyze }: {
+export function RoleplayLine({ line, ui, face, voice, locale, language, onReview }: {
   line: TranscriptLine;
   ui: UICopy;
   /** 줄 옆 얼굴 — 나 오른쪽(채팅과 같게, 2026-11-01). */
   face?: ReactNode;
   /** 그 통화의 튜터 목소리 — 듣기가 그 사람 소리로. */
   voice?: string;
-  /** 튜터 줄에 신고. */
-  report?: { locale: string; language: string };
+  locale: Locale;
+  language: string;
   onReview: (turn: StuckTurn) => void;
-  /** 문장분석을 연다. 마이크가 닫힌 곳에서만. */
-  onAnalyze?: (text: string) => void;
 }) {
   const mine = line.who === "learner";
+  const [open, setOpen] = useState(false);
+  const shown = (mine && (line.meant || line.better)) || line.text;
+  const silent = !line.text.trim() || line.text === "…";
   const other = mine ? line.meant || (line.better ? "" : line.smoother) : "";
   return (
     <li className={`mb-4 flex items-end gap-2 ${mine ? "justify-end" : "justify-start"}`}>
       <div className={`flex max-w-[80%] flex-col ${mine ? "items-end" : "items-start"}`}>
         <div className={`flex flex-col gap-1 rounded-2xl px-3 py-2 ${mine ? "bg-white/10" : "bg-surface-raised"}`}>
-          <p dir="auto" className="text-chat leading-relaxed text-ink">
-            {mine && line.better ? (
-              <Sentence text={line.better} onOpen={onAnalyze}><FixedLine said={line.text} right={line.better} /></Sentence>
-            ) : (
-              pieces(line.text).map((piece, index) => <Sentence key={index} text={piece} onOpen={line.text === "…" ? undefined : onAnalyze}>{piece}</Sentence>)
-            )}
+          <div className="text-chat leading-relaxed text-ink">
+            <button type="button" dir="auto" data-line-open disabled={silent} aria-expanded={open} onClick={() => setOpen((on) => !on)} className="whitespace-pre-wrap text-start">
+              {mine && line.better ? <FixedLine said={line.text} right={line.better} /> : line.text}
+            </button>
             {/* 받아쓰기가 확신이 낮은 내 말: 끝에 "?" 하나, 누르면 한 줄 설명. */}
             {mine && line.unsure ? <UnsureMark text={ui.heardUnsure} /> : null}
-          </p>
-          {line.translation ? <p dir="auto" className="text-note leading-relaxed text-slate-400">{line.translation}</p> : null}
+          </div>
+          {line.translation ? <p dir="auto" className="text-note leading-relaxed text-slate-400">{line.translation}</p> : open && !line.meant ? <LineMeaning ui={ui} text={shown} language={language} locale={locale} /> : null}
+          {open ? <DictNotes text={shown} language={language} locale={locale} /> : null}
           {other ? <p dir="auto" className="text-note leading-relaxed text-info">{other}</p> : null}
           {line.tip ? <p dir="auto" className="text-note leading-relaxed text-warn">{line.tip}</p> : null}
           {!mine && line.missed ? <p data-line-again className="text-note text-slate-400">{ui.roleplayMissed}</p> : null}
         </div>
         {line.stuck ? <button type="button" onClick={() => onReview(line.stuck!)} className={INLINE_BUTTON}>{ui.roleplayWhyStuck}</button> : null}
-        {!mine && line.text.trim() && line.text !== "…" ? (
+        {!mine && !silent ? (
           <div className="flex items-center">
             <TTSButton text={line.text} voice={voice} ariaLabel={ui.listen} className="my-0" />
-            {report ? <LineReport ui={ui} text={line.text} {...report} /> : null}
+            <LineReport ui={ui} text={line.text} locale={locale} language={language} />
           </div>
         ) : null}
       </div>
       {mine && face ? <ChatFaceSlot>{face}</ChatFaceSlot> : null}
     </li>
   );
-}
-
-/** 줄을 문장마다 — 사이의 빈칸은 앞 문장에 붙여 글이 그대로 이어지게. */
-function pieces(text: string): string[] {
-  const starts: number[] = [];
-  let from = 0;
-  for (const sentence of splitSentences(text)) {
-    const at = text.indexOf(sentence, from);
-    if (at < 0) return [text];
-    starts.push(at);
-    from = at + sentence.length;
-  }
-  return starts.length ? starts.map((at, index) => text.slice(index ? at : 0, starts[index + 1])) : [text];
-}
-
-function Sentence({ text, onOpen, children }: { text: string; onOpen?: (text: string) => void; children: ReactNode }) {
-  if (!onOpen) return <>{children}</>;
-  return <span role="button" tabIndex={0} data-line-open onClick={() => onOpen(text.trim())} onKeyDown={(event) => { if (event.key === "Enter") onOpen(text.trim()); }} className="cursor-pointer">{children}</span>;
 }
 
 /**

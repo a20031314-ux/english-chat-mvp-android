@@ -11,7 +11,6 @@ import { findScenario } from "@/lib/roleplay/catalog";
 import { RoleplayReviewPanel } from "@/components/RoleplayReview";
 import { fetchReview, fetchPractice, listenOnce } from "@/lib/roleplay/listen";
 import type { Review, StuckTurn } from "@/lib/roleplay/review";
-import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
 import { callSeconds, type SavedConversation } from "@/lib/roleplay/saved";
 import type { UICopy } from "@/lib/copy";
 import { sayLine } from "@/lib/speech/sayLine";
@@ -82,17 +81,6 @@ export function RoleplayPast({
       alive = false;
     };
   }, [saved, nativeLanguage]);
-  const analysis = useEnglishAnalysisOptional();
-  const analyze = analysis
-    ? (text: string) =>
-        analysis.open({
-          selectedText: text,
-          contextSentence: text,
-          sourceType: "conversation",
-          language: saved.language,
-          intent: "sentence",
-        })
-    : undefined;
   const openEnded = Boolean(findScenario(saved.scenarioId)?.openEnded);
   return (
     <CallEnd
@@ -110,7 +98,6 @@ export function RoleplayPast({
       lines={lines}
       replay={openEnded ? { callId: saved.id, level: saved.state.difficulty?.level ?? 2 } : undefined}
       isPremium={isPremium}
-      onAnalyze={analyze}
       onSayAgain={sayAgain}
       onReview={openReview}
       onClose={onClose}

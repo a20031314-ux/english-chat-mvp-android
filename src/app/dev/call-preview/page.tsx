@@ -96,7 +96,6 @@ function Preview() {
         ]}
         replay={{ callId: "preview", level: 2 }}
         isPremium
-        onAnalyze={noop}
         onSayAgain={async (target) => ({ heard: target, practice: null })}
         onReview={noop}
         onLetters={params.get("homework") === "1" ? noop : undefined}

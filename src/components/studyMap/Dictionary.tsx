@@ -13,7 +13,7 @@ import { wordQuizOpen } from "@/lib/exams";
 import { openLesson } from "@/lib/appIntents";
 import { searchGrammar } from "@/lib/curriculum/grammarBook/en";
 import { noteOpened, useLearned } from "@/lib/curriculum/learned";
-import { LEARNED_TEXT, LearnedMark } from "@/components/Controls";
+import { IconButton, LEARNED_TEXT, LearnedMark } from "@/components/Controls";
 import { searchDictionary, type DictEntry } from "@/lib/curriculum/dictionary";
 import { fetchSenses, loadDictionary, type WordSense } from "@/lib/curriculum/dictionaryLoad";
 import { BANK_CHUNK, posGroup, wordKey } from "@/lib/curriculum/vocabBank";
@@ -24,6 +24,9 @@ import { studyWith, talkCounts } from "@/lib/curriculum/wordUse";
 import { StudyChipRow } from "@/components/studyMap/StudyChips";
 import { SearchFieldIcon } from "@/components/TabIcons";
 import { studiedDay, type Studied } from "@/lib/studied";
+import type { LearningLanguageCode } from "@/lib/learningLanguages";
+import { noteComprehension } from "@/lib/learner/comprehensionClient";
+import { isWordSaved, keepVocabulary, loadVocabulary, saveVocabularyWords, vocabularyKey, type VocabLookupResult } from "@/lib/vocabulary";
 
 /**
  * Quizbank 어휘 탭의 단어 사전(2026-11-04). 빈도 목록을 단어·뜻으로 찾고, 항목은 품사·단계·짧은 뜻·예문 둘.
@@ -140,6 +143,18 @@ function StatusMark({ ui, status }: { ui: UICopy; status: CardUse }) {
   );
 }
 
+/** 단어 저장(책갈피) — MY의 저장한 단어로. 다시 누르면 뺀다. */
+function SaveWord({ ui, language, item }: { ui: UICopy; language: LearningLanguageCode; item: VocabLookupResult }) {
+  const [saved, setSaved] = useState(() => isWordSaved(loadVocabulary(), item.word, language));
+  const toggle = () => {
+    const key = vocabularyKey({ word: item.word, languageCode: language });
+    keepVocabulary(saved ? loadVocabulary().filter((one) => vocabularyKey(one) !== key) : saveVocabularyWords(loadVocabulary(), [item], language));
+    if (!saved) noteComprehension(language, { kind: "save", text: item.word });
+    setSaved(!saved);
+  };
+  return <IconButton name="bookmark" data-vocab-save={saved} filled={saved} label={saved ? ui.vocabSaved : ui.vocabSave} onClick={toggle} />;
+}
+
 /** 넘겨 보기(LanguageBank BankFlip)의 가리기: 무엇을 가렸는지 · 이미 열었는지 · 열기. */
 export type CardMask = { hide: "meaning" | "word" | "example"; shown: boolean; onShow: () => void };
 
@@ -224,6 +239,8 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
   };
   // 예문 뜻은 한국어·영어만 있다 — 한국어가 아닌 앱 언어에는 한국어를 보이지 않는다.
   const lineGloss = (entry: DictEntry) => lineGloss2[entry.line ?? ""] || (locale === "ko" ? entry.lineKo || entry.lineEn : entry.lineEn);
+  const many = (picked && senses[picked.word]) || [];
+  const meaning = picked ? (locale === "ko" ? picked.gloss : undefined) || cardGloss[picked.word] || many[0]?.gloss : undefined;
   return (
     <>
               {search && !picked ? (
@@ -267,6 +284,7 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                   <div className="flex flex-wrap items-center gap-2">
                     <p dir="auto" data-card-word className="text-xl font-semibold text-ink">{veiled("word") ? <button type="button" data-flip-veil onClick={mask?.onShow} aria-label={ui.flipReveal} className="text-slate-500">＿＿＿</button> : picked.word}</p>
                     {veiled("word") ? null : <TTSButton text={picked.word} ariaLabel={ui.listen} />}
+                    {mask || !meaning ? null : <SaveWord key={picked.word} ui={ui} language={language as LearningLanguageCode} item={{ word: picked.word, gloss: meaning, senses: many.length ? many.map((sense) => ({ gloss: sense.gloss, ...(sense.example ? { example: sense.example } : {}) })) : undefined, example: picked.line }} />}
                     {status && wordQuizOpen(language) ? <StatusMark ui={ui} status={status} /> : null}
                   </div>
                   {picked.reading && !veiled("word") ? <p dir="auto" className="mt-0.5 text-meta text-slate-400">{picked.reading}</p> : null}
@@ -280,7 +298,6 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                     ) : null}
                   </p>
                   {(() => {
-                    const many = senses[picked.word] ?? [];
                     if (veiled("meaning")) return veil;
                     if (many.length >= 2) {
                       return (
@@ -306,8 +323,7 @@ export function DictionaryBody({ ui, language, locale, word, onIndex, onPick, se
                         </ol>
                       );
                     }
-                    const gloss = (locale === "ko" ? picked.gloss : undefined) || cardGloss[picked.word] || many[0]?.gloss;
-                    return gloss ? <p dir="auto" data-dictionary-gloss className="mt-2 text-chat text-ink">{gloss}</p> : null;
+                    return meaning ? <p dir="auto" data-dictionary-gloss className="mt-2 text-chat text-ink">{meaning}</p> : null;
                   })()}
                   {(() => {
                     const shown: Shown[] = [

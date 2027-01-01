@@ -7,7 +7,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { AnalyzableEnglish } from "@/components/AnalyzableEnglish";
+import { LearningText } from "@/components/LearningText";
 import { SegmentPlayButton } from "@/components/videoLearning/SegmentPlayButton";
 import type { UICopy } from "@/lib/copy";
 import { cutOffsetFromRatio } from "@/lib/videoCueEdit";
@@ -184,8 +184,6 @@ function BundleRangeGauge({
 export function EnglishSentenceList({
   ui,
   cues,
-  videoId,
-  contextFor,
   activeId,
   playingId,
   playingIds,
@@ -204,9 +202,6 @@ export function EnglishSentenceList({
 }: {
   ui: UICopy;
   cues: VideoSubtitle[];
-  videoId?: string | null;
-  /** The video's summary and neighbouring lines, for the sentence sheet. */
-  contextFor?: (cue: VideoSubtitle) => string[];
   activeId: string | null;
   playingId: string | null;
   playingIds: string[];
@@ -363,7 +358,6 @@ export function EnglishSentenceList({
           const active = cue.id === activeId;
           const playing = cue.id === playingId || playingSet.has(cue.id);
           const inRange = rangeSet.has(cue.id);
-          const interpretation = cue.translation.trim();
           const isSplitting = cue.id === splittingId;
           const isBundling = cue.id === bundlingId;
           const bundlePicking = Boolean(bundlingId);
@@ -592,19 +586,8 @@ export function EnglishSentenceList({
                   </div>
                 ) : (
                   <div className="mt-1.5">
-                    <AnalyzableEnglish
-                      sentence={cue.original}
-                      analyzeLabel={ui.insightAnalyze}
-                      sourceType="subtitle"
-                      translation={interpretation || undefined}
-                      analysisTranslation={cue.analysisTranslation}
-                      context={contextFor?.(cue)}
-                      videoId={videoId ?? undefined}
-                      tone={
-                        highlighted || (inRange && bundlePicking)
-                          ? "default"
-                          : "onDark"
-                      }
+                    <LearningText
+                      text={cue.original}
                       className={`text-sm leading-snug ${
                         highlighted || (inRange && bundlePicking)
                           ? "font-medium text-neutral-900"

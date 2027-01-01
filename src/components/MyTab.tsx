@@ -113,7 +113,7 @@ export function MyTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: Loca
   );
 }
 
-/** 저장한 단어(문장분석 · 읽기에서) — 새것부터, 누르면 그 단어의 뜻과 저장할 때 읽던 문장. */
+/** 저장한 단어(사전 · 읽기에서) — 새것부터, 누르면 그 단어의 뜻과 저장할 때 읽던 문장. */
 function SavedWords({ ui, locale, language, onClose }: { ui: UICopy; locale: Locale; language: string; onClose: () => void }) {
   const [words, setWords] = useState(() => loadVocabulary().filter((one) => one.languageCode === language));
   const [picked, setPicked] = useState<VocabularyEntry | null>(null);

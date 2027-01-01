@@ -1,12 +1,12 @@
 {
   "arbitraryFontSize": 148,
-  "rawHex": 97,
+  "rawHex": 94,
   "neutralGray": 36,
-  "offPaletteAccent": 12,
-  "offScaleRadius": 40,
+  "offPaletteAccent": 8,
+  "offScaleRadius": 22,
   "whiteFillButton": 12,
   "outlineButton": 67,
-  "borderedBox": 138,
+  "borderedBox": 136,
   "emojiIcon": 81,
-  "placeholderText": 24
+  "placeholderText": 23
 }
