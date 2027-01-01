@@ -7,7 +7,8 @@ import { loadScripts, saveScripts, withScript } from "./opic/scripts.ts";
 import { forAccount, KEEP, loadAttempts, removeAttempt, saveAttempt, withAudioOf, type Attempt } from "./opic/store.ts";
 import type { MyScript } from "./opic/study.ts";
 import { CLIPS, finishClip, openClip, readPlace } from "../scenes/scenes.ts";
-import { keepVocabulary, loadVocabulary, saveVocabularyWords } from "../vocabulary.ts";
+import * as reading from "../reading/reading.ts";
+import { keepVocabulary, loadVocabulary, saveVocabularyWords, saveWithLine } from "../vocabulary.ts";
 import { loadTutors, removeTutor, saveTutor, tutorVoices } from "../tutors/myTutors.ts";
 import { clearExamRecords, flushExamRecords } from "./sync.ts";
 
@@ -251,6 +252,24 @@ test("영상 회화에서 본 영상은 두 기기 것을 더하고, 이어 볼 
   assert.deepEqual([readPlace().id, [...readPlace().seen].sort()], [c, [a, b].sort()]);
   await clearExamRecords();
   assert.deepEqual(readPlace().seen, []);
+});
+
+test("읽은 글은 두 기기 것을 더하고, 읽던 자리와 단어의 예문이 따라간다", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  use(one, "A");
+  reading.finishPart("aesop-1");
+  keepVocabulary(saveWithLine([], { word: "nap", gloss: "낮잠" }, "en", { text: "He had a nap.", at: 5, from: { at: "read", id: "aesop-1", s: 8, title: "Aesop" } }));
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  reading.finishPart("magi-1");
+  reading.keepSpot("magi-2", 4, "Down rippled the brown cascade.", true);
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadVocabulary()[0]!.lines![0]!.from, { at: "read", id: "aesop-1", s: 8, title: "Aesop" });
+  use(one, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual([reading.readingNow().id, [...reading.readPlace().done].sort()], ["magi-2", ["aesop-1", "magi-1"]]);
+  await clearExamRecords();
+  assert.deepEqual(reading.readPlace(), { now: null, done: [] });
 });
 
 test("저장한 단어는 언어마다 한 줄, 지우면 다른 기기에서도 없어진다", async () => {

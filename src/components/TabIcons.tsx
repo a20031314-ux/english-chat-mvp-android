@@ -5,7 +5,7 @@ type TabIconProps = {
   className?: string;
 };
 
-type TabId = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random" | "exam" | "log" | "scenes" | "my";
+type TabId = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random" | "exam" | "log" | "scenes" | "reading" | "my";
 
 const iconBox = "h-6 w-6";
 
@@ -150,6 +150,17 @@ export function VocabTabIcon({ active, className = "" }: TabIconProps) {
   );
 }
 
+export function ReadingTabIcon({ active, className = "" }: TabIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
+      {/* 펼친 책. */}
+      <path d="M12 6.300C10 4.800 7.300 4.300 3.500 4.300V17.700c3.800 0 6.500.5 8.500 2 2-1.500 4.700-2 8.500-2V4.300c-3.800 0-6.500.5-8.500 2Z" className={active ? "fill-white/25" : "fill-white/10"} stroke="white" strokeOpacity={active ? 0.9 : 0.5} strokeWidth="1.3" strokeLinejoin="round" />
+      <path d="M12 6.300v13.400" stroke="white" strokeOpacity={active ? 0.9 : 0.5} strokeWidth="1.3" />
+      <path d="M6 8.200c1.500.1 2.700.3 3.700.7M6 11.400c1.500.1 2.700.3 3.700.7M18 8.200c-1.500.1-2.700.3-3.700.7M18 11.400c-1.500.1-2.700.3-3.700.7" stroke="white" strokeOpacity={active ? 0.9 : 0.5} strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function RoomsTabIcon({ active, className = "" }: TabIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
@@ -219,6 +230,11 @@ export const TAB_ICON_META: Record<
   },
   scenes: {
     Icon: ScenesTabIcon,
+    activeBg: "bg-white/10 tb-glow-platinum",
+    idleBg: "hover:bg-white/5",
+  },
+  reading: {
+    Icon: ReadingTabIcon,
     activeBg: "bg-white/10 tb-glow-platinum",
     idleBg: "hover:bg-white/5",
   },

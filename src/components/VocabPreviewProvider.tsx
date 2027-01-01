@@ -6,7 +6,6 @@ import { VocabWordPanel } from "@/components/VocabWordPreview";
 import { VocabPreviewContext } from "@/contexts/VocabPreviewContext";
 import { noteComprehension } from "@/lib/learner/comprehensionClient";
 import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
-import { apiUrl } from "@/lib/apiBase";
 import type { Locale, UICopy } from "@/lib/copy";
 import { DEFAULT_LEARNING_LANGUAGE_CODE } from "@/lib/learningLanguages";
 import {
@@ -20,6 +19,7 @@ import {
   type VocabularyEntry,
 } from "@/lib/vocabulary";
 import { isPronounceableAlphabetLetter } from "@/lib/letterPronunciation";
+import { fetchGloss } from "@/lib/vocabGloss";
 import { rememberLookup } from "@/lib/curriculum/gaps";
 
 export function VocabPreviewProvider({
@@ -73,64 +73,17 @@ export function VocabPreviewProvider({
       setEntries(loadVocabulary());
 
       try {
-        const response = await fetch(apiUrl("/api/vocab/gloss"), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            words: [trimmed],
-            locale,
-            interfaceLanguage: locale,
-            targetLanguage,
-          }),
-        });
-        if (!response.ok) throw new Error("gloss failed");
-        const data = (await response.json()) as { items?: VocabLookupResult[] };
+        const item = await fetchGloss(trimmed, locale, targetLanguage);
         if (requestIdRef.current !== requestId) return;
-        const item =
-          Array.isArray(data.items) && data.items.length > 0
-            ? data.items[0]
-            : null;
-        const head =
-          normalizeVocabHeadword(item?.word || trimmed) || trimmed;
-        const senses = item
-          ? item.senses && item.senses.length > 0
-            ? item.senses
-            : item.gloss
-              ? [
-                  {
-                    gloss: item.gloss,
-                    ...(item.partOfSpeech
-                      ? { partOfSpeech: item.partOfSpeech }
-                      : {}),
-                  },
-                ]
-              : []
-          : [];
-        const gloss = (senses[0]?.gloss || item?.gloss || "").trim();
-        // Empty gloss or model echoing the headword = failed lookup (retryable).
-        if (
-          !gloss ||
-          gloss.toLowerCase() === head.toLowerCase() ||
-          normalizeVocabHeadword(gloss).toLowerCase() === head.toLowerCase()
-        ) {
+        // No usable gloss = failed lookup (retryable).
+        if (!item) {
           setPreviewLoadFailed(true);
-          setPreviewDetail({ word: head, gloss: "" });
+          setPreviewDetail({ word: trimmed, gloss: "" });
           return;
         }
         // Looking a word up says it was not known: the continuous study picks it up as a gap (curriculum/gaps.ts, this phone only).
-        rememberLookup(targetLanguage, { word: head, example: item?.example, context: contextSentence });
-        setPreviewDetail({
-          word: head,
-          gloss,
-          ...(senses.length > 0 ? { senses } : {}),
-          ...(item?.example ? { example: item.example } : {}),
-          ...(senses[0]?.partOfSpeech
-            ? { partOfSpeech: senses[0].partOfSpeech }
-            : item?.partOfSpeech
-              ? { partOfSpeech: item.partOfSpeech }
-              : {}),
-          ...(item?.reading ? { reading: item.reading } : {}),
-        });
+        rememberLookup(targetLanguage, { word: item.word, example: item.example, context: contextSentence });
+        setPreviewDetail(item);
       } catch {
         if (requestIdRef.current !== requestId) return;
         setPreviewLoadFailed(true);

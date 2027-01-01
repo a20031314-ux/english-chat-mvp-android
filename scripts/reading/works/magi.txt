@@ -1,0 +1,493 @@
+kind: book
+title: The Gift of the Magi
+author: O. Henry
+year: 1905
+url: https://www.gutenberg.org/ebooks/7256
+license: public domain
+level: 3
+topic: story
+words: basic
+grammar: inversion if relative
+
+#
+One dollar and eighty-seven cents.
+= 1달러 87센트.
+That was all.
+= 그게 전부였다.
+And sixty cents of it was in pennies.
+= 그중 60센트는 1센트짜리 동전이었다.
+~ pennies=1센트짜리 동전들
+Pennies saved one and two at a time by bulldozing the grocer and the vegetable man and the butcher until one’s cheeks burned with the silent imputation of parsimony that such close dealing implied.
+= 식료품점 주인, 채소 장수, 정육점 주인에게 억지를 부려 한 번에 한두 푼씩 모은 동전이었다. 그렇게 깎아 대는 짠순이라는 말 없는 비난에 볼이 화끈거릴 때까지.
+~ bulldozing=억지로 밀어붙여; grocer=식료품점 주인; butcher=정육점 주인; cheeks=볼; burned=화끈거렸다; imputation=(말 없이 돌리는) 비난; parsimony=인색함; implied=넌지시 나타냈다
+* close dealing=돈에 깐깐한 거래:여기서 close는 "가까운"이 아니라 "인색한, 깐깐한"이라는 뜻이에요.
+Three times Della counted it.
+= 델라는 세 번이나 세어 보았다.
+One dollar and eighty-seven cents.
+= 1달러 87센트.
+And the next day would be Christmas.
+= 그런데 내일이 크리스마스였다.
+
+There was clearly nothing to do but flop down on the shabby little couch and howl.
+= 초라한 작은 소파에 털썩 엎드려 엉엉 우는 것 말고는 정말 할 수 있는 일이 없었다.
+~ shabby=낡고 초라한; couch=소파; howl=엉엉 울다
+* nothing to do but=~하는 것 말고는 할 수 있는 일이 없는:but이 "~을 제외하고"로 쓰였고, 뒤에는 동사 원형이 와요.
+* flop down=털썩 주저앉다:힘이 빠져 몸을 던지듯 앉거나 눕는 모습이에요.
+So Della did it.
+= 그래서 델라는 그렇게 했다.
+Which instigates the moral reflection that life is made up of sobs, sniffles, and smiles, with sniffles predominating.
+= 그러고 보면 인생은 흐느낌과 훌쩍임과 미소로 이루어져 있고, 그중 훌쩍임이 가장 많다는 교훈이 떠오른다.
+~ instigates=불러일으킨다; moral=도덕적인, 교훈의; reflection=깊은 생각; sobs=흐느낌; sniffles=훌쩍임; predominating=가장 많은
+* made up of=~로 이루어진:무엇이 모여 전체가 되는지 말할 때 써요.
+
+While the mistress of the home is gradually subsiding from the first stage to the second, take a look at the home.
+= 이 집 안주인이 첫째 단계에서 둘째 단계로 서서히 가라앉는 동안, 집을 한번 둘러보자.
+~ mistress=안주인; gradually=서서히; subsiding=가라앉는
+* take a look at=~을 한번 보다:look at보다 가볍게 "한번 보다"라는 느낌이에요.
+A furnished flat at $8 per week.
+= 가구가 딸린, 일주일에 8달러짜리 아파트.
+~ furnished=가구가 딸린; flat=아파트
+It did not exactly beggar description, but it certainly had that word on the lookout for the mendicancy squad.
+= 말로 표현 못 할 만큼은 아니었지만, 거지를 단속하는 경찰을 경계해야 할 만한 집이었다.
+~ mendicancy=구걸; squad=단속반
+* beggar description=말로 다 표현할 수 없다:beggar는 원래 "거지"인데 동사로 "모자라게 만들다"예요. 바로 뒤의 거지 단속반과 이어지는 말장난이에요.
+* on the lookout for=~이 오는지 살피는:나쁜 일을 경계하거나 좋은 것을 찾으려고 계속 살필 때 써요.
+
+In the vestibule below was a letter-box into which no letter would go, and an electric button from which no mortal finger could coax a ring.
+= 아래층 현관에는 편지 한 통 들어갈 일 없는 우편함과, 어떤 사람의 손가락으로도 소리를 낼 수 없는 초인종이 있었다.
+~ vestibule=현관; mortal=(언젠가 죽는) 인간의; coax=살살 달래서 얻어내다
+Also appertaining thereunto was a card bearing the name “Mr. James Dillingham Young.”
+= 거기에는 “제임스 딜링엄 영”이라는 이름이 적힌 명함도 붙어 있었다.
+~ appertaining=딸려 있는; thereunto=거기에; bearing=(이름 등이) 적힌
+
+The “Dillingham” had been flung to the breeze during a former period of prosperity when its possessor was being paid $30 per week.
+= 그 “딜링엄”은 이름의 주인이 주급 30달러를 받던 지난날의 좋은 시절에 바람에 나부끼던 것이었다.
+~ flung=내던져진; breeze=산들바람; former=이전의; prosperity=번영, 잘살던 때; possessor=가진 사람
+Now, when the income was shrunk to $20, though, they were thinking seriously of contracting to a modest and unassuming D.
+= 그러나 수입이 20달러로 줄어든 지금, 두 사람은 이름을 수수하고 겸손한 D 한 글자로 줄일까 진지하게 생각하고 있었다.
+~ income=수입; shrunk=줄어든; contracting=줄이는 것; modest=수수한; unassuming=잘난 체하지 않는
+But whenever Mr. James Dillingham Young came home and reached his flat above he was called “Jim” and greatly hugged by Mrs. James Dillingham Young, already introduced to you as Della.
+= 하지만 제임스 딜링엄 영 씨가 집에 돌아와 위층 아파트에 들어서기만 하면, 이미 델라라고 소개한 제임스 딜링엄 영 부인이 그를 “짐”이라고 부르며 꼭 안아 주었다.
+Which is all very good.
+= 다 아주 좋은 일이다.
+
+Della finished her cry and attended to her cheeks with the powder rag.
+= 델라는 울음을 그치고 분첩으로 볼을 매만졌다.
+~ rag=헝겊 조각
+* attended to=~을 손보았다:attend는 "참석하다"지만 attend to는 "처리하다, 돌보다"예요.
+She stood by the window and looked out dully at a gray cat walking a gray fence in a gray backyard.
+= 창가에 서서, 회색 뒷마당의 회색 울타리 위를 걸어가는 회색 고양이를 멍하니 내다보았다.
+~ dully=멍하니
+Tomorrow would be Christmas Day, and she had only $1.87 with which to buy Jim a present.
+= 내일이 크리스마스인데, 짐에게 줄 선물을 살 돈이 1달러 87센트뿐이었다.
+She had been saving every penny she could for months, with this result.
+= 몇 달 동안 한 푼이라도 아껴 모은 결과가 이것이었다.
+Twenty dollars a week doesn’t go far.
+= 일주일에 20달러로는 얼마 버티지 못한다.
+* doesn’t go far=(돈이) 얼마 못 간다:돈이나 물건이 오래 버티지 못하고 금방 떨어진다는 말이에요.
+Expenses had been greater than she had calculated.
+= 쓴 돈은 계산했던 것보다 많았다.
+~ expenses=지출; calculated=계산했다
+They always are.
+= 늘 그런 법이다.
+Only $1.87 to buy a present for Jim.
+= 짐에게 줄 선물을 살 돈이 겨우 1달러 87센트라니.
+Her Jim.
+= 그녀의 짐에게.
+Many a happy hour she had spent planning for something nice for him.
+= 짐에게 줄 근사한 것을 궁리하며 델라는 행복한 시간을 참 많이도 보냈다.
+* Many a=수많은:many a 뒤에는 단수 명사가 와요. 지금은 글에서나 보는 옛스러운 말이에요.
+Something fine and rare and sterling—something just a little bit near to being worthy of the honor of being owned by Jim.
+= 멋지고 드물고 순수한 것, 짐의 것이 되는 영광에 조금이라도 어울릴 만한 것을.
+~ rare=드문; sterling=순수한, 훌륭한; honor=영광
+* worthy of=~을 받을 만한:그만한 가치나 자격이 있다는 말이에요.
+
+#
+There was a pier glass between the windows of the room.
+= 방의 두 창문 사이에는 길쭉한 벽 거울이 있었다.
+~ pier=창문 사이 벽
+Perhaps you have seen a pier glass in an $8 flat.
+= 8달러짜리 아파트에서 그런 거울을 본 적이 있을지도 모르겠다.
+A very thin and very agile person may, by observing his reflection in a rapid sequence of longitudinal strips, obtain a fairly accurate conception of his looks.
+= 아주 마르고 아주 날랜 사람이라면, 세로로 길게 조각난 자기 모습을 빠르게 이어 보면서 제 모습을 꽤 정확히 알 수 있다.
+~ agile=날랜; observing=살펴보면서; reflection=비친 모습; rapid=빠른; sequence=이어짐; longitudinal=세로의; strips=길쭉한 조각들; obtain=얻다; fairly=꽤; accurate=정확한; conception=머릿속 그림
+Della, being slender, had mastered the art.
+= 날씬한 델라는 그 기술에 통달해 있었다.
+~ slender=날씬한; mastered=완전히 익혔다
+
+Suddenly she whirled from the window and stood before the glass.
+= 갑자기 델라는 창가에서 휙 돌아서서 거울 앞에 섰다.
+~ whirled=휙 돌았다
+Her eyes were shining brilliantly, but her face had lost its color within twenty seconds.
+= 눈은 환하게 빛났지만, 얼굴은 20초도 안 되어 핏기를 잃었다.
+~ brilliantly=환하게
+Rapidly she pulled down her hair and let it fall to its full length.
+= 델라는 재빨리 머리를 풀어 끝까지 늘어뜨렸다.
+~ rapidly=재빨리
+
+Now, there were two possessions of the James Dillingham Youngs in which they both took a mighty pride.
+= 제임스 딜링엄 영 부부에게는 둘 다 무척 자랑스러워하는 보물이 두 가지 있었다.
+~ possessions=가진 물건들; mighty=대단한
+* took a mighty pride=몹시 자랑스러워했다:take pride in은 "~을 자랑스러워하다"예요. 이 문장에서는 in이 앞의 in which로 갔어요.
+One was Jim’s gold watch that had been his father’s and his grandfather’s.
+= 하나는 할아버지와 아버지를 거쳐 짐에게 내려온 금시계였다.
+The other was Della’s hair.
+= 다른 하나는 델라의 머리카락이었다.
+Had the queen of Sheba lived in the flat across the airshaft, Della would have let her hair hang out the window some day to dry just to depreciate Her Majesty’s jewels and gifts.
+= 시바의 여왕이 통풍구 건너편 아파트에 살았다면, 델라는 여왕의 보석과 선물이 초라해 보이도록 언젠가 머리를 창밖으로 늘어뜨려 말렸을 것이다.
+~ airshaft=건물 안의 통풍구; depreciate=가치를 떨어뜨리다; jewels=보석
+* Had the queen of Sheba lived=시바의 여왕이 살았다면:If the queen had lived에서 if를 빼고 had를 앞으로 보낸 꼴이에요.
+Had King Solomon been the janitor, with all his treasures piled up in the basement, Jim would have pulled out his watch every time he passed, just to see him pluck at his beard from envy.
+= 솔로몬 왕이 건물 관리인이고 온갖 보물을 지하실에 쌓아 두었다면, 짐은 왕이 부러워서 수염을 잡아 뜯는 꼴을 보려고 지나갈 때마다 시계를 꺼냈을 것이다.
+~ janitor=건물 관리인; treasures=보물들; piled=쌓인; basement=지하실; pluck=잡아 뜯다; beard=턱수염; envy=부러움
+
+So now Della’s beautiful hair fell about her rippling and shining like a cascade of brown waters.
+= 이제 델라의 아름다운 머리가 갈색 폭포처럼 물결치고 반짝이며 온몸에 흘러내렸다.
+~ rippling=물결치는; cascade=폭포
+It reached below her knee and made itself almost a garment for her.
+= 무릎 아래까지 내려와 거의 옷처럼 몸을 감쌌다.
+~ garment=옷
+And then she did it up again nervously and quickly.
+= 그러고는 초조한 손길로 얼른 머리를 다시 올렸다.
+~ nervously=초조하게
+Once she faltered for a minute and stood still while a tear or two splashed on the worn red carpet.
+= 한번은 잠깐 머뭇거리며 가만히 서 있었고, 눈물 한두 방울이 낡은 빨간 카펫 위에 떨어졌다.
+~ faltered=머뭇거렸다; splashed=뚝 떨어졌다; worn=닳은, 낡은
+
+#
+On went her old brown jacket; on went her old brown hat.
+= 낡은 갈색 재킷을 걸치고, 낡은 갈색 모자를 썼다.
+* On went her old brown jacket=낡은 갈색 재킷을 걸쳤다:on을 맨 앞으로 보내고 주어와 동사를 바꿔, 서둘러 걸치는 모습을 생생하게 그렸어요.
+With a whirl of skirts and with the brilliant sparkle still in her eyes, she fluttered out the door and down the stairs to the street.
+= 치맛자락을 휘날리며, 여전히 눈을 반짝이면서, 문을 나와 계단을 내려가 거리로 나섰다.
+~ whirl=빙글 도는 움직임; brilliant=눈부신; sparkle=반짝임; fluttered=나풀거리며 갔다
+
+Where she stopped the sign read: “Mme. Sofronie. Hair Goods of All Kinds.”
+= 델라가 걸음을 멈춘 곳의 간판에는 “마담 소프로니. 각종 머리 제품”이라고 적혀 있었다.
+One flight up Della ran, and collected herself, panting.
+= 델라는 한 층을 뛰어 올라가 숨을 헐떡이며 마음을 가라앉혔다.
+~ panting=숨을 헐떡이며
+* collected herself=마음을 가라앉혔다:흩어진 자기를 모은다는 말로, 흥분이나 놀람을 다스린다는 뜻이에요.
+Madame, large, too white, chilly, hardly looked the “Sofronie.”
+= 몸집이 크고 지나치게 희며 쌀쌀맞은 부인은 “소프로니”라는 이름과 영 어울리지 않았다.
+~ chilly=쌀쌀맞은
+
+“Will you buy my hair?” asked Della.
+= “제 머리카락 사시겠어요?” 델라가 물었다.
+
+“I buy hair,” said Madame.
+= “사지.” 부인이 말했다.
+“Take yer hat off and let’s have a sight at the looks of it.”
+= “모자 벗고 어디 한번 봅시다.”
+~ yer=your를 소리 나는 대로 적은 말
+* have a sight at=한번 보다:지금은 take a look at이라고 해요. 부인의 말투를 살린 옛 표현이에요.
+
+Down rippled the brown cascade.
+= 갈색 폭포가 물결치며 흘러내렸다.
+~ rippled=물결쳤다
+
+“Twenty dollars,” said Madame, lifting the mass with a practised hand.
+= “20달러.” 부인이 익숙한 손으로 머리채를 들어 올리며 말했다.
+~ mass=덩어리; practised=능숙한
+
+“Give it to me quick,” said Della.
+= “얼른 주세요.” 델라가 말했다.
+
+Oh, and the next two hours tripped by on rosy wings.
+= 아, 그다음 두 시간은 장밋빛 날개를 타고 지나갔다.
+~ tripped=가볍게 지나갔다; rosy=장밋빛의
+Forget the hashed metaphor.
+= 어설프게 뒤섞인 비유는 잊어 주기 바란다.
+~ hashed=뒤죽박죽된; metaphor=비유
+She was ransacking the stores for Jim’s present.
+= 델라는 짐의 선물을 찾아 온 가게를 뒤지고 있었다.
+~ ransacking=샅샅이 뒤지는
+
+She found it at last.
+= 마침내 찾아냈다.
+It surely had been made for Jim and no one else.
+= 다른 누구도 아닌 짐을 위해 만들어진 것이 틀림없었다.
+There was no other like it in any of the stores, and she had turned all of them inside out.
+= 어느 가게에도 그런 것은 없었다. 델라는 모든 가게를 샅샅이 뒤집어 놓은 참이었다.
+* turned all of them inside out=모조리 샅샅이 뒤졌다:turn ~ inside out은 원래 "안팎을 뒤집다"예요. 구석구석 찾았다는 말로도 써요.
+It was a platinum fob chain simple and chaste in design, properly proclaiming its value by substance alone and not by meretricious ornamentation—as all good things should do.
+= 단순하고 품위 있는 모양의 백금 시곗줄이었다. 좋은 것이 모두 그래야 하듯, 번지르르한 장식이 아니라 오직 본바탕으로 제 가치를 알리는 물건이었다.
+~ platinum=백금; fob=회중시계 줄; chaste=군더더기 없이 단정한; proclaiming=알리는; substance=본바탕; meretricious=겉만 번지르르한; ornamentation=장식
+It was even worthy of The Watch.
+= 바로 그 시계에도 어울릴 만했다.
+As soon as she saw it she knew that it must be Jim’s.
+= 보자마자 짐의 것이어야 한다는 것을 알았다.
+* As soon as=~하자마자:앞의 일이 끝나고 곧바로 다음 일이 일어날 때 써요.
+It was like him.
+= 그것은 짐을 닮아 있었다.
+Quietness and value—the description applied to both.
+= 차분함과 가치. 그 말은 둘 다에 들어맞았다.
+~ description=묘사; applied=들어맞았다
+Twenty-one dollars they took from her for it, and she hurried home with the 87 cents.
+= 값으로 21달러를 치르고, 델라는 87센트를 들고 서둘러 집으로 돌아왔다.
+With that chain on his watch Jim might be properly anxious about the time in any company.
+= 시계에 그 줄을 달면 짐은 누구 앞에서든 당당하게 시간을 궁금해할 수 있을 것이다.
+~ properly=제대로, 당당하게; anxious=몹시 마음 쓰는
+Grand as the watch was, he sometimes looked at it on the sly on account of the old leather strap that he used in place of a chain.
+= 시계는 훌륭했지만, 시곗줄 대신 쓰는 낡은 가죽끈 때문에 짐은 가끔 시계를 몰래 들여다보곤 했다.
+~ strap=끈
+* Grand as the watch was=시계는 훌륭했지만:형용사 + as + 주어 + 동사는 "비록 ~이지만"이에요.
+* on the sly=몰래:남이 눈치채지 못하게 한다는 말이에요.
+* on account of=~ 때문에:because of와 같은 뜻으로 조금 더 글에 가까운 말이에요.
+
+#
+When Della reached home her intoxication gave way a little to prudence and reason.
+= 집에 돌아오자 들뜬 마음은 조금씩 신중함과 이성에 자리를 내주었다.
+~ intoxication=(취한 듯) 들뜬 상태; prudence=신중함; reason=이성
+* gave way=자리를 내주었다:앞의 것이 물러나고 to 뒤의 것이 대신 들어서는 거예요.
+She got out her curling irons and lighted the gas and went to work repairing the ravages made by generosity added to love.
+= 델라는 머리 마는 인두를 꺼내고 가스에 불을 붙인 뒤, 사랑에 너그러움이 더해져 생긴 참상을 손보기 시작했다.
+~ curling=머리를 마는; irons=인두; ravages=참상, 망가진 자리; generosity=너그러움
+Which is always a tremendous task, dear friends—a mammoth task.
+= 친애하는 벗들이여, 그것은 언제나 엄청난 일이다. 어마어마한 일이다.
+~ tremendous=엄청난; mammoth=매머드처럼 거대한
+
+Within forty minutes her head was covered with tiny, close-lying curls that made her look wonderfully like a truant schoolboy.
+= 40분도 안 되어 머리는 촘촘하고 자잘한 곱슬로 뒤덮였고, 영락없이 수업을 빼먹은 남자아이처럼 보였다.
+~ truant=수업을 빼먹은
+She looked at her reflection in the mirror long, carefully, and critically.
+= 델라는 거울에 비친 자기 모습을 오래, 꼼꼼히, 따지듯 바라보았다.
+~ critically=따져 보듯
+
+“If Jim doesn’t kill me,” she said to herself, “before he takes a second look at me, he’ll say I look like a Coney Island chorus girl.
+= 델라는 혼잣말을 했다. “짐이 나를 다시 한번 보기도 전에 죽이지만 않는다면, 코니아일랜드의 합창단 아가씨 같다고 하겠지.
+* takes a second look=다시 한번 보다:처음 본 뒤에 이상하거나 궁금해서 다시 보는 거예요.
+But what could I do—oh! what could I do with a dollar and eighty-seven cents?”
+= 하지만 어쩔 수 있었겠어. 아! 1달러 87센트로 뭘 할 수 있었겠어?”
+
+At 7 o’clock the coffee was made and the frying-pan was on the back of the stove hot and ready to cook the chops.
+= 7시에 커피가 준비되었고, 프라이팬은 고기를 구울 수 있게 스토브 안쪽에서 달궈져 있었다.
+~ chops=뼈가 붙은 고기 조각
+
+Jim was never late.
+= 짐은 늦는 법이 없었다.
+Della doubled the fob chain in her hand and sat on the corner of the table near the door that he always entered.
+= 델라는 시곗줄을 반으로 접어 손에 쥐고, 짐이 늘 들어오는 문 가까이 식탁 모서리에 앉았다.
+~ doubled=반으로 접었다
+Then she heard his step on the stair away down on the first flight, and she turned white for just a moment.
+= 이윽고 저 아래 첫 번째 계단에서 그의 발소리가 들리자, 델라는 잠깐 얼굴이 하얘졌다.
+~ flight=한 층의 계단
+* turned white=얼굴이 하얗게 질렸다:turn 뒤에 색을 쓰면 얼굴빛이 그렇게 바뀐다는 말이에요.
+She had a habit of saying a little silent prayer about the simplest everyday things, and now she whispered: “Please God, make him think I am still pretty.”
+= 델라는 아주 사소한 일상의 일에도 속으로 짧은 기도를 올리는 버릇이 있었는데, 지금은 이렇게 속삭였다. “하느님, 제발 그이가 아직 저를 예쁘다고 생각하게 해 주세요.”
+~ silent=소리 없는; prayer=기도; whispered=속삭였다
+* had a habit of=~하는 버릇이 있었다:of 뒤에 동사의 -ing 꼴이 와요.
+
+The door opened and Jim stepped in and closed it.
+= 문이 열리고 짐이 들어와 문을 닫았다.
+He looked thin and very serious.
+= 그는 여위고 아주 심각해 보였다.
+Poor fellow, he was only twenty-two—and to be burdened with a family!
+= 가엾게도, 겨우 스물두 살인데 한 가정을 짊어져야 하다니!
+~ burdened=짐을 진
+He needed a new overcoat and he was without gloves.
+= 새 외투가 필요했고, 장갑도 없었다.
+~ overcoat=외투
+
+#
+Jim stopped inside the door, as immovable as a setter at the scent of quail.
+= 짐은 문 안에 멈춰 섰다. 메추라기 냄새를 맡은 사냥개처럼 꼼짝하지 않았다.
+~ immovable=꼼짝하지 않는; setter=사냥개의 한 종류; scent=냄새; quail=메추라기
+His eyes were fixed upon Della, and there was an expression in them that she could not read, and it terrified her.
+= 눈은 델라에게 못 박혀 있었고, 그 안에는 델라가 읽을 수 없는 표정이 있어 델라는 겁이 났다.
+~ terrified=겁나게 했다
+* fixed upon=~에 고정된:눈을 떼지 않고 그것만 본다는 말이에요. upon은 on과 같은 뜻이에요.
+It was not anger, nor surprise, nor disapproval, nor horror, nor any of the sentiments that she had been prepared for.
+= 분노도, 놀라움도, 못마땅함도, 공포도, 델라가 각오했던 그 어떤 감정도 아니었다.
+~ disapproval=못마땅함; horror=공포; sentiments=감정들
+* prepared for=~에 대비한:미리 마음을 먹거나 준비한 상태예요.
+He simply stared at her fixedly with that peculiar expression on his face.
+= 그는 그저 그 묘한 표정으로 델라를 뚫어지게 바라볼 뿐이었다.
+~ stared=빤히 보았다; fixedly=뚫어지게; peculiar=묘한
+
+Della wriggled off the table and went for him.
+= 델라는 꼼지락거리며 식탁에서 내려와 그에게 다가갔다.
+~ wriggled=꼼지락거리며 움직였다
+
+“Jim, darling,” she cried, “don’t look at me that way.
+= “짐, 여보.” 델라가 외쳤다. “그렇게 쳐다보지 말아요.
+I had my hair cut off and sold because I couldn’t have lived through Christmas without giving you a present.
+= 머리카락을 잘라서 팔았어요. 당신에게 선물을 못 주고는 크리스마스를 넘길 수가 없었거든요.
+* had my hair cut off=머리를 잘랐다:have + 물건 + 과거분사는 남에게 맡겨서 했다는 말이에요.
+It’ll grow out again—you won’t mind, will you?
+= 머리는 또 자랄 거예요. 괜찮죠, 네?
+* grow out=(머리가) 다시 길게 자라다:자른 머리가 길어 나온다는 말이에요.
+I just had to do it.
+= 꼭 그래야만 했어요.
+My hair grows awfully fast.
+= 내 머리는 정말 빨리 자라요.
+~ awfully=정말, 몹시
+Say ‘Merry Christmas!’ Jim, and let’s be happy.
+= ‘메리 크리스마스!’라고 해 줘요, 짐. 그리고 우리 즐겁게 보내요.
+You don’t know what a nice—what a beautiful, nice gift I’ve got for you.”
+= 내가 얼마나 좋은, 얼마나 아름답고 좋은 선물을 준비했는지 당신은 모를 거예요.”
+
+“You’ve cut off your hair?” asked Jim, laboriously, as if he had not arrived at that patent fact yet even after the hardest mental labor.
+= “머리를 잘랐다고?” 짐이 힘겹게 물었다. 머리를 아무리 쥐어짜도 그 뻔한 사실을 아직 깨닫지 못한 사람 같았다.
+~ laboriously=힘겹게; patent=뻔한, 분명한; labor=힘든 일
+
+“Cut it off and sold it,” said Della.
+= “잘라서 팔았어요.” 델라가 말했다.
+“Don’t you like me just as well, anyhow?
+= “그래도 나를 똑같이 좋아하죠?
+~ anyhow=어쨌든
+I’m me without my hair, ain’t I?”
+= 머리가 없어도 나는 나잖아요, 안 그래요?”
+~ ain’t=aren’t·isn’t를 편하게 쓴 말
+
+Jim looked about the room curiously.
+= 짐은 이상하다는 듯 방 안을 둘러보았다.
+~ curiously=이상하다는 듯
+
+“You say your hair is gone?” he said, with an air almost of idiocy.
+= “머리카락이 없어졌다고?” 그가 거의 바보 같은 얼굴로 말했다.
+~ idiocy=바보 같음
+
+“You needn’t look for it,” said Della.
+= “찾지 않아도 돼요.” 델라가 말했다.
+“It’s sold, I tell you—sold and gone, too.
+= “팔았다니까요. 팔아서 이제 없어요.
+It’s Christmas Eve, boy.
+= 크리스마스이브잖아요, 여보.
+Be good to me, for it went for you.
+= 나한테 잘해 줘요. 당신을 위해 잘랐으니까.
+Maybe the hairs of my head were numbered,” she went on with sudden serious sweetness, “but nobody could ever count my love for you.
+= 내 머리카락이 몇 올인지는 셀 수 있을지 몰라도,” 델라는 갑자기 진지하고 다정하게 말을 이었다. “당신을 향한 내 사랑은 아무도 셀 수 없을 거예요.
+~ numbered=수가 세어진
+* went on=말을 이었다:하던 일이나 말을 계속한다는 뜻이에요.
+Shall I put the chops on, Jim?”
+= 고기 올릴까요, 짐?”
+
+#
+Out of his trance Jim seemed quickly to wake.
+= 짐은 금세 멍한 상태에서 깨어난 듯했다.
+~ trance=넋이 나간 상태
+He enfolded his Della.
+= 그는 델라를 품에 안았다.
+~ enfolded=품에 안았다
+For ten seconds let us regard with discreet scrutiny some inconsequential object in the other direction.
+= 우리는 10초 동안 반대쪽에 있는 별것 아닌 물건이나 점잖게 살펴보기로 하자.
+~ discreet=점잖은, 신중한; scrutiny=꼼꼼히 살핌; inconsequential=하찮은
+Eight dollars a week or a million a year—what is the difference?
+= 일주일에 8달러든 일 년에 백만 달러든, 무슨 차이가 있겠는가?
+A mathematician or a wit would give you the wrong answer.
+= 수학자나 재치 있는 사람에게 물으면 틀린 답을 할 것이다.
+~ mathematician=수학자; wit=재치 있는 사람
+The magi brought valuable gifts, but that was not among them.
+= 동방 박사들은 값진 선물을 가져왔지만, 그 답은 그 안에 없었다.
+~ magi=동방 박사들; valuable=값진
+This dark assertion will be illuminated later on.
+= 이 알쏭달쏭한 말은 나중에 밝혀질 것이다.
+~ assertion=주장; illuminated=밝혀지는
+
+Jim drew a package from his overcoat pocket and threw it upon the table.
+= 짐은 외투 주머니에서 꾸러미를 꺼내 식탁 위에 던졌다.
+~ package=꾸러미; threw=던졌다
+
+“Don’t make any mistake, Dell,” he said, “about me.
+= “오해하지 마, 델.” 그가 말했다.
+* Don’t make any mistake=오해하지 마:"실수하지 마"가 아니라 "분명히 알아 둬"라는 말이에요.
+I don’t think there’s anything in the way of a haircut or a shave or a shampoo that could make me like my girl any less.
+= “머리를 자르든 밀든 감든, 그런 걸로 내가 당신을 덜 좋아하게 될 일은 없어.
+~ haircut=머리 자르기; shave=면도
+But if you’ll unwrap that package you may see why you had me going a while at first.”
+= 하지만 그 꾸러미를 풀어 보면, 내가 왜 처음에 한동안 멍했는지 알게 될 거야.”
+~ unwrap=(포장을) 풀다
+* had me going=나를 어리둥절하게 했다:상대가 한 일에 깜빡 속거나 마음이 흔들렸을 때 쓰는 말이에요.
+
+White fingers and nimble tore at the string and paper.
+= 하얗고 날랜 손가락이 끈과 종이를 뜯었다.
+~ nimble=날랜; tore=뜯었다; string=끈
+And then an ecstatic scream of joy; and then, alas! a quick feminine change to hysterical tears and wails, necessitating the immediate employment of all the comforting powers of the lord of the flat.
+= 그러자 기쁨에 넘친 환호성, 그리고 아! 곧바로 여자답게 눈물과 통곡으로 바뀌어, 이 집 가장은 있는 힘을 다해 달래 주어야 했다.
+~ ecstatic=기뻐 어쩔 줄 모르는; scream=비명, 환호; hysterical=걷잡을 수 없는; wails=통곡; necessitating=필요하게 만드는; immediate=즉각적인; employment=사용; comforting=위로하는
+
+For there lay The Combs—the set of combs, side and back, that Della had worshipped long in a Broadway window.
+= 거기 놓인 것은 머리빗, 델라가 브로드웨이 진열창에서 오랫동안 동경해 온 옆머리와 뒷머리용 빗 세트였기 때문이다.
+~ combs=머리빗들; worshipped=몹시 동경했다
+Beautiful combs, pure tortoise shell, with jewelled rims—just the shade to wear in the beautiful vanished hair.
+= 테두리에 보석이 박힌, 진짜 거북 등딱지로 만든 아름다운 빗이었다. 사라진 그 아름다운 머리에 꽂으면 꼭 어울릴 빛깔이었다.
+~ tortoise=거북; shell=등딱지; jewelled=보석이 박힌; rims=테두리; shade=빛깔; vanished=사라진
+They were expensive combs, she knew, and her heart had simply craved and yearned over them without the least hope of possession.
+= 비싼 빗이라는 것을 알기에, 가질 수 있으리라는 희망은 조금도 없이 그저 마음속으로 애타게 갖고 싶어 하던 것이었다.
+~ craved=몹시 갖고 싶어 했다; yearned=애타게 바랐다; possession=가지는 것
+And now, they were hers, but the tresses that should have adorned the coveted adornments were gone.
+= 그런데 이제 그 빗은 델라의 것이 되었지만, 그토록 바라던 장식을 꽂아야 할 머리채가 없었다.
+~ tresses=긴 머리채; adorned=꾸몄다; coveted=탐내던; adornments=장식들
+* should have adorned=꾸몄어야 할:should have + 과거분사는 그랬어야 하는데 그러지 못했다는 아쉬움이에요.
+
+#
+But she hugged them to her bosom, and at length she was able to look up with dim eyes and a smile and say: “My hair grows so fast, Jim!”
+= 그래도 델라는 빗을 가슴에 꼭 안았고, 마침내 눈물 어린 눈으로 미소를 지으며 올려다보고 말했다. “내 머리는 정말 빨리 자라요, 짐!”
+~ hugged=꼭 안았다; bosom=가슴; dim=흐릿한
+* at length=마침내:시간이 꽤 지난 뒤에야 일어났다는 말이에요.
+
+And then Della leaped up like a little singed cat and cried, “Oh, oh!”
+= 그러다 델라는 털을 그슬린 새끼 고양이처럼 펄쩍 뛰며 외쳤다. “아, 아!”
+~ leaped=펄쩍 뛰었다; singed=불에 그슬린
+
+Jim had not yet seen his beautiful present.
+= 짐은 아직 자기의 아름다운 선물을 보지 못했다.
+She held it out to him eagerly upon her open palm.
+= 델라는 손바닥을 펴서 그것을 짐에게 냉큼 내밀었다.
+~ eagerly=간절하게; palm=손바닥
+* held it out=그것을 내밀었다:hold out은 받으라고 손을 뻗어 내미는 거예요.
+The dull precious metal seemed to flash with a reflection of her bright and ardent spirit.
+= 은은한 빛의 귀금속이 델라의 밝고 뜨거운 마음을 비추어 반짝이는 것 같았다.
+~ precious=귀한; metal=금속; flash=번쩍이다; ardent=열렬한; spirit=마음
+
+“Isn’t it a dandy, Jim?
+= “멋지지 않아요, 짐?
+~ dandy=아주 멋진 것
+I hunted all over town to find it.
+= 찾느라 온 시내를 뒤졌어요.
+* hunted all over town=온 시내를 뒤졌다:hunt for처럼 꼭 찾으려고 여기저기 돌아다녔다는 말이에요.
+You’ll have to look at the time a hundred times a day now.
+= 이제 하루에 백 번은 시간을 봐야 할 거예요.
+Give me your watch.
+= 시계 줘 봐요.
+I want to see how it looks on it.”
+= 달면 어떤지 보고 싶어요.”
+
+Instead of obeying, Jim tumbled down on the couch and put his hands under the back of his head and smiled.
+= 짐은 그 말대로 하는 대신 소파에 털썩 누워, 두 손을 머리 뒤에 받치고 빙그레 웃었다.
+~ obeying=시키는 대로 하는 것; tumbled=털썩 쓰러졌다
+
+“Dell,” said he, “let’s put our Christmas presents away and keep ’em a while.
+= “델.” 그가 말했다. “우리 크리스마스 선물은 치워 두고 얼마간 간직하자.
+* put our Christmas presents away=크리스마스 선물을 치워 두다:put away는 쓰지 않을 때 제자리에 넣어 두는 거예요.
+They’re too nice to use just at present.
+= 지금 바로 쓰기에는 너무 좋은 것들이야.
+* too nice to use=쓰기에는 너무 좋은:too ~ to …는 "너무 ~해서 …할 수 없다"예요.
+I sold the watch to get the money to buy your combs.
+= 당신 빗을 살 돈을 마련하려고 시계를 팔았어.
+And now suppose you put the chops on.”
+= 자, 이제 고기를 올리는 게 어때?”
+
+The magi, as you know, were wise men—wonderfully wise men—who brought gifts to the Babe in the manger.
+= 알다시피 동방 박사들은 현명한 사람들, 놀랍도록 현명한 사람들이었고, 구유에 누운 아기에게 선물을 가져왔다.
+~ manger=구유
+They invented the art of giving Christmas presents.
+= 크리스마스 선물을 주는 풍습을 그들이 만들어 냈다.
+~ invented=만들어 냈다
+Being wise, their gifts were no doubt wise ones, possibly bearing the privilege of exchange in case of duplication.
+= 현명한 사람들이니 선물도 분명 현명한 것이었을 테고, 똑같은 것이 겹치면 바꿀 수 있는 권리까지 딸려 있었을지 모른다.
+~ privilege=특별한 권리; exchange=교환; duplication=똑같은 것이 겹침
+* Being wise=현명하기에:Because they were wise를 줄인 꼴이에요.
+* in case of=~할 경우에:뒤에 명사가 오고, 혹시 그런 일이 생기면 어떻게 하는지 말해요.
+And here I have lamely related to you the uneventful chronicle of two foolish children in a flat who most unwisely sacrificed for each other the greatest treasures of their house.
+= 그리고 나는 여기서, 서로를 위해 집에서 가장 귀한 보물을 참으로 어리석게 희생한 아파트의 두 철부지 이야기를, 별다를 것도 없이 서툴게 늘어놓았다.
+~ lamely=서툴게; related=이야기했다; uneventful=별일 없는; chronicle=이야기, 기록; unwisely=어리석게; sacrificed=희생했다; treasures=보물들
+But in a last word to the wise of these days let it be said that of all who give gifts these two were the wisest.
+= 그러나 오늘날의 현명한 이들에게 마지막으로 한마디 하자면, 선물을 주는 모든 사람 가운데 이 두 사람이 가장 현명했다.
+Of all who give and receive gifts, such as they are wisest.
+= 선물을 주고받는 모든 사람 가운데 이런 이들이 가장 현명하다.
+Everywhere they are wisest.
+= 어디에서나 그들이 가장 현명하다.
+They are the magi.
+= 그들이 바로 동방 박사다.

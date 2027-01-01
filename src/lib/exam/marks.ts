@@ -2,7 +2,7 @@ import type { RecordIndex } from "./records.ts";
 
 /**
  * 이 폰 기록의 표시(localStorage) — 누구 계정 것인지, 줄마다 언제 바뀌었는지(지웠으면 음수).
- * 기록을 쓰는 곳(items·scripts·opic/store·scenes·vocabulary)이 바꿀 때마다 남기고, 계정과 맞추는 것은 sync.ts.
+ * 기록을 쓰는 곳(items·scripts·opic/store·scenes·reading·vocabulary)이 바꿀 때마다 남기고, 계정과 맞추는 것은 sync.ts.
  */
 const KEY = "examMarks.v1";
 export type Marks = { owner: string | null; rows: RecordIndex };

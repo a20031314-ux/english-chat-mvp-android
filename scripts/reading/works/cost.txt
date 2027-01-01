@@ -1,0 +1,50 @@
+kind: book
+title: Principles of Economics
+author: OpenStax
+year: 2018
+url: https://openstax.org/details/books/principles-economics-2e
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 2
+topic: society
+words: academic
+grammar: if relative
+
+# Opportunity Cost
+Economists use the term opportunity cost to indicate what one must give up to obtain what he or she desires.
+= 경제학자는 바라는 것을 얻기 위해 포기해야 하는 것을 가리켜 기회비용이라는 말을 쓴다.
+~ economists=경제학자들; term=용어; opportunity=기회; indicate=가리키다; obtain=얻다; desires=바란다
+* give up=포기하다:가지고 있거나 할 수 있는 것을 내려놓는다는 말이에요.
+The idea behind opportunity cost is that the cost of one item is the lost opportunity to do or consume something else.
+= 기회비용의 바탕이 되는 생각은, 어떤 것의 비용이란 다른 것을 하거나 쓸 기회를 잃는 것이라는 점이다.
+~ item=물건, 항목; consume=쓰다, 소비하다
+In short, opportunity cost is the value of the next best alternative.
+= 간단히 말해, 기회비용은 그다음으로 좋은 선택지의 가치다.
+~ value=가치; alternative=다른 선택지
+* In short=간단히 말해:앞의 긴 설명을 한마디로 줄일 때 써요.
+For Alphonso, the opportunity cost of a burger is the four bus tickets he would have to give up.
+= 알폰소에게 햄버거의 기회비용은 포기해야 할 버스표 네 장이다.
+He would decide whether or not to choose the burger depending on whether the value of the burger exceeds the value of the forgone alternative—in this case, bus tickets.
+= 알폰소는 햄버거의 가치가 포기한 선택지, 곧 버스표의 가치보다 큰지에 따라 햄버거를 고를지 말지 정할 것이다.
+~ exceeds=넘어선다; forgone=포기한
+* depending on=~에 따라:조건이 바뀌면 결과도 바뀐다는 말이에요.
+Since people must choose, they inevitably face tradeoffs in which they have to give up things they desire to obtain other things they desire more.
+= 사람은 선택할 수밖에 없기에, 더 바라는 것을 얻으려고 다른 바라는 것을 포기해야 하는 상황에 반드시 부딪힌다.
+~ inevitably=피할 수 없이; tradeoffs=하나를 얻으면 하나를 잃는 관계; obtain=얻다
+
+A fundamental principle of economics is that every choice has an opportunity cost.
+= 경제학의 기본 원칙은 모든 선택에 기회비용이 있다는 것이다.
+~ fundamental=기본이 되는; principle=원칙; economics=경제학
+If you sleep through your economics class, the opportunity cost is the learning you miss from not attending class.
+= 경제학 수업 시간에 잠을 자면, 기회비용은 수업을 듣지 않아 놓친 배움이다.
+~ attending=참석하는
+* sleep through=~ 내내 자다:그 일이 벌어지는 동안 계속 자서 놓친다는 말이에요.
+If you spend your income on video games, you cannot spend it on movies.
+= 번 돈을 비디오 게임에 쓰면 영화에는 쓸 수 없다.
+~ income=수입
+If you choose to marry one person, you give up the opportunity to marry anyone else.
+= 한 사람과 결혼하기로 하면 다른 사람과 결혼할 기회를 포기하는 것이다.
+~ marry=결혼하다
+In short, opportunity cost is all around us and part of human existence.
+= 간단히 말해, 기회비용은 우리 주변 어디에나 있고 사람이 살아가는 일의 일부다.
+~ existence=존재, 살아감

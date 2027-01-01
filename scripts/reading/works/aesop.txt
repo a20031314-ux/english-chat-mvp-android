@@ -1,0 +1,240 @@
+kind: book
+title: Aesop’s Fables
+author: Joseph Jacobs
+year: 1894
+url: https://www.gutenberg.org/ebooks/28
+license: public domain
+level: 1
+topic: story
+words: basic
+grammar: past
+
+# The Hare and the Tortoise
+The Hare was once boasting of his speed before the other animals.
+= 토끼가 다른 동물들 앞에서 자기가 얼마나 빠른지 자랑하고 있었다.
+~ hare=산토끼; once=한번은, 어느 날; boasting=자랑하는
+“I have never yet been beaten,” said he, “when I put forth my full speed.
+= “온 힘을 다해 달리면 나는 한 번도 진 적이 없어.” 토끼가 말했다.
+~ beaten=(시합에서) 진
+* put forth=(힘을) 내다:가진 힘을 밖으로 쏟아 낸다는 말로, 글에서 주로 써요.
+I challenge any one here to race with me.”
+= “누구든 나와 달리기 시합을 해 보자.”
+~ challenge=도전하다; race=경주하다
+
+The Tortoise said quietly, “I accept your challenge.”
+= 거북이가 조용히 말했다. “그 도전을 받아들일게.”
+~ tortoise=거북; accept=받아들이다
+
+“That is a good joke,” said the Hare; “I could dance round you all the way.”
+= “재미있는 농담이네.” 토끼가 말했다. “나는 가는 내내 네 둘레를 돌며 춤출 수도 있어.”
+* all the way=끝까지 내내:출발부터 도착까지 줄곧이라는 말이에요.
+
+“Keep your boasting till you’ve beaten,” answered the Tortoise.
+= “자랑은 이긴 다음에 해.” 거북이가 대답했다.
+“Shall we race?”
+= “시합할까?”
+~ shall=~할까
+
+So a course was fixed and a start was made.
+= 그래서 길이 정해지고 시합이 시작되었다.
+~ course=달릴 길; fixed=정해진
+The Hare darted almost out of sight at once, but soon stopped and, to show his contempt for the Tortoise, lay down to have a nap.
+= 토끼는 쏜살같이 달려 금세 거의 보이지 않게 되었지만, 곧 멈춰 서서 거북이를 얕본다는 것을 보여 주려고 드러누워 낮잠을 잤다.
+~ darted=쏜살같이 달렸다; contempt=얕봄, 업신여김
+* out of sight=보이지 않는 곳에:너무 멀어지거나 가려서 더는 안 보인다는 말이에요.
+* have a nap=낮잠을 자다:take a nap이라고도 해요.
+The Tortoise plodded on and plodded on, and when the Hare awoke from his nap, he saw the Tortoise just near the winning-post and could not run up in time to save the race.
+= 거북이는 터벅터벅 걷고 또 걸었고, 잠에서 깬 토끼가 보니 거북이는 벌써 결승점 가까이에 있어서 제때 달려가 시합을 뒤집을 수 없었다.
+~ awoke=깼다
+* plodded on=터벅터벅 계속 걸었다:on은 멈추지 않고 계속한다는 뜻을 더해요.
+* in time=늦지 않게:정해진 때가 되기 전에 맞춘다는 말이에요.
+Then said the Tortoise:
+= 그러자 거북이가 말했다.
+
+“Plodding wins the race.”
+= “꾸준히 걷는 쪽이 이긴다.”
+~ plodding=꾸준히 걷는 것
+
+# The Ant and the Grasshopper
+In a field one summer’s day a Grasshopper was hopping about, chirping and singing to its heart’s content.
+= 어느 여름날 들판에서 베짱이가 폴짝폴짝 뛰고 울며 마음껏 노래하고 있었다.
+~ grasshopper=베짱이, 메뚜기; hopping=폴짝폴짝 뛰는; chirping=(벌레가) 우는
+* to its heart’s content=마음껏:하고 싶은 만큼 실컷 한다는 말이에요.
+An Ant passed by, bearing along with great toil an ear of corn he was taking to the nest.
+= 개미 한 마리가 옥수수 이삭을 힘겹게 지고 집으로 가며 지나갔다.
+~ toil=힘든 일; nest=보금자리
+* ear of corn=옥수수 한 자루:ear는 "귀" 말고 곡식의 "이삭"이라는 뜻도 있어요.
+
+“Why not come and chat with me,” said the Grasshopper, “instead of toiling and moiling in that way?”
+= “그렇게 죽어라 일하지 말고 이리 와서 나랑 이야기나 하지 그래?” 베짱이가 말했다.
+~ chat=이야기하다; toiling=힘들게 일하는; moiling=애써 일하는
+* Why not=~하는 게 어때:뒤에 동사 원형을 붙여 가볍게 권하는 말이에요.
+
+“I am helping to lay up food for the winter,” said the Ant, “and recommend you to do the same.”
+= “나는 겨울에 먹을 음식을 모으는 걸 돕고 있어. 너도 그렇게 하는 게 좋을 거야.” 개미가 말했다.
+~ recommend=권하다
+* lay up=모아 두다:나중에 쓰려고 쌓아 둔다는 옛스러운 말이에요. 지금은 store up을 더 써요.
+
+“Why bother about winter?” said the Grasshopper; “we have got plenty of food at present.”
+= “왜 겨울 걱정을 해?” 베짱이가 말했다. “지금은 먹을 게 잔뜩 있는데.”
+~ bother=신경 쓰다
+* at present=지금은:now보다 조금 점잖은 말이에요.
+* plenty of=충분히 많은:모자라지 않고 넉넉하다는 말이에요.
+But the Ant went on its way and continued its toil.
+= 그러나 개미는 제 갈 길을 가며 일을 계속했다.
+* went on its way=제 갈 길을 갔다:하던 길을 그대로 계속 갔다는 말이에요.
+When the winter came the Grasshopper had no food and found itself dying of hunger, while it saw the ants distributing every day corn and grain from the stores they had collected in the summer.
+= 겨울이 되자 베짱이는 먹을 것이 없어 굶어 죽을 지경이 되었다. 그동안 개미들은 여름에 모아 둔 곳간에서 날마다 옥수수와 곡식을 나누어 먹고 있었다.
+~ hunger=굶주림; distributing=나누어 주는; grain=곡식; stores=모아 둔 것
+Then the Grasshopper knew:
+= 그제야 베짱이는 알게 되었다.
+
+It is best to prepare for the days of necessity.
+= 어려운 날을 위해 미리 준비하는 것이 가장 좋다.
+~ necessity=꼭 필요함, 어려움
+* It is best to=~하는 것이 가장 좋다:it은 뒤의 to 이하를 대신하는 말이에요.
+
+# The Lion and the Mouse
+Once when a Lion was asleep a little Mouse began running up and down upon him; this soon wakened the Lion, who placed his huge paw upon him, and opened his big jaws to swallow him.
+= 어느 날 사자가 자고 있는데 작은 생쥐가 그 위를 오르락내리락 뛰어다녔다. 사자는 곧 잠에서 깨어 커다란 발로 생쥐를 누르고, 입을 크게 벌려 삼키려 했다.
+~ asleep=잠든; mouse=생쥐; wakened=깨웠다; huge=아주 큰; paw=(짐승의) 발; jaws=턱, 입; swallow=삼키다
+“Pardon, O King,” cried the little Mouse: “forgive me this time, I shall never forget it: who knows but what I may be able to do you a turn some of these days?”
+= “용서해 주세요, 임금님!” 작은 생쥐가 외쳤다. “이번만 용서해 주시면 절대 잊지 않을게요. 언젠가 제가 도움이 될 수 있을지 누가 알겠어요?”
+~ pardon=용서하다; forgive=용서하다
+* do you a turn=당신에게 도움이 되는 일을 하다:지금은 do you a good turn이라고 good을 넣어 말해요.
+The Lion was so tickled at the idea of the Mouse being able to help him, that he lifted up his paw and let him go.
+= 사자는 생쥐가 자기를 돕는다는 생각이 하도 우스워서, 발을 들어 생쥐를 놓아주었다.
+~ tickled=(간지럼 태우듯) 우스워진; lifted=들었다
+* let him go=그를 놓아주다:let + 사람 + 동사 원형은 "~하게 두다"예요.
+Some time after the Lion was caught in a trap, and the hunters who desired to carry him alive to the King, tied him to a tree while they went in search of a waggon to carry him on.
+= 얼마 뒤 사자가 덫에 걸렸고, 산 채로 왕에게 바치려던 사냥꾼들은 사자를 나무에 묶어 놓고 실어 갈 수레를 찾으러 갔다.
+~ trap=덫; hunters=사냥꾼들; desired=바랐다; alive=산 채로; waggon=짐수레(지금은 wagon)
+* in search of=~을 찾아서:찾으려고 나서는 길이라는 말이에요.
+Just then the little Mouse happened to pass by, and seeing the sad plight in which the Lion was, went up to him and soon gnawed away the ropes that bound the King of the Beasts.
+= 바로 그때 작은 생쥐가 우연히 지나가다가 사자의 딱한 처지를 보고 다가가, 짐승의 왕을 묶은 밧줄을 금세 갉아 끊었다.
+~ plight=딱한 처지; gnawed=갉았다; ropes=밧줄; bound=묶었다; beasts=짐승들
+* happened to=우연히 ~했다:happen to + 동사는 뜻하지 않게 그렇게 되었다는 말이에요.
+“Was I not right?” said the little Mouse.
+= “제 말이 맞았죠?” 작은 생쥐가 말했다.
+
+Little friends may prove great friends.
+= 작은 친구가 큰 친구가 될 수도 있다.
+~ prove=~임이 드러나다
+
+# The Fox and the Grapes
+One hot summer’s day a Fox was strolling through an orchard till he came to a bunch of Grapes just ripening on a vine which had been trained over a lofty branch.
+= 어느 무더운 여름날 여우가 과수원을 거닐다가, 높은 가지 위로 뻗은 덩굴에서 막 익어 가는 포도 한 송이를 보았다.
+~ strolling=거닐던; orchard=과수원; bunch=송이; grapes=포도; ripening=익어 가는; vine=덩굴; trained=(덩굴이) 타고 오르게 키운; lofty=높은
+* came to=~에 이르렀다:걷다가 어떤 곳이나 물건에 닿았다는 말이에요.
+“Just the thing to quench my thirst,” quoth he.
+= “목을 축이기에 딱 좋겠군.” 여우가 말했다.
+~ quoth=말했다(옛말); thirst=목마름
+* Just the thing=딱 좋은 것:바로 그때 필요한 물건을 만났을 때 하는 말이에요.
+* quench my thirst=갈증을 풀다:quench는 불을 끄듯 목마름을 가시게 하는 거예요.
+Drawing back a few paces, he took a run and a jump, and just missed the bunch.
+= 몇 걸음 물러나 달려와서 뛰어올랐지만, 아슬아슬하게 송이를 놓쳤다.
+~ paces=걸음; missed=놓쳤다
+* Drawing back=뒤로 물러나:뒤로 물러서면서라는 뜻으로, 문장 앞에서 뒤의 동작에 이어져요.
+Turning round again with a One, Two, Three, he jumped up, but with no greater success.
+= 다시 돌아서서 하나, 둘, 셋 하고 뛰어올랐지만 이번에도 마찬가지였다.
+Again and again he tried after the tempting morsel, but at last had to give it up, and walked away with his nose in the air, saying: “I am sure they are sour.”
+= 맛있어 보이는 그 열매를 잡으려고 몇 번이고 애썼지만 결국 포기해야 했고, 여우는 코를 치켜들고 걸어가며 말했다. “분명 신 포도일 거야.”
+~ tempting=먹고 싶게 만드는; morsel=한 입 거리; sour=신
+* Again and again=몇 번이고:같은 일을 되풀이했다는 말이에요.
+* give it up=그것을 포기하다:it은 give와 up 사이에 들어가요.
+* with his nose in the air=코를 치켜들고:잘난 체하거나 깔보는 모습이에요.
+
+It is easy to despise what you cannot get.
+= 가질 수 없는 것을 깎아내리기는 쉽다.
+~ despise=업신여기다
+
+# The Crow and the Pitcher
+A Crow, half-dead with thirst, came upon a Pitcher which had once been full of water; but when the Crow put its beak into the mouth of the Pitcher he found that only very little water was left in it, and that he could not reach far enough down to get at it.
+= 목이 말라 죽어 가던 까마귀가 한때 물이 가득했던 물병을 발견했다. 그러나 병 주둥이에 부리를 넣어 보니 물이 조금밖에 남아 있지 않아서, 아무리 해도 그 아래까지 닿을 수 없었다.
+~ crow=까마귀; pitcher=물병; beak=부리; reach=닿다
+* came upon=우연히 발견했다:찾으려던 것이 아닌데 마주쳤다는 말이에요.
+He tried, and he tried, but at last had to give up in despair.
+= 애쓰고 또 애썼지만 마침내 절망하며 포기해야 했다.
+~ despair=절망
+* at last=마침내:오래 걸리거나 여러 번 한 끝에라는 말이에요.
+Then a thought came to him, and he took a pebble and dropped it into the Pitcher.
+= 그때 한 가지 생각이 떠올랐고, 까마귀는 조약돌 하나를 물어 물병 안에 떨어뜨렸다.
+~ pebble=조약돌; dropped=떨어뜨렸다
+Then he took another pebble and dropped it into the Pitcher.
+= 그리고 조약돌을 하나 더 물어 물병 안에 떨어뜨렸다.
+Then he took another pebble and dropped that into the Pitcher.
+= 그리고 또 하나를 물어 물병 안에 떨어뜨렸다.
+Then he took another pebble and dropped that into the Pitcher.
+= 그리고 또 하나를 물어 물병 안에 떨어뜨렸다.
+Then he took another pebble and dropped that into the Pitcher.
+= 그리고 또 하나를 물어 물병 안에 떨어뜨렸다.
+Then he took another pebble and dropped that into the Pitcher.
+= 그리고 또 하나를 물어 물병 안에 떨어뜨렸다.
+At last, at last, he saw the water mount up near him, and after casting in a few more pebbles he was able to quench his thirst and save his life.
+= 마침내, 마침내 물이 가까이 차오르는 것이 보였고, 조약돌을 몇 개 더 넣은 뒤에 까마귀는 갈증을 풀고 목숨을 건졌다.
+~ mount=올라오다; casting=던지는 것; quench=(갈증을) 풀다; thirst=목마름
+
+Little by little does the trick.
+= 조금씩 하다 보면 이루어진다.
+~ trick=재주, 비결
+* Little by little=조금씩:한꺼번에가 아니라 차츰차츰이라는 말이에요.
+* does the trick=효과가 있다:그렇게 하면 원하는 대로 된다는 말이에요.
+
+# The Town Mouse and the Country Mouse
+Now you must know that a Town Mouse once upon a time went on a visit to his cousin in the country.
+= 옛날에 도시 쥐가 시골에 사는 사촌을 찾아갔다.
+~ cousin=사촌
+* once upon a time=옛날 옛적에:옛이야기를 시작할 때 쓰는 말이에요.
+* went on a visit=찾아갔다:지금은 paid a visit이나 그냥 visited를 더 써요.
+He was rough and ready, this cousin, but he loved his town friend and made him heartily welcome.
+= 이 사촌은 거칠고 꾸밈이 없었지만, 도시 친구를 사랑해서 진심으로 반겨 주었다.
+~ heartily=진심으로
+* rough and ready=거칠지만 꾸밈없는:세련되지는 않아도 그럭저럭 쓸 만하다는 말로도 써요.
+Beans and bacon, cheese and bread, were all he had to offer, but he offered them freely.
+= 내놓을 것이라고는 콩과 베이컨, 치즈와 빵이 전부였지만, 아낌없이 내놓았다.
+~ beans=콩; bacon=베이컨; offer=내놓다; freely=아낌없이
+The Town Mouse rather turned up his long nose at this country fare, and said: “I cannot understand, Cousin, how you can put up with such poor food as this, but of course you cannot expect anything better in the country; come you with me and I will show you how to live.
+= 도시 쥐는 이 시골 음식을 보고 긴 코를 찡그리며 말했다. “사촌, 어떻게 이런 형편없는 음식을 참고 먹는지 모르겠네. 하기야 시골에서 더 나은 걸 바랄 수는 없겠지. 나와 함께 가세. 사는 게 어떤 건지 보여 줄 테니.
+~ fare=음식(옛말)
+* turned up his long nose=긴 코를 찡그렸다:turn up one’s nose at은 마음에 안 들어 얕본다는 말이에요.
+* put up with=~을 참다:싫지만 불평하지 않고 견딘다는 말이에요.
+When you have been in town a week you will wonder how you could ever have stood a country life.”
+= 도시에서 일주일만 지내 보면 시골살이를 어떻게 견뎠는지 놀라게 될 걸세.”
+~ wonder=궁금해하다; stood=견뎠다
+No sooner said than done: the two mice set off for the town and arrived at the Town Mouse’s residence late at night.
+= 말이 떨어지기가 무섭게 두 쥐는 도시로 떠났고, 밤늦게 도시 쥐의 집에 도착했다.
+~ residence=사는 집
+* No sooner said than done=말이 떨어지기가 무섭게:말하자마자 바로 했다는 말이에요.
+* set off=길을 떠나다:여행이나 먼 길을 시작할 때 써요.
+“You will want some refreshment after our long journey,” said the polite Town Mouse, and took his friend into the grand dining-room.
+= “긴 여행을 했으니 뭘 좀 먹어야지.” 점잖은 도시 쥐가 말하고는 친구를 으리으리한 식당으로 데려갔다.
+~ refreshment=간단한 먹을 것; polite=예의 바른; grand=으리으리한
+There they found the remains of a fine feast, and soon the two mice were eating up jellies and cakes and all that was nice.
+= 거기에는 훌륭한 잔치 음식이 남아 있어서, 두 쥐는 곧 젤리와 케이크와 온갖 맛있는 것을 먹어 치우기 시작했다.
+~ remains=남은 것; feast=잔치
+Suddenly they heard growling and barking.
+= 갑자기 으르렁거리고 짖는 소리가 들렸다.
+~ growling=으르렁거림; barking=짖음
+“What is that?” said the Country Mouse.
+= “저게 뭐야?” 시골 쥐가 말했다.
+“It is only the dogs of the house,” answered the other.
+= “이 집 개들일 뿐이야.” 도시 쥐가 대답했다.
+“Only!” said the Country Mouse.
+= “뿐이라고!” 시골 쥐가 말했다.
+“I do not like that music at my dinner.”
+= “나는 저녁 먹을 때 저런 음악은 싫어.”
+Just at that moment the door flew open, in came two huge mastiffs, and the two mice had to scamper down and run off.
+= 바로 그때 문이 벌컥 열리더니 커다란 마스티프 두 마리가 들어왔고, 두 쥐는 허둥지둥 뛰어내려 달아나야 했다.
+~ mastiffs=덩치 큰 개의 한 종류; scamper=허둥지둥 달아나다
+* flew open=벌컥 열렸다:날아가듯 갑자기 열렸다는 말이에요.
+* in came two huge mastiffs=커다란 개 두 마리가 들어왔다:in을 앞으로 보내고 주어와 동사를 바꿔, 갑자기 나타난 느낌을 살렸어요.
+“Good-bye, Cousin,” said the Country Mouse.
+= “잘 있게, 사촌.” 시골 쥐가 말했다.
+“What! going so soon?” said the other.
+= “뭐! 벌써 가려고?” 도시 쥐가 말했다.
+“Yes,” he replied;
+= “그래.” 시골 쥐가 대답했다.
+
+“Better beans and bacon in peace than cakes and ale in fear.”
+= “두려움 속에서 먹는 케이크와 맥주보다 평화롭게 먹는 콩과 베이컨이 낫다.”
+~ peace=평화; ale=맥주의 한 종류; fear=두려움

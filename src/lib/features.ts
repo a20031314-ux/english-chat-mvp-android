@@ -1,5 +1,5 @@
 /** 하단 탭 id(AppHome `AppTab`과 같은 이름). exam = 시험, talk = 회화, scenes = 영상 회화, my = MY(내가 남긴 것), map = 홈, log = 기록. */
-export type BottomTabId = "map" | "exam" | "talk" | "scenes" | "video" | "people" | "rooms" | "log" | "my";
+export type BottomTabId = "map" | "exam" | "talk" | "scenes" | "reading" | "video" | "people" | "rooms" | "log" | "my";
 
 /**
  * 하단 탭(창구 모드 제외) — 시험이 있는 학습 언어(영어)는 시험 · 회화 · 영상 회화 · MY, 없는 언어는 홈 · 회화 · 기록(사용자 2026-12-29 · 12-31).
@@ -15,6 +15,7 @@ export function bottomTabs({ social, exam, video }: { social: boolean; exam: boo
     ...(exam ? (["scenes"] as const) : []),
     ...(social ? (["people", "rooms"] as const) : []),
     ...(video ? (["video"] as const) : []),
+    ...(exam ? (["reading"] as const) : []),
     exam ? "my" : "log",
   ];
 }

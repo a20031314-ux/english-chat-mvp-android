@@ -21,6 +21,7 @@ import { CallHost, hasRoleplay } from "@/components/CallHost";
 import { LessonHost } from "@/components/studyMap/LessonHost";
 import { ExamTab } from "@/components/exam/ExamTab";
 import { MyTab } from "@/components/MyTab";
+import { ReadingTab } from "@/components/reading/ReadingTab";
 import { ScenesTab } from "@/components/scenes/ScenesTab";
 import { hasExams } from "@/lib/exams";
 import { SoloTalkTab } from "@/components/SoloTalkTab";
@@ -65,11 +66,11 @@ const noSubscribe = () => () => {};
 /**
  * 화면 id. `roleplay`(통화)는 2026-10-23부터 탭이 아니다 — 여기 남은 것은 옛 링크(`?screen=roleplay`)·사용법 장의 이름이라서다. `openTab("roleplay")`는 탭을 바꾸지 않고 `startCall`을 보내고, 통화는 `CallHost`가 띄운다.
  */
-export type AppTab = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random" | "exam" | "log" | "scenes" | "my";
+export type AppTab = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random" | "exam" | "log" | "scenes" | "reading" | "my";
 
-const TABS: AppTab[] = ["map", "chat", "roleplay", "video", "vocab", "rooms", "people", "messages", "talk", "random", "exam", "log", "scenes", "my"];
+const TABS: AppTab[] = ["map", "chat", "roleplay", "video", "vocab", "rooms", "people", "messages", "talk", "random", "exam", "log", "scenes", "reading", "my"];
 /**
- * 하단 탭(사용자 2026-12-29): 영어는 시험(exam) · 회화(talk) · 영상 회화(scenes) · MY(my), 시험이 없는 언어는 홈(map) · 회화 · 기록(log) — lib/features.ts bottomTabs. 옛 영상 학습(video)은 남은 사람만(lib/videoOpen.ts).
+ * 하단 탭(사용자 2026-12-29): 영어는 시험(exam) · 회화(talk) · 영상 회화(scenes) · 읽기(reading) · MY(my), 시험이 없는 언어는 홈(map) · 회화 · 기록(log) — lib/features.ts bottomTabs. 옛 영상 학습(video)은 남은 사람만(lib/videoOpen.ts).
  * 회화는 튜터 목록·숙제·지난 통화(SoloTalkTab), 커뮤니티를 다시 열면 1:1·단체방까지 있는 대화 목록(MessagesTab).
  * AI 채팅은 회화 안에서 열리는 화면이라 하단에서는 회화가 켜져 보이고, 위에 "‹ 회화"가 생긴다.
  */
@@ -139,7 +140,7 @@ function AppHomeInner({
   const tabHidden = (value: AppTab): boolean => {
     if (value === "roleplay" && !roleplayAvailable) return true;
     if (PEOPLE_TABS.includes(value) && !socialFeaturesEnabled()) return true;
-    if ((value === "exam" || value === "scenes" || value === "my") && !examOn) return true;
+    if ((value === "exam" || value === "scenes" || value === "reading" || value === "my") && !examOn) return true;
     if (value === "chat" && !chatOpen) return true;
     if (value === "video" && !videoTab) return true;
     // 시험이 있는 언어에는 홈·기록이 없다(lib/exams.ts wordQuizOpen).
@@ -281,6 +282,7 @@ function AppHomeInner({
     map: ui.homeTabProfile,
     exam: ui.examTitle,
     scenes: ui.homeTabScenes,
+    reading: ui.discoverTypeReading,
     talk: talkLabel,
     video: ui.homeTabVideo,
     log: ui.fillRecords,
@@ -415,6 +417,7 @@ function AppHomeInner({
               {shownTab === "exam" ? <ExamTab ui={ui} locale={locale} /> : null}
 
               {shownTab === "scenes" ? <ScenesTab ui={ui} locale={locale} /> : null}
+              {shownTab === "reading" ? <ReadingTab ui={ui} locale={locale} /> : null}
 
               {shownTab === "my" ? <MyTab ui={ui} locale={locale} targetLanguage={targetLanguage} /> : null}
 
