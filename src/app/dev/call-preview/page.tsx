@@ -2,7 +2,7 @@
 
 /**
  * 통화·대화 화면 미리 보기(개발용, `next dev`의 /dev/call-preview) — 사람끼리 통화(RoomCallStage)와 1:1·단체방 말풍선 얼굴을
- * 계정 둘·마이크 없이 본다. ?v=dm|group|call1|call3|ai(AI 통화 — 코치 띠 &card=fix|meant|offer|passed, 띠 문구 &said=&right=&why=, 흐린 띠 &old=1, 작별 차례 끝내기 강조 &leaving=1, 튜터가 말하는 중 &speaker=tutor, 자막 &caption=1·해석 &meaning=1, 🙉·💡 숨김 &help=0)|ai-end(끝 요약 🔁, 숙제 글자·소리 &homework=1, 튜터 메모 &note=1)|ai-end(끝 요약 🔁), &lang=ko·&learn=ja 등. 앱 빌드에는 안 들어간다(build-capacitor가 /dev를 옆으로 옮김).
+ * 계정 둘·마이크 없이 본다. ?v=dm|group|call1|call3|ai(AI 통화 — 코치 띠 &card=fix|meant|offer, 띠 문구 &said=&right=&why=, 흐린 띠 &old=1, 작별 차례 끝내기 강조 &leaving=1, 튜터가 말하는 중 &speaker=tutor, 자막 &caption=1·해석 &meaning=1, 🙉·💡 숨김 &help=0)|ai-end(끝 요약, 숙제 글자·소리 &homework=1, 튜터 메모 &note=1), &lang=ko·&learn=ja 등. 앱 빌드에는 안 들어간다(build-capacitor가 /dev를 옆으로 옮김).
  */
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -39,7 +39,7 @@ function Preview() {
   const ui = resolveUiCopy(isLocale(lang) ? lang : "en", (params.get("learn") ?? "ja") as Parameters<typeof resolveUiCopy>[1]);
   const noop = () => undefined;
   const learn = params.get("learn") ?? "ja";
-  // 튜터 수업 카드 미리 보기: &card=fix|meant|offer|passed
+  // 튜터 수업 카드 미리 보기: &card=fix|meant|offer
   const cardKind = params.get("card") ?? "fix";
   const samples: Record<string, { said: string; right: string; why: string; native: string; offer: string }> = {
     ja: { said: "昨日友達を会いました", right: "昨日友達に会いました。", why: "会う는 を가 아니라 に를 써요.", native: "주말에 영화 봤어", offer: "週末に映画を見ました。" },
@@ -61,7 +61,7 @@ function Preview() {
       ? { kind: "meant" as const, said: sample.native, right: sample.offer, why: "" }
       : cardKind === "offer"
         ? { kind: "offer" as const, said: "", right: sample.offer, why: "" }
-        : { kind: "fix" as const, said: sample.said, right: sample.right, why: sample.why, passed: cardKind === "passed" };
+        : { kind: "fix" as const, said: sample.said, right: sample.right, why: sample.why, };
   const coachCard = { ...coachCardBase, ...quietMarks };
   if (v === "ai") {
     return (
@@ -81,7 +81,7 @@ function Preview() {
   if (v === "ai-end") {
     return (
       <div className="flex h-dvh flex-col bg-black" dir={lang === "ar" ? "rtl" : "ltr"}>
-        <CallSummary ui={ui} language={learn} seconds={312} tally={{ fixed: 4, hints: 1, missed: 0, redone: 3 }} />
+        <CallSummary ui={ui} language={learn} seconds={312} tally={{ fixed: 4, hints: 1, missed: 0 }} />
         {params.get("note") === "1" ? <TutorNote text={NOTE[learn] ?? NOTE.en} /> : null}
         {params.get("homework") === "1" ? <LettersHomework ui={ui} onOpen={noop} /> : null}
       </div>

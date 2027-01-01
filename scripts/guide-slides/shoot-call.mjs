@@ -27,7 +27,6 @@ const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, de
 await ctx.addInitScript(([learn, locale]) => {
   localStorage.setItem("appTargetLanguage", learn); localStorage.setItem("appUiLocale", locale); localStorage.setItem("whatsNewSeenVersion", "9.99");
   localStorage.setItem("roleplayCaptions", "1");
-  localStorage.setItem("callInfoSeen.v1", "1");
 }, [LEARN, LOCALE]);
 const page = await ctx.newPage();
 await page.route("**/api/entitlement*", async (route) => {

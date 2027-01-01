@@ -46,7 +46,7 @@ import { useInbox } from "@/components/rooms/RoomDm";
 import { useGroups } from "@/components/rooms/RoomGroups";
 import { readCachedAccount, subscribeSession } from "@/lib/account/session";
 import { readMiniRoom, subscribeMiniRoom } from "@/lib/rooms/miniRoom";
-import { inviteRewardsActive, isIosApp, socialFeaturesEnabled } from "@/lib/platform";
+import { isIosApp, socialFeaturesEnabled } from "@/lib/platform";
 import { bottomTabs } from "@/lib/features";
 import { guideOpen } from "@/lib/guideOpen";
 import { useVideoOpen, videoOpen } from "@/lib/videoOpen";
@@ -132,7 +132,6 @@ function AppHomeInner({
   // 말하는 방: 하단 탭. 커뮤니티를 숨긴 동안(`lib/community.ts`)과 iOS 1차엔 방·메시지를 통째로 끈다
   // (`lib/platform.ts`) — 그때는 탭도 ?screen=rooms도 채팅으로.
   const socialOn = useSyncExternalStore(noSubscribe, socialFeaturesEnabled, () => false);
-  const inviteOn = useSyncExternalStore(noSubscribe, inviteRewardsActive, () => false);
   const examOn = hasExams(targetLanguage);
   const chatOpen = useAiChatOpen();
   const videoTab = useVideoOpen();
@@ -473,11 +472,11 @@ function AppHomeInner({
                 ui={ui}
                 enabled={roleplayAvailable}
               />
-              {/* 초대 링크로 열었을 때 한 번(설치 직후 첫 실행 포함). */}
+              {/* 커뮤니티가 열려 있을 때만: 초대 링크로 열었을 때 한 번(설치 직후 첫 실행 포함). */}
               {/* 처음 설치면 기능 고르기를 마친 뒤에. */}
-              {inviteOn ? <InviteWelcome ui={ui} locale={locale} social={socialOn} onOpenTab={openTab} /> : null}
+              {socialOn ? <InviteWelcome ui={ui} locale={locale} onOpenTab={openTab} /> : null}
               {/* 친구 초대 보상 소식(지급·단계 보상)을 앱을 열 때 한 번. 이때 서버가 사용한 날도 센다. */}
-              {inviteOn && signedIn ? <InviteNewsSheet ui={ui} locale={locale} /> : null}
+              {socialOn && signedIn ? <InviteNewsSheet ui={ui} locale={locale} /> : null}
             </div>
 
             {miniRoom ? (

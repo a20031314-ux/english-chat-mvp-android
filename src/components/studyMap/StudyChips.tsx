@@ -13,7 +13,7 @@ import { wordQuizOpen } from "@/lib/exams";
 
 /**
  * 같이 배우기 칩 줄(`lbStudyWith`) — 한 기능, 여러 자리(2026-11-09):
- *   Languagebank 단어 화면(그 단어와 같이) · 채팅 표현 보기 아래 · 통화 정리 줄(하고 싶었던 말 — 사용자 "발화 의도 → 해당 카드").
+ *   Languagebank 단어 화면(그 단어와 같이) · 채팅 표현 보기 아래 · 통화 대본의 내 줄(하고 싶었던 말 — 사용자 "발화 의도 → 해당 카드").
  * 누르면 그 소재 수업(openLesson). 고르기는 curriculum/wordUse.ts(모델 없음, 이 폰 장부로 덜 다진 것 먼저). 없으면 안 보임(또는 fallback).
  */
 export function StudyChipRow({
@@ -29,7 +29,7 @@ export function StudyChipRow({
   list: readonly StudyWith[];
   /** 전체를 덮는 층(채팅·사전 시트) 위에서 열 때. */
   above?: boolean;
-  /** 수업 맨 위에 들고 갈 그 장면(통화 정리). */
+  /** 수업 맨 위에 들고 갈 그 장면(통화 대본). */
   scene?: LessonScene;
   title?: boolean;
 }) {

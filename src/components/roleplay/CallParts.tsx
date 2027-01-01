@@ -4,7 +4,7 @@
  * AI 통화 화면(RoleplayScreen)의 그리기 조각.
  * 2026-11-01 사용자 "ui를 실제 통화처럼, 튜터 말도 기본은 가리고 선택적으로 보거나 끝나고 한눈에":
  * 통화 중 = 튜터 이름·통화 시간·누가 말하는지 + 자막 한 줄(켰을 때만) + 아래 버튼 넷.
- * 끝나면 = 머리(제목·번역·닫기) + 전체 대본 + 통화 정리 + 바닥(닫기).
+ * 끝나면 = 머리(제목·번역·닫기) + 전체 대본 + 바닥(닫기).
  */
 import { CALL_BUTTON, LineIcon } from "@/components/Controls";
 import { TutorPace, TutorTone } from "@/components/tutor/TutorPickers";
@@ -150,18 +150,18 @@ export function CallStage({
 /**
  * 코치 띠(2026-11-19 사용자 "수업모드는 제3튜터로 자막으로"): 튜터는 대화만, 고친 말은 코치가 화면에 — 소리 없음.
  * ✎ 고친 말이면 내 말(틀린 곳 빨간 취소선) → 고친 문장, 💬 내 말·부서진 말이면 흐리게 내 말 → 학습 언어 문장,
- * 💡 더 자연스러운 말이면 내 말 → 그 말. 고친 문장 앞 →(따라 말해 봐도 됨) / ✓(따라 말해 맞힘). 까닭 한 줄은 앱 언어, 작게. 설명 글 없이.
+ * 💡 더 자연스러운 말이면 내 말 → 그 말. 고친 문장 앞 →. 까닭 한 줄은 앱 언어, 작게. 설명 글 없이.
  */
 function CoachCardView({ card }: { card: CoachCard }) {
   const icon = card.kind === "offer" ? "💡" : card.kind === "meant" ? "💬" : "✎";
   // 틀린 말이면 노란 테두리로 한 번 번쩍(coach-pop), 한 차례 지나면 흐림(old).
   const tone = card.kind !== "offer" ? "border-warn/60 bg-warn/10" : "border-white/10 bg-white/5";
-  const lead = card.passed ? "✓" : card.kind === "offer" ? "💡" : "→";
+  const lead = card.kind === "offer" ? "💡" : "→";
   return (
     <div
-      className={`w-full max-w-md rounded-xl border px-3 py-2.5 text-start transition-opacity ${tone} ${!card.old && !card.passed ? "coach-pop" : ""} ${card.old ? "opacity-50" : ""}`}
+      className={`w-full max-w-md rounded-xl border px-3 py-2.5 text-start transition-opacity ${tone} ${!card.old ? "coach-pop" : ""} ${card.old ? "opacity-50" : ""}`}
       data-call-coach={card.kind}
-      data-call-coach-state={card.passed ? "passed" : card.old ? "old" : "new"}
+      data-call-coach-state={card.old ? "old" : "new"}
     >
       {card.kind !== "offer" && card.said ? (
         <p className="flex items-start gap-1.5 text-meta text-slate-400">
@@ -169,7 +169,7 @@ function CoachCardView({ card }: { card: CoachCard }) {
           {card.kind === "fix" ? <SaidWithMistakes said={card.said} right={card.right} /> : <bdi dir="auto">{card.said}</bdi>}
         </p>
       ) : null}
-      <p className={`flex items-start gap-1.5 text-body font-medium ${card.passed ? "text-good" : "text-ink"} ${card.kind !== "offer" && card.said ? "mt-1" : ""}`} data-call-redo>
+      <p className={`flex items-start gap-1.5 text-body font-medium text-ink ${card.kind !== "offer" && card.said ? "mt-1" : ""}`} data-call-redo>
         <span aria-hidden className={lead === "→" ? "inline-block rtl:-scale-x-100" : undefined}>{lead}</span>
         <bdi dir="auto">{card.right}</bdi>
       </p>
@@ -272,7 +272,7 @@ export function CallHeader({ ui, title, subtitle, onClose }: { ui: UICopy; title
 }
 
 /**
- * 끝난 화면 맨 위 통화 요약 한 줄(사용자 2026-11-01 "통화 요약 한 줄"): 튜터 이름 · ⏱ 통화 시간 · ✎ 고친 말 · 💡 힌트 · 🙉 못 알아들은 말 · ✓ 코치 띠를 따라 말해 맞힌 수.
+ * 끝난 화면 맨 위 통화 요약 한 줄(사용자 2026-11-01 "통화 요약 한 줄"): 튜터 이름 · ⏱ 통화 시간 · ✎ 고친 말 · 💡 힌트 · 🙉 못 알아들은 말.
  * 0인 칸은 뺀다. 이름은 아이콘의 title·aria-label로(화면 속 설명 글 없음).
  */
 export function CallSummary({
@@ -288,7 +288,7 @@ export function CallSummary({
   gender?: TutorGender;
   name?: string;
   seconds: number;
-  tally: { fixed: number; hints: number; missed: number; redone?: number };
+  tally: { fixed: number; hints: number; missed: number };
 }) {
   const chosen = useTutorGender(language);
   const partner = chatPartnerForLanguage(language, gender ?? chosen);
@@ -298,7 +298,6 @@ export function CallSummary({
     { icon: "✎", n: tally.fixed, label: ui.roleplayBetter },
     { icon: "💡", n: tally.hints, label: ui.missionHint },
     { icon: "🙉", n: tally.missed, label: ui.roleplayMissed },
-    { icon: "🔁", n: tally.redone ?? 0, label: ui.roleplaySayAgain },
   ].filter((chip) => chip.n > 0 && wordQuizOpen(language));
   return (
     <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3" data-call-summary>
@@ -362,7 +361,7 @@ export function MeFace() {
 }
 
 /**
- * 끝난 통화의 대본·통화 정리를 화면 높이만큼 끊어 옆으로 넘겨 보기(사용자 2026-11-01 "결과를 화면 기준으로 끊어서 넘겨 가면서, 너무 길어질 때를 대비").
+ * 끝난 통화의 대본을 화면 높이만큼 끊어 옆으로 넘겨 보기(사용자 2026-11-01 "결과를 화면 기준으로 끊어서 넘겨 가면서, 너무 길어질 때를 대비").
  * 줄을 세로로 길게 늘어놓지 않고 CSS 단(column) 한 칸 = 화면 한 장으로 흘린다 — 줄을 눌러 도구가 펼쳐져 길이가 바뀌어도 브라우저가 다시 나눈다.
  * 줄 하나는 장 사이에서 잘리지 않는다(break-inside: avoid, 한 장보다 긴 줄만 잘림). 손가락으로 옆으로 밀면 넘어가고, 놓으면 가까운 장에 맞춘다.
  * 장이 둘 이상이면 아래에 ‹ n / m ›(처음 장 = 대본 처음부터). ‹ › 는 오른쪽에서 왼쪽 화면에서 글자가 저절로 뒤집힌다(bidi mirroring) — 돌리지 않는다.
@@ -395,7 +394,7 @@ export function CallPages({ ui, children }: { ui: UICopy; children: ReactNode })
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(el);
-    // 줄이 펼쳐지거나 번역·통화 정리가 늦게 와도 장 수를 다시 센다.
+    // 줄이 펼쳐지거나 번역이 늦게 와도 장 수를 다시 센다.
     const mutate = new MutationObserver(() => window.requestAnimationFrame(measure));
     mutate.observe(el, { childList: true, subtree: true, characterData: true, attributes: true });
     return () => {
@@ -469,25 +468,6 @@ export function CallPages({ ui, children }: { ui: UICopy; children: ReactNode })
   );
 }
 
-const INFO_SEEN_KEY = "callInfoSeen.v1";
-
-/** 통화 설명창을 이 폰에서 본 적이 있나(처음 한 번만 저절로 뜸, 2026-11-19 통화 하나). */
-export function callInfoSeen(): boolean {
-  try {
-    return localStorage.getItem(INFO_SEEN_KEY) === "1";
-  } catch {
-    return true;
-  }
-}
-
-function markInfoSeen() {
-  try {
-    localStorage.setItem(INFO_SEEN_KEY, "1");
-  } catch {
-    // 이번에만.
-  }
-}
-
 function languageLabel(locale: string, code: string): string {
   try {
     return new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
@@ -504,17 +484,13 @@ export function callInfoLines(ui: UICopy, names: { native: string; target: strin
 
 /**
  * 통화 설명창(사용자 2026-11-14 "개편된 AI 튜터 기능의 설명이 없어"):
- * 통화 위 아래쪽 시트 — 통화 이름 + 세 줄. 처음 열 때 한 번 저절로, 그 뒤엔 맨 위 이름 ⓘ로. 통화는 뒤에서 그대로.
+ * 통화 위 아래쪽 시트 — 통화 이름 + 세 줄. 맨 위 이름 ⓘ로 연다. 통화는 뒤에서 그대로.
  */
 export function CallModeInfo({ ui, name, locale, language, onClose }: { ui: UICopy; name: string; locale: string; language: string; onClose: () => void }) {
-  const close = () => {
-    markInfoSeen();
-    onClose();
-  };
   const lines = callInfoLines(ui, { native: languageLabel(locale, locale), target: languageLabel(locale, language) });
   return (
     <BodyLayer>
-      <div data-call-mode-sheet="call" className="fixed inset-0 z-[140] flex items-end justify-center bg-black/50" onClick={close}>
+      <div data-call-mode-sheet="call" className="fixed inset-0 z-[140] flex items-end justify-center bg-black/50" onClick={onClose}>
         <div className="w-full max-w-md rounded-t-2xl border border-line bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))]" onClick={(event) => event.stopPropagation()}>
           <p className="flex items-center gap-2 text-body font-semibold text-ink">
             <span aria-hidden className="text-title">📞</span>
@@ -529,7 +505,7 @@ export function CallModeInfo({ ui, name, locale, language, onClose }: { ui: UICo
             ))}
           </ol>
           <TurnWaitPicker ui={ui} className="mt-4 border-t border-line pt-3" />
-          <button type="button" onClick={close} className="mt-4 w-full rounded-xl bg-white/15 px-4 py-2.5 text-note text-ink hover:bg-white/20">
+          <button type="button" onClick={onClose} className="mt-4 w-full rounded-xl bg-white/15 px-4 py-2.5 text-note text-ink hover:bg-white/20">
             {ui.whatsNewDone}
           </button>
         </div>

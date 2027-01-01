@@ -38,12 +38,12 @@ test("기간 합계: 공부한 날·통화·수업·퀴즈·고친 수·맞힘, 
       { kind: "script", item: "s1", title: "카페", right: 2, total: 4, said: [], at: at("2026-11-5"), day: "2026-11-5" },
     ],
     quiz: { "2026-11-5": { n: 10, right: 7, wrong: [] }, "2026-10-28": { n: 5, right: 5, wrong: [] } } as never,
-    calls: [{ day: "2026-11-6", at: at("2026-11-6"), seconds: 330, fixed: 2, redone: 1 }],
+    calls: [{ day: "2026-11-6", at: at("2026-11-6"), seconds: 330, fixed: 2 }],
     dayOf,
   });
   assert.equal(sum.activeDays, 5, "2·3·4·5·6일");
   assert.deepEqual([sum.calls, sum.callMinutes, sum.lessons, sum.scripts, sum.recalls], [1, 6, 1, 1, 0]);
-  assert.deepEqual([sum.quizN, sum.quizRight, sum.fixed, sum.redone], [10, 7, 1, 1]);
+  assert.deepEqual([sum.quizN, sum.quizRight, sum.fixed], [10, 7, 1]);
   assert.equal(sum.learned.length, 2);
   assert.equal(sum.learned[0]!.kind, "mastered", "익힘 먼저, 같은 문법 칸은 하나");
 });
@@ -68,8 +68,8 @@ test("통화 숫자 한 줄: 길이·고친 수·맞힘, 내 말 없는 통화�
     ],
   });
   assert.equal(row?.seconds, 300);
-  assert.deepEqual([row?.fixed, row?.redone], [1, 1]);
+  assert.deepEqual([row?.fixed], [1]);
   assert.equal(callDayOf({ startedAt: started, updatedAt: started, said: [{ who: "tutor", text: "やあ" }] }), null);
-  const kept = withCallDay({ old: { day: "2025-1-1", at: at("2025-1-1"), seconds: 60, fixed: 0, redone: 0 } }, "new", row!, at("2026-11-3"));
+  const kept = withCallDay({ old: { day: "2025-1-1", at: at("2025-1-1"), seconds: 60, fixed: 0 } }, "new", row!, at("2026-11-3"));
   assert.deepEqual(Object.keys(kept), ["new"]);
 });

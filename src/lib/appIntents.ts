@@ -24,8 +24,7 @@ export type AppIntents = {
   startCall: { resumeId?: string; tutorId?: string; scene?: TutorScene; twist?: Twist; again?: boolean };
   /** 저장된 통화 하나를 돌아보기로 연다(대화 안 🗒 통화 기록 카드·지난 대화 서랍에서). */
   /** id 없음 = 통화 기록 목록(CallList, 2026-10-27 채팅과 통화 기록 분리). */
-  /** replay = 그 통화의 🎭 장면을 바로(숙제 줄, 2026-11-08). */
-  openCall: { id?: string; replay?: boolean };
+  openCall: { id?: string };
   /** 기록 탭의 사전을 연다(옛 단어장 링크). */
   openNotes: { section: "words" };
   /**

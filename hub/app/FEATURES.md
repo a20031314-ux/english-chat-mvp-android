@@ -5,7 +5,7 @@
 > **쓰는 탭**은 코드에서 자동(`node scripts/scope.mjs <기능 id>`로 파일까지) — 둘 이상인 기능을 고치면 끝내기 훅이 그 탭들에 확인 요청을 만들게 한다(`hub/chat/ASKS.md`).
 > 기능을 빼면 줄을 지우고 코드·문구 14개 언어·사용법·문서를 같은 커밋에서 지운다. 옛 앱이 쓰는 서버만 "옛 앱 전용"으로 남기고 지울 조건을 적는다.
 
-## 지금 앱 (59)
+## 지금 앱 (56)
 
 ### 앱 틀 — 상단바·하단 탭·업데이트·새로워진 점·사용법
 
@@ -29,13 +29,12 @@
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
 | 튜터 목록 | 회화 탭 맨 위 — Emma, 내가 만든 튜터, 끝에 + 카드(튜터 만들기). 모두 같은 크기의 카드, 누르면 그 튜터의 화면 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/tutor/TutorList.tsx` · `lib/tutors/myTutors.ts` · `lib/tutors/useTutors.ts` | 언어마다 튜터 둘·팔로우 |
-| 튜터 화면 | 튜터 하나의 설정 — 이름·관계·직업·성격·말투·목소리·상황 등을 항목마다 하나씩 바꿈, 통화 · 상황별 통화 · 숙제 · 지난 통화 메모 · 말 빠르기·내 말 기다리기. Emma도 바꿀 수 있고 처음 상태로 되돌림, 만든 튜터는 삭제 | 2 My · 3 AI · 4 사람 | `components/tutor/TutorPage.tsx` · `components/tutor/TutorPickers.tsx` · `lib/roleplay/tutorDesk.ts` | 튜터 프로필 · 튜터 목소리 고르기(언어마다 여자·남자) |
+| 튜터 화면 | 튜터 하나의 설정 — 이름·관계·직업·성격·말투·목소리·상황 등을 항목마다 하나씩 바꿈, 통화 · 상황별 통화 · 지난 통화 메모 · 말 빠르기·내 말 기다리기. Emma도 바꿀 수 있고 처음 상태로 되돌림, 만든 튜터는 삭제 | 2 My · 3 AI · 4 사람 | `components/tutor/TutorPage.tsx` · `components/tutor/TutorPickers.tsx` · `lib/roleplay/tutorDesk.ts` | 튜터 프로필 · 튜터 목소리 고르기(언어마다 여자·남자) |
 | 튜터 만들기 | 한 화면에 하나씩 골라 통화 상대를 만듦(직업은 묶음에서 고르거나 직접 입력, 목소리 13가지, 성격·말투, 랜덤) — 직접 쓴 글만 서버가 한 번 확인. 이 폰에 저장, 로그인하면 계정에도 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/tutor/TutorMaker.tsx` · `lib/tutors/copy.ts` · `lib/tutors/scenes.ts` · `lib/server/castCheck.ts` |  |
 | 상황별 통화 | 그 튜터에게 어울리는 상황 목록 → 그 상황으로 통화. 고르지 않으면 설정 안에서 자유 대화 | 2 My · 3 AI · 4 사람 | `components/tutor/TutorScenes.tsx` · `lib/tutors/client.ts` · `lib/tutors/ready.ts` |  |
 | 문장 고치기 `lineFixTitle` | 숨김(`lib/sentenceFixOpen.ts`) — 회화 탭에서 문장을 쓰면 고친 줄·까닭·더 자연스럽게(학습 언어), 편한 말이면 학습 언어로 어떻게 말하는지 → 듣기·분석·사전 주석. 마지막 세 줄과 [고친 문장 ›] 전체(쉰 줄까지)는 이 폰에만 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/SentenceFix.tsx` · `lib/sentenceFixOpen.ts` · `lib/sentenceFix.ts` · `lib/fixedLines.ts` · `lib/correctionResult.ts` |  |
 | 1:1 메시지 `homeTabMessages` (화면: 메시지) | 숨김(`lib/community.ts`) — 요청 → 열림, 📞 둘만의 비공개 방 | 1 메인 · 4 사람 | `components/rooms/RoomDm.tsx` |  |
 | 단체방 | 숨김(`lib/community.ts`) — 단체 대화 · 팀 워크스페이스 · 📞 단체방 통화 | 1 메인 · 4 사람 | `components/rooms/RoomGroups.tsx` · `components/rooms/TeamSpace.tsx` |  |
-| AI 튜터 체험 `tutorDemoPlay` | 영어 회화 탭 — 아직 통화가 없을 때만. 예시 발화와 AI 튜터 교정을 미리 녹음한 음성으로 재생 | 4 사람 | `components/TutorDemo.tsx` |  |
 
 ### AI 채팅 (회화 → 튜터 목록)
 
@@ -47,11 +46,10 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 통화 설명 | 통화 중 맨 위 📞 통화 ⓘ → 설명창(튜터 · 코치 · 끝나면, 세 줄) — 처음 한 번 저절로(callInfoSeen.v1 이 폰) | 1 메인 · 2 My · 3 AI | `components/roleplay/CallParts.tsx` |  |
-| 통화 `homeTabCall` | 📞 하나 — 튜터 목록·튜터 화면에서 시작(만든 튜터는 그 설정과 상황 속 인물로), 튜터는 대화만(요즘 퀴즈로 배운 말이 나오는 화제·가끔 내 쪽 것을 설명해 달라고), 고친 말은 코치(같은 언어 짝 튜터) 띠가 내 얼굴 아래 소리 없이 — 따라 말하면 앱이 낱말 대조로 ✓, 내 말 기다리기(멈춘 뒤 0.9~2초, 튜터 화면·통화 ⓘ·일시정지 화면에서 고름, 기본 1.8초), 일시정지(마이크·튜터 소리·통화 시간이 멈춤, 멈춘 화면에서 말 빠르기·성격·말투를 바꾸고 계속, 앱을 나가면 저절로) | 1 메인 · 2 My · 3 AI | `components/CallHost.tsx` · `components/RoleplayScreen.tsx` · `lib/roleplay/pauseClock.ts` · `lib/roleplay/transcriptMarks.ts` · `lib/roleplay/recentLearned.ts` | 통화 문 넷(자유대화·🎓 수업·🎲 게임 스무고개·🧑‍🏫 가르치기) · 수업 튜터가 말로 짚고 다시 말해 보기 · 수업 계획(틀 셋·칠판 카드·⏭ 다음 문장·숙제 리뷰) |
-| 통화 끝 화면 | 요약 한 줄 · 튜터 메모 · 이렇게도 말할 수 있었어요 · 전체 대본 · 통화 정리 · 이번 통화의 고쳐 씀 · 대본의 튜터 줄마다 신고 | 1 메인 · 2 My · 3 AI | `components/roleplay/CallParts.tsx` · `components/roleplay/CallRecap.tsx` |  |
+| 통화 설명 | 통화 중 맨 위 📞 통화 ⓘ → 설명창(튜터 · 코치 · 끝나면, 세 줄) | 1 메인 · 2 My · 3 AI | `components/roleplay/CallParts.tsx` |  |
+| 통화 `homeTabCall` | 📞 하나 — 튜터 목록·튜터 화면에서 시작(만든 튜터는 그 설정과 상황 속 인물로), 튜터는 대화만(요즘 퀴즈로 배운 말이 나오는 화제), 고친 말은 코치(같은 언어 짝 튜터) 띠가 내 얼굴 아래 소리 없이, 내 말 기다리기(멈춘 뒤 0.9~2초, 튜터 화면·통화 ⓘ·일시정지 화면에서 고름, 기본 1.8초), 일시정지(마이크·튜터 소리·통화 시간이 멈춤, 멈춘 화면에서 말 빠르기·성격·말투를 바꾸고 계속, 앱을 나가면 저절로) | 1 메인 · 2 My · 3 AI | `components/CallHost.tsx` · `components/RoleplayScreen.tsx` · `lib/roleplay/pauseClock.ts` · `lib/roleplay/transcriptMarks.ts` · `lib/roleplay/recentLearned.ts` | 통화 문 넷(자유대화·🎓 수업·🎲 게임 스무고개·🧑‍🏫 가르치기) · 수업 튜터가 말로 짚고 다시 말해 보기 · 수업 계획(틀 셋·칠판 카드·⏭ 다음 문장·숙제 리뷰) · 따라 말하기 채점 ✓ |
+| 통화 끝 화면 | 요약 한 줄 · 튜터 메모 · 이렇게도 말할 수 있었어요 · 전체 대본(고친 말·못 알아들은 말 · 찾아본 말을 그 줄에 표시) · 이번 통화의 고쳐 씀 · 대본의 튜터 줄마다 신고 | 1 메인 · 2 My · 3 AI | `components/roleplay/CallParts.tsx` | 통화 정리 · 숙제 [퀴즈 \| 대화] · 사전 검색 |
 | 이렇게도 말할 수 있었어요 `replayTitle` | 끝난 대본으로 대화 시뮬레이션 하나(통화 흐름 그대로 → 짧게 끝낸 곳에서 한 걸음 더) — 바뀐 조각만 빈칸 → 말하기 → 한 줄 전체 | 3 AI | `components/roleplay/CallReplay.tsx` | 장면 둘(같은 흐름 · 한 걸음 더/다른 갈래) |
-| 숙제 `homeworkTag` | 코치가 하나라도 고친 통화 끝 — [퀴즈 \| 대화](퀴즈는 고친 말·장면 조각), 숙제 줄은 튜터 화면 · 시험이 없는 언어는 홈 오늘의 학습에도 | 2 My · 3 AI · 4 사람 | `lib/roleplay/homeworkQuiz.ts` |  |
 | 통화 기록 `callRecordsTitle` | 회화 탭 통화 기록 줄 → 전체(시험이 없는 언어는 지난 통화 다섯도) — 한 목록, 계속·돌아보기(이 폰) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/CallList.tsx` · `lib/roleplay/callStore.ts` |  |
 
 ### 사람 탭 — 프로필 목록·게시판·사진
@@ -66,7 +64,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 친구 초대 | 초대 버튼은 숨김(`lib/community.ts`), 이미 받은 링크 환영 시트와 보상·소식은 이어 감 — ➕ → 초대 보상 카드 + 공유 | 4 사람 | `components/invite/InviteButton.tsx` · `components/invite/InviteRewards.tsx` |  |
+| 친구 초대 | 초대 버튼은 숨김(`lib/community.ts`), 링크 환영 시트와 보상·소식도 같이 숨김(받은 포인트는 그대로) — ➕ → 초대 보상 카드 + 공유 | 4 사람 | `components/invite/InviteButton.tsx` · `components/invite/InviteRewards.tsx` |  |
 
 ### Room 탭 — 말하는 방
 
@@ -109,7 +107,7 @@
 |---|---|---|---|---|
 | 첫 측정 | (시험이 없는 학습 언어만) 학습 언어로 처음 홈·기록을 열면 — 글자(글자가 다른 언어) → 단계 문단 한 장씩 [어려워요 · 딱 맞아요 · 쉬워요] → 시작 단계(건너뛰기 = 1단계) | 2 My | `components/studyMap/FirstCheck.tsx` · `lib/curriculum/firstCheck.ts` | 단계 고르기(대화 예시) · 단계 오르내리기 시험(PlacementPlayer) · 초급·중급·고급 체크 · 낱말 예/아니오·뜻 고르기·표현·문법 오르기 |
 | 배운 것 `itemsLearned` | (시험이 없는 학습 언어만) 기록 탭 — 오늘 학습 시간 · 배운 것 표 · 쌓기 기둥(날마다 요소 자리 순서로 블록 — 누르면 그 카드, 흐린 블록은 누른 날 앞날에 답함, 다시 맞힌 블록은 흰 점, 누른 날 비율 막대·요소 칩·↺ 다시 맞힘·✎✓ 고쳐 씀 칩 → 카드들) · 학습 곡선(활용 누적 — 점 › → 그날 새로 활용한 카드·쓴 문장) · 그날 세부 = 학습 타임라인(%·띠·육각형 없음) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/studyMap/Logbank.tsx` · `lib/curriculum/logLedger.ts` | 복습 칸 · 📈 실력 기록 · 이번 주 확인 · 띠·육각형 %·부족한 점 · 날마다 한 줄 목록 · 학습 곡선 학습 막대 · ↺ 다시 맞힘·✎✓ 고쳐 씀·📞 통화 칩 줄(통화는 튜터 프로필 통화 기록) · Logbank 칸(My 안) |
-| 오늘의 학습 `notebookToday` | (시험이 없는 학습 언어만) 홈 — 단어 넘겨 보기 · 남아 있는 숙제 · 글자 묶음 · 튜터와 통화(오늘 통화하면 빠짐). 퀴즈 끝 화면의 다음 할 것도 같은 줄(넘겨 보기 빼고) | 1 메인 · 2 My · 3 AI | `components/studyMap/TodayCards.tsx` · `lib/curriculum/todayCards.ts` | 오늘 할 것(Stagebank) · 다음 추천 · 오늘 카드 셋(막힌 것·다시 학습·새로 학습·써 보기) · 📏 실력 확인(2주마다 다시 측정·Logbank 기록 표) |
+| 오늘의 학습 `notebookToday` | (시험이 없는 학습 언어만) 홈 — 단어 넘겨 보기 · 글자 묶음 · 튜터와 통화(오늘 통화하면 빠짐). 퀴즈 끝 화면의 다음 할 것도 같은 줄(넘겨 보기 빼고) | 1 메인 · 2 My · 3 AI | `components/studyMap/TodayCards.tsx` · `lib/curriculum/todayCards.ts` | 오늘 할 것(Stagebank) · 다음 추천 · 오늘 카드 셋(막힌 것·다시 학습·새로 학습·써 보기) · 📏 실력 확인(2주마다 다시 측정·Logbank 기록 표) |
 | 이어 보기 `homeWatchNext` | (시험이 없는 학습 언어만) 홈 — 영상 학습 탭이 남은 사람에게만, 이 학습 언어로 마지막에 본 저장 영상 → 영상 탭에서 엶 | 2 My · 3 AI | `components/notes/NotebookSection.tsx` · `lib/videoStudySessions.ts` |  |
 | 학습 타임라인 | (시험이 없는 학습 언어만) 기록 탭 맨 위(오늘)와 배운 것의 그날 세부 — 학습 시간(10분 쉼으로 끊음) → 요소별 카드 → 카드 지난 기록 | 1 메인 · 2 My · 3 AI | `lib/curriculum/studyTimeline.ts` |  |
 | 학습 수 `lbFresh` (화면: 학습) | 그 기간에 퀴즈로 답한 서로 다른 것의 수 — 배운 것 표 열·쌓기 기둥·그날 칸. 낱말마다 붙는 표시 없음(사전에 마지막 틀림 ✗만) | 1 메인 · 2 My · 3 AI | `lib/curriculum/growthView.ts` · `lib/curriculum/studyTimeline.ts` | 체크 셋 이름(New·적용이 힘듦·알아요) 표시 · 점 셋 · 낱말 표시 학습 · n번 학습 · 새로 학습 · 다시 학습 · 학습 n번(공부 묶음 수) |
@@ -119,7 +117,7 @@
 | 넘겨 보기 `flipStart` | 홈 "넘겨 보기" 줄(퀴즈 구간의 단어)과 사전 묶음 [▶ 넘겨 보기](그 묶음만) — 뜻·단어·예문 중 하나 가림 → [보기] → [나중에 다시 \| →] | 2 My | `components/studyMap/BankFlip.tsx` · `lib/curriculum/bankFlip.ts` · `lib/curriculum/homeFlip.ts` · `lib/curriculum/useHomeFlipWords.ts` | 찾기 아래 카드 한 장 |
 | 글자·소리 `fcLetters` (화면: 글자) | 글자가 다른 학습 언어 — 단어 사전 첫 줄 칸, 글자부터면 홈 오늘의 학습에 글자 묶음 줄 | 2 My · 3 AI | `components/studyMap/ScriptPractice.tsx` · `lib/curriculum/lettersOpen.ts` |  |
 | 소재 수업 | 어디서나 여는 층(openLesson) — 문장구조 수업 [설명 › 퀴즈 › 대화] · 문법 한 장 · 표현 카드, 배운 것 블록·칩에서는 작은 창(peek — 설명만, 문제 풀이를 누르면 전체 화면) | 2 My | `components/studyMap/LessonHost.tsx` · `components/studyMap/FrameLesson.tsx` · `components/studyMap/ExpressionCard.tsx` · `components/studyMap/GrammarExplain.tsx` |  |
-| 같이 배우기 `lbStudyWith` | (시험이 없는 학습 언어만) 칩 최대 셋 → 소재 수업 — 사전 단어 화면(그 단어와 같이) · 채팅 표현 보기 아래 · 통화 정리 줄(하고 싶었던 말에 든 문장구조·표현·문법), 덜 다진 것 먼저, 모델 없음 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/studyMap/StudyChips.tsx` · `lib/curriculum/wordUse.ts` |  |
+| 같이 배우기 `lbStudyWith` | (시험이 없는 학습 언어만) 칩 최대 셋 → 소재 수업 — 사전 단어 화면(그 단어와 같이) · 채팅 표현 보기 아래 · 통화 대본의 내 줄(하고 싶었던 말에 든 문장구조·표현·문법), 덜 다진 것 먼저, 모델 없음 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/studyMap/StudyChips.tsx` · `lib/curriculum/wordUse.ts` |  |
 | 사전 주석 | 학습 언어 문장 아래 📕 + 그 문장의 단어·표현 칩 → 사전 시트·소재 수업(대화 줄·자막·퀴즈 답 뒤) | 1 메인 · 2 My · 3 AI | `components/studyMap/DictNotes.tsx` · `lib/curriculum/dictNotes.ts` |  |
 | 칸 설명 | 퀴즈·배운 것·단어 사전 머리 ? — 사용법 My 장의 그 칸 넘겨 보기로 엶 | 1 메인 · 2 My | `components/notes/NotebookSection.tsx` · `lib/guide/slides.ts` | 칸 설명 시트(옛 Quizbank 탭·단어 시험·Logbank 육각형 글) |
 
@@ -128,7 +126,6 @@
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
 | 문장분석 | 채팅·통화 돌아보기·영상의 문장 → 분석 시트 | 1 메인 | `components/EnglishAnalysisViewer.tsx` |  |
-| 사전 검색 `findInMy` | 통화 정리의 🔎 — 그 말의 문법·표현 수업을 열고, 없으면 사전 시트 | 1 메인 · 3 AI | `components/FindInMy.tsx` | 노트 칸 열고 이 장면 넣기 |
 | 표현 시트 | 표현을 누르면 — 뜻·이 문장에서·쓰임 | 1 메인 | `components/ExpressionInsightSheet.tsx` · `components/ExpressionInsightProvider.tsx` |  |
 
 ### 요금·포인트·광고
@@ -171,12 +168,12 @@
 
 | 묶음 | 맞출 것 | 기능 · 그 기능의 파일 | 일부러 다름 |
 |---|---|---|---|
-| 퀴즈 문제 만들기 `quiz-make` | 문제 모양·오답 보기·넣어 둔 문제·틀린 곳 이유·보기 설명·난이도 — 퀴즈를 고도화하면 다른 퀴즈도 같은 문제 재료·근거를 쓰는지 | 퀴즈 `components/studyMap/Quizbank.tsx`·`lib/curriculum/ladder.ts`·`lib/curriculum/ladderQuiz.ts` / 소재 수업 `components/studyMap/FrameLesson.tsx` / 숙제 `lib/roleplay/homeworkQuiz.ts` / 첫 측정 `lib/curriculum/firstCheck.ts`·`components/studyMap/FirstCheck.tsx` / 공용 `components/studyMap/QuizPlayer.tsx`·`lib/curriculum/quiz.ts` |  |
-| 따라 말하기 채점 `say-grade` | 말한 문장을 목표 문장과 대조해 ✓·한 번 더·틀린 낱말 표시 — 통화 코치 띠·대화 시뮬레이션·수업·퀴즈 말하기가 같은 잣대인지 | 통화 `lib/roleplay/transcriptMarks.ts`·`components/RoleplayScreen.tsx` / 이렇게도 말할 수 있었어요 `components/roleplay/CallReplay.tsx`·`lib/roleplay/replay.ts` / 소재 수업 `components/studyMap/LineParts.tsx` / 퀴즈 `components/studyMap/QuizPlayer.tsx` / 스크립트 `components/exam/opic/Study.tsx` / 공용 `lib/roleplay/practice.ts`·`components/speech/Attempt.tsx` |  |
+| 퀴즈 문제 만들기 `quiz-make` | 문제 모양·오답 보기·넣어 둔 문제·틀린 곳 이유·보기 설명·난이도 — 퀴즈를 고도화하면 다른 퀴즈도 같은 문제 재료·근거를 쓰는지 | 퀴즈 `components/studyMap/Quizbank.tsx`·`lib/curriculum/ladder.ts`·`lib/curriculum/ladderQuiz.ts` / 소재 수업 `components/studyMap/FrameLesson.tsx` / 첫 측정 `lib/curriculum/firstCheck.ts`·`components/studyMap/FirstCheck.tsx` / 공용 `components/studyMap/QuizPlayer.tsx`·`lib/curriculum/quiz.ts` |  |
+| 따라 말하기 채점 `say-grade` | 말한 문장을 목표 문장과 대조해 ✓·한 번 더·틀린 낱말 표시 — 대화 시뮬레이션·수업·퀴즈 말하기가 같은 잣대인지 | 이렇게도 말할 수 있었어요 `components/roleplay/CallReplay.tsx`·`lib/roleplay/replay.ts` / 소재 수업 `components/studyMap/LineParts.tsx` / 퀴즈 `components/studyMap/QuizPlayer.tsx` / 스크립트 `components/exam/opic/Study.tsx` / 공용 `lib/roleplay/practice.ts`·`components/speech/Attempt.tsx` |  |
 | 내 줄 교정 보이기 `correction-view` | 내가 쓴·말한 줄의 고친 꼴·이유 표시(CorrectionChip·CorrectionCard) — AI 채팅·문장 고치기·통화 돌아보기·사람 대화가 같은 모양인지 | AI 채팅 `components/MessageBubble.tsx`·`components/ChatWindow.tsx` / 문장 고치기 `components/SentenceFix.tsx`·`lib/sentenceFix.ts` / 통화 끝 화면 `components/RoleplayReview.tsx` / Room `components/rooms/RoomParts.tsx` / 공용 `components/conversation/LineTools.tsx`·`lib/correctionResult.ts` |  |
-| 튜터 문 `tutor-door` | 튜터 이름·💬·📞·숙제 줄로 들어가는 문 — 회화 탭 튜터 목록·튜터 화면·사람 탭 튜터·오늘의 학습 튜터 칸이 같은 문·같은 이름인지 | 튜터 목록 `components/tutor/TutorList.tsx` / 튜터 화면 `components/tutor/TutorPage.tsx` / 사람 `components/rooms/PeopleTab.tsx` / 오늘의 학습 `components/studyMap/TodayCards.tsx` |  |
+| 튜터 문 `tutor-door` | 튜터 이름·💬·📞 줄로 들어가는 문 — 회화 탭 튜터 목록·튜터 화면·사람 탭 튜터·오늘의 학습 튜터 칸이 같은 문·같은 이름인지 | 튜터 목록 `components/tutor/TutorList.tsx` / 튜터 화면 `components/tutor/TutorPage.tsx` / 사람 `components/rooms/PeopleTab.tsx` / 오늘의 학습 `components/studyMap/TodayCards.tsx` |  |
 | 통화 화면 `call-screen` | 얼굴 칸·자막·🙉·버튼 줄·끝내기 — AI 통화와 사람 통화(1:1·Room)가 같은 화면인지 | 통화 `components/roleplay/CallParts.tsx` / 1:1 메시지 `components/rooms/RoomCall.tsx` / Room `components/rooms/VideoStage.tsx`·`components/rooms/RoomView.tsx` / 공용 `components/speech/CallKit.tsx` |  |
-| 사전 열기 `dict-open` | 낱말·표현을 누르면 사전 시트·소재 수업 — 사전 주석·사전 검색·단어 사전가 같은 시트·같은 순서인지 | 사전 주석 `components/studyMap/DictNotes.tsx`·`lib/curriculum/dictNotes.ts` / 사전 검색 `components/FindInMy.tsx` / 단어 사전 `components/studyMap/LanguageBank.tsx` / 공용 `components/studyMap/Dictionary.tsx` |  |
+| 사전 열기 `dict-open` | 낱말·표현을 누르면 사전 시트·소재 수업 — 사전 주석·단어 사전이 같은 시트·같은 순서인지 | 사전 주석 `components/studyMap/DictNotes.tsx`·`lib/curriculum/dictNotes.ts` / 단어 사전 `components/studyMap/LanguageBank.tsx` / 공용 `components/studyMap/Dictionary.tsx` |  |
 
 ## 부품 (57) — 기능 줄에 딸린 화면 코드
 
@@ -214,14 +211,13 @@
 - 공용: 홈·기록 탭 틀 — `studyMap/StudyMapTab.tsx`
 - 공용: 화면 덮는 층 — `FullScreenLayer.tsx`
 
-## 이름 정리할 것 — 같은 말을 쓰는 다른 문구 키 (21)
+## 이름 정리할 것 — 같은 말을 쓰는 다른 문구 키 (19)
 
 > `node scripts/check-copy-keys.mjs`가 찾는다. 같은 기능이면 한 키로 합치고, 다른 기능이면 이름을 바꾼다. 고치면 `--write`로 기준을 줄인다. 새로 생기면 CI가 실패한다.
 
 - "{n}단계" — `dictionaryStage`, `stageNumber`
 - "단계" — `myViewMap`, `vocabByStage`
 - "단어" — `partVocab`, `vocabFilterWords`
-- "대화" — `homeTabTalk`, `homeworkTalk`
 - "랜덤" — `homeTabRandom`, `studyRandom`
 - "로그인" — `accountCodeConfirm`, `accountLoginTitle`, `accountSignIn`
 - "말하기" — `quizKindSay`, `selfFocusSpeaking`
@@ -236,6 +232,5 @@
 - "이 문장에서는" — `exploreMeaningHere`, `insightInSentence`
 - "읽기" — `discoverOpenRead`, `discoverTypeReading`
 - "자막" — `discoverCaptionsLabel`, `roleplayCaptions`
-- "찾는 중…" — `discoverSearching`, `findInMyBusy`
 - "표현" — `partExpression`, `reportStatExpressions`, `vocabFilterPhrases`
 - "확인" — `quizCheck`, `whatsNewDone`

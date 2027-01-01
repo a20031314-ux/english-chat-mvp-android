@@ -55,21 +55,3 @@ export function focusFix(said: string, right: string): { said: string; right: st
   const glue = (parts: string[]) => parts.join(/[぀-ヿ㐀-鿿]/.test(parts.join("")) ? "" : " ");
   return { said: glue(wrong.filter((_, index) => picked.has(index))), right: glue(changed) };
 }
-
-/** 글자 갈래가 학습 언어 문장에 없는 것이 섞였나(내가 막혀서 앱 언어로 말한 낱말 — 한글·아랍 글자 등). */
-export function mixedScript(wrong: string, right: string): boolean {
-  const scripts = (text: string) =>
-    new Set(
-      [...text.matchAll(/\p{L}/gu)].map(([ch]) =>
-        /\p{Script=Hangul}/u.test(ch) ? "hangul"
-        : /\p{Script=Arabic}/u.test(ch) ? "arabic"
-        : /\p{Script=Thai}/u.test(ch) ? "thai"
-        : /\p{Script=Devanagari}/u.test(ch) ? "deva"
-        : /\p{Script=Cyrillic}/u.test(ch) ? "cyr"
-        : /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(ch) ? "cjk"
-        : "latin",
-      ),
-    );
-  const ok = scripts(right);
-  return [...scripts(wrong)].some((one) => !ok.has(one));
-}

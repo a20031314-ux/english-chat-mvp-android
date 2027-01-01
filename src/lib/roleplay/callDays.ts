@@ -1,6 +1,6 @@
 /**
  * 통화마다 숫자 한 줄(2026-11-02 사용자 "월별·주별로 얼마나, 뭘 학습했는지" — Logbank 주·월 정리).
- * 통화 기록(callStore)은 최근 20개만 남아 한 달·일 년 합계를 낼 수 없어, 통화가 저장될 때마다 그 통화의 날·길이·고친 수·다시 말해 맞힌 수만
+ * 통화 기록(callStore)은 최근 20개만 남아 한 달·일 년 합계를 낼 수 없어, 통화가 저장될 때마다 그 통화의 날·길이·고친 수만
  * 이 폰에 따로 남긴다(언어마다, 최근 1년). 문장은 없다 — 숫자만. 같은 통화를 다시 저장하면(이어서 하기) 그 줄을 덮어쓴다.
  */
 import { tallyCall } from "./transcriptMarks.ts";
@@ -16,7 +16,6 @@ export type CallDay = {
   at: number;
   seconds: number;
   fixed: number;
-  redone: number;
   /** 차례 셈(Logbank 육각형 듣기·실전 대화 — turnTally.ts, 2026-11-02부터의 통화만, 숫자만). */
   turns?: TurnTally;
 };
@@ -41,7 +40,7 @@ export function callDayOf(call: Pick<SavedConversation, "said" | "startedAt" | "
   if (!call.said.some((line) => line.who === "learner")) return null;
   const tally = tallyCall(call.said);
   const turns = tallyTurns(call.said.map((line) => (line.who === "learner" ? line.turn : undefined)));
-  return { day: localDay(call.startedAt), at: call.startedAt, seconds: callSeconds(call), fixed: tally.fixed, redone: tally.redone, ...(turns ? { turns } : {}) };
+  return { day: localDay(call.startedAt), at: call.startedAt, seconds: callSeconds(call), fixed: tally.fixed, ...(turns ? { turns } : {}) };
 }
 
 /** 넣고 1년 넘은 것을 뺀다(순수). */

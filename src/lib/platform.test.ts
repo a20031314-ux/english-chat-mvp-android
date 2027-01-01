@@ -7,7 +7,6 @@ import {
   appStoreVersionIn,
   iosStoreWording,
   otherStoreName,
-  inviteRewardsActive,
   socialFeaturesEnabled,
   socialLoginOffer,
   STORE_WORDING_KEYS,
@@ -51,10 +50,9 @@ test("iOS 문구: 한국어·일본어·러시아어·아랍어 표기", () => {
   assert.equal(iosStoreWording("Play ConsoleとRevenueCat"), "App Store ConnectとRevenueCat");
 });
 
-test("플랫폼: 앱 밖(노드·웹)에서는 웹, 커뮤니티는 숨김 — 초대 보상은 이어 감, 스위치를 켜면 방·메시지가 돌아옴", () => {
+test("플랫폼: 앱 밖(노드·웹)에서는 웹, 커뮤니티는 숨김, 스위치를 켜면 방·메시지가 돌아옴", () => {
   assert.equal(appPlatform(), "web");
   assert.equal(socialFeaturesEnabled(), false);
-  assert.equal(inviteRewardsActive(), true);
   process.env.NEXT_PUBLIC_COMMUNITY = "1";
   try {
     assert.equal(socialFeaturesEnabled(), true);

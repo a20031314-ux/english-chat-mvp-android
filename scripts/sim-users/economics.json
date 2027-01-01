@@ -186,7 +186,7 @@
       "format": "native",
       "perActiveDay": 0.3,
       "when": "my",
-      "what": "끝 화면(results) — 소재 수업 lesson-end·숙제 퀴즈 quiz-end"
+      "what": "끝 화면(results) — 소재 수업 lesson-end·퀴즈 quiz-end"
     },
     {
       "format": "native",
@@ -223,12 +223,6 @@
       "perActiveDay": 0.03,
       "when": "any",
       "what": "callEnd — 끝까지 간 AI 통화의 끝 화면을 닫을 때(무료는 포인트로 한 통화만)"
-    },
-    {
-      "format": "interstitial",
-      "perActiveDay": 0.007,
-      "when": "any",
-      "what": "homeworkEnd — 숙제 둘 다 끝내고 닫을 때"
     }
   ]
 }

@@ -5,7 +5,7 @@
  * 끝난 통화 대본을 뼈대로 장면 하나 = 대화 시뮬레이션(2026-11-19 사용자 "하나로 합칠순 없나? 대화 시뮬레이션으로"):
  * 앞은 통화의 흐름 그대로 내 말을 그 상황에 맞는 말로(단계 제한 없음), 뒤는 내가 짧게 끝낸 곳에서 한 걸음 더(더 자세히).
  * 연습은 대본처럼: 튜터 줄 듣고 → 내 차례엔 앱 언어 뜻 + 바뀐 조각만 빈칸 → 🎙 말해서 받아쓰기(모델 판단 없음, 낱말 대조) →
- * 마지막에 뜻만 보고 한 줄 전체. 코치가 고친 통화는 끝나면 저절로 만들고 그 통화의 숙제가 되며, 고친 게 없으면 끝 화면에서 눌러야 만든다.
+ * 마지막에 뜻만 보고 한 줄 전체. 끝 화면이나 돌아보기에서 눌러야 만든다.
  *
  * 장면 속 내 줄은 내 말을 고쳐 쓴 것이라 학습자 문장 — 서버에 남기지 않고 이 폰에만(`callReplays.v1.<언어>`, 통화 20개).
  * 순수 모듈(저장은 localStorage를 받아서): 서버 라우트·화면·테스트가 같이 쓴다.
@@ -26,15 +26,7 @@ export type ReplayScene = { kind: ReplayKind; lines: ReplayLine[] };
 /** 장면 하나의 결과(이 폰에만): 내 줄마다 맞힘 + 마지막 한 줄 전체. */
 export type ReplayResult = { ok: number; of: number; whole: boolean; at: number };
 
-/** 숙제 퀴즈 결과(homeworkQuiz.ts, 2026-11-08 사용자 "숙제 > 하위탭(퀴즈, 대화)"). */
-export type HomeworkQuizResult = { ok: number; of: number; at: number };
-
-export type StoredReplay = { callId: string; scenes: ReplayScene[]; results: Partial<Record<ReplayKind, ReplayResult>>; quiz?: HomeworkQuizResult; at: number };
-
-/** 숙제가 끝났나: 대화(장면 하나 이상)와, 퀴즈가 있으면 퀴즈까지. */
-export function homeworkComplete(row: StoredReplay, hasQuiz: boolean): boolean {
-  return Object.keys(row.results).length > 0 && (!hasQuiz || Boolean(row.quiz));
-}
+export type StoredReplay = { callId: string; scenes: ReplayScene[]; results: Partial<Record<ReplayKind, ReplayResult>>; at: number };
 
 export const MAX_REPLAY_CALLS = 20;
 const MAX_LINE_CHARS = 220;
@@ -192,7 +184,6 @@ export function wholeLineOf(scene: ReplayScene): Extract<ReplayLine, { who: "me"
 /* ---------- 이 폰에 남기기 ---------- */
 
 const REPLAYS = "callReplays.v1";
-const HOMEWORK = "callHomework.v1";
 
 function read<T>(store: Storage | undefined | null, key: string, fallback: T): T {
   try {
@@ -235,58 +226,10 @@ export function noteReplayResult(
   callId: string,
   kind: ReplayKind,
   result: ReplayResult,
-  hasQuiz = false,
 ): StoredReplay | null {
   const row = replayFor(store, language, callId);
   if (!row) return null;
-  return settle(store, language, { ...row, results: { ...row.results, [kind]: result } }, hasQuiz, result.at);
-}
-
-export function noteHomeworkQuiz(store: Storage | undefined | null, language: string, callId: string, result: HomeworkQuizResult): StoredReplay | null {
-  const row = replayFor(store, language, callId);
-  if (!row) return null;
-  return settle(store, language, { ...row, quiz: result }, true, result.at);
-}
-
-function settle(store: Storage | undefined | null, language: string, next: StoredReplay, hasQuiz: boolean, at: number): StoredReplay {
+  const next = { ...row, results: { ...row.results, [kind]: result } };
   keepReplay(store, language, next);
-  const homework = readHomework(store, language);
-  if (homework && homework.callId === next.callId && homework.kind === "replay" && !homework.done && homeworkComplete(next, hasQuiz)) {
-    write(store, `${HOMEWORK}.${language}`, { ...homework, done: at });
-    homeworkChanged(language);
-  }
   return next;
-}
-
-/**
- * 수업 숙제(설계 call-modes 5절, 2026-11-08 — 종류 하나씩 늘림): 한 번에 하나, 새 숙제가 지난 숙제를 덮어씀, 안 해도 잠금 없음.
- * 지금 종류는 replay 하나 — 숙제 화면 안 [퀴즈 | 대화](퀴즈 = 그 통화에서 고친 말·장면 조각, homeworkQuiz.ts). 세 줄 쓰기·사전 찾기는 다음에.
- */
-export type Homework = { kind: "replay"; callId: string; at: number; done?: number };
-
-/** 숙제를 주거나 끝냈을 때 같은 창 안에 알림(storage 이벤트는 다른 창에만 와서 오늘의 학습 칸이 그대로였음 — 체감 점검 2026-11-19). */
-export const HOMEWORK_EVENT = "homework-changed";
-
-function homeworkChanged(language: string) {
-  try {
-    globalThis.dispatchEvent?.(new CustomEvent(HOMEWORK_EVENT, { detail: { language } }));
-  } catch {
-    // 브라우저 밖(테스트).
-  }
-}
-
-/** 오늘의 학습에 보일 숙제: 아직 안 끝냈거나 오늘 끝낸 것만(지난날 끝낸 숙제는 다음 날 ✓로 남지 않게). */
-export function homeworkForToday(row: Homework | null, sameDay: (a: number, b: number) => boolean, now: number): Homework | null {
-  if (!row) return null;
-  return !row.done || sameDay(row.done, now) ? row : null;
-}
-
-export function readHomework(store: Storage | undefined | null, language: string): Homework | null {
-  const row = read<Homework | null>(store, `${HOMEWORK}.${language}`, null);
-  return row && row.kind === "replay" && typeof row.callId === "string" && typeof row.at === "number" ? row : null;
-}
-
-export function giveHomework(store: Storage | undefined | null, language: string, homework: Homework): void {
-  write(store, `${HOMEWORK}.${language}`, homework);
-  homeworkChanged(language);
 }

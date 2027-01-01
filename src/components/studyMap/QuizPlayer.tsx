@@ -3,16 +3,13 @@
 import { DictNotes } from "@/components/studyMap/DictNotes";
 import { noteLedger } from "@/lib/curriculum/logLedger";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { maybeShowInterstitial } from "@/lib/ads";
-import { NativeAdSlot } from "@/components/NativeAdSlot";
-import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { Attempt } from "@/components/speech/Attempt";
 import { sayLine } from "@/lib/speech/sayLine";
 import { TTSButton } from "@/components/TTSButton";
 import { HearingButtons, LineGrade, PauseChips, useHearing } from "@/components/studyMap/LineParts";
 import { usePremium } from "@/contexts/PremiumContext";
 import { isLocale, type UICopy } from "@/lib/copy";
-import { PICTURE_MARK, blankShape, buildQuiz, firstCue, fixedRight, formChoice, joinWords, moreExamples, noteAsked, orderCorrect, quizPassed, typedRight, unitPassed, type QuizCard, type QuizMix, type QuizQuestion, type QuizStyle, type SpotQuestion } from "@/lib/curriculum/quiz";
+import { PICTURE_MARK, blankShape, firstCue, fixedRight, formChoice, joinWords, moreExamples, noteAsked, orderCorrect, typedRight, type QuizQuestion, type SpotQuestion } from "@/lib/curriculum/quiz";
 import { recheckTyped } from "@/lib/curriculum/typedCheck";
 import { entitlementHeaders } from "@/lib/billing/billingService";
 import { isSpaceless } from "@/lib/wordSegments";
@@ -21,7 +18,6 @@ import { quizGloss, SCRIPT_VOICES, type ScriptGloss } from "@/lib/curriculum/sta
 import { useBankTone } from "@/components/studyMap/bankTone";
 import { multiBlankRight, spotsFixRight, type MultiQuestion, type SpotsQuestion } from "@/lib/curriculum/multiQuiz";
 import { useAllStageGlosses } from "@/lib/curriculum/useStageGlosses";
-import { readKindLog, saveKind, styleKinds } from "@/lib/curriculum/learnStyle";
 import { noteBankResult } from "@/lib/curriculum/qbank";
 import { fixSpan } from "@/lib/curriculum/talkFill";
 import { learningLanguageSpeechTag, type LearningLanguageCode } from "@/lib/learningLanguages";
@@ -36,11 +32,7 @@ import { askWithName, grammarAskName } from "@/lib/curriculum/grammarAsk";
 import { spotWordAt, type SpotBox } from "@/lib/curriculum/ladderQuiz";
 import { glossUsable } from "@/lib/utteranceGloss";
 
-/**
- * 약한 곳 퀴즈(lib/curriculum/quiz.ts, 2026-10-28 사용자 "틀린 부분을 퀴즈로"): 오늘 할 것의 "퀴즈" 칸을 누르면 열린다.
- * 문제 셋(틀린 낱말 누르기·빈칸 고르기·순서 맞추기 → 말하기). 첫 답만 점수로 센다(말하기는 다시 해 볼 수 있음).
- * 끝나면 onDone(맞음) — 부르는 쪽이 다시 볼 것에 반영한다. 틀렸으면 이어서 원래 대본(onThen).
- */
+/** 퀴즈 문제 하나(QuestionView)와 그 조각 — 홈 퀴즈·소재 수업·시험 유형별 학습이 같이 쓴다. 첫 답만 점수로 센다. */
 
 /** skipped = 말하기 한도에 걸려 못 함 — 점수에서 뺀다. */
 export type Answer = { correct: boolean; heard?: string; practice?: Practice | null; unclear?: string[]; skipped?: boolean; pauses?: [string, number][]; /** 고른 보기(문제은행 셈 — 한눈에 지워지는 오답 찾기). */ picked?: string;
@@ -55,175 +47,6 @@ export type Answer = { correct: boolean; heard?: string; practice?: Practice | n
 function sentenceOf(question: QuizQuestion): string | null {
   if ("right" in question && question.right) return question.right;
   return "text" in question && question.text ? question.text : null;
-}
-
-export function QuizPlayer({
-  ui,
-  locale,
-  language,
-  quizKey,
-  title,
-  card,
-  seed,
-  round,
-  stage,
-  onDone,
-  onThen,
-  onClose,
-  reason,
-  onMore,
-  stopHint = false,
-  mix,
-  style,
-  unit,
-  bundleKeys,
-  onBundle,
-  homeworkLast = false,
-  scoreEnd = false,
-}: {
-  ui: UICopy;
-  locale: string;
-  language: string;
-  quizKey: string;
-  /** 머리에 보일 열쇠 이름(문장구조 틀·표현·문법 칸). */
-  title: string;
-  card?: QuizCard;
-  /** 그날(같은 날 다시 열면 같은 문제). */
-  seed: string;
-  /** 이 열쇠를 이 폰에서 푼 횟수(quizLog n). */
-  round?: number;
-  /** 지금 단계 — 예문을 이 단계 + 1까지에서(curriculum/quiz.ts buildQuiz). */
-  stage?: number;
-  onDone: (passed: boolean) => void;
-  /** 틀렸을 때 원래 대본·문장구조로 — 없으면 버튼 없음. */
-  onThen?: () => void;
-  onClose: () => void;
-  /** 계속 공부에서 연 퀴즈: 왜 이 문제인지(다시·틀렸던 것·부족 · 문법·곧 나옴·다지기). */
-  reason?: string;
-  /** 끝나면 "다음 문제" — 다음 필요한 것으로(lib/curriculum/nextStudy.ts). 없으면 버튼 없음. */
-  onMore?: () => void;
-  /** 연달아 두 번 틀림: 다음 문제보다 원래 대본을 앞에. */
-  stopHint?: boolean;
-  /** 학습 조합(curriculum/quiz.ts QuizMix) — 말하기·듣기·읽기 위주면 그 모양으로. */
-  mix?: QuizMix;
-  /** 복습에서 고른 문제 모양 — 셋 다 이 모양으로(조합 mix보다 앞섬). */
-  style?: QuizStyle;
-  /** 대본 하나를 문제 묶음으로(buildUnit) — 있으면 열쇠 퀴즈 대신 이것, 70% 넘으면 넘김. */
-  unit?: readonly QuizQuestion[];
-  /** 묶음 퀴즈(curriculum/quiz.ts bundleQuiz): unit 문제마다의 열쇠 — 끝나면 onBundle로 열쇠마다 결과. */
-  bundleKeys?: readonly string[];
-  onBundle?: (results: { key: string; correct: boolean; skipped: boolean }[]) => void;
-  /** 통화 숙제의 남은 반쪽(대화는 이미 함) — 끝까지 풀고 닫으면 숙제가 끝난 자리라 전면(homeworkEnd). 아니면 닫아도 숙제 도중이라 없음. */
-  homeworkLast?: boolean;
-  /** 끝 화면 제목을 맞음/틀림 대신 점수만(통화 숙제 — 4/6에 "틀렸어요"가 실패처럼 보임, 2026-11-08 점검). */
-  scoreEnd?: boolean;
-}) {
-  // round: 이 열쇠를 몇 번 풀었나 — 매번 다른 줄·다른 모양(curriculum/quiz.ts buildQuiz). 연 동안은 고정.
-  const [opened] = useState(() => round);
-  // "알아서"(또는 조합 없음): 이 항목에 맞는 모양 + 이 사람이 약한 모양을 앞에(curriculum/learnStyle.ts). 연 동안 고정.
-  const [kinds] = useState(() => (style ? [style, style, style] : unit || (mix && mix !== "auto") ? undefined : styleKinds(language, quizKey, readKindLog(language))));
-  const quiz = useMemo(
-    () => (unit ? { key: quizKey, questions: [...unit] } : buildQuiz(language, quizKey, { card, seed, round: opened, mix: style ? undefined : mix, kinds, stage })),
-    [language, quizKey, card, seed, opened, mix, style, unit, kinds, stage],
-  );
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, Answer>>({});
-  const reported = useRef(false);
-  const questions = useMemo(() => quiz?.questions ?? [], [quiz]);
-  const done = index >= questions.length;
-  // 숙제를 다 끝낸 퀴즈를 끝까지 풀고 닫을 때만 전면 광고(무료·안드로이드, 간격은 lib/ads.ts).
-  const closeQuiz = () => {
-    if (homeworkLast && done && questions.length) void maybeShowInterstitial("homeworkEnd");
-    onClose();
-  };
-  const correct = Object.values(answers).filter((answer) => answer.correct).length;
-  const counted = questions.length - Object.values(answers).filter((answer) => answer.skipped).length;
-  const passed = unit ? unitPassed(correct, counted) : quizPassed(correct, counted);
-
-  useEffect(() => {
-    if (!done || reported.current || !questions.length) return;
-    reported.current = true;
-    if (bundleKeys && onBundle) {
-      onBundle(questions.map((_, i) => ({ key: bundleKeys[i] ?? quizKey, correct: Boolean(answers[i]?.correct), skipped: Boolean(answers[i]?.skipped) })));
-      return;
-    }
-    if (counted > 0) onDone(passed);
-  }, [done, questions, counted, passed, onDone, bundleKeys, onBundle, answers, quizKey]);
-  useEffect(() => () => stopTts(), []);
-
-  const answer = (value: Answer) => {
-    if (answers[index]) return;
-    // 모양별 기록(이 폰): 다음에 이 열쇠의 약한 모양을 앞에(curriculum/learnStyle.ts). 묶음·건너뛴 말하기는 빼고.
-    const kind = questions[index]?.kind;
-    if (!unit && kind && !value.skipped) saveKind(language, quizKey, kind, value.correct);
-    setAnswers((current) => (current[index] ? current : { ...current, [index]: value }));
-  };
-  const question = questions[index];
-
-  return (
-    <FullScreenLayer>
-      <header className="flex shrink-0 items-start gap-2 border-b border-line px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <div className="min-w-0 flex-1">
-          <h2 dir="auto" className="truncate text-body font-semibold text-ink">
-            {/* A quiz shows no key in its title (2026-10-29, user: the title gave the answer away); a script unit keeps its scene name. */}
-            {unit && (!bundleKeys || title) ? <bdi>{title}</bdi> : <span className="text-warn">{ui.quizTag}</span>}
-          </h2>
-          <p className="mt-0.5 text-caption tabular-nums text-slate-400">
-            {Math.min(index + 1, questions.length)}/{questions.length}
-            {reason ? <span className="text-slate-500"> · {reason}</span> : null}
-          </p>
-        </div>
-        <button type="button" onClick={closeQuiz} aria-label={ui.billingClose} className="rounded-lg px-2 py-1 text-note text-slate-400 hover:bg-white/10">
-          ✕
-        </button>
-      </header>
-      <div data-quiz className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
-        {question ? (
-          <QuestionView
-            key={index}
-            ui={ui}
-            locale={locale}
-            language={language}
-            question={question}
-            answered={answers[index] ?? null}
-            onAnswer={answer}
-            onNext={() => setIndex((n) => n + 1)}
-            bankKey={bundleKeys?.[index] ?? quizKey}
-            // 숙제 퀴즈: 맞혀도 저절로 넘기지 않는다 — 답·코치 한마디(왜)를 보고 "다음"(사용자 2026-11-26 "맞히면 그냥 바로 넘어가버려").
-            autoAdvance={false}
-          />
-        ) : null}
-        {done && questions.length ? (
-          <div className="mt-6 flex flex-col items-center gap-3">
-            {scoreEnd ? null : <p className="text-body font-semibold text-ink">{passed ? `✓ ${ui.quizRight}` : ui.quizWrong}</p>}
-            <p className="text-caption tabular-nums text-slate-400">{ui.quizScore.replace("{n}", String(correct)).replace("{m}", String(counted))}</p>
-            <div className="flex flex-wrap justify-center gap-2">
-              {!passed && onThen ? (
-                <button
-                  type="button"
-                  onClick={onThen}
-                  className={`rounded-full px-4 py-1.5 text-caption font-semibold ${!onMore || stopHint ? "bg-act text-white" : "border border-line text-slate-200 hover:bg-white/10"}`}
-                >
-                  {ui.quizToScript}
-                </button>
-              ) : null}
-              {onMore ? (
-                <button
-                  type="button"
-                  onClick={onMore}
-                  className={`rounded-full px-4 py-1.5 text-caption font-semibold ${!passed && onThen && stopHint ? "border border-line text-slate-200 hover:bg-white/10" : "bg-act text-white"}`}
-                >
-                  {ui.quizNext} ›
-                </button>
-              ) : null}
-            </div>
-            {/* 끝 화면 점수 아래 네이티브 하나(숙제를 다 끝낸 퀴즈면 닫을 때 전면 homeworkEnd) — 버튼과 한 줄 넘게 띄움. */}
-            <NativeAdSlot feedId="results" slotKey={`quiz-end-${seed}`} spaced />
-          </div>
-        ) : null}
-      </div>
-    </FullScreenLayer>
-  );
 }
 
 export function QuestionView({
@@ -703,7 +526,7 @@ function TypeView({
     sentence: `${question.before}___${question.after}`,
     answer: question.answer,
     ...(gloss ? { meaning: gloss } : {}),
-    ...(question.from === "homework" || question.from.startsWith("t|") ? { mine: true } : {}),
+    ...(question.from.startsWith("t|") ? { mine: true } : {}),
   };
   const submit = async (typed: string) => {
     if (card) {

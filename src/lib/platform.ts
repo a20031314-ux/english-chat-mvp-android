@@ -44,14 +44,6 @@ export function socialFeaturesEnabled(): boolean {
 }
 
 /**
- * 이미 받은 초대 링크와 쌓인 초대 보상(포인트·기간제 요금)은 사람 기능을 숨겨도 이어 간다 — 약속한 보상이라서.
- * 새로 초대하는 버튼은 사람 기능 안에만 있다. iOS는 사람 기능과 같이(1차에 없음).
- */
-export function inviteRewardsActive(): boolean {
-  return !isIosApp() || socialFeaturesEnabled();
-}
-
-/**
  * 영상 플레이어를 잠깐 음소거해도 되는지(문장 다시 듣기의 앞부분을 소리 없이 넘길 때).
  * iOS 웹뷰는 사용자가 누르지 않은 때(타이머)에 보낸 unMute를 무시해서, 문장을 한 번 눌러 들은 뒤부터
  * 영상이 끝까지 소리 없이 재생됐다(2026-10-25 사용자: "특정 부분부터 화면은 나오는데 소리가 안 나"). iOS는 음소거하지 않는다.

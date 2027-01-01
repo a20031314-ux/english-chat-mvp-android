@@ -8,12 +8,10 @@ import { readCallNotes } from "@/lib/roleplay/callNotes";
 import { tutorVoice } from "@/lib/chatPartner";
 import { keepCall, readCalls } from "@/lib/roleplay/callStore";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { CallRecap } from "@/components/roleplay/CallRecap";
 import { CallReplay } from "@/components/roleplay/CallReplay";
 import { findScenario } from "@/lib/roleplay/catalog";
 import { CallPages, CallSummary, MeFace } from "@/components/roleplay/CallParts";
-import { hadFix, tallyCall } from "@/lib/roleplay/transcriptMarks";
-import { buildRecap } from "@/lib/roleplay/recap";
+import { tallyCall } from "@/lib/roleplay/transcriptMarks";
 import { RoleplayLine, RoleplayReviewPanel } from "@/components/RoleplayReview";
 import { fetchReview, fetchPractice, listenOnce } from "@/lib/roleplay/listen";
 import type { Review, StuckTurn } from "@/lib/roleplay/review";
@@ -49,16 +47,10 @@ export function RoleplayPast({
   onClose,
   nativeLanguage,
   isPremium,
-  onLeave,
-  openReplay = false,
 }: {
   saved: SavedConversation;
-  /** 숙제 줄에서 열었을 때 — 숙제 화면 [퀴즈 | 대화]를 바로 연다. */
-  openReplay?: boolean;
   ui: UICopy;
   onClose: () => void;
-  /** My로 넘어갈 때 — 돌아보기와 그 아래 통화 기록 목록까지 닫는다(없으면 onClose). */
-  onLeave?: () => void;
   nativeLanguage: LearningLanguageCode;
   isPremium: boolean;
 }) {
@@ -74,7 +66,6 @@ export function RoleplayPast({
   // 튜터가 둘이던 때의 통화는 그때 그 사람의 이름과 목소리로.
   const [gender] = useState(() => readCallNotes(saved.language).find((note) => note.id === saved.id)?.gender);
   const voice = saved.voice ?? (gender ? tutorVoice(saved.language, gender) : undefined);
-  const recap = useMemo(() => buildRecap(saved.language, saved.said), [saved]);
   // 결과창에는 튜터 줄 해석을 붙인다(2026-11-03 사용자) — 그때 안 받아 둔 줄은 열 때 한 번 받아 통화 기록에도 넣어 둔다(다음에 다시 안 받음).
   const [glosses, setGlosses] = useState<Record<string, string>>({});
   const lines = useMemo(() => Object.entries(glosses).reduce((current, [text, translated]) => withTranslation(current, text, translated), saved.said), [saved, glosses]);
@@ -134,13 +125,11 @@ export function RoleplayPast({
           locale={nativeLanguage}
           scenarioId={saved.scenarioId}
           callId={saved.id}
-          homework={hadFix(saved.said)}
           said={saved.said}
           level={saved.state.difficulty?.level ?? 2}
           isPremium={isPremium}
           gender={gender}
           voice={saved.voice}
-          openFirst={openReplay}
         />
       ) : null}
 
@@ -162,18 +151,6 @@ export function RoleplayPast({
             report={{ locale: nativeLanguage, language: saved.language }}
           />
         ))}
-        {/* 통화 정리(roleplay/recap.ts) — 끝난 화면과 같은 카드. 다시 볼 것에는 끝날 때 이미 넣었으니 여기선 넣지 않는다. */}
-        {recap.length ? (
-          <li>
-            <CallRecap
-              ui={ui}
-              language={saved.language}
-              locale={nativeLanguage}
-              items={recap}
-              onLeave={onLeave ?? onClose}
-            />
-          </li>
-        ) : null}
       </CallPages>
       </div>
       </div>
