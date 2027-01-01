@@ -10,7 +10,7 @@ import { entitlementHeaders } from "@/lib/billing/billingService";
 import { ChatWindow } from "@/components/ChatWindow";
 import { AppLanguageRow, FirstLanguagePick, LanguageSettingsButton } from "@/components/LanguagePick";
 import { AccountCard, LearnsSync } from "@/components/account/AccountCard";
-import { EnglishAnalysisProvider } from "@/components/EnglishAnalysisProvider";
+import { SharedText } from "@/components/SharedText";
 import { ExpressionInsightProvider } from "@/components/ExpressionInsightProvider";
 import { TAB_ICON_META } from "@/components/TabIcons";
 import { deviceUiLocale, languagePickPending, subscribeLanguagePick } from "@/lib/firstLanguage";
@@ -337,7 +337,7 @@ function AppHomeInner({
     {/* 로그인했으면 배울 언어를 프로필의 배우는 언어에 더한다(2026-10-31). */}
     <LearnsSync />
     <ExpressionInsightProvider locale={locale} ui={ui}>
-      <EnglishAnalysisProvider locale={locale} ui={ui}>
+      <SharedText locale={locale} ui={ui}>
           <div
             className="mx-auto flex h-[100dvh] w-full max-w-4xl flex-col bg-transparent"
             dir={learningLanguageTextDir(locale)}
@@ -552,7 +552,7 @@ function AppHomeInner({
               </div>
             </nav>
           </div>
-        </EnglishAnalysisProvider>
+        </SharedText>
     </ExpressionInsightProvider>
     </BillingUiProvider>
   );

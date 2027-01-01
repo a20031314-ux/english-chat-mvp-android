@@ -42,7 +42,6 @@ import { growBank, grownItems, offerBank } from "@/lib/curriculum/qbank";
 import { noteQuizDay } from "@/lib/curriculum/quizDays";
 import { emptyCircle, growCircle, noteAnswer, trimCircle, type Circle } from "@/lib/curriculum/circle";
 import { loadVocabulary } from "@/lib/vocabulary";
-import { useVocabPreviewOptional } from "@/contexts/VocabPreviewContext";
 
 /**
  * Quizbank — 한 흐름 퀴즈(설계 hub/app/QUIZ.md §3): Logbank 오늘 카드가 맡긴 열쇠 →
@@ -132,10 +131,9 @@ export function Quizbank({
   }, [language]);
   // 저장한 단어(lib/vocabulary.ts, 이 폰)는 수준과 상관없이 낱말 퀴즈 맨 앞.
   const [savedWords, setSavedWords] = useState<ReturnType<typeof loadVocabulary>>([]);
-  const preview = useVocabPreviewOptional();
   useEffect(() => {
     setSavedWords(loadVocabulary());
-  }, [language, preview?.savingWord]);
+  }, [language]);
   const { known } = useCheckups(language);
   const mineWords = useMemo(() => new Set(savedWords.filter((one) => one.languageCode === language).map((one) => one.word.trim())), [savedWords, language]);
   // 낱말 원(curriculum/circle.ts) — 수준 어림(lv)과 본 낱말을 이 폰에.

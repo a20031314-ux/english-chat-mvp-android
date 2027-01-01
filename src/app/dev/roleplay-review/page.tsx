@@ -159,8 +159,9 @@ export default function RoleplayReviewPreview() {
               key={index}
               line={line}
               ui={ui}
+              locale="ko"
+              language="en"
               onReview={() => setShown(0)}
-            onTranslate={(text) => console.log("[dev] translate asked for:", text)}
             />
           ))}
         </ol>

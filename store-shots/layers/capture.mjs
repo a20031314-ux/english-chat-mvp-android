@@ -172,6 +172,7 @@ async function pastCall(learn, prefix, said) {
   await page.getByRole("button", { name: copy.packSeeRetro, exact: true }).first().click();
   await wait(page, 2500);
   await shot(`${prefix}-review-first`, page);
+  await page.locator("[data-call-transcript]").first().click();
   const next = page.locator(`[data-call-pages] button[aria-label="${copy.studyChapterNext}"]`).last();
   for (let i = 0; i < 12 && (await next.count()) && (await next.isEnabled().catch(() => false)); i += 1) {
     await next.click();

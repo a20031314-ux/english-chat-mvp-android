@@ -4,19 +4,18 @@
  * AI 통화 화면(RoleplayScreen)의 그리기 조각.
  * 2026-11-01 사용자 "ui를 실제 통화처럼, 튜터 말도 기본은 가리고 선택적으로 보거나 끝나고 한눈에":
  * 통화 중 = 튜터 이름·통화 시간·누가 말하는지 + 자막 한 줄(켰을 때만) + 아래 버튼 넷.
- * 끝나면 = 머리(제목·번역·닫기) + 전체 대본 + 바닥(닫기).
+ * 끝나면 = roleplay/CallEnd.
  */
-import { CALL_BUTTON, LineIcon } from "@/components/Controls";
+import { CALL_BUTTON, IconButton } from "@/components/Controls";
 import { TutorPace, TutorTone } from "@/components/tutor/TutorPickers";
 import type { MyTutor } from "@/lib/tutors/myTutors";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { MyAvatarFace } from "@/components/account/AccountCard";
 import { BodyLayer } from "@/components/FullScreenLayer";
-import { CallButton, CallButtonRow, CallCaption, CHAT_FACE_SIZE, formatCallTime, SpeakingRing, TalkingBars, TurnWaitPicker, TutorSpeedPicker, useCallClock } from "@/components/speech/CallKit";
+import { CallButton, CallButtonRow, CallCaption, CHAT_FACE_SIZE, SpeakingRing, TalkingBars, TurnWaitPicker, TutorSpeedPicker, useCallClock } from "@/components/speech/CallKit";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { useTutorGender } from "@/lib/tutorGender";
 import type { UICopy } from "@/lib/copy";
-import { wordQuizOpen } from "@/lib/exams";
 import type { CoachCard } from "@/lib/roleplay/transcriptMarks";
 import { SaidWithMistakes } from "@/components/RoleplayReview";
 
@@ -256,102 +255,15 @@ export function CallPauseScreen({ ui, locale, tutor, onTutor, onResume, onEnd }:
   );
 }
 
-/** 끝난 뒤 머리: 제목 · 번역 켬/끔 · 닫기. */
-export function CallHeader({ ui, title, subtitle, onClose }: { ui: UICopy; title: string; subtitle: string; onClose: () => void }) {
-  return (
-    <header className="flex min-h-13 shrink-0 items-center gap-2 border-b border-line ps-4">
-      <div className="min-w-0 flex-1 py-2">
-        <h2 className="truncate text-title font-bold text-ink">{title}</h2>
-        <p className="text-note text-slate-400">{subtitle}</p>
-      </div>
-      <button type="button" onClick={onClose} aria-label={ui.billingClose} title={ui.billingClose} className="grid size-13 shrink-0 place-items-center text-ink">
-        <LineIcon name="close" />
-      </button>
-    </header>
-  );
-}
-
-/**
- * 끝난 화면 맨 위 통화 요약 한 줄(사용자 2026-11-01 "통화 요약 한 줄"): 튜터 이름 · ⏱ 통화 시간 · ✎ 고친 말 · 💡 힌트 · 🙉 못 알아들은 말.
- * 0인 칸은 뺀다. 이름은 아이콘의 title·aria-label로(화면 속 설명 글 없음).
- */
-export function CallSummary({
-  ui,
-  language,
-  seconds,
-  tally,
-  gender,
-  name,
-}: {
-  ui: UICopy;
-  language: string;
-  gender?: TutorGender;
-  name?: string;
-  seconds: number;
-  tally: { fixed: number; hints: number; missed: number };
-}) {
-  const chosen = useTutorGender(language);
-  const partner = chatPartnerForLanguage(language, gender ?? chosen);
-  const time = formatCallTime(seconds);
-  // 시험이 있는 언어(시험·회화·영상 구성)의 통화 끝에는 시간만 — 횟수 표시는 두지 않는다(사용자 2026-12-29).
-  const chips = [
-    { icon: "✎", n: tally.fixed, label: ui.roleplayBetter },
-    { icon: "💡", n: tally.hints, label: ui.missionHint },
-    { icon: "🙉", n: tally.missed, label: ui.roleplayMissed },
-  ].filter((chip) => chip.n > 0 && wordQuizOpen(language));
-  return (
-    <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3" data-call-summary>
-      <div className="min-w-0 flex-1">
-        <p className="flex items-center gap-1.5 text-body font-semibold text-ink">
-          <bdi className="truncate">{name ?? partner.givenName}</bdi>
-          {!name && partner.flagCountry ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={`/flags/${partner.flagCountry}.png`} alt="" className="h-3.5 w-5 shrink-0 object-cover" />
-          ) : null}
-        </p>
-        <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta tabular-nums text-slate-300">
-          <span>⏱ {time}</span>
-          {chips.map((chip) => (
-            <span key={chip.icon} title={chip.label} aria-label={`${chip.label} ${chip.n}`}>
-              {chip.icon} {chip.n}
-            </span>
-          ))}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 /**
  * 통화가 끝나면 튜터가 남기는 메모 두세 문장(2026-11-06 사용자 "카드마다 튜터가 요약을 적어서 기록") — 앱 언어, 그 튜터 말투.
  * 끝 화면 요약 아래와 Logbank 통화 카드에(lib/roleplay/callNotes.ts).
  */
 export function TutorNote({ text, compact = false }: { text: string; compact?: boolean }) {
   return (
-    <div data-call-note className={`flex shrink-0 items-start gap-2 ${compact ? "" : "border-b border-white/10 px-4 py-2.5"}`}>
-      <p dir="auto" className={`min-w-0 flex-1 whitespace-pre-line ${compact ? "text-meta text-slate-300" : "rounded-lg bg-white/[0.06] px-3 py-2 text-note text-slate-100"}`}>
-        {text}
-      </p>
-    </div>
-  );
-}
-
-/**
- * 통화 끝 숙제 한 줄(2026-11-06): 글자를 아직 모르는 학습자(0단계를 고른 채)에게 — 📝 글자·소리 ›.
- * 누르면 My Languagebank 글자·소리 칸으로(openLettersBank). 안내 글 없이 이름만.
- */
-export function LettersHomework({ ui, onOpen }: { ui: UICopy; onOpen: () => void }) {
-  return (
-    <button
-      type="button"
-      data-call-homework="letters"
-      onClick={onOpen}
-      className="flex w-full shrink-0 items-center gap-3 border-b border-white/10 px-4 py-2.5 text-start hover:bg-white/5"
-    >
-      <span aria-hidden className="text-body">📝</span>
-      <span className="min-w-0 flex-1 truncate text-note font-semibold text-ink">{ui.notebookScript}</span>
-      <span aria-hidden className="text-note text-slate-400 rtl:rotate-180">›</span>
-    </button>
+    <p data-call-note dir="auto" className={`whitespace-pre-line ${compact ? "text-meta text-slate-300" : "text-chat leading-relaxed text-ink"}`}>
+      {text}
+    </p>
   );
 }
 
@@ -364,7 +276,7 @@ export function MeFace() {
  * 끝난 통화의 대본을 화면 높이만큼 끊어 옆으로 넘겨 보기(사용자 2026-11-01 "결과를 화면 기준으로 끊어서 넘겨 가면서, 너무 길어질 때를 대비").
  * 줄을 세로로 길게 늘어놓지 않고 CSS 단(column) 한 칸 = 화면 한 장으로 흘린다 — 줄을 눌러 도구가 펼쳐져 길이가 바뀌어도 브라우저가 다시 나눈다.
  * 줄 하나는 장 사이에서 잘리지 않는다(break-inside: avoid, 한 장보다 긴 줄만 잘림). 손가락으로 옆으로 밀면 넘어가고, 놓으면 가까운 장에 맞춘다.
- * 장이 둘 이상이면 아래에 ‹ n / m ›(처음 장 = 대본 처음부터). ‹ › 는 오른쪽에서 왼쪽 화면에서 글자가 저절로 뒤집힌다(bidi mirroring) — 돌리지 않는다.
+ * 장이 둘 이상이면 아래에 ‹ n / m ›(처음 장 = 대본 처음부터). 
  */
 export function CallPages({ ui, children }: { ui: UICopy; children: ReactNode }) {
   const ref = useRef<HTMLOListElement>(null);
@@ -438,30 +350,12 @@ export function CallPages({ ui, children }: { ui: UICopy; children: ReactNode })
         </ol>
       </div>
       {pages > 1 ? (
-        <nav className="flex shrink-0 items-center justify-center gap-4 py-1.5 text-meta tabular-nums text-slate-400" aria-label={`${page + 1} / ${pages}`}>
-          <button
-            type="button"
-            onClick={() => go(page - 1)}
-            disabled={page === 0}
-            aria-label={ui.studyChapterPrev}
-            title={ui.studyChapterPrev}
-            className="rounded-full px-3 py-1 text-title text-slate-200 disabled:opacity-30"
-          >
-            ‹
-          </button>
+        <nav className="flex shrink-0 items-center justify-center gap-4 pb-[env(safe-area-inset-bottom)] text-note tabular-nums text-slate-400" aria-label={`${page + 1} / ${pages}`}>
+          <IconButton name="back" label={ui.studyChapterPrev} disabled={page === 0} onClick={() => go(page - 1)} />
           <span data-call-page dir="ltr">
             {page + 1} / {pages}
           </span>
-          <button
-            type="button"
-            onClick={() => go(page + 1)}
-            disabled={page >= pages - 1}
-            aria-label={ui.studyChapterNext}
-            title={ui.studyChapterNext}
-            className="rounded-full px-3 py-1 text-title text-slate-200 disabled:opacity-30"
-          >
-            ›
-          </button>
+          <IconButton name="go" label={ui.studyChapterNext} disabled={page >= pages - 1} onClick={() => go(page + 1)} />
         </nav>
       ) : null}
     </div>

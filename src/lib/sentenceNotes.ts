@@ -1,20 +1,7 @@
 /**
- * What a learner has worked out about one sentence, kept on the device.
- *
- * The analysis sheet used to start from nothing every time it opened: the
- * translation and the expression units were asked for again (and came back
- * worded differently), and there was nowhere for a question about the sentence
- * to live. A note is that place — one per sentence, holding the translation,
- * the units, and every question asked about a part of it with its answers, in
- * the order they were asked. The sheet reads the note first and only calls the
- * server for what the note does not have yet.
- *
- * A question is filed under the words it was asked about (`selected`). A
- * follow-up on the same words joins the same thread, so the thread is what the
- * sheet shows as a note on those words.
- *
- * Pure functions over a plain store object, plus thin localStorage wrappers at
- * the bottom; tests use the pure half.
+ * 문장마다 이 폰에 남긴 것 — 해석, 그리고 예전 분석 창에서 물은 질문과 답.
+ * 해석은 같은 문장을 다시 열 때 그대로 보이게 읽고 쓴다. 질문과 답은 이제 더하지 않지만 지우지도 않는다:
+ * 읽은 그대로 다시 쓰고, 오래된 것을 정리할 때도 질문이 든 것은 남긴다.
  */
 
 export type AskTurn = { question: string; answer: string; at: number };
@@ -49,10 +36,6 @@ const MAX_TEXT = 1200;
 
 export function normalizeSentence(text: string): string {
   return text.replace(/\s+/g, " ").trim();
-}
-
-function sameWords(a: string, b: string): boolean {
-  return normalizeSentence(a).toLowerCase() === normalizeSentence(b).toLowerCase();
 }
 
 export function sentenceNoteKey(
@@ -144,15 +127,16 @@ export function parseNoteStore(raw: string | null): SentenceNoteStore {
   return store;
 }
 
-/** Keep the most recently touched notes; the rest are forgotten. */
+/** 해석만 든 것은 최근 것부터 max개까지, 질문이 든 것은 모두 남긴다. */
 export function pruneNoteStore(
   store: SentenceNoteStore,
   max = MAX_NOTES,
 ): SentenceNoteStore {
   const entries = Object.entries(store);
   if (entries.length <= max) return store;
-  entries.sort((a, b) => b[1].updatedAt - a[1].updatedAt);
-  return Object.fromEntries(entries.slice(0, max));
+  const asked = entries.filter(([, note]) => note.threads.length);
+  const rest = entries.filter(([, note]) => !note.threads.length).sort((a, b) => b[1].updatedAt - a[1].updatedAt);
+  return Object.fromEntries([...asked, ...rest.slice(0, Math.max(1, max - asked.length))]);
 }
 
 type NoteIdentity = { sentence: string; language: string; uiLanguage: string };
@@ -199,88 +183,6 @@ export function withTranslation(
   return withNote(store, identity, now, (note) => ({ ...note, translation: cleaned }));
 }
 
-export function withUnits(
-  store: SentenceNoteStore,
-  identity: NoteIdentity,
-  units: string[],
-  now = Date.now(),
-): SentenceNoteStore {
-  const cleaned = units.map((unit) => readString(unit, 120)).filter(Boolean).slice(0, 40);
-  return withNote(store, identity, now, (note) => ({ ...note, units: cleaned }));
-}
-
-export function newThreadId(now = Date.now()): string {
-  return `${now.toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-}
-
-/**
- * File a question and its answer under the words it was about. A thread on the
- * same words already there gets the turn; otherwise a new thread starts. The
- * thread the turn landed in moves to the end, so the list reads oldest first
- * and the one just touched is last.
- */
-export function withAskTurn(
-  store: SentenceNoteStore,
-  identity: NoteIdentity,
-  selected: string,
-  turn: { question: string; answer: string },
-  now = Date.now(),
-  makeId: () => string = () => newThreadId(now),
-): { store: SentenceNoteStore; threadId: string } {
-  const words = normalizeSentence(selected);
-  const question = readString(turn.question, 300);
-  const answer = readString(turn.answer);
-  if (!words || !question || !answer) {
-    return { store, threadId: "" };
-  }
-  let threadId = "";
-  const next = withNote(store, identity, now, (note) => {
-    const existing = note.threads.find((thread) => sameWords(thread.selected, words));
-    const nextTurn: AskTurn = { question, answer, at: now };
-    if (existing) {
-      threadId = existing.id;
-      const updated: AskThread = {
-        ...existing,
-        turns: [...existing.turns, nextTurn].slice(-MAX_TURNS_PER_THREAD),
-      };
-      return {
-        ...note,
-        threads: [...note.threads.filter((thread) => thread.id !== existing.id), updated],
-      };
-    }
-    threadId = makeId();
-    return {
-      ...note,
-      threads: [
-        ...note.threads,
-        { id: threadId, selected: words, turns: [nextTurn] },
-      ].slice(-MAX_THREADS_PER_NOTE),
-    };
-  });
-  return { store: next, threadId };
-}
-
-export function withoutThread(
-  store: SentenceNoteStore,
-  identity: NoteIdentity,
-  threadId: string,
-  now = Date.now(),
-): SentenceNoteStore {
-  if (!findNote(store, identity)) return store;
-  return withNote(store, identity, now, (note) => ({
-    ...note,
-    threads: note.threads.filter((thread) => thread.id !== threadId),
-  }));
-}
-
-export function threadForWords(
-  note: SentenceNote | null,
-  selected: string,
-): AskThread | null {
-  if (!note) return null;
-  return note.threads.find((thread) => sameWords(thread.selected, selected)) ?? null;
-}
-
 // ---- device storage -------------------------------------------------------
 
 function readDeviceStore(): SentenceNoteStore {
@@ -297,7 +199,7 @@ function writeDeviceStore(store: SentenceNoteStore) {
     if (typeof window === "undefined") return;
     window.localStorage.setItem(SENTENCE_NOTES_STORAGE_KEY, JSON.stringify(store));
   } catch {
-    // Storage full or blocked: the sheet still works, it just will not remember.
+    // Storage full or blocked: the line still works, it just will not remember.
   }
 }
 
@@ -309,25 +211,3 @@ export function saveSentenceTranslation(identity: NoteIdentity, translation: str
   writeDeviceStore(withTranslation(readDeviceStore(), identity, translation));
 }
 
-export function saveSentenceUnits(identity: NoteIdentity, units: string[]) {
-  writeDeviceStore(withUnits(readDeviceStore(), identity, units));
-}
-
-export function saveAskTurn(
-  identity: NoteIdentity,
-  selected: string,
-  turn: { question: string; answer: string },
-): SentenceNote | null {
-  const { store } = withAskTurn(readDeviceStore(), identity, selected, turn);
-  writeDeviceStore(store);
-  return findNote(store, identity);
-}
-
-export function deleteAskThread(
-  identity: NoteIdentity,
-  threadId: string,
-): SentenceNote | null {
-  const store = withoutThread(readDeviceStore(), identity, threadId);
-  writeDeviceStore(store);
-  return findNote(store, identity);
-}

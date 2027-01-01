@@ -12,8 +12,10 @@ import { useUiCopy } from "@/hooks/useUiCopy";
 import { openLesson } from "@/lib/appIntents";
 import { APP_LOCALE_STORAGE_KEY, isLocale, type Locale } from "@/lib/copy";
 import { wordQuizOpen } from "@/lib/exams";
+import { noteComprehension } from "@/lib/learner/comprehensionClient";
 import { checkStates } from "@/lib/curriculum/checkState";
 import { dictNotes, type DictNote } from "@/lib/curriculum/dictNotes";
+import { rememberLookup } from "@/lib/curriculum/gaps";
 import { readLedger } from "@/lib/curriculum/logLedger";
 import { loadForms, loadWords } from "@/lib/curriculum/grownWords";
 import { peekBank, type BankWord } from "@/lib/curriculum/vocabBank";
@@ -72,7 +74,13 @@ export function DictNotes({ text, language, locale, className = "", tone = "dark
   if (!lang || !ordered.length) return null;
   const open = (event: MouseEvent, note: DictNote) => {
     event.stopPropagation();
-    if (note.key.startsWith("w|")) setWord(note.key.slice(2));
+    if (note.key.startsWith("w|")) {
+      const head = note.key.slice(2);
+      // 뜻을 찾아봤다 = 몰랐던 말(이 폰의 빈틈과 표현 장부).
+      rememberLookup(lang, { word: head, context: text });
+      noteComprehension(lang, { kind: "lookup", text: head });
+      setWord(head);
+    }
     else openLesson({ language: lang, key: note.key, above: true });
   };
   return (

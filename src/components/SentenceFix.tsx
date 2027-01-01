@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnalyzableEnglish } from "@/components/AnalyzableEnglish";
+import { LearningText } from "@/components/LearningText";
 import { useBillingUi } from "@/components/BillingScreen";
 import { LineTools } from "@/components/conversation/LineTools";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
@@ -118,7 +118,7 @@ function FixedCard({ ui, line, targetLanguage, onDelete }: { ui: UICopy; line: F
         <div className="min-w-0 flex-1">
           {line.kind === "fixed" ? (
             <div className="text-note text-slate-400">
-              <AnalyzableEnglish sentence={line.text} tone="onDark" sentenceRail={false} diff={{ ...diff, side: "original" }} />
+              <LearningText text={line.text} tone="onDark" diff={{ ...diff, side: "original" }} />
             </div>
           ) : line.kind === "say" ? (
             <p dir="auto" className="text-note text-slate-400">
@@ -139,10 +139,9 @@ function FixedCard({ ui, line, targetLanguage, onDelete }: { ui: UICopy; line: F
         </button>
       </div>
       <div className="mt-1 text-chat font-medium text-ink">
-        <AnalyzableEnglish
-          sentence={line.better}
+        <LearningText
+          text={line.better}
           tone="onDark"
-          sentenceRail={false}
           diff={line.kind === "fixed" ? { ...diff, side: "corrected" } : undefined}
         />
       </div>
@@ -151,12 +150,12 @@ function FixedCard({ ui, line, targetLanguage, onDelete }: { ui: UICopy; line: F
           {line.note}
         </p>
       ) : null}
-      <LineTools text={line.better} language={targetLanguage} listenLabel={ui.listen} analyzeLabel={ui.insightAnalyze} />
+      <LineTools text={line.better} language={targetLanguage} listenLabel={ui.listen} notes />
       {line.natural ? (
         <div data-natural-tip className="mt-3 border-t border-line pt-2">
           <p className="text-meta text-slate-400">💡 {ui.chatNaturalChip}</p>
           <div className="mt-1 text-body text-ink">
-            <AnalyzableEnglish sentence={line.natural} tone="onDark" sentenceRail={false} />
+            <LearningText text={line.natural} tone="onDark" />
           </div>
           {line.naturalNote ? (
             <p dir="auto" className="mt-1 text-note leading-relaxed text-slate-400">

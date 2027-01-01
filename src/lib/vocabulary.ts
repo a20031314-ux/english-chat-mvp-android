@@ -4,7 +4,6 @@ import {
   type LearningLanguageCode,
 } from "./learningLanguages.ts";
 import { markRecords } from "./exam/marks.ts";
-import { listWordSpans } from "./textTokens.ts";
 
 export const VOCABULARY_STORAGE_KEY = "vocabularyEntries";
 export type VocabSense = {
@@ -497,45 +496,6 @@ export function isLearnableEnglishWord(token: string): boolean {
     return false;
   }
   return true;
-}
-
-/** Any word or known multi-word phrase that can be tapped to look up. */
-export function isLookupableEnglishWord(token: string): boolean {
-  const cleaned = normalizeVocabHeadword(token);
-  if (cleaned.length < 1) return false;
-  if (/^[\p{L}\p{M}][\p{L}\p{M}'’]*(?:-[\p{L}\p{M}'’]*)*$/u.test(cleaned)) {
-    return true;
-  }
-  // Multi-word phrase (spaces between letter tokens)
-  return /^[\p{L}\p{M}][\p{L}\p{M}'’]*(?:-[\p{L}\p{M}'’]*)?(?:\s+[\p{L}\p{M}][\p{L}\p{M}'’]*(?:-[\p{L}\p{M}'’]*)?)+$/u.test(
-    cleaned,
-  );
-}
-
-function normalizeVocabSpan(value: string) {
-  return value
-    .replace(/\s+/g, " ")
-    .replace(/[。．.!?！？…]+$/u, "")
-    .trim()
-    .toLowerCase();
-}
-
-/** Whole sentences and long clauses are not vocab-book items. */
-export function isSentenceVocabUnit(text: string, contextSentence?: string) {
-  const cleaned = text.replace(/\s+/g, " ").trim();
-  if (!cleaned) return true;
-  const span = normalizeVocabSpan(cleaned);
-  if (
-    contextSentence &&
-    span &&
-    span === normalizeVocabSpan(contextSentence)
-  ) {
-    return true;
-  }
-  const words = listWordSpans(cleaned);
-  if (words.length >= 6) return true;
-  if (words.length >= 4 && /[.!?。．！？…]$/u.test(cleaned)) return true;
-  return false;
 }
 
 export function saveVocabularyWords(

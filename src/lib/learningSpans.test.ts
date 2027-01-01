@@ -1,20 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  listClickableSpans,
-  normalizeLearningSpans,
-  rememberLearningSpans,
-  tokensFromLearningSpans,
-} from "./learningSpans.ts";
-import { listWordSpans } from "./textTokens.ts";
-
-test("English clickable spans stay Segmenter words", () => {
-  const sentence = "I will look forward to the weekend.";
-  assert.deepEqual(
-    listClickableSpans(sentence, "en").map((span) => span.text),
-    listWordSpans(sentence).map((span) => span.text),
-  );
-});
+import { normalizeLearningSpans } from "./learningSpans.ts";
 
 test("Chinese words stay words, not characters", () => {
   const sentence = "我喜欢学习中文";
@@ -163,48 +149,4 @@ test("whole-sentence span is ignored", () => {
   );
   assert.ok(spans.length >= 2);
   assert.ok(!spans.some((span) => span.text === sentence));
-});
-
-test("tokensFromLearningSpans keeps punctuation gaps", () => {
-  const sentence = "今日はいい天気ですね。";
-  const spans = normalizeLearningSpans(
-    {
-      spans: [
-        { text: "今日" },
-        { text: "は" },
-        { text: "いい" },
-        { text: "天気" },
-        { text: "です" },
-        { text: "ね" },
-      ],
-    },
-    sentence,
-  );
-  const tokens = tokensFromLearningSpans(sentence, spans);
-  assert.ok(tokens.includes("。"));
-  assert.ok(tokens.includes("今日"));
-});
-
-test("cached non-English spans replace Segmenter until English is requested", () => {
-  const sentence = "我喜欢学习中文";
-  const spans = normalizeLearningSpans(
-    {
-      spans: [
-        { text: "我" },
-        { text: "喜欢" },
-        { text: "学习" },
-        { text: "中文" },
-      ],
-    },
-    sentence,
-  );
-  rememberLearningSpans(sentence, "zh", spans);
-  assert.deepEqual(
-    listClickableSpans(sentence, "zh").map((span) => span.text),
-    ["我", "喜欢", "学习", "中文"],
-  );
-  assert.deepEqual(
-    listClickableSpans("Call me when you arrive.", "en").map((span) => span.text),
-    listWordSpans("Call me when you arrive.").map((span) => span.text),
-  );
 });

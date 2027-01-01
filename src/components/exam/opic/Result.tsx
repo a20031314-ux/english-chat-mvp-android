@@ -1,5 +1,6 @@
 "use client";
 
+import { FixedLine } from "@/components/conversation/FixedLine";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { EnterCard, GoRow, INLINE_BUTTON, IconButton, LineIcon, MarkKey, StateMark, type Mark } from "@/components/Controls";
 import { SentenceBody } from "@/components/exam/SentenceScreen";
@@ -16,7 +17,7 @@ import { drillKindOf, questionTopic } from "@/lib/exam/opic/drill";
 import type { Kind } from "@/lib/exam/opic/question";
 import { playRecording, type Recording } from "@/lib/exam/opic/recorder";
 import { loadScripts, saveScripts, withScript } from "@/lib/exam/opic/scripts";
-import { changesIn, speechLines } from "@/lib/exam/opic/speech";
+import { speechLines } from "@/lib/exam/opic/speech";
 import type { Answer, Attempt, Stuck } from "@/lib/exam/opic/store";
 import { STEPS, fill, filled, pieces, scriptLines, type MyScript, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
@@ -151,23 +152,6 @@ function Tag({ id, locale }: { id: string; locale: Locale }) {
   );
 }
 
-/** 고친 말 하나 — 틀린 말은 줄을 긋고 바로 옆에 맞는 말. 앞뒤가 같은 낱말은 그대로 둔다. */
-function Fixed({ said, right, better }: { said: string; right: string; better?: boolean }) {
-  return (
-    <>
-      {changesIn(said, right).map((part, index) =>
-        part.type === "same" ? (
-          <span key={index}>{part.text}</span>
-        ) : part.type === "remove" ? (
-          <del key={index} className={better ? "text-slate-400 decoration-slate-400" : "text-bad decoration-bad"}>{part.text}</del>
-        ) : (
-          <ins key={index} className={`font-bold no-underline ${better ? "text-info" : "text-good"}`}>{part.text}</ins>
-        ),
-      )}
-    </>
-  );
-}
-
 /** 발화 분석 — 내가 말한 글을 문장마다, 고친 곳은 그 자리에서. */
 function Speech({ text, fixes, locale }: { text: string; fixes: readonly Fix[]; locale: Locale }) {
   return (
@@ -175,7 +159,7 @@ function Speech({ text, fixes, locale }: { text: string; fixes: readonly Fix[]; 
       {speechLines(text, fixes).map((line, index) => (
         <div key={index} data-opic-said>
           <p lang="en" dir="ltr" className="text-title leading-relaxed text-ink">
-            {line.parts.map((part, at) => (part.fix ? <Fixed key={at} said={part.text} right={part.fix.right} better={part.fix.better} /> : <span key={at}>{part.text}</span>))}
+            {line.parts.map((part, at) => (part.fix ? <FixedLine key={at} said={part.text} right={part.fix.right} better={part.fix.better} /> : <span key={at}>{part.text}</span>))}
           </p>
           {line.parts.some((part) => part.fix?.tag) ? (
             <div className="flex flex-wrap gap-x-4">

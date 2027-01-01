@@ -21,7 +21,7 @@ import { noteStudied, studiedDay } from "@/lib/studied";
 import { useStudied } from "@/lib/useStudied";
 
 /**
- * 스크립트 공부(무료) — 유형 → 스크립트 전체 → 문장 하나(해석·분석·따라 말하기·그 상황에 쓰는 다른 문장). 거기서 만든 내 스크립트도 같은 화면.
+ * 스크립트 공부(무료) — 유형 → 스크립트 전체 → 문장 하나(해석·듣기·사전 주석·그 상황에 쓰는 다른 문장). 거기서 만든 내 스크립트도 같은 화면.
  * 한국어 뜻은 앱 언어가 한국어일 때만 보인다(자료가 영어와 한국어로만 있다). 광고는 없다.
  */
 
@@ -167,7 +167,6 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
           place={line}
           count={answer.lines.length}
           onMove={(to) => setAt({ ...at, line: to })}
-          onSaid={() => noteStudied("script", model.id)}
         >
           <Words ui={ui} ko={ko} words={attached(answer.lines, answer.words)[line]!} />
           <Situation ui={ui} locale={locale} steps={[one.step]} frames={data.frames} line={{ kind: model.kind, topic: model.topic, level: grade }} first={attached(answer.lines, answer.frames)[line]!} skip={en} />
@@ -206,7 +205,6 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
           place={index}
           count={lines.length}
           onMove={(to) => setAt({ ...at, line: to })}
-          onSaid={() => noteStudied("script", script.id)}
         >
           <Words ui={ui} ko={ko} words={wordsIn(data.models, one.en)} />
           {one.step === undefined ? null : <Situation ui={ui} locale={locale} steps={[one.step]} frames={data.frames} line={{ kind: script.kind, topic: script.topic, level: 1 }} skip={one.en} onAdd={(next) => change([...lines.slice(0, index + 1), next, ...lines.slice(index + 1)])} />}
@@ -235,7 +233,7 @@ function groupsBy(models: readonly Model[], by: Group["by"]): Group[] {
   return [...new Set(models.filter((model) => model.kind !== "intro").map((model) => model.topic))].map((topic) => ({ by, topic }));
 }
 
-/** 스크립트 고르는 줄 — 유형 · 주제와 시험 질문. 끝까지 들었거나 따라 말한 것은 앞에 표시와 그 날짜. */
+/** 스크립트 고르는 줄 — 유형 · 주제와 시험 질문. 끝까지 들은 것은 앞에 표시와 그 날짜. */
 function ModelRows({ ui, locale, models, onModel }: { ui: UICopy; locale: ExamScreen["locale"]; models: readonly Model[]; onModel: (model: Model) => void }) {
   const studied = useStudied();
   const dayOf = (model: Model) => studiedDay(studied("script", model.id)?.last ?? 0, locale);

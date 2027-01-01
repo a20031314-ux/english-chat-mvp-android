@@ -7,7 +7,7 @@ import {
   analysisDimensionLabel,
   orderedDimensionEntries,
 } from "@/lib/salience/dimensionLabels";
-import { AnalyzableEnglish } from "@/components/AnalyzableEnglish";
+import { LearningText } from "@/components/LearningText";
 import { TTSButton } from "@/components/TTSButton";
 
 type ExpressionInsightSheetProps = {
@@ -20,25 +20,6 @@ type ExpressionInsightSheetProps = {
   ui: UICopy;
   onClose: () => void;
 };
-
-function SheetEnglish({
-  sentence,
-  context,
-  className,
-}: {
-  sentence: string;
-  context?: string[];
-  className?: string;
-}) {
-  return (
-    <AnalyzableEnglish
-      sentence={sentence}
-      context={context}
-      className={className}
-      tone="onDark"
-    />
-  );
-}
 
 export function ExpressionInsightSheet({
   sentence,
@@ -81,8 +62,8 @@ export function ExpressionInsightSheet({
 
           {sentence.trim() ? (
             <div className="mt-3 rounded-xl bg-white/5 px-3 py-2">
-              <SheetEnglish
-                sentence={sentence}
+              <LearningText tone="onDark"
+                text={sentence}
                 className="text-sm leading-relaxed text-slate-100"
               />
             </div>
@@ -130,9 +111,8 @@ export function ExpressionInsightSheet({
                     {ui.insightPattern}
                   </p>
                   {/[A-Za-z]/.test(insight.pattern) ? (
-                    <SheetEnglish
-                      sentence={insight.pattern}
-                      context={[sentence]}
+                    <LearningText tone="onDark"
+                      text={insight.pattern}
                       className="mt-1 text-sm font-medium leading-relaxed text-slate-100"
                     />
                   ) : (
@@ -151,9 +131,8 @@ export function ExpressionInsightSheet({
                     {insight.examples.map((example) => (
                       <li key={example.english}>
                         <div className="flex items-start gap-2">
-                          <SheetEnglish
-                            sentence={example.english}
-                            context={[sentence]}
+                          <LearningText tone="onDark"
+                            text={example.english}
                             className="text-sm font-medium leading-relaxed text-slate-100"
                           />
                           <TTSButton
@@ -186,9 +165,8 @@ export function ExpressionInsightSheet({
                   <p className="text-[11px] font-semibold tracking-wide text-slate-500">
                     {ui.insightComparison}
                   </p>
-                  <SheetEnglish
-                    sentence={insight.comparison.expression}
-                    context={[sentence, selected]}
+                  <LearningText tone="onDark"
+                    text={insight.comparison.expression}
                     className="mt-1 text-sm font-medium leading-relaxed text-slate-100"
                   />
                   <p className="mt-1 text-sm leading-relaxed text-slate-200">

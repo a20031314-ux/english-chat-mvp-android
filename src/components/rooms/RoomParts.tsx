@@ -750,7 +750,7 @@ export function LineActions({
 
 function StudyTools({ text, locale }: { text: string; locale: string }) {
   const ui = useUiCopy(locale as Locale);
-  return <LineTools text={text} listenLabel={ui.listen} analyzeLabel={ui.insightAnalyze} />;
+  return <LineTools text={text} listenLabel={ui.listen} notes />;
 }
 
 /**
