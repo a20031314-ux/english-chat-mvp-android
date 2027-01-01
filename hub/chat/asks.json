@@ -20570,6 +20570,48 @@
       "status": "open"
     },
     {
+      "id": "a270101-watch-3",
+      "at": "2027-01-01 17:26",
+      "kind": "fix",
+      "from": "watch",
+      "to": "1",
+      "severity": "minor",
+      "what": "src/lib/server/newsMake.ts:243 — growNews가 NEWS_OPEN을 안 봐서 아직 사용자가 읽지 않은 시험 기사의 낱말 카드가 모두의 사전(wordsgrow:v1)에 바로 들어감 (NEWS_OPEN이 false면 멈추거나 켤 때까지 따로 두기)",
+      "files": [
+        "src/lib/server/newsMake.ts"
+      ],
+      "head": "94a84cdc3",
+      "status": "open"
+    },
+    {
+      "id": "a270101-watch-4",
+      "at": "2027-01-01 17:26",
+      "kind": "fix",
+      "from": "watch",
+      "to": "1",
+      "severity": "minor",
+      "what": "src/lib/server/newsMake.ts:217 — 하루 시도 수(tries) 검사가 newsPick 모델 호출 뒤라 몫을 다 쓴 날에도 한 시간마다 같은 기사에 Haiku 호출이 나감 (모델 부르기 전에 tries 먼저 보기)",
+      "files": [
+        "src/lib/server/newsMake.ts"
+      ],
+      "head": "94a84cdc3",
+      "status": "open"
+    },
+    {
+      "id": "a270101-watch-5",
+      "at": "2027-01-01 17:26",
+      "kind": "fix",
+      "from": "watch",
+      "to": "1",
+      "severity": "minor",
+      "what": "src/app/api/reading/news/route.ts:22 — ?trial=1이 키 없이 열려 켜기 전 시험 기사·버린 까닭·토큰 수를 누구나 받음 (ops 키 확인 붙이거나 /api/ops/news로 옮기기)",
+      "files": [
+        "src/app/api/reading/news/route.ts"
+      ],
+      "head": "94a84cdc3",
+      "status": "open"
+    },
+    {
       "id": "a270101-6-1",
       "at": "2027-01-01 16:56",
       "kind": "apply",
@@ -21072,6 +21114,20 @@
     }
   ],
   "scopes": [
+    {
+      "at": "2026-11-28 09:29",
+      "from": "2",
+      "base": "89988795240621540fd4db1d6cb9e09e04b8d5db",
+      "head": "1a31e9b",
+      "what": "Logbank 대화 비교 말풍선 장면, 통화 끝 대화 숫자 저장 지움, 빈 기간 ⏱ 칩 없음",
+      "tabs": [
+        "2",
+        "3"
+      ],
+      "asks": [
+        "a261128-2-5"
+      ]
+    },
     {
       "at": "2026-11-28 14:25",
       "from": "2",
@@ -21678,32 +21734,12 @@
         "a270101-2-10",
         "a270101-2-11"
       ]
-    },
-    {
-      "at": "2027-01-01 16:56",
-      "from": "6",
-      "base": "origin/main",
-      "head": "94a84cdc",
-      "what": "iOS 첫 판은 무료만(platform.ts purchasesAvailable): iOS에서 요금제 버튼·결제 화면·🔒·요금제 창·구독 문구가 안 나오고 서버는 x-free-only로 무료 처리. 새 유료 자리를 만들면 iOS에서 안 보이는지 확인. 안드로이드·웹은 그대로",
-      "tabs": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "asks": [
-        "a270101-6-1",
-        "a270101-6-2",
-        "a270101-6-3",
-        "a270101-6-4"
-      ]
     }
   ],
   "seq": {
-    "270101-watch": 2,
+    "270101-watch": 5,
     "270101-3": 3,
     "270101-1": 10,
-    "270101-2": 11,
-    "270101-6": 4
+    "270101-2": 11
   }
 }
