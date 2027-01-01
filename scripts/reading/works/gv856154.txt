@@ -1,0 +1,112 @@
+kind: news
+title: Nepal’s community forests offer climate solutions, one leaf at a time
+author: Sanjib Chaudhary
+publisher: Global Voices
+year: 2026
+url: https://globalvoices.org/2026/08/02/nepals-community-forests-offer-climate-solutions-one-leaf-at-a-time/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 3
+topic: environment
+words: academic
+grammar: perfect participle compare
+date: 2026-08-02
+
+#
+While paper, plastic and styrofoam plates have replaced the traditional leaf plates in most community feasts throughout Nepal, in the country’s rural areas, people still use leaf plates made from bauhinia (a creeper plant) and banana leaves, not to mention the duna, a bowl, and tapari, a plate made from sal (Shorea robusta) leaves and areca palm leaves.
+= 네팔 곳곳의 마을 잔치에서는 대부분 종이, 플라스틱, 스티로폼 접시가 전통 나뭇잎 접시를 밀어냈지만, 시골에서는 아직도 바우히니아(덩굴 식물)와 바나나 잎으로 만든 접시를 쓴다. 살나무(Shorea robusta) 잎과 빈랑나무 잎으로 만든 그릇 두나와 접시 타파리는 말할 것도 없다.
+~ replaced=대신했다; feasts=잔치; rural=시골의; creeper=덩굴 식물; leaf=잎
+* not to mention=~은 말할 것도 없고:앞말에 더해 당연한 것을 덧붙일 때 써요.
+
+“Nepalese use the fresh leaf plates and bowls for many occasions, including religious rituals, children’s rice feeding ceremonies, many festival feasts, and marriage ceremonies,” writes Nepali food blogger Jyoti Pathak.
+= 네팔의 음식 블로거 조티 파타크는 이렇게 쓴다. “네팔 사람들은 종교 의식, 아이에게 처음 밥을 먹이는 의식, 여러 명절 잔치와 결혼식을 비롯한 많은 자리에서 갓 딴 잎으로 만든 접시와 그릇을 씁니다.
+~ occasions=(특별한) 때, 자리; religious=종교의; rituals=의식; ceremonies=의식, 식
+“The dry sal leaf plates are mostly used for picnics, restaurant use, village parties, and at the street food stalls as disposable plates.”
+= 마른 살나무 잎 접시는 주로 소풍, 식당, 마을 잔치, 길거리 음식 가판대에서 한 번 쓰고 버리는 접시로 쓰지요.”
+~ stalls=가판대; disposable=한 번 쓰고 버리는
+
+With the rising demand for sustainable sal plates and bowls, many small enterprises have sprouted, some supported by non-governmental organisations.
+= 환경에 부담을 덜 주는 살나무 접시와 그릇을 찾는 사람이 늘면서 작은 사업체가 많이 생겨났고, 일부는 비정부 기구의 도움을 받는다.
+~ rising=늘어나는; demand=수요; sustainable=지속 가능한; enterprises=사업체; sprouted=돋아났다, 생겨났다
+* non-governmental organisations=비정부 기구:정부가 아닌 시민이 만든 단체로, 줄여서 NGO라고 해요.
+
+Binod Baral is a UK-based Chef and Research and Development specialist at Tapari Global Private Limited (established 2017), which commercially produces tapari in Nepal, employing women from more than 1,000 families.
+= 비노드 바랄은 영국에서 활동하는 요리사이자, 2017년에 세워진 타파리 글로벌의 연구 개발 전문가다. 이 회사는 네팔에서 1,000곳이 넘는 가정의 여성을 고용해 타파리를 상품으로 만든다.
+~ specialist=전문가; established=세워진; commercially=상업적으로; employing=고용하는
+He explained the importance of the sal leaf and sustainable manufacturing processes.
+= 그는 살나무 잎과 지속 가능한 제조 방식이 왜 중요한지 설명했다.
+~ importance=중요함; manufacturing=제조; processes=과정
+
+“The production of sal leaf plates involves minimal processing and energy use, resulting in a significantly lower carbon footprint compared to plastic or paper plate manufacturing,” writes Baral.
+= 바랄은 이렇게 쓴다. “살나무 잎 접시는 가공과 에너지를 아주 적게 들여 만들기 때문에, 플라스틱이나 종이 접시를 만들 때보다 탄소 발자국이 훨씬 작습니다.
+~ production=생산; minimal=아주 적은; resulting=(~한 결과가) 되는; significantly=상당히; compared=견주어
+* carbon footprint=탄소 발자국:물건을 만들거나 생활하면서 내보내는 온실가스의 양이에요.
+“Sal leaf plates are chemical-free and don’t leach harmful substances into food, unlike some plastic and foam alternatives.
+= 살나무 잎 접시에는 화학 물질이 없고, 일부 플라스틱이나 스티로폼 제품과 달리 해로운 물질이 음식에 스며들지 않습니다.
+~ leach=스며 나오게 하다; harmful=해로운; substances=물질; alternatives=대신할 것
+This makes them a healthier choice for serving food, particularly in eco-conscious regions like Europe and America.”
+= 그래서 음식을 내는 데 더 건강한 선택이고, 유럽과 미국처럼 환경을 생각하는 지역에서는 특히 그렇습니다.”
+~ particularly=특히; eco-conscious=환경을 생각하는; regions=지역
+
+A group of 21 women of the Milijuli Tilakanya Dunatapri Udhyami Firm in Dangisharan Rural Municipality in western Nepal, supported by the Forest and Farm Facility of the Food and Agriculture Organization of the United Nations, produce duna and tapari in an electricity-operated machine manufactured by the National Innovation Centre.
+= 네팔 서부 당기샤란 농촌 자치체의 밀리줄리 틸라카냐 두나타프리 사업체에서는 여성 21명이 유엔 식량 농업 기구의 숲과 농장 지원 사업의 도움을 받아, 국립 혁신 센터가 만든 전기 기계로 두나와 타파리를 만든다.
+~ municipality=지방 자치체; facility=지원 사업, 시설; electricity-operated=전기로 움직이는; manufactured=제조된; innovation=혁신
+
+Likewise, a bio-bowl and plate enterprise, supported by the non-profit People, Energy and Environment Development Association (PEEDA), collects sal leaves as raw materials to produce biodegradable bowls and plates as an eco-friendly alternative to plastic products from the Dhulekhar Community Forest in Pyuthan District of western Nepal.
+= 마찬가지로 비영리 단체인 사람·에너지·환경 개발 협회(PEEDA)가 돕는 친환경 그릇 사업체는 네팔 서부 퓨탄 지구의 둘레카르 마을 숲에서 살나무 잎을 모아, 플라스틱을 대신할 자연 분해되는 그릇과 접시를 만든다.
+~ likewise=마찬가지로; non-profit=비영리의; association=협회; biodegradable=자연 분해되는; eco-friendly=친환경의
+* raw materials=원료:물건을 만들기 전의 재료를 말해요.
+
+According to PEEDA, an enterprise managed by 22 women, more than half of whom are Indigenous, combines indigenous practices with improved technology and market-oriented production, transforming traditional skills into a sustainable green enterprise.
+= PEEDA에 따르면 여성 22명이 운영하고 그 절반 이상이 원주민인 이 사업체는 원주민의 방식에 나아진 기술과 시장에 맞춘 생산을 더해, 전통 기술을 지속 가능한 친환경 사업으로 바꾸고 있다.
+~ managed=운영되는; indigenous=원주민의; combines=합치다; market-oriented=시장에 맞춘; transforming=바꾸는
+
+#
+The community forest, covering an area of 488.68 hectares and managed by 339 households, has the potential to annually supply more than 25,000 kilos of sal leaves, which can produce approximately 5.2 million bio-bowls and 1.5 million bio-plates each year.
+= 339가구가 관리하는 488.68헥타르의 이 마을 숲에서는 해마다 살나무 잎을 25,000킬로그램 넘게 거둘 수 있다. 그것으로 한 해에 그릇 약 520만 개와 접시 150만 개를 만들 수 있다.
+~ covering=(넓이가) ~에 이르는; households=가구; annually=해마다; supply=공급하다; approximately=약
+* has the potential to=~할 가능성이 있다:아직은 아니지만 그럴 힘이 있다는 말이에요.
+
+This is just one of many such community forests, and the women’s group is one of the many groups involved in producing biodegradable bowls and plates.
+= 이곳은 많은 마을 숲 가운데 하나일 뿐이고, 이 여성 모임도 자연 분해되는 그릇과 접시를 만드는 많은 모임 가운데 하나다.
+~ involved=참여하는
+The potential is immense.
+= 가능성은 엄청나다.
+~ potential=가능성; immense=엄청난
+
+Community forests in Nepal, national forests handed over to local user groups for protection, management and utilization according to the Forest Act (1993) have played a vital role in forest conservation and sustainable resource management.
+= 산림법(1993년)에 따라 보호, 관리, 이용을 지역 주민 모임에 넘긴 국유림인 네팔의 마을 숲은 숲을 지키고 자원을 지속 가능하게 관리하는 데 큰 몫을 해 왔다.
+~ protection=보호; management=관리; utilization=이용; conservation=보전; resource=자원
+* handed over to=~에게 넘겨진:책임이나 권한을 다른 쪽에 넘길 때 써요.
+* played a vital role in=~에서 아주 중요한 구실을 했다:play a role in에 vital을 넣어 꼭 필요했다고 힘준 말이에요.
+
+Simplifying the handover process and recognising community forest user groups as self-governed, autonomous corporate bodies to manage and use community forest according to a community forest operational plan has led to the broader participation of local communities in forest protection and management.
+= 넘겨주는 절차를 간단하게 하고, 마을 숲 이용자 모임을 운영 계획에 따라 숲을 관리하고 쓰는 자치적이고 독립된 법인으로 인정하자, 더 많은 지역 주민이 숲의 보호와 관리에 참여하게 되었다.
+~ simplifying=간단하게 하는 것; recognising=인정하는 것; self-governed=스스로 다스리는; autonomous=자율적인; corporate=법인의; participation=참여
+* led to=~로 이어졌다:어떤 일이 낳은 결과를 말할 때 써요.
+
+According to Nepal’s Ministry of Forests and Environment’s 2020 estimates, nearly 2.58 million hectares of forestland in Nepal have been handed over as community forests.
+= 네팔 산림환경부의 2020년 추정에 따르면 네팔의 숲 가운데 거의 258만 헥타르가 마을 숲으로 넘겨졌다.
+~ ministry=(정부의) 부; estimates=추정; nearly=거의; forestland=숲 땅
+However, the community forests of Nepal have not been able to increase forest productivity, generate income, and create jobs as expected, as some researchers point out.
+= 그러나 일부 연구자가 지적하듯, 네팔의 마을 숲은 기대만큼 숲의 생산성을 높이거나 수입과 일자리를 만들어 내지 못했다.
+~ productivity=생산성; generate=만들어 내다; income=수입; researchers=연구자
+* point out=지적하다:사람들이 놓친 점을 짚어 줄 때 써요.
+
+Despite Nepal’s relatively low contribution to global carbon emissions, the communities are increasingly being adversely affected by climate change, including annual forest fires and the drying up of natural water sources.
+= 네팔이 세계 탄소 배출에서 차지하는 몫은 꽤 작은데도, 주민들은 해마다 나는 산불과 말라 가는 샘 같은 기후 변화로 점점 더 큰 피해를 보고 있다.
+~ despite=~에도 불구하고; relatively=비교적; contribution=이바지하는 몫; emissions=배출; adversely=나쁘게; affected=영향을 받는
+* drying up=말라붙음:물이 모두 없어지는 것을 말해요.
+These challenges have intensified the climate vulnerability of local communities, particularly women.
+= 이런 어려움 때문에 지역 주민, 특히 여성이 기후에 더욱 취약해졌다.
+~ intensified=심하게 했다; vulnerability=취약함; particularly=특히
+
+In this regard, forest-based initiatives like duna tapari-making enterprises, involving local communities, might offer answers to these interconnected social and environmental challenges.
+= 이런 점에서 지역 주민이 함께하는 두나 타파리 만들기 같은 숲 사업이, 서로 얽힌 사회와 환경 문제를 푸는 답이 될지도 모른다.
+~ initiatives=(새로 벌이는) 사업; interconnected=서로 얽힌
+* In this regard=이런 점에서:방금 한 이야기와 이어서 말할 때 쓰는 격식 있는 말이에요.
+
+The women from community forest groups, involved in these enterprises, have turned their vulnerability into a means for earning sustainable livelihoods, contributing simultaneously to environmental conservation, climate resilience, and local economic development — one leaf at a time.
+= 이 사업에 참여한 마을 숲 모임의 여성들은 취약함을 지속 가능한 생계 수단으로 바꾸었고, 환경 보전과 기후 대응력, 지역 경제 발전에 한꺼번에 이바지하고 있다. 잎 한 장 한 장으로.
+~ means=수단; livelihoods=생계; simultaneously=한꺼번에; resilience=회복력; economic=경제의
+* one leaf at a time=한 번에 잎 한 장씩:one ~ at a time은 조금씩 차근차근 한다는 말이에요.

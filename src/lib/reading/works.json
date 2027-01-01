@@ -41,6 +41,364 @@
   ]
  },
  {
+  "id": "g473a",
+  "kind": "literature",
+  "title": "How Brother Rabbit Fooled the Whale and the Elephant",
+  "author": "Sara Cone Bryant",
+  "year": 1905,
+  "source": "Stories to Tell to Children",
+  "url": "https://www.gutenberg.org/ebooks/473",
+  "license": "public domain",
+  "level": 1,
+  "topic": "story",
+  "words": "basic",
+  "grammar": [
+   "if",
+   "modal",
+   "clause"
+  ],
+  "parts": [
+   {
+    "first": "One day little Brother Rabbit was running along on the sand, lippety, lippety, when he saw the Whale and the Elephant talking together."
+   },
+   {
+    "first": "\"My cow is stuck in the mud, about a quarter of a mile from here,\" said little Brother Rabbit, \"and I cannot pull her out."
+   }
+  ]
+ },
+ {
+  "id": "g902",
+  "kind": "literature",
+  "title": "The Selfish Giant",
+  "author": "Oscar Wilde",
+  "year": 1888,
+  "source": "The Happy Prince, and Other Tales",
+  "url": "https://www.gutenberg.org/ebooks/902",
+  "license": "public domain",
+  "level": 1,
+  "topic": "story",
+  "words": "basic",
+  "grammar": [
+   "past",
+   "modal"
+  ],
+  "parts": [
+   {
+    "first": "Every afternoon, as they were coming from school, the children used to go and play in the Giant’s garden."
+   },
+   {
+    "first": "Then the Spring came, and all over the country there were little blossoms and little birds."
+   },
+   {
+    "first": "What did he see?"
+   },
+   {
+    "first": "So he crept downstairs and opened the front door quite softly, and went out into the garden."
+   },
+   {
+    "first": "One winter morning he looked out of his window as he was dressing."
+   }
+  ]
+ },
+ {
+  "id": "gv834917",
+  "kind": "news",
+  "title": "‘It was the cow that built your school’: Mama Anna’s grassroots revolution on Mount Meru, Tanzania",
+  "author": "Sydney Leigh Smith",
+  "publisher": "Global Voices",
+  "year": 2025,
+  "url": "https://globalvoices.org/2025/05/31/it-was-the-cow-that-built-your-school-mama-annas-grassroots-revolution-on-mount-meru-tanzania/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 1,
+  "topic": "society",
+  "words": "basic",
+  "grammar": [
+   "clause"
+  ],
+  "date": "2025-05-31",
+  "parts": [
+   {
+    "first": "High on the slopes of Mount Meru, in Tanzania’s Arumeru District, lies the quiet village of Mulala."
+   },
+   {
+    "first": "She still hosts FAIDA’s Technology Exchange visits today, sharing her story with women from across the region."
+   }
+  ]
+ },
+ {
+  "id": "pmc4961475",
+  "kind": "paper",
+  "title": "A century of trends in adult human height",
+  "author": "NCD Risk Factor Collaboration",
+  "year": 2016,
+  "source": "eLife",
+  "url": "https://doi.org/10.7554/eLife.13410",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 1,
+  "topic": "health",
+  "words": "basic",
+  "grammar": [
+   "compare",
+   "clause"
+  ],
+  "parts": [
+   {
+    "first": "People from different countries grow to different heights."
+   }
+  ]
+ },
+ {
+  "id": "pmc7438109",
+  "kind": "paper",
+  "title": "Dynamics of gaze control during prey capture in freely moving mice",
+  "author": "Angie M Michaiel, Elliott TT Abe, Cristopher M Niell",
+  "year": 2020,
+  "source": "eLife",
+  "url": "https://doi.org/10.7554/eLife.57458",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 1,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "verbal"
+  ],
+  "parts": [
+   {
+    "first": "As you read this sentence, your eyes will move automatically from one word to the next, while your head remains still."
+   }
+  ]
+ },
+ {
+  "id": "y2017.00030",
+  "kind": "general",
+  "title": "Why Do Little Kids Ask to Hear the Same Story Over and Over?",
+  "author": "Flack ZM and Horst JS",
+  "year": 2017,
+  "source": "Frontiers for Young Minds",
+  "url": "https://doi.org/10.3389/frym.2017.00030",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 1,
+  "topic": "society",
+  "words": "basic",
+  "grammar": [
+   "past",
+   "clause",
+   "compare"
+  ],
+  "parts": [
+   {
+    "title": "What Helps Learning from Storybooks?",
+    "first": "Kids learn best from stories with plots that are easy to understand and relate to."
+   },
+   {
+    "title": "Our Stories",
+    "first": "For these studies, we wrote nine stories about a girl named Rosie."
+   },
+   {
+    "title": "Learning and Testing",
+    "first": "We wanted to know if kids learn more words from hearing the same story over and over or from hearing different stories."
+   },
+   {
+    "title": "Learning and Testing",
+    "first": "Kids in the same stories group always did better than kids in the different stories group."
+   },
+   {
+    "title": "Summary",
+    "first": "Remember that, in each study, all kids heard the target words the same number of times."
+   }
+  ]
+ },
+ {
+  "id": "y2022.697754",
+  "kind": "general",
+  "title": "Are Eggs a Superpower for the Brain and Memory?",
+  "author": "Ylilauri MPT and Virtanen JK",
+  "year": 2022,
+  "source": "Frontiers for Young Minds",
+  "url": "https://doi.org/10.3389/frym.2022.697754",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 1,
+  "topic": "mind",
+  "words": "basic",
+  "grammar": [
+   "modal",
+   "if",
+   "past"
+  ],
+  "parts": [
+   {
+    "title": "Will You Be a Master of the Memory Game When You Are Older?",
+    "first": "We predict that you can easily beat your parents at a memory game!"
+   },
+   {
+    "title": "Things That You Eat Can Impact Your Memory",
+    "first": "Even though a cure for Alzheimer’s disease and other memory disorders does not yet exist, you can help to prevent these disorders by your choices."
+   },
+   {
+    "title": "Could a 30-Year Finnish Study Give Us Answers?",
+    "first": "As far as we know, no one had ever studied whether eggs have a link with memory disorders."
+   },
+   {
+    "title": "So Which Is It—Are Eggs Bad or Good for the Brain?",
+    "first": "After many computer calculations, we learned that eating one egg per day had no effect on the memory."
+   }
+  ]
+ },
+ {
+  "id": "y2022.982604",
+  "kind": "general",
+  "title": "Can Computers Understand Humor?",
+  "author": "Shani C and Shahaf D",
+  "year": 2022,
+  "source": "Frontiers for Young Minds",
+  "url": "https://doi.org/10.3389/frym.2022.982604",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 1,
+  "topic": "science",
+  "words": "basic",
+  "grammar": [
+   "modal",
+   "clause"
+  ],
+  "parts": [
+   {
+    "title": "Computers Can Do Anything… Right?",
+    "first": "Computers are a big part of our lives."
+   },
+   {
+    "title": "How Can We Explain Humor?",
+    "first": "Throughout history, people from fields including philosophy, psychology, and linguistics (the study of languages) have tried to develop scientific theories to answer the question of what makes something funny."
+   },
+   {
+    "title": "How We Taught a Computer to Get the Joke",
+    "first": "In Professor Dafna Shahaf’s laboratory, researchers study AI, including how to teach computers to understand humor."
+   }
+  ]
+ },
+ {
+  "id": "y2023.1210561",
+  "kind": "general",
+  "title": "Is Earth in a New Time Period: The Plasticene?",
+  "author": "Rangel-Buitrago N, Neal W and Nicoll K",
+  "year": 2023,
+  "source": "Frontiers for Young Minds",
+  "url": "https://doi.org/10.3389/frym.2023.1210561",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 1,
+  "topic": "environment",
+  "words": "basic",
+  "grammar": [
+   "compare",
+   "passive"
+  ],
+  "parts": [
+   {
+    "title": "The Earth’s History and the Age of Plastics",
+    "first": "Did you know that the Earth has a calendar that helps us understand its long history?"
+   },
+   {
+    "title": "The Story of Plastic",
+    "first": "Do you know the story of how plastic is created and how it leaves a mark on our planet?"
+   },
+   {
+    "title": "Rocks Made With Plastics?",
+    "first": "Plastics are used to make many things, like toys, bags, water bottles, and containers."
+   },
+   {
+    "title": "Other Plastic Debris",
+    "first": "Besides the special plastic rocks, we talked about, there are other ways we find plastic in nature."
+   },
+   {
+    "title": "Summary: Plastic Waste is Leaving a Mark on Our Planet’s History",
+    "first": "When special types of rocks and fossils are found around the world, they can mark a new part of our planet’s history."
+   }
+  ]
+ },
+ {
+  "id": "y2023.769381",
+  "kind": "general",
+  "title": "Eye Movements During Reading",
+  "author": "Wegener S, Yu L, Reichle ED, Beyersmann E, Parrila R and Castles A",
+  "year": 2023,
+  "source": "Frontiers for Young Minds",
+  "url": "https://doi.org/10.3389/frym.2023.769381",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 1,
+  "topic": "mind",
+  "words": "basic",
+  "grammar": [
+   "compare",
+   "clause"
+  ],
+  "parts": [
+   {
+    "title": "Why Do We Need to Move Our Eyes as We Read?",
+    "first": "When you look at a word, it falls on a small area in the center of your vision."
+   },
+   {
+    "title": "How Are Eye Movements Measured?",
+    "first": "Eye movements are measured with eye trackers, which are special video cameras."
+   },
+   {
+    "title": "Direction of Reading",
+    "first": "A reader’s eye usually moves forward through a sentence."
+   }
+  ]
+ },
+ {
+  "id": "y2024.1227676",
+  "kind": "general",
+  "title": "Shhh! What Are Secrets and How Do They Affect Us?",
+  "author": "Blomqvist LP, Csizmazia IÉ, Schnitzler KP, Weiss CE, Franzen M and Van der Hallen R",
+  "year": 2024,
+  "source": "Frontiers for Young Minds",
+  "url": "https://doi.org/10.3389/frym.2024.1227676",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 1,
+  "topic": "mind",
+  "words": "basic",
+  "grammar": [
+   "modal",
+   "if",
+   "clause"
+  ],
+  "parts": [
+   {
+    "title": "What are Secrets?",
+    "first": "We all interact with many people every day, whether it is at home, at school, or even online."
+   },
+   {
+    "title": "How Do We Learn to Keep Secrets?",
+    "first": "How do we learn to keep secrets from others?"
+   },
+   {
+    "title": "What Happens in Our Minds When We Keep Secrets?",
+    "first": "Keeping secrets can affect us in different ways."
+   },
+   {
+    "title": "How Does Secret Keeping Affect Us?",
+    "first": "Keeping a secret from others and worrying about accidentally revealing the secret can be really stressful."
+   },
+   {
+    "title": "Should I Share or Keep My Secret?",
+    "first": "Deciding whether to share a secret or keep it hidden can be tough."
+   },
+   {
+    "title": "Secrets Unveiled",
+    "first": "In conclusion, secrets can be part of our lives, and it is generally okay to have a secret or two."
+   }
+  ]
+ },
+ {
   "id": "sleep",
   "kind": "general",
   "title": "Psychology",
@@ -114,6 +472,547 @@
    {
     "title": "Opportunity Cost",
     "first": "Economists use the term opportunity cost to indicate what one must give up to obtain what he or she desires."
+   }
+  ]
+ },
+ {
+  "id": "g25519",
+  "kind": "literature",
+  "title": "The Cowardly Lion and the Hungry Tiger",
+  "author": "L. Frank Baum",
+  "year": 1913,
+  "source": "Little Wizard Stories of Oz",
+  "url": "https://www.gutenberg.org/ebooks/25519",
+  "license": "public domain",
+  "level": 2,
+  "topic": "story",
+  "words": "basic",
+  "grammar": [
+   "past",
+   "clause",
+   "if"
+  ],
+  "parts": [
+   {
+    "first": "In the splendid palace of the Emerald City, which is in the center of the fairy Land of Oz, is a great Throne Room, where Princess Ozma, the Ruler, for an hour each day sits in a throne of glistening emeralds and listens to all the troubles of her people, which they are sure to tell her about."
+   },
+   {
+    "first": "\"True,\" agreed the Lion."
+   },
+   {
+    "first": "Out of the palace they walked, and met no one."
+   },
+   {
+    "first": "The Lion growled low in his throat and seemed very much disappointed; but at that moment a scream reached their ears and a woman came bounding out of a house and into the street."
+   },
+   {
+    "first": "\"Thank you very much,\" said the woman."
+   }
+  ]
+ },
+ {
+  "id": "g2781",
+  "kind": "literature",
+  "title": "How the Camel Got His Hump",
+  "author": "Rudyard Kipling",
+  "year": 1902,
+  "source": "Just so stories",
+  "url": "https://www.gutenberg.org/ebooks/2781",
+  "license": "public domain",
+  "level": 2,
+  "topic": "story",
+  "words": "basic",
+  "grammar": [
+   "clause"
+  ],
+  "parts": [
+   {
+    "first": "Now this is the next tale, and it tells how the Camel got his big hump."
+   },
+   {
+    "first": "‘Djinn of All Deserts,’ said the Horse, ‘is it right for any one to be idle, with the world so new-and-all?’"
+   },
+   {
+    "first": "‘Humph!’ said the Camel."
+   }
+  ]
+ },
+ {
+  "id": "g338",
+  "kind": "literature",
+  "title": "Iktomi and the Turtle",
+  "author": "Zitkala-Sa",
+  "year": 1901,
+  "source": "Old Indian Legends",
+  "url": "https://www.gutenberg.org/ebooks/338",
+  "license": "public domain",
+  "level": 2,
+  "topic": "story",
+  "words": "basic",
+  "grammar": [
+   "past",
+   "participle"
+  ],
+  "parts": [
+   {
+    "first": "The huntsman Patkasa (turtle) stood bent over a newly slain deer."
+   },
+   {
+    "first": "“He-he-he!” exclaimed Iktomi, pretending disappointment that his friend had fallen."
+   },
+   {
+    "first": "“There!” said Iktomi in a loud whisper as he gathered his little ones on the bank."
+   }
+  ]
+ },
+ {
+  "id": "g473b",
+  "kind": "literature",
+  "title": "The Gold in the Orchard",
+  "author": "Sara Cone Bryant",
+  "year": 1905,
+  "source": "Stories to Tell to Children",
+  "url": "https://www.gutenberg.org/ebooks/473",
+  "license": "public domain",
+  "level": 2,
+  "topic": "story",
+  "words": "basic",
+  "grammar": [
+   "past",
+   "clause"
+  ],
+  "parts": [
+   {
+    "first": "There was once a farmer who had a fine olive orchard."
+   }
+  ]
+ },
+ {
+  "id": "g5792",
+  "kind": "general",
+  "title": "Sixty-Two Little Tadpoles",
+  "author": "Jane Andrews",
+  "year": 1888,
+  "source": "The Stories Mother Nature Told Her Children",
+  "url": "https://www.gutenberg.org/ebooks/5792",
+  "license": "public domain",
+  "level": 2,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "compare",
+   "modal"
+  ],
+  "parts": [
+   {
+    "first": "Look at this mass of white jelly floating in a bowl of pond water."
+   },
+   {
+    "first": "How the little fellows grow! no longer a slim little fish, but quite a portly tadpole with rounded body and long tail, but still with no expression in his blunt-nosed face, and only two black-looking pits where the eyes are to grow."
+   },
+   {
+    "first": "His brothers and sisters, such of them as were left (for, I grieve to say, he had required a great many hearty meals to enable him to reach the frog state), followed his illustrious example as soon as they were able; and then, of course, my little bowl of water was no suitable home for them; so away they went out into the grass, among the shallow pools, and into the swamps."
+   }
+  ]
+ },
+ {
+  "id": "gv754568",
+  "kind": "news",
+  "title": "Enda, Kenya’s first running shoe brand hopes to make it big in the global sports scene",
+  "author": "Richard Wanjohi",
+  "publisher": "Global Voices",
+  "year": 2022,
+  "url": "https://globalvoices.org/2022/01/18/enda-kenyas-first-running-shoe-brand-hopes-to-make-it-big-in-the-global-sports-scene/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "business",
+  "words": "basic",
+  "grammar": [
+   "compare",
+   "verbal"
+  ],
+  "date": "2022-01-18",
+  "parts": [
+   {
+    "first": "For a country famous for its successful long-distance runners, it’s about time a locally-made running shoe brand took off in Kenya."
+   },
+   {
+    "first": "By mid-2021, the company had partnered with a local beer manufacturing company to produce a running trainer brand that would endear the general populace, support local businesses, and honor Kenya’s athletes."
+   }
+  ]
+ },
+ {
+  "id": "gv810798",
+  "kind": "news",
+  "title": "A majestic palm that flowers once in its life is in bloom in Trinidad",
+  "author": "Janine Mendes-Franco",
+  "publisher": "Global Voices",
+  "year": 2024,
+  "url": "https://globalvoices.org/2024/04/18/a-majestic-palm-that-flowers-once-in-its-life-is-in-bloom-in-trinidad/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "passive"
+  ],
+  "date": "2024-04-18",
+  "parts": [
+   {
+    "first": "On the southern perimeter of the Royal Botanic Gardens in Port of Spain, Trinidad, a palm tree is blossoming — but it's not just any ordinary tree."
+   }
+  ]
+ },
+ {
+  "id": "gv813202",
+  "kind": "news",
+  "title": "Bubble tea: A Taiwanese sip that evolved into a global sensation",
+  "author": "Yanne C.",
+  "publisher": "Global Voices",
+  "year": 2024,
+  "url": "https://globalvoices.org/2024/05/21/bubble-tea-a-taiwanese-sip-that-evolved-into-a-global-sensation/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "modal",
+   "participle",
+   "clause"
+  ],
+  "date": "2024-05-21",
+  "parts": [
+   {
+    "first": "Have you ever tried bubble tea — a beverage that seems to have endless possibilities?"
+   },
+   {
+    "first": "Now, which story do you like the best?"
+   }
+  ]
+ },
+ {
+  "id": "gv813390",
+  "kind": "news",
+  "title": "Differences in tea culture in Azerbaijan and Turkey",
+  "author": "Arzu Geybullayeva",
+  "publisher": "Global Voices",
+  "year": 2024,
+  "url": "https://globalvoices.org/2024/05/24/differences-in-tea-culture-in-azerbaijan-and-turkey/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "compare",
+   "verbal"
+  ],
+  "date": "2024-05-24",
+  "parts": [
+   {
+    "first": "One of the first things I noticed when I tasted Turkish tea for the very first time ages ago was how bitter it was."
+   },
+   {
+    "first": "In Azerbaijan, usually, the only time you add sugar to your tea is during breakfast."
+   }
+  ]
+ },
+ {
+  "id": "gv814661",
+  "kind": "news",
+  "title": "Wild horses return to their historic natural habitat in Kazakhstan",
+  "author": "Nurbek Bekmurzaev",
+  "publisher": "Global Voices",
+  "year": 2024,
+  "url": "https://globalvoices.org/2024/06/14/wild-horses-return-to-their-historic-natural-habitat-in-kazakhstan/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "passive",
+   "clause"
+  ],
+  "date": "2024-06-14",
+  "parts": [
+   {
+    "first": "On June 4, three Przewalski’s horses arrived in Kazakhstan from the Praha Zoo in the Czech Republic."
+   },
+   {
+    "first": "Their reintroduction in northern Kazakhstan carries enormous symbolic significance."
+   }
+  ]
+ },
+ {
+  "id": "gv832393",
+  "kind": "news",
+  "title": "How lemons became Tajikistan’s national brand",
+  "author": "Nurbek Bekmurzaev",
+  "publisher": "Global Voices",
+  "year": 2025,
+  "url": "https://globalvoices.org/2025/04/20/how-lemons-became-tajikistans-national-brand/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "business",
+  "words": "basic",
+  "grammar": [
+   "compare",
+   "passive",
+   "participle"
+  ],
+  "date": "2025-04-20",
+  "parts": [
+   {
+    "first": "Lemons are one of the most popular agricultural exports of Tajikistan, known for their exceptional quality and sought after in Central Asian countries and beyond."
+   },
+   {
+    "first": "In addition, Tsulaya and his colleagues developed a new method of growing lemons in the region not suited to citrus plants."
+   }
+  ]
+ },
+ {
+  "id": "gv847946",
+  "kind": "news",
+  "title": "The table tennis players planting trees to fight drought in Iran",
+  "author": "Hosein Gharibnavaz",
+  "publisher": "Global Voices",
+  "year": 2026,
+  "url": "https://globalvoices.org/2026/01/01/the-table-tennis-players-planting-trees-to-fight-drought-in-iran/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "environment",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "compare",
+   "perfect"
+  ],
+  "date": "2026-01-01",
+  "parts": [
+   {
+    "first": "Safashahr, a small city in the mountainous north of Fars province in Iran, faces the same problems as many other parts of the country: a worsening water crisis and increasing environmental degradation."
+   }
+  ]
+ },
+ {
+  "id": "gv848889",
+  "kind": "news",
+  "title": "A Korean-Chinese woman’s handmade Yanbian-style water tofu symbolizes family unity",
+  "author": "Jo Carter",
+  "publisher": "Global Voices",
+  "year": 2026,
+  "url": "https://globalvoices.org/2026/01/21/a-korean-chinese-womens-handmade-yanbian-style-water-tofu-symbolizes-family-unity/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "culture",
+  "words": "basic",
+  "grammar": [
+   "compare"
+  ],
+  "date": "2026-01-21",
+  "parts": [
+   {
+    "first": "On December 28, 2025, I visited Helan village in Yanbian, the homeland of Lee YJ, a Korean-Chinese woman whose story was shared on Global Voices this past October."
+   },
+   {
+    "first": "Lee’s brother, CS, went down to light the furnace."
+   }
+  ]
+ },
+ {
+  "id": "pmc3628085",
+  "kind": "paper",
+  "title": "Cohabiting family members share microbiota with one another and with their dogs",
+  "author": "Se Jin Song, Christian Lauber, Elizabeth K Costello 외 10명",
+  "year": 2013,
+  "source": "eLife",
+  "url": "https://doi.org/10.7554/eLife.00458",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "health",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "compare",
+   "participle"
+  ],
+  "parts": [
+   {
+    "first": "The human body is home to many different microorganisms, with a range of bacteria, fungi and archaea living on the skin, in the intestine and at various other sites in the body."
+   }
+  ]
+ },
+ {
+  "id": "pmc3686737",
+  "kind": "paper",
+  "title": "Yield Trends Are Insufficient to Double Global Crop Production by 2050",
+  "author": "Deepak K. Ray, Nathaniel D. Mueller, Paul C. West 외 1명",
+  "year": 2013,
+  "source": "PLoS One",
+  "url": "https://doi.org/10.1371/journal.pone.0066428",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 2,
+  "topic": "environment",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "verbal",
+   "relative"
+  ],
+  "parts": [
+   {
+    "title": "Abstract",
+    "first": "Several studies have shown that global crop production needs to double by 2050 to meet the projected demands from rising population, diet shifts, and increasing biofuels consumption."
+   }
+  ]
+ },
+ {
+  "id": "pmc3884117",
+  "kind": "paper",
+  "title": "Pro-social behavior in rats is modulated by social experience",
+  "author": "Inbal Ben-Ami Bartal, David A Rodgers, Maria Sol Bernardez Sarria 외 2명",
+  "year": 2014,
+  "source": "eLife",
+  "url": "https://doi.org/10.7554/eLife.01385",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 2,
+  "topic": "nature",
+  "words": "basic",
+  "grammar": [
+   "passive",
+   "verbal"
+  ],
+  "parts": [
+   {
+    "first": "Humans help family members and friends under circumstances where they may not help strangers."
+   }
+  ]
+ },
+ {
+  "id": "pmc4203803",
+  "kind": "paper",
+  "title": "The Paradox of Music-Evoked Sadness: An Online Survey",
+  "author": "Liila Taruffi, Stefan Koelsch",
+  "year": 2014,
+  "source": "PLoS One",
+  "url": "https://doi.org/10.1371/journal.pone.0110490",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 2,
+  "topic": "mind",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "verbal",
+   "participle"
+  ],
+  "parts": [
+   {
+    "title": "Abstract",
+    "first": "This study explores listeners’ experience of music-evoked sadness."
+   },
+   {
+    "title": "Conclusions",
+    "first": "The fact that people seek and appreciate sadness in music may appear paradoxical, given the strong popular and scientific emphasis on happiness as a source of personal well-being."
+   }
+  ]
+ },
+ {
+  "id": "pmc4529315",
+  "kind": "paper",
+  "title": "What’s a Weed? Knowledge, Attitude and Behaviour of Park Visitors about Weeds",
+  "author": "Michael Ansong, Catherine Pickering",
+  "year": 2015,
+  "source": "PLoS One",
+  "url": "https://doi.org/10.1371/journal.pone.0135026",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 2,
+  "topic": "environment",
+  "words": "academic",
+  "grammar": [
+   "clause"
+  ],
+  "parts": [
+   {
+    "title": "Abstract",
+    "first": "Weeds are a major threat to biodiversity globally degrading natural areas of high conservation value."
+   }
+  ]
+ },
+ {
+  "id": "pmc5841943",
+  "kind": "paper",
+  "title": "Why plants make puzzle cells, and how their shape emerges",
+  "author": "Aleksandra Sapala, Adam Runions, Anne-Lise Routier-Kierzkowska 외 12명",
+  "year": 2018,
+  "source": "eLife",
+  "url": "https://doi.org/10.7554/eLife.32794",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 2,
+  "topic": "nature",
+  "words": "academic",
+  "grammar": [
+   "clause",
+   "compare"
+  ],
+  "parts": [
+   {
+    "first": "Cells with complex interlocking shapes, similar to pieces of a jigsaw puzzle, cover the surface of many leaves."
+   }
+  ]
+ },
+ {
+  "id": "y2021.576034",
+  "kind": "general",
+  "title": "How Do Scientists Know Dark Matter Exists?",
+  "author": "Bhathe VP, Brennan C, Ellis S, Moynes E, Graham K and Landsman SJ",
+  "year": 2021,
+  "source": "Frontiers for Young Minds",
+  "url": "https://doi.org/10.3389/frym.2021.576034",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 2,
+  "topic": "science",
+  "words": "basic",
+  "grammar": [
+   "if",
+   "clause"
+  ],
+  "parts": [
+   {
+    "title": "What is Dark Matter? is It Even Real?",
+    "first": "When we look up into the night sky, we notice that it is filled with thousands of stars."
+   },
+   {
+    "title": "Dark Matter Affects the Movement of Stars Within Galaxies",
+    "first": "The first type of evidence supporting the existence of dark matter has to do with the way dark matter affects the movement of celestial bodies."
+   },
+   {
+    "title": "Dark Matter Messes With Calculations of Galaxy Mass",
+    "first": "Evidence for dark matter is not all new."
+   },
+   {
+    "title": "Dark Matter Bends Light",
+    "first": "The third area of evidence supporting the existence of dark matter comes from a study of the Bullet Cluster, which is the name given to two galaxies that recently collided."
+   },
+   {
+    "title": "What Could Dark Matter Be?",
+    "first": "Scientists have proposed many different theories to attempt to solve the dark matter puzzle."
    }
   ]
  },
@@ -235,6 +1134,262 @@
    {
     "title": "Discussion",
     "first": "This study is the first to document systematic changes in higher-level cognitive function associated with immersion in nature."
+   }
+  ]
+ },
+ {
+  "id": "g2274",
+  "kind": "general",
+  "title": "The Daily Miracle",
+  "author": "Arnold Bennett",
+  "year": 1908,
+  "source": "How to Live on 24 Hours a Day",
+  "url": "https://www.gutenberg.org/ebooks/2274",
+  "license": "public domain",
+  "level": 3,
+  "topic": "life",
+  "words": "basic",
+  "grammar": [
+   "if",
+   "compare"
+  ],
+  "parts": [
+   {
+    "first": "\"Yes, he's one of those men that don't know how to manage."
+   },
+   {
+    "first": "For remark!"
+   },
+   {
+    "first": "If one can't contrive to live on a certain income of money, one earns a little more — or steals it, or advertises for it."
+   }
+  ]
+ },
+ {
+  "id": "g269",
+  "kind": "literature",
+  "title": "The Open Window",
+  "author": "Saki (H. H. Munro)",
+  "year": 1914,
+  "source": "Beasts and Super-Beasts",
+  "url": "https://www.gutenberg.org/ebooks/269",
+  "license": "public domain",
+  "level": 3,
+  "topic": "story",
+  "words": "basic",
+  "grammar": [
+   "past",
+   "clause",
+   "modal"
+  ],
+  "parts": [
+   {
+    "first": "“My aunt will be down presently, Mr. Nuttel,” said a very self-possessed young lady of fifteen; “in the meantime you must try and put up with me.”"
+   },
+   {
+    "first": "“Out through that window, three years ago to a day, her husband and her two young brothers went off for their day’s shooting."
+   },
+   {
+    "first": "“The doctors agree in ordering me complete rest, an absence of mental excitement, and avoidance of anything in the nature of violent physical exercise,” announced Framton, who laboured under the tolerably widespread delusion that total strangers and chance acquaintances are hungry for the least detail of one’s ailments and infirmities, their cause and cure."
+   }
+  ]
+ },
+ {
+  "id": "g4",
+  "kind": "general",
+  "title": "The Gettysburg Address",
+  "author": "Abraham Lincoln",
+  "year": 1863,
+  "source": "Lincoln's Gettysburg Address Given November 19, 1863 on the battlefield near Gettysburg, Pennsylvania, USA",
+  "url": "https://www.gutenberg.org/ebooks/4",
+  "license": "public domain",
+  "level": 3,
+  "topic": "history",
+  "words": "basic",
+  "grammar": [
+   "clause",
+   "passive",
+   "relative"
+  ],
+  "parts": [
+   {
+    "first": "Four score and seven years ago, our fathers brought forth upon this continent a new nation: conceived in liberty, and dedicated to the proposition that all men are created equal."
+   }
+  ]
+ },
+ {
+  "id": "g8",
+  "kind": "general",
+  "title": "Lincoln's Second Inaugural Address",
+  "author": "Abraham Lincoln",
+  "year": 1865,
+  "source": "Abraham Lincoln's Second Inaugural Address",
+  "url": "https://www.gutenberg.org/ebooks/8",
+  "license": "public domain",
+  "level": 3,
+  "topic": "history",
+  "words": "basic",
+  "grammar": [
+   "modal",
+   "clause",
+   "passive"
+  ],
+  "parts": [
+   {
+    "first": "Fellow countrymen: At this second appearing to take the oath of the presidential office, there is less occasion for an extended address than there was at the first."
+   },
+   {
+    "first": "The Almighty has his own purposes."
+   }
+  ]
+ },
+ {
+  "id": "gv834110",
+  "kind": "news",
+  "title": "Tobago's coral reefs brace for ‘imminent threat’",
+  "author": "Janine Mendes-Franco",
+  "publisher": "Global Voices",
+  "year": 2025,
+  "url": "https://globalvoices.org/2025/05/13/tobagos-coral-reefs-brace-for-imminent-threat/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 3,
+  "topic": "environment",
+  "words": "basic",
+  "grammar": [
+   "modal",
+   "perfect"
+  ],
+  "date": "2025-05-13",
+  "parts": [
+   {
+    "first": "From hotter temperatures that contribute to ocean acidification and coral degradation to instances of coral bleaching caused by a combination of warmer oceans, overfishing and pollution, Caribbean reefs have been facing some serious challenges."
+   },
+   {
+    "first": "How, then, to be prepared?"
+   }
+  ]
+ },
+ {
+  "id": "gv834600",
+  "kind": "news",
+  "title": "Kendo 101: A beginner’s guide to Japanese sword fighting",
+  "author": "Jo Carter",
+  "publisher": "Global Voices",
+  "year": 2025,
+  "url": "https://globalvoices.org/2025/05/24/kendo-101-a-beginners-guide-to-japanese-sword-fighting/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 3,
+  "topic": "sports",
+  "words": "academic",
+  "grammar": [
+   "relative",
+   "compare"
+  ],
+  "date": "2025-05-24",
+  "parts": [
+   {
+    "first": "Kendo (剣道), often referred to as “the way of the sword,” is a modern Japanese martial art that has captured the hearts of countless people around the world."
+   },
+   {
+    "first": "Kendo practitioners use specific pieces of equipment designed to ensure safety during practices and matches."
+   },
+   {
+    "first": "Kendo is often described as more than a sport — it is a way of life."
+   }
+  ]
+ },
+ {
+  "id": "gv856154",
+  "kind": "news",
+  "title": "Nepal’s community forests offer climate solutions, one leaf at a time",
+  "author": "Sanjib Chaudhary",
+  "publisher": "Global Voices",
+  "year": 2026,
+  "url": "https://globalvoices.org/2026/08/02/nepals-community-forests-offer-climate-solutions-one-leaf-at-a-time/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "level": 3,
+  "topic": "environment",
+  "words": "academic",
+  "grammar": [
+   "perfect",
+   "participle",
+   "compare"
+  ],
+  "date": "2026-08-02",
+  "parts": [
+   {
+    "first": "While paper, plastic and styrofoam plates have replaced the traditional leaf plates in most community feasts throughout Nepal, in the country’s rural areas, people still use leaf plates made from bauhinia (a creeper plant) and banana leaves, not to mention the duna, a bowl, and tapari, a plate made from sal (Shorea robusta) leaves and areca palm leaves."
+   },
+   {
+    "first": "The community forest, covering an area of 488.68 hectares and managed by 339 households, has the potential to annually supply more than 25,000 kilos of sal leaves, which can produce approximately 5.2 million bio-bowls and 1.5 million bio-plates each year."
+   }
+  ]
+ },
+ {
+  "id": "pmc3405094",
+  "kind": "paper",
+  "title": "Investigating the Global Dispersal of Chickens in Prehistory Using Ancient Mitochondrial DNA Signatures",
+  "author": "Alice A. Storey, J. Stephen Athens, David Bryant 외 16명",
+  "year": 2012,
+  "source": "PLoS One",
+  "url": "https://doi.org/10.1371/journal.pone.0039171",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 3,
+  "topic": "history",
+  "words": "academic",
+  "grammar": [
+   "passive",
+   "relative"
+  ],
+  "parts": [
+   {
+    "title": "Abstract",
+    "first": "Data from morphology, linguistics, history, and archaeology have all been used to trace the dispersal of chickens from Asian domestication centers to their current global distribution."
+   }
+  ]
+ },
+ {
+  "id": "y2020.00033",
+  "kind": "general",
+  "title": "A Delicious Story Made of Chocolate",
+  "author": "Rodriguez-Medina C, Escobar S, Caro-Quintero A and Yockteng R",
+  "year": 2020,
+  "source": "Frontiers for Young Minds",
+  "url": "https://doi.org/10.3389/frym.2020.00033",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "level": 3,
+  "topic": "culture",
+  "words": "academic",
+  "grammar": [
+   "compare",
+   "passive",
+   "participle"
+  ],
+  "parts": [
+   {
+    "title": "Where Does Chocolate Come From?",
+    "first": "Chocolate is obtained from the transformation process of beans extracted from the fruit of a tree called Theobroma cacao."
+   },
+   {
+    "title": "How Did Cacao Arrive in Europe?",
+    "first": "The Spaniards who came to the American continent enslaved the people living there and demanded cacao beans as payment."
+   },
+   {
+    "title": "Is All Cacao the Same?",
+    "first": "Cacao originated in the Amazon region of South America."
+   },
+   {
+    "title": "Cacao Fermentation",
+    "first": "Cacao bean fermentation is one of the fundamental processes for the generation of the delicious flavor and aroma characteristic of the chocolate."
+   },
+   {
+    "title": "From Cacao Beans Into Chocolate!",
+    "first": "Once the cacao beans have been fermented and dried, they are ready to be transformed into chocolate!"
    }
   ]
  }

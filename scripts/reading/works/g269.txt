@@ -1,0 +1,244 @@
+kind: literature
+title: The Open Window
+author: Saki (H. H. Munro)
+year: 1914
+source: Beasts and Super-Beasts
+url: https://www.gutenberg.org/ebooks/269
+license: public domain
+level: 3
+topic: story
+words: basic
+grammar: past clause modal
+
+#
+“My aunt will be down presently, Mr. Nuttel,” said a very self-possessed young lady of fifteen; “in the meantime you must try and put up with me.”
+= 아주 침착한 열다섯 살 아가씨가 말했다. “너틀 씨, 고모는 곧 내려오실 거예요. 그동안은 저라도 참아 주셔야겠어요.”
+~ presently=곧; self-possessed=침착한; meantime=그동안
+* put up with=참고 견디다:마음에 들지 않아도 받아들인다는 말이에요. 여기서는 겸손한 농담이에요.
+
+Framton Nuttel endeavoured to say the correct something which should duly flatter the niece of the moment without unduly discounting the aunt that was to come.
+= 프램턴 너틀은, 곧 올 고모를 지나치게 깎아내리지 않으면서 눈앞의 조카를 알맞게 치켜세울 그럴듯한 말을 하려고 애썼다.
+~ endeavoured=애썼다; duly=알맞게; flatter=치켜세우다; niece=조카딸; unduly=지나치게; discounting=깎아내리는
+Privately he doubted more than ever whether these formal visits on a succession of total strangers would do much towards helping the nerve cure which he was supposed to be undergoing.
+= 속으로는, 생판 모르는 사람들을 이렇게 줄줄이 격식 차려 찾아다니는 것이, 자기가 받고 있다는 신경 요양에 무슨 도움이 될지 그 어느 때보다 의심스러웠다.
+~ privately=속으로; doubted=의심했다; formal=격식 차린; succession=줄줄이 이어짐; strangers=모르는 사람; cure=치료; undergoing=(치료를) 받는
+
+“I know how it will be,” his sister had said when he was preparing to migrate to this rural retreat; “you will bury yourself down there and not speak to a living soul, and your nerves will be worse than ever from moping.
+= 그가 이 시골로 쉬러 올 채비를 할 때 누나가 말했다. “어떻게 될지 뻔해. 거기 처박혀서 살아 있는 사람하고는 말 한마디 안 할 테고, 그렇게 울적하게 지내다 신경이 더 나빠지겠지.
+~ migrate=옮겨 가다; rural=시골의; retreat=조용히 쉬는 곳; bury=묻다; nerves=신경; moping=울적하게 지내는 것
+* a living soul=살아 있는 사람 하나:soul은 여기서 사람을 뜻해요. 대개 부정문에 써요.
+I shall just give you letters of introduction to all the people I know there.
+= 내가 거기서 아는 사람들에게 모두 소개장을 써 줄게.
+~ introduction=소개
+Some of them, as far as I can remember, were quite nice.”
+= 내 기억으로는 몇 사람은 꽤 괜찮았어.”
+* as far as I can remember=내가 기억하는 한:확실하지 않을 때 덧붙이는 말이에요.
+
+Framton wondered whether Mrs. Sappleton, the lady to whom he was presenting one of the letters of introduction, came into the nice division.
+= 프램턴은 지금 소개장을 내미는 상대인 새플턴 부인이 그 괜찮은 쪽에 드는지 궁금했다.
+~ presenting=내미는; division=갈래, 부류
+
+“Do you know many of the people round here?” asked the niece, when she judged that they had had sufficient silent communion.
+= 말없이 나눈 교감이 이만하면 충분하다 싶었는지 조카가 물었다. “이 근처 사람들을 많이 아세요?”
+~ niece=조카딸; judged=판단했다; sufficient=충분한; communion=교감
+
+“Hardly a soul,” said Framton.
+= 프램턴이 말했다. “거의 아무도 몰라요.
+* Hardly a soul=거의 아무도:hardly는 거의 ~없다는 부정의 말이에요.
+“My sister was staying here, at the rectory, you know, some four years ago, and she gave me letters of introduction to some of the people here.”
+= 누나가 사 년쯤 전에 여기 목사관에 머물렀는데, 이곳 몇 분께 소개장을 써 주었지요.”
+~ rectory=목사관; introduction=소개
+
+He made the last statement in a tone of distinct regret.
+= 그는 마지막 말을 뚜렷이 후회하는 말투로 했다.
+~ statement=말; tone=말투; distinct=뚜렷한; regret=후회
+
+“Then you know practically nothing about my aunt?” pursued the self-possessed young lady.
+= 침착한 아가씨가 말을 이었다. “그럼 우리 고모에 대해서는 거의 아무것도 모르시겠네요?”
+~ practically=거의; pursued=말을 이었다; self-possessed=침착한
+
+“Only her name and address,” admitted the caller.
+= 손님이 인정했다. “성함과 주소만 압니다.”
+~ admitted=인정했다; caller=찾아온 손님
+He was wondering whether Mrs. Sappleton was in the married or widowed state.
+= 그는 새플턴 부인이 남편이 있는지, 남편을 여의었는지 궁금해하고 있었다.
+~ widowed=남편을 여읜
+An undefinable something about the room seemed to suggest masculine habitation.
+= 방에서 풍기는 뭐라 말할 수 없는 무언가가 남자가 사는 집임을 내비치는 듯했다.
+~ undefinable=뭐라 말할 수 없는; suggest=내비치다; masculine=남자의; habitation=거주
+
+“Her great tragedy happened just three years ago,” said the child; “that would be since your sister’s time.”
+= 아이가 말했다. “고모의 큰 비극은 꼭 삼 년 전에 일어났어요. 누나분이 떠나신 뒤겠네요.”
+~ tragedy=비극
+
+“Her tragedy?” asked Framton; somehow in this restful country spot tragedies seemed out of place.
+= 프램턴이 물었다. “비극이라고요?” 어쩐지 이 평온한 시골에 비극은 어울리지 않아 보였다.
+~ tragedy=비극; somehow=어쩐지; restful=평온한; tragedies=비극
+* out of place=어울리지 않는:자리에 맞지 않아 어색하다는 말이에요.
+
+“You may wonder why we keep that window wide open on an October afternoon,” said the niece, indicating a large French window that opened on to a lawn.
+= 조카는 잔디밭으로 난 커다란 유리문을 가리키며 말했다. “시월 오후에 왜 저 문을 활짝 열어 두는지 궁금하실 거예요.”
+~ niece=조카딸; indicating=가리키는; lawn=잔디밭
+* French window=바닥까지 내려오는 유리문:창문처럼 생겼지만 드나들 수 있어요.
+
+“It is quite warm for the time of the year,” said Framton; “but has that window got anything to do with the tragedy?”
+= 프램턴이 말했다. “이맘때치고는 꽤 따뜻하니까요. 그런데 저 문이 그 비극과 무슨 관계가 있나요?”
+~ tragedy=비극
+* got anything to do with=~과 관계가 있다:have to do with와 같은 말이에요.
+
+#
+“Out through that window, three years ago to a day, her husband and her two young brothers went off for their day’s shooting.
+= “꼭 삼 년 전 오늘, 고모부와 고모의 두 남동생이 저 문으로 나가 사냥하러 갔어요.
+~ shooting=(총) 사냥
+* three years ago to a day=꼭 삼 년 전 오늘:to a day는 하루도 틀리지 않는다는 말이에요.
+They never came back.
+= 그리고 돌아오지 않았지요.
+In crossing the moor to their favourite snipe-shooting ground they were all three engulfed in a treacherous piece of bog.
+= 즐겨 찾던 도요새 사냥터로 가려고 황무지를 건너다가, 셋 다 위험한 늪에 빠져 버렸어요.
+~ moor=황무지; engulfed=삼켜진; treacherous=(겉보기와 달리) 위험한; bog=늪; snipe-shooting=도요새 사냥
+It had been that dreadful wet summer, you know, and places that were safe in other years gave way suddenly without warning.
+= 아시다시피 그해 여름은 비가 지독하게 왔잖아요. 다른 해에는 안전하던 땅이 아무 조짐도 없이 갑자기 꺼졌어요.
+~ dreadful=지독한; warning=조짐, 경고
+* gave way=무너졌다:버티지 못하고 꺼지거나 부서진다는 말이에요.
+Their bodies were never recovered.
+= 시신은 끝내 찾지 못했고요.
+~ recovered=되찾은
+That was the dreadful part of it.”
+= 그게 가장 끔찍한 일이었어요.”
+~ dreadful=끔찍한
+Here the child’s voice lost its self-possessed note and became falteringly human.
+= 여기서 아이의 목소리는 침착함을 잃고 사람답게 떨렸다.
+~ self-possessed=침착한; note=말투; falteringly=떨면서
+“Poor aunt always thinks that they will come back some day, they and the little brown spaniel that was lost with them, and walk in at that window just as they used to do.
+= “가엾은 고모는 언젠가 그들이 돌아올 거라고 늘 생각해요. 함께 사라진 작은 갈색 스패니얼까지 모두, 예전처럼 저 문으로 걸어 들어올 거라고요.
+~ spaniel=스패니얼(사냥개의 한 종류)
+That is why the window is kept open every evening till it is quite dusk.
+= 그래서 저녁마다 아주 어두워질 때까지 저 문을 열어 두는 거예요.
+~ dusk=어스름한
+Poor dear aunt, she has often told me how they went out, her husband with his white waterproof coat over his arm, and Ronnie, her youngest brother, singing ‘Bertie, why do you bound?’ as he always did to tease her, because she said it got on her nerves.
+= 가엾은 우리 고모는 그들이 나가던 모습을 자주 이야기해 주세요. 고모부는 하얀 방수 외투를 팔에 걸치고, 막내 남동생 로니는 ‘버티, 왜 그리 뛰느냐?’를 불렀대요. 고모가 그 노래를 거슬려 하니까 놀리려고 늘 불렀거든요.
+~ waterproof=방수의; bound=껑충껑충 뛰다; tease=놀리다
+* got on her nerves=그녀의 신경을 건드렸다:거슬리고 짜증 나게 한다는 말이에요.
+Do you know, sometimes on still, quiet evenings like this, I almost get a creepy feeling that they will all walk in through that window—”
+= 있잖아요, 가끔 오늘처럼 고요한 저녁이면, 그들이 정말 저 문으로 걸어 들어올 것 같은 으스스한 기분이 들어요…….”
+~ creepy=으스스한
+
+She broke off with a little shudder.
+= 아이는 가볍게 몸서리를 치며 말을 끊었다.
+~ shudder=몸서리
+* broke off=말을 뚝 멈췄다:하던 말을 갑자기 그친다는 뜻이에요.
+It was a relief to Framton when the aunt bustled into the room with a whirl of apologies for being late in making her appearance.
+= 고모가 늦어서 미안하다는 말을 쏟아 내며 부산하게 방으로 들어오자 프램턴은 마음이 놓였다.
+~ relief=마음이 놓임; bustled=부산하게 움직였다; whirl=정신없이 쏟아짐; apologies=사과; appearance=나타남
+
+“I hope Vera has been amusing you?” she said.
+= 부인이 말했다. “베라가 심심하지 않게 해 드렸나요?”
+~ amusing=즐겁게 해 주는
+
+“She has been very interesting,” said Framton.
+= 프램턴이 말했다. “아주 흥미로운 이야기를 들려주었습니다.”
+
+“I hope you don’t mind the open window,” said Mrs. Sappleton briskly; “my husband and brothers will be home directly from shooting, and they always come in this way.
+= 새플턴 부인이 쾌활하게 말했다. “문을 열어 두어도 괜찮으시지요? 남편과 동생들이 곧 사냥에서 돌아오는데, 늘 이리로 들어온답니다.
+~ briskly=쾌활하게; directly=곧
+They’ve been out for snipe in the marshes to-day, so they’ll make a fine mess over my poor carpets.
+= 오늘은 늪으로 도요새를 잡으러 갔으니, 가엾은 내 양탄자를 엉망으로 만들겠지요.
+~ snipe=도요새; marshes=늪; mess=엉망; carpets=양탄자
+So like you men-folk, isn’t it?”
+= 남자들이란 꼭 그렇지 않나요?”
+~ men-folk=남자들
+* So like you=꼭 ~답다:어떤 사람이 늘 하는 짓이라는 말이에요.
+
+She rattled on cheerfully about the shooting and the scarcity of birds, and the prospects for duck in the winter.
+= 부인은 사냥과 새가 드물다는 이야기, 겨울에 오리가 얼마나 올지 하는 이야기를 신나게 늘어놓았다.
+~ cheerfully=신나게; scarcity=드묾; prospects=전망
+* rattled on=쉴 새 없이 떠들었다:덜거덕거리는 소리처럼 말이 이어진다는 뜻이에요.
+To Framton it was all purely horrible.
+= 프램턴에게는 그 모든 것이 그저 소름 끼쳤다.
+~ purely=순전히; horrible=소름 끼치는
+He made a desperate but only partially successful effort to turn the talk on to a less ghastly topic; he was conscious that his hostess was giving him only a fragment of her attention, and her eyes were constantly straying past him to the open window and the lawn beyond.
+= 그는 덜 섬뜩한 이야기로 화제를 돌리려고 필사적으로 애썼지만, 반밖에 성공하지 못했다. 부인은 그에게 건성으로 귀를 기울일 뿐, 눈길이 자꾸 그를 지나 열린 문과 그 너머 잔디밭으로 향했다.
+~ desperate=필사적인; partially=어느 정도만; ghastly=섬뜩한; conscious=알아차린; hostess=여주인; fragment=한 조각; attention=주의; constantly=자꾸; straying=벗어나는; lawn=잔디밭
+It was certainly an unfortunate coincidence that he should have paid his visit on this tragic anniversary.
+= 하필 이런 비극의 날에 찾아온 것은 참으로 운 나쁜 우연이었다.
+~ unfortunate=운 나쁜; coincidence=우연의 일치; tragic=비극적인; anniversary=(해마다 돌아오는) 그날
+
+#
+“The doctors agree in ordering me complete rest, an absence of mental excitement, and avoidance of anything in the nature of violent physical exercise,” announced Framton, who laboured under the tolerably widespread delusion that total strangers and chance acquaintances are hungry for the least detail of one’s ailments and infirmities, their cause and cure.
+= 프램턴이 알렸다. “의사들은 하나같이 푹 쉬고, 흥분을 피하고, 격한 운동 같은 것은 하지 말라고 합니다.” 생판 모르는 사람이나 어쩌다 만난 사람도 남의 병과 그 원인과 치료를 시시콜콜 듣고 싶어 한다는, 꽤 널리 퍼진 착각에 그도 빠져 있었다.
+~ absence=없음; mental=정신의; excitement=흥분; avoidance=피함; violent=격한; physical=몸의; announced=알렸다; tolerably=꽤; widespread=널리 퍼진; delusion=착각; acquaintances=아는 사람; ailments=병; infirmities=허약함; cure=치료
+* laboured under the tolerably widespread delusion=꽤 널리 퍼진 착각에 빠져 있었다:labour under는 잘못된 생각에 매여 있다는 말이에요.
+“On the matter of diet they are not so much in agreement,” he continued.
+= 그는 말을 이었다. “식사 문제에서는 의견이 그만큼 맞지 않습니다만.”
+~ diet=식사; agreement=의견 일치
+
+“No?” said Mrs. Sappleton, in a voice which only replaced a yawn at the last moment.
+= 새플턴 부인은 막판에 겨우 하품을 삼킨 목소리로 말했다. “그래요?”
+~ replaced=대신했다; yawn=하품
+Then she suddenly brightened into alert attention—but not to what Framton was saying.
+= 그러다 부인의 얼굴이 갑자기 환해지며 정신을 바짝 차렸다. 하지만 프램턴의 말 때문은 아니었다.
+~ brightened=환해졌다; alert=정신을 바짝 차린; attention=주의
+
+“Here they are at last!” she cried.
+= 부인이 외쳤다. “드디어 왔네요!
+“Just in time for tea, and don’t they look as if they were muddy up to the eyes!”
+= 차 마실 시간에 딱 맞췄군요. 눈까지 진흙투성이인 것 같지 않아요?”
+~ muddy=진흙투성이의
+* Just in time=딱 맞춰서:늦지 않게 도착했다는 말이에요.
+
+Framton shivered slightly and turned towards the niece with a look intended to convey sympathetic comprehension.
+= 프램턴은 가볍게 몸을 떨며, 딱한 마음을 안다는 눈빛을 전하려고 조카 쪽을 돌아보았다.
+~ shivered=몸을 떨었다; slightly=가볍게; niece=조카딸; intended=~하려 한; convey=전하다; sympathetic=딱하게 여기는; comprehension=이해
+The child was staring out through the open window with dazed horror in her eyes.
+= 아이는 공포에 질려 멍한 눈으로 열린 문 밖을 바라보고 있었다.
+~ staring=뚫어지게 보는; dazed=멍한; horror=공포
+In a chill shock of nameless fear Framton swung round in his seat and looked in the same direction.
+= 이름 모를 두려움에 오싹해진 프램턴은 앉은 채 몸을 홱 돌려 같은 쪽을 보았다.
+~ chill=오싹한; shock=충격; nameless=이름 모를; swung=홱 돌았다; direction=방향
+
+In the deepening twilight three figures were walking across the lawn towards the window; they all carried guns under their arms, and one of them was additionally burdened with a white coat hung over his shoulders.
+= 짙어 가는 어스름 속에서 세 사람이 잔디밭을 가로질러 문 쪽으로 걸어오고 있었다. 모두 겨드랑이에 총을 꼈고, 한 사람은 어깨에 하얀 외투까지 걸쳤다.
+~ deepening=짙어 가는; twilight=어스름; figures=사람의 모습; lawn=잔디밭; additionally=게다가; burdened=짐을 진
+A tired brown spaniel kept close at their heels.
+= 지친 갈색 스패니얼 한 마리가 그들 발치를 바짝 따랐다.
+~ spaniel=스패니얼; heels=발뒤꿈치
+Noiselessly they neared the house, and then a hoarse young voice chanted out of the dusk: “I said, Bertie, why do you bound?”
+= 그들은 소리 없이 집으로 다가왔고, 이어 쉰 듯한 젊은 목소리가 어둠 속에서 흥얼거렸다. “버티, 왜 그리 뛰느냐?”
+~ noiselessly=소리 없이; neared=다가왔다; hoarse=쉰; chanted=흥얼거렸다; dusk=어스름
+
+Framton grabbed wildly at his stick and hat; the hall-door, the gravel-drive, and the front gate were dimly-noted stages in his headlong retreat.
+= 프램턴은 지팡이와 모자를 허겁지겁 움켜쥐었다. 현관문도, 자갈길도, 앞문도 허둥지둥 달아나는 길에 어렴풋이 스쳐 지나갔다.
+~ grabbed=움켜쥐었다; wildly=허겁지겁; gravel-drive=자갈 깐 차도; dimly-noted=어렴풋이 알아챈; stages=단계; retreat=달아남
+* headlong retreat=허둥지둥 달아남:headlong은 앞뒤 가리지 않고 급하게라는 뜻이에요.
+A cyclist coming along the road had to run into the hedge to avoid an imminent collision.
+= 길을 달려오던 자전거 탄 사람은 그와 부딪치지 않으려고 산울타리를 들이받아야 했다.
+~ cyclist=자전거 탄 사람; hedge=산울타리; avoid=피하다; imminent=금방 일어날; collision=충돌
+
+“Here we are, my dear,” said the bearer of the white mackintosh, coming in through the window; “fairly muddy, but most of it’s dry.
+= 하얀 외투를 든 사람이 문으로 들어오며 말했다. “우리 왔어요, 여보. 진흙투성이지만 거의 말랐어요.
+~ bearer=들고 온 사람; mackintosh=방수 외투; fairly=꽤; muddy=진흙투성이의
+Who was that who bolted out as we came up?”
+= 우리가 올 때 뛰쳐나간 사람은 누구예요?”
+* bolted out=뛰쳐나갔다:놀란 말처럼 갑자기 내달린다는 말이에요.
+
+“A most extraordinary man, a Mr. Nuttel,” said Mrs. Sappleton; “could only talk about his illnesses, and dashed off without a word of good-bye or apology when you arrived.
+= 새플턴 부인이 말했다. “너틀 씨라는 아주 별난 사람이에요. 자기 병 이야기밖에 못 하더니, 당신들이 오니까 작별 인사도 사과도 없이 달아나 버렸어요.
+~ extraordinary=별난; illnesses=병; dashed=내달렸다; apology=사과; arrived=도착했다
+One would think he had seen a ghost.”
+= 유령이라도 본 줄 알겠어요.”
+~ ghost=유령
+
+“I expect it was the spaniel,” said the niece calmly; “he told me he had a horror of dogs.
+= 조카가 차분하게 말했다. “아마 스패니얼 때문일 거예요. 개를 무서워한다고 했거든요.
+~ expect=(아마 ~라고) 생각하다; spaniel=스패니얼; niece=조카딸; calmly=차분하게; horror=공포
+He was once hunted into a cemetery somewhere on the banks of the Ganges by a pack of pariah dogs, and had to spend the night in a newly dug grave with the creatures snarling and grinning and foaming just above him.
+= 언젠가 갠지스강 가 어디서 떠돌이 개 떼에게 쫓겨 묘지로 들어갔는데, 바로 머리 위에서 개들이 으르렁대고 이빨을 드러내고 침을 흘리는 동안 갓 판 무덤 속에서 밤을 보내야 했대요.
+~ hunted=쫓긴; cemetery=묘지; banks=강가; pack=(개의) 떼; newly=갓; grave=무덤; creatures=짐승; snarling=으르렁대는; grinning=이빨을 드러내는; foaming=침을 흘리는
+Enough to make anyone lose their nerve.”
+= 누구라도 겁먹을 만하지요.”
+* lose their nerve=겁을 먹다:nerve는 여기서 배짱이라는 뜻이에요.
+
+Romance at short notice was her speciality.
+= 즉석에서 이야기를 지어내는 것이 아이의 특기였다.
+~ speciality=특기
+* Romance at short notice=즉석에서 지어낸 이야기:romance는 여기서 사랑이 아니라 꾸며 낸 이야기예요. at short notice는 미리 준비할 틈 없이라는 말이에요.

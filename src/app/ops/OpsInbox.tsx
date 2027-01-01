@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RANDOM_PAUSE_HOURS, SUSPEND_DAYS, type OpsList, type OpsPerson, type OpsReport } from "@/lib/ops/reports";
 import { OpsBoard } from "./OpsBoard";
+import { OpsNews } from "./OpsNews";
 import { iconPath, type IconPack } from "@/lib/rooms/icons";
 
 /**
@@ -12,7 +13,7 @@ import { iconPath, type IconPack } from "@/lib/rooms/icons";
 const KEY_STORE = "opsKey";
 const VIEW_STORE = "opsView";
 
-type View = "reports" | "people" | "board";
+type View = "reports" | "people" | "board" | "news";
 type Filter = "open" | "all";
 type Kind = "all" | "user" | "ai";
 
@@ -68,7 +69,7 @@ export function OpsInbox() {
     // 저장해 둔 키·보는 방식은 처음 한 번만 읽는다(서버 렌더와 어긋나지 않게 effect에서).
     setKey(readStore(KEY_STORE));
     const stored = readStore(VIEW_STORE);
-    if (stored === "people" || stored === "board") setView(stored);
+    if (stored === "people" || stored === "board" || stored === "news") setView(stored);
   }, []);
 
   const load = useCallback(async (useKey: string) => {
@@ -151,6 +152,7 @@ export function OpsInbox() {
     );
   }
 
+  const other = view === "board" || view === "news";
   const openCount = (data?.reports ?? []).filter((r) => !r.done).length;
   const people = data ? peopleOf(reports, data.people) : [];
 
@@ -183,9 +185,9 @@ export function OpsInbox() {
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <Chips value={view} onChange={pickView} options={[["reports", "신고별"], ["people", "사람별"], ["board", "게시판"]]} />
-        {view === "board" ? null : <Chips value={filter} onChange={setFilter} options={[["open", "처리 안 함"], ["all", "전부"]]} />}
-        {view === "board" ? null : <Chips value={kind} onChange={setKind} options={[["all", "모두"], ["user", "🙋 사람 신고"], ["ai", "🤖 AI 검사"]]} />}
+        <Chips value={view} onChange={pickView} options={[["reports", "신고별"], ["people", "사람별"], ["board", "게시판"], ["news", "뉴스"]]} />
+        {other ? null : <Chips value={filter} onChange={setFilter} options={[["open", "처리 안 함"], ["all", "전부"]]} />}
+        {other ? null : <Chips value={kind} onChange={setKind} options={[["all", "모두"], ["user", "🙋 사람 신고"], ["ai", "🤖 AI 검사"]]} />}
       </div>
 
       {error ? (
@@ -195,9 +197,10 @@ export function OpsInbox() {
       ) : null}
 
       {!data ? <p className="mt-6 text-note text-slate-400">불러오는 중…</p> : null}
-      {view !== "board" && data && reports.length === 0 ? <p className="mt-6 text-note text-slate-400">보여줄 신고가 없어요.</p> : null}
+      {!other && data && reports.length === 0 ? <p className="mt-6 text-note text-slate-400">보여줄 신고가 없어요.</p> : null}
 
       {view === "board" ? <OpsBoard opsKey={key} /> : null}
+      {view === "news" ? <OpsNews opsKey={key} /> : null}
 
       <div className="mt-4 space-y-3">
         {data && view === "reports"

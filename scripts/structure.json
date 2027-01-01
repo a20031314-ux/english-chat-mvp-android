@@ -157,12 +157,17 @@
     "page:/dev/": "ops",
     "api/ops/reports": "ops",
     "api/ops/board": "ops",
+    "api/ops/news": "ops",
+    "api/reading/news/make": "ops",
+    "api/reading/news": "reading",
     "page:/ops": "ops",
     "components/SuspendedNotice": "people",
     "components/ShellUpdate": "shell",
     "api/build": "ops"
   },
   "external": {
+    "api/ops/news": "운영자 신고함 페이지 /ops 뉴스(운영자 키)",
+    "api/reading/news/make": "Vercel 예약 작업(vercel.json) — 읽기 탭 뉴스 하루 한 편",
     "api/ops/board": "운영자 신고함 페이지 /ops 게시판(운영자 키)",
     "api/ops/reports": "운영자 신고함 페이지 /ops(운영자 키)",
     "api/ads/ssv": "AdMob 서버가 보상 확인으로 부름",

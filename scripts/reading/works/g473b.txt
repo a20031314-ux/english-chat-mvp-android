@@ -1,0 +1,63 @@
+kind: literature
+title: The Gold in the Orchard
+author: Sara Cone Bryant
+year: 1905
+source: Stories to Tell to Children
+url: https://www.gutenberg.org/ebooks/473
+license: public domain
+level: 2
+topic: story
+words: basic
+grammar: past clause
+
+#
+There was once a farmer who had a fine olive orchard.
+= 옛날에 좋은 올리브 과수원을 가진 농부가 있었다.
+~ olive=올리브; orchard=과수원
+He was very industrious, and the farm always prospered under his care.
+= 농부는 아주 부지런해서, 그가 돌보는 동안 농장은 늘 잘되었다.
+~ industrious=부지런한; prospered=번창했다; care=돌봄
+But he knew that his three sons despised the farm work, and were eager to make wealth fast, through adventure.
+= 하지만 농부는 세 아들이 농사일을 하찮게 여기고, 모험으로 빨리 큰돈을 벌고 싶어 한다는 것을 알고 있었다.
+~ despised=하찮게 여겼다; eager=몹시 바라는; wealth=재산; adventure=모험
+
+When the farmer was old, and felt that his time had come to die, he called the three sons to him and said, "My sons, there is a pot of gold hidden in the olive orchard.
+= 농부는 늙어 죽을 때가 되었음을 느끼자 세 아들을 불러 말했다. “얘들아, 올리브 과수원에 금이 든 항아리가 숨겨져 있다.
+~ hidden=숨겨진; orchard=과수원
+* his time had come=죽을 때가 되었다:one’s time은 여기서 삶이 끝날 때를 가리켜요.
+Dig for it, if you wish it."
+= 원하거든 파 보아라.”
+~ dig=(땅을) 파다
+
+The sons tried to get him to tell them in what part of the orchard the gold was hidden; but he would tell them nothing more.
+= 아들들은 금이 과수원 어느 쪽에 숨겨져 있는지 말하게 하려고 애썼지만, 농부는 더는 아무 말도 하지 않았다.
+* get him to tell=그가 말하게 하다:get + 사람 + to ~는 설득해서 하게 만든다는 뜻이에요.
+
+After the farmer was dead, the sons went to work to find the pot of gold; since they did not know where the hiding-place was, they agreed to begin in a line, at one end of the orchard, and to dig until one of them should find the money.
+= 농부가 죽은 뒤 아들들은 금 항아리를 찾으러 나섰다. 숨긴 곳을 몰랐으므로, 과수원 한쪽 끝에 나란히 서서 시작해 누군가 돈을 찾을 때까지 파기로 했다.
+~ hiding-place=숨긴 곳; agreed=(~하기로) 뜻을 모았다
+* went to work=일에 착수했다:여기서는 출근이 아니라 일을 시작했다는 말이에요.
+
+They dug until they had turned up the soil from one end of the orchard to the other, round the tree-roots and between them.
+= 그들은 과수원 한쪽 끝에서 다른 쪽 끝까지, 나무뿌리 둘레와 그 사이의 흙을 모두 뒤엎을 때까지 팠다.
+~ soil=흙; tree-roots=나무뿌리
+* turned up the soil=흙을 뒤엎었다:아래 흙이 위로 올라오게 파는 것이에요.
+But no pot of gold was to be found.
+= 하지만 금 항아리는 나오지 않았다.
+* was to be found=찾을 수 있었다:be to ~가 할 수 있다는 뜻으로 쓰였어요. 앞의 no와 함께 찾을 수 없었다가 돼요.
+It seemed as if some one must have stolen it, or as if the farmer had been wandering in his wits.
+= 누가 훔쳐 갔거나, 농부가 정신이 흐려져 헛말을 한 것 같았다.
+~ stolen=훔친
+* wandering in his wits=정신이 오락가락하는:wits는 정신이나 분별력이에요. 예스러운 말이에요.
+The three sons were bitterly disappointed to have all their work for nothing.
+= 세 아들은 헛고생을 한 것에 몹시 실망했다.
+~ bitterly=몹시, 쓰라리게; disappointed=실망한
+* for nothing=헛되이:애썼는데 얻은 것이 없다는 말이에요.
+
+The next olive season, the olive trees in the orchard bore more fruit than they had ever given; the fine cultivating they had had from the digging brought so much fruit, and of so fine a quality, that when it was sold it gave the sons a whole pot of gold!
+= 다음 올리브 철이 되자 과수원의 올리브 나무에는 지금껏 가장 많은 열매가 열렸다. 땅을 파면서 잘 일군 덕분에 열매가 아주 많고 질도 좋아서, 팔고 나니 아들들에게 금 한 항아리가 고스란히 생겼다!
+~ season=철; bore=(열매를) 맺었다; cultivating=땅을 일구기; quality=질
+
+And when they saw how much money had come from the orchard, they suddenly understood what the wise father had meant when he said, "There is gold hidden in the orchard; dig for it."
+= 과수원에서 얼마나 많은 돈이 나왔는지 보고서야, 아들들은 지혜로운 아버지가 “과수원에 금이 숨겨져 있다. 파 보아라.”라고 한 말의 뜻을 문득 깨달았다.
+~ suddenly=갑자기; wise=지혜로운

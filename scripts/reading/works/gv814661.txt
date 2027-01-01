@@ -1,0 +1,123 @@
+kind: news
+title: Wild horses return to their historic natural habitat in Kazakhstan
+author: Nurbek Bekmurzaev
+publisher: Global Voices
+year: 2024
+url: https://globalvoices.org/2024/06/14/wild-horses-return-to-their-historic-natural-habitat-in-kazakhstan/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: nature
+words: basic
+grammar: passive clause
+date: 2024-06-14
+
+#
+On June 4, three Przewalski’s horses arrived in Kazakhstan from the Praha Zoo in the Czech Republic.
+= 6월 4일, 프르제발스키 말 세 마리가 체코 프라하 동물원에서 카자흐스탄에 도착했다.
+~ arrived=도착했다
+These horses are considered the last wild breed of never domesticated horses.
+= 이 말은 한 번도 길들여진 적 없는 마지막 야생 품종으로 여겨진다.
+~ considered=여겨지는; breed=품종; domesticated=길들여진
+They were later joined by four other horses, which arrived from the Berlin Zoo, totaling the number of the newly reintroduced wild horses to seven: six mares and one stallion.
+= 뒤이어 베를린 동물원에서 온 네 마리가 합류해, 새로 돌아온 야생마는 암말 여섯과 수말 하나, 모두 일곱 마리가 되었다.
+~ joined=합류한; reintroduced=다시 들여온; mares=암말; stallion=수말
+Another stallion from the Praha Zoo, supposed to arrive in Kazakhstan, fell ill on the way to the airport and is expected to come later.
+= 프라하 동물원에서 오기로 했던 또 다른 수말은 공항으로 가는 길에 병이 나서 나중에 올 예정이다.
+~ expected=예정된
+* fell ill=병이 났다:갑자기 앓기 시작할 때 쓰는 조금 격식 있는 말이에요.
+* on the way to=~로 가는 길에:가는 도중에 생긴 일을 말할 때 써요.
+
+Kazakhstan plans to reintroduce 40 Przewalski’s horses in the next five years.
+= 카자흐스탄은 앞으로 5년 동안 프르제발스키 말 40마리를 다시 들여올 계획이다.
+~ reintroduce=다시 들여오다
+All of them will live in the wild in the Altyn Dala (Golden Steppe) State Natural Reserve located in the northern Kostanay region of the country.
+= 모두 이 나라 북쪽 코스타나이 지역에 있는 알틴 달라(황금 초원) 국립 자연 보호 구역의 야생에서 살게 된다.
+~ steppe=초원; reserve=보호 구역; located=위치한
+* in the wild=야생에서:동물원이나 집이 아니라 자연에서 산다는 말이에요.
+
+This initiative became a major milestone in global wildlife preservation efforts to save Przewalski’s horses from extinction and reintroduce them to their natural habitat.
+= 이 사업은 프르제발스키 말을 멸종에서 구하고 본래 살던 곳으로 돌려보내려는 세계 야생 동물 보호 활동에서 큰 이정표가 되었다.
+~ initiative=(새로 벌이는) 사업; milestone=이정표; preservation=보호; extinction=멸종; habitat=서식지
+Before their extinction in the wild in 1968, these horses roamed throughout the Eurasian steppe for millennia.
+= 1968년 야생에서 사라지기 전까지 이 말들은 수천 년 동안 유라시아 초원을 누볐다.
+~ roamed=돌아다녔다; throughout=~ 곳곳을; millennia=수천 년
+Encroachment by humans and domesticated animals as well as hunting and environmental changes put an end to their life in the wild.
+= 인간과 가축이 터전을 파고든 데다 사냥과 환경 변화까지 겹쳐 야생에서의 삶은 끝이 났다.
+~ encroachment=침범; hunting=사냥
+* put an end to=~을 끝냈다:계속되던 것을 멈추게 했다는 말이에요.
+The last wild Przewalski’s horse in Kazakhstan was seen 200 years ago.
+= 카자흐스탄에서 야생 프르제발스키 말이 마지막으로 목격된 것은 200년 전이다.
+~ seen=목격된
+
+There are over 1,500 of these horses left in the world, living in zoos and reintroduction sites in Mongolia, China, and Kazakhstan.
+= 지금 세계에는 1,500마리가 넘게 남아, 동물원과 몽골, 중국, 카자흐스탄의 복원지에서 살고 있다.
+~ sites=장소
+They all descend from the 11 wild horses that were captured in north-western China in the early 20th century and brought to zoos in Europe, where they were first mainly exhibited and later extensively bred after going extinct in the wild.
+= 이들은 모두 20세기 초 중국 북서부에서 잡혀 유럽 동물원으로 온 야생마 11마리의 후손이다. 처음에는 주로 전시되었고, 야생에서 사라진 뒤로는 적극적으로 번식되었다.
+~ captured=붙잡힌; exhibited=전시된; extensively=널리; bred=번식된; extinct=멸종한
+* descend from=~의 후손이다:사람이나 동물의 조상이 누구인지 말할 때 써요.
+
+Przewalski’s horses’ name derives from the Russian geographer Nikolay Przewalsky, who was the first to introduce them to the European scientific community after discovering an unusually large skull in 1878 in the border area between China and Mongolia.
+= 프르제발스키 말이라는 이름은 러시아 지리학자 니콜라이 프르제발스키에게서 왔다. 그는 1878년 중국과 몽골의 국경 지대에서 유난히 큰 머리뼈를 찾아낸 뒤 이 말을 유럽 학계에 처음 알렸다.
+~ geographer=지리학자; discovering=발견함; unusually=유난히; skull=머리뼈; border=국경
+* derives from=~에서 오다:말이나 이름의 뿌리를 밝힐 때 써요.
+He later encountered them in the wild but failed to capture alive and bring one home, describing them as “highly anxious” and possessing “an extraordinary sense of smell, sight, and hearing.”
+= 그는 나중에 야생에서 이 말을 만났지만 산 채로 잡아 데려오지는 못했고, “매우 겁이 많으며” “냄새 맡고 보고 듣는 감각이 대단하다”고 적었다.
+~ encountered=마주쳤다; alive=산 채로; anxious=불안해하는; possessing=지닌; extraordinary=대단한
+
+In Mongolia, they are known as “takhi,” which means wild.
+= 몽골에서는 이 말을 ‘타히’라고 하는데, 야생이라는 뜻이다.
+* known as=~로 알려진:다른 이름이나 별명을 알려 줄 때 써요.
+In Kazakhstan, the government adopted a decree in 2024, according to which Przewalski’s horses carry the names “kerkulan” (bay kulan) and “kertagy” (bay wild horse), which highlight their wild nature and sandy bay color.
+= 카자흐스탄 정부는 2024년에 프르제발스키 말을 ‘케르쿨란’(적갈색 쿨란)과 ‘케르타기’(적갈색 야생마)라고 부르기로 하는 법령을 냈다. 야생의 성질과 모래 섞인 적갈색을 살린 이름이다.
+~ adopted=채택했다; decree=법령; bay=적갈색의; highlight=두드러지게 하다; sandy=모래색의
+* according to=~에 따르면:정보나 규칙이 어디서 나왔는지 밝힐 때 써요.
+
+#
+Their reintroduction in northern Kazakhstan carries enormous symbolic significance.
+= 카자흐스탄 북부에 이 말이 돌아온 것에는 아주 큰 상징적 의미가 있다.
+~ enormous=아주 큰; symbolic=상징적인; significance=의미
+It was in this region of the world, where the prehistoric Botai culture thrived, that horses were first domesticated 5,500 years ago.
+= 선사 시대 보타이 문화가 꽃핀 이 지역에서 5,500년 전 말이 처음 길들여졌기 때문이다.
+~ prehistoric=선사 시대의; thrived=번성했다; domesticated=길들여진
+The latest research suggests that horses became the main mode of transportation 4,200 years ago, revealing that for thousands of years before that they were used mainly for milk and meat.
+= 최근 연구에 따르면 말이 주된 이동 수단이 된 것은 4,200년 전으로, 그 전 수천 년 동안은 주로 젖과 고기를 얻으려고 길렀음을 보여 준다.
+~ research=연구; suggests=시사하다; transportation=교통, 이동; revealing=드러내는
+
+This historic fact is reflected in modern Kazakhstan, where horses constitute a main element of everyday life.
+= 이 역사적 사실은 말이 일상에서 큰 자리를 차지하는 오늘날 카자흐스탄에도 나타난다.
+~ reflected=반영된; constitute=이루다; element=요소
+* everyday life=일상생활:날마다 사는 평범한 생활을 말해요.
+For example, one of the national drinks is a fermented horse milk known as kymyz, and horse meat is the main ingredient of the national dish called besbarmak.
+= 예를 들어 국민 음료 가운데 하나는 쿠미스라는 발효 말젖이고, 말고기는 베시바르막이라는 국민 음식의 주재료다.
+~ fermented=발효된; ingredient=재료
+Additionally, the main national game, kokpar, is played on horseback.
+= 또 대표적인 민속 경기인 콕파르는 말을 타고 한다.
+~ additionally=또, 게다가
+* on horseback=말을 타고:말 등에 올라탄 상태를 말해요.
+
+This is not the first time Kazakhstan has attempted to reintroduce wild horses.
+= 카자흐스탄이 야생마를 다시 들여오려 한 것은 이번이 처음이 아니다.
+~ attempted=시도했다
+In 2003, 10 Przewalski’s horses were brought to the Altyn Emel National Park in the southeast of the country.
+= 2003년에 프르제발스키 말 10마리가 이 나라 남동쪽 알틴 에멜 국립 공원으로 왔다.
+~ national=국가의
+The program has not been successful, with their number decreasing to five, due to the lack of a stallion to reproduce and to guard the mares from predators.
+= 번식하고 암말을 포식자에게서 지킬 수말이 모자라 수가 다섯 마리로 줄면서, 이 사업은 성공하지 못했다.
+~ decreasing=줄어드는; reproduce=번식하다; guard=지키다; predators=포식자
+* due to=~ 때문에:좋지 않은 일의 까닭을 말할 때 자주 써요.
+
+However, there is also a reason to be optimistic of the new program.
+= 그러나 새 사업을 밝게 볼 이유도 있다.
+~ reason=이유; optimistic=낙관하는
+Kazakhstan’s astounding success at saving the saiga antelope from the brink of extinction is widely recognized as an exemplary wildlife conservation effort.
+= 카자흐스탄이 사이가산양을 멸종 직전에서 구해 낸 놀라운 성공은 본보기가 되는 야생 동물 보호로 널리 인정받고 있다.
+~ astounding=놀라운; recognized=인정받는; exemplary=본보기가 되는; conservation=보호
+* the brink of extinction=멸종 직전:brink는 낭떠러지 끝이라는 뜻으로, 나쁜 일이 일어나기 바로 앞을 말해요.
+Their number has risen from less than 21,000 in 2003 to 1.9 million in 2023.
+= 산양의 수는 2003년 2만 1천 마리 미만에서 2023년 190만 마리로 늘었다.
+~ risen=늘었다
+The hope is that kertagy horses can be similarly successful and thrive in the steppes where their ancestors once roamed.
+= 케르타기 말도 그처럼 성공해, 옛날 조상들이 누비던 초원에서 번성하기를 사람들은 바라고 있다.
+~ similarly=비슷하게; ancestors=조상
