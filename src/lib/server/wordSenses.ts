@@ -10,6 +10,7 @@ import { completeChat } from "./llm.ts";
 import { getOpenAIClient } from "./openai.ts";
 import { INTERFACE_LANGUAGE_LABELS } from "../learningLanguages.ts";
 import { loadBank } from "../curriculum/vocabBank.ts";
+import { grownCards } from "./wordGrowStore.ts";
 import { extraCount, extraChunk } from "./wordExtras.ts";
 import { BANK_CHUNK } from "../curriculum/vocabBank.ts";
 
@@ -52,7 +53,8 @@ async function listed(language: string, word: string): Promise<{ pos?: string } 
     const found = (await extraChunk(language, c).catch(() => [])).find((one) => one.w === word);
     if (found) return { pos: found.pos };
   }
-  return null;
+  const grown = language === "en" ? (await grownCards()).cards.find((one) => one.w === word) : undefined;
+  return grown ? { pos: grown.pos } : null;
 }
 
 /** 낱말의 뜻들(앱 언어). 저장된 것이 있으면 그것, 없으면 한 번 만든다. 목록에 없는 낱말·실패면 []. onMake는 모델을 부를 때만. */

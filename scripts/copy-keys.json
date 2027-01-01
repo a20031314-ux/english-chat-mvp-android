@@ -6,6 +6,10 @@
   ],
   "same": [
     [
+      "gramCompare",
+      "opicCompare"
+    ],
+    [
       "opicPickReading",
       "readGeneral"
     ],
@@ -108,7 +112,6 @@
       "replayType+tlWrite",
       "discoverTopicTravel+selfUseTravel",
       "dictionaryExample+example",
-      "exploreMeaningHere+insightInSentence",
       "discoverOpenRead+discoverTypeReading",
       "discoverCaptionsLabel+roleplayCaptions",
       "partExpression+reportStatExpressions+vocabFilterPhrases",

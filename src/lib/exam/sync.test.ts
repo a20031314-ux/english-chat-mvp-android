@@ -13,6 +13,8 @@ import { loadTutors, removeTutor, saveTutor, tutorVoices } from "../tutors/myTut
 import { noteProgress, readProgress } from "./mastery.ts";
 import { noteWord, readWordStates } from "./words.ts";
 import { clearExamRecords, flushExamRecords } from "./sync.ts";
+import { noteAllStudied, studiedItems, studiedOn } from "../studied.ts";
+import { bringStudied } from "./studiedBefore.ts";
 
 /** 폰 하나 = localStorage 하나. 서버는 메모리 저장소(kv.ts). */
 class Phone {
@@ -360,4 +362,46 @@ test("목표 범위에서 익힌 정도는 나중에 답한 쪽이 남고, 로�
   assert.deepEqual(readProgress("toeic").get("prep-gerund"), { id: "prep-gerund", steps: [], miss: 2_000, at: 2_000, right: false });
   await clearExamRecords();
   assert.equal(readProgress("toeic").size, 0);
+});
+
+test("한 번 학습한 것은 두 기기 것이 합쳐지고, 때를 남기기 전의 기록에서도 가져온다", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  const [first, second] = CLIPS;
+  use(one, null);
+  // 학습한 때를 모르던 앱이 남긴 기록.
+  one.setItem("examSolved.v1.toeic", JSON.stringify([{ id: "old", right: true, at: 50_000 }]));
+  await bringStudied();
+  assert.deepEqual(studiedOn("item", "toeic:old"), { first: 50_000, last: 50_000 });
+  noteAllStudied([{ kind: "word", id: "図書館", language: "ja", at: 90_000 }, { kind: "clip", id: first!.id, at: 20_000 }]);
+  use(one, "A");
+  assert.equal(await sync(), "done");
+
+  // 두 폰이 같은 밀리초에 학습하는 일은 없게.
+  await new Promise((done) => setTimeout(done, 5));
+  use(two, "A");
+  noteAllStudied([{ kind: "word", id: "図書館", language: "ja", at: 30_000 }]);
+  finishClip(second!.id);
+  assert.equal(await sync(), "done");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(studiedOn("word", "図書館", "ja"), { first: 30_000, last: 90_000 });
+  assert.deepEqual(studiedOn("item", "toeic:old"), { first: 50_000, last: 50_000 });
+
+  use(one, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(studiedOn("word", "図書館", "ja"), { first: 30_000, last: 90_000 });
+  assert.ok(studiedOn("clip", second!.id)!.last > 90_000);
+  // 기록을 지워도 학습한 사실은 남는다.
+  dropSolved("toeic", "old");
+  assert.ok(studiedOn("item", "toeic:old"));
+  await clearExamRecords();
+  assert.deepEqual(studiedItems(), []);
+  assert.equal(await sync(), "done");
+  assert.ok(studiedOn("item", "toeic:old"));
+});
+
+test("서버는 학습한 것을 덮지 않고 합치고, 달라졌으면 보낸 기기에 돌려준다", async () => {
+  const key = "d:word.es.3";
+  await syncRecords("A", {}, [{ key, at: 1000, value: { casa: [1, 1] } }]);
+  const answer = await syncRecords("A", { [key]: 2000 }, [{ key, at: 2000, value: { mesa: [2, 2] } }]);
+  assert.deepEqual(answer.give, [{ key, at: 2001, value: { casa: [1, 1], mesa: [2, 2] } }]);
 });

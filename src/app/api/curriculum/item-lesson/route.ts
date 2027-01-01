@@ -4,6 +4,7 @@ import { coerceLanguageCode, INTERFACE_LANGUAGE_LABELS } from "@/lib/learningLan
 import { meterRequest } from "@/lib/server/meterRequest";
 import { itemLesson, lastLessonRaw, type LessonItem } from "@/lib/server/itemLesson";
 import { grammarLessonFor } from "@/lib/server/grammarLesson";
+import { grammarCard } from "@/lib/curriculum/grammarBook/en";
 import { ladderFor } from "@/lib/curriculum/stages/index";
 import { quizSources } from "@/lib/curriculum/quiz";
 
@@ -30,7 +31,10 @@ function itemOf(language: string, key: string): LessonItem | null {
   if (key.startsWith("g|")) {
     const [order, index] = key.slice(2).split(":").map(Number);
     const grammar = ladder.stages.find((stage) => stage.order === order)?.grammar[index ?? -1];
-    if (!grammar) return null;
+    if (!grammar) {
+      const card = grammarCard(language, key);
+      return card ? { key, kind: "grammar", name: card.name.en, examples: [card.example] } : null;
+    }
     return { key, kind: "grammar", name: grammar.name.en, examples: grammar.example ? [grammar.example] : [] };
   }
   return null;

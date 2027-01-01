@@ -7,6 +7,7 @@
  */
 import { apiUrl } from "../apiBase.ts";
 import { markRecords } from "../exam/marks.ts";
+import { noteStudied } from "../studied.ts";
 import { listWordSpans } from "../textTokens.ts";
 import works from "./works.json" with { type: "json" };
 
@@ -228,6 +229,7 @@ export function keepSpot(id: string, s: number, line: string, mark = false): voi
   if (mark) markRecords([NOW]);
 }
 export function finishPart(id: string): void {
+  noteStudied("read", id);
   const place = readPlace();
   if (place.done.includes(id)) return;
   write({ ...place, done: [...place.done, id] });

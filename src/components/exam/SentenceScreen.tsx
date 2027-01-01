@@ -20,9 +20,9 @@ import { stopTts } from "@/lib/ttsPlayer";
  * 문장 하나 — 시험 탭 어디서든 문장을 누르면 나오는 같은 화면(OPIc 스크립트·추천 스크립트, TOEIC·TOEFL의 근거 문장).
  * 문장 → 뜻 → 듣기 · 따라 말하기(마이크) · 분석 → 📕. 읽는 화면이라 맨 아래 버튼이 없고, 말하는 동안에만 [다 말했어요]가 나온다.
  */
-export function SentenceBody({ ui, locale, label, top, en, ko, own = false, children, place, count, onMove }: { ui: UICopy; locale: ExamScreen["locale"]; /** 문장이 놓인 상황. */ label?: string; /** 자리를 바꾸거나 고치는 칸 — 없으면 문장 그대로. */ top?: ReactNode; en: string; /** 넣어 둔 해석(한국어 앱, 고치지 않은 줄). */ ko?: string; /** 내가 쓴 말이 들었나. */ own?: boolean; children?: ReactNode; place?: number; count?: number; onMove?: (to: number) => void }) {
+export function SentenceBody({ ui, locale, label, top, en, ko, own = false, children, place, count, onMove, onSaid }: { ui: UICopy; locale: ExamScreen["locale"]; /** 문장이 놓인 상황. */ label?: string; /** 자리를 바꾸거나 고치는 칸 — 없으면 문장 그대로. */ top?: ReactNode; en: string; /** 넣어 둔 해석(한국어 앱, 고치지 않은 줄). */ ko?: string; /** 내가 쓴 말이 들었나. */ own?: boolean; children?: ReactNode; place?: number; count?: number; onMove?: (to: number) => void; /** 따라 말한 소리가 들렸을 때. */ onSaid?: () => void }) {
   const analysis = useEnglishAnalysisOptional();
-  const say = useSay(en, locale);
+  const say = useSay(en, locale, onSaid);
   const [asked, setAsked] = useState<{ en: string; text: string | null } | null>(null);
   const meaning = ko || (asked?.en === en ? asked.text : null);
   const translate = () => {
@@ -76,7 +76,7 @@ export function SentenceBody({ ui, locale, label, top, en, ko, own = false, chil
 }
 
 /** 따라 말하기 — 들린 말과 낱말을 대 보기만 한다(AI 판단 없음). */
-function useSay(en: string, locale: ExamScreen["locale"]) {
+function useSay(en: string, locale: ExamScreen["locale"], onSaid?: () => void) {
   const { isPremium } = usePremium();
   const hearing = useHearing();
   const [listening, setListening] = useState(false);
@@ -102,6 +102,7 @@ function useSay(en: string, locale: ExamScreen["locale"]) {
     hearing.takeStuck();
     setListening(false);
     setResult({ en, said });
+    if (said.heard) onSaid?.();
   };
   return { hearing, listening, limited, said: result?.en === en ? result.said : null, start: () => void listen() };
 }

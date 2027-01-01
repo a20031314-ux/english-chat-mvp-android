@@ -1,8 +1,9 @@
-import { compareRecords, isRecordKey, RECORD_LIMITS, type RecordIndex, type RecordRow, type RecordsAnswer } from "../exam/records.ts";
+import { compareRecords, isRecordKey, isStudiedKey, RECORD_LIMITS, type RecordIndex, type RecordRow, type RecordsAnswer } from "../exam/records.ts";
+import { joinStudied } from "../studied.ts";
 import { kvDelete, kvHashChange, kvHashStrings } from "./kv.ts";
 
 /**
- * 계정에 저장하는 시험 기록(사용자 2026-12-31 "다 저장해줘") — 푼 문제, 오픽 결과(답의 글·분석), 내 스크립트, 영상 회화에서 본 영상, 저장한 단어. 녹음은 없다. 줄 종류는 exam/records.ts.
+ * 계정에 저장하는 시험 기록(사용자 2026-12-31 "다 저장해줘") — 푼 문제, 오픽 결과(답의 글·분석), 내 스크립트, 영상 회화에서 본 영상, 저장한 단어, 한 번 학습한 것과 때. 녹음은 없다. 줄 종류는 exam/records.ts.
  *
  *   exam:v1:at:<계정>    해시 — 열쇠 → 바뀐 때(지웠으면 음수)
  *   exam:v1:row:<계정>   해시 — 열쇠 → 값(JSON)
@@ -28,14 +29,20 @@ export async function syncRecords(account: string, have: RecordIndex, rows: read
   const setAt: Record<string, string> = {};
   const setRow: Record<string, string> = {};
   let count = Object.keys(index).length;
+  const merging = rows.filter((row) => isRecordKey(row?.key) && isStudiedKey(row.key) && (index[row.key] ?? 0) > 0).map((row) => row.key);
+  const before = await kvHashStrings(rowKey(account), merging);
   for (const row of rows) {
     if (!isRecordKey(row?.key) || !cleanAt(row.at, now) || row.at < 0 || !row.value || typeof row.value !== "object") continue;
     if (row.at <= Math.abs(index[row.key] ?? 0)) continue;
-    const text = JSON.stringify(row.value);
+    // 한 번 학습한 것은 덮지 않고 합친다. 보낸 것과 달라졌으면 조금 늦은 때로 두어 그 기기가 다시 받게.
+    const value = isStudiedKey(row.key) ? joinStudied(before[row.key] === undefined ? null : JSON.parse(before[row.key]!), row.value) : row.value;
+    const more = isStudiedKey(row.key) && Object.entries(value).some(([id, span]) => String((row.value as Record<string, unknown>)[id]) !== String(span));
+    const at = more ? row.at + 1 : row.at;
+    const text = JSON.stringify(value);
     if (text.length > RECORD_LIMITS.row) continue;
     if (!(row.key in index) && ++count > RECORD_LIMITS.keys) continue;
-    index[row.key] = row.at;
-    setAt[row.key] = String(row.at);
+    index[row.key] = at;
+    setAt[row.key] = String(at);
     setRow[row.key] = text;
   }
   const { drop } = compareRecords(index, mine);

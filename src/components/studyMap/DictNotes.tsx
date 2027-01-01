@@ -13,10 +13,10 @@ import { openLesson } from "@/lib/appIntents";
 import { APP_LOCALE_STORAGE_KEY, isLocale, type Locale } from "@/lib/copy";
 import { wordQuizOpen } from "@/lib/exams";
 import { checkStates } from "@/lib/curriculum/checkState";
-import { dictNotes, irregularForms, type DictNote } from "@/lib/curriculum/dictNotes";
-import { noteLedger, readLedger } from "@/lib/curriculum/logLedger";
-import { loadBank, peekBank, type BankWord } from "@/lib/curriculum/vocabBank";
-import { loadWordTraits } from "@/lib/curriculum/wordTraits";
+import { dictNotes, type DictNote } from "@/lib/curriculum/dictNotes";
+import { readLedger } from "@/lib/curriculum/logLedger";
+import { loadForms, loadWords } from "@/lib/curriculum/grownWords";
+import { peekBank, type BankWord } from "@/lib/curriculum/vocabBank";
 import { DictionarySheet } from "@/components/studyMap/Dictionary";
 
 function appLocale(): Locale {
@@ -39,10 +39,10 @@ function useBank(language: string | undefined): { bank: readonly BankWord[] | nu
   useEffect(() => {
     if (!language) return;
     let live = true;
-    void loadBank(language).then((list) => live && setBank(list));
+    void loadWords(language).then((list) => live && setBank(list));
     if (!irregularCache.has(language)) {
-      void loadWordTraits(language).then((book) => {
-        irregularCache.set(language, irregularForms(book ?? {}));
+      void loadForms(language).then((forms) => {
+        irregularCache.set(language, forms);
         if (live) setLoaded((n) => n + 1);
       });
     }
@@ -73,10 +73,7 @@ export function DictNotes({ text, language, locale, className = "", tone = "dark
   const open = (event: MouseEvent, note: DictNote) => {
     event.stopPropagation();
     if (note.key.startsWith("w|")) setWord(note.key.slice(2));
-    else {
-      noteLedger(lang, [{ k: note.key, src: "dict", r: "look" }]);
-      openLesson({ language: lang, key: note.key, above: true });
-    }
+    else openLesson({ language: lang, key: note.key, above: true });
   };
   return (
     <div data-dict-notes className={`flex flex-wrap items-center gap-1 ${className}`} onClick={(event) => event.stopPropagation()}>

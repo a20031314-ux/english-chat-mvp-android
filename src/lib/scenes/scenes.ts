@@ -1,14 +1,15 @@
 /**
- * 영상 회화 — VOA Let's Learn English를 1분 안팎의 대화 영상으로 나눈 것(사용자 2026-12-31 "한편당 1분내외로").
+ * 영상 회화 — VOA Let's Learn English를 1분 안팎의 대화 영상으로 나눈 것(사용자 2026-12-31 "한편당 1분내외로")과 English in a Minute의 관용 표현 영상(em-, 한 편에 표현 하나).
  *
- * - 자르기·제목·해석은 scripts/scenes/build.py. 해설·인사말은 자를 때 뺐다.
+ * - 자르기·제목·해석은 scripts/scenes/build.py(대화)·minute.py(관용 표현). 인사말은 자를 때 뺐다.
  * - 목록은 clips.json(앱에 듦), 영상 하나의 대사·표현은 public/scenes/<id>.json(열 때 받음), 영상은 VOA 서버에서 바로.
  * - 보던 영상과 본 표시는 이 폰에(로그인했으면 계정에도). 점수·개수는 화면에 내지 않는다.
  */
 import { markRecords } from "../exam/marks.ts";
+import { noteStudied } from "../studied.ts";
 import clips from "./clips.json" with { type: "json" };
 
-export type Purpose = "daily" | "solve" | "work" | "travel" | "interview";
+export type Purpose = "daily" | "solve" | "work" | "travel" | "interview" | "idiom";
 /** 분야 안의 작은 묶음. 순서 = 화면 순서. 면접은 묶음이 하나(머리 없음). */
 export const GROUPS = {
   daily: ["first", "plans", "news", "feelings", "home", "clothes", "hobby", "exercise", "opinion"],
@@ -16,9 +17,10 @@ export const GROUPS = {
   work: ["coworker", "meeting", "tasks", "report", "media"],
   travel: ["depart", "sights", "local"],
   interview: ["interview"],
+  idiom: ["nerves", "joy", "upset", "person", "relation", "talk", "trust", "know", "decide", "timing", "try", "effort", "success", "fail", "trouble", "money"],
 } as const satisfies Record<Purpose, readonly string[]>;
 export type Group = (typeof GROUPS)[Purpose][number];
-/** 영상 하나. id = 원본 편-번호, say = 제목(그 영상에 나오는 말을 앱 언어와 상관없이 영어 그대로, 사용자 2026-12-31). 같은 원본은 목록에서 이어진다. */
+/** 영상 하나. id = 원본 편-번호(관용 표현은 em-편), say = 제목(그 영상에 나오는 말을 앱 언어와 상관없이 영어 그대로, 사용자 2026-12-31). 같은 원본은 목록에서 이어진다. */
 export type Clip = { id: string; purpose: Purpose; group: Group; say: string };
 /** 대사 한 줄. k = 한국어 해석, s·e(초)가 없으면 소리와 못 맞춘 줄 — 글로만 보인다. v = 이 줄의 낱말 [영어, 한국어 뜻]. */
 export type SceneLine = { w: string; t: string; k: string; s?: number; e?: number; v?: [string, string][] };
@@ -29,7 +31,7 @@ export type Span = [number, number];
 export type ClipData = { id: string; video: string; p: Span[]; lines: SceneLine[]; x: SceneExpression[] };
 
 export const CLIPS = clips as Clip[];
-export const PURPOSES: readonly Purpose[] = ["daily", "solve", "work", "travel", "interview"];
+export const PURPOSES: readonly Purpose[] = ["daily", "solve", "work", "travel", "interview", "idiom"];
 
 export function clipOf(id: string): Clip | null {
   return CLIPS.find((clip) => clip.id === id) ?? null;
@@ -150,6 +152,7 @@ export function openClip(id: string): void {
 }
 /** 끝까지 봤거나 다음 영상으로 넘어갔을 때 — 다음에 볼 영상도 옮긴다. */
 export function finishClip(id: string): void {
+  noteStudied("clip", id);
   const had = readPlace().seen;
   const seen = [...new Set([...had, id])];
   write(PLACE_KEY, { id: nextClip(id, seen), seen });

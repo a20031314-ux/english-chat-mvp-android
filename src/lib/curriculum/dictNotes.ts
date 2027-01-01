@@ -55,6 +55,9 @@ export function irregularForms(traits: Record<string, { f?: Record<string, strin
   return out;
 }
 
+/** 불규칙 꼴에 새로 더해진 카드(grownWords.ts)의 것을 붙인다 — 이미 있는 꼴은 그대로. */
+export const withGrownForms = (forms: Readonly<Record<string, string>>, grown: readonly { w: string; f?: string[] }[]): Record<string, string> => ({ ...Object.fromEntries(grown.flatMap((one) => (one.f ?? []).map((form) => [form, one.w]))), ...forms });
+
 const KO_PARTICLES = ["으로부터", "에게서", "한테서", "에서는", "에서도", "으로는", "까지", "부터", "에서", "에게", "한테", "께서", "처럼", "보다", "으로", "이랑", "랑", "하고", "와", "과", "을", "를", "이", "가", "은", "는", "에", "도", "만", "의", "로", "야", "요"];
 const JA_I_TO_U: Record<string, string> = { い: "う", き: "く", ぎ: "ぐ", し: "す", ち: "つ", に: "ぬ", び: "ぶ", み: "む", り: "る" };
 const ELISION = /^(?:l|d|j|qu|n|s|c|m|t|dell|nell|all|sull|dall|un)['’]/i;
@@ -181,7 +184,11 @@ export function dictNotes(language: string, text: string, bank: readonly BankWor
     seen.add(note.key);
     out.push(note);
   };
-  for (const key of expressionKeysIn(language, clean, max)) push({ key, label: key.slice(2), rank: -1 });
+  for (const key of expressionKeysIn(language, clean, max)) {
+    // 사전에 표현 카드가 있으면 그 카드로 — 같은 표현을 두 곳에 두지 않는다.
+    const card = index.byWord.get(key.slice(2).toLocaleLowerCase());
+    push(card?.pos === "phrase" ? { key: `w|${card.w}`, label: card.w, rank: card.rank } : { key, label: key.slice(2), rank: -1 });
+  }
   const spaceless = isSpaceless(clean);
   const tokens = segmentWords(clean, language)
     .map((one) => one.replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu, ""))

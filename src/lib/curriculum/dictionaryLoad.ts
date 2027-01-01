@@ -4,6 +4,7 @@ import { loadBank, stageOfRank } from "./vocabBank";
 import type { DictEntry } from "./dictionary";
 import { loadWordSentences } from "./wordSentencesLoad";
 import { apiUrl } from "../apiBase";
+import { grownFor } from "./grownWords";
 
 const GLOSS: Record<string, () => Promise<{ default: Record<string, string> }>> = {
   en: () => import("./dictionary/en-gloss.json"),
@@ -11,7 +12,7 @@ const GLOSS: Record<string, () => Promise<{ default: Record<string, string> }>> 
 
 const cache = new Map<string, Promise<DictEntry[]>>();
 
-/** 그 언어의 사전. 빈도 순. 예문은 예문 파일의 첫 문장, 뜻은 넣어 둔 짧은 뜻. */
+/** 그 언어의 사전. 빈도 순, 그 뒤에 새 글에서 저절로 더해진 카드(grownWords.ts). 예문은 예문 파일의 첫 문장, 뜻은 넣어 둔 짧은 뜻. */
 export function loadDictionary(language: string): Promise<DictEntry[]> {
   const have = cache.get(language);
   if (have) return have;
@@ -21,12 +22,13 @@ export function loadDictionary(language: string): Promise<DictEntry[]> {
 }
 
 async function build(language: string): Promise<DictEntry[]> {
-  const [bank, sentences, gloss] = await Promise.all([
+  const [bank, sentences, gloss, grown] = await Promise.all([
     loadBank(language),
     loadWordSentences(language),
     GLOSS[language]?.().then((mod) => mod.default).catch(() => null) ?? Promise.resolve(null),
+    grownFor(language),
   ]);
-  return bank.map((word, index) => {
+  const fixed = bank.map((word, index) => {
     const lines = sentences?.[`w|${word.w}`] ?? [];
     const line = lines[0];
     const second = lines[1];
@@ -37,12 +39,20 @@ async function build(language: string): Promise<DictEntry[]> {
       pos: word.pos,
       ...(word.reading ? { reading: word.reading } : {}),
       stage: stageOfRank(language, index),
+      ...(word.topic ? { topic: word.topic } : {}),
       ...(meaning ? { gloss: meaning } : {}),
       ...(line?.text ? { line: line.text, ...(line.ko ? { lineKo: line.ko } : {}), ...(line.en ? { lineEn: line.en } : {}) } : {}),
       ...(second?.text ? { line2: { text: second.text, ...(second.ko ? { ko: second.ko } : {}), ...(second.en ? { en: second.en } : {}) } } : {}),
       lineCount: lines.length,
     };
   });
+  return [
+    ...fixed,
+    ...grown.map(({ w, pos, topic, ko, lines: [first, second] }, index): DictEntry => ({
+      word: w, pos, rank: bank.length + index, stage: 6, ...(topic ? { topic } : {}), gloss: ko,
+      line: first![0], lineKo: first![1], lineEn: first![0], line2: { text: second![0], ko: second![1], en: second![0] }, lineCount: 2,
+    })),
+  ];
 }
 
 export type WordSense = { gloss: string; pos?: string; example?: string; exampleGloss?: string };
