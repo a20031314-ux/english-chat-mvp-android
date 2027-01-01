@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import { useSyncExternalStore } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { sendAppIntent } from "@/lib/appIntents";
@@ -9,21 +10,19 @@ import { isUnfinished, type SavedConversation } from "@/lib/roleplay/saved";
 
 /**
  * AI 통화 기록 — 채팅(메시지)과 따로(2026-10-27 사용자 "통화 기능과 메시지 기능은 분리해줘. 한 탭에 넣더라도 기록이 따로 남도록").
- * 예전엔 AI 대화 안에 🗒 카드로 섞여 있었다. 목록은 회화 탭의 지난 통화와 AI 튜터 프로필에서 연다.
- * 통화는 하나라 한 목록(2026-11-19). 새 통화(📞)·이어서 하기·돌아보기·지우기. 기록은 예전처럼 이 폰에만(callStore → saved.ts, 최근 20개).
+ * 예전엔 AI 대화 안에 🗒 카드로 섞여 있었다. 목록은 회화 탭의 통화 기록에서 연다.
+ * 통화는 하나라 한 목록(2026-11-19). 이어서 하기·돌아보기·지우기. 기록은 예전처럼 이 폰에만(callStore → saved.ts, 최근 20개).
  */
 export function CallList({
   ui,
   locale,
   language,
-  canCall,
   onClose,
 }: {
   ui: UICopy;
   locale: string;
   /** 이 학습 언어의 통화만. */
   language: string;
-  canCall: boolean;
   onClose: () => void;
 }) {
   const calls = useSyncExternalStore(subscribeCalls, readCalls, readCallsOnServer).filter((call) => call.language === language);
@@ -31,29 +30,7 @@ export function CallList({
     <FullScreenLayer>
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
         <h2 className="min-w-0 truncate text-sm font-semibold text-white">{ui.callRecordsTitle}</h2>
-        <div className="flex shrink-0 items-center gap-2">
-          {canCall ? (
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                sendAppIntent("startCall", {});
-              }}
-              aria-label={ui.talkAiCall}
-              title={ui.talkAiCall}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-title hover:bg-white/10"
-            >
-              <span aria-hidden>📞</span>
-            </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-white/15 px-3 py-1.5 text-meta text-slate-300 hover:bg-white/10"
-          >
-            {ui.billingClose}
-          </button>
-        </div>
+        <IconButton name="close" label={ui.billingClose} onClick={onClose} className="-me-2" />
       </header>
       <ol className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3">
         {calls.map((call) => (
@@ -69,11 +46,11 @@ export function CallRow({ call, ui, locale, onLeave }: { call: SavedConversation
   const unfinished = isUnfinished(call);
   const when = new Date(call.updatedAt).toLocaleString(locale, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   return (
-    <li className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-slate-200">
-      <span className="min-w-0 flex-1">
+    <li className="flex items-center gap-2 border-b border-line text-chat text-ink last:border-b-0">
+      <button type="button" data-call-open onClick={() => sendAppIntent("openCall", { id: call.id })} className="min-h-14 min-w-0 flex-1 py-2.5 text-start hover:text-white">
         <bdi dir="auto" className="block truncate text-slate-100">{call.title}</bdi>
         <span className="block text-meta text-slate-500">{when}</span>
-      </span>
+      </button>
       {unfinished ? (
         <button
           type="button"
@@ -81,27 +58,12 @@ export function CallRow({ call, ui, locale, onLeave }: { call: SavedConversation
             onLeave();
             sendAppIntent("startCall", { resumeId: call.id });
           }}
-          className="shrink-0 rounded-lg bg-emerald-500 px-2.5 py-1 text-xs font-medium text-black"
+          className="min-h-11 shrink-0 rounded-full bg-call px-4 text-note font-semibold text-white hover:bg-call-hover"
         >
           {ui.roleplayResume}
         </button>
       ) : null}
-      <button
-        type="button"
-        onClick={() => sendAppIntent("openCall", { id: call.id })}
-        className="shrink-0 rounded-lg border border-white/15 px-2.5 py-1 text-xs text-slate-200 hover:bg-white/10"
-      >
-        {ui.packSeeRetro}
-      </button>
-      <button
-        type="button"
-        onClick={() => discardCall(call.id)}
-        aria-label={ui.delete}
-        title={ui.delete}
-        className="-me-1 shrink-0 rounded-full px-1.5 text-title leading-none text-slate-500 hover:bg-white/10 hover:text-slate-200"
-      >
-        ×
-      </button>
+      <IconButton name="trash" label={ui.delete} onClick={() => discardCall(call.id)} className="-me-2" />
     </li>
   );
 }

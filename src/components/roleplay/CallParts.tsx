@@ -6,15 +6,17 @@
  * 통화 중 = 튜터 이름·통화 시간·누가 말하는지 + 자막 한 줄(켰을 때만) + 아래 버튼 넷.
  * 끝나면 = 머리(제목·번역·닫기) + 전체 대본 + 통화 정리 + 바닥(닫기).
  */
+import { CALL_BUTTON, LineIcon } from "@/components/Controls";
+import { TutorPace, TutorTone } from "@/components/tutor/TutorPickers";
+import type { MyTutor } from "@/lib/tutors/myTutors";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { MyAvatarFace } from "@/components/account/AccountCard";
 import { BodyLayer } from "@/components/FullScreenLayer";
-import { CallButton, CallButtonRow, CallCaption, CHAT_FACE_SIZE, formatCallTime, SpeakingRing, TalkingBars, TurnWaitPicker, useCallClock } from "@/components/speech/CallKit";
+import { CallButton, CallButtonRow, CallCaption, CHAT_FACE_SIZE, formatCallTime, SpeakingRing, TalkingBars, TurnWaitPicker, TutorSpeedPicker, useCallClock } from "@/components/speech/CallKit";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { useTutorGender } from "@/lib/tutorGender";
 import type { UICopy } from "@/lib/copy";
 import { wordQuizOpen } from "@/lib/exams";
-import type { Instruction } from "@/lib/roleplay/session";
 import type { CoachCard } from "@/lib/roleplay/transcriptMarks";
 import { SaidWithMistakes } from "@/components/RoleplayReview";
 
@@ -49,9 +51,13 @@ export function CallStage({
   goal,
   coach,
   gender,
+  name,
   onCaptionTap,
   mode,
+  paused = false,
 }: {
+  /** 일시정지 중 — 통화 시간이 멈춘다. */
+  paused?: boolean;
   /** 열린 통화 — 맨 위에 "통화" · ⓘ(누르면 설명창, CallModeInfo). 대본 장면엔 없음. */
   mode?: { icon: string; name: string; onInfo: () => void };
   /** 자막 줄을 누름 — 그 줄의 해석을 펴고 접는다(2026-11-03). */
@@ -59,6 +65,8 @@ export function CallStage({
   language: string;
   /** 이 통화의 튜터(통화를 열 때 고정). 없으면 지금 고른 튜터. */
   gender?: TutorGender;
+  /** 만든 튜터의 이름 — 있으면 국기 없이 이 이름. */
+  name?: string;
   speaker: CallSpeaker;
   /** 오늘 남은 통화 시간 한 줄(서버가 답을 못 하면 null). */
   timeLeft: string | null;
@@ -70,7 +78,7 @@ export function CallStage({
 }) {
   const chosen = useTutorGender(language);
   const partner = chatPartnerForLanguage(language, gender ?? chosen);
-  const clock = useCallClock();
+  const clock = useCallClock(!paused);
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-call-stage>
       {mode ? (
@@ -91,8 +99,8 @@ export function CallStage({
       {/* 코치 띠가 뜨면 위 반이 줄어드니 틈·자막 칸 높이도 줄인다(작은 폰에서 긴 자막이 덜 밀리게). */}
       <section className={`flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-6 py-2 text-center [&>*]:shrink-0 ${coach ? "gap-1.5" : "gap-3"}`} data-call-tutor>
         <p className="flex items-center gap-2 text-heading font-semibold text-ink">
-          <bdi>{partner.givenName}</bdi>
-          {partner.flagCountry ? (
+          <bdi>{name ?? partner.givenName}</bdi>
+          {!name && partner.flagCountry ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={`/flags/${partner.flagCountry}.png`} alt="" className="h-4 w-6 object-cover" />
           ) : null}
@@ -140,7 +148,7 @@ export function CallStage({
 }
 
 /**
- * 코치 띠(2026-11-19 사용자 "수업모드는 제3튜터로 자막으로"): 튜터는 대화만, 고친 말은 같은 언어의 짝 튜터(고르지 않은 쪽)가 화면에 — 소리 없음.
+ * 코치 띠(2026-11-19 사용자 "수업모드는 제3튜터로 자막으로"): 튜터는 대화만, 고친 말은 코치가 화면에 — 소리 없음.
  * ✎ 고친 말이면 내 말(틀린 곳 빨간 취소선) → 고친 문장, 💬 내 말·부서진 말이면 흐리게 내 말 → 학습 언어 문장,
  * 💡 더 자연스러운 말이면 내 말 → 그 말. 고친 문장 앞 →(따라 말해 봐도 됨) / ✓(따라 말해 맞힘). 까닭 한 줄은 앱 언어, 작게. 설명 글 없이.
  */
@@ -171,7 +179,7 @@ function CoachCardView({ card }: { card: CoachCard }) {
 }
 
 /**
- * 통화 중 아래 버튼 넷: 🙉 못 알아들었어요 · 💬 자막 · 💡 힌트 · 끝내기(빨강).
+ * 통화 중 아래 버튼 다섯: 🙉 못 알아들었어요 · 💬 자막 · 일시정지 · 💡 힌트 · 끝내기(빨강).
  * 끝내기는 통화를 내려놓는 것 — 기록에 남아 통화 기록에서 이어서 할 수 있다(예전 "중단").
  * 그냥 대화는 튜터가 끊지 않는다(2026-11-06) — 튜터가 작별 인사를 한 차례(leaving)엔 끝내기가 눈에 띄게, 다시 말하면 그대로 이어짐.
  */
@@ -182,6 +190,7 @@ export function CallControls({
   onMissed,
   onToggleCaptions,
   onHint,
+  onPause,
   onEnd,
   leaving = false,
   help = true,
@@ -193,6 +202,7 @@ export function CallControls({
   onMissed: () => void;
   onToggleCaptions: () => void;
   onHint: () => void;
+  onPause: () => void;
   onEnd: () => void;
   /** 튜터가 작별로 읽은 차례 — 끝내기를 강조. */
   leaving?: boolean;
@@ -203,83 +213,61 @@ export function CallControls({
     <CallButtonRow>
       <CallButton icon="🙉" label={ui.roleplayMissed} onClick={onMissed} disabled={!canAnswer} hidden={!help} />
       <CallButton icon="💬" label={ui.roleplayCaptions} onClick={onToggleCaptions} pressed={captions} />
+      <CallButton icon={<PauseIcon />} label={ui.callPause} onClick={onPause} />
       <CallButton icon="💡" label={ui.missionHint} onClick={onHint} disabled={!canAnswer} hidden={!help} />
       <CallButton icon="📞" label={ui.roleplayPause} onClick={onEnd} tone="end" callout={leaving} />
     </CallButtonRow>
   );
 }
 
-/** 끝난 뒤 머리: 제목 · 번역 켬/끔 · 닫기. */
-export function CallHeader({
-  ui,
-  title,
-  subtitle,
-  showTranslations,
-  onToggleTranslations,
-  onClose,
-}: {
-  ui: UICopy;
-  title: string;
-  subtitle: string;
-  /** 없으면 해석 버튼을 안 보임(끝난 화면 — 해석이 늘 붙어 있음, 2026-11-03). */
-  showTranslations?: boolean;
-  onToggleTranslations?: () => void;
-  onClose: () => void;
-}) {
+function PauseIcon() {
   return (
-    <header className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3">
-      <div>
-        <h2 className="text-sm font-semibold text-white">{title}</h2>
-        <p className="text-[11px] text-neutral-500">{subtitle}</p>
-      </div>
-      <div className="flex items-center gap-2">
-        {onToggleTranslations ? (
-        <button
-          type="button"
-          onClick={onToggleTranslations}
-          aria-pressed={Boolean(showTranslations)}
-          className={`rounded-lg border px-3 py-1.5 text-[12px] transition ${
-            showTranslations ? "border-white/40 bg-white/15 text-neutral-100" : "border-white/15 text-neutral-400 hover:bg-white/10"
-          }`}
-        >
-          {ui.roleplayTranslations}
-        </button>
-        ) : null}
-        <button
-          type="button"
-          onClick={onClose}
-          className="rounded-lg border border-white/15 px-3 py-1.5 text-[12px] text-neutral-300 hover:bg-white/10"
-        >
-          {ui.billingClose}
-        </button>
-      </div>
-    </header>
+    <svg aria-hidden width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <rect x="6" y="5" width="4" height="14" rx="1" />
+      <rect x="14" y="5" width="4" height="14" rx="1" />
+    </svg>
   );
 }
 
-/** 끝난 뒤 바닥: 시간이 떨어졌으면 한 줄 + 닫기. */
-export function CallFooter({
-  ui,
-  instruction,
-  outOfPoints,
-  onClose,
-}: {
-  ui: UICopy;
-  instruction: Instruction | null;
-  outOfPoints: false | "points" | "daily";
-  onClose: () => void;
-}) {
+/**
+ * 일시정지 화면(사용자 2026-12-31): 마이크·튜터 소리·통화 시간이 멈춘 동안 말 빠르기와 내 말 기다리기를 바꾸고 이어서 하기.
+ * 통화를 통째로 덮는다 — 멈춘 것인지 한눈에 보이게. 이어서 하면 튜터가 말하던 줄은 처음부터 다시 말한다.
+ */
+export function CallPauseScreen({ ui, locale, tutor, onTutor, onResume, onEnd }: { ui: UICopy; locale: string; tutor: MyTutor | null; onTutor: (next: MyTutor) => void; onResume: () => void; onEnd: () => void }) {
   return (
-    <footer className="shrink-0 border-t border-white/10 p-3 pb-[env(safe-area-inset-bottom)]">
-      {instruction?.do === "finish" && outOfPoints ? (
-        <p className="mb-2 text-[13px] leading-relaxed text-neutral-300">
-          {outOfPoints === "daily" ? ui.roleplayOutOfToday : ui.roleplayOutOfPoints}
-        </p>
-      ) : null}
-      <button type="button" onClick={onClose} className="w-full rounded-xl bg-white/15 px-4 py-3 text-sm text-neutral-100">
-        {ui.billingClose}
+    <BodyLayer>
+      <div data-call-paused role="dialog" aria-modal="true" aria-label={ui.callPause} className="fixed inset-0 z-[140] flex flex-col overflow-y-auto bg-surface px-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(2.5rem+env(safe-area-inset-top))]">
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
+          <h2 className="text-heading font-semibold text-ink">{ui.callPause}</h2>
+          {tutor ? <TutorPace ui={ui} locale={locale} tutor={tutor} onTutor={onTutor} className="mt-8" /> : <TutorSpeedPicker ui={ui} className="mt-8" />}
+          {tutor ? <TutorTone locale={locale} tutor={tutor} onTutor={onTutor} className="mt-8" /> : null}
+          <TurnWaitPicker ui={ui} className="mt-8" />
+          <div className="mt-auto flex flex-col gap-2 pt-10">
+            <button type="button" autoFocus onClick={onResume} className={CALL_BUTTON}>
+              {ui.roleplayResume}
+            </button>
+            <button type="button" onClick={onEnd} className="min-h-12 w-full px-4 text-note text-bad">
+              {ui.roleplayPause}
+            </button>
+          </div>
+        </div>
+      </div>
+    </BodyLayer>
+  );
+}
+
+/** 끝난 뒤 머리: 제목 · 번역 켬/끔 · 닫기. */
+export function CallHeader({ ui, title, subtitle, onClose }: { ui: UICopy; title: string; subtitle: string; onClose: () => void }) {
+  return (
+    <header className="flex min-h-13 shrink-0 items-center gap-2 border-b border-line ps-4">
+      <div className="min-w-0 flex-1 py-2">
+        <h2 className="truncate text-title font-bold text-ink">{title}</h2>
+        <p className="text-note text-slate-400">{subtitle}</p>
+      </div>
+      <button type="button" onClick={onClose} aria-label={ui.billingClose} title={ui.billingClose} className="grid size-13 shrink-0 place-items-center text-ink">
+        <LineIcon name="close" />
       </button>
-    </footer>
+    </header>
   );
 }
 
@@ -293,10 +281,12 @@ export function CallSummary({
   seconds,
   tally,
   gender,
+  name,
 }: {
   ui: UICopy;
   language: string;
   gender?: TutorGender;
+  name?: string;
   seconds: number;
   tally: { fixed: number; hints: number; missed: number; redone?: number };
 }) {
@@ -314,8 +304,8 @@ export function CallSummary({
     <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3" data-call-summary>
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-1.5 text-body font-semibold text-ink">
-          <bdi className="truncate">{partner.givenName}</bdi>
-          {partner.flagCountry ? (
+          <bdi className="truncate">{name ?? partner.givenName}</bdi>
+          {!name && partner.flagCountry ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={`/flags/${partner.flagCountry}.png`} alt="" className="h-3.5 w-5 shrink-0 object-cover" />
           ) : null}

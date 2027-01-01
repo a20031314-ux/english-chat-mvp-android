@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { VocabWordPanel } from "@/components/VocabWordPreview";
 import { VocabPreviewContext } from "@/contexts/VocabPreviewContext";
@@ -10,9 +11,9 @@ import type { Locale, UICopy } from "@/lib/copy";
 import { DEFAULT_LEARNING_LANGUAGE_CODE } from "@/lib/learningLanguages";
 import {
   isWordSaved,
+  keepVocabulary,
   loadVocabulary,
   normalizeVocabHeadword,
-  persistVocabulary,
   saveVocabularyWords,
   isSentenceVocabUnit,
   type VocabLookupResult,
@@ -161,7 +162,7 @@ export function VocabPreviewProvider({
         [previewDetail],
         targetLanguage,
       );
-      persistVocabulary(updated);
+      keepVocabulary(updated);
       setEntries(updated);
       noteComprehension(targetLanguage, { kind: "save", text: previewWord });
       showToast(ui.vocabPickSavedToast);
@@ -230,6 +231,7 @@ export function VocabPreviewProvider({
             aria-modal="true"
             className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#121212] p-4 shadow-xl"
           >
+            <IconButton name="close" label={ui.vocabPreviewClose} disabled={isVocabSaving} onClick={close} className="-me-2 -mt-2 ms-auto" />
             <VocabWordPanel
               word={previewWord}
               detail={previewDetail}
@@ -240,14 +242,6 @@ export function VocabPreviewProvider({
               ui={ui}
               onSave={save}
             />
-            <button
-              type="button"
-              onClick={close}
-              disabled={isVocabSaving}
-              className="mt-2 w-full rounded-xl border border-white/10 bg-[#121212] px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 disabled:opacity-50"
-            >
-              {ui.vocabPreviewClose}
-            </button>
           </div>
         </div>
       ) : null}

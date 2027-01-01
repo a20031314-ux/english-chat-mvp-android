@@ -23,8 +23,7 @@ export type ChatPartner = {
 type Person = { givenName: string; voice: string };
 
 /**
- * 튜터는 언어마다 여자·남자 한 사람씩(사용자 2026-11-01 "음성을 언어별로 남, 녀" → A: 사용자가 고름).
- * `default`는 고르기 전의 사람(사용자 2026-11-01 "그림 속 사람을 기본 튜터로" — 처음 받은 그림이 언어마다 한 사람이라 그 사람).
+ * 언어마다 기본 튜터 한 사람(`default`, 사용자 2026-12-31 "기본 튜터는 하나로 통일"). 다른 한 사람은 목소리와 예전 채팅·통화 기록에만 남는다.
  * 아랍어 튜터는 특정 나라 출신으로 두지 않는다(countryEn "", 이름 옆 국기 없음) — 나라를 주면 그 나라 방언으로 끌려 표준어 통일이 깨짐(사용자 2026-11-01).
  * 튜터 그림은 두지 않는다 — 이름과 목소리로만(사용자 2026-12-31 "튜터 프로필이미지 이런것도 빼줘").
  * `legacy`는 예전 기본(Alex·Minjun·Yuki…) — 튜터를 고르는 칸이 없는 옛 앱(`tutor`·`tutorGender`를 안 보냄)에 서버가 쓴다(`serverTutorGender`). 옛 앱 화면의 이름과 말투·목소리가 맞게.
@@ -33,7 +32,7 @@ type Person = { givenName: string; voice: string };
  * 목소리 성별은 OpenAI가 정해 두지 않아 운영 /api/tts 샘플의 높이(기본 주파수)를 재서 고름(2026-11-01) — 남자 쪽 verse·ballad는 언어에 따라 200Hz 가까이 높게 나와 ash·echo·cedar로.
  */
 const PARTNERS: Record<LearningLanguageCode, { countryEn: string; default: TutorGender; legacy: TutorGender; f: Person; m: Person }> = {
-  en: { countryEn: "the United States", default: "m", legacy: "m", f: { givenName: "Emma", voice: "marin" }, m: { givenName: "Alex", voice: "ash" } },
+  en: { countryEn: "the United States", default: "f", legacy: "m", f: { givenName: "Emma", voice: "marin" }, m: { givenName: "Alex", voice: "ash" } },
   ko: { countryEn: "Korea", default: "f", legacy: "m", f: { givenName: "Seoyeon", voice: "sage" }, m: { givenName: "Minjun", voice: "cedar" } },
   ja: { countryEn: "Japan", default: "m", legacy: "f", f: { givenName: "Yuki", voice: "nova" }, m: { givenName: "Haruto", voice: "echo" } },
   zh: { countryEn: "China", default: "f", legacy: "m", f: { givenName: "Mei", voice: "shimmer" }, m: { givenName: "Chen", voice: "echo" } },
@@ -63,12 +62,6 @@ export function defaultTutorGender(code: LearningLanguageCode | string | null | 
  */
 export function serverTutorGender(code: LearningLanguageCode | string | null | undefined, raw: unknown): TutorGender {
   return isTutorGender(raw) ? raw : PARTNERS[getLearningLanguage(code).code].legacy;
-}
-
-/** 이 언어의 여자·남자 튜터 — 고르는 칸에 이름을 보여 줄 때. */
-export function tutorChoices(code: LearningLanguageCode | string | null | undefined): Record<TutorGender, string> {
-  const profile = PARTNERS[getLearningLanguage(code).code];
-  return { f: profile.f.givenName, m: profile.m.givenName };
 }
 
 /**

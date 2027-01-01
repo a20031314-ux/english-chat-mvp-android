@@ -37,7 +37,7 @@ export function CurrentSubtitleCard({
             type="button"
             onClick={onSaveSession}
             disabled={sessionSaved}
-            className="rounded-lg bg-[#e8e8e4] shadow-[0_0_12px_rgba(255,255,255,0.22)] px-3 py-1.5 text-xs font-medium text-neutral-900 hover:bg-[#f5f5f3] disabled:bg-white/15 disabled:text-neutral-900/50 disabled:shadow-none"
+            className="rounded-xl bg-act px-3 py-1.5 text-xs font-medium text-white hover:bg-act-hover disabled:bg-white/15 disabled:text-white/50"
           >
             {sessionSaved ? ui.videoLearnSessionSaved : ui.videoLearnSaveSession}
           </button>
@@ -106,7 +106,7 @@ export function CurrentSubtitleCard({
           type="button"
           onClick={onSaveSession}
           disabled={sessionSaved}
-          className="rounded-lg bg-[#e8e8e4] shadow-[0_0_12px_rgba(255,255,255,0.22)] px-3 py-1.5 text-xs font-medium text-neutral-900 hover:bg-[#f5f5f3] disabled:bg-white/15 disabled:text-neutral-900/50 disabled:shadow-none"
+          className="rounded-xl bg-act px-3 py-1.5 text-xs font-medium text-white hover:bg-act-hover disabled:bg-white/15 disabled:text-white/50"
         >
           {sessionSaved ? ui.videoLearnSessionSaved : ui.videoLearnSaveSession}
         </button>

@@ -508,6 +508,20 @@ export function justTalkScenarios(): RoleplayScenario[] {
   }));
 }
 
+/** 만든 튜터·상황별 통화의 첫마디 자리 — 글은 통화 화면이 문장 표에 얹는다. */
+export const CAST_HELLO = "cast.hi";
+
+/** 그냥 대화를 그 튜터의 목소리로, 정한 첫마디가 있으면 그 말로 시작하게. */
+export function withCastVoice(scenario: RoleplayScenario, voice: string, open: boolean): RoleplayScenario {
+  const hi = scenario.nodes.hi;
+  return {
+    ...scenario,
+    voice,
+    unrecorded: true,
+    ...(open && hi?.type === "tutor" ? { nodes: { ...scenario.nodes, hi: { ...hi, say: CAST_HELLO } } } : {}),
+  };
+}
+
 /**
  * "그냥 대화"를 고른 튜터(여자·남자, lib/tutorGender.ts)의 목소리로 — 채팅 듣기와 같은 사람(2026-11-01).
  * 인사·작별도 늘 합성(`unrecorded`, 장면 목소리라 모두와 나누는 캐시에 한 번) — 녹음 파일은 예전 목소리라,

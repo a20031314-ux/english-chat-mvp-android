@@ -4,9 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import type { UICopy } from "@/lib/copy";
 import { usePremium } from "@/contexts/PremiumContext";
 import { sendAppIntent } from "@/lib/appIntents";
-import { AiTutorSheet } from "@/components/AiTutorProfile";
-import { chatPartnerForLanguage } from "@/lib/chatPartner";
-import { useTutorGender } from "@/lib/tutorGender";
+import { TutorPage } from "@/components/tutor/TutorPage";
+import { getLearningLanguage } from "@/lib/learningLanguages";
+import { useTutors } from "@/lib/tutors/useTutors";
 import { scenariosForLanguage } from "@/lib/roleplay/catalog";
 import { HOMEWORK_EVENT, homeworkForToday, readHomework, type Homework } from "@/lib/roleplay/replay";
 import { readCalls, subscribeCalls } from "@/lib/roleplay/callStore";
@@ -40,7 +40,7 @@ export function TodayCards({
   const [lettersFlag] = useLettersFirst(language);
   const letters = lettersFlag && needsLetters(language);
   const called = useCalledToday(language);
-  const tutor = useTutorGender(language);
+  const tutor = useTutors(language)[0]!;
   const [profile, setProfile] = useState(false);
   const homework = useHomework(language);
   const [lettersDone, setLettersDone] = useState(false);
@@ -49,7 +49,7 @@ export function TodayCards({
     letters: letters && !lettersDone,
     call: !called,
   });
-  const sheet = profile ? <AiTutorSheet ui={ui} targetLanguage={language} canCall={scenariosForLanguage(language).length > 0} gender={tutor} onClose={() => setProfile(false)} /> : null;
+  const sheet = profile ? <TutorPage ui={ui} locale={locale} language={getLearningLanguage(language).code} tutorId={tutor.id} canCall={scenariosForLanguage(language).length > 0} onClose={() => setProfile(false)} /> : null;
   return (
     <>
       {lines.length || onFlip ? (
@@ -80,7 +80,7 @@ export function TodayCards({
                   kind="tutor"
                   done={false}
                   icon="📞"
-                  name={ui.todayTutorCall.replace("{name}", chatPartnerForLanguage(language, tutor).givenName)}
+                  name={ui.todayTutorCall.replace("{name}", tutor.name)}
                   onClick={() => setProfile(true)}
                 />
               );

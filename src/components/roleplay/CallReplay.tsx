@@ -1,5 +1,6 @@
 "use client";
 
+import { ACT_BUTTON, CALL_BUTTON, GoRow, IconButton, INLINE_BUTTON, LineIcon } from "@/components/Controls";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { RightWithChanges, SaidWithMistakes } from "@/components/RoleplayReview";
@@ -92,6 +93,7 @@ export function CallReplay({
   level,
   isPremium,
   gender,
+  voice: ownVoice,
   openFirst = false,
   justEnded = false,
 }: {
@@ -106,6 +108,7 @@ export function CallReplay({
   level: number;
   isPremium: boolean;
   gender?: TutorGender;
+  voice?: string;
   /** 숙제 줄에서 열었을 때 — 숙제 화면을 바로 연다. */
   openFirst?: boolean;
   /** 방금 끝난 통화의 끝 화면 — 장면을 저절로 만들고 숙제를 주는 건 여기서만(돌아보기로 옛 통화를 열면 안 함). */
@@ -151,9 +154,9 @@ export function CallReplay({
 
   const body = stored ? (
     homework ? (
-      <HomeworkTabs ui={ui} language={language} locale={locale} stored={stored} quiz={quiz} gender={gender} isPremium={isPremium} onStored={setStored} />
+      <HomeworkTabs ui={ui} language={language} locale={locale} stored={stored} quiz={quiz} gender={gender} voice={ownVoice} isPremium={isPremium} onStored={setStored} />
     ) : (
-      <SceneChips ui={ui} language={language} locale={locale} stored={stored} hasQuiz={false} gender={gender} isPremium={isPremium} onStored={setStored} />
+      <SceneChips ui={ui} language={language} locale={locale} stored={stored} hasQuiz={false} gender={gender} voice={ownVoice} isPremium={isPremium} onStored={setStored} />
     )
   ) : loading ? (
     <p className="mt-2 text-meta text-slate-400">{ui.replayMaking}</p>
@@ -162,9 +165,8 @@ export function CallReplay({
       type="button"
       data-replay-make
       onClick={() => void make()}
-      className="mt-2 rounded-full border border-white/20 px-3 py-1.5 text-meta text-white hover:bg-white/10"
-    >
-      {failed ? "↻" : "▶"} {ui.replaySim}
+      className={`mt-2 ${INLINE_BUTTON}`}    >
+      {failed ? ui.roleplayPracticeRetry : ui.replaySim}
     </button>
   );
 
@@ -175,9 +177,9 @@ export function CallReplay({
       {sheet && stored ? (
         <HomeworkSheet ui={ui} onClose={() => setSheet(false)}>
           {homework ? (
-            <HomeworkTabs ui={ui} language={language} locale={locale} stored={stored} quiz={quiz} gender={gender} isPremium={isPremium} onStored={setStored} sheet />
+            <HomeworkTabs ui={ui} language={language} locale={locale} stored={stored} quiz={quiz} gender={gender} voice={ownVoice} isPremium={isPremium} onStored={setStored} sheet />
           ) : (
-            <SceneChips ui={ui} language={language} locale={locale} stored={stored} hasQuiz={false} gender={gender} isPremium={isPremium} onStored={setStored} big />
+            <SceneChips ui={ui} language={language} locale={locale} stored={stored} hasQuiz={false} gender={gender} voice={ownVoice} isPremium={isPremium} onStored={setStored} big />
           )}
         </HomeworkSheet>
       ) : null}
@@ -209,6 +211,7 @@ type Shared = {
   locale: LearningLanguageCode;
   stored: StoredReplay;
   gender?: TutorGender;
+  voice?: string;
   isPremium: boolean;
   onStored: (row: StoredReplay) => void;
 };
@@ -313,6 +316,7 @@ function SceneChips({
   locale,
   stored,
   gender,
+  voice: ownVoice,
   isPremium,
   onStored,
   hasQuiz,
@@ -355,17 +359,7 @@ function SceneChips({
             );
           }
           return (
-            <button
-              key={scene.kind}
-              type="button"
-              data-replay-scene={scene.kind}
-              onClick={() => setPlaying(scene)}
-              className="flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-meta text-white hover:bg-white/10"
-            >
-              <span aria-hidden>{result ? "↻" : "▶"}</span>
-              <span>{ui.replaySim}</span>
-              {result ? <span className="tabular-nums text-slate-300">✓ {result.ok}/{result.of}</span> : null}
-            </button>
+            <GoRow key={scene.kind} label={ui.replaySim} mark={result ? <LineIcon name="check" className="size-5 text-good" /> : undefined} data-replay-scene={scene.kind} onClick={() => setPlaying(scene)} />
           );
         })}
       </div>
@@ -375,7 +369,7 @@ function SceneChips({
           language={language}
           locale={locale}
           scene={sceneAfterQuiz(playing, quiz, language)}
-          gender={gender}
+          gender={gender} voice={ownVoice}
           isPremium={isPremium}
           onDone={(result) => {
             finishedScene.current = true;
@@ -401,6 +395,7 @@ function ReplayPlayer({
   locale,
   scene,
   gender,
+  voice: ownVoice,
   isPremium,
   onDone,
   onClose,
@@ -410,6 +405,7 @@ function ReplayPlayer({
   locale: LearningLanguageCode;
   scene: ReplayScene;
   gender?: TutorGender;
+  voice?: string;
   isPremium: boolean;
   onDone: (result: { ok: number; of: number; whole: boolean }) => void;
   onClose: () => void;
@@ -418,7 +414,7 @@ function ReplayPlayer({
   const tag = learningLanguageSpeechTag(code);
   const chosen = useTutorGender(language);
   const partner = chatPartnerForLanguage(language, gender ?? chosen);
-  const voice = tutorVoice(language, partner.gender);
+  const voice = ownVoice ?? tutorVoice(language, partner.gender);
   const whole = wholeLineOf(scene);
   const [step, setStep] = useState<Step>({ at: 0 });
   // note: 맞지 않은 줄의 까닭 한 줄(앱 언어, practice 판단 — 사용자 2026-11-26 "어떤 부분이 틀리고 어색한지 불분명, 설명도 없고"). null = 받는 중.
@@ -558,7 +554,7 @@ function ReplayPlayer({
               ✓ {results.filter((one) => one!.ok).length}/{results.length}
               {whole ? ` · ${ui.replayWhole} ${answers.whole?.ok ? "✓" : "✗"}` : ""}
             </p>
-            {/* 장면 끝 점수 아래 네이티브 하나(끝 화면 — 아래 닫기 버튼과 한 줄 넘게 띄움). */}
+            {/* 장면 끝 점수 아래 네이티브 하나(끝 화면 — 닫기는 위의 ✕ 하나). */}
             <div className="mt-4">
               <NativeAdSlot feedId="results" slotKey={`replay-end-${scene.kind}`} spaced />
             </div>
@@ -566,11 +562,7 @@ function ReplayPlayer({
         ) : null}
       </ol>
       <div className="shrink-0 border-t border-white/10 px-4 py-3">
-        {step.at === "end" ? (
-          <button type="button" onClick={onClose} className="w-full rounded-xl bg-white/15 px-4 py-2.5 text-note font-semibold text-white">
-            {ui.guideClose}
-          </button>
-        ) : target && !answer ? (
+        {step.at === "end" ? null : target && !answer ? (
           typing ? (
             <form
               className="flex gap-2"
@@ -598,24 +590,15 @@ function ReplayPlayer({
                 data-replay-say
                 onClick={() => void speak()}
                 disabled={listening}
-                className="flex-1 rounded-xl bg-white/15 px-4 py-2.5 text-note font-semibold text-white disabled:opacity-60"
+                className={CALL_BUTTON}
               >
-                🎙 {listening ? ui.roleplayPracticeListening : ui.quizKindSay}
+                {listening ? ui.roleplayPracticeListening : ui.quizKindSay}
               </button>
-              <button
-                type="button"
-                data-replay-type
-                onClick={() => setTyping(true)}
-                aria-label={ui.replayType}
-                title={ui.replayType}
-                className="rounded-xl border border-white/20 px-3 text-note text-slate-200"
-              >
-                ⌨
-              </button>
+              <IconButton data-replay-type name="edit" label={ui.replayType} onClick={() => setTyping(true)} />
             </div>
           )
         ) : answer ? (
-          <button type="button" data-replay-next onClick={next} className="w-full rounded-xl bg-white/15 px-4 py-2.5 text-note font-semibold text-white">
+          <button type="button" data-replay-next onClick={next} className={ACT_BUTTON}>
             {ui.scriptNext}
           </button>
         ) : null}

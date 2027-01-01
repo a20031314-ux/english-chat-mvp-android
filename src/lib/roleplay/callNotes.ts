@@ -24,6 +24,8 @@ export type CallNote = {
   hints: number;
   redone: number;
   gender?: TutorGender;
+  /** 내가 만든 튜터와의 통화면 그 튜터 — 기본 튜터의 메모에 섞이지 않게. */
+  tutorId?: string;
   /** 튜터가 남긴 두세 문장(앱 언어). 받기 전이거나 못 받았으면 없음. */
   summary?: string;
   /** 자유대화만: 처음 줄들의 숫자(문장 없음 — talkStats.ts, 2026-11-07 대화 비교). */

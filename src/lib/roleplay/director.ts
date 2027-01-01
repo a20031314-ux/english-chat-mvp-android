@@ -1,3 +1,4 @@
+import { castBrief, type Cast } from "./cast.ts";
 import { chatPartnerForLanguage, type TutorGender } from "../chatPartner.ts";
 import { quotesOwnLine } from "./noteCheck.ts";
 import { compareToTarget, formSlip } from "./practice.ts";
@@ -133,6 +134,8 @@ export type DirectorRequest = {
    * 옛 앱(2.79 이하)이 보내는 수업 통화의 부족한 칸 이름(앱 언어). 새 앱은 `recent` — 최소 지원 2.80이면 지움.
    */
   study?: string;
+  /** 만든 튜터나 상황별 통화(cast.ts) — 있으면 기본 튜터 지시 대신 이 사람과 이 상황으로 짧게. */
+  cast?: Cast;
   /** 옛 앱: 그 칸을 말하는 첫 마디. */
   studyOpen?: boolean;
   /**
@@ -857,6 +860,24 @@ export const CAUGHT_IT: Partial<Record<string, string>> = {
   hi: "क्या आपने सुना?",
 };
 
+/** 만든 튜터의 바뀌지 않는 지시 — 누구인지(castBrief)와 답 형식만. 대화하는 법은 더 정하지 않는다. */
+function castFixed(cast: Cast, request: DirectorRequest, target: string, native: string): string {
+  const speech = request.targetLanguage === "en" ? "" : `\n${tutorSpeechRules(request.targetLanguage, cast.gender)}`;
+  return `${castBrief(cast, { target, native })}
+
+Speak ${target}, one or two short sentences at a time.${speech}
+Never correct them out loud. Corrections are written on their screen while you keep talking:
+- "better": their own last sentence put right, only when it has a real mistake. Change only the wrong words. Leave it empty for informal speech, fragments, small endings the speech recogniser may have lost, or nothing wrong.
+- "meant": only when the sentence is too broken to put right: what they were trying to say. Never with "better".
+- "note": when "better" or "meant" is filled, the one change you made: their words in quotes, an arrow, your words in quotes, then a few words in ${native} saying why. Otherwise empty.
+- "smoother": only for a correct sentence that a ${target} speaker would clearly say another way. Otherwise empty.
+
+Reply as JSON only:
+{"open": "", "follow": "", "say": "<your line, in ${target}>", "note": "", "better": "", "meant": "", "smoother": "", "assessment": "on_track" | "stuck" | "off_script" | "topic_change" | "closing", "next": "free" | "end", "heard": "yes" | "off" | "vague" | "", "lead": "lead" | "follow" | "min" | "", "how": "ask" | "topic" | "extend" | "", "aim": "", "fn": "${FN_GROUPS.join('" | "')}" | "", "native": true | false${request.redo?.trim() ? `, "said_again": "right" | "wrong" | ""` : ""}}
+${MEASURE_RULES(true, target, native)}
+"assessment" is how their last turn went; "closing" when they are leaving. "next" is "free"; "end" only when you are told this is your last turn.`;
+}
+
 export function tutorSystemPrompt(input: {
   scenario: RoleplayScenario;
   bank: SentenceBank;
@@ -892,7 +913,7 @@ export function tutorSystemPrompt(input: {
   const who = partner
     ? `You are ${partner.givenName}, the ${role} — a ${partner.gender === "f" ? "woman" : "man"}; when you speak about yourself, use the forms a ${partner.gender === "f" ? "woman" : "man"} uses. ${personaBrief(partner.languageCode, partner.gender)}`.trim()
     : `You are the ${role}.`;
-  const fixed = `${who} ${scenario.setting}
+  const fixed = request.cast ? castFixed(request.cast, request, target, native) : `${who} ${scenario.setting}
 
 ${
   coaching
@@ -989,7 +1010,7 @@ Get back to your list as soon as it feels natural.`
         .map((id) => `- ${id}: "${bank[id]!.text}"`)
     : [];
   const now = [
-    `Level: ${request.level} of 5. At 1–2 use short, common words and one idea per sentence; at 4–5 talk naturally.`,
+    `Level: ${request.level} of 5. At 1–2 use short, common words and one idea per sentence; at 4–5 talk naturally.${request.cast ? " The level only changes how simple your words are, not who you are or what you ask for." : ""}`,
     request.newToScript && request.targetLanguage === "ja"
       ? `They cannot read kanji yet: write "say" and every sentence you put in "better", "meant" or "smoother" in hiragana and katakana only — no kanji — with a space between words, as children's books do.`
       : "",
@@ -1030,7 +1051,7 @@ ${request.context.trim()}`
     !coaching && scenario.openEnded && request.redo?.trim() && request.heard.trim()
       ? `Their screen showed them their last sentence put right ("${request.redo.trim()}"). If on this turn they are saying that sentence again — in any spelling or script (kana or kanji, with or without spaces, the same words) — set "said_again" to "right" when they said it correctly and "wrong" when it still has a mistake, and take it as them saying it once more, not as news: at most a word or two about it, in your own manner, then carry the conversation on from where it was. Do not correct it again and do not point out any difference. If this turn is something else, leave "said_again" empty and simply answer it.`
       : "",
-    request.missed && request.missedAgain && scenario.openEnded
+    request.missed && request.missedAgain && scenario.openEnded && !request.cast?.scene
       ? `They pressed "I didn't catch that" again: they did not understand your easier version either. Let that question go — do not repeat it or explain it — and move to a different, easier topic from their own life — something they told you earlier in this call or in what you know of them (their work or studies, plans, family, a place, a hobby), or else their day today; not food or drinks unless they talked about them — with one short question they can answer with a word or two (or two choices to pick from). Use the most common words. Do not mention that they missed it and do not apologise.${NOREASSURE} Leave "note", "better", "meant" and "smoother" empty, and give "stuck" as the assessment.`
       : request.missed
         ? `They did not catch your last line and pressed "I didn't catch that". Say what you meant again in different, easier words — never the same sentence or a near copy of it. Fewer words, the most common ones, one idea; if it was a question, make it one they can answer with a word or two, or offer two choices. Talk the way a person does when the line is bad and the listener is still learning. Do not move on, do not change the subject and do not mention that they missed it; keep "next" where it was and leave "open" and "follow" empty.${NOREASSURE} Leave "note", "better", "meant" and "smoother" empty, and give "stuck" as the assessment.`

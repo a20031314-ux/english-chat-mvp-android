@@ -9,7 +9,7 @@ import { isLearningLanguageCode, learningLanguageUiLabel } from "@/lib/learningL
 /**
  * /invite?c=코드&room=방 — 카카오톡·문자로 받은 링크를 누르면 여기.
  * 안드로이드: "앱에서 열기"가 intent:// — 앱이 있으면 앱의 환영 시트, 없으면 Play(초대 코드를 실어서,
- * 설치 후 첫 실행에 InviteLinkPlugin이 읽는다). 다른 기기: Play 링크와 iOS 준비 중 안내.
+ * 설치 후 첫 실행에 InviteLinkPlugin이 읽는다). 다른 기기: Play 링크.
  * 글자는 브라우저 언어(14개 중), 아랍어는 오른쪽에서.
  */
 
@@ -109,7 +109,6 @@ export function InviteLanding() {
           >
             {t.getApp}
           </a>
-          {state.android ? null : <p className="text-center text-caption text-slate-500">{t.iosSoon}</p>}
         </div>
       </div>
     </main>

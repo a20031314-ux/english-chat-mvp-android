@@ -32,6 +32,7 @@ import { FREE_CATALOG_TRIAL_COUNT, FREE_DAILY_CHAT_LIMIT } from "@/lib/billing/c
 import { OPIC_MOCK_ANSWERS, PAID_TIERS, termsFor, type PlanTier } from "@/lib/billing/plans";
 import { monthlyImportPoints } from "@/lib/billing/videoPrep";
 import { PointsIcon } from "@/components/PointsIcon";
+import { PlanSheet } from "@/components/PlanSheet";
 import { PointStore } from "@/components/PointStore";
 import {
   getImportPointsUsed,
@@ -42,6 +43,8 @@ import type { Locale, UICopy } from "@/lib/copy";
 type BillingUiValue = {
   isOpen: boolean;
   openBilling: () => void;
+  /** 결제가 필요한 순간 — 한 줄과 요금제 버튼이 든 창. 요금제 화면을 바로 여는 곳은 상단바뿐. */
+  askPlan: (line: string) => void;
   closeBilling: () => void;
 };
 
@@ -186,10 +189,14 @@ export function BillingUiProvider({
   children: ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const openBilling = useCallback(() => setIsOpen(true), []);
+  const [asked, setAsked] = useState<string | null>(null);
+  const openBilling = useCallback(() => {
+    setAsked(null);
+    setIsOpen(true);
+  }, []);
   const closeBilling = useCallback(() => setIsOpen(false), []);
   const value = useMemo(
-    () => ({ isOpen, openBilling, closeBilling }),
+    () => ({ isOpen, openBilling, askPlan: setAsked, closeBilling }),
     [isOpen, openBilling, closeBilling],
   );
 
@@ -202,6 +209,7 @@ export function BillingUiProvider({
         ui={ui}
         onClose={closeBilling}
       />
+      {asked ? <PlanSheet ui={ui} line={asked} onPlans={openBilling} onClose={() => setAsked(null)} /> : null}
     </BillingUiContext.Provider>
   );
 }
@@ -398,7 +406,7 @@ export function BillingScreen({
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex flex-col bg-black">
+    <div className="fixed inset-0 z-[140] flex flex-col bg-black">
       <header className="flex shrink-0 items-center gap-2 border-b border-white/10 px-3 py-3">
         <button
           type="button"
@@ -465,7 +473,7 @@ export function BillingScreen({
                     type="button"
                     disabled={busy || mine}
                     onClick={() => void handlePurchase(offer.tier)}
-                    className="mt-3 w-full rounded-xl bg-[#e8e8e4] px-4 py-2.5 text-sm font-medium text-neutral-900 transition hover:bg-[#f5f5f3] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-3 w-full rounded-xl bg-act px-4 py-2.5 text-sm font-medium text-white transition hover:bg-act-hover disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {mine
                       ? ui.planCurrent
@@ -502,7 +510,7 @@ export function BillingScreen({
                 onClick={() => setPremiumForUi(false)}
                 className={`flex-1 px-3 py-1.5 ${
                   !isPremium
-                    ? "bg-[#e8e8e4] text-neutral-900"
+                    ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                     : "bg-[#121212] text-slate-300 hover:bg-white/10"
                 }`}
               >
@@ -513,7 +521,7 @@ export function BillingScreen({
                 onClick={() => setPremiumForUi(true)}
                 className={`flex-1 px-3 py-1.5 ${
                   isPremium
-                    ? "bg-[#e8e8e4] text-neutral-900"
+                    ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                     : "bg-[#121212] text-slate-300 hover:bg-white/10"
                 }`}
               >

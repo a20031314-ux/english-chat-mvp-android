@@ -119,12 +119,12 @@ export function FlipDeck({
                 {ui.flipAgainBtn}
               </button>
               {/* 넘기기 아이콘만(사용자 2026-11-28) — 이름은 aria-label·title. */}
-              <button type="button" data-flip-answer="known" aria-label={ui.flipGotBtn} title={ui.flipGotBtn} onClick={() => answer(true)} className="flex-1 rounded-xl bg-white/90 py-2.5 text-title font-semibold leading-none text-slate-900">
+              <button type="button" data-flip-answer="known" aria-label={ui.flipGotBtn} title={ui.flipGotBtn} onClick={() => answer(true)} className="flex-1 rounded-xl bg-act py-2.5 text-title font-semibold leading-none text-white">
                 <span aria-hidden className="inline-block rtl:rotate-180">→</span>
               </button>
             </div>
           ) : (
-            <button type="button" data-flip-reveal onClick={() => setShown(true)} className="rounded-xl bg-white/90 py-2.5 text-note font-semibold text-slate-900">
+            <button type="button" data-flip-reveal onClick={() => setShown(true)} className="rounded-xl bg-act py-2.5 text-note font-semibold text-white">
               {ui.flipReveal}
             </button>
           )}
@@ -140,7 +140,7 @@ export function FlipDeck({
                 focusQuiz(language, leftover.map(wordKey));
                 onQuiz?.();
               }}
-              className="rounded-full bg-white/90 px-4 py-2 text-note font-semibold text-slate-900"
+              className="rounded-xl bg-act px-4 py-2 text-note font-semibold text-white"
             >
               ▶ {ui.quizTag}
             </button>

@@ -217,7 +217,6 @@ export function ProfileSheet({
     }
   };
 
-  // 틀은 AI 튜터 프로필과 같은 것(ProfileFrame, 2026-11-02 사용자 "프로필 구조 통일").
   return (
     <>
       <ProfileFrame
@@ -636,7 +635,7 @@ export function Composer({
           type="button"
           disabled={disabled || (!text.trim() && !photo) || busy}
           onClick={() => void send(text)}
-          className="shrink-0 rounded-xl bg-white/90 px-3 text-sm font-medium text-black disabled:opacity-40"
+          className="shrink-0 rounded-xl bg-act px-3 text-sm font-medium text-white disabled:opacity-40"
         >
           {t.send}
         </button>

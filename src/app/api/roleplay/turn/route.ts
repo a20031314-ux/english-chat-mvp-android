@@ -24,6 +24,8 @@ import {
   type Direction,
   type DirectorRequest,
 } from "@/lib/roleplay/director";
+import { castWriting, readCast } from "@/lib/roleplay/cast";
+import { castAllowed } from "@/lib/server/castCheck";
 import { MAX_CONTEXT_CHARS } from "@/lib/roleplay/memory";
 import { withBankReaction } from "@/lib/roleplay/reactions";
 import { readPack, writePack } from "@/lib/server/packStore";
@@ -123,6 +125,12 @@ export async function POST(request: NextRequest) {
     return jsonWithCors(request, { error: "unknown step" }, { status: 400 });
   }
 
+  // 만든 튜터·상황별 통화 — 적은 글은 검사를 지나야 한다(통화 전에 이미 한 번 봐서 대개 바로 지난다).
+  const cast = scenario.openEnded ? readCast(body.cast) : null;
+  if (cast && !(await castAllowed(castWriting(cast)))) {
+    return jsonWithCors(request, { error: "CAST_REFUSED" }, { status: 422 });
+  }
+
   // What an open conversation was started to practise — a situation from the
   // learner's goal, phrases to use, a mistake to get right (learner/practice.ts).
   // A scripted scene already has its situation and keeps to it.
@@ -148,6 +156,7 @@ export async function POST(request: NextRequest) {
         sessionId,
         Date.now(),
         parseOffset(request.headers.get(TZ_OFFSET_HEADER)),
+        readCount(body.pausedMs),
       );
       if (!charge.ok) {
         return jsonWithCors(
@@ -188,6 +197,7 @@ export async function POST(request: NextRequest) {
     // 자유대화 채우기(2026-11-06): 이번 차례 겨냥·앞 차례 겨냥 확인 — 앱이 고른 짧은 영어 한 줄.
     ...(typeof body.aim === "string" && body.aim.trim() ? { aim: body.aim.trim().slice(0, AIM_MAX_CHARS) } : {}),
     ...(typeof body.aimCheck === "string" && body.aimCheck.trim() ? { aimCheck: body.aimCheck.trim().slice(0, AIM_MAX_CHARS) } : {}),
+    ...(cast ? { cast } : {}),
     freeTurns: readCount(body.freeTurns),
     directedTurns: readCount(body.directedTurns),
     level: Math.min(5, Math.max(1, readCount(body.level) || 3)),
@@ -364,6 +374,8 @@ export async function POST(request: NextRequest) {
    */
   const forThisBuild = (direction: Direction) => {
     const shaped = showsMeant ? direction : meantForOldClients(direction);
+    // 만든 튜터의 첫마디를 공용 문장으로 바꾸면 그 사람 말이 아니게 된다.
+    if (cast) return shaped;
     const { direction: spoken, swapped } = withBankReaction(shaped, {
       language: scenario.language,
       nativeLanguage: turn.nativeLanguage,
@@ -419,7 +431,7 @@ export async function POST(request: NextRequest) {
   // 로그인했으면 공부한 날(꾸준함 칸)을 남기고, 자유 대화면 관심사 한 줄도(server/profileContext.ts).
   // 튜터가 체크한 표현을 끌어내지 않는다(2026-10-29 사용자 "자유대화에 어떻게든 끼워 넣으면 수행 완료" — curriculum/reuse.ts).
   const [learnerBrief, profileLine] = await Promise.all([
-    scenario.openEnded ? readLearnerBrief(requestUserId(request), turn.targetLanguage) : null,
+    scenario.openEnded && !cast ? readLearnerBrief(requestUserId(request), turn.targetLanguage) : null,
     profileTurn(request),
   ]);
   // 통화에서 한 말 — 프로필 공부 기록 "말한 문장"(들린 말이 있는 턴만, 2026-10-28).

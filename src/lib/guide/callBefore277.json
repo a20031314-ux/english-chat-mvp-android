@@ -12,7 +12,7 @@
       "heading": "Revisa una llamada terminada",
       "shot": "call-review",
       "body": [
-        "Una llamada terminada queda en ese chat como tarjeta 🗒 {ui:homeTabCall}, y también en ⋮ {ui:chatHistoryTitle}. {ui:packSeeRetro} muestra bajo tus frases la frase corregida y lo que querías decir.",
+        "Una llamada terminada queda en ese chat como tarjeta 🗒 {ui:homeTabCall}, y también en ⋮ {ui:chatHistoryTitle}. Repasar muestra bajo tus frases la frase corregida y lo que querías decir.",
         "{ui:roleplaySayAgain} te reproduce esa frase para que la repitas y muestra qué palabras se oyeron distinto.",
         "En los turnos donde te atascaste queda el botón {ui:roleplayWhyStuck}."
       ]
@@ -47,7 +47,7 @@
       "heading": "終わった通話を振り返る",
       "shot": "call-review",
       "body": [
-        "終わった通話はそのAIチャットの中に🗒 {ui:homeTabCall}カードとして残り、⋮ {ui:chatHistoryTitle}にも入ります。{ui:packSeeRetro}を押すと、自分の文の下に直した文と言いたかったことが出ます。",
+        "終わった通話はそのAIチャットの中に🗒 {ui:homeTabCall}カードとして残り、⋮ {ui:chatHistoryTitle}にも入ります。振り返るを押すと、自分の文の下に直した文と言いたかったことが出ます。",
         "{ui:roleplaySayAgain}を押すとその文を聞いて言い直せて、違って聞こえた単語を教えてくれます。",
         "詰まった番には{ui:roleplayWhyStuck}ボタンが残ります。"
       ]
@@ -82,7 +82,7 @@
       "heading": "回顾结束的通话",
       "shot": "call-review",
       "body": [
-        "结束的通话会以 🗒 {ui:homeTabCall} 卡片留在那段 AI 对话里，也会收在 ⋮ {ui:chatHistoryTitle} 中。点 {ui:packSeeRetro}，你的句子下方会显示改正后的句子和你本来想说的话。",
+        "结束的通话会以 🗒 {ui:homeTabCall} 卡片留在那段 AI 对话里，也会收在 ⋮ {ui:chatHistoryTitle} 中。点 回顾，你的句子下方会显示改正后的句子和你本来想说的话。",
         "点 {ui:roleplaySayAgain} 会播放那句话让你跟着说，并告诉你哪些词听起来不一样。",
         "卡住的那一轮会留下 {ui:roleplayWhyStuck} 按钮。"
       ]
@@ -117,7 +117,7 @@
       "heading": "Xem lại cuộc gọi đã xong",
       "shot": "call-review",
       "body": [
-        "Cuộc gọi đã xong nằm lại trong cuộc trò chuyện AI đó dưới dạng thẻ 🗒 {ui:homeTabCall}, và cả trong ⋮ {ui:chatHistoryTitle}. {ui:packSeeRetro} cho thấy câu đã sửa và điều bạn định nói dưới câu của bạn.",
+        "Cuộc gọi đã xong nằm lại trong cuộc trò chuyện AI đó dưới dạng thẻ 🗒 {ui:homeTabCall}, và cả trong ⋮ {ui:chatHistoryTitle}. Nhìn lại cho thấy câu đã sửa và điều bạn định nói dưới câu của bạn.",
         "{ui:roleplaySayAgain} phát câu đó để bạn nói theo và cho biết từ nào nghe khác đi.",
         "Lượt bạn bị bí sẽ có nút {ui:roleplayWhyStuck}."
       ]
@@ -152,7 +152,7 @@
       "heading": "Revoir un appel terminé",
       "shot": "call-review",
       "body": [
-        "Un appel terminé reste dans ce chat sous forme de carte 🗒 {ui:homeTabCall}, et aussi dans ⋮ {ui:chatHistoryTitle}. {ui:packSeeRetro} montre sous vos phrases la phrase corrigée et ce que vous vouliez dire.",
+        "Un appel terminé reste dans ce chat sous forme de carte 🗒 {ui:homeTabCall}, et aussi dans ⋮ {ui:chatHistoryTitle}. Faire le bilan montre sous vos phrases la phrase corrigée et ce que vous vouliez dire.",
         "{ui:roleplaySayAgain} vous fait écouter la phrase pour la répéter et indique les mots entendus autrement.",
         "Un tour où vous avez bloqué garde un bouton {ui:roleplayWhyStuck}."
       ]
@@ -187,7 +187,7 @@
       "heading": "Rivedi una chiamata finita",
       "shot": "call-review",
       "body": [
-        "Una chiamata finita resta in quella chat come scheda 🗒 {ui:homeTabCall}, e anche in ⋮ {ui:chatHistoryTitle}. {ui:packSeeRetro} mostra sotto le tue frasi la frase corretta e ciò che volevi dire.",
+        "Una chiamata finita resta in quella chat come scheda 🗒 {ui:homeTabCall}, e anche in ⋮ {ui:chatHistoryTitle}. Ripensaci mostra sotto le tue frasi la frase corretta e ciò che volevi dire.",
         "{ui:roleplaySayAgain} ti fa ascoltare la frase da ripetere e mostra quali parole sono arrivate diverse.",
         "Un turno in cui ti sei bloccato conserva il pulsante {ui:roleplayWhyStuck}."
       ]
@@ -222,7 +222,7 @@
       "heading": "Reveja uma chamada encerrada",
       "shot": "call-review",
       "body": [
-        "Uma chamada terminada fica nesse chat como cartão 🗒 {ui:homeTabCall}, e também em ⋮ {ui:chatHistoryTitle}. {ui:packSeeRetro} mostra sob as suas frases a frase corrigida e o que você queria dizer.",
+        "Uma chamada terminada fica nesse chat como cartão 🗒 {ui:homeTabCall}, e também em ⋮ {ui:chatHistoryTitle}. Rever mostra sob as suas frases a frase corrigida e o que você queria dizer.",
         "{ui:roleplaySayAgain} toca a frase para você repetir e mostra quais palavras soaram diferente.",
         "Uma vez em que você travou fica com o botão {ui:roleplayWhyStuck}."
       ]
@@ -257,7 +257,7 @@
       "heading": "Разбор законченного звонка",
       "shot": "call-review",
       "body": [
-        "Законченный звонок остаётся в этом чате карточкой 🗒 {ui:homeTabCall}, а также в ⋮ {ui:chatHistoryTitle}. {ui:packSeeRetro} покажет под вашими фразами исправленное предложение и то, что вы хотели сказать.",
+        "Законченный звонок остаётся в этом чате карточкой 🗒 {ui:homeTabCall}, а также в ⋮ {ui:chatHistoryTitle}. Оглянуться покажет под вашими фразами исправленное предложение и то, что вы хотели сказать.",
         "{ui:roleplaySayAgain} проигрывает фразу, чтобы вы её повторили, и показывает, какие слова прозвучали иначе.",
         "Там, где вы застряли, остаётся кнопка {ui:roleplayWhyStuck}."
       ]
@@ -292,7 +292,7 @@
       "heading": "Tinjau panggilan yang selesai",
       "shot": "call-review",
       "body": [
-        "Panggilan yang selesai tetap ada di chat AI itu sebagai kartu 🗒 {ui:homeTabCall}, dan juga di ⋮ {ui:chatHistoryTitle}. {ui:packSeeRetro} menampilkan kalimat yang diperbaiki dan maksudmu di bawah kalimatmu.",
+        "Panggilan yang selesai tetap ada di chat AI itu sebagai kartu 🗒 {ui:homeTabCall}, dan juga di ⋮ {ui:chatHistoryTitle}. Tinjau menampilkan kalimat yang diperbaiki dan maksudmu di bawah kalimatmu.",
         "{ui:roleplaySayAgain} memutar kalimat itu untuk kamu ulangi dan menunjukkan kata mana yang terdengar berbeda.",
         "Giliran saat kamu buntu menyimpan tombol {ui:roleplayWhyStuck}."
       ]
@@ -327,7 +327,7 @@
       "heading": "راجع مكالمة منتهية",
       "shot": "call-review",
       "body": [
-        "تبقى المكالمة المنتهية داخل تلك المحادثة كبطاقة 🗒 {ui:homeTabCall}، وأيضًا في ⋮ {ui:chatHistoryTitle}. يعرض {ui:packSeeRetro} تحت جملك الجملة المصحّحة وما كنت تقصده.",
+        "تبقى المكالمة المنتهية داخل تلك المحادثة كبطاقة 🗒 {ui:homeTabCall}، وأيضًا في ⋮ {ui:chatHistoryTitle}. يعرض راجِع تحت جملك الجملة المصحّحة وما كنت تقصده.",
         "يُشغّل {ui:roleplaySayAgain} الجملة لتعيدها، ويُريك الكلمات التي سُمعت بشكل مختلف.",
         "يبقى زر {ui:roleplayWhyStuck} عند الدور الذي تعثّرت فيه."
       ]
@@ -362,7 +362,7 @@
       "heading": "ทบทวนการโทรที่จบแล้ว",
       "shot": "call-review",
       "body": [
-        "การโทรที่จบแล้วจะอยู่ในแชต AI นั้นเป็นการ์ด 🗒 {ui:homeTabCall} และอยู่ใน ⋮ {ui:chatHistoryTitle} ด้วย แตะ {ui:packSeeRetro} จะเห็นประโยคที่แก้แล้วและสิ่งที่ตั้งใจจะพูดใต้ประโยคของคุณ",
+        "การโทรที่จบแล้วจะอยู่ในแชต AI นั้นเป็นการ์ด 🗒 {ui:homeTabCall} และอยู่ใน ⋮ {ui:chatHistoryTitle} ด้วย แตะ ทบทวน จะเห็นประโยคที่แก้แล้วและสิ่งที่ตั้งใจจะพูดใต้ประโยคของคุณ",
         "{ui:roleplaySayAgain} จะเล่าประโยคนั้นให้คุณพูดตาม และบอกว่าคำไหนได้ยินต่างไป",
         "ตาที่คุณติดจะมีปุ่ม {ui:roleplayWhyStuck} อยู่"
       ]
@@ -397,7 +397,7 @@
       "heading": "खत्म हुई कॉल दोबारा देखें",
       "shot": "call-review",
       "body": [
-        "खत्म हुई कॉल उसी AI चैट में 🗒 {ui:homeTabCall} कार्ड के रूप में रहती है, और ⋮ {ui:chatHistoryTitle} में भी। {ui:packSeeRetro} आपकी पंक्तियों के नीचे सुधरा वाक्य और आप जो कहना चाहते थे, दिखाता है।",
+        "खत्म हुई कॉल उसी AI चैट में 🗒 {ui:homeTabCall} कार्ड के रूप में रहती है, और ⋮ {ui:chatHistoryTitle} में भी। पीछे देखें आपकी पंक्तियों के नीचे सुधरा वाक्य और आप जो कहना चाहते थे, दिखाता है।",
         "{ui:roleplaySayAgain} वह वाक्य सुनाता है ताकि आप दोहराएँ, और बताता है कि कौन-से शब्द अलग सुनाई दिए।",
         "जहाँ आप अटके थे, वहाँ {ui:roleplayWhyStuck} बटन रहता है।"
       ]
@@ -431,7 +431,7 @@
     "call.review": {
       "heading": "끝난 대화 돌아보기",
       "body": [
-        "끝난 통화는 그 AI 대화 안에 🗒 {ui:homeTabCall} 카드로 남고, ⋮ {ui:chatHistoryTitle}에도 모여요. {ui:packSeeRetro}를 누르면 내 줄 아래에 고친 문장과 원래 하려던 말이 보여요.",
+        "끝난 통화는 그 AI 대화 안에 🗒 {ui:homeTabCall} 카드로 남고, ⋮ {ui:chatHistoryTitle}에도 모여요. 다시보기를 누르면 내 줄 아래에 고친 문장과 원래 하려던 말이 보여요.",
         "‘{ui:roleplaySayAgain}’를 누르면 그 문장을 듣고 따라 말해, 다르게 들린 단어를 알려줘요.",
         "막혔던 차례에는 ‘{ui:roleplayWhyStuck}’ 버튼이 남아요."
       ],
@@ -466,7 +466,7 @@
     "call.review": {
       "heading": "Look back at a finished call",
       "body": [
-        "A finished call stays in that AI chat as a 🗒 {ui:homeTabCall} card, and also in ⋮ {ui:chatHistoryTitle}. {ui:packSeeRetro} shows the corrected sentence and what you meant to say under your lines.",
+        "A finished call stays in that AI chat as a 🗒 {ui:homeTabCall} card, and also in ⋮ {ui:chatHistoryTitle}. Look back shows the corrected sentence and what you meant to say under your lines.",
         "{ui:roleplaySayAgain} plays that sentence for you to repeat, and shows which words came through differently.",
         "A turn where you got stuck keeps a {ui:roleplayWhyStuck} button."
       ],

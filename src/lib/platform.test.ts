@@ -13,7 +13,6 @@ import {
   STORE_WORDING_KEYS,
   subscriptionTermsUrl,
   noAdsIsPerk,
-  upcomingShown,
   videoImportAvailable,
 } from "./platform.ts";
 
@@ -82,8 +81,6 @@ test("iOS 심사 항목: 약관 링크·AI 동의·영상 가져오기", () => {
   assert.equal(videoImportAvailable("android"), true);
   assert.equal(noAdsIsPerk("ios"), false);
   assert.equal(noAdsIsPerk("web"), true);
-  assert.equal(upcomingShown("ios"), false);
-  assert.equal(upcomingShown("android"), true);
 });
 
 
@@ -125,4 +122,9 @@ test("카카오·Apple 로그인: 돌아오는 문이 없는 옛 APK엔 없고, 
   assert.deepEqual(socialLoginOffer({ kakao: true, apple: false }, "ios"), { kakao: false, apple: false });
   assert.deepEqual(socialLoginOffer({ kakao: true, apple: false }, "web"), { kakao: true, apple: false });
   assert.deepEqual(socialLoginOffer({}, "web"), { kakao: false, apple: false });
+});
+
+test("화면 문구의 시험 이름은 출제사 철자(OPIc·TOEIC·TOEFL)", () => {
+  const lines = readFileSync(new URL("./copy.ts", import.meta.url), "utf8").split("\n");
+  assert.deepEqual(lines.filter((line) => /오픽|토익|토플/.test(line)), []);
 });

@@ -1,10 +1,12 @@
 "use client";
 
+import { IconButton, INLINE_BUTTON, LineIcon } from "@/components/Controls";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { UICopy } from "@/lib/copy";
 import { CountryMark, FactsEditor, ShowToggles } from "./ProfileFacts";
 import { factsOf, showOf, type ProfileFacts, type ProfileShow } from "@/lib/account/profileFacts";
 import { profileCopy } from "@/lib/account/profileCopy";
+import { MenuCard } from "@/components/Controls";
 import { BodyLayer } from "@/components/FullScreenLayer";
 import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
 import { pingPresence } from "@/lib/rooms/client";
@@ -241,7 +243,7 @@ function AvatarFace({ account, size }: { account: PublicAccount | null; size: nu
 }
 
 /** `settings`: 계정 창 맨 위에 두는 앱 설정 줄(상단바의 카드만 — 앱 언어). 로그인하지 않아도 열린다. */
-export function AccountCard({ ui, locale, compact = false, settings }: { ui: UICopy; locale: string; compact?: boolean; settings?: ReactNode }) {
+export function AccountCard({ ui, locale, compact = false, row = false, settings }: { ui: UICopy; locale: string; compact?: boolean; /** 메뉴 카드로(MY) — 로그인하지 않았을 때만 보인다. */ row?: boolean; settings?: ReactNode }) {
   const account = useAccount();
   const [open, setOpen] = useState(false);
   const [config, setConfig] = useState<AuthConfig | null>(null);
@@ -287,6 +289,8 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
   // 로그인 방식이 하나도 켜지지 않았고(서버 설정 전) 보여 줄 설정도 없으면 카드를 숨긴다.
   if (!account && !canSignIn && !settings) return null;
 
+  if (row && !open && (account || !canSignIn)) return null;
+
   const openSheet = () => {
     setOpenedSignedOut(!account);
     setOpen(true);
@@ -306,6 +310,8 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
         >
           <Avatar account={account} size={32} locale={locale} />
         </button>
+      ) : row ? (
+        <MenuCard data-my-row="signin" icon="person" tone="gray" size="small" label={ui.accountLoginTitle} onClick={openSheet} />
       ) : (
       <button
         type="button"
@@ -332,9 +338,7 @@ export function AccountCard({ ui, locale, compact = false, settings }: { ui: UIC
             </>
           )}
         </span>
-        <span className="shrink-0 rounded-lg border border-white/15 px-2.5 py-1.5 text-[12px] text-slate-200">
-          {account ? ui.accountEdit : ui.accountSignIn}
-        </span>
+        {account ? <LineIcon name="edit" className="size-5 text-info" /> : <span className="shrink-0 text-note font-semibold text-info">{ui.accountSignIn}</span>}
       </button>
       )}
       {open ? (
@@ -391,7 +395,7 @@ function SheetHeader({ title, onClose, closeLabel, action }: {
 const inputClass =
   "w-full rounded-lg border border-white/15 bg-[#0a0a0a] px-3 py-2.5 text-[14px] text-slate-100 outline-none placeholder:text-slate-600 focus:border-white/30";
 const primaryClass =
-  "w-full rounded-lg bg-[#e8e8e4] px-3 py-2.5 text-[14px] font-medium text-neutral-900 hover:bg-white disabled:opacity-50";
+  "w-full rounded-xl bg-act px-3 py-2.5 text-[14px] font-medium text-white hover:bg-act-hover disabled:opacity-50";
 
 function LoginPanel({ ui, locale, config, failed, settings, onClose }: {
   ui: UICopy;
@@ -778,7 +782,7 @@ function ProfileEditor({ ui, locale, account, settings, onClose }: { ui: UICopy;
             type="button"
             onClick={() => void save()}
             disabled={busy || !changed}
-            className="rounded-lg bg-[#e8e8e4] px-3 py-1.5 text-xs font-medium text-neutral-900 hover:bg-white disabled:opacity-50"
+            className="rounded-xl bg-act px-3 py-1.5 text-xs font-medium text-white hover:bg-act-hover disabled:opacity-50"
           >
             {saved ? ui.accountSaved : ui.accountSave}
           </button>
@@ -792,18 +796,12 @@ function ProfileEditor({ ui, locale, account, settings, onClose }: { ui: UICopy;
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="rounded-full border border-white/15 px-3 py-1 text-[12px] text-slate-200 hover:bg-white/10"
+              className={INLINE_BUTTON}
             >
               {ui.accountPhotoChange}
             </button>
             {shownPhoto ? (
-              <button
-                type="button"
-                onClick={() => setPhoto(null)}
-                className="rounded-full border border-white/15 px-3 py-1 text-[12px] text-slate-400 hover:bg-white/10"
-              >
-                {ui.accountPhotoRemove}
-              </button>
+              <IconButton name="trash" label={ui.accountPhotoRemove} onClick={() => setPhoto(null)} className="-ms-2.5" />
             ) : null}
             <input
               ref={fileRef}
@@ -902,7 +900,7 @@ function ProfileEditor({ ui, locale, account, settings, onClose }: { ui: UICopy;
                   disabled={busy}
                   onClick={() => void finish(confirm)}
                   className={`flex-1 rounded-lg px-3 py-2 text-[13px] font-medium ${
-                    confirm === "delete" ? "bg-rose-500/90 text-white" : "bg-[#e8e8e4] text-neutral-900"
+                    confirm === "delete" ? "bg-rose-500/90 text-white" : "bg-act text-white"
                   } disabled:opacity-50`}
                 >
                   {busy ? ui.accountWorking : confirm === "delete" ? ui.accountDeleteYes : ui.accountLogout}
@@ -965,7 +963,7 @@ function FactsSetup({ locale, account, onDone }: { locale: string; account: Publ
           type="button"
           onClick={() => void done()}
           disabled={busy || isEmptyFacts(facts)}
-          className="rounded-lg bg-platinum px-3 py-1.5 text-xs font-medium text-black hover:bg-platinum-hover disabled:opacity-50"
+          className="rounded-xl bg-act px-3 py-1.5 text-xs font-medium text-white hover:bg-act-hover disabled:opacity-50"
         >
           {t.setupDone}
         </button>
@@ -1062,7 +1060,7 @@ function PasswordChange({ ui }: { ui: UICopy }) {
         >
           {ui.accountCancel}
         </button>
-        <button type="submit" disabled={busy || !current || !next} className="flex-1 rounded-lg bg-[#e8e8e4] px-3 py-2 text-[13px] font-medium text-neutral-900 disabled:opacity-50">
+        <button type="submit" disabled={busy || !current || !next} className="flex-1 rounded-xl bg-act px-3 py-2 text-[13px] font-medium text-white disabled:opacity-50">
           {busy ? ui.accountWorking : ui.accountSave}
         </button>
       </div>

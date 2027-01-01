@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { ACT_BUTTON } from "@/components/Controls";
 import { BodyLayer } from "@/components/FullScreenLayer";
-import { useAccount } from "@/components/account/AccountCard";
 import { LearningLanguageFlag } from "@/components/LearningLanguageFlag";
 import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
 import type { Locale, UICopy } from "@/lib/copy";
@@ -14,15 +14,13 @@ import {
   SUPPORTED_LEARNING_LANGUAGES,
   type LearningLanguageCode,
 } from "@/lib/learningLanguages";
-import { myLanguagesRaw, offeredLanguages, parseMyLanguages, readMyLanguages, saveMyLanguages, storedKeys, subscribeMyLanguages, toggleMyLanguage } from "@/lib/myLanguages";
-import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
-import { readTutorGender, writeTutorGender } from "@/lib/tutorGender";
+import { myLanguagesRaw, offeredLanguages, parseMyLanguages, readMyLanguages, saveMyLanguages, subscribeMyLanguages, toggleMyLanguage } from "@/lib/myLanguages";
 
 /**
  * 배울 언어·앱 언어 고르기(사용자 2026-10-31).
  * - 처음 설치: 배울 언어 국기만(`FirstLanguagePick`) — 여러 개 눌러 고르고 "시작"(2026-11-02 여러 개). 앱 언어는 묻지 않고 기기 언어로(lib/firstLanguage.ts).
- *   그다음 고른 언어마다 튜터 둘 얼굴에서 하나(2026-11-06 사용자 "앱 설치했을 때 프로필로 선택하게 해서 쭉") — tutorGender.v1, 바꾸기는 ⋮ 튜터 목소리·사람 탭 튜터 프로필.
- * - 그 뒤: 상단바에 내 배울 언어 국기(`LanguageSettingsButton`) — 고를 언어가 둘 이상인 사람에게만(다른 언어를 숨긴 동안은 이미 다른 언어를 배우던 사람, lib/otherLanguages.ts).
+ *   튜터는 언어마다 기본 튜터 하나(사용자 2026-12-31), 더 만들기는 회화 탭.
+ * - 그 뒤: 상단바에 내 배울 언어 국기(`LanguageSettingsButton`) — 다른 언어를 숨긴 동안(lib/otherLanguages.ts)은 없다.
  *   지금 배우는 언어는 테두리·밝게, 다른 국기를 누르면 그 언어로 바로, 지금 국기를 누르면 배울 언어 고르기:
  *   맨 위 줄 = 내 언어(누르면 그 언어로 바로), 아래 국기 모음 = 내 언어에 더하기·빼기(✓).
  *   목록은 lib/myLanguages.ts(이 폰). 학습 기록은 언어마다 따로 남아 돌아오면 이어진다.
@@ -77,7 +75,7 @@ function LanguageGrid({
               }`}
             >
               {ticked ? (
-                <span aria-hidden className="absolute end-1.5 top-1.5 rounded-full bg-platinum px-1.5 text-meta font-semibold text-canvas">
+                <span aria-hidden className="absolute end-1.5 top-1.5 rounded-full bg-pick px-1.5 text-meta font-semibold text-canvas">
                   ✓
                 </span>
               ) : null}
@@ -105,28 +103,18 @@ export function FirstLanguagePick({
   onPicked: () => void;
 }) {
   const { setTargetLanguage } = useLearningLanguage();
-  const [offered] = useState(() => offeredLanguages([]));
-  // 고를 언어가 하나면 묻지 않고 바로 튜터 고르기.
+  const offered = offeredLanguages();
+  // 고를 언어가 하나면 묻지 않고 시작 화면만.
   const only = offered.length === 1;
   const [picked, setPicked] = useState<LearningLanguageCode[]>(only ? offered : []);
-  const [tutorStep, setTutorStep] = useState(only);
-  if (tutorStep) {
-    return (
-      <FirstTutorPick
-        ui={ui}
-        locale={locale}
-        languages={picked}
-        notice={only}
-        onDone={() => {
-          const [first] = picked;
-          if (!first) return;
-          saveMyLanguages(picked);
-          setTargetLanguage(first);
-          onPicked();
-        }}
-      />
-    );
-  }
+  const start = () => {
+    const [first] = picked;
+    if (!first) return;
+    saveMyLanguages(picked);
+    setTargetLanguage(first);
+    onPicked();
+  };
+  if (only) return <StartScreen ui={ui} locale={locale} onStart={start} />;
   return (
     <BodyLayer>
       <div
@@ -157,10 +145,8 @@ export function FirstLanguagePick({
             type="button"
             disabled={!picked.length}
             data-first-language-start
-            onClick={() => {
-              if (picked.length) setTutorStep(true);
-            }}
-            className="mx-auto flex w-full max-w-md items-center justify-center gap-1.5 rounded-xl bg-platinum px-3 py-3 text-body font-semibold text-canvas hover:bg-platinum-hover disabled:opacity-40"
+            onClick={start}
+            className="mx-auto flex w-full max-w-md items-center justify-center gap-1.5 rounded-xl bg-act px-3 py-3 text-body font-semibold text-white hover:bg-act-hover disabled:opacity-40"
           >
             {picked.map((code) => (
               <LearningLanguageFlag key={code} language={getLearningLanguage(code)} />
@@ -173,77 +159,19 @@ export function FirstLanguagePick({
   );
 }
 
-/** 처음 설치 둘째 장: 고른 언어마다 튜터 둘 — 처음엔 그 언어 기본 튜터가 골라진 채, 누르면 그 튜터로. */
-function FirstTutorPick({
-  ui,
-  locale,
-  languages,
-  notice,
-  onDone,
-}: {
-  ui: UICopy;
-  locale: Locale;
-  languages: LearningLanguageCode[];
-  /** 이 화면이 시작 화면이면 상표 안내도 여기. */
-  notice: boolean;
-  onDone: () => void;
-}) {
-  const [chosen, setChosen] = useState<Record<string, TutorGender>>(() =>
-    Object.fromEntries(languages.map((code) => [code, readTutorGender(code)])),
-  );
+/** 고를 언어가 하나일 때의 시작 화면 — 앱 이름과 시작. 튜터는 기본 튜터 하나라 고르지 않는다. */
+function StartScreen({ ui, locale, onStart }: { ui: UICopy; locale: Locale; onStart: () => void }) {
   return (
     <BodyLayer>
-      <div
-        dir={learningLanguageTextDir(locale)}
-        className="fixed inset-0 z-[85] overflow-y-auto bg-canvas"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="first-tutor-title"
-        data-first-tutor
-      >
-        <div className="mx-auto w-full max-w-md px-4 pb-28 pt-12">
-          <h1 id="first-tutor-title" className="mb-6 text-center text-heading font-semibold text-ink">
-            {ui.talkAiTutor}
-          </h1>
-          <ul className="flex flex-col gap-4">
-            {languages.map((code) => (
-              <li key={code} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3" data-first-tutor-language={code}>
-                <LearningLanguageFlag language={getLearningLanguage(code)} />
-                <div className="flex min-w-0 flex-1 gap-2">
-                  {(["f", "m"] as const).map((gender) => {
-                    const person = chatPartnerForLanguage(code, gender);
-                    const on = (chosen[code] ?? readTutorGender(code)) === person.gender;
-                    return (
-                      <button
-                        key={gender}
-                        type="button"
-                        aria-pressed={on}
-                        data-first-tutor-choice={gender}
-                        onClick={() => setChosen((all) => ({ ...all, [code]: person.gender }))}
-                        className={`flex min-h-14 min-w-0 flex-1 items-center justify-center rounded-xl px-2 ${on ? "bg-white/10 ring-2 ring-platinum" : "opacity-50"}`}
-                      >
-                        <bdi className="truncate text-body font-semibold text-ink">{person.givenName}</bdi>
-                      </button>
-                    );
-                  })}
-                </div>
-              </li>
-            ))}
-          </ul>
-          {notice ? <EtsNotice /> : null}
-        </div>
-        <div className="fixed inset-x-0 bottom-0 border-t border-line bg-canvas px-4 py-3">
-          <button
-            type="button"
-            data-first-tutor-start
-            onClick={() => {
-              for (const code of languages) writeTutorGender(code, chosen[code] ?? readTutorGender(code));
-              onDone();
-            }}
-            className="mx-auto flex w-full max-w-md items-center justify-center rounded-xl bg-platinum px-3 py-3 text-body font-semibold text-canvas hover:bg-platinum-hover"
-          >
+      <div dir={learningLanguageTextDir(locale)} className="fixed inset-0 z-[85] flex flex-col bg-canvas px-4 pb-[max(1rem,env(safe-area-inset-bottom))]" role="dialog" aria-modal="true" aria-labelledby="start-title" data-start-screen>
+        <h1 id="start-title" lang="en" className="grid flex-1 place-items-center text-hero font-bold text-ink">
+          languagebank
+        </h1>
+        <div className="mx-auto w-full max-w-md">
+          <button type="button" data-start onClick={onStart} className={ACT_BUTTON}>
             {ui.packStart}
           </button>
+          <EtsNotice />
         </div>
       </div>
     </BodyLayer>
@@ -312,23 +240,15 @@ export function AppLanguageRow({ ui, locale, onLocale }: { ui: UICopy; locale: L
 
 /**
  * 상단바: 내 배울 언어 국기를 모두 — 지금 배우는 언어는 표시, 누르면 배울 언어 고르기. 다른 국기는 누르면 그 언어로.
- * 고를 언어가 하나뿐이면(영어만 배우는 사람) 아무것도 없다.
+ * 고를 언어가 하나뿐이면(다른 언어를 숨긴 동안) 아무것도 없다.
  */
 export function LanguageSettingsButton({ ui, locale }: { ui: UICopy; locale: Locale }) {
   const { targetLanguage, setTargetLanguage } = useLearningLanguage();
   const [open, setOpen] = useState(false);
   const [mine, setMine] = useState<LearningLanguageCode[]>([]);
-  const account = useAccount();
   const raw = useSyncExternalStore(subscribeMyLanguages, myLanguagesRaw, () => null);
   const flags = useMemo(() => parseMyLanguages(raw, targetLanguage), [raw, targetLanguage]);
-  const learns = account?.profile.facts?.learns;
-  // 이 폰 저장소를 보므로 서버 그림에는 없다.
-  const offeredKey = useSyncExternalStore(
-    subscribeMyLanguages,
-    () => offeredLanguages(readMyLanguages(targetLanguage), storedKeys(), learns).join(","),
-    () => "",
-  );
-  const offered = useMemo(() => offeredKey.split(",").filter(Boolean) as LearningLanguageCode[], [offeredKey]);
+  const offered = offeredLanguages();
   if (offered.length < 2) return null;
   const close = () => setOpen(false);
   const toggle = (code: LearningLanguageCode) => {

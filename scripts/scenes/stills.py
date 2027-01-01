@@ -1,9 +1,9 @@
-"""영상 회화 그림 — 장면마다 한 장, 편마다 표지 한 장(public/scenes/s/*.webp). ffmpeg와 opencv-python-headless<5 필요.
+"""영상 회화 그림 — 영상마다 한 장(public/scenes/s/<편>-<번호>.webp). ffmpeg와 opencv-python-headless<5 필요.
 
   python3 -I scripts/scenes/stills.py <프레임을 둘 폴더>
 
 말이 긴 줄의 가운데에서 프레임을 받아 얼굴이 많고 또렷한 것을 고르고, 박힌 자막이 든 아래 1/4은 자른다.
-표지가 그림·도표로 잡히는 편은 COVER에 장면 번호를 적는다.
+그림·도표가 잡히는 영상은 PICK에 쓸 프레임 번호를 적는다.
 """
 import json, os, subprocess, sys
 from collections import Counter, defaultdict
@@ -14,7 +14,7 @@ import cv2
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = ROOT + "/public/scenes/s"
 TMP = sys.argv[1]
-COVER = {"1-26": 3, "1-33": 1}
+PICK = {"1-52-1": 3, "1-52-3": 5, "1-12-1": 1, "1-12-3": 3, "1-33-1": 2, "1-33-2": 0, "1-09-1": 3, "1-14-1": 5, "1-21-1": 5, "1-23-1": 1}
 FACES = [cv2.CascadeClassifier(cv2.data.haarcascades + name) for name in ("haarcascade_frontalface_alt2.xml", "haarcascade_profileface.xml")]
 
 
@@ -38,27 +38,24 @@ def save(name, image, size, quality):
 
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(TMP, exist_ok=True)
+for old in os.listdir(OUT):
+    os.remove(f"{OUT}/{old}")
 jobs = defaultdict(list)
-for episode in json.load(open(ROOT + "/src/lib/scenes/episodes.json")):
-    data = json.load(open(f"{ROOT}/public/scenes/{episode['id']}.json"))
-    for i, scene in enumerate(data["scenes"]):
-        by = defaultdict(list)
-        for line in scene["lines"]:
-            if "s" in line:
-                by[line["w"]].append(line)
-        for who, _ in Counter({w: len(v) for w, v in by.items()}).most_common(3):
-            for line in sorted(by[who], key=lambda l: l["s"] - l["e"])[:2]:
-                at = round((line["s"] + line["e"]) / 2, 2)
-                jobs[episode["id"], i].append((data["video"], at, f"{TMP}/{episode['id']}_{i}_{at}.jpg"))
+for clip in json.load(open(ROOT + "/src/lib/scenes/clips.json")):
+    data = json.load(open(f"{ROOT}/public/scenes/{clip['id']}.json"))
+    by = defaultdict(list)
+    for line in data["lines"]:
+        if "s" in line:
+            by[line["w"]].append(line)
+    for who, _ in Counter({w: len(v) for w, v in by.items()}).most_common(3):
+        for line in sorted(by[who], key=lambda l: l["s"] - l["e"])[:3]:
+            at = round((line["s"] + line["e"]) / 2, 2)
+            jobs[clip["id"]].append((data["video"], at, f"{TMP}/{clip['id']}_{at}.jpg"))
 with ThreadPoolExecutor(12) as pool:
     list(pool.map(frame, [job for row in jobs.values() for job in row]))
 
-best = {}
-for (id, i), row in jobs.items():
+for id, row in jobs.items():
     images = [image for image in (cv2.imread(path) for _, _, path in row) if image is not None]
-    top, image = max(((score(image), image) for image in images), key=lambda pair: pair[0])
-    save(f"{id}-{i + 1}", image, (260, 110), 50)
-    if COVER.get(id) == i or (id not in COVER and top > best.get(id, (-1, None))[0]):
-        best[id] = (top, image)
-for id, (_, image) in best.items():
-    save(id, image, (680, 287), 52)
+    if id in PICK:
+        images = [images[PICK[id]]]
+    save(id, max(images, key=score), (680, 287), 52)

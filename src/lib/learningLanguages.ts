@@ -5,6 +5,8 @@
  * Add new learning languages here only — do not scatter lists across the app.
  */
 
+import { otherLanguagesOpen } from "./otherLanguages.ts";
+
 export const APP_TARGET_LANGUAGE_STORAGE_KEY = "appTargetLanguage";
 
 export const DEFAULT_LEARNING_LANGUAGE_CODE = "en" as const;
@@ -312,7 +314,9 @@ export function uiLocaleOptions(): Array<{
   }));
 }
 
+/** 지금 배우는 언어. 다른 언어를 숨긴 동안(lib/otherLanguages.ts)은 저장된 값과 상관없이 영어. */
 export function readStoredTargetLanguage(): LearningLanguageCode {
+  if (!otherLanguagesOpen()) return DEFAULT_LEARNING_LANGUAGE_CODE;
   if (typeof window === "undefined") {
     return DEFAULT_LEARNING_LANGUAGE_CODE;
   }
@@ -325,9 +329,11 @@ export function readStoredTargetLanguage(): LearningLanguageCode {
   return DEFAULT_LEARNING_LANGUAGE_CODE;
 }
 
+/** 숨긴 동안에는 이미 적힌 언어를 덮지 않는다 — 다시 열면 배우던 언어로 돌아오게. */
 export function persistTargetLanguage(code: LearningLanguageCode) {
   if (typeof window === "undefined") return;
   try {
+    if (!otherLanguagesOpen() && isLearningLanguageCode(window.localStorage.getItem(APP_TARGET_LANGUAGE_STORAGE_KEY))) return;
     window.localStorage.setItem(APP_TARGET_LANGUAGE_STORAGE_KEY, code);
   } catch {
     // ignore

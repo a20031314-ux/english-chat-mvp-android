@@ -2,9 +2,9 @@
 /**
  * 오픽 스크립트 공부 자료(src/lib/exam/opic/study.json)를 만든다 — 문장 모음과 모범답안에서 앱이 쓰는 칸만.
  *
- *   node --experimental-strip-types scripts/opic-study/build.ts <문장 모음.json> <모범답안.json> [<문장 모음.json> <모범답안.json> …]
+ *   node --experimental-strip-types scripts/opic-study/build.ts <해석.json> <문장 모음.json> <모범답안.json> [<문장 모음.json> <모범답안.json> …]
  *
- * 원본은 프로젝트 파일 opic-sentence-bank · opic-model-answers · opic-book-data(책에서 뽑은 소재·구성으로 새로 쓴 것)에 있다(저장소에는 결과만). 바꿔 끼울 자리는 {가/나/다}, 모범답안은 {원래 말}.
+ * 원본은 프로젝트 파일 opic-sentence-bank · opic-model-answers · opic-book-data(책에서 뽑은 소재·구성으로 새로 쓴 것) · opic-script-lines(이슈 답과 모든 줄의 해석 ko.json — "<문항id> <등급>" → 줄 순서대로)에 있다(저장소에는 결과만). 바꿔 끼울 자리는 {가/나/다}, 모범답안은 {원래 말}.
  */
 import fs from "node:fs";
 import { TOPICS, type Angle } from "../../src/lib/exam/opic/bank.ts";
@@ -14,8 +14,8 @@ import weights from "../../src/lib/exam/opic/weights.json" with { type: "json" }
 import { STEPS, type Frame, type Model, type Study } from "../../src/lib/exam/opic/study.ts";
 import { TOPIC_NAME } from "../../src/lib/exam/opic/survey.ts";
 
-const paths = process.argv.slice(2);
-if (!paths.length || paths.length % 2) throw new Error("원본은 두 파일씩 짝으로 적습니다.");
+const [koPath, ...paths] = process.argv.slice(2);
+if (!koPath || !paths.length || paths.length % 2) throw new Error("원본은 두 파일씩 짝으로 적습니다.");
 /** copy.ts는 앱 별칭(@/)을 불러 여기서 열 수 없다 — 한국어 문구만 글에서 읽는다. */
 const copy = fs.readFileSync("src/lib/copy.ts", "utf8");
 const topicId = new Map(TOPICS.map((topic) => [copy.match(new RegExp(`\\b${TOPIC_NAME[topic.id]}: "([^"]*[가-힣][^"]*)"`))?.[1] ?? "", topic.id]));
@@ -59,6 +59,7 @@ const questionOf = (id: string): string => {
   if (!text) throw new Error(`모르는 문항: ${id}`);
   return text;
 };
+const koLines = JSON.parse(fs.readFileSync(koPath, "utf8")) as Record<string, string[]>;
 const models: Model[] = files.filter((_, at) => at % 2 === 1).flatMap((answers) => answers["질문"]).map((row: any) => ({ id: row["문항id"] ?? `${row["주제id"]}:${row["각도"]}`, row })).map(({ id, row }) => ({
   id,
   kind: drillKindOf(id)!,
@@ -67,7 +68,11 @@ const models: Model[] = files.filter((_, at) => at % 2 === 1).flatMap((answers) 
   asks: row["바꾸기 질문"],
   answers: row["답"].map((answer: any) => ({
     grade: answer["목표 등급"],
-    lines: answer["문장"].map((line: any) => ({ p: line["문단"], step: step(line["기능"]), en: slot(line["영어"], line["바꿀 자리"]) })),
+    lines: answer["문장"].map((line: any, at: number) => {
+      const lines = koLines[`${id} ${answer["목표 등급"]}`];
+      if (lines?.length !== answer["문장"].length) throw new Error(`해석 줄 수가 다름: ${id} ${answer["목표 등급"]}`);
+      return { p: line["문단"], step: step(line["기능"]), en: slot(line["영어"], line["바꿀 자리"]), ko: lines[at] };
+    }),
     frames: answer["틀"].map((frame: any) => ({ en: frame["영어"], ko: frame["한국어"] })),
     words: answer["핵심 표현"].map((word: any) => ({ en: word["영어"], ko: word["한국어"] })),
   })),

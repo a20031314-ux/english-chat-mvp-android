@@ -485,7 +485,7 @@ export function IconEditor({
               setSelected(null);
               save();
             }}
-            className="mt-3 w-full rounded-lg bg-platinum py-2.5 text-note font-semibold text-black hover:bg-platinum-hover disabled:opacity-40"
+            className="mt-3 w-full rounded-xl bg-act py-2.5 text-note font-semibold text-white hover:bg-act-hover disabled:opacity-40"
           >
             {busy ? t.uploading : t.saveIcon}
           </button>

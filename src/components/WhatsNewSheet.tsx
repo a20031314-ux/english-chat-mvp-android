@@ -136,7 +136,7 @@ export function WhatsNewSheet({
         <button
           type="button"
           onClick={() => close()}
-          className="w-full rounded-xl bg-[#e8e8e4] py-3 text-[14px] font-medium text-neutral-900"
+          className="w-full rounded-xl bg-act py-3 text-[14px] font-medium text-white"
         >
           {ui.whatsNewDone}
         </button>

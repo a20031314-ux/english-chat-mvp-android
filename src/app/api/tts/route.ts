@@ -6,6 +6,7 @@ import { coerceLanguageCode } from "@/lib/learningLanguages";
 import { serverTutorGender, tutorGenderOfVoice, tutorVoice } from "@/lib/chatPartner";
 import { personaVoice } from "@/lib/tutorPersona";
 import { isTtsVoice } from "@/lib/roleplay/voices";
+import { MOODS, readVoiceName, withMoodTag } from "@/lib/roleplay/cast";
 import { realtimeSpeech } from "@/lib/server/realtimeSpeech";
 import { voxtralConfigured, voxtralEnabled, voxtralRawStream, voxtralReference, voxtralSpeech, voxtralSpeed, voxtralStream, voxtralVoices } from "@/lib/server/voxtralSpeech";
 import { stretchStream } from "@/lib/server/timeStretch";
@@ -108,8 +109,13 @@ async function synthesize(
   const lang = rawLang.trim() || "en-US";
   const spoken = spokenFormForTts(text, lang);
   // 장면 목소리가 없으면 그 언어 튜터의 목소리 — 고른 여자·남자(`tutor` f|m, lib/tutorGender.ts), 안 보낸 예전 앱은 그 언어의 예전 튜터(2026-11-01).
-  const voice = isTtsVoice(rawVoice)
-    ? rawVoice
+  // 만든 튜터의 목소리는 `이름` 또는 `이름.분위기`(cast.ts). 미리 갖춘 목소리(slug)는 영어에만.
+  const asked = readVoiceName(rawVoice);
+  const preset = speechLangPrefix(lang) === "en" ? asked?.slug : undefined;
+  const voice = asked?.slug
+    ? tutorVoice(coerceLanguageCode(speechLangPrefix(lang)), asked.gender)
+    : asked
+    ? asked.voice
     : tutorVoice(coerceLanguageCode(speechLangPrefix(lang)), serverTutorGender(coerceLanguageCode(speechLangPrefix(lang)), rawTutor));
   // 튜터 목소리면 그 사람의 목소리·어조 지시를 덧붙인다(lib/tutorPersona.ts, 2026-11-02) — Realtime(id·th, Voxtral 실패 때)과
   // Voxtral 참고 소리 만들기(scripts/voice-refs.mjs)가 같은 사람으로 읽게.
@@ -117,7 +123,8 @@ async function synthesize(
   const tutorWho = tutorGenderOfVoice(speechLanguage, voice);
   const character = tutorWho ? personaVoice(speechLanguage, tutorWho) : "";
   const baseDelivery = isTtsVoice(rawVoice) ? sceneSpeechInstructions(lang) : ttsSpeechInstructions(lang);
-  const delivery = character ? `${baseDelivery}\n\nThe speaker: ${character}` : baseDelivery;
+  const mood = asked?.mood ? ` Sound ${MOODS[asked.mood].say}.` : "";
+  const delivery = asked?.slug ? `${baseDelivery}${asked.place === "uk" ? " Speak with a British accent." : ""}${mood}` : character ? `${baseDelivery}\n\nThe speaker: ${character}${mood}` : `${baseDelivery}${mood}`;
   const shared = mayBeShared(request, rawVoice);
 
   // 목소리 후보 Voxtral(점검 사용자만, 2026-11-01 — 통화 원가 낮추기 비교): x-tts-engine: voxtral, 목소리는 x-tts-voxtral-voice(slug·id),
@@ -141,11 +148,11 @@ async function synthesize(
   const forcedEngine = trialValue(request, "x-tts-engine");
   // 가나 한 박자(あ, きゃ)를 튜터 목소리에 맡기면 다른 문장을 지어 낸다. 그 소리만 읽는 엔진으로 보낸다.
   const kanaMora = isKanaMora(spoken);
-  if (reference && voxtralEnabled() && !kanaMora && forcedEngine !== "realtime") {
+  if ((reference || preset) && voxtralEnabled() && !kanaMora && forcedEngine !== "realtime") {
     const started = Date.now();
     try {
       // 점검 사용자는 x-tts-voxtral-speed로 빠르기를 견줘 볼 수 있다.
-      const audio = await voxtralStream({ text: spoken, refAudio: reference, speed: voxtralSpeed(trialValue(request, "x-tts-voxtral-speed") || (speed !== 1 ? String(speed) : undefined)) });
+      const audio = await voxtralStream({ text: speechLanguage === "en" ? withMoodTag(spoken, asked?.mood) : spoken, ...(preset ? { voice: preset } : { refAudio: reference ?? undefined }), speed: voxtralSpeed(trialValue(request, "x-tts-voxtral-speed") || (speed !== 1 ? String(speed) : undefined)) });
       if (wantsTrialReport(request)) {
         const chunks: Uint8Array[] = [];
         const reader = audio.getReader();

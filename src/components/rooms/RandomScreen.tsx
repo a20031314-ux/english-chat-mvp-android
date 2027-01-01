@@ -162,7 +162,7 @@ export function RandomScreen({ ui, locale, targetLanguage }: { ui: UICopy; local
               type="button"
               disabled={busy || !status.verifyReady || !portoneClientReady()}
               onClick={() => void verify()}
-              className="w-full rounded-xl bg-platinum px-4 py-3 text-chat font-semibold text-black hover:bg-platinum-hover disabled:opacity-40"
+              className="w-full rounded-xl bg-act px-4 py-3 text-chat font-semibold text-white hover:bg-act-hover disabled:opacity-40"
             >
               🔞 {t.randomVerify}
             </button>
@@ -222,7 +222,7 @@ export function RandomScreen({ ui, locale, targetLanguage }: { ui: UICopy; local
               <button
                 type="button"
                 onClick={() => start("chat")}
-                className="w-full rounded-xl bg-platinum px-4 py-3 text-chat font-semibold text-black hover:bg-platinum-hover"
+                className="w-full rounded-xl bg-act px-4 py-3 text-chat font-semibold text-white hover:bg-act-hover"
               >
                 💬 {phase.kind === "found" && phase.match.mode === "chat" ? t.randomNext : t.randomChat}
               </button>
