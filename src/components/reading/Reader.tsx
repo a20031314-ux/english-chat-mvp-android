@@ -7,7 +7,7 @@ import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { WordCard } from "@/components/reading/WordCard";
 import type { Locale, UICopy } from "@/lib/copy";
 import { loadBook } from "@/lib/reading/lookup";
-import { finishPart, keepSpot, loadPiece, nextPart, partOf, readKorean, readPlace, segmentsOf, writeKorean, type Piece, type ReadLine, type Work } from "@/lib/reading/reading";
+import { finishPart, keepSpot, loadPiece, nextPart, partOf, readPlace, segmentsOf, type Piece, type ReadLine, type Work } from "@/lib/reading/reading";
 
 /** 누른 낱말 — s번째 문장의 at 자리, 주석 위면 note. */
 export type Pick = { s: number; at: number; form: string; note: number | null };
@@ -17,7 +17,6 @@ export function Reader({ id, start, ui, locale, onNext, onClose }: { id: string;
   const part = partOf(id)!;
   const [piece, setPiece] = useState<Piece | "failed" | null>(null);
   const [tries, setTries] = useState(0);
-  const [korean, setKorean] = useState(readKorean);
   const [pick, setPick] = useState<Pick | null>(null);
   const [from] = useState(() => {
     const { now } = readPlace();
@@ -99,22 +98,6 @@ export function Reader({ id, start, ui, locale, onNext, onClose }: { id: string;
         <h2 dir="ltr" lang="en" className="min-w-0 flex-1 truncate text-chat font-semibold text-ink rtl:text-end">
           {part.work.title}
         </h2>
-        {/* 미리 써 둔 해석은 한국어뿐 — 다른 앱 언어는 낱말을 누르면 그 문장의 번역이 나온다. */}
-        {locale === "ko" ? (
-          <button
-            type="button"
-            role="switch"
-            aria-checked={korean}
-            data-read-korean
-            onClick={() => {
-              setKorean(!korean);
-              writeKorean(!korean);
-            }}
-            className={`min-h-11 shrink-0 px-2 text-chat ${korean ? "font-bold text-pick" : "text-slate-400"}`}
-          >
-            {ui.translation}
-          </button>
-        ) : null}
       </header>
       {piece === "failed" ? (
         <button
@@ -142,9 +125,10 @@ export function Reader({ id, start, ui, locale, onNext, onClose }: { id: string;
                   const first = firsts[index]!;
                   const mine = pick && pick.s >= first && pick.s < first + paragraph.length ? pick : null;
                   return (
-                    <div key={index} className="flex flex-col gap-2">
+                    <div key={`${id}:${index}`}>
                       <Paragraph lines={paragraph} first={first} s={mine?.s ?? -1} at={mine?.at ?? -1} />
-                      {locale === "ko" && korean ? <p className="text-chat leading-relaxed text-slate-400">{paragraph.map((line) => line.k).join(" ")}</p> : null}
+                      {/* 미리 써 둔 해석은 한국어뿐 — 다른 앱 언어는 낱말을 누르면 그 문장의 번역이 나온다. */}
+                      {locale === "ko" ? <Korean text={paragraph.map((line) => line.k).join(" ")} label={ui.translation} /> : null}
                     </div>
                   );
                 })}
@@ -184,6 +168,19 @@ const nextName = (id: string): string => {
   const part = partOf(id)!;
   return part.index > 0 ? (part.title ?? part.first) : part.work.title;
 };
+
+/** 문단의 해석 — 접혀 있다가 꺾쇠를 누르면 그 문단 것만. 글을 다시 열면 모두 접힌다. */
+function Korean({ text, label }: { text: string; label: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      {open ? <p className="mt-2 text-chat leading-relaxed text-slate-400">{text}</p> : null}
+      <button type="button" data-read-korean aria-label={label} title={label} aria-expanded={open} onClick={() => setOpen(!open)} className="-mb-4 -ms-3 grid size-11 place-items-center text-slate-400 hover:text-white">
+        <LineIcon name="down" className={`size-5 ${open ? "rotate-180" : ""}`} />
+      </button>
+    </>
+  );
+}
 
 /** 문단 — 낱말마다 누를 자리. 고른 것이 바뀐 문단만 다시 그린다. */
 const Paragraph = memo(function Paragraph({ lines, first, s, at }: { lines: ReadLine[]; first: number; s: number; at: number }) {

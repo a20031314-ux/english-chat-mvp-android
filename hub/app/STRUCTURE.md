@@ -67,7 +67,7 @@
 │
 ├ 읽기 reading(영어만) ─ reading/ReadingTab — 읽던 글 카드(readPlace.v1 이 폰, readingNow) · [문학 | 독서 | 뉴스 | 논문] 표지 · 수준·주제·단어·문법 고르기(PeekLayer 시트, reading.ts findWorks·choicesOf)
 │          ├ 여러 편인 작품 → 차례(Plain + GoRow) → Reader
-│          └ Reader 전체 화면(public/reading/<작품>-<번호>.json) — 낱말 누르기 = 아래 작은 사전 WordCard(뜻 차례: 글에 써 둔 주석·낱말 뜻 → 단어 사전 lookup.ts → 서버 curriculum/words·vocab/gloss, 아래에 그 문장의 사전 주석 DictNotes) · [번역](readKorean.v1, 한국어 앱만) · 글 끝 출처(기사는 맨 위에도 Byline) → 다음 글
+│          └ Reader 전체 화면(public/reading/<작품>-<번호>.json) — 낱말 누르기 = 아래 작은 사전 WordCard(뜻 차례: 글에 써 둔 주석·낱말 뜻 → 단어 사전 lookup.ts → 서버 curriculum/words·vocab/gloss, 아래에 그 문장의 사전 주석 DictNotes) · 문단 아래 꺾쇠를 펴면 그 문단의 번역(저장 안 함, 한국어 앱만) · 글 끝 출처(기사는 맨 위에도 Byline) → 다음 글
 │               책갈피 = 저장한 단어 + 그 문장(vocabulary.ts SavedLine) → MY 저장한 단어 → openReading으로 그 문장에
 │          뉴스는 서버가 하루 한 편(예약 작업 /api/reading/news/make → server/newsMake.ts → /api/reading/news, 목록 readNews.v1 이 폰, 운영자 /ops 뉴스)도 더한다. 그 밖의 자료는 scripts/reading/works/*.txt(영어·해석·낱말·주석) → scripts/reading/build.mjs가 만든다. 사전에 없는 낱말이 있으면 CI가 막는다(vocab-bank/missing.mjs --check).
 │          뉴스의 새 낱말은 서버 wordGrow.ts가 카드로 더함(wordsgrow:v1) → /api/curriculum/words?grown=1 → curriculum/grownWords.ts가 사전·사전 주석·읽기 낱말 찾기에 붙임

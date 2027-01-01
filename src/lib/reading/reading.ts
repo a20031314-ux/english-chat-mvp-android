@@ -270,20 +270,3 @@ export function clearReading(): void {
     // 막혀 있으면 남긴 것도 없다.
   }
 }
-
-const KOREAN_KEY = "readKorean.v1";
-/** 문단 아래 한국어 해석 — 켠 적이 없으면 꺼짐(먼저 영어로 읽게). */
-export function readKorean(): boolean {
-  try {
-    return globalThis.localStorage?.getItem(KOREAN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-export function writeKorean(on: boolean): void {
-  try {
-    globalThis.localStorage?.setItem(KOREAN_KEY, on ? "1" : "0");
-  } catch {
-    // 이번에만.
-  }
-}
