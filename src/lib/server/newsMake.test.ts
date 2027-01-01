@@ -71,6 +71,15 @@ test("걸린 문장은 한 번만 다시 쓰고, 또 걸리면 기사를 버림"
   assert.deepEqual(await makeNews(meter), { stopped: "no candidates" });
 });
 
+test("해 볼 몫을 다 쓴 뒤에는 모델을 부르지 않음, 검사 재기는 따로 한 번", async () => {
+  fresh = [post(8)];
+  await kvSetJson("news:v1:tries:trial", 16);
+  assert.deepEqual(await makeNews(meter), { stopped: "enough tries" });
+  await kvDelete(["news:v1:probe"]);
+  assert.deepEqual(await makeNews(meter), { stopped: "probe" });
+  assert.deepEqual(calls, ["judge"]);
+});
+
 test("멈추기와 내리기 — 내린 기사는 다시 올라오지 않음", async () => {
   fresh = [post(6)];
   await switchNews(true);
@@ -88,7 +97,9 @@ test("올린 기사의 낱말은 한 번만 본다", async () => {
   await makeNews(meter);
   calls = [];
   // 기사 낱말이 모두 사전에 있어 모델을 부르지 않는다.
-  assert.deepEqual(await growNews(meter), { from: "gv7", grown: [] });
+  // 시험 동안(안 보이는 기사)에는 사전에 넣지 않는다.
   assert.equal(await growNews(meter), null);
+  assert.deepEqual(await growNews(meter, true), { from: "gv7", grown: [] });
+  assert.equal(await growNews(meter, true), null);
   assert.deepEqual(calls, []);
 });

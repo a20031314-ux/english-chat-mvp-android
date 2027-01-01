@@ -20581,7 +20581,11 @@
         "src/lib/server/newsMake.ts"
       ],
       "head": "94a84cdc3",
-      "status": "open"
+      "status": "고침",
+      "by": "1",
+      "note": "",
+      "until": "",
+      "answeredAt": "2027-01-01 17:28"
     },
     {
       "id": "a270101-watch-4",
@@ -20595,7 +20599,11 @@
         "src/lib/server/newsMake.ts"
       ],
       "head": "94a84cdc3",
-      "status": "open"
+      "status": "고침",
+      "by": "1",
+      "note": "",
+      "until": "",
+      "answeredAt": "2027-01-01 17:28"
     },
     {
       "id": "a270101-watch-5",
@@ -20609,7 +20617,11 @@
         "src/app/api/reading/news/route.ts"
       ],
       "head": "94a84cdc3",
-      "status": "open"
+      "status": "해당없음",
+      "by": "1",
+      "note": "공개 조건(CC BY) 기사와 토큰 수뿐이라 숨길 것이 없고, 뉴스를 켜면 404가 됨. 켜기 전 글을 읽어 보는 길이라 그때까지 둠",
+      "until": "",
+      "answeredAt": "2027-01-01 17:28"
     },
     {
       "id": "a270101-1-11",
