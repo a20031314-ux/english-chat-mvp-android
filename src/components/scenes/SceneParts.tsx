@@ -151,12 +151,3 @@ export function LineText({ pieces }: { pieces: readonly Piece[] }) {
     </span>
   );
 }
-
-/** 본 영상 — 그림 오른쪽 위 ✓(그림 칸은 relative). */
-export function SeenMark({ label }: { label: string }) {
-  return (
-    <span role="img" aria-label={label} title={label} className="absolute end-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-black/70 text-note font-bold text-white">
-      ✓
-    </span>
-  );
-}

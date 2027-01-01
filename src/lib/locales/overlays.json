@@ -55,9 +55,6 @@
     "roleplayOwnLineOpen": "自分の文を言ってみる",
     "roleplayOwnLinePlaceholder": "練習する文を入力",
     "roleplayOwnLineUse": "練習",
-    "askPlaceholder": "この部分について質問",
-    "askSentencePlaceholder": "この文について質問",
-    "askFollowUpPlaceholder": "続けて質問",
     "askSend": "質問",
     "askLoading": "回答を書いています…",
     "askFailed": "回答を受け取れませんでした。もう一度お試しください。",
@@ -756,7 +753,6 @@
     "sceneGroupReport": "取材",
     "sceneGroupClothes": "服・天気",
     "sceneGroupLearning": "習いごと",
-    "sceneSeen": "視聴済み",
     "sceneGroupCoworker": "職場の同僚",
     "sceneGroupHome": "家・料理",
     "sceneGroupSights": "観光",
@@ -794,9 +790,9 @@
     "readInversion": "倒置",
     "readFailed": "文章を読み込めませんでした。タップしてもう一度お試しください。",
     "readNext": "次の文章",
-    "readDone": "読了",
     "readNoMeaning": "意味が見つかりませんでした。",
-    "readChanged": "原文から一部を抜粋し、引用記号を省いています。翻訳と注釈は原文にはありません。"
+    "readChanged": "原文から一部を抜粋し、引用記号を省いています。翻訳と注釈は原文にはありません。",
+    "learnedMark": "学習済み"
   },
   "zh": {
     "paywallNativeOnly": "请在应用内订阅。用同一账号登录，网页版也能照常使用。",
@@ -854,9 +850,6 @@
     "roleplayOwnLineOpen": "说说自己的句子",
     "roleplayOwnLinePlaceholder": "输入要练习的句子",
     "roleplayOwnLineUse": "练习",
-    "askPlaceholder": "就这部分提问",
-    "askSentencePlaceholder": "就这句话提问",
-    "askFollowUpPlaceholder": "继续提问",
     "askSend": "提问",
     "askLoading": "正在写回答…",
     "askFailed": "没收到回答，请重试。",
@@ -1555,7 +1548,6 @@
     "sceneGroupReport": "采访",
     "sceneGroupClothes": "穿衣和天气",
     "sceneGroupLearning": "上课和训练",
-    "sceneSeen": "已看",
     "sceneGroupCoworker": "同事",
     "sceneGroupHome": "家里和做饭",
     "sceneGroupSights": "观光",
@@ -1593,9 +1585,9 @@
     "readInversion": "倒装",
     "readFailed": "文章加载失败。点按重试。",
     "readNext": "下一篇",
-    "readDone": "已读",
     "readNoMeaning": "没有找到释义。",
-    "readChanged": "节选自原文，并去掉了引用标记。翻译和注释不属于原文。"
+    "readChanged": "节选自原文，并去掉了引用标记。翻译和注释不属于原文。",
+    "learnedMark": "已学习"
   },
   "vi": {
     "paywallNativeOnly": "Đăng ký trong ứng dụng. Đăng nhập cùng tài khoản là gói của bạn dùng được cả trên web.",
@@ -1655,9 +1647,6 @@
     "roleplayOwnLineOpen": "Nói câu của riêng bạn",
     "roleplayOwnLinePlaceholder": "Nhập câu để luyện",
     "roleplayOwnLineUse": "Luyện",
-    "askPlaceholder": "Hỏi về phần này",
-    "askSentencePlaceholder": "Hỏi về câu này",
-    "askFollowUpPlaceholder": "Hỏi tiếp",
     "askSend": "Hỏi",
     "askLoading": "Đang viết câu trả lời…",
     "askFailed": "Không nhận được câu trả lời. Vui lòng thử lại.",
@@ -2357,7 +2346,6 @@
     "sceneGroupReport": "Phóng sự",
     "sceneGroupClothes": "Quần áo & thời tiết",
     "sceneGroupLearning": "Lớp học & tập luyện",
-    "sceneSeen": "Đã xem",
     "sceneGroupCoworker": "Đồng nghiệp",
     "sceneGroupHome": "Nhà cửa & nấu ăn",
     "sceneGroupSights": "Tham quan",
@@ -2395,9 +2383,9 @@
     "readInversion": "Đảo ngữ",
     "readFailed": "Không tải được bài đọc. Chạm để thử lại.",
     "readNext": "Bài tiếp theo",
-    "readDone": "Đã đọc",
     "readNoMeaning": "Không tìm thấy nghĩa.",
-    "readChanged": "Trích từ bản gốc, đã bỏ ký hiệu trích dẫn. Bản dịch và chú thích không có trong bản gốc."
+    "readChanged": "Trích từ bản gốc, đã bỏ ký hiệu trích dẫn. Bản dịch và chú thích không có trong bản gốc.",
+    "learnedMark": "Đã học"
   },
   "fr": {
     "paywallNativeOnly": "Abonnez-vous dans l’app. Connectez-vous avec le même compte et votre formule marche aussi ici, sur le web.",
@@ -2459,9 +2447,6 @@
     "roleplayOwnLineOpen": "Dire une phrase à toi",
     "roleplayOwnLinePlaceholder": "Saisis une phrase à travailler",
     "roleplayOwnLineUse": "S’entraîner",
-    "askPlaceholder": "Pose une question sur ce passage",
-    "askSentencePlaceholder": "Pose une question sur cette phrase",
-    "askFollowUpPlaceholder": "Pose une autre question",
     "askSend": "Demander",
     "askLoading": "Rédaction de la réponse…",
     "askFailed": "Impossible d’obtenir une réponse. Réessaie.",
@@ -3161,7 +3146,6 @@
     "sceneGroupReport": "Reportages",
     "sceneGroupClothes": "Vêtements et météo",
     "sceneGroupLearning": "Cours et entraînement",
-    "sceneSeen": "Déjà vu",
     "sceneGroupCoworker": "Collègues",
     "sceneGroupHome": "Maison et cuisine",
     "sceneGroupSights": "Visites touristiques",
@@ -3199,9 +3183,9 @@
     "readInversion": "Inversion",
     "readFailed": "Le texte n'a pas pu se charger. Touchez pour réessayer.",
     "readNext": "Texte suivant",
-    "readDone": "Lu",
     "readNoMeaning": "Aucun sens trouvé.",
-    "readChanged": "Extrait, sans les appels de citation. La traduction et les notes ne font pas partie de l'original."
+    "readChanged": "Extrait, sans les appels de citation. La traduction et les notes ne font pas partie de l'original.",
+    "learnedMark": "Étudié"
   },
   "it": {
     "billingClose": "Chiudi",
@@ -3273,7 +3257,6 @@
     "discoverYoutubeUnavailable": "La ricerca YouTube non è ancora attiva. Puoi comunque incollare un URL per studiare.",
     "exploreFailed": "Non riesco a caricare l’analisi. Riprova.",
     "exploreLoading": "Sto analizzando la frase...",
-    "exploreMeaningHere": "In questa frase",
     "headerImportPoints": "{remaining} punti",
     "homeTabChat": "Chat",
     "homeTabVideo": "Video",
@@ -3394,9 +3377,6 @@
     "roleplayOwnLineOpen": "Di’ una frase tua",
     "roleplayOwnLinePlaceholder": "Scrivi una frase da allenare",
     "roleplayOwnLineUse": "Allenati",
-    "askPlaceholder": "Chiedi di questa parte",
-    "askSentencePlaceholder": "Chiedi di questa frase",
-    "askFollowUpPlaceholder": "Fai un’altra domanda",
     "askSend": "Chiedi",
     "askLoading": "Sto scrivendo la risposta…",
     "askFailed": "Nessuna risposta ricevuta. Riprova.",
@@ -4097,7 +4077,6 @@
     "sceneGroupReport": "Reportage",
     "sceneGroupClothes": "Vestiti e meteo",
     "sceneGroupLearning": "Corsi e allenamento",
-    "sceneSeen": "Già visto",
     "sceneGroupCoworker": "Colleghi",
     "sceneGroupHome": "Casa e cucina",
     "sceneGroupSights": "Visite turistiche",
@@ -4137,9 +4116,9 @@
     "readInversion": "Inversione",
     "readFailed": "Impossibile caricare il testo. Tocca per riprovare.",
     "readNext": "Testo successivo",
-    "readDone": "Letto",
     "readNoMeaning": "Significato non trovato.",
-    "readChanged": "Estratto senza i rimandi alle citazioni. La traduzione e le note non fanno parte dell'originale."
+    "readChanged": "Estratto senza i rimandi alle citazioni. La traduzione e le note non fanno parte dell'originale.",
+    "learnedMark": "Studiato"
   },
   "pt": {
     "paywallNativeOnly": "Subscreva na app. Inicie sessão com a mesma conta e o seu plano funciona também aqui na web.",
@@ -4200,9 +4179,6 @@
     "roleplayOwnLineOpen": "Dizer uma frase sua",
     "roleplayOwnLinePlaceholder": "Digite uma frase para praticar",
     "roleplayOwnLineUse": "Praticar",
-    "askPlaceholder": "Pergunte sobre esta parte",
-    "askSentencePlaceholder": "Pergunte sobre esta frase",
-    "askFollowUpPlaceholder": "Fazer outra pergunta",
     "askSend": "Perguntar",
     "askLoading": "Escrevendo a resposta…",
     "askFailed": "Não foi possível obter resposta. Tente de novo.",
@@ -4902,7 +4878,6 @@
     "sceneGroupReport": "Reportagens",
     "sceneGroupClothes": "Roupas e clima",
     "sceneGroupLearning": "Aulas e treino",
-    "sceneSeen": "Já visto",
     "sceneGroupCoworker": "Colegas de trabalho",
     "sceneGroupHome": "Casa e cozinha",
     "sceneGroupSights": "Passeios turísticos",
@@ -4940,9 +4915,9 @@
     "readInversion": "Inversão",
     "readFailed": "Não foi possível carregar o texto. Toque para tentar de novo.",
     "readNext": "Próximo texto",
-    "readDone": "Lido",
     "readNoMeaning": "Significado não encontrado.",
-    "readChanged": "Trecho sem as marcas de citação. A tradução e as notas não fazem parte do original."
+    "readChanged": "Trecho sem as marcas de citação. A tradução e as notas não fazem parte do original.",
+    "learnedMark": "Estudado"
   },
   "ru": {
     "billingClose": "Закрыть",
@@ -5014,7 +4989,6 @@
     "discoverYoutubeUnavailable": "Поиск YouTube ещё не настроен. Можно вставить ссылку и учиться по ней.",
     "exploreFailed": "Не удалось загрузить разбор. Попробуйте ещё раз.",
     "exploreLoading": "Анализируем это предложение...",
-    "exploreMeaningHere": "В этом предложении",
     "headerImportPoints": "{remaining} баллов",
     "insightComparison": "Похоже, но не то же самое",
     "insightExamples": "Больше примеров",
@@ -5133,9 +5107,6 @@
     "roleplayOwnLineOpen": "Сказать свою фразу",
     "roleplayOwnLinePlaceholder": "Введите фразу для тренировки",
     "roleplayOwnLineUse": "Тренировать",
-    "askPlaceholder": "Спросить об этой части",
-    "askSentencePlaceholder": "Спросить об этом предложении",
-    "askFollowUpPlaceholder": "Задать ещё вопрос",
     "askSend": "Спросить",
     "askLoading": "Пишем ответ…",
     "askFailed": "Не удалось получить ответ. Попробуйте ещё раз.",
@@ -5836,7 +5807,6 @@
     "sceneGroupReport": "Репортажи",
     "sceneGroupClothes": "Одежда и погода",
     "sceneGroupLearning": "Занятия и тренировки",
-    "sceneSeen": "Просмотрено",
     "sceneGroupCoworker": "Коллеги",
     "sceneGroupHome": "Дом и готовка",
     "sceneGroupSights": "Достопримечательности",
@@ -5876,9 +5846,9 @@
     "readInversion": "Инверсия",
     "readFailed": "Не удалось загрузить текст. Нажмите, чтобы повторить.",
     "readNext": "Следующий текст",
-    "readDone": "Прочитано",
     "readNoMeaning": "Значение не найдено.",
-    "readChanged": "Отрывок без ссылок на источники. Перевода и примечаний в оригинале нет."
+    "readChanged": "Отрывок без ссылок на источники. Перевода и примечаний в оригинале нет.",
+    "learnedMark": "Изучено"
   },
   "id": {
     "paywallNativeOnly": "Berlangganan di aplikasi. Masuk dengan akun yang sama, paketmu juga berlaku di web.",
@@ -5940,9 +5910,6 @@
     "roleplayOwnLineOpen": "Ucapkan kalimatmu sendiri",
     "roleplayOwnLinePlaceholder": "Ketik kalimat untuk dilatih",
     "roleplayOwnLineUse": "Latihan",
-    "askPlaceholder": "Tanya soal bagian ini",
-    "askSentencePlaceholder": "Tanya soal kalimat ini",
-    "askFollowUpPlaceholder": "Tanya lagi",
     "askSend": "Tanya",
     "askLoading": "Menulis jawaban…",
     "askFailed": "Jawaban tidak didapat. Coba lagi.",
@@ -6642,7 +6609,6 @@
     "sceneGroupReport": "Liputan",
     "sceneGroupClothes": "Pakaian & cuaca",
     "sceneGroupLearning": "Kelas & latihan",
-    "sceneSeen": "Sudah ditonton",
     "sceneGroupCoworker": "Rekan kerja",
     "sceneGroupHome": "Rumah & memasak",
     "sceneGroupSights": "Wisata",
@@ -6680,9 +6646,9 @@
     "readInversion": "Inversi",
     "readFailed": "Teks gagal dimuat. Ketuk untuk mencoba lagi.",
     "readNext": "Bacaan berikutnya",
-    "readDone": "Sudah dibaca",
     "readNoMeaning": "Arti tidak ditemukan.",
-    "readChanged": "Cuplikan tanpa tanda kutipan. Terjemahan dan catatan bukan bagian dari teks asli."
+    "readChanged": "Cuplikan tanpa tanda kutipan. Terjemahan dan catatan bukan bagian dari teks asli.",
+    "learnedMark": "Sudah dipelajari"
   },
   "ar": {
     "paywallNativeOnly": "اشترك من التطبيق. سجّل الدخول بالحساب نفسه وستعمل خطتك هنا على الويب أيضًا.",
@@ -6740,9 +6706,6 @@
     "roleplayOwnLineOpen": "قل جملة من عندك",
     "roleplayOwnLinePlaceholder": "اكتب جملة للتدرّب عليها",
     "roleplayOwnLineUse": "تدرّب",
-    "askPlaceholder": "اسأل عن هذا الجزء",
-    "askSentencePlaceholder": "اسأل عن هذه الجملة",
-    "askFollowUpPlaceholder": "اسأل سؤالًا آخر",
     "askSend": "اسأل",
     "askLoading": "جارٍ كتابة الإجابة…",
     "askFailed": "تعذّر الحصول على إجابة. حاول مرة أخرى.",
@@ -7441,7 +7404,6 @@
     "sceneGroupReport": "التغطية الصحفية",
     "sceneGroupClothes": "الملابس والطقس",
     "sceneGroupLearning": "الدروس والتدريب",
-    "sceneSeen": "تمت المشاهدة",
     "sceneGroupCoworker": "زملاء العمل",
     "sceneGroupHome": "البيت والطبخ",
     "sceneGroupSights": "زيارة المعالم",
@@ -7479,9 +7441,9 @@
     "readInversion": "التقديم والتأخير",
     "readFailed": "تعذّر تحميل النص. اضغط للمحاولة مرة أخرى.",
     "readNext": "النص التالي",
-    "readDone": "تمت قراءته",
     "readNoMeaning": "لم يُعثر على المعنى.",
-    "readChanged": "مقتطف من الأصل بعد حذف علامات الاقتباس. الترجمة والملاحظات ليست من النص الأصلي."
+    "readChanged": "مقتطف من الأصل بعد حذف علامات الاقتباس. الترجمة والملاحظات ليست من النص الأصلي.",
+    "learnedMark": "تمت دراسته"
   },
   "th": {
     "paywallNativeOnly": "สมัครสมาชิกในแอป เข้าสู่ระบบด้วยบัญชีเดียวกันแล้วใช้แพ็กเกจบนเว็บได้เลย",
@@ -7539,9 +7501,6 @@
     "roleplayOwnLineOpen": "พูดประโยคของคุณเอง",
     "roleplayOwnLinePlaceholder": "พิมพ์ประโยคที่จะฝึก",
     "roleplayOwnLineUse": "ฝึก",
-    "askPlaceholder": "ถามเกี่ยวกับส่วนนี้",
-    "askSentencePlaceholder": "ถามเกี่ยวกับประโยคนี้",
-    "askFollowUpPlaceholder": "ถามต่อ",
     "askSend": "ถาม",
     "askLoading": "กำลังเขียนคำตอบ…",
     "askFailed": "ไม่ได้รับคำตอบ โปรดลองอีกครั้ง",
@@ -8240,7 +8199,6 @@
     "sceneGroupReport": "ทำข่าว",
     "sceneGroupClothes": "เสื้อผ้าและอากาศ",
     "sceneGroupLearning": "เรียนและฝึก",
-    "sceneSeen": "ดูแล้ว",
     "sceneGroupCoworker": "เพื่อนร่วมงาน",
     "sceneGroupHome": "บ้านและทำอาหาร",
     "sceneGroupSights": "เที่ยวชมสถานที่",
@@ -8278,9 +8236,9 @@
     "readInversion": "การสลับตำแหน่ง",
     "readFailed": "โหลดบทความไม่สำเร็จ แตะเพื่อลองอีกครั้ง",
     "readNext": "บทความถัดไป",
-    "readDone": "อ่านแล้ว",
     "readNoMeaning": "ไม่พบความหมาย",
-    "readChanged": "คัดบางส่วนจากต้นฉบับและตัดเครื่องหมายอ้างอิงออก คำแปลและหมายเหตุไม่ได้อยู่ในต้นฉบับ"
+    "readChanged": "คัดบางส่วนจากต้นฉบับและตัดเครื่องหมายอ้างอิงออก คำแปลและหมายเหตุไม่ได้อยู่ในต้นฉบับ",
+    "learnedMark": "เรียนแล้ว"
   },
   "hi": {
     "paywallNativeOnly": "सदस्यता ऐप में लें। उसी खाते से साइन इन करें, तो आपका प्लान यहाँ वेब पर भी चलेगा।",
@@ -8338,9 +8296,6 @@
     "roleplayOwnLineOpen": "अपना वाक्य बोलकर देखें",
     "roleplayOwnLinePlaceholder": "अभ्यास के लिए वाक्य लिखें",
     "roleplayOwnLineUse": "अभ्यास करें",
-    "askPlaceholder": "इस हिस्से के बारे में पूछें",
-    "askSentencePlaceholder": "इस वाक्य के बारे में पूछें",
-    "askFollowUpPlaceholder": "आगे पूछें",
     "askSend": "पूछें",
     "askLoading": "जवाब लिखा जा रहा है…",
     "askFailed": "जवाब नहीं मिला। फिर से कोशिश करें।",
@@ -9039,7 +8994,6 @@
     "sceneGroupReport": "रिपोर्टिंग",
     "sceneGroupClothes": "कपड़े और मौसम",
     "sceneGroupLearning": "क्लास और अभ्यास",
-    "sceneSeen": "देखा हुआ",
     "sceneGroupCoworker": "सहकर्मी",
     "sceneGroupHome": "घर और खाना",
     "sceneGroupSights": "घूमना-फिरना",
@@ -9077,8 +9031,8 @@
     "readInversion": "व्युत्क्रम",
     "readFailed": "पाठ लोड नहीं हुआ। फिर से कोशिश करने के लिए टैप करें।",
     "readNext": "अगला पाठ",
-    "readDone": "पढ़ लिया",
     "readNoMeaning": "अर्थ नहीं मिला।",
-    "readChanged": "मूल से चुना गया अंश, उद्धरण चिह्न हटाए गए हैं। अनुवाद और टिप्पणियाँ मूल में नहीं हैं।"
+    "readChanged": "मूल से चुना गया अंश, उद्धरण चिह्न हटाए गए हैं। अनुवाद और टिप्पणियाँ मूल में नहीं हैं।",
+    "learnedMark": "पढ़ लिया"
   }
 }

@@ -18,7 +18,7 @@ export function VocabSenseList({
       <SenseRow sense={primary} listenLabel={listenLabel} />
       {rest.length > 0 ? (
         <div className="mt-3">
-          <p className="text-[11px] font-semibold tracking-wide text-slate-500">
+          <p className="text-note font-semibold text-slate-400">
             {otherLabel}
           </p>
           <ul className="mt-1.5 space-y-2">
@@ -43,9 +43,9 @@ function SenseRow({
 }) {
   return (
     <div>
-      <p className="text-sm leading-relaxed text-slate-100">
+      <p className="text-chat leading-relaxed text-ink">
         {sense.partOfSpeech ? (
-          <span className="me-2 text-[11px] uppercase tracking-wide text-slate-500">
+          <span className="me-2 text-note text-slate-400">
             {sense.partOfSpeech}
           </span>
         ) : null}
@@ -53,7 +53,7 @@ function SenseRow({
       </p>
       {sense.example ? (
         <div className="mt-1 flex items-start gap-2">
-          <p dir="auto" className="min-w-0 flex-1 text-xs leading-relaxed text-slate-500">
+          <p dir="auto" className="min-w-0 flex-1 text-note leading-relaxed text-slate-400">
             {sense.example}
           </p>
           {listenLabel ? (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SeenMark } from "@/components/scenes/SceneParts";
+import { LEARNED_TEXT, LearnedMark } from "@/components/Controls";
 import { ScenePlayer } from "@/components/scenes/ScenePlayer";
 import { TabTitle } from "@/components/TabIcons";
 import type { Locale, UICopy } from "@/lib/copy";
@@ -10,7 +10,7 @@ import { CLIPS, clipOf, GROUPS, openClip, PURPOSES, readPlace, stillOf, type Gro
 
 /**
  * 영상 회화 탭(영어만) — 맨 위 큰 그림 하나가 지금 볼 영상(보던 것, 없으면 첫 영상), 아래로 분야를 고르면(처음엔 보던 영상의 분야) 작은 묶음마다 그림 줄.
- * 제목은 그 영상에 나오는 말을 영어 그대로, 본 영상은 그림에 ✓. 점수·개수·진척 표시는 두지 않는다.
+ * 제목은 그 영상에 나오는 말을 영어 그대로, 본 영상은 학습함 표시. 점수·개수·진척 표시는 두지 않는다.
  */
 export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
   const [place, setPlace] = useState(readPlace);
@@ -108,9 +108,9 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
                           <span className="relative block">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={stillOf(clip.id)} alt="" loading="lazy" className={`aspect-video w-full rounded-xl object-cover ${seen ? "opacity-50" : ""}`} />
-                            {seen ? <SeenMark label={ui.sceneSeen} /> : null}
+                            {seen ? <LearnedMark label={ui.learnedMark} className="absolute end-2 top-2" /> : null}
                           </span>
-                          <span dir="ltr" lang="en" className={`mt-2 block text-body rtl:text-end ${seen ? "text-slate-500" : "text-slate-200"}`}>
+                          <span dir="ltr" lang="en" className={`mt-2 block text-body rtl:text-end ${seen ? LEARNED_TEXT : "text-slate-200"}`}>
                             {clip.say}
                           </span>
                         </button>
