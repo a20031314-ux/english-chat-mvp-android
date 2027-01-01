@@ -164,6 +164,24 @@
       "_설명": "세션마다 보이는 것(native) 밖의 광고 노출 — 쓰는 날 하루 어림. when my = 퀴즈를 쓰는 날만 · any = 쓰는 날 모두 · room = 말하는 방을 쓰는 날만. 코드에 있는 자리만(hub/app/ADS.md). interstitial은 끝 화면을 닫는 횟수로, 하루 횟수에서 함께 잘린다."
     },
     {
+      "format": "native",
+      "perActiveDay": 2,
+      "when": "any",
+      "what": "탭 맨 아래(exam · talk · scenes · reading · my) — 쓰는 날 두세 탭을 열고 그중 일부만 끝까지 내림(어림)"
+    },
+    {
+      "format": "native",
+      "perActiveDay": 0.8,
+      "when": "any",
+      "what": "목록과 글의 끝(exam-past · read-end · dictionary) — 어림"
+    },
+    {
+      "format": "banner",
+      "perActiveDay": 3,
+      "when": "any",
+      "what": "토익·토플 문제와 단어 풀이 화면의 빈 아래쪽(PracticeBanner) — 약 5분 풀이, AdMob이 30~60초마다 새로 고침, 자리가 있는 문제만(어림)"
+    },
+    {
       "id": "quiz-inline",
       "format": "native",
       "perActiveDay": 5,

@@ -5,6 +5,7 @@ import { ACT_BUTTON, GoRow, LineIcon } from "@/components/Controls";
 import { ChoiceQuestion } from "@/components/exam/SetQuestion";
 import { ExamLayer } from "@/components/exam/TypeMap";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
+import { PracticeBanner } from "@/components/PracticeBanner";
 import { DictionarySheet } from "@/components/studyMap/Dictionary";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { Choice, ItemExam } from "@/lib/exam/items";
@@ -155,6 +156,7 @@ export function WordPractice({ exam, words, title, ui, locale, onClose }: ExamSc
           ) : null}
         </section>
       ) : null}
+      {!ended ? <PracticeBanner questionKey={String(serial)} /> : null}
       {open ? <DictionarySheet ui={ui} language="en" locale={locale} word={open} title={ui.dictionaryTitle} above onClose={() => setOpen(null)} /> : null}
     </ExamLayer>
   );

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { GoRow, LEARNED_TEXT, LearnedMark, ViewTabs } from "@/components/Controls";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
+import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { ClipRow } from "@/components/scenes/SceneParts";
 import { ScenePlayer } from "@/components/scenes/ScenePlayer";
 import { onAppIntent, takeAppIntent } from "@/lib/appIntents";
@@ -126,6 +127,10 @@ export function ScenesTab({ ui, locale, onOld }: { ui: UICopy; locale: Locale; o
             ))}
           </div>
         )}
+        <div className="px-4">
+          {/* 영상 학습 목록 맨 아래 네이티브 하나 — 영상을 보는 화면에는 없음. */}
+          <NativeAdSlot feedId="scenes" slotKey="scenes-end" spaced />
+        </div>
         <p className="px-4 pt-8 text-note text-slate-400" dir="ltr">VOA Learning English</p>
       </div>
       {group ? (

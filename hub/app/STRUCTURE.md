@@ -123,7 +123,7 @@
   옛 링크 `?screen=…`는 `AppHome.tsx` `resolveTab`이 새 자리로 보낸다 — 탭을 바꾸면 여기와 새로워진 점 `guide` 칸·캡처 스크립트를 같이 본다.
 - **탭끼리는 서로를 직접 부르지 않는다.** 이동은 `appIntents` 신호(아래 자동 표)로 하고, 받는 쪽이 처리한다. 퀴즈를 그 열쇠로 열기(`quizFocus.ts` focusQuiz → 홈)와 글자 칸 열기(`lettersOpen.ts` openLettersBank → 기록)는 탭 이동과 신호를 함께 보낸다.
 - **표현 장부(`learner`)는 채팅·통화·사전 주석이 같이 쓴다.** 바꾸면 그 화면들을 다 본다. 채팅·통화 빈 화면에 할 것 카드는 두지 않는다 — 할 것은 홈 오늘의 학습 한 곳.
-- **광고**(무료·안드로이드만, 자리·설정·손익 전체는 `hub/app/ADS.md` — 자동): 네이티브는 시험 유형 구조도 끝·홈 아래·퀴즈 문제 아래·끝 화면·기록 끝(`NativeAdSlot`, 층이 맨 위일 때만), 전면은 끝 화면을 닫을 때만 하루 한 번. 배너와 앱을 열 때 광고는 없고, 시험 문제를 푸는 화면·모의고사·통화 중·채팅에는 두지 않는다. 웹은 같은 자리에 AdSense만(`WebAdSlot`).
+- **광고**(무료만, 자리·설정·손익 전체는 `hub/app/ADS.md` — 자동): 네이티브는 탭마다 맨 아래와 목록·글·한 판의 끝(`NativeAdSlot`, 층이 맨 위일 때만, 맨 아래 고정 버튼이 있는 화면에는 없음), 배너는 토익·토플 문제와 단어 풀이 화면의 아래가 넉넉히 비었을 때만(`PracticeBanner`), 전면은 끝 화면을 닫을 때만 하루 한 번. 앱을 열 때 광고는 없고, 모의고사·통화 중·채팅·영상을 보는 화면에는 두지 않는다. iOS는 `NEXT_PUBLIC_IOS_ADS=1` 빌드만. 웹은 같은 자리에 AdSense만(`WebAdSlot`).
 - **창구(웹, `src/lib/doors.ts`):** 겉은 다른 서비스, 속은 같은 앱. `call.` = Moyeo(첫 화면 Room), `talk.` = Pingo(첫 화면 사람 "🟢 지금 접속 중"), `spin.` = Spin(🎲 랜덤 탭 `random`, 웹만, 서버 스위치 `RANDOM_ENABLED`). 창구 주소의 `/`·`/<언어>` → 소개 페이지(`app/door/…`), `?screen=`이 붙으면 창구 모드.
 - **다시 켤 때 하던 자리로**(`lib/resumeSpot.ts` resumeSpot.v1 이 폰): 하단 탭·퀴즈 화면·기록의 보던 칸·열어 둔 소재 수업을 남겨, 1시간 안이면 그 자리로. 주소 ?screen·창구가 앞선다.
 - **앱을 켠 직후에는 사용자 id가 아직 없다**(RevenueCat이 줌): 첫 화면에서 서버 기록을 읽는 곳은 `lib/billing/useIdentity.ts`가 null이면 기다린다. 기록을 못 읽으면 빈 화면이나 첫 측정이 아니라 [다시 시도](`NotebookSection` LoadAgain).
@@ -237,10 +237,10 @@
 - 다른 영역이 씀: `account/AccountCard` ← 여러 영역 10곳 · `account/ProfileFacts` ← 회화 탭, 사람 탭, Room 탭
 
 ### 요금·포인트·광고 `billing`
-- 화면: `BillingScreen` · `NativeAdSlot` · `PlanSheet` · `PointStore` · `PointsIcon` · `WebAdSlot`
+- 화면: `BillingScreen` · `NativeAdSlot` · `PlanSheet` · `PointStore` · `PointsIcon` · `PracticeBanner` · `WebAdSlot`
 - API: `ads/config`(여러 영역 6곳) · `ads/ssv` · `ads/txt` · `entitlement`(여러 영역 15곳) · `points/sync`(여러 영역 15곳)
 - 웹 페이지: `/subscribe`
-- 다른 영역이 씀: `BillingScreen` ← 여러 영역 7곳 · `NativeAdSlot` ← 여러 영역 6곳 · `PointsIcon` ← 옛 영상 학습 화면, 공지·제보 게시판·반영 소식
+- 다른 영역이 씀: `BillingScreen` ← 여러 영역 7곳 · `NativeAdSlot` ← 여러 영역 10곳 · `PointsIcon` ← 옛 영상 학습 화면, 공지·제보 게시판·반영 소식 · `PracticeBanner` ← 시험 탭
 
 ### 친구 초대·보상 `invite`
 - 화면: `invite/InviteButton` · `invite/InviteRewards` · `invite/InviteWelcome`

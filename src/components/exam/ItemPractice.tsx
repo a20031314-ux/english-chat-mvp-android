@@ -6,6 +6,7 @@ import { NoteTag } from "@/components/exam/NoteTag";
 import { ChoiceQuestion, NoteList, SetView, WordsQuestion } from "@/components/exam/SetQuestion";
 import { ExamLayer } from "@/components/exam/TypeMap";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
+import { PracticeBanner } from "@/components/PracticeBanner";
 import { QuestionView, type Answer } from "@/components/studyMap/QuizPlayer";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
@@ -16,7 +17,7 @@ import { goalUnit, noteProgress } from "@/lib/exam/mastery";
 import { typeName, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 import { stopTts } from "@/lib/ttsPlayer";
 
-/** 토익·토플의 전체 화면 풀기와 지난 결과. 한 문장 문제는 퀴즈와 같은 문제 화면(QuestionView), 지문·소리·단어 완성은 SetQuestion. 푸는 동안 광고 없음. */
+/** 토익·토플의 전체 화면 풀기와 지난 결과. 한 문장 문제는 퀴즈와 같은 문제 화면(QuestionView), 지문·소리·단어 완성은 SetQuestion. 푸는 동안 광고는 아래가 비었을 때의 배너뿐(PracticeBanner). */
 
 /** 한 번에 이만큼 풀면 끝 화면(지문 하나는 끝까지 풀고), 이어서 하기로 계속. */
 const ROUND = 5;
@@ -110,6 +111,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, only, goal, onC
             onNext={next}
           />
           {onDelete && !done.length && !unit.serial ? <IconButton name="trash" data-exam-solved-delete label={ui.delete} onClick={onDelete} className="mt-8 self-end" /> : null}
+          <PracticeBanner questionKey={`${unit.serial}-${unit.at}`} />
         </>
       ) : null}
     </ExamLayer>
@@ -244,6 +246,8 @@ export function ItemPast({ exam, ui, locale, start, onClose }: ExamScreen & { ex
       ) : (
         <p className="py-8 text-center text-note text-slate-400">{ui.examPastEmpty}</p>
       )}
+      {/* 푼 문제 기록의 맨 아래 네이티브 하나. */}
+      <NativeAdSlot feedId="exam-past" slotKey="exam-past-end" spaced />
     </ExamLayer>
   );
 }

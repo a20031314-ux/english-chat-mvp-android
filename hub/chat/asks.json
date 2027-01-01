@@ -21864,6 +21864,330 @@
       "status": "open"
     },
     {
+      "id": "a270101-1-11",
+      "at": "2027-01-01 17:50",
+      "kind": "apply",
+      "from": "1",
+      "to": "2",
+      "what": "탭 맨 아래·목록 끝 광고 카드, 토익·토플 풀이의 빈 아래쪽 배너(PracticeBanner), iOS 광고 빌드 값(NEXT_PUBLIC_IOS_ADS)",
+      "files": [
+        "src/components/notes/NotebookSection.tsx",
+        "src/components/studyMap/BankFlip.tsx",
+        "src/components/studyMap/FrameLesson.tsx",
+        "src/components/studyMap/InlineQuiz.tsx",
+        "src/components/studyMap/QuizEnd.tsx",
+        "src/components/studyMap/ScriptPractice.tsx",
+        "src/components/studyMap/Dictionary.tsx",
+        "src/components/studyMap/ExpressionCard.tsx",
+        "src/components/studyMap/LessonHost.tsx",
+        "src/components/studyMap/Logbank.tsx",
+        "src/app/api/curriculum/ask/route.ts",
+        "src/components/studyMap/QuizPlayer.tsx",
+        "src/components/studyMap/Quizbank.tsx",
+        "src/components/studyMap/StudyMapTab.tsx",
+        "src/app/api/curriculum/blank-note/route.ts",
+        "src/app/api/curriculum/frame-lesson/route.ts",
+        "src/app/api/curriculum/item-lesson/route.ts",
+        "src/app/api/curriculum/option-notes/route.ts",
+        "src/app/api/curriculum/qbank/route.ts",
+        "src/app/api/curriculum/recall/route.ts",
+        "src/app/api/curriculum/script/route.ts",
+        "src/app/api/curriculum/scripts/route.ts",
+        "src/app/api/curriculum/spots/route.ts",
+        "src/app/api/curriculum/stages/route.ts",
+        "src/app/api/curriculum/typed-check/route.ts",
+        "src/app/api/curriculum/words/route.ts",
+        "src/app/api/notebook/route.ts",
+        "src/components/studyMap/DictNotes.tsx",
+        "src/components/studyMap/FirstCheck.tsx",
+        "src/components/studyMap/FixedExplain.tsx",
+        "src/app/api/curriculum/fixed-lesson/route.ts",
+        "src/app/api/curriculum/quiz-stats/route.ts",
+        "src/app/api/curriculum/route.ts"
+      ],
+      "features": [
+        "시작 화면",
+        "사용법",
+        "새로워진 점",
+        "공지·제보",
+        "회화 첫 화면",
+        "튜터 화면",
+        "튜터 만들기",
+        "상황별 통화",
+        "AI 채팅",
+        "문장 고치기",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "대화 시뮬레이션",
+        "통화 기록",
+        "1:1 메시지",
+        "단체방",
+        "사람",
+        "게시판",
+        "친구 초대",
+        "Room",
+        "방 게임",
+        "옛 영상 학습",
+        "영상 학습",
+        "읽기",
+        "첫 체크",
+        "홈 추천 줄",
+        "시험",
+        "목표 범위",
+        "오픽 실전 모의고사",
+        "오픽 유형 연습",
+        "스크립트",
+        "MY",
+        "설정",
+        "첫 측정",
+        "배운 것",
+        "오늘의 학습",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "사전",
+        "단어 사전",
+        "넘겨 보기",
+        "글자·소리",
+        "소재 수업",
+        "사전 주석",
+        "칸 설명",
+        "다른 앱에서 보낸 글",
+        "결제 화면",
+        "요금제 창",
+        "광고",
+        "계정 카드·로그인",
+        "업데이트 알림",
+        "AI 데이터 동의",
+        "아이콘·짤",
+        "랜덤 연결",
+        "표현 시트"
+      ],
+      "base": "5be373ab3d9a240d788834becf999eee2a88670e",
+      "head": "1fc450d87",
+      "status": "open"
+    },
+    {
+      "id": "a270101-1-12",
+      "at": "2027-01-01 17:50",
+      "kind": "apply",
+      "from": "1",
+      "to": "3",
+      "what": "탭 맨 아래·목록 끝 광고 카드, 토익·토플 풀이의 빈 아래쪽 배너(PracticeBanner), iOS 광고 빌드 값(NEXT_PUBLIC_IOS_ADS)",
+      "files": [
+        "src/components/RoleplayScreen.tsx",
+        "src/components/roleplay/CallReplay.tsx",
+        "src/components/ChatWindow.tsx",
+        "src/components/videoLearning/VideoLearningTab.tsx",
+        "src/components/videoLearning/VideoPlayer.tsx",
+        "src/components/videoLearning/relayPlayer.ts",
+        "src/components/CallList.tsx",
+        "src/components/RoleplayReview.tsx",
+        "src/components/roleplay/CallEnd.tsx",
+        "src/components/roleplay/CallParts.tsx",
+        "src/app/api/chat/route.ts",
+        "src/components/roleplay/callHooks.ts",
+        "src/components/RoleplayPast.tsx",
+        "src/components/roleplay/TurnDiagBox.tsx",
+        "src/components/CallHost.tsx",
+        "src/app/api/chat/verify/route.ts",
+        "src/app/api/roleplay/listen/route.ts",
+        "src/app/api/roleplay/practice/route.ts",
+        "src/app/api/roleplay/turn/route.ts",
+        "src/app/api/content-discovery/route.ts",
+        "src/app/api/roleplay/cast/route.ts",
+        "src/app/api/roleplay/context/route.ts",
+        "src/app/api/roleplay/replay/route.ts",
+        "src/app/api/roleplay/review/route.ts",
+        "src/app/api/video-subtitles/prepare/route.ts",
+        "src/app/api/video-subtitles/prepare-from-stt/route.ts",
+        "src/app/api/video-subtitles/transcribe-chunk/route.ts",
+        "src/components/contentDiscovery/ContentDiscoveryPanel.tsx",
+        "src/components/conversation/LineTools.tsx",
+        "src/components/videoLearning/CurrentSubtitleCard.tsx",
+        "src/components/ExpressionPeek.tsx",
+        "src/app/api/content-discovery/avatar/route.ts",
+        "src/app/api/content-discovery/channels/route.ts",
+        "src/app/api/report/route.ts",
+        "src/app/api/video-library/route.ts"
+      ],
+      "features": [
+        "시작 화면",
+        "사용법",
+        "새로워진 점",
+        "공지·제보",
+        "회화 첫 화면",
+        "튜터 화면",
+        "튜터 만들기",
+        "상황별 통화",
+        "AI 채팅",
+        "문장 고치기",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "대화 시뮬레이션",
+        "통화 기록",
+        "1:1 메시지",
+        "단체방",
+        "사람",
+        "게시판",
+        "친구 초대",
+        "Room",
+        "방 게임",
+        "옛 영상 학습",
+        "영상 학습",
+        "읽기",
+        "첫 체크",
+        "홈 추천 줄",
+        "시험",
+        "목표 범위",
+        "오픽 실전 모의고사",
+        "오픽 유형 연습",
+        "스크립트",
+        "MY",
+        "설정",
+        "첫 측정",
+        "배운 것",
+        "오늘의 학습",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "사전",
+        "단어 사전",
+        "넘겨 보기",
+        "글자·소리",
+        "소재 수업",
+        "사전 주석",
+        "칸 설명",
+        "다른 앱에서 보낸 글",
+        "결제 화면",
+        "요금제 창",
+        "광고",
+        "계정 카드·로그인",
+        "업데이트 알림",
+        "AI 데이터 동의",
+        "아이콘·짤",
+        "랜덤 연결",
+        "표현 시트"
+      ],
+      "base": "5be373ab3d9a240d788834becf999eee2a88670e",
+      "head": "1fc450d87",
+      "status": "open"
+    },
+    {
+      "id": "a270101-1-13",
+      "at": "2027-01-01 17:50",
+      "kind": "apply",
+      "from": "1",
+      "to": "4",
+      "what": "탭 맨 아래·목록 끝 광고 카드, 토익·토플 풀이의 빈 아래쪽 배너(PracticeBanner), iOS 광고 빌드 값(NEXT_PUBLIC_IOS_ADS)",
+      "files": [
+        "src/components/SoloTalkTab.tsx",
+        "src/components/rooms/BoardView.tsx",
+        "src/components/rooms/MessagesTab.tsx",
+        "src/components/rooms/PeopleTab.tsx",
+        "src/components/rooms/RoomPeople.tsx",
+        "src/components/rooms/RoomsScreen.tsx",
+        "src/components/ProfileFrame.tsx",
+        "src/components/SentenceFix.tsx",
+        "src/components/invite/InviteButton.tsx",
+        "src/components/invite/InviteRewards.tsx",
+        "src/components/invite/InviteWelcome.tsx",
+        "src/components/rooms/IconEditor.tsx",
+        "src/components/rooms/IconPacks.tsx",
+        "src/components/rooms/MateAsk.tsx",
+        "src/components/rooms/MediaImage.tsx",
+        "src/components/rooms/RoomDm.tsx",
+        "src/components/rooms/RoomGame.tsx",
+        "src/components/rooms/RoomGroups.tsx",
+        "src/components/rooms/RoomParts.tsx",
+        "src/components/rooms/RoomView.tsx",
+        "src/components/tutor/TutorMaker.tsx",
+        "src/components/tutor/TutorPage.tsx",
+        "src/components/tutor/TutorScenes.tsx",
+        "src/components/rooms/RandomScreen.tsx",
+        "src/components/rooms/RoomCall.tsx",
+        "src/app/api/rooms/fix/route.ts",
+        "src/app/api/icons/route.ts",
+        "src/app/api/invite/route.ts",
+        "src/app/api/media/route.ts",
+        "src/app/api/random/route.ts",
+        "src/app/api/rooms/game/route.ts",
+        "src/app/invite/InviteLanding.tsx",
+        "src/app/invite/page.tsx",
+        "src/components/tutor/TutorPickers.tsx",
+        "src/components/tutor/TutorList.tsx",
+        "src/app/api/board/route.ts",
+        "src/app/api/dm/route.ts",
+        "src/app/api/groups/route.ts",
+        "src/app/api/rooms/route.ts",
+        "src/app/api/social/route.ts"
+      ],
+      "features": [
+        "시작 화면",
+        "사용법",
+        "새로워진 점",
+        "공지·제보",
+        "회화 첫 화면",
+        "튜터 화면",
+        "튜터 만들기",
+        "상황별 통화",
+        "AI 채팅",
+        "문장 고치기",
+        "통화 설명",
+        "통화",
+        "통화 끝 화면",
+        "대화 시뮬레이션",
+        "통화 기록",
+        "1:1 메시지",
+        "단체방",
+        "사람",
+        "게시판",
+        "친구 초대",
+        "Room",
+        "방 게임",
+        "옛 영상 학습",
+        "영상 학습",
+        "읽기",
+        "첫 체크",
+        "홈 추천 줄",
+        "시험",
+        "목표 범위",
+        "오픽 실전 모의고사",
+        "오픽 유형 연습",
+        "스크립트",
+        "MY",
+        "설정",
+        "첫 측정",
+        "배운 것",
+        "오늘의 학습",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "사전",
+        "단어 사전",
+        "넘겨 보기",
+        "글자·소리",
+        "소재 수업",
+        "사전 주석",
+        "칸 설명",
+        "다른 앱에서 보낸 글",
+        "결제 화면",
+        "요금제 창",
+        "광고",
+        "계정 카드·로그인",
+        "업데이트 알림",
+        "AI 데이터 동의",
+        "아이콘·짤",
+        "랜덤 연결",
+        "표현 시트"
+      ],
+      "base": "5be373ab3d9a240d788834becf999eee2a88670e",
+      "head": "1fc450d87",
+      "status": "open"
+    },
+    {
       "id": "a270101-6-1",
       "at": "2027-01-01 16:56",
       "kind": "apply",
@@ -22868,51 +23192,24 @@
   ],
   "scopes": [
     {
-      "at": "2026-12-29 20:00",
-      "from": "1",
-      "base": "a1022d8e",
-      "head": "a1022d8e",
-      "what": "오픽 골라 연습을 더함 — 시험 탭 안 화면만, 공용은 문구 키 추가뿐(기존 화면 그대로)",
+      "at": "2026-11-23 20:51",
+      "from": "3",
+      "base": "2d8bd81cc97e0c2b3eb071fb7d3710a0bf557e19",
+      "head": "7056644",
+      "what": "Logbank 부족한 것 칩 이름",
       "tabs": [
-        "1"
-      ],
-      "asks": []
-    },
-    {
-      "at": "2026-12-29 21:16",
-      "from": "1",
-      "base": "c508c35d",
-      "head": "c508c35d",
-      "what": "시험 탭에 오픽을 열고(ExamKit Pick 추가), 오픽 짧은 진단을 지움",
-      "tabs": [
-        "1",
-        "2",
-        "3",
-        "4"
+        "2"
       ],
       "asks": [
-        "a261229-1-23",
-        "a261229-1-24",
-        "a261229-1-25"
+        "a261123-3-9"
       ]
     },
     {
-      "at": "2026-12-31 17:22",
-      "from": "1",
-      "base": "origin/main",
-      "head": "cd7822f",
-      "what": "영상 회화 목록 묶음·영어 제목·본 영상 표시",
-      "tabs": [
-        "1"
-      ],
-      "asks": []
-    },
-    {
-      "at": "2026-12-31 11:24",
-      "from": "1",
-      "base": "80859c12",
-      "head": "e114ad87",
-      "what": "오픽 무료·유료 나눔: 무료 스크립트 공부·한 문제 풀기, 유료 모의고사·답변 분석 — 요금 화면에 오픽 줄, 상단바 포인트는 남았을 때만",
+      "at": "2026-11-23 21:00",
+      "from": "2",
+      "base": "16b5da0cf417c762a583df784948a38a3e8251bc",
+      "head": "16b5da0",
+      "what": "통화 내 말 기다리기(0.9~2초) — 채팅 ⋮ 말 빠르기 아래·통화 ⓘ 창에 같은 칸(TurnWaitPicker), 새 문구 turnWait",
       "tabs": [
         "1",
         "2",
@@ -22920,9 +23217,9 @@
         "4"
       ],
       "asks": [
-        "a261231-1-13",
-        "a261231-1-14",
-        "a261231-1-15"
+        "a261123-2-2",
+        "a261123-2-3",
+        "a261123-2-4"
       ]
     },
     {
@@ -22960,11 +23257,22 @@
       ]
     },
     {
-      "at": "2026-12-31 17:20",
+      "at": "2026-12-29 20:00",
       "from": "1",
-      "base": "cd7822f",
-      "head": "cd7822f",
-      "what": "로그인 창에 카카오·Apple 버튼(서버에 키를 넣어야 보임). 로그인 창을 여는 곳에서 버튼을 눌러 나갔다가 같은 화면으로 돌아오는지",
+      "base": "a1022d8e",
+      "head": "a1022d8e",
+      "what": "오픽 골라 연습을 더함 — 시험 탭 안 화면만, 공용은 문구 키 추가뿐(기존 화면 그대로)",
+      "tabs": [
+        "1"
+      ],
+      "asks": []
+    },
+    {
+      "at": "2026-12-29 21:16",
+      "from": "1",
+      "base": "c508c35d",
+      "head": "c508c35d",
+      "what": "시험 탭에 오픽을 열고(ExamKit Pick 추가), 오픽 짧은 진단을 지움",
       "tabs": [
         "1",
         "2",
@@ -22972,30 +23280,17 @@
         "4"
       ],
       "asks": [
-        "a261231-1-19",
-        "a261231-1-20",
-        "a261231-1-21"
+        "a261229-1-23",
+        "a261229-1-24",
+        "a261229-1-25"
       ]
     },
     {
-      "at": "2026-11-23 20:51",
-      "from": "3",
-      "base": "2d8bd81cc97e0c2b3eb071fb7d3710a0bf557e19",
-      "head": "7056644",
-      "what": "Logbank 부족한 것 칩 이름",
-      "tabs": [
-        "2"
-      ],
-      "asks": [
-        "a261123-3-9"
-      ]
-    },
-    {
-      "at": "2026-11-23 21:00",
-      "from": "2",
-      "base": "16b5da0cf417c762a583df784948a38a3e8251bc",
-      "head": "16b5da0",
-      "what": "통화 내 말 기다리기(0.9~2초) — 채팅 ⋮ 말 빠르기 아래·통화 ⓘ 창에 같은 칸(TurnWaitPicker), 새 문구 turnWait",
+      "at": "2026-12-31 11:24",
+      "from": "1",
+      "base": "80859c12",
+      "head": "e114ad87",
+      "what": "오픽 무료·유료 나눔: 무료 스크립트 공부·한 문제 풀기, 유료 모의고사·답변 분석 — 요금 화면에 오픽 줄, 상단바 포인트는 남았을 때만",
       "tabs": [
         "1",
         "2",
@@ -23003,9 +23298,9 @@
         "4"
       ],
       "asks": [
-        "a261123-2-2",
-        "a261123-2-3",
-        "a261123-2-4"
+        "a261231-1-13",
+        "a261231-1-14",
+        "a261231-1-15"
       ]
     },
     {
@@ -23027,39 +23322,11 @@
       ]
     },
     {
-      "at": "2026-11-23 19:20",
-      "from": "3",
-      "base": "7ee61e7766ac4b1a1d8dcc193c0b11ed87b3a0c4",
-      "head": "b2e3185",
-      "what": "퀴즈 답 뒤 근거(틀린 곳 이유·보기 설명)",
-      "tabs": [
-        "2",
-        "3"
-      ],
-      "asks": [
-        "a261123-3-8"
-      ]
-    },
-    {
-      "at": "2026-12-31 17:42",
+      "at": "2026-12-31 17:20",
       "from": "1",
-      "base": "HEAD~1",
-      "head": "51e31b69",
-      "what": "InlineQuiz에서 시험만 쓰던 round·plain을 뺌 — 홈 퀴즈는 10문제마다 끝 화면 그대로인지",
-      "tabs": [
-        "1",
-        "2"
-      ],
-      "asks": [
-        "a261231-1-28"
-      ]
-    },
-    {
-      "at": "2026-12-31 20:46",
-      "from": "1",
-      "base": "c333694134bd8b378280520889d0001fffc6fe24",
-      "head": "c9a49e4f",
-      "what": "결제로 가는 버튼을 없애고 요금제 창(PlanSheet, askPlan) 하나로 — 통화 시간 다 씀·채팅·영상 학습 한도도 이 창",
+      "base": "cd7822f",
+      "head": "cd7822f",
+      "what": "로그인 창에 카카오·Apple 버튼(서버에 키를 넣어야 보임). 로그인 창을 여는 곳에서 버튼을 눌러 나갔다가 같은 화면으로 돌아오는지",
       "tabs": [
         "1",
         "2",
@@ -23067,10 +23334,21 @@
         "4"
       ],
       "asks": [
-        "a261231-1-32",
-        "a261231-1-33",
-        "a261231-1-34"
+        "a261231-1-19",
+        "a261231-1-20",
+        "a261231-1-21"
       ]
+    },
+    {
+      "at": "2026-12-31 17:22",
+      "from": "1",
+      "base": "origin/main",
+      "head": "cd7822f",
+      "what": "영상 회화 목록 묶음·영어 제목·본 영상 표시",
+      "tabs": [
+        "1"
+      ],
+      "asks": []
     },
     {
       "at": "2026-12-31 17:36",
@@ -23088,24 +23366,6 @@
         "a261231-1-22",
         "a261231-1-23",
         "a261231-1-24"
-      ]
-    },
-    {
-      "at": "2026-12-31 20:58",
-      "from": "1",
-      "base": "9144edd1",
-      "head": "9144edd1",
-      "what": "닫기·추가·수정·삭제 글자 버튼을 아이콘으로(IconButton), 퀴즈·수업 끝의 닫기를 위 ✕ 하나로",
-      "tabs": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "asks": [
-        "a261231-1-38",
-        "a261231-1-39",
-        "a261231-1-40"
       ]
     },
     {
@@ -23127,6 +23387,67 @@
       ]
     },
     {
+      "at": "2026-12-31 17:42",
+      "from": "1",
+      "base": "HEAD~1",
+      "head": "51e31b69",
+      "what": "InlineQuiz에서 시험만 쓰던 round·plain을 뺌 — 홈 퀴즈는 10문제마다 끝 화면 그대로인지",
+      "tabs": [
+        "1",
+        "2"
+      ],
+      "asks": [
+        "a261231-1-28"
+      ]
+    },
+    {
+      "at": "2026-12-31 20:07",
+      "from": "1",
+      "base": "448c2eba8082515f3611c03c35b65be279dc6ccd",
+      "head": "96c4be0",
+      "what": "영상 회화를 자막 한 화면으로 합치고 1분 영상으로 다시 나눔",
+      "tabs": [
+        "1"
+      ],
+      "asks": []
+    },
+    {
+      "at": "2026-12-31 20:46",
+      "from": "1",
+      "base": "c333694134bd8b378280520889d0001fffc6fe24",
+      "head": "c9a49e4f",
+      "what": "결제로 가는 버튼을 없애고 요금제 창(PlanSheet, askPlan) 하나로 — 통화 시간 다 씀·채팅·영상 학습 한도도 이 창",
+      "tabs": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a261231-1-32",
+        "a261231-1-33",
+        "a261231-1-34"
+      ]
+    },
+    {
+      "at": "2026-12-31 20:58",
+      "from": "1",
+      "base": "9144edd1",
+      "head": "9144edd1",
+      "what": "닫기·추가·수정·삭제 글자 버튼을 아이콘으로(IconButton), 퀴즈·수업 끝의 닫기를 위 ✕ 하나로",
+      "tabs": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a261231-1-38",
+        "a261231-1-39",
+        "a261231-1-40"
+      ]
+    },
+    {
       "at": "2026-12-31 21:27",
       "from": "3",
       "base": "origin/claude/project-thread-ss9r49",
@@ -23143,17 +23464,6 @@
         "a261231-3-5",
         "a261231-3-6"
       ]
-    },
-    {
-      "at": "2026-12-31 20:07",
-      "from": "1",
-      "base": "448c2eba8082515f3611c03c35b65be279dc6ccd",
-      "head": "96c4be0",
-      "what": "영상 회화를 자막 한 화면으로 합치고 1분 영상으로 다시 나눔",
-      "tabs": [
-        "1"
-      ],
-      "asks": []
     },
     {
       "at": "2027-01-01 12:14",
@@ -23214,22 +23524,6 @@
       ]
     },
     {
-      "at": "2027-01-01 14:44",
-      "from": "1",
-      "base": "HEAD",
-      "head": "6936c846",
-      "what": "시험 탭에 목표 범위(TOEIC 700)를 더하고 계정 저장에 p: 줄을 더함 — 로그인·로그아웃 때 같이 맞추고 지우는 것만 닿음",
-      "tabs": [
-        "1",
-        "3",
-        "4"
-      ],
-      "asks": [
-        "a270101-1-4",
-        "a270101-1-5"
-      ]
-    },
-    {
       "at": "2027-01-01 14:36",
       "from": "1",
       "base": "f29ed26b",
@@ -23248,6 +23542,33 @@
       ]
     },
     {
+      "at": "2027-01-01 14:44",
+      "from": "1",
+      "base": "HEAD",
+      "head": "6936c846",
+      "what": "시험 탭에 목표 범위(TOEIC 700)를 더하고 계정 저장에 p: 줄을 더함 — 로그인·로그아웃 때 같이 맞추고 지우는 것만 닿음",
+      "tabs": [
+        "1",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a270101-1-4",
+        "a270101-1-5"
+      ]
+    },
+    {
+      "at": "2027-01-01 14:57",
+      "from": "1",
+      "base": "claude/project-thread-qulev4",
+      "head": "c734f51a",
+      "what": "OPIc 모의고사 6~15회",
+      "tabs": [
+        "1"
+      ],
+      "asks": []
+    },
+    {
       "at": "2027-01-01 15:08",
       "from": "2",
       "base": "f29ed26b",
@@ -23264,11 +23585,11 @@
       ]
     },
     {
-      "at": "2027-01-01 14:57",
+      "at": "2027-01-01 15:52",
       "from": "1",
       "base": "claude/project-thread-qulev4",
-      "head": "c734f51a",
-      "what": "OPIc 모의고사 6~15회",
+      "head": "b7866718",
+      "what": "OPIc 연습 난이도·문항 화면 아이콘",
       "tabs": [
         "1"
       ],
@@ -23309,17 +23630,6 @@
         "a270101-2-7",
         "a270101-2-8"
       ]
-    },
-    {
-      "at": "2027-01-01 15:52",
-      "from": "1",
-      "base": "claude/project-thread-qulev4",
-      "head": "b7866718",
-      "what": "OPIc 연습 난이도·문항 화면 아이콘",
-      "tabs": [
-        "1"
-      ],
-      "asks": []
     },
     {
       "at": "2027-01-01 16:07",
@@ -23367,11 +23677,11 @@
       ]
     },
     {
-      "at": "2027-01-01 16:46",
+      "at": "2027-01-01 16:24",
       "from": "1",
-      "base": "94a84cdc3",
-      "head": "1cc60d199",
-      "what": "하단 탭이 홈·시험·회화·영상 학습·읽기·MY로, 상단바는 홈에만, 계정·앱 언어는 MY 설정으로, 회화 첫 화면은 마지막 튜터와 바로 통화",
+      "base": "origin/main",
+      "head": "bd413317",
+      "what": "영상 회화를 시안대로: [장면|표현] 묶음 카드, 누른 줄 반복·저장(저장한 단어에서 영상으로 돌아옴, SavedLine at scene), 영상 상황으로 기본 튜터 통화, ViewTabs wide",
       "tabs": [
         "1",
         "2",
@@ -23379,9 +23689,9 @@
         "4"
       ],
       "asks": [
-        "a270101-1-11",
-        "a270101-1-12",
-        "a270101-1-13"
+        "a270101-1-20",
+        "a270101-1-21",
+        "a270101-1-22"
       ]
     },
     {
@@ -23403,11 +23713,25 @@
       ]
     },
     {
-      "at": "2027-01-01 16:48",
-      "from": "2",
-      "base": "94a84cdc32c67734cfb2ccaebe56010991dc97a9",
-      "head": "cd2fd848c",
-      "what": "MY 첫 화면이 날짜순 기록으로 바뀜, 통화 기록의 글이 로그인한 사람의 계정에도 저장됨, 시험 기록이 틀린 문제나 그날에서 열림, 보기 전환 줄에 아이콘만 쓰기 더함",
+      "at": "2027-01-01 16:37",
+      "from": "1",
+      "base": "HEAD",
+      "head": "d14c98a0",
+      "what": "영상 회화에 YouTube 대화 25개, VideoPlayer의 loadYouTubeApi를 같이 씀",
+      "tabs": [
+        "1",
+        "3"
+      ],
+      "asks": [
+        "a270101-1-23"
+      ]
+    },
+    {
+      "at": "2027-01-01 16:46",
+      "from": "1",
+      "base": "94a84cdc3",
+      "head": "1cc60d199",
+      "what": "하단 탭이 홈·시험·회화·영상 학습·읽기·MY로, 상단바는 홈에만, 계정·앱 언어는 MY 설정으로, 회화 첫 화면은 마지막 튜터와 바로 통화",
       "tabs": [
         "1",
         "2",
@@ -23415,9 +23739,9 @@
         "4"
       ],
       "asks": [
-        "a270101-2-12",
-        "a270101-2-13",
-        "a270101-2-14"
+        "a270101-1-11",
+        "a270101-1-12",
+        "a270101-1-13"
       ]
     },
     {
@@ -23439,11 +23763,11 @@
       ]
     },
     {
-      "at": "2027-01-01 16:24",
-      "from": "1",
-      "base": "origin/main",
-      "head": "bd413317",
-      "what": "영상 회화를 시안대로: [장면|표현] 묶음 카드, 누른 줄 반복·저장(저장한 단어에서 영상으로 돌아옴, SavedLine at scene), 영상 상황으로 기본 튜터 통화, ViewTabs wide",
+      "at": "2027-01-01 16:48",
+      "from": "2",
+      "base": "94a84cdc32c67734cfb2ccaebe56010991dc97a9",
+      "head": "cd2fd848c",
+      "what": "MY 첫 화면이 날짜순 기록으로 바뀜, 통화 기록의 글이 로그인한 사람의 계정에도 저장됨, 시험 기록이 틀린 문제나 그날에서 열림, 보기 전환 줄에 아이콘만 쓰기 더함",
       "tabs": [
         "1",
         "2",
@@ -23451,23 +23775,9 @@
         "4"
       ],
       "asks": [
-        "a270101-1-20",
-        "a270101-1-21",
-        "a270101-1-22"
-      ]
-    },
-    {
-      "at": "2027-01-01 16:37",
-      "from": "1",
-      "base": "HEAD",
-      "head": "d14c98a0",
-      "what": "영상 회화에 YouTube 대화 25개, VideoPlayer의 loadYouTubeApi를 같이 씀",
-      "tabs": [
-        "1",
-        "3"
-      ],
-      "asks": [
-        "a270101-1-23"
+        "a270101-2-12",
+        "a270101-2-13",
+        "a270101-2-14"
       ]
     },
     {
@@ -23504,12 +23814,30 @@
         "a270101-6-7",
         "a270101-6-8"
       ]
+    },
+    {
+      "at": "2027-01-01 17:50",
+      "from": "1",
+      "base": "5be373ab3d9a240d788834becf999eee2a88670e",
+      "head": "1fc450d87",
+      "what": "탭 맨 아래·목록 끝 광고 카드, 토익·토플 풀이의 빈 아래쪽 배너(PracticeBanner), iOS 광고 빌드 값(NEXT_PUBLIC_IOS_ADS)",
+      "tabs": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "asks": [
+        "a270101-1-11",
+        "a270101-1-12",
+        "a270101-1-13"
+      ]
     }
   ],
   "seq": {
     "270101-watch": 5,
     "270101-3": 3,
-    "270101-1": 10,
+    "270101-1": 13,
     "270101-2": 11,
     "270101-6": 8
   }

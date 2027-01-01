@@ -3,6 +3,7 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { EXPRESSION_MARK, IconButton, LineIcon } from "@/components/Controls";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
+import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { WordCard } from "@/components/reading/WordCard";
 import type { Locale, UICopy } from "@/lib/copy";
 import { loadBook } from "@/lib/reading/lookup";
@@ -168,6 +169,8 @@ export function Reader({ id, start, ui, locale, onNext, onClose }: { id: string;
                   <LineIcon name="go" className="size-5 text-slate-400" />
                 </button>
               ) : null}
+              {/* 글을 다 읽은 끝, 다음 글 아래 네이티브 하나 — 낱말 사전이 떠 있으면 멈춤. */}
+              <NativeAdSlot feedId="read-end" slotKey={`read-end-${id}`} active={!pick} spaced />
             </article>
           ) : null}
         </div>

@@ -11,6 +11,8 @@
  * 3. Info.plist 고정 값: 암호화 신고(표준 HTTPS만 → false).
  * 4. 번들 ID: 환경 변수 IOS_BUNDLE_ID가 있으면 그 값(GitHub 저장소 변수), 없으면
  *    capacitor.config.ts의 appId. App Store에 한 번 올리면 못 바꾸므로 사람이 정한다.
+ * 5. 광고: NEXT_PUBLIC_IOS_ADS=1이면 Info.plist에 AdMob 앱 ID와 SKAdNetwork 목록, 아니면 둘 다 뺀다
+ *    (플러그인은 capacitor.config.ts가 같은 값으로 넣고 뺀다).
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -72,6 +74,27 @@ function setPlistBool(key, value) {
 const xml = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 for (const [key, value] of Object.entries(strings.en)) setPlistString(key, xml(value));
 setPlistBool("ITSAppUsesNonExemptEncryption", "false");
+
+// 5. 광고. 목록은 Google 안내(developers.google.com/admob/ios/quick-start, 2026-12-31 확인)의 50개.
+const ADMOB_IOS_APP_ID = "ca-app-pub-8959652589063151~9228206333";
+const SK_AD_NETWORKS = (
+  "cstr6suwn9 4fzdc2evr5 2fnua5tdw4 ydx93a7ass p78axxw29g v72qych5uu ludvb6z3bs cp8zw746q7 3sh42y64q3 c6k4g5qg8m " +
+  "s39g8k73mm wg4vff78zm 3qy4746246 f38h382jlk hs6bdukanm mlmmfzh3r3 v4nxqhlyqp wzmmz9fp6w su67r6k2v3 yclnxrl5pm " +
+  "t38b2kh725 7ug5zh24hu gta9lk7p23 vutu7akeur y5ghdn5j9k v9wttpbfk9 n38lu8286q 47vhws6wlr kbd757ywx3 9t245vhmpl " +
+  "a2p9lx4jpn 22mmun2rn5 44jx6755aq k674qkevps 4468km3ulz 2u9pt9hc89 8s468mfl3y klf5c3l5u5 ppxm28t8ap kbmxgpxpgc " +
+  "uw77j35x4d 578prtvx9j 4dzt52r2t5 tl55sbb4fm c3frkrj4fj e5fvkxwrpn 8c4e2ghe7u 3rd42ekr43 97r2b46745 3qcr597p9d"
+).split(" ");
+const dropPlist = (key, kind) => {
+  plist = plist.replace(new RegExp(`\\t*<key>${key}</key>\\s*<${kind}>[\\s\\S]*?</${kind}>\\n`), "");
+};
+dropPlist("GADApplicationIdentifier", "string");
+dropPlist("SKAdNetworkItems", "array");
+const withAds = process.env.NEXT_PUBLIC_IOS_ADS?.trim() === "1";
+if (withAds) {
+  setPlistString("GADApplicationIdentifier", ADMOB_IOS_APP_ID);
+  const items = SK_AD_NETWORKS.map((name) => `\t\t<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n\t\t\t<string>${name}.skadnetwork</string>\n\t\t</dict>\n`).join("");
+  plist = plist.replace(/<\/dict>\s*<\/plist>\s*$/, `\t<key>SKAdNetworkItems</key>\n\t<array>\n${items}\t</array>\n</dict>\n</plist>\n`);
+}
 writeFileSync(plistPath, plist);
 
 // ── Xcode 프로젝트 ────────────────────────────────────────────────────────
@@ -144,4 +167,4 @@ pbx = pbx.replace(/knownRegions = \(([\s\S]*?)\);/, (_match, inner) => {
 
 writeFileSync(pbxPath, pbx);
 const shownBundle = pbx.match(/PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/)?.[1] ?? "?";
-console.log(`iOS 프로젝트 맞춤: 버전 ${versionName} (${versionCode}), 번들 ID ${shownBundle}, 권한 문구 ${languages.length}개 언어.`);
+console.log(`iOS 프로젝트 맞춤: 버전 ${versionName} (${versionCode}), 번들 ID ${shownBundle}, 권한 문구 ${languages.length}개 언어, 광고 ${withAds ? "넣음" : "없음"}.`);

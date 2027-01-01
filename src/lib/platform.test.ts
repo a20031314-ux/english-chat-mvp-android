@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
+  adsAvailable,
   aiConsentRequired,
   appPlatform,
   appStoreVersionIn,
@@ -129,6 +130,17 @@ test("카카오·Apple 로그인: 돌아오는 문이 없는 옛 APK엔 없고, 
 test("화면 문구의 시험 이름은 출제사 철자(OPIc·TOEIC·TOEFL)", () => {
   const lines = readFileSync(new URL("./copy.ts", import.meta.url), "utf8").split("\n");
   assert.deepEqual(lines.filter((line) => /오픽|토익|토플/.test(line)), []);
+});
+
+test("광고: 안드로이드는 늘, iOS는 광고를 넣어 만든 빌드만, 웹은 없음", () => {
+  const before = process.env.NEXT_PUBLIC_IOS_ADS;
+  delete process.env.NEXT_PUBLIC_IOS_ADS;
+  assert.deepEqual([adsAvailable("android"), adsAvailable("ios"), adsAvailable("web"), noAdsIsPerk("ios")], [true, false, false, false]);
+  process.env.NEXT_PUBLIC_IOS_ADS = "1";
+  // 요금제를 팔지 않으면 광고가 있어도 "광고 없음"을 이점으로 적지 않는다.
+  assert.deepEqual([adsAvailable("ios"), adsAvailable("web"), noAdsIsPerk("ios")], [true, false, false]);
+  if (before === undefined) delete process.env.NEXT_PUBLIC_IOS_ADS;
+  else process.env.NEXT_PUBLIC_IOS_ADS = before;
 });
 
 test("iOS sells nothing at first, and says nothing about plans there", () => {
