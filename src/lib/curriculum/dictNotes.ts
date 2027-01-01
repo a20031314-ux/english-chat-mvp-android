@@ -18,19 +18,29 @@ export const COMMON_RANK = 30;
 
 export type DictNote = { key: string; label: string; rank: number };
 
-type Index = { byWord: Map<string, { w: string; rank: number; pos: string }>; irregular: Map<string, string> };
+type Hit = { w: string; rank: number; pos: string };
+/** phrases = 여러 낱말 표현(품사 phrase)의 첫 낱말 → [표현, 낱말들]. */
+type Index = { byWord: Map<string, Hit>; phrases: Map<string, { hit: Hit; parts: string[] }[]>; irregular: Map<string, string> };
 const indexes = new WeakMap<readonly BankWord[], Index>();
 
 /** 단어 목록 → 찾기 표(소문자 꼴 → 원래 단어·순위). irregular = 불규칙 꼴 → 원래 꼴(영어 word-traits f). */
 export function indexBank(bank: readonly BankWord[], irregular?: Record<string, string>): Index {
   const have = indexes.get(bank);
   if (have && !irregular) return have;
-  const byWord = new Map<string, { w: string; rank: number; pos: string }>();
+  const byWord = new Map<string, Hit>();
+  const phrases: Index["phrases"] = new Map();
   bank.forEach((one, rank) => {
     const low = one.w.toLocaleLowerCase();
-    if (!byWord.has(low)) byWord.set(low, { w: one.w, rank, pos: one.pos });
+    if (byWord.has(low)) return;
+    const hit = { w: one.w, rank, pos: one.pos };
+    byWord.set(low, hit);
+    if (one.pos !== "phrase") return;
+    // "be tired of"는 문장에서 "I'm tired of"처럼 be가 앞말에 붙어, be를 떼고 찾는다.
+    const parts = low.replace(/^be /, "").split(" ");
+    phrases.set(parts[0]!, [...(phrases.get(parts[0]!) ?? []), { hit, parts }]);
   });
-  const index = { byWord, irregular: new Map(Object.entries(irregular ?? {}).map(([form, base]) => [form.toLocaleLowerCase(), base.toLocaleLowerCase()])) };
+  for (const list of phrases.values()) list.sort((a, b) => b.parts.length - a.parts.length);
+  const index = { byWord, phrases, irregular: new Map(Object.entries(irregular ?? {}).map(([form, base]) => [form.toLocaleLowerCase(), base.toLocaleLowerCase()])) };
   indexes.set(bank, index);
   return index;
 }
@@ -39,7 +49,8 @@ export function indexBank(bank: readonly BankWord[], irregular?: Record<string, 
 export function irregularForms(traits: Record<string, { f?: Record<string, string | undefined>; pl?: string }> | null | undefined): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [base, one] of Object.entries(traits ?? {})) {
-    for (const form of [...Object.values(one.f ?? {}), one.pl]) if (form && form !== base) out[form] = base;
+    // "got/gotten"처럼 둘 다 쓰는 꼴은 나눠서.
+    for (const form of [...Object.values(one.f ?? {}), one.pl].flatMap((forms) => forms?.split("/") ?? [])) if (form && form !== base) out[form] = base;
   }
   return out;
 }
@@ -64,6 +75,23 @@ function koUncontract(stem: string): string[] {
   return out;
 }
 
+/** 영어 기능어의 꼴 → 사전에 있는 꼴(규칙도 불규칙 동사 표도 아닌 것). */
+const EN_FORMS: Record<string, string> = {
+  am: "be", are: "be", is: "be", was: "be", were: "be", been: "be", has: "have", had: "have", does: "do", did: "do", done: "do",
+  me: "i", him: "he", them: "they", us: "we", an: "a", these: "this", those: "that", ok: "okay",
+  "can't": "can", "won't": "will", "shan't": "shall", "i'm": "i",
+};
+
+/** 영국식·악센트 철자 → 사전에 있는 철자. */
+const EN_SPELLING: Record<string, string> = {
+  behaviour: "behavior", theatre: "theater", analyse: "analyze", practise: "practice", sceptical: "skeptical", waggon: "wagon",
+  amongst: "among", whilst: "while", cheque: "check", café: "cafe", résumé: "resume", entrée: "entree",
+};
+
+/** 표현 속 your·someone·something 자리에 오는 말. */
+const WHOSE = /^(?:my|your|his|her|our|their|one's|.+'s)$/;
+const WHOM = /^(?:me|you|him|her|us|them|it|someone|somebody|everyone|people|something)$/;
+
 /** 한 꼴 → 원래 꼴 후보(먼저 것이 우선). */
 export function baseCandidates(language: string, token: string, irregular?: ReadonlyMap<string, string>): string[] {
   const low = token.toLocaleLowerCase();
@@ -74,12 +102,17 @@ export function baseCandidates(language: string, token: string, irregular?: Read
   const base = irregular?.get(low);
   if (base) add(base);
   if (language === "en") {
-    const word = low.replace(/['’]s$/, "");
+    const plain = low.replaceAll("’", "'");
+    const word = plain.replace(/'(?:s|re|ve|ll|d|m)$/, "").replace(/n't$/, "");
+    if (EN_FORMS[plain]) add(EN_FORMS[plain]!);
     add(word);
+    if (EN_FORMS[word]) add(EN_FORMS[word]!);
     if (word.endsWith("ies")) add(`${word.slice(0, -3)}y`);
     if (word.endsWith("es")) add(word.slice(0, -2));
     if (word.endsWith("s") && !word.endsWith("ss")) add(word.slice(0, -1));
     if (word.endsWith("ied")) add(`${word.slice(0, -3)}y`);
+    if (word.endsWith("ying")) add(`${word.slice(0, -4)}ie`);
+    if (/ck(?:ed|ing)$/.test(word)) add(word.replace(/k(?:ed|ing)$/, ""));
     if (word.endsWith("ed")) {
       add(word.slice(0, -2));
       add(word.slice(0, -1));
@@ -93,7 +126,13 @@ export function baseCandidates(language: string, token: string, irregular?: Read
     for (const end of ["er", "est"]) if (word.endsWith(end)) {
       add(word.slice(0, -end.length));
       add(word.slice(0, -end.length + 1));
+      if (word.endsWith(`i${end}`)) {
+        add(`${word.slice(0, -end.length - 1)}y`);
+        add(`${word.slice(0, -end.length - 1)}ey`);
+      }
+      if (new RegExp(`([^aeiou])\\1${end}$`).test(word)) add(word.slice(0, -end.length - 1));
     }
+    for (const one of [...out]) if (EN_SPELLING[one]) add(EN_SPELLING[one]!);
   } else if (language === "es" || language === "pt" || language === "fr" || language === "it") {
     const word = low.replace(ELISION, "");
     add(word);
@@ -148,8 +187,35 @@ export function dictNotes(language: string, text: string, bank: readonly BankWor
     }
     return null;
   };
+  /** 이 자리에서 시작하는 여러 낱말 표현(긴 것 먼저). 첫 낱말은 꼴이 바뀔 수 있다(ran out of). */
+  const phraseAt = (i: number) => {
+    if (!index.phrases.size) return null;
+    // 줄인 말(let's·it'd)은 적힌 그대로일 때만(can't wait) — "Let's go"를 let go로 읽지 않게.
+    const head = tokens[i]!.toLocaleLowerCase().replaceAll("’", "'");
+    for (const first of head.includes("'") ? [head] : baseCandidates(language, head, index.irregular)) {
+      for (const one of index.phrases.get(first) ?? []) {
+        const fits = one.parts.every((part, at) => {
+          if (at === 0) return true;
+          const token = tokens[i + at]?.toLocaleLowerCase().replaceAll("’", "'");
+          if (!token) return false;
+          if (part === "your" || part === "someone's") return WHOSE.test(token);
+          if (part === "yourself") return /^(?:my|your|him|her|our|them)sel(?:f|ves)$/.test(token);
+          if (part === "someone" || part === "something") return WHOM.test(token);
+          return part === token;
+        });
+        if (fits) return one;
+      }
+    }
+    return null;
+  };
   for (let i = 0; i < tokens.length && out.length < max; ) {
     let step = 1;
+    const phrase = phraseAt(i);
+    if (phrase) {
+      if (!seen.has(`e|${phrase.hit.w}`)) push({ key: `w|${phrase.hit.w}`, label: phrase.hit.w, rank: phrase.hit.rank });
+      i += phrase.parts.length;
+      continue;
+    }
     for (let n = Math.min(3, tokens.length - i); n >= 1; n -= 1) {
       const phrase = tokens.slice(i, i + n).join(spaceless ? "" : " ");
       const hit = n > 1 ? index.byWord.get(phrase.toLocaleLowerCase()) ?? null : lookup(phrase);
