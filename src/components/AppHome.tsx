@@ -20,6 +20,7 @@ import { WhatsNewSheet } from "@/components/WhatsNewSheet";
 import { CallHost, hasRoleplay } from "@/components/CallHost";
 import { LessonHost } from "@/components/studyMap/LessonHost";
 import { ExamTab } from "@/components/exam/ExamTab";
+import { MyTab } from "@/components/MyTab";
 import { ScenesTab } from "@/components/scenes/ScenesTab";
 import { hasExams } from "@/lib/exams";
 import { SoloTalkTab } from "@/components/SoloTalkTab";
@@ -40,10 +41,7 @@ import { InviteWelcome } from "@/components/invite/InviteWelcome";
 import { InviteNewsSheet } from "@/components/invite/InviteRewards";
 import { requestGroup } from "@/lib/rooms/openDm";
 import { MessagesTab } from "@/components/rooms/MessagesTab";
-import { AiTutorRows } from "@/components/AiTutorRow";
-import { callTutor } from "@/components/AiTutorProfile";
-import type { TutorGender } from "@/lib/chatPartner";
-import { writeTutorGender } from "@/lib/tutorGender";
+import { TutorList } from "@/components/tutor/TutorList";
 import { useInbox } from "@/components/rooms/RoomDm";
 import { useGroups } from "@/components/rooms/RoomGroups";
 import { readCachedAccount, subscribeSession } from "@/lib/account/session";
@@ -67,12 +65,12 @@ const noSubscribe = () => () => {};
 /**
  * 화면 id. `roleplay`(통화)는 2026-10-23부터 탭이 아니다 — 여기 남은 것은 옛 링크(`?screen=roleplay`)·사용법 장의 이름이라서다. `openTab("roleplay")`는 탭을 바꾸지 않고 `startCall`을 보내고, 통화는 `CallHost`가 띄운다.
  */
-export type AppTab = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random" | "exam" | "log" | "scenes";
+export type AppTab = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people" | "messages" | "talk" | "random" | "exam" | "log" | "scenes" | "my";
 
-const TABS: AppTab[] = ["map", "chat", "roleplay", "video", "vocab", "rooms", "people", "messages", "talk", "random", "exam", "log", "scenes"];
+const TABS: AppTab[] = ["map", "chat", "roleplay", "video", "vocab", "rooms", "people", "messages", "talk", "random", "exam", "log", "scenes", "my"];
 /**
- * 하단 탭(사용자 2026-12-29): 영어는 시험(exam) · 회화(talk) · 영상 회화(scenes), 시험이 없는 언어는 홈(map) · 회화 · 기록(log) — lib/features.ts bottomTabs. 옛 영상 학습(video)은 남은 사람만(lib/videoOpen.ts).
- * 회화는 AI 튜터 카드·숙제·지난 통화(SoloTalkTab), 커뮤니티를 다시 열면 1:1·단체방까지 있는 대화 목록(MessagesTab).
+ * 하단 탭(사용자 2026-12-29): 영어는 시험(exam) · 회화(talk) · 영상 회화(scenes) · MY(my), 시험이 없는 언어는 홈(map) · 회화 · 기록(log) — lib/features.ts bottomTabs. 옛 영상 학습(video)은 남은 사람만(lib/videoOpen.ts).
+ * 회화는 튜터 목록·숙제·지난 통화(SoloTalkTab), 커뮤니티를 다시 열면 1:1·단체방까지 있는 대화 목록(MessagesTab).
  * AI 채팅은 회화 안에서 열리는 화면이라 하단에서는 회화가 켜져 보이고, 위에 "‹ 회화"가 생긴다.
  */
 const PEOPLE_TABS: AppTab[] = ["people", "rooms", "messages", "random"];
@@ -141,7 +139,7 @@ function AppHomeInner({
   const tabHidden = (value: AppTab): boolean => {
     if (value === "roleplay" && !roleplayAvailable) return true;
     if (PEOPLE_TABS.includes(value) && !socialFeaturesEnabled()) return true;
-    if ((value === "exam" || value === "scenes") && !examOn) return true;
+    if ((value === "exam" || value === "scenes" || value === "my") && !examOn) return true;
     if (value === "chat" && !chatOpen) return true;
     if (value === "video" && !videoTab) return true;
     // 시험이 있는 언어에는 홈·기록이 없다(lib/exams.ts wordQuizOpen).
@@ -286,6 +284,7 @@ function AppHomeInner({
     talk: talkLabel,
     video: ui.homeTabVideo,
     log: ui.fillRecords,
+    my: ui.homeTabMy,
     people: ui.homeTabPeople,
     rooms: ui.homeTabRooms,
     random: ui.homeTabRandom,
@@ -314,14 +313,6 @@ function AppHomeInner({
     ...(socialOn ? (["talk", "people", "rooms"] as const) : []),
   ];
   const goFromGuide = (go: GuideGo) => openTab(go === "notes" ? "log" : go);
-
-  // 튜터 줄 → 그 튜터와의 채팅. 숨긴 동안은 문이 없다.
-  const chatWith = chatOpen
-    ? (gender: TutorGender) => {
-        writeTutorGender(targetLanguage, gender);
-        openTab("chat");
-      }
-    : null;
 
   if (pickPending) {
     return (
@@ -425,6 +416,8 @@ function AppHomeInner({
 
               {shownTab === "scenes" ? <ScenesTab ui={ui} locale={locale} /> : null}
 
+              {shownTab === "my" ? <MyTab ui={ui} locale={locale} targetLanguage={targetLanguage} /> : null}
+
               {shownTab === "talk" && !socialOn ? (
                 <SoloTalkTab
                   key={targetLanguage}
@@ -432,7 +425,6 @@ function AppHomeInner({
                   locale={locale}
                   targetLanguage={targetLanguage}
                   canCall={roleplayAvailable}
-                  onChat={chatWith}
                 />
               ) : null}
 
@@ -447,15 +439,7 @@ function AppHomeInner({
                   onThreadsChanged={inbox.refresh}
                   title={ui.homeTabTalk}
                   top={
-                    <>
-                      <AiTutorRows
-                        ui={ui}
-                        canCall={roleplayAvailable}
-                        onChat={chatWith}
-                        onCall={(gender) => callTutor(targetLanguage, gender)}
-                        targetLanguage={targetLanguage}
-                      />
-                    </>
+                    <TutorList ui={ui} locale={locale} language={targetLanguage} canCall={roleplayAvailable} />
                   }
                 />
               ) : null}

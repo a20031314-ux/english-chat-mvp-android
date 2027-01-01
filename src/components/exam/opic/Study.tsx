@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { IconButton } from "@/components/Controls";
 import { DictNotes } from "@/components/studyMap/DictNotes";
 import { Asked, Plain, askedName } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
@@ -28,7 +29,7 @@ import { stopTts } from "@/lib/ttsPlayer";
  * 한국어 뜻은 앱 언어가 한국어일 때만 보인다(자료가 영어와 한국어로만 있다). 광고는 없다.
  */
 
-type At = { at: "home" } | { at: "kind"; kind: DrillKind } | { at: "model"; model: Model; grade: number; line?: number } | { at: "script"; id: string; back: At; line?: number };
+type At = { at: "home" } | { at: "kind"; kind: DrillKind } | { at: "model"; model: Model; grade: number; line?: number } | { at: "script"; id: string; back: At | null; line?: number };
 type Swaps = readonly (Swap | undefined)[];
 const swapKey = (model: Model, grade: number, line: number) => `${model.id}:${grade}:${line}`;
 
@@ -45,8 +46,10 @@ const act = "min-h-11 rounded-lg px-1 text-note font-semibold text-info hover:bg
 const heading = "text-title font-semibold text-ink";
 const More = () => <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>;
 
-export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: DrillKind }) {
-  const first: At = start ? { at: "kind", kind: start } : { at: "home" };
+export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: DrillKind | "mine" | { script: string } }) {
+  /** MY에서 내 스크립트만 보러 왔나. */
+  const mine = start === "mine";
+  const first: At = typeof start === "object" ? { at: "script", id: start.script, back: null } : start && start !== "mine" ? { at: "kind", kind: start } : { at: "home" };
   const [at, setAt] = useState<At>(first);
   const [data, setData] = useState(bundled);
   const [scripts, setScripts] = useState<MyScript[]>(loadScripts);
@@ -74,11 +77,12 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
   let back: At | null = null;
   let body: ReactNode = null;
   if (at.at === "home") {
+    if (mine) title = ui.opicMyScript;
     body = (
       <>
         {scripts.length ? (
           <section className="flex flex-col gap-2">
-            <h2 className="text-chat font-semibold text-ink">{ui.opicMyScript}</h2>
+            {mine ? null : <h2 className="text-chat font-semibold text-ink">{ui.opicMyScript}</h2>}
             <div className={rows}>
             {scripts.map((one) => (
               <button key={one.id} type="button" data-study-script={one.id} onClick={() => setAt({ at: "script", id: one.id, back: at })} className={rowClass}>
@@ -92,14 +96,14 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
             </div>
           </section>
         ) : null}
-        <div className={rows}>
+        {mine ? null : <div className={rows}>
           {DRILL_KINDS.map((kind) => (
             <button key={kind} type="button" data-study-kind={kind} onClick={() => setAt({ at: "kind", kind })} className={rowClass}>
               <span className="min-w-0 flex-1 text-chat font-semibold">{baseKindName(ui, kind)}</span>
               <More />
             </button>
           ))}
-        </div>
+        </div>}
       </>
     );
   } else if (at.at === "kind") {
@@ -198,7 +202,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
         />
       );
     } else if (script) {
-      body = <ScriptScreen key={script.id} ui={ui} script={script} ko={ko} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onLine={(index) => setAt({ ...at, line: index })} onDelete={() => { keep(scripts.filter((old) => old.id !== script.id)); setAt({ at: "home" }); }} />;
+      body = <ScriptScreen key={script.id} ui={ui} script={script} ko={ko} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onLine={(index) => setAt({ ...at, line: index })} onDelete={() => { keep(scripts.filter((old) => old.id !== script.id)); if (at.back && !(mine && scripts.length === 1)) setAt({ at: "home" }); else onClose(); }} />;
     }
   }
   return (
@@ -541,7 +545,7 @@ function ScriptScreen({ ui, script, ko, part, onLine, onDelete }: { ui: UICopy; 
           </li>
         ))}
       </ol>
-      <button type="button" data-study-delete onClick={onDelete} className="min-h-11 self-start px-1 text-note font-semibold text-bad">{ui.delete}</button>
+      <IconButton data-study-delete name="trash" label={ui.delete} onClick={onDelete} className="mt-8 self-end" />
     </>
   );
 }
@@ -554,7 +558,7 @@ function EditLine({ ui, line, index, last, onChange, onUp, onDrop }: { ui: UICop
       <textarea lang="en" dir="ltr" data-study-edit aria-label={`${ui.opicMyScript} ${index + 1}`} value={draft} rows={1} maxLength={400} onChange={(event) => setDraft(event.target.value)} onBlur={() => (draft.trim() ? draft.trim() !== line.en && onChange(draft.trim()) : setDraft(line.en))} className="field-sizing-content min-h-12 resize-none rounded-xl bg-white/10 px-3 py-2.5 text-title leading-relaxed text-ink" />
       <div className="flex items-center gap-4">
         {index ? <button type="button" data-study-up onClick={onUp} className={act}>{ui.opicMoveUp}</button> : null}
-        {last ? null : <button type="button" data-study-drop onClick={onDrop} className="min-h-11 px-1 text-note font-semibold text-bad">{ui.delete}</button>}
+        {last ? null : <IconButton data-study-drop name="trash" label={ui.delete} onClick={onDrop} />}
       </div>
     </div>
   );

@@ -94,7 +94,7 @@ await page.getByRole("button", { name: ui.talkAiTutor, exact: true }).first().cl
 await wait(1500);
 const records = page.getByRole("button", { name: ui.callRecordsTitle, exact: true }).first();
 await records.click(); await wait(1500);
-const retro = page.getByRole("button", { name: ui.packSeeRetro, exact: true }).first();
+const retro = page.locator("[data-call-open]").first();
 await cut("call-records", [retro.locator("xpath=ancestor::*[self::li or self::div][1]")], { pad: 14, maxH: 200 });
 await retro.click(); await wait(2500);
 const chip = page.getByRole("button", { name: ui.chatCorrectionChip, exact: true }).first();

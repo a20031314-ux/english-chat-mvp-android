@@ -424,7 +424,7 @@ export function FrameLesson({
               disabled={index > at}
               aria-current={index === at ? "step" : undefined}
               onClick={() => setStep(one.id)}
-              className={`rounded-full px-3 py-1 text-caption ${index === at ? "bg-white/90 text-slate-900" : index < at ? "border border-good/40 text-good" : "border border-line text-slate-500"}`}
+              className={`rounded-full px-3 py-1 text-caption ${index === at ? "font-semibold text-pick underline decoration-2 underline-offset-8" : index < at ? "border border-good/40 text-good" : "border border-line text-slate-500"}`}
             >
               {index < at ? "✓ " : ""}
               {one.label}
@@ -527,7 +527,7 @@ export function FrameLesson({
             </ul>
             {wordQuizOpen(language) ? (
               <div className="flex items-center justify-end gap-2">
-                <button type="button" data-lesson-next onClick={goNext} className="rounded-full bg-white/90 px-5 py-1.5 text-caption font-semibold text-slate-900">
+                <button type="button" data-lesson-next onClick={goNext} className="rounded-xl bg-act px-5 py-1.5 text-caption font-semibold text-white">
                   {ui.lessonToQuiz}
                 </button>
               </div>
@@ -654,7 +654,7 @@ export function FrameLesson({
                         if (tIndex + 1 < turns.length) setTIndex(tIndex + 1);
                         else setStep("done");
                       }}
-                      className="rounded-full bg-white/90 px-3 py-1.5 text-caption font-semibold text-slate-900"
+                      className="rounded-xl bg-act px-3 py-1.5 text-caption font-semibold text-white"
                     >
                       {ui.scriptNext}
                     </button>
@@ -685,7 +685,7 @@ export function FrameLesson({
                   aria-label={ui.scriptWritePrompt.replace("{line}", turnGloss(turn) || ui.send)}
                   className="min-w-0 flex-1 rounded-full border border-line bg-white/5 px-4 py-2 text-chat text-ink outline-none focus:border-slate-400"
                 />
-                <button type="submit" data-lesson-send disabled={!draft.trim() || listening} className="rounded-full bg-white/90 px-4 py-2 text-caption font-semibold text-slate-900 disabled:opacity-50">
+                <button type="submit" data-lesson-send disabled={!draft.trim() || listening} className="rounded-xl bg-act px-4 py-2 text-caption font-semibold text-white disabled:opacity-50">
                   {listening ? "…" : ui.send}
                 </button>
               </form>
@@ -716,9 +716,6 @@ export function FrameLesson({
                   {ui.scriptRestart}
                 </button>
               ) : null}
-              <button type="button" onClick={close} className="rounded-full bg-white/90 px-5 py-1.5 text-caption font-semibold text-slate-900">
-                {ui.billingClose}
-              </button>
             </div>
             {/* 끝 화면 점수 아래 네이티브 하나(닫을 때 전면 없음 — 수업은 다른 흐름으로 돌아가는 도중) — 버튼과 한 줄 넘게 띄움. */}
             <NativeAdSlot feedId="results" slotKey={`lesson-end-${itemId}`} spaced />

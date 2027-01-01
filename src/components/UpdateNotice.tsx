@@ -228,7 +228,7 @@ export function UpdateNotice({
                 setSheetOpen(false);
                 update();
               }}
-              className="flex-[2] rounded-xl bg-[#e8e8e4] py-3 text-[14px] font-medium text-neutral-900"
+              className="flex-[2] rounded-xl bg-act py-3 text-[14px] font-medium text-white"
             >
               {ui.updateAction}
             </button>

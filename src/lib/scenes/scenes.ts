@@ -6,6 +6,7 @@
  * - 본 자리와 막힌 표현은 이 폰에만. 점수·개수는 화면에 내지 않는다.
  */
 import { compareToTarget } from "../roleplay/practice.ts";
+import { markRecords } from "../exam/marks.ts";
 import episodes from "./episodes.json" with { type: "json" };
 
 export type Purpose = "daily" | "people" | "work" | "travel" | "interview";
@@ -117,10 +118,14 @@ export function missedIn(expression: string, heard: string): boolean {
   return compareToTarget(expression, asWritten(expression, heard)).outcomes.some((outcome) => outcome.kind !== "kept");
 }
 
-// ── 이 폰에 남는 것 ────────────────────────────────────────────
+// ── 이 폰에 남는 것(로그인했으면 계정에도 — exam/sync.ts) ────────────────────────────────────────────
 
 const PLACE_KEY = "scenePlace.v1";
 const AGAIN_KEY = "sceneAgain.v1";
+/** 계정과 맞추는 줄 이름(exam/records.ts). */
+const NOW = "v:now";
+const seenKey = (ep: string, scene: number) => `v:${ep}.${scene}`;
+const againKey = (row: Again) => `x:${row.ep}.${row.scene}.${row.x}`;
 /** 이어 볼 자리와 본 장면(편 → 장면 번호). */
 export type Seen = Record<string, number[]>;
 export type Place = { ep: string; scene: number; seen: Seen };
@@ -178,28 +183,75 @@ export function nextEpisode(id: string, seen: Seen): string {
 
 export function saveScene(ep: string, scene: number): void {
   write(PLACE_KEY, { ...readPlace(), ep, scene });
+  markRecords([NOW]);
 }
 /** 장면을 끝까지 봤거나 보고 다음 차례로 넘어갔을 때. */
 export function markSeen(ep: string, scene: number): void {
   const place = readPlace();
   const had = place.seen[ep] ?? [];
-  if (!had.includes(scene)) write(PLACE_KEY, { ...place, seen: { ...place.seen, [ep]: [...had, scene] } });
+  if (had.includes(scene)) return;
+  write(PLACE_KEY, { ...place, seen: { ...place.seen, [ep]: [...had, scene] } });
+  markRecords([seenKey(ep, scene)]);
 }
 export function finishEpisode(ep: string): string {
   const { seen } = readPlace();
   const next = nextEpisode(ep, seen);
   write(PLACE_KEY, { ep: next, scene: 0, seen });
+  markRecords([NOW]);
   return next;
 }
 
 const same = (a: Again, b: Again) => a.ep === b.ep && a.scene === b.scene && a.x === b.x;
 export function readAgain(): Again[] {
   const rows = read<Again[]>(AGAIN_KEY);
-  return Array.isArray(rows) ? rows.filter((row) => row && episodeOf(row.ep) && Number.isInteger(row.scene) && Number.isInteger(row.x)) : [];
+  return Array.isArray(rows) ? rows.filter(isAgain) : [];
+}
+const isAgain = (value: unknown): value is Again => {
+  const row = value as Again | null;
+  return Boolean(row && typeof row.ep === "string" && episodeOf(row.ep) && Number.isInteger(row.scene) && Number.isInteger(row.x));
+};
+function keepAgain(rows: readonly Again[], changed: readonly Again[], removed: readonly Again[] = []): void {
+  write(AGAIN_KEY, rows.slice(0, AGAIN_MAX));
+  markRecords(changed.map(againKey), [...removed, ...rows.slice(AGAIN_MAX)].map(againKey));
 }
 export function addAgain(row: Again): void {
-  write(AGAIN_KEY, [row, ...readAgain().filter((kept) => !same(kept, row))].slice(0, AGAIN_MAX));
+  keepAgain([row, ...readAgain().filter((kept) => !same(kept, row))], [row]);
 }
 export function dropAgain(row: Again): void {
-  write(AGAIN_KEY, readAgain().filter((kept) => !same(kept, row)));
+  keepAgain(readAgain().filter((kept) => !same(kept, row)), [], [row]);
+}
+
+export function placeRows(): [string, unknown][] {
+  if (!read(PLACE_KEY)) return [];
+  const { ep, scene, seen } = readPlace();
+  return [[NOW, { ep, scene }], ...Object.entries(seen).flatMap(([id, scenes]) => scenes.map((at): [string, unknown] => [seenKey(id, at), { ep: id, scene: at }]))];
+}
+export const againRows = (): [string, unknown][] => readAgain().map((row) => [againKey(row), row]);
+
+/** 계정에서 받은 것을 합친다. 본 장면은 장면마다 한 줄이라 어느 폰에서 봤든 더해진다. */
+export function mergePlace(rows: readonly (readonly [string, unknown])[]): void {
+  if (!rows.length) return;
+  const place = readPlace();
+  let now: { ep: string; scene: number } = place;
+  const seen: Seen = { ...place.seen };
+  for (const [key, value] of rows) {
+    const row = value as { ep: string; scene: number };
+    if (key === NOW) now = row;
+    else seen[row.ep] = [...(seen[row.ep] ?? []), row.scene];
+  }
+  write(PLACE_KEY, cleanPlace({ ep: now.ep, scene: now.scene, seen }));
+}
+export function mergeAgain(values: readonly unknown[], gone: readonly string[]): void {
+  const theirs = values.filter(isAgain).map(({ ep, scene, x }) => ({ ep, scene, x }));
+  if (!theirs.length && !gone.length) return;
+  const out = new Set([...theirs.map(againKey), ...gone.map((id) => `x:${id}`)]);
+  keepAgain([...theirs, ...readAgain().filter((row) => !out.has(againKey(row)))], []);
+}
+export function clearScenes(): void {
+  try {
+    globalThis.localStorage?.removeItem(PLACE_KEY);
+    globalThis.localStorage?.removeItem(AGAIN_KEY);
+  } catch {
+    // 막혀 있으면 남긴 것도 없다.
+  }
 }

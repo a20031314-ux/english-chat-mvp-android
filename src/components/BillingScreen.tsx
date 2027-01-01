@@ -473,7 +473,7 @@ export function BillingScreen({
                     type="button"
                     disabled={busy || mine}
                     onClick={() => void handlePurchase(offer.tier)}
-                    className="mt-3 w-full rounded-xl bg-[#e8e8e4] px-4 py-2.5 text-sm font-medium text-neutral-900 transition hover:bg-[#f5f5f3] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-3 w-full rounded-xl bg-act px-4 py-2.5 text-sm font-medium text-white transition hover:bg-act-hover disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {mine
                       ? ui.planCurrent
@@ -510,7 +510,7 @@ export function BillingScreen({
                 onClick={() => setPremiumForUi(false)}
                 className={`flex-1 px-3 py-1.5 ${
                   !isPremium
-                    ? "bg-[#e8e8e4] text-neutral-900"
+                    ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                     : "bg-[#121212] text-slate-300 hover:bg-white/10"
                 }`}
               >
@@ -521,7 +521,7 @@ export function BillingScreen({
                 onClick={() => setPremiumForUi(true)}
                 className={`flex-1 px-3 py-1.5 ${
                   isPremium
-                    ? "bg-[#e8e8e4] text-neutral-900"
+                    ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                     : "bg-[#121212] text-slate-300 hover:bg-white/10"
                 }`}
               >

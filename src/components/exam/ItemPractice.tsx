@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ACT_BUTTON, GoRow, IconButton, LineIcon, ViewTabs } from "@/components/Controls";
 import { SetChoice, SetView, WordsQuestion } from "@/components/exam/SetQuestion";
 import { ExamLayer } from "@/components/exam/TypeMap";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { QuestionView, type Answer } from "@/components/studyMap/QuizPlayer";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
-import { ITEM_GROUPS, isChoice, isWords, itemsOf, lastSolved, lineOf, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
+import { byDay } from "@/lib/exam/days";
+import { dropSolved, ITEM_GROUPS, isChoice, isWords, itemsOf, lastSolved, lineOf, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
 import { typeName, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 import { stopTts } from "@/lib/ttsPlayer";
 
@@ -22,7 +24,8 @@ export function itemNext(exam: ItemExam): ExamNext | null {
   return item ? { itemId: item.id, typeId: item.type, text: lineOf(exam, item) } : null;
 }
 
-export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string }) {
+/** onDelete — 기록에서 연 문제를 답하기 전에만 지울 수 있다(답하면 새 기록). */
+export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose, onDelete }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string; onDelete?: () => void }) {
   const items = itemsOf(exam);
   const pick = (): ExamItem[] => {
     const item = pickItem(items, readSolved(exam), typeId);
@@ -61,7 +64,6 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose }: Exam
           ui={ui}
           exam={exam}
           done={done}
-          onClose={close}
           onContinue={() => {
             setEnded(false);
             setDone([]);
@@ -84,6 +86,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, onClose }: Exam
             }}
             onNext={next}
           />
+          {onDelete && !done.length && !unit.serial ? <IconButton name="trash" data-exam-solved-delete label={ui.delete} onClick={onDelete} className="mt-8 self-end" /> : null}
         </>
       ) : null}
     </ExamLayer>
@@ -120,9 +123,9 @@ function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: It
         />
       ) : null}
       {answer ? (
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-col gap-3">
           <span role="status" className={`text-note font-semibold ${answer.correct ? "text-good" : "text-bad"}`}>{answer.correct ? `✓ ${ui.quizRight}` : ui.quizWrong}</span>
-          <button type="button" data-exam-go onClick={onNext} className="min-h-11 rounded-full bg-platinum px-6 text-note font-semibold text-canvas hover:bg-platinum-hover">
+          <button type="button" data-exam-go onClick={onNext} className={ACT_BUTTON}>
             {ui.scriptNext}
           </button>
         </div>
@@ -131,78 +134,64 @@ function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: It
   );
 }
 
-function End({ ui, exam, done, onClose, onContinue }: { ui: UICopy; exam: ItemExam; done: readonly Done[]; onClose: () => void; onContinue: () => void }) {
+function End({ ui, exam, done, onContinue }: { ui: UICopy; exam: ItemExam; done: readonly Done[]; onContinue: () => void }) {
   return (
     <div data-exam-end className="flex flex-col gap-5">
-      <ol className="flex flex-col gap-2">
-        {done.map((one, at) => (
-          <SolvedLine key={`${one.id}-${at}`} exam={exam} id={one.id} right={one.right} ui={ui} />
-        ))}
-      </ol>
-      <div className="flex gap-2">
-        <button type="button" data-exam-end-close onClick={onClose} className="min-h-12 flex-1 rounded-xl border border-line px-4 text-note text-slate-200 hover:bg-white/5">
-          {ui.billingClose}
-        </button>
-        <button type="button" data-exam-continue onClick={onContinue} className="min-h-12 flex-1 rounded-xl bg-platinum px-4 text-note font-semibold text-canvas hover:bg-platinum-hover">
-          {ui.mapContinue}
-        </button>
-      </div>
+      {[false, true].map((right) => {
+        const list = done.filter((one) => one.right === right);
+        if (!list.length) return null;
+        return (
+          <section key={String(right)}>
+            {right ? null : <h2 className="text-title font-bold text-ink">{ui.examWrong}</h2>}
+            <ol>
+              {list.map((one, at) => (
+                <li key={`${one.id}-${at}`} className="flex gap-3 border-b border-line py-3.5 last:border-b-0">
+                  <span role="img" aria-label={right ? ui.quizRight : ui.quizWrong} className={right ? "text-good" : "text-bad"}><LineIcon name={right ? "check" : "close"} className="size-5" /></span>
+                  <Solved exam={exam} id={one.id} />
+                </li>
+              ))}
+            </ol>
+          </section>
+        );
+      })}
+      <button type="button" data-exam-continue onClick={onContinue} className={ACT_BUTTON}>{ui.mapContinue}</button>
       {/* 시험 문제를 한 판 푼 끝 화면, 버튼 아래 네이티브 하나. */}
       <NativeAdSlot feedId="results" slotKey="exam-end" spaced />
     </div>
   );
 }
 
-function SolvedLine({ exam, id, right, ui, meta, onClick }: { exam: ItemExam; id: string; right: boolean; ui: UICopy; meta?: string; onClick?: () => void }) {
+/** 답을 넣은 문장 — 넣은 답만 초록. */
+function Solved({ exam, id }: { exam: ItemExam; id: string }) {
   const item = itemsOf(exam).find((one) => one.id === id);
   if (!item) return null;
-  const text = solvedLine(exam, item);
-  const body = (
-    <>
-      <span aria-label={right ? ui.quizRight : ui.quizWrong} className={`shrink-0 text-chat ${right ? "text-good" : "text-bad"}`}>{right ? "✓" : "✗"}</span>
-      <span className="min-w-0 flex-1">
-        {meta ? <span className="block text-meta text-slate-400">{meta}</span> : null}
-        <span lang="en" dir="ltr" className="line-clamp-2 text-note text-ink">{text}</span>
-      </span>
-      {onClick ? <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span> : null}
-    </>
+  // 빈칸이 하나뿐인 문장은 답을 그 자리에, 지문·소리·단어 완성은 한 줄로.
+  const [before, after] = isChoice(item) && item.text.includes("____") ? item.text.split("____") : [solvedLine(exam, item)];
+  return (
+    <span lang="en" dir="ltr" className="line-clamp-3 min-w-0 flex-1 text-chat font-normal leading-relaxed text-ink">
+      {before}
+      {after !== undefined && isChoice(item) ? <><b className="font-semibold text-good">{item.options[item.answer]}</b>{after}</> : null}
+    </span>
   );
-  const box = "flex min-h-14 w-full items-center gap-3 rounded-xl bg-white/5 px-3 py-2.5 text-start";
-  return <li>{onClick ? <button type="button" data-exam-solved={id} onClick={onClick} className={`${box} hover:bg-white/10`}>{body}</button> : <div className={box}>{body}</div>}</li>;
 }
 
-/** 지난 결과 — 푼 문제를 새것부터, [전체 | 틀린 문제]. 누르면 그 문제를 다시 푼다. */
+/** 기록 — 푼 문제를 새것부터, [전체 | 틀린 문제]. 누르면 그 문제를 다시 푼다. */
 export function ItemPast({ exam, ui, locale, onClose }: ExamScreen & { exam: ItemExam }) {
   const [wrongOnly, setWrongOnly] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const solved = lastSolved(readSolved(exam)).filter((one) => itemsOf(exam).some((item) => item.id === one.id));
   const shown = solved.filter((one) => !wrongOnly || !one.right);
-  if (open) return <ItemPractice exam={exam} ui={ui} locale={locale} itemId={open} onClose={() => setOpen(null)} />;
+  if (open) return <ItemPractice exam={exam} ui={ui} locale={locale} itemId={open} onClose={() => setOpen(null)} onDelete={() => { dropSolved(exam, open); setOpen(null); }} />;
   return (
     <ExamLayer title={ui.examPast} close={ui.billingClose} onClose={onClose}>
-      <div role="radiogroup" aria-label={ui.examPast} className="flex gap-2">
-        {[false, true].map((wrong) => (
-          <button
-            key={String(wrong)}
-            type="button"
-            role="radio"
-            aria-checked={wrongOnly === wrong}
-            data-exam-past={wrong ? "wrong" : "all"}
-            onClick={() => setWrongOnly(wrong)}
-            className={`min-h-11 rounded-full border px-4 text-note font-semibold ${wrongOnly === wrong ? "border-transparent bg-platinum text-canvas" : "border-line text-slate-400 hover:bg-white/5"}`}
-          >
-            {wrong ? ui.examWrong : ui.filterAll}
-          </button>
-        ))}
-      </div>
+      <ViewTabs mark="exam-past" label={ui.examPast} value={wrongOnly ? "wrong" : "all"} tabs={[{ id: "all", name: ui.filterAll }, { id: "wrong", name: ui.examWrong }]} onPick={(id) => setWrongOnly(id === "wrong")} />
       {shown.length ? (
-        <ol className="flex flex-col gap-2">
-          {shown.map((one) => {
-            const type = itemsOf(exam).find((item) => item.id === one.id)!.type;
-            const day = new Date(one.at).toLocaleDateString(locale, { month: "short", day: "numeric" });
-            return <SolvedLine key={one.id} exam={exam} id={one.id} right={one.right} ui={ui} meta={`${day} · ${typeName(ITEM_GROUPS[exam], type, locale)}`} onClick={() => setOpen(one.id)} />;
-          })}
-        </ol>
+        byDay(shown, locale).map(([day, list]) => (
+          <section key={day}>
+            <h2 className="text-note text-slate-400">{day}</h2>
+            {list.map((one) => <GoRow key={one.id} label={<Solved exam={exam} id={one.id} />} data-exam-solved={one.id} onClick={() => setOpen(one.id)} />)}
+          </section>
+        ))
       ) : (
         <p className="py-8 text-center text-note text-slate-400">{ui.examPastEmpty}</p>
       )}

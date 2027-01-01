@@ -202,7 +202,7 @@ export function QuizPlayer({
                 <button
                   type="button"
                   onClick={onThen}
-                  className={`rounded-full px-4 py-1.5 text-caption font-semibold ${!onMore || stopHint ? "bg-white/90 text-slate-900" : "border border-line text-slate-200 hover:bg-white/10"}`}
+                  className={`rounded-full px-4 py-1.5 text-caption font-semibold ${!onMore || stopHint ? "bg-act text-white" : "border border-line text-slate-200 hover:bg-white/10"}`}
                 >
                   {ui.quizToScript}
                 </button>
@@ -211,14 +211,11 @@ export function QuizPlayer({
                 <button
                   type="button"
                   onClick={onMore}
-                  className={`rounded-full px-4 py-1.5 text-caption font-semibold ${!passed && onThen && stopHint ? "border border-line text-slate-200 hover:bg-white/10" : "bg-white/90 text-slate-900"}`}
+                  className={`rounded-full px-4 py-1.5 text-caption font-semibold ${!passed && onThen && stopHint ? "border border-line text-slate-200 hover:bg-white/10" : "bg-act text-white"}`}
                 >
                   {ui.quizNext} ›
                 </button>
               ) : null}
-              <button type="button" onClick={closeQuiz} className="rounded-full border border-line px-4 py-1.5 text-caption text-slate-200 hover:bg-white/10">
-                {ui.billingClose}
-              </button>
             </div>
             {/* 끝 화면 점수 아래 네이티브 하나(숙제를 다 끝낸 퀴즈면 닫을 때 전면 homeworkEnd) — 버튼과 한 줄 넘게 띄움. */}
             <NativeAdSlot feedId="results" slotKey={`quiz-end-${seed}`} spaced />
@@ -376,7 +373,7 @@ export function QuestionView({
               {ui.explanation}
             </button>
           ) : null}
-          <button type="button" onClick={onNext} className="ms-auto shrink-0 whitespace-nowrap rounded-full bg-white/90 px-4 py-1.5 text-caption font-semibold text-slate-900">
+          <button type="button" onClick={onNext} className="ms-auto shrink-0 whitespace-nowrap rounded-xl bg-act px-4 py-1.5 text-caption font-semibold text-white">
             {ui.scriptNext}
           </button>
         </div>
@@ -640,7 +637,7 @@ function TypeBox({
           className={`min-w-0 flex-1 rounded-xl border bg-transparent px-3 py-2 text-chat outline-none ${tone.hint} ${done ? (result ? "border-good text-ink" : "border-bad text-bad line-through") : `border-line text-slate-100 ${tone.focus}`}`}
         />
         {done ? null : (
-          <button type="button" onClick={submit} disabled={!typed.trim() || busy} className="rounded-full bg-white/90 px-4 py-1.5 text-caption font-semibold text-slate-900 disabled:opacity-50">
+          <button type="button" onClick={submit} disabled={!typed.trim() || busy} className="rounded-xl bg-act px-4 py-1.5 text-caption font-semibold text-white disabled:opacity-50">
             {busy ? "…" : ui.quizCheck}
           </button>
         )}
@@ -1530,7 +1527,7 @@ function MultiView({ ui, locale, language, question, answered, onAnswer, tag }: 
       </div>
       {answered ? null : (
         <div className="flex items-center gap-2">
-          <button type="button" data-multi-check onClick={() => void submit()} disabled={!ready || checking} className="rounded-full bg-white/90 px-4 py-1.5 text-caption font-semibold text-slate-900 disabled:opacity-50">
+          <button type="button" data-multi-check onClick={() => void submit()} disabled={!ready || checking} className="rounded-xl bg-act px-4 py-1.5 text-caption font-semibold text-white disabled:opacity-50">
             {checking ? "…" : ui.quizCheck}
           </button>
           <button type="button" data-quiz-giveup onClick={() => finish(question.blanks.map(() => false))} className="rounded-full border border-line px-3 py-1 text-caption text-slate-400 hover:bg-white/10">
@@ -1754,7 +1751,7 @@ function OrderView({
             type="button"
             disabled={!full}
             onClick={() => onAnswer({ correct: orderCorrect(question.words, placed) || joinWords(placed.map((tile) => question.words[tile]!), question.spaced) === joinWords(question.words, question.spaced) })}
-            className="self-end rounded-full bg-white/90 px-4 py-1.5 text-caption font-semibold text-slate-900 disabled:opacity-50"
+            className="self-end rounded-xl bg-act px-4 py-1.5 text-caption font-semibold text-white disabled:opacity-50"
           >
             {ui.quizCheck}
           </button>
@@ -2100,7 +2097,7 @@ function SayView({
               {ui.quizSkip}
             </button>
           ) : null}
-          <button type="button" onClick={() => void say()} disabled={listening} className="rounded-full bg-white/90 px-4 py-1.5 text-caption font-semibold text-slate-900 disabled:opacity-60">
+          <button type="button" onClick={() => void say()} disabled={listening} className="rounded-full bg-call px-4 py-1.5 text-caption font-semibold text-white disabled:opacity-60">
             {listening ? ui.roleplayPracticeListening : result ? ui.roleplayPracticeRetry : ui.scriptSay}
           </button>
         </div>

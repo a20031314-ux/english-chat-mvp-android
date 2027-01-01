@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/Controls";
 import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { useEffect, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
@@ -66,7 +67,7 @@ function SlideDeck({ groups, ui, locale, section }: { groups: GuideSlideGroup[];
               setAt(0);
               track.current?.scrollTo({ left: 0 });
             }}
-            className={`rounded-full px-3 py-1 text-caption ${one.id === group.id ? "bg-platinum text-canvas" : "border border-line text-slate-300 hover:bg-white/10"}`}
+            className={`rounded-full px-3 py-1 text-caption ${one.id === group.id ? "font-semibold text-pick underline decoration-2 underline-offset-8" : "border border-line text-slate-300 hover:bg-white/10"}`}
           >
             {fillGuideLabels(one.title, ui)}
           </button>
@@ -191,13 +192,7 @@ export function GuideButton({
         <FullScreenLayer>
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
             <h2 className="text-chat font-semibold text-ink">{ui.guideOpen}</h2>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="rounded-lg border border-line px-3 py-1.5 text-caption text-slate-200 hover:bg-white/10"
-            >
-              {ui.guideClose}
-            </button>
+            <IconButton name="close" label={ui.guideClose} onClick={() => setOpen(false)} className="-me-2" />
           </div>
           <div className="flex shrink-0 gap-2 overflow-x-auto border-b border-line px-4 py-2" role="tablist">
             {chapters.map((chapter) => (
@@ -211,7 +206,7 @@ export function GuideButton({
                   jump(chapter.id);
                 }}
                 className={`shrink-0 rounded-full px-3 py-1 text-caption ${
-                  focusChapter === chapter.id ? "bg-platinum text-canvas" : "border border-line text-slate-300 hover:bg-white/10"
+                  focusChapter === chapter.id ? "font-semibold text-pick underline decoration-2 underline-offset-8" : "border border-line text-slate-300 hover:bg-white/10"
                 }`}
               >
                 {fillGuideLabels(chapter.title, ui)}

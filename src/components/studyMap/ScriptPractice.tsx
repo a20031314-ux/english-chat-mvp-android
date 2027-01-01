@@ -236,7 +236,7 @@ export function ScriptSheet({
                       <span className="min-w-0 text-note font-semibold text-bad">
                         {ui.quizWrong} · <bdi dir="auto">{question.item.char}</bdi> = <bdi dir="ltr">{question.item.reading}</bdi>
                       </span>
-                      <button type="button" data-letters-next onClick={() => advance(right)} className="shrink-0 rounded-full bg-white/90 px-4 py-1.5 text-caption font-semibold text-slate-900">
+                      <button type="button" data-letters-next onClick={() => advance(right)} className="shrink-0 rounded-xl bg-act px-4 py-1.5 text-caption font-semibold text-white">
                         {ui.scriptNext}
                       </button>
                     </>

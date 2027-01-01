@@ -50,7 +50,7 @@ export function VideoUrlInput({
         />
         <button
           type="submit"
-          className="w-full rounded-xl bg-[#e8e8e4] px-4 py-2.5 text-sm font-medium text-neutral-900 shadow-[0_0_16px_rgba(255,255,255,0.28)] hover:bg-[#f5f5f3]"
+          className="w-full rounded-xl bg-act px-4 py-2.5 text-sm font-medium text-white hover:bg-act-hover"
         >
           {ui.videoLearnLoad}
         </button>

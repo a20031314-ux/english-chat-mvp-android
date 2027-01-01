@@ -2501,7 +2501,7 @@ const STEPS = {
     await wait(800);
     await page.getByRole("button", { name: exactly(ui.callRecordsTitle) }).first().click();
     await wait(800);
-    await page.getByRole("button", { name: exactly(ui.packSeeRetro) }).first().click();
+    await page.locator("[data-call-open]").first().click();
     await wait(1500);
     // 2026-10-23부터 돌아보기는 줄 아래 ✎ 칩(눌러야 하려던 말 카드) — 첫 칩을 연다.
     const chip = page.locator('div[class*="z-[70]"]').last().getByRole("button", { name: exactly(ui.chatCorrectionChip) });

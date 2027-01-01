@@ -121,6 +121,15 @@ added or moved. When the structure is unchanged, the chat's `hub/chat/log` entry
 says `- 구조: 변화 없음`. The Stop hook enforces this and CI `structure`
 fails when the map misses a file; on main, CI regenerates the bottom part.
 
+# Screens
+
+`hub/app/DESIGN.md` (Korean, imported by CLAUDE.md) sets what a screen may hold:
+one job per screen, one main button at the bottom, one text or one icon per
+button (Korean labels are nouns, not predicates), a shape and colour per button role, sizes and spacing, and no
+placeholder text. Write its five lines before drawing a screen and go through
+its ten checks before committing. Use the parts in `src/components/Controls.tsx`.
+`npm run check:design` fails when a change adds a button or box that breaks it.
+
 # Ads
 
 `hub/app/ADS.md` (Korean) maps every ad in the app: principles and where ads

@@ -2,6 +2,9 @@
 
 import { ChatFaceSlot } from "@/components/speech/CallKit";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { IconButton, INLINE_BUTTON } from "@/components/Controls";
+import { BodyLayer } from "@/components/FullScreenLayer";
+import { ReportContentDialog } from "@/components/ReportContentDialog";
 import { TTSButton } from "@/components/TTSButton";
 import { SayItBack } from "@/components/speech/Attempt";
 import { CorrectionChip, LineTools } from "@/components/conversation/LineTools";
@@ -95,6 +98,8 @@ export function RoleplayLine({
   onLooked,
   face,
   flat = false,
+  voice,
+  report,
 }: {
   line: TranscriptLine;
   /**
@@ -105,6 +110,10 @@ export function RoleplayLine({
   flat?: boolean;
   /** 줄 옆 얼굴 — 튜터 왼쪽, 나 오른쪽(채팅과 같게, 2026-11-01). */
   face?: ReactNode;
+  /** 그 통화의 튜터 목소리 — 듣기가 그 사람 소리로. */
+  voice?: string;
+  /** 튜터 줄에 신고 — 끝난 통화의 대본만. */
+  report?: { locale: string; language: string };
   ui: UICopy;
   onReview: (turn: StuckTurn) => void;
   /** 튜터 줄의 접힌 번역을 눌러 봤다 — 통화 정리의 "뜻을 본 말"(roleplay/recap.ts). */
@@ -309,7 +318,7 @@ export function RoleplayLine({
                 event.stopPropagation();
                 onReview(line.stuck!);
               }}
-              className="rounded-full border border-white/20 px-2.5 py-1 text-[11px] text-neutral-300 hover:bg-white/10"
+              className={INLINE_BUTTON}
             >
               {ui.roleplayWhyStuck}
             </button>
@@ -320,6 +329,7 @@ export function RoleplayLine({
             text={line.text}
             listenLabel={ui.listen}
             listen={Boolean(onAnalyze)}
+            voice={line.who === "tutor" ? voice : undefined}
             analyzeLabel={onAnalyze ? ui.insightAnalyze : undefined}
             translation={
               line.who === "tutor" && line.translation && !flat
@@ -327,7 +337,9 @@ export function RoleplayLine({
                 : null
             }
             extra={
-              canSayAgain && !sayingAgain ? (
+              line.who === "tutor" && report ? (
+                <LineReport ui={ui} text={line.text} {...report} />
+              ) : canSayAgain && !sayingAgain ? (
                 <button
                   type="button"
                   onClick={() => setSayingAgain(true)}
@@ -353,13 +365,7 @@ export function RoleplayLine({
               onListen={onSayAgain!}
               onGrew={() => againRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" })}
             />
-            <button
-              type="button"
-              onClick={() => setSayingAgain(false)}
-              className="mt-2 text-[11px] text-neutral-500 underline-offset-4 hover:text-neutral-300 hover:underline"
-            >
-              {ui.billingClose}
-            </button>
+            <IconButton name="close" label={ui.billingClose} onClick={() => setSayingAgain(false)} />
           </div>
         ) : null}
       </div>
@@ -468,6 +474,25 @@ export function RoleplayReviewPanel({
         </button>
       </div>
     </div>
+  );
+}
+
+/** 튜터의 말 하나를 신고 — 대본(전체 화면 층) 위에 연다. */
+function LineReport({ ui, text, locale, language }: { ui: UICopy; text: string; locale: string; language: string }) {
+  const [open, setOpen] = useState(false);
+  const [sent, setSent] = useState<boolean | null>(null);
+  return (
+    <>
+      <IconButton name="flag" data-line-report label={ui.reportContent} onClick={() => setOpen(true)} className="-my-1.5" />
+      {sent === null ? null : <span role="status" className="text-note text-slate-300">{sent ? ui.reportThanks : ui.reportFailed}</span>}
+      {open ? (
+        <BodyLayer>
+          <div className="relative z-[140]">
+            <ReportContentDialog ui={ui} locale={locale} learningLanguage={language} target={{ surface: "call", excerpt: text }} onClose={() => setOpen(false)} onSent={setSent} />
+          </div>
+        </BodyLayer>
+      ) : null}
+    </>
   );
 }
 

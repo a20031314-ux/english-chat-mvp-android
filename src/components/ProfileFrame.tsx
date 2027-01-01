@@ -4,9 +4,8 @@ import type { ReactNode } from "react";
 import { BodyLayer } from "@/components/FullScreenLayer";
 
 /**
- * 프로필 시트 틀 하나(사용자 2026-11-02 "사용자랑 튜터의 프로필 구조가 달라, 통일해줘"):
- * 사람 프로필(rooms/RoomParts ProfileSheet)과 AI 튜터 프로필(AiTutorProfile AiTutorSheet)이 같은 자리·크기로 —
- * 사람은 얼굴 64(튜터는 그림 없음) · 이름 줄(이름 + 국기 등) · 그 아래 한 줄(가입 달 / AI 튜터 칩) · 오른쪽 위 "닫기" · 자기소개 · 아래 버튼(children).
+ * 사람 프로필 시트의 틀(rooms/RoomParts ProfileSheet):
+ * 얼굴 64 · 이름 줄(이름 + 국기 등) · 그 아래 한 줄(가입 달) · 오른쪽 위 "닫기" · 자기소개 · 아래 버튼(children).
  */
 export function ProfileFrame({
   layer = 90,
@@ -22,7 +21,6 @@ export function ProfileFrame({
   /** 층(z) — 1:1·단체방 위에서 열면 97 등. */
   layer?: number;
   label: string;
-  /** 사람 프로필의 사진. 튜터에는 없다. */
   face?: ReactNode;
   name: ReactNode;
   sub?: ReactNode;

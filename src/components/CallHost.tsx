@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { CallList } from "@/components/CallList";
 import { RoleplayPast } from "@/components/RoleplayPast";
-import { RoleplayScreen } from "@/components/RoleplayScreen";
+import { baseId, findTutor, isBase, readTalk } from "@/lib/tutors/myTutors";
+import { helloOf } from "@/lib/tutors/ready";
+import { RoleplayScreen, type CallWho } from "@/components/RoleplayScreen";
 import { usePremium } from "@/contexts/PremiumContext";
 import { onAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
@@ -16,7 +18,7 @@ import type { SavedConversation } from "@/lib/roleplay/saved";
  * AI 튜터와의 통화 — 앱 어디서나 떠 있는 층(2026-10-23, `hub/work/drafts/conversation-unify-2026-10-23.md` 3단계).
  *
  * 예전 통화 탭의 첫 화면(팩·오늘 해볼 것·안내·남은 시간·내 문장 말해보기·지난 대화)을 없애고, 1:1처럼 📞를 누르면 바로 통화.
- * - 시작: `startCall`(AI 튜터 줄·튜터 프로필·AI 대화 머리의 📞 — 통화는 하나, 2026-11-19).
+ * - 시작: `startCall`(튜터 목록·튜터 화면·AI 대화 머리 — 통화는 하나, 2026-11-19).
  * - 끝나면 통화는 통화 기록 목록(CallList)에만 남는다 — 채팅과 따로(2026-10-27). `openCall` id 없음 = 목록, id = 돌아보기.
  * - 마이크는 사람이 누른 뒤에만 연다(링크 `?screen=roleplay`는 통화를 열지 않고 AI 대화로).
  */
@@ -38,6 +40,7 @@ export function CallHost({
 }) {
   const openTalk = scenariosForLanguage(targetLanguage).find((scenario) => scenario.openEnded)?.id ?? null;
   const [playing, setPlaying] = useState<string | null>(null);
+  const [who, setWho] = useState<CallWho | null>(null);
   const [resuming, setResuming] = useState<SavedConversation | null>(null);
   const [reading, setReading] = useState<SavedConversation | null>(null);
   const [replayOpen, setReplayOpen] = useState(false);
@@ -47,13 +50,22 @@ export function CallHost({
 
   useEffect(
     () =>
-      onAppIntent("startCall", ({ resumeId }) => {
+      onAppIntent("startCall", ({ resumeId, tutorId, scene, twist, again }) => {
         if (!enabled || !openTalk) return;
         const carry = resumeId ? (readCalls().find((row) => row.id === resumeId) ?? null) : null;
+        // 이어서 하는 통화는 그때의 사람과 상황 그대로 — 지운 튜터여도 이어진다.
+        const id = carry ? carry.tutorId : tutorId;
+        const tutor = (id ? findTutor(targetLanguage, id) : null) ?? (carry?.cast && carry.tutorId ? null : findTutor(targetLanguage, baseId(targetLanguage)));
+        const talk = again && tutor ? readTalk(tutor.id) : null;
+        setWho(
+          carry
+            ? { tutor, tutorId: carry.tutorId, cast: carry.cast, voice: carry.voice, open: carry.open }
+            : { tutor, tutorId: tutor && !isBase(tutor) ? tutor.id : undefined, scene, twist, last: talk?.summary, open: scene?.open ?? (talk?.open || (tutor ? helloOf(tutor) : undefined)) },
+        );
         setResuming(carry);
         setPlaying(carry?.scenarioId ?? openTalk);
       }),
-    [enabled, openTalk],
+    [enabled, openTalk, targetLanguage],
   );
   useEffect(
     () =>
@@ -77,6 +89,7 @@ export function CallHost({
       {playing ? (
         <RoleplayScreen
           scenarioId={playing}
+          who={who}
           nativeLanguage={nativeLanguage}
           ui={ui}
           resume={resuming}
@@ -88,7 +101,7 @@ export function CallHost({
         />
       ) : null}
       {listing ? (
-        <CallList ui={ui} locale={nativeLanguage} language={targetLanguage} canCall={enabled && Boolean(openTalk)} onClose={() => setListing(false)} />
+        <CallList ui={ui} locale={nativeLanguage} language={targetLanguage} onClose={() => setListing(false)} />
       ) : null}
       {reading ? (
         <RoleplayPast

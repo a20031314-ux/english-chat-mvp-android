@@ -10,7 +10,7 @@ import type { Attempt } from "./store.ts";
 
 export const DRILL_KINDS = ["describe", "routine", "compare", "past", "ask", "solve", "issue"] as const satisfies readonly Kind[];
 export type DrillKind = (typeof DRILL_KINDS)[number];
-export const DRILL_COUNTS = [3, 5, 10] as const;
+export const DRILL_COUNTS = [1, 3, 5, 10] as const;
 /** only = 고른 것만(고르지 않은 칸은 모두), except = 고른 것 빼고. */
 export type DrillPick = { mode: "only" | "except"; kinds: DrillKind[]; topics: string[]; count: number };
 

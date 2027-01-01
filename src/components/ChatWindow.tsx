@@ -42,7 +42,7 @@ import {
   type LearningLanguageCode,
 } from "@/lib/learningLanguages";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
-import { readTutorGender, useTutorGender, writeTutorGender } from "@/lib/tutorGender";
+import { pastTutorGender, readTutorGender, useTutorGender, writeTutorGender } from "@/lib/tutorGender";
 import {
   detectConversationMode,
   type ConversationMode,
@@ -226,7 +226,7 @@ function loadConversationSessions(): ConversationSession[] {
     // 튜터별 대화방(2026-11-02) 전의 기록: 그때 고른 튜터의 방으로 한 번 붙여 둔다.
     if (sessions.some((session) => !session.tutorGender)) {
       const tagged = sessions.map((session) =>
-        session.tutorGender ? session : { ...session, tutorGender: readTutorGender(sessionLanguageOf(session)) },
+        session.tutorGender ? session : { ...session, tutorGender: pastTutorGender(sessionLanguageOf(session)) },
       );
       window.localStorage.setItem(CONVERSATION_SESSIONS_KEY, JSON.stringify(tagged));
       return tagged;
@@ -1545,7 +1545,7 @@ export function ChatWindow({
                         onClick={() => chooseCorrectionView(view)}
                         className={`rounded-lg px-2 py-1 text-start text-xs ${
                           correctionView === view
-                            ? "bg-platinum text-slate-900"
+                            ? "font-semibold text-pick underline decoration-2 underline-offset-8"
                             : "text-slate-200 hover:bg-white/10"
                         }`}
                       >
@@ -1869,7 +1869,7 @@ export function ChatWindow({
                     openPaywall();
                   }
                 }}
-                className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-[#e8e8e4] text-neutral-900 shadow-[0_0_16px_rgba(255,255,255,0.32)] transition hover:bg-[#f5f5f3] disabled:cursor-not-allowed disabled:bg-slate-600 disabled:shadow-none"
+                className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-act text-white transition hover:bg-act-hover disabled:cursor-not-allowed disabled:bg-slate-600"
               >
                 {isSending ? (
                   <svg

@@ -32,7 +32,7 @@ hub/
     FEATURES.md   기능 장부: 기능 하나 = 이름 하나 = 줄 하나, 쓰는 탭, 옛 앱 전용·지울 것·이름 정리 (자동 — 원본 scripts/features.json)
     STRUCTURE.md  앱 전체구조: 화면 흐름(손으로) + 영역별 코드·API·신호(자동) — 자동으로 읽음
     QUIZ.md       퀴즈 알고리즘
-    DESIGN.md     화면 규칙(토큰·부품·검사)
+    DESIGN.md     화면 규칙(층위·버튼·간격·토큰·검사) — 자동으로 읽힘
     ADS.md        광고 지도 (위 손으로, 아래 자동) · ads-plan.md/json 광고 구조 맞추기 안
     data-map.md   서버가 저장하는 것 (자동)
     costs.md      비용 구조 (자동) · economics.md 손익

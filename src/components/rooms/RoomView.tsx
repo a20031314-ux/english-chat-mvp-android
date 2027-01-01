@@ -987,7 +987,7 @@ export function RoomView({
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
         <p className="text-title text-white">{t[ended]}</p>
-        <button type="button" onClick={onLeave} className="rounded-xl bg-white/90 px-5 py-2.5 text-chat font-medium text-black">
+        <button type="button" onClick={onLeave} className="rounded-xl bg-act px-5 py-2.5 text-chat font-medium text-white">
           {t.leave}
         </button>
       </div>
@@ -1538,7 +1538,7 @@ export function RoomView({
             <button
               type="button"
               onClick={() => void askRole("speaker")}
-              className="flex-1 rounded-xl bg-white/90 px-3 py-2.5 text-sm font-medium text-black"
+              className="flex-1 rounded-xl bg-act px-3 py-2.5 text-sm font-medium text-white"
             >
               {t.toSpeaker}
             </button>

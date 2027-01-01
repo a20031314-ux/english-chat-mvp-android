@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { ACT_BUTTON, IconButton } from "@/components/Controls";
 import { BodyLayer } from "@/components/FullScreenLayer";
 import type { UICopy } from "@/lib/copy";
 
@@ -24,9 +25,9 @@ export function PlanSheet({ ui, line, onPlans, onClose }: { ui: UICopy; line: st
         >
           <div className="flex items-start gap-2 pb-4">
             <p id={id} className="min-w-0 flex-1 py-2 text-title font-semibold leading-relaxed text-ink">{line}</p>
-            <button type="button" onClick={onClose} aria-label={ui.billingClose} className="flex size-11 shrink-0 items-center justify-center text-title text-slate-400">✕</button>
+            <IconButton name="close" label={ui.billingClose} onClick={onClose} />
           </div>
-          <button type="button" autoFocus data-plan-open onClick={onPlans} className="min-h-12 w-full rounded-xl bg-platinum px-5 text-chat font-semibold text-canvas hover:bg-platinum-hover">
+          <button type="button" autoFocus data-plan-open onClick={onPlans} className={ACT_BUTTON}>
             {ui.billingOpen}
           </button>
         </div>

@@ -2,7 +2,7 @@ import { compareRecords, isRecordKey, RECORD_LIMITS, type RecordIndex, type Reco
 import { kvDelete, kvHashChange, kvHashStrings } from "./kv.ts";
 
 /**
- * 계정에 저장하는 시험 기록(사용자 2026-12-31 "다 저장해줘") — 푼 문제, 오픽 결과(답의 글·분석), 내 스크립트. 녹음은 없다.
+ * 계정에 저장하는 시험 기록(사용자 2026-12-31 "다 저장해줘") — 푼 문제, 오픽 결과(답의 글·분석), 내 스크립트, 영상 회화에서 본 장면·표현 복습, 저장한 단어. 녹음은 없다. 줄 종류는 exam/records.ts.
  *
  *   exam:v1:at:<계정>    해시 — 열쇠 → 바뀐 때(지웠으면 음수)
  *   exam:v1:row:<계정>   해시 — 열쇠 → 값(JSON)

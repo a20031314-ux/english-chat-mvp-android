@@ -4,7 +4,7 @@ import { isIdentified } from "./identity.ts";
 import { kvGetNumber, kvIncrBy } from "./kv.ts";
 
 /**
- * 오픽 모의고사와 답변 분석은 유료(사용자 2026-12-31 — 무료는 스크립트 공부와 한 문제 풀기까지).
+ * 오픽 모의고사와 답변 분석은 유료(사용자 2026-12-31 — 무료는 스크립트와 한 문제 풀기까지).
  * 말한 답을 하나 받아쓸 때마다 요금의 한 달 몫(plans.ts monthlyOpicAnswers)에서 하나. 못 받아썼거나 답이 비었으면 돌려준다.
  */
 

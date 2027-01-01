@@ -39,6 +39,31 @@ const RULES = [
     label: "둥글기는 lg/xl/2xl/full — rounded-md, rounded-sm, rounded, rounded-[..] 새로 쓰지 않음",
     re: /\brounded(?:-(?:md|sm|none)|-\[[^\]]+\])?(?=["'`\s}])/g,
   },
+  {
+    key: "whiteFillButton",
+    label: "흰 바탕 버튼·고른 표시 → 할 일은 bg-act, 마이크·전화는 bg-call, 고른 것은 ViewTabs나 ✓",
+    re: /["'`][^"'`\n]*(?<![:\w-])bg-(?:platinum|white|white\/90|\[#e8e8e4\])(?![\w/-])[^"'`\n]*(?<![:\w-])text-(?:canvas|black|slate-900|neutral-900)(?![\w/-])[^"'`\n]*["'`]/g,
+  },
+  {
+    key: "outlineButton",
+    label: "테두리 버튼 → 그 자리의 동작은 INLINE_BUTTON·ICON_BUTTON, 들어가기는 GoRow (components/Controls.tsx)",
+    re: /["'`](?=[^"'`\n]*\brounded-)(?=[^"'`\n]*(?:\bhover:bg-|\bmin-h-1[0-4]\b))[^"'`\n]*(?<![:\w-])border border-(?:line|white\/\d+)(?![\w-])[^"'`\n]*["'`]/g,
+  },
+  {
+    key: "borderedBox",
+    label: "테두리 상자 → 제목과 간격으로 묶기, 바탕 칸(bg-surface-raised)은 지금 할 것 하나만",
+    re: /\brounded-2?xl border border-(?:line|white\/\d+)(?![\w-])/g,
+  },
+  {
+    key: "emojiIcon",
+    label: "이모지를 아이콘으로 씀 → LineIcon 하나, 글 옆에는 넣지 않음",
+    re: /(?<!\/\/.*|\*.*)(?:🔊|📞|🔒|💬|🎙|🎤|🎧|📕|📋|🔖|▶|■)/gu,
+  },
+  {
+    key: "placeholderText",
+    label: "입력칸의 흐린 글 → 칸 이름은 칸 위에, 예시 글은 넣지 않음",
+    re: /\bplaceholder=/g,
+  },
 ];
 
 function walk(dir, out = []) {

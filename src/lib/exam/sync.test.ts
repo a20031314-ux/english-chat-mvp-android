@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import test, { beforeEach } from "node:test";
 import { forgetExamRecords, syncRecords } from "../server/examRecordStore.ts";
-import { noteSolved, readSolved } from "./items.ts";
+import { dropSolved, noteSolved, readSolved } from "./items.ts";
 import { compareRecords, RECORD_LIMITS, type RecordsRequest } from "./records.ts";
 import { loadScripts, saveScripts, withScript } from "./opic/scripts.ts";
 import { forAccount, KEEP, loadAttempts, removeAttempt, saveAttempt, withAudioOf, type Attempt } from "./opic/store.ts";
 import type { MyScript } from "./opic/study.ts";
+import { addAgain, dropAgain, EPISODES, markSeen, readAgain, readPlace, saveScene } from "../scenes/scenes.ts";
+import { keepVocabulary, loadVocabulary, saveVocabularyWords } from "../vocabulary.ts";
+import { loadTutors, removeTutor, saveTutor, tutorVoices } from "../tutors/myTutors.ts";
 import { clearExamRecords, flushExamRecords } from "./sync.ts";
 
 /** 폰 하나 = localStorage 하나. 서버는 메모리 저장소(kv.ts). */
@@ -91,6 +94,24 @@ test("두 기기의 기록이 합쳐지고, 고친 것과 지운 것이 따라�
   assert.equal(await sync(), "done");
   assert.deepEqual(loadScripts().map((row) => [row.id, row.lines[0]!.en]), [["s1", "edited"], ["s3", "three"]]);
   assert.deepEqual(readSolved("toeic"), [{ id: "x", right: true, at: 20 }]);
+});
+
+test("만든 튜터가 다른 기기로 따라가고, 바꾼 것과 지운 것도 따라간다", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  const made = (id: string, name: string, role: string) => ({ id, lang: "ja", at: 1000, name, role, me: "", traits: [], voice: tutorVoices("ja")[0]!.id, about: "" });
+  use(one, "A");
+  saveTutor(made("t1", "Aoi", "隣に住む人"));
+  saveTutor(made("t2", "Ren", "un compañero de clase"));
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadTutors().map((row) => row.role).sort(), ["un compañero de clase", "隣に住む人"].sort());
+  saveTutor({ ...loadTutors().find((row) => row.id === "t1")!, name: "Mio" });
+  removeTutor("t2");
+  assert.equal(await sync(), "done");
+  use(one, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadTutors().map((row) => [row.id, row.name]), [["t1", "Mio"]]);
 });
 
 test("로그인하지 않으면 보내지 않고, 로그인 전 기록은 첫 계정으로만 간다", async () => {
@@ -210,4 +231,95 @@ test("오픽 결과가 다른 기기로 가고, 고친 것·지운 것이 따라
   assert.equal((await loadAttempts()).length, 0);
   assert.equal(await sync(), "done");
   assert.equal((await loadAttempts()).length, KEEP.drill.all);
+});
+
+test("영상 회화에서 본 장면은 두 기기 것을 더하고, 이어 볼 자리와 표현 복습이 따라간다", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  use(one, "A");
+  saveScene("1-01", 0);
+  markSeen("1-01", 0);
+  addAgain({ ep: "1-01", scene: 0, x: 1 });
+  addAgain({ ep: "1-02", scene: 0, x: 0 });
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  markSeen("1-02", 0);
+  assert.equal(await sync(), "done");
+  assert.deepEqual(readPlace().seen, { "1-01": [0], "1-02": [0] });
+  assert.equal(readAgain().length, 2);
+  dropAgain({ ep: "1-01", scene: 0, x: 1 });
+  saveScene("1-03", 0);
+  assert.equal(await sync(), "done");
+  use(one, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(readAgain(), [{ ep: "1-02", scene: 0, x: 0 }]);
+  assert.deepEqual([readPlace().ep, readPlace().seen], ["1-03", { "1-01": [0], "1-02": [0] }]);
+  await clearExamRecords();
+  assert.deepEqual([readPlace().seen, readAgain()], [{}, []]);
+});
+
+test("같은 편의 다른 장면을 두 기기에서 보면 둘 다 본 것", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  const ep = EPISODES.find((row) => row.scenes > 2)!.id;
+  use(one, "A");
+  markSeen(ep, 0);
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  markSeen(ep, 2);
+  for (const phone of [two, one, two, one]) {
+    use(phone, "A");
+    assert.equal(await sync(), "done");
+  }
+  assert.deepEqual([...readPlace().seen[ep]!].sort(), [0, 2]);
+  use(two, "A");
+  assert.deepEqual([...readPlace().seen[ep]!].sort(), [0, 2]);
+});
+
+test("저장한 단어는 언어마다 한 줄, 지우면 다른 기기에서도 없어진다", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  use(one, "A");
+  keepVocabulary(saveVocabularyWords([], [{ word: "木", gloss: "나무" }], "ja"));
+  keepVocabulary(saveVocabularyWords(loadVocabulary(), [{ word: "imbatível", gloss: "무적의" }], "pt"));
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  keepVocabulary(saveVocabularyWords([], [{ word: "Imbatível", gloss: "이길 수 없는" }], "pt"));
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadVocabulary().map((row) => row.languageCode).sort(), ["ja", "pt"]);
+  keepVocabulary(loadVocabulary().filter((row) => row.languageCode !== "ja"));
+  assert.equal(await sync(), "done");
+  use(one, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadVocabulary().map((row) => row.languageCode), ["pt"]);
+});
+
+test("그 종류를 모르던 옛 화면이 표시만 남긴 줄은 업데이트 뒤에 다시 받는다", async () => {
+  await syncRecords("A", {}, [{ key: "s:late", at: 7, value: script("late", "kept", 7) }]);
+  const phone = new Phone();
+  use(phone, "A");
+  phone.setItem("examMarks.v1", JSON.stringify({ owner: "A", rows: { "s:late": 7 } }));
+  assert.equal(await sync(), "done");
+  assert.deepEqual(loadScripts().map((row) => row.id), ["late"]);
+});
+
+test("푼 문제를 지우면 다른 기기에서도 없어지고, 다시 풀면 돌아온다", async () => {
+  const [phone, tablet] = [new Phone(), new Phone()];
+  useDb(new FakeDb());
+  use(phone, "solvedgone");
+  noteSolved("toeic", "p5-1", false, 1000);
+  noteSolved("toeic", "p5-2", true, 1000);
+  await sync();
+  use(tablet, "solvedgone");
+  await sync();
+  assert.equal(readSolved("toeic").length, 2);
+  dropSolved("toeic", "p5-1");
+  await sync();
+  use(phone, "solvedgone");
+  await sync();
+  assert.deepEqual(readSolved("toeic").map((one) => one.id), ["p5-2"]);
+  await sync();
+  assert.deepEqual(readSolved("toeic").map((one) => one.id), ["p5-2"]);
+  noteSolved("toeic", "p5-1", true, Date.now() + 1000);
+  await sync();
+  use(tablet, "solvedgone");
+  await sync();
+  assert.deepEqual(readSolved("toeic").find((one) => one.id === "p5-1")?.right, true);
 });

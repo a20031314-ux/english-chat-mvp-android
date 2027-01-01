@@ -17,7 +17,8 @@ import { requestDm } from "@/lib/rooms/openDm";
 import { PeopleList } from "./RoomPeople";
 import { InviteButton } from "@/components/invite/InviteButton";
 import { BoardView } from "./BoardView";
-import { AiTutorPeople } from "@/components/AiTutorProfile";
+import { TutorList } from "@/components/tutor/TutorList";
+import { getLearningLanguage } from "@/lib/learningLanguages";
 
 /**
  * 하단 "사람" 탭: 최근에 앱을 쓴 사람들의 프로필 목록(RoomPeople.tsx).
@@ -126,7 +127,7 @@ export function PeopleTab({
               <>
                 {/* AI 튜터도 사람 중 하나로 맨 위에(2026-10-27) — 여자·남자 둘(2026-11-02). */}
                 <div className="mb-3">
-                  <AiTutorPeople ui={ui} targetLanguage={targetLanguage} canCall={canCall} />
+                  <TutorList ui={ui} locale={locale} language={getLearningLanguage(targetLanguage).code} canCall={canCall} />
                 </div>
                 <PeopleList t={t} locale={locale} targetLanguage={targetLanguage} onMessage={requestDm} />
               </>
@@ -135,7 +136,7 @@ export function PeopleTab({
         ) : (
           <div className="space-y-3">
             {/* AI 튜터는 로그인 없이도(AI 기능은 로그인 없이). */}
-            <AiTutorPeople ui={ui} targetLanguage={targetLanguage} canCall={canCall} />
+            <TutorList ui={ui} locale={locale} language={getLearningLanguage(targetLanguage).code} canCall={canCall} />
             <AccountCard ui={ui} locale={locale} />
             {/* 로그인 전이면 로그인 카드 아래 빈 공간에 네이티브 하나(무료·안드로이드만) — 📞·로그인 버튼과 띄움. */}
             <NativeAdSlot feedId="people-tab" slotKey="people-login" spaced />
