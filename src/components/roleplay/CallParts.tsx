@@ -14,7 +14,6 @@ import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { useTutorGender } from "@/lib/tutorGender";
 import type { UICopy } from "@/lib/copy";
 import { wordQuizOpen } from "@/lib/exams";
-import type { Instruction } from "@/lib/roleplay/session";
 import type { CoachCard } from "@/lib/roleplay/transcriptMarks";
 import { SaidWithMistakes } from "@/components/RoleplayReview";
 
@@ -257,25 +256,16 @@ export function CallHeader({
   );
 }
 
-/** 끝난 뒤 바닥: 시간이 떨어졌으면 한 줄 + 닫기. */
+/** 끝난 뒤 바닥: 닫기. */
 export function CallFooter({
   ui,
-  instruction,
-  outOfPoints,
   onClose,
 }: {
   ui: UICopy;
-  instruction: Instruction | null;
-  outOfPoints: false | "points" | "daily";
   onClose: () => void;
 }) {
   return (
     <footer className="shrink-0 border-t border-white/10 p-3 pb-[env(safe-area-inset-bottom)]">
-      {instruction?.do === "finish" && outOfPoints ? (
-        <p className="mb-2 text-[13px] leading-relaxed text-neutral-300">
-          {outOfPoints === "daily" ? ui.roleplayOutOfToday : ui.roleplayOutOfPoints}
-        </p>
-      ) : null}
       <button type="button" onClick={onClose} className="w-full rounded-xl bg-white/15 px-4 py-3 text-sm text-neutral-100">
         {ui.billingClose}
       </button>

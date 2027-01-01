@@ -5,7 +5,7 @@ import { PlayMine } from "@/components/exam/opic/Result";
 import type { UICopy } from "@/lib/copy";
 import type { Attempt } from "@/lib/exam/opic/store";
 
-/** 분석이 유료인 자리 — 무료로 한 문제를 말한 뒤(FreeEnd)와 이번 달 몫을 다 쓴 유료(UsedUp). */
+/** 무료로 한 문제를 말한 뒤 — 분석은 유료라 자물쇠, 누르면 요금제 창(PlanSheet). */
 
 const mainButton = "min-h-12 rounded-full bg-platinum px-5 text-chat font-semibold text-canvas hover:bg-platinum-hover";
 
@@ -28,7 +28,6 @@ export function FreeEnd({ ui, attempt, onStudy, onPlans, onNext }: { ui: UICopy;
         <button type="button" data-opic-plans onClick={onPlans} className="flex min-h-14 w-full items-center gap-3 px-4 text-start text-chat text-ink hover:bg-white/5">
           <span className="min-w-0 flex-1">{ui.opicAnalyze}</span>
           <span aria-hidden className="shrink-0 text-body">🔒</span>
-          <span className="shrink-0 text-note text-slate-300 underline underline-offset-4">{ui.opicPlans}</span>
         </button>
       </div>
       {/* 이 화면의 다음 할 일 하나 — 늘 화면 맨 아래. */}
@@ -37,15 +36,6 @@ export function FreeEnd({ ui, attempt, onStudy, onPlans, onNext }: { ui: UICopy;
           <button type="button" data-opic-continue onClick={onNext} className={`w-full ${mainButton}`}>{ui.quizNext}</button>
         </div>
       ) : null}
-    </>
-  );
-}
-
-export function UsedUp({ ui, left, onPlans }: { ui: UICopy; left: number; onPlans: () => void }) {
-  return (
-    <>
-      <p data-opic-used className="text-chat text-ink">{ui.opicLeft.replace("{n}", String(left))}</p>
-      <button type="button" data-opic-plans onClick={onPlans} className={mainButton}>{ui.opicPlans}</button>
     </>
   );
 }

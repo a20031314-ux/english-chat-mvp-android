@@ -2,7 +2,6 @@
 
 import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BodyLayer } from "@/components/FullScreenLayer";
-import { useAccount } from "@/components/account/AccountCard";
 import { LearningLanguageFlag } from "@/components/LearningLanguageFlag";
 import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
 import type { Locale, UICopy } from "@/lib/copy";
@@ -14,7 +13,7 @@ import {
   SUPPORTED_LEARNING_LANGUAGES,
   type LearningLanguageCode,
 } from "@/lib/learningLanguages";
-import { myLanguagesRaw, offeredLanguages, parseMyLanguages, readMyLanguages, saveMyLanguages, storedKeys, subscribeMyLanguages, toggleMyLanguage } from "@/lib/myLanguages";
+import { myLanguagesRaw, offeredLanguages, parseMyLanguages, readMyLanguages, saveMyLanguages, subscribeMyLanguages, toggleMyLanguage } from "@/lib/myLanguages";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
 import { readTutorGender, writeTutorGender } from "@/lib/tutorGender";
 
@@ -22,7 +21,7 @@ import { readTutorGender, writeTutorGender } from "@/lib/tutorGender";
  * 배울 언어·앱 언어 고르기(사용자 2026-10-31).
  * - 처음 설치: 배울 언어 국기만(`FirstLanguagePick`) — 여러 개 눌러 고르고 "시작"(2026-11-02 여러 개). 앱 언어는 묻지 않고 기기 언어로(lib/firstLanguage.ts).
  *   그다음 고른 언어마다 튜터 둘 얼굴에서 하나(2026-11-06 사용자 "앱 설치했을 때 프로필로 선택하게 해서 쭉") — tutorGender.v1, 바꾸기는 ⋮ 튜터 목소리·사람 탭 튜터 프로필.
- * - 그 뒤: 상단바에 내 배울 언어 국기(`LanguageSettingsButton`) — 고를 언어가 둘 이상인 사람에게만(다른 언어를 숨긴 동안은 이미 다른 언어를 배우던 사람, lib/otherLanguages.ts).
+ * - 그 뒤: 상단바에 내 배울 언어 국기(`LanguageSettingsButton`) — 다른 언어를 숨긴 동안(lib/otherLanguages.ts)은 없다.
  *   지금 배우는 언어는 테두리·밝게, 다른 국기를 누르면 그 언어로 바로, 지금 국기를 누르면 배울 언어 고르기:
  *   맨 위 줄 = 내 언어(누르면 그 언어로 바로), 아래 국기 모음 = 내 언어에 더하기·빼기(✓).
  *   목록은 lib/myLanguages.ts(이 폰). 학습 기록은 언어마다 따로 남아 돌아오면 이어진다.
@@ -105,7 +104,7 @@ export function FirstLanguagePick({
   onPicked: () => void;
 }) {
   const { setTargetLanguage } = useLearningLanguage();
-  const [offered] = useState(() => offeredLanguages([]));
+  const offered = offeredLanguages();
   // 고를 언어가 하나면 묻지 않고 바로 튜터 고르기.
   const only = offered.length === 1;
   const [picked, setPicked] = useState<LearningLanguageCode[]>(only ? offered : []);
@@ -312,23 +311,15 @@ export function AppLanguageRow({ ui, locale, onLocale }: { ui: UICopy; locale: L
 
 /**
  * 상단바: 내 배울 언어 국기를 모두 — 지금 배우는 언어는 표시, 누르면 배울 언어 고르기. 다른 국기는 누르면 그 언어로.
- * 고를 언어가 하나뿐이면(영어만 배우는 사람) 아무것도 없다.
+ * 고를 언어가 하나뿐이면(다른 언어를 숨긴 동안) 아무것도 없다.
  */
 export function LanguageSettingsButton({ ui, locale }: { ui: UICopy; locale: Locale }) {
   const { targetLanguage, setTargetLanguage } = useLearningLanguage();
   const [open, setOpen] = useState(false);
   const [mine, setMine] = useState<LearningLanguageCode[]>([]);
-  const account = useAccount();
   const raw = useSyncExternalStore(subscribeMyLanguages, myLanguagesRaw, () => null);
   const flags = useMemo(() => parseMyLanguages(raw, targetLanguage), [raw, targetLanguage]);
-  const learns = account?.profile.facts?.learns;
-  // 이 폰 저장소를 보므로 서버 그림에는 없다.
-  const offeredKey = useSyncExternalStore(
-    subscribeMyLanguages,
-    () => offeredLanguages(readMyLanguages(targetLanguage), storedKeys(), learns).join(","),
-    () => "",
-  );
-  const offered = useMemo(() => offeredKey.split(",").filter(Boolean) as LearningLanguageCode[], [offeredKey]);
+  const offered = offeredLanguages();
   if (offered.length < 2) return null;
   const close = () => setOpen(false);
   const toggle = (code: LearningLanguageCode) => {

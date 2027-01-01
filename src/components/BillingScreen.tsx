@@ -32,6 +32,7 @@ import { FREE_CATALOG_TRIAL_COUNT, FREE_DAILY_CHAT_LIMIT } from "@/lib/billing/c
 import { OPIC_MOCK_ANSWERS, PAID_TIERS, termsFor, type PlanTier } from "@/lib/billing/plans";
 import { monthlyImportPoints } from "@/lib/billing/videoPrep";
 import { PointsIcon } from "@/components/PointsIcon";
+import { PlanSheet } from "@/components/PlanSheet";
 import { PointStore } from "@/components/PointStore";
 import {
   getImportPointsUsed,
@@ -42,6 +43,8 @@ import type { Locale, UICopy } from "@/lib/copy";
 type BillingUiValue = {
   isOpen: boolean;
   openBilling: () => void;
+  /** 결제가 필요한 순간 — 한 줄과 요금제 버튼이 든 창. 요금제 화면을 바로 여는 곳은 상단바뿐. */
+  askPlan: (line: string) => void;
   closeBilling: () => void;
 };
 
@@ -186,10 +189,14 @@ export function BillingUiProvider({
   children: ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const openBilling = useCallback(() => setIsOpen(true), []);
+  const [asked, setAsked] = useState<string | null>(null);
+  const openBilling = useCallback(() => {
+    setAsked(null);
+    setIsOpen(true);
+  }, []);
   const closeBilling = useCallback(() => setIsOpen(false), []);
   const value = useMemo(
-    () => ({ isOpen, openBilling, closeBilling }),
+    () => ({ isOpen, openBilling, askPlan: setAsked, closeBilling }),
     [isOpen, openBilling, closeBilling],
   );
 
@@ -202,6 +209,7 @@ export function BillingUiProvider({
         ui={ui}
         onClose={closeBilling}
       />
+      {asked ? <PlanSheet ui={ui} line={asked} onPlans={openBilling} onClose={() => setAsked(null)} /> : null}
     </BillingUiContext.Provider>
   );
 }
@@ -398,7 +406,7 @@ export function BillingScreen({
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex flex-col bg-black">
+    <div className="fixed inset-0 z-[140] flex flex-col bg-black">
       <header className="flex shrink-0 items-center gap-2 border-b border-white/10 px-3 py-3">
         <button
           type="button"

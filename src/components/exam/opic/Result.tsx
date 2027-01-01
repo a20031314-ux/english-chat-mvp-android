@@ -168,7 +168,7 @@ function flow(ui: UICopy, heard: Heard): string {
   return heard.pauses === null ? base : `${base} · ${ui.opicPauses.replace("{n}", String(heard.pauses))}`;
 }
 
-export function QuestionDetail({ ui, attempt, index, comparing, locked, onRetry, onStuck, onAgain }: { ui: UICopy; attempt: Attempt; index: number; /** 다시 말한 답을 견주는 중. */ comparing: "busy" | "failed" | "limit" | "paid" | null; /** 다시 말하기는 유료 — 누르면 요금제 화면. */ locked: boolean; onRetry: () => void; onStuck: (stuck: Stuck) => void; onAgain: () => void }) {
+export function QuestionDetail({ ui, attempt, index, comparing, locked, onRetry, onStuck, onAgain }: { ui: UICopy; attempt: Attempt; index: number; /** 다시 말한 답을 견주는 중. */ comparing: "busy" | "failed" | "limit" | "paid" | null; /** 다시 말하기는 유료 — 누르면 요금제 창. */ locked: boolean; onRetry: () => void; onStuck: (stuck: Stuck) => void; onAgain: () => void }) {
   const answer: Answer = attempt.answers[index]!;
   const row = attempt.report?.answers[index];
   const { heard, notes, again } = answer;

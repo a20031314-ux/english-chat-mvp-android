@@ -115,7 +115,7 @@ export function VideoLearningTab({
   const libraryOpen = tier === "premium";
   // iOS 1차는 링크 가져오기·영상 찾기 없이 이달의 라이브러리만(platform.ts videoImportAvailable).
   const importOn = useSyncExternalStore(noSubscribe, videoImportAvailable, () => true);
-  const { openBilling } = useBillingUi();
+  const { askPlan } = useBillingUi();
   const [quotaVersion, setQuotaVersion] = useState(0);
   const targetLanguage =
     learningLanguage?.targetLanguage ?? DEFAULT_LEARNING_LANGUAGE_CODE;
@@ -618,14 +618,11 @@ export function VideoLearningTab({
           ),
         );
       } else if (decision.reason === "import_locked") {
-        setUrlError(ui.videoLearnImportLocked);
-        openBilling();
+        askPlan(ui.videoLearnImportLocked);
       } else if (decision.reason === "catalog_locked") {
-        setUrlError(ui.videoLearnCatalogLocked);
-        openBilling();
+        askPlan(ui.videoLearnCatalogLocked);
       } else {
-        setUrlError(ui.videoLearnQuotaReached);
-        if (!isPremium) openBilling();
+        askPlan(ui.videoLearnQuotaReached);
       }
       return;
     }
@@ -702,33 +699,17 @@ export function VideoLearningTab({
         if (abort.signal.aborted) return;
         const code =
           error instanceof VideoSubtitleClientError ? error.code : "";
+        const needs = code === "VIDEO_QUOTA" ? ui.videoLearnQuotaReached : code === "IMPORT_LOCKED" ? ui.videoLearnImportLocked : code === "CATALOG_LOCKED" ? ui.videoLearnCatalogLocked : null;
+        if (needs) return askPlan(needs);
         setUrlError(
-            code === "NO_SPEECH" ||
-            code === "NO_AUDIO"
+          code === "NO_SPEECH" || code === "NO_AUDIO"
             ? ui.videoLearnNoSpeech
             : code === "UNKNOWN_LANGUAGE"
               ? ui.videoLearnWrongLanguage
-              : code === "VIDEO_QUOTA"
-                ? ui.videoLearnQuotaReached
-                : code === "IMPORT_LOCKED"
-                  ? ui.videoLearnImportLocked
-                  : code === "CATALOG_LOCKED"
-                    ? ui.videoLearnCatalogLocked
-                : code === "VIDEO_TOO_LONG"
-                  ? ui.videoLearnTooLong.replace(
-                      "{max}",
-                      String(videoPrepMinutes(maxVideoPrepSeconds(isPremium))),
-                    )
-                  : ui.videoLearnFailed,
+              : code === "VIDEO_TOO_LONG"
+                ? ui.videoLearnTooLong.replace("{max}", String(videoPrepMinutes(maxVideoPrepSeconds(isPremium))))
+                : ui.videoLearnFailed,
         );
-        if (
-          (code === "VIDEO_QUOTA" ||
-            code === "IMPORT_LOCKED" ||
-            code === "CATALOG_LOCKED") &&
-          (!isPremium || (code === "CATALOG_LOCKED" && !libraryOpen))
-        ) {
-          openBilling();
-        }
       }
     })();
   };
@@ -800,8 +781,7 @@ export function VideoLearningTab({
                 progressPercent={progressPercent}
                 onOpen={(url, durationSeconds) => loadVideo(url, durationSeconds)}
                 onLocked={() => {
-                  setUrlError(ui.videoLearnCatalogLocked);
-                  openBilling();
+                  askPlan(ui.videoLearnCatalogLocked);
                 }}
               />
             }

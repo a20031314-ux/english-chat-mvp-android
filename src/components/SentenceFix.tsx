@@ -17,7 +17,7 @@ type Trouble = "daily" | "help" | "failed";
 /** 회화 탭 문장 고치기 — 쓴 문장을 고치고(편한 말이면 학습 언어로), 듣기·분석. 학습 언어가 바뀌면 key로 새로 그린다. */
 export function SentenceFix({ ui, locale, targetLanguage }: { ui: UICopy; locale: Locale; targetLanguage: string }) {
   const { isPremium } = usePremium();
-  const { openBilling } = useBillingUi();
+  const { askPlan } = useBillingUi();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [trouble, setTrouble] = useState<Trouble | null>(null);
@@ -38,7 +38,9 @@ export function SentenceFix({ ui, locale, targetLanguage }: { ui: UICopy; locale
       keep(withFixedLine(readFixedLines(targetLanguage), line));
       setText("");
     } catch (error) {
-      setTrouble(error instanceof FixLimitError ? error.kind : "failed");
+      const kind = error instanceof FixLimitError ? error.kind : "failed";
+      if (kind === "daily") askPlan(isPremium ? ui.lineFixUsedUp : ui.lineFixFreeUsed);
+      else setTrouble(kind);
     } finally {
       setBusy(false);
     }
@@ -68,16 +70,7 @@ export function SentenceFix({ ui, locale, targetLanguage }: { ui: UICopy; locale
           className="w-full resize-none rounded-xl border border-line bg-canvas px-3 py-2 text-title leading-relaxed text-ink outline-none focus:border-slate-400"
         />
         {trouble ? (
-          <div role="alert" className="flex flex-wrap items-center gap-2 text-note text-warn">
-            <p className="min-w-0 flex-1">
-              {trouble === "daily" ? (isPremium ? ui.lineFixUsedUp : ui.lineFixFreeUsed) : trouble === "help" ? ui.aiHelpLimit : ui.askFailed}
-            </p>
-            {trouble === "daily" ? (
-              <button type="button" onClick={openBilling} className="min-h-11 rounded-xl border border-warn/40 px-3 font-medium hover:bg-warn/10">
-                {ui.upgradeCta}
-              </button>
-            ) : null}
-          </div>
+          <p role="alert" className="text-note text-warn">{trouble === "help" ? ui.aiHelpLimit : ui.askFailed}</p>
         ) : null}
         <button
           type="submit"
