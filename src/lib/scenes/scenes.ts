@@ -89,14 +89,6 @@ export function piecesOf(scene: Pick<ClipData, "lines" | "x">, line: number): Pi
   return pieces;
 }
 
-const SPOKEN: [RegExp, string][] = [[/\bwant to\b/gi, "wanna"], [/\bgoing to\b/gi, "gonna"], [/\bgot to\b/gi, "gotta"]];
-/** 받아쓰기가 다르게 적는 것(둥근 따옴표, gonna ↔ going to)을 대사에 맞춘다 — 맞게 말했는데 틀린 것으로 보이지 않게. */
-export function asWritten(line: string, heard: string): string {
-  let text = heard.replace(/[’‘]/g, "'");
-  for (const [long, short] of SPOKEN) if (new RegExp(`\\b${short}\\b`, "i").test(line)) text = text.replace(long, short);
-  return text;
-}
-
 // ── 이 폰에 남는 것 ────────────────────────────────────────────
 
 const PLACE_KEY = "scenePlace.v1";

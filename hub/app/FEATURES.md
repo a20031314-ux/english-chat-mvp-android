@@ -83,7 +83,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 1분 안팎의 대화 영상 245개로. 지금 볼 영상 그림 하나 → 분야(일상·문제 해결·정보·비즈니스·여행·면접) 고르기 → 작은 묶음 24개의 그림 줄(제목 = 나오는 말 영어 그대로, 본 영상은 ✓) → 영상과 대사 한 화면(줄마다 한국어 해석, 밑줄 표현은 📕 뜻·언제 쓰는 말, 줄을 누르면 그 줄만 재생·🎤 따라 말하기). 점수·개수 없음, 이 폰에만 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` | 장면 보기 · 표현 · 역할 맡기 차례 · 다시 볼 표현 · 다른 장면에서 |
+| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 1분 안팎의 대화 영상 245개로. 지금 볼 영상 그림 하나 → 분야(일상·문제 해결·정보·비즈니스·여행·면접) 고르기 → 작은 묶음 24개의 그림 줄(제목 = 나오는 말 영어 그대로, 본 영상은 ✓) → 영상과 대사 한 화면(줄마다 한국어 해석, 밑줄 표현은 📕 뜻·언제 쓰는 말, 줄을 누르면 그 줄만 재생). 점수·개수 없음, 이 폰에만 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` | 장면 보기 · 표현 · 역할 맡기 차례 · 다시 볼 표현 · 다른 장면에서 |
 
 ### 시험 탭 — 시험 목록과 시험 화면
 
@@ -163,7 +163,7 @@
 | 묶음 | 맞출 것 | 기능 · 그 기능의 파일 | 일부러 다름 |
 |---|---|---|---|
 | 퀴즈 문제 만들기 `quiz-make` | 문제 모양·오답 보기·넣어 둔 문제·틀린 곳 이유·보기 설명·난이도 — 퀴즈를 고도화하면 다른 퀴즈도 같은 문제 재료·근거를 쓰는지 | 퀴즈 `components/studyMap/Quizbank.tsx`·`lib/curriculum/ladder.ts`·`lib/curriculum/ladderQuiz.ts` / 소재 수업 `components/studyMap/FrameLesson.tsx` / 숙제 `lib/roleplay/homeworkQuiz.ts` / 첫 측정 `lib/curriculum/firstCheck.ts`·`components/studyMap/FirstCheck.tsx` / 공용 `components/studyMap/QuizPlayer.tsx`·`lib/curriculum/quiz.ts` |  |
-| 따라 말하기 채점 `say-grade` | 말한 문장을 목표 문장과 대조해 ✓·한 번 더·틀린 낱말 표시 — 통화 코치 띠·대화 시뮬레이션·수업·퀴즈 말하기가 같은 잣대인지 | 통화 `lib/roleplay/transcriptMarks.ts`·`components/RoleplayScreen.tsx` / 이렇게도 말할 수 있었어요 `components/roleplay/CallReplay.tsx`·`lib/roleplay/replay.ts` / 소재 수업 `components/studyMap/LineParts.tsx` / 퀴즈 `components/studyMap/QuizPlayer.tsx` / 영상 회화 `components/scenes/SceneParts.tsx`·`lib/scenes/scenes.ts` / 공용 `lib/roleplay/practice.ts`·`components/speech/Attempt.tsx` |  |
+| 따라 말하기 채점 `say-grade` | 말한 문장을 목표 문장과 대조해 ✓·한 번 더·틀린 낱말 표시 — 통화 코치 띠·대화 시뮬레이션·수업·퀴즈 말하기가 같은 잣대인지 | 통화 `lib/roleplay/transcriptMarks.ts`·`components/RoleplayScreen.tsx` / 이렇게도 말할 수 있었어요 `components/roleplay/CallReplay.tsx`·`lib/roleplay/replay.ts` / 소재 수업 `components/studyMap/LineParts.tsx` / 퀴즈 `components/studyMap/QuizPlayer.tsx` / 공용 `lib/roleplay/practice.ts`·`components/speech/Attempt.tsx` |  |
 | 내 줄 교정 보이기 `correction-view` | 내가 쓴·말한 줄의 고친 꼴·이유 표시(CorrectionChip·CorrectionCard) — AI 채팅·문장 고치기·통화 돌아보기·사람 대화가 같은 모양인지 | AI 채팅 `components/MessageBubble.tsx`·`components/ChatWindow.tsx` / 문장 고치기 `components/SentenceFix.tsx`·`lib/sentenceFix.ts` / 통화 끝 화면 `components/RoleplayReview.tsx` / Room `components/rooms/RoomParts.tsx` / 공용 `components/conversation/LineTools.tsx`·`lib/correctionResult.ts` |  |
 | 튜터 문 `tutor-door` | 튜터 이름·💬·📞·숙제 줄로 들어가는 문 — 회화 탭 튜터 카드·튜터 프로필·사람 탭 튜터 둘·오늘의 학습 튜터 칸이 같은 문·같은 이름인지 | AI 튜터 카드 `components/AiTutorRow.tsx` / 튜터 프로필 `components/AiTutorProfile.tsx` / 사람 `components/rooms/PeopleTab.tsx` / 오늘의 학습 `components/studyMap/TodayCards.tsx` |  |
 | 통화 화면 `call-screen` | 얼굴 칸·자막·🙉·버튼 줄·끝내기 — AI 통화와 사람 통화(1:1·Room)가 같은 화면인지 | 통화 `components/roleplay/CallParts.tsx` / 1:1 메시지 `components/rooms/RoomCall.tsx` / Room `components/rooms/VideoStage.tsx`·`components/rooms/RoomView.tsx` / 공용 `components/speech/CallKit.tsx` |  |

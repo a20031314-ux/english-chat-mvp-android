@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { asWritten, cleanPlace, CLIPS, GROUPS, lineAt, nextClip, piecesOf, PURPOSES, readKorean, restFrom, spanOf, stillOf, writeKorean, type ClipData } from "./scenes.ts";
+import { cleanPlace, CLIPS, GROUPS, lineAt, nextClip, piecesOf, PURPOSES, readKorean, restFrom, spanOf, stillOf, writeKorean, type ClipData } from "./scenes.ts";
 
 const root = new URL("../../../public", import.meta.url).pathname;
 const all = new Map(CLIPS.map((clip) => [clip.id, JSON.parse(readFileSync(`${root}/scenes/${clip.id}.json`, "utf8")) as ClipData]));
@@ -62,11 +62,6 @@ test("줄을 누르면 그 줄만 — 다음 줄 소리는 안 들어감, 이어
   assert.deepEqual(restFrom([[0, 4], [8, 11]], 3), [[3, 4], [8, 11]]);
   assert.deepEqual(restFrom([[0, 4], [8, 11]], 4), [[8, 11]]);
   assert.deepEqual(restFrom([[0, 4], [8, 11]], 11), [[0, 4], [8, 11]]);
-});
-
-test("받아쓰기가 다르게 적는 것은 대사에 맞춤", () => {
-  assert.equal(asWritten("What's going on", "What’s going on"), "What's going on");
-  assert.equal(asWritten("do you wanna", "do you want to"), "do you wanna");
 });
 
 test("다음 영상은 같은 묶음 → 같은 분야 → 전체의 안 본 것", () => {

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { LineText, Meaning, SayLine, SceneVideo, type SceneVideoHandle } from "@/components/scenes/SceneParts";
+import { LineText, Meaning, SceneVideo, type SceneVideoHandle } from "@/components/scenes/SceneParts";
 import type { Locale, UICopy } from "@/lib/copy";
 import { clipOf, finishClip, lineAt, loadClip, nextClip, openClip, piecesOf, readKorean, readPlace, restFrom, spanOf, stillOf, writeKorean, type ClipData } from "@/lib/scenes/scenes";
 
@@ -86,7 +86,7 @@ export function ScenePlayer({ start, ui, locale, onClose }: { start: string; ui:
 function Stage({ data, korean, ui, locale, onNext, onFail }: { data: ClipData; korean: boolean; ui: UICopy; locale: Locale; onNext: (id: string) => void; onFail: () => void }) {
   const video = useRef<SceneVideoHandle>(null);
   const [line, setLine] = useState(-1);
-  /** 누른 줄 — 그 줄에만 따라 말하기가 붙는다. 이어 볼 때는 없음. */
+  /** 누른 줄 — 그 줄만 튼다. 이어 볼 때는 없음. */
   const [open, setOpen] = useState(-1);
   const shown = open === -1 ? line : open;
   const now = useRef<HTMLLIElement>(null);
@@ -158,22 +158,17 @@ function Stage({ data, korean, ui, locale, onNext, onFail }: { data: ClipData; k
                         );
                       })
                     : null}
-                  {chosen ? (
-                    <div className="mt-3 flex flex-col gap-3">
-                      {locale === "ko" && row.v ? (
-                        <p className="flex flex-wrap gap-x-4 gap-y-1 text-note text-slate-400">
-                          {row.v.map(([word, meaning]) => (
-                            <span key={word}>
-                              <span lang="en" className="text-slate-200">
-                                {word}
-                              </span>{" "}
-                              {meaning}
-                            </span>
-                          ))}
-                        </p>
-                      ) : null}
-                      <SayLine line={row.t} ui={ui} onStart={() => video.current?.pause()} />
-                    </div>
+                  {chosen && locale === "ko" && row.v ? (
+                    <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-note text-slate-400">
+                      {row.v.map(([word, meaning]) => (
+                        <span key={word}>
+                          <span lang="en" className="text-slate-200">
+                            {word}
+                          </span>{" "}
+                          {meaning}
+                        </span>
+                      ))}
+                    </p>
                   ) : null}
                 </li>
               );

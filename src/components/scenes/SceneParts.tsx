@@ -1,13 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { Attempt } from "@/components/speech/Attempt";
 import type { Locale, UICopy } from "@/lib/copy";
-import { listenOnce } from "@/lib/roleplay/listen";
-import { compareToTarget } from "@/lib/roleplay/practice";
-import { asWritten, type Piece, type Span } from "@/lib/scenes/scenes";
+import type { Piece, Span } from "@/lib/scenes/scenes";
 import { translateUtterance } from "@/lib/translateUtterance";
-import { usePremium } from "@/contexts/PremiumContext";
 
 export type SceneVideoHandle = { play: (spans: Span[], onEnd?: () => void) => void; pause: () => void; time: () => number };
 
@@ -153,58 +149,6 @@ export function LineText({ pieces }: { pieces: readonly Piece[] }) {
         ),
       )}
     </span>
-  );
-}
-
-/** 따라 말하기 — 🎤을 누르고 그 줄을 말하면 들린 대로 보인다. 점수는 없다. */
-export function SayLine({ line, ui, onStart }: { line: string; ui: UICopy; onStart: () => void }) {
-  const { isPremium } = usePremium();
-  const [listening, setListening] = useState(false);
-  const [heard, setHeard] = useState("");
-  const endNow = useRef<(() => void) | null>(null);
-  const live = useRef(true);
-  useEffect(() => {
-    live.current = true;
-    return () => {
-      live.current = false;
-      endNow.current?.();
-    };
-  }, []);
-
-  const say = async () => {
-    if (listening) {
-      endNow.current?.();
-      return;
-    }
-    onStart();
-    setListening(true);
-    setHeard("");
-    let got = "";
-    try {
-      got = (await listenOnce({ language: "en", isPremium, onReady: (end) => (endNow.current = end) })).heard;
-    } catch {
-      // 마이크를 안 주면 들린 것 없음으로.
-    }
-    endNow.current = null;
-    if (!live.current) return;
-    setListening(false);
-    setHeard(got);
-  };
-
-  return (
-    <div>
-      <button
-        type="button"
-        onClick={() => void say()}
-        data-say
-        aria-label={listening ? ui.roleplayPracticeListening : ui.scriptSay}
-        aria-pressed={listening}
-        className={`grid h-12 w-12 place-items-center rounded-full text-title ${listening ? "animate-pulse bg-warn" : "bg-white/10"}`}
-      >
-        <span aria-hidden>🎤</span>
-      </button>
-      {heard ? <Attempt outcomes={compareToTarget(line, asWritten(line, heard)).outcomes} ui={ui} /> : null}
-    </div>
   );
 }
 
