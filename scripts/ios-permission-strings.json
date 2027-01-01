@@ -1,72 +1,72 @@
 {
   "_comment": "iOS 권한 안내 문구(InfoPlist.strings). 14개 UI 언어. 고친 뒤 `node scripts/ios-project.mjs`로 ios/App/App/<언어>.lproj에 다시 씀.",
   "ko": {
-    "NSMicrophoneUsageDescription": "스크립트를 따라 말하고 시험 질문에 답한 내 목소리를 녹음하고 받아쓰려면 마이크가 필요해요.",
+    "NSMicrophoneUsageDescription": "말하기 시험 질문에 답한 내 목소리를 녹음해 다시 들으려면 마이크가 필요해요.",
     "NSCameraUsageDescription": "프로필 사진이나 제보에 넣을 사진을 찍으려면 카메라가 필요해요.",
     "NSPhotoLibraryUsageDescription": "프로필 사진이나 제보에 넣을 사진을 고르려면 사진 접근이 필요해요."
   },
   "en": {
-    "NSMicrophoneUsageDescription": "The microphone lets the app record and transcribe your voice when you read scripts aloud and answer speaking test questions.",
+    "NSMicrophoneUsageDescription": "The microphone lets you record your answers to speaking test questions and play them back.",
     "NSCameraUsageDescription": "The camera lets you take a photo for your profile or for feedback you send.",
     "NSPhotoLibraryUsageDescription": "Photo access lets you choose a picture for your profile or for feedback you send."
   },
   "es": {
-    "NSMicrophoneUsageDescription": "El micrófono permite grabar y transcribir tu voz cuando lees guiones en voz alta y respondes preguntas de exámenes orales.",
+    "NSMicrophoneUsageDescription": "El micrófono permite grabar tus respuestas a las preguntas de exámenes orales y volver a escucharlas.",
     "NSCameraUsageDescription": "La cámara te permite hacer una foto para tu perfil o para los comentarios que envíes.",
     "NSPhotoLibraryUsageDescription": "El acceso a tus fotos te permite elegir una imagen para tu perfil o para los comentarios que envíes."
   },
   "ja": {
-    "NSMicrophoneUsageDescription": "スクリプトを声に出して練習したり、スピーキング試験の質問に答えたりする声を録音して書き起こすために、マイクを使います。",
+    "NSMicrophoneUsageDescription": "スピーキング試験の質問に答える声を録音して聞き直すために、マイクを使います。",
     "NSCameraUsageDescription": "プロフィール写真やフィードバック用の写真を撮るために、カメラを使います。",
     "NSPhotoLibraryUsageDescription": "プロフィールやフィードバックに使う写真を選ぶために、写真へのアクセスが必要です。"
   },
   "zh-Hans": {
-    "NSMicrophoneUsageDescription": "需要使用麦克风，才能录下并转写你跟读例文和回答口语考试题目时的声音。",
+    "NSMicrophoneUsageDescription": "需要使用麦克风，才能录下你回答口语考试题目的声音并回放。",
     "NSCameraUsageDescription": "需要使用相机，才能为个人资料或反馈拍照。",
     "NSPhotoLibraryUsageDescription": "需要访问照片，才能为个人资料或反馈选择图片。"
   },
   "vi": {
-    "NSMicrophoneUsageDescription": "Cần micro để ghi âm và chép lại giọng nói của bạn khi bạn đọc theo bài mẫu và trả lời câu hỏi thi nói.",
+    "NSMicrophoneUsageDescription": "Cần micro để ghi âm câu trả lời của bạn cho câu hỏi thi nói và nghe lại.",
     "NSCameraUsageDescription": "Cần camera để chụp ảnh cho hồ sơ hoặc cho góp ý bạn gửi.",
     "NSPhotoLibraryUsageDescription": "Cần quyền truy cập ảnh để chọn ảnh cho hồ sơ hoặc cho góp ý bạn gửi."
   },
   "fr": {
-    "NSMicrophoneUsageDescription": "Le micro permet d’enregistrer et de transcrire votre voix lorsque vous lisez des scripts à voix haute et répondez aux questions des tests oraux.",
+    "NSMicrophoneUsageDescription": "Le micro permet d’enregistrer vos réponses aux questions des tests oraux et de les réécouter.",
     "NSCameraUsageDescription": "L’appareil photo permet de prendre une photo pour votre profil ou pour un avis que vous envoyez.",
     "NSPhotoLibraryUsageDescription": "L’accès aux photos permet de choisir une image pour votre profil ou pour un avis que vous envoyez."
   },
   "it": {
-    "NSMicrophoneUsageDescription": "Il microfono serve a registrare e trascrivere la tua voce quando leggi i testi ad alta voce e rispondi alle domande delle prove orali.",
+    "NSMicrophoneUsageDescription": "Il microfono serve a registrare le tue risposte alle domande delle prove orali e a riascoltarle.",
     "NSCameraUsageDescription": "La fotocamera serve a scattare una foto per il profilo o per un feedback che invii.",
     "NSPhotoLibraryUsageDescription": "L’accesso alle foto serve a scegliere un’immagine per il profilo o per un feedback che invii."
   },
   "pt": {
-    "NSMicrophoneUsageDescription": "O microfone permite gravar e transcrever sua voz quando você lê os roteiros em voz alta e responde às perguntas das provas orais.",
+    "NSMicrophoneUsageDescription": "O microfone permite gravar suas respostas às perguntas das provas orais e ouvi-las de novo.",
     "NSCameraUsageDescription": "A câmera permite tirar uma foto para o seu perfil ou para um feedback que você enviar.",
     "NSPhotoLibraryUsageDescription": "O acesso às fotos permite escolher uma imagem para o seu perfil ou para um feedback que você enviar."
   },
   "ru": {
-    "NSMicrophoneUsageDescription": "Микрофон нужен, чтобы записывать и расшифровывать ваш голос, когда вы читаете тексты вслух и отвечаете на вопросы устных экзаменов.",
+    "NSMicrophoneUsageDescription": "Микрофон нужен, чтобы записывать ваши ответы на вопросы устных экзаменов и прослушивать их.",
     "NSCameraUsageDescription": "Камера нужна, чтобы сделать фото для профиля или для отзыва.",
     "NSPhotoLibraryUsageDescription": "Доступ к фото нужен, чтобы выбрать изображение для профиля или для отзыва."
   },
   "id": {
-    "NSMicrophoneUsageDescription": "Mikrofon diperlukan untuk merekam dan mentranskripsi suaramu saat membaca naskah dengan lantang dan menjawab pertanyaan tes berbicara.",
+    "NSMicrophoneUsageDescription": "Mikrofon diperlukan untuk merekam jawabanmu atas pertanyaan tes berbicara dan memutarnya kembali.",
     "NSCameraUsageDescription": "Kamera diperlukan untuk memotret foto profil atau foto untuk masukan yang kamu kirim.",
     "NSPhotoLibraryUsageDescription": "Akses foto diperlukan untuk memilih gambar untuk profil atau masukan yang kamu kirim."
   },
   "ar": {
-    "NSMicrophoneUsageDescription": "يحتاج التطبيق إلى الميكروفون لتسجيل صوتك وتحويله إلى نص عندما تقرأ النصوص بصوت عالٍ وتجيب عن أسئلة اختبارات المحادثة.",
+    "NSMicrophoneUsageDescription": "يحتاج التطبيق إلى الميكروفون لتسجيل إجاباتك عن أسئلة اختبارات المحادثة والاستماع إليها من جديد.",
     "NSCameraUsageDescription": "يحتاج التطبيق إلى الكاميرا لالتقاط صورة لملفك الشخصي أو للملاحظات التي ترسلها.",
     "NSPhotoLibraryUsageDescription": "يحتاج التطبيق إلى الوصول إلى الصور لاختيار صورة لملفك الشخصي أو للملاحظات التي ترسلها."
   },
   "th": {
-    "NSMicrophoneUsageDescription": "ต้องใช้ไมโครโฟนเพื่ออัดและถอดความเสียงของคุณเมื่อฝึกพูดตามบทและตอบคำถามข้อสอบพูด",
+    "NSMicrophoneUsageDescription": "ต้องใช้ไมโครโฟนเพื่ออัดคำตอบของคุณในข้อสอบพูดและเปิดฟังซ้ำ",
     "NSCameraUsageDescription": "ต้องใช้กล้องเพื่อถ่ายรูปโปรไฟล์หรือรูปสำหรับความคิดเห็นที่คุณส่ง",
     "NSPhotoLibraryUsageDescription": "ต้องเข้าถึงรูปภาพเพื่อเลือกรูปสำหรับโปรไฟล์หรือความคิดเห็นที่คุณส่ง"
   },
   "hi": {
-    "NSMicrophoneUsageDescription": "स्क्रिप्ट बोलकर पढ़ते समय और बोलने की परीक्षा के सवालों के जवाब देते समय आपकी आवाज़ रिकॉर्ड करने और लिखने के लिए माइक्रोफ़ोन चाहिए।",
+    "NSMicrophoneUsageDescription": "बोलने की परीक्षा के सवालों के आपके जवाब रिकॉर्ड करने और दोबारा सुनने के लिए माइक्रोफ़ोन चाहिए।",
     "NSCameraUsageDescription": "प्रोफ़ाइल या भेजी जाने वाली राय के लिए फ़ोटो लेने हेतु कैमरा चाहिए।",
     "NSPhotoLibraryUsageDescription": "प्रोफ़ाइल या भेजी जाने वाली राय के लिए तस्वीर चुनने हेतु फ़ोटो की अनुमति चाहिए।"
   }

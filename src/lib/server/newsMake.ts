@@ -4,7 +4,7 @@
  * 예약 작업(/api/reading/news/make)이 한 시간마다 부르고, 한 번에 기사 하나만 해 본다:
  * 고르기(코드로 거름 → newsPick Haiku) → 해석·낱말 뜻·주석(newsWrite Sonnet) → 코드 검사 + 해석 검사(newsJudge Sonnet, 원문과 해석만 봄)
  * → 걸린 문장은 한 번만 다시 쓰고 앞뒤 문장과 다시 검사 → 그래도 걸리면 기사를 버림 → 통과만 저장.
- * 맞는 새 기사가 없으면 미리 고른 지난 기사(lib/reading/newsBack.json)에서 한 편.
+ * 미리 고른 기사(lib/reading/newsBack.json — 시간이 지나도 읽을 만한 것 먼저)를 차례로 쓰고, 다 쓰면 새 기사에서.
  *
  * NEWS_OPEN이 false인 동안은 시험: 열 편까지만 만들고 앱에는 안 보인다(사용자 2027-01-01, 먼저 읽어 보고 켬).
  * 이 저장소에 학습자 글은 없다. 멈추기·글 내리기는 /ops → 뉴스.
@@ -160,14 +160,14 @@ export async function annotate(title: string, paragraphs: string[][], meter: Met
 
 const categoriesOf = (post: Post): string[] => (post._embedded?.["wp:term"] ?? []).flat().filter((one) => one.taxonomy === "category").map((one) => plain(one.name));
 
-/** 해 볼 기사 차례 — 새 기사(최근 것과 다른 곳의 이야기 먼저), 그다음 지난 기사. */
+/** 해 볼 기사 차례 — 미리 고른 기사(시간이 지나도 읽을 만한 것 먼저, 사용자 2027-01-01), 다 쓰면 새 기사(최근 것과 다른 곳의 이야기 먼저). */
 async function* candidates(rows: Row[], skip: ReadonlySet<number>): AsyncGenerator<{ post: Post; old: boolean }> {
+  for (const ids of chunks((backlog as number[]).filter((id) => !skip.has(id)), 5)) for (const post of await posts(`include=${ids.join(",")}&orderby=include&${FULL}`)) yield { post, old: true };
   const recent = new Set(rows.slice(0, 7).flatMap((row) => row.places));
   const after = new Date(Date.now() - 14 * 86_400_000).toISOString().slice(0, 19);
   const fresh = (await posts(`per_page=40&after=${after}&${FULL}`)).filter((post) => !skip.has(post.id) && !categoriesOf(post).some((one) => SKIP_CATEGORIES.has(one)));
   const seen = (post: Post) => Number(placesOf(categoriesOf(post)).some((one) => recent.has(one)));
   for (const post of fresh.sort((a, b) => seen(a) - seen(b) || b.date.localeCompare(a.date))) yield { post, old: false };
-  for (const ids of chunks((backlog as number[]).filter((id) => !skip.has(id)), 5)) for (const post of await posts(`include=${ids.join(",")}&orderby=include&${FULL}`)) yield { post, old: true };
 }
 /** 나라·지역 이름이 아닌 분류(주제와 글 종류). */
 const NOT_PLACES = /^(Arts|Citizen Media|Development|Digital Activism|Economics|Education|English|Environment|Ethnicity|Feature|Food|Good News|Health|History|Human Rights|Humor|Ideas|Indigenous|Labor|LANGUAGES|Language|Literature|Media|Migration|Music|Photography|Science|Sport|Technology|Travel|Weblog|Wildlife|Women|Youth)/;
@@ -188,8 +188,15 @@ export async function makeNews(count: Meter): Promise<Made> {
   };
   try {
     if (NEWS_OPEN) await recheck(rows);
-    else if (!(await kvGetJson(PROBE))) await probe(meter);
+    else if (!(await kvGetJson(PROBE))) {
+      // 검사 재기는 한 번을 통째로 쓴다 — 기사까지 같이 만들면 300초를 넘길 수 있다.
+      await probe(meter);
+      return { stopped: "probe" };
+    }
     const tries = `news:v1:tries:${NEWS_OPEN ? today() : "trial"}`;
+    const most = NEWS_OPEN ? TRIES.open : TRIES.trial;
+    // 몫을 다 썼으면 고르는 모델도 부르지 않는다.
+    if (((await kvGetJson<number>(tries)) ?? 0) >= most) return { stopped: "enough tries" };
     const skip = new Set([...WORKS.flatMap((work) => (/^gv\d+$/.test(work.id) ? [Number(work.id.slice(2))] : [])), ...(await list()).map((row) => row.gv), ...(await gone()).map((one) => one.gv)]);
     let asked = 0;
     for await (const { post, old } of candidates(rows, skip)) {
@@ -214,7 +221,7 @@ export async function makeNews(count: Meter): Promise<Made> {
         await drop(post.id, sort);
         continue;
       }
-      if ((await kvIncrBy(tries, 1, 40 * 86_400)) > (NEWS_OPEN ? TRIES.open : TRIES.trial)) return { stopped: "enough tries" };
+      if ((await kvIncrBy(tries, 1, 40 * 86_400)) > most) return { stopped: "enough tries" };
       const title = plain(post.title.rendered);
       const done = await annotate(title, paragraphs, meter);
       if (typeof done === "string") {
@@ -238,9 +245,9 @@ export async function makeNews(count: Meter): Promise<Made> {
   }
 }
 
-/** 기사 하나의 새 낱말을 사전에 더한다(wordGrow.ts) — 아직 안 본 기사 가운데 새것부터. 못 했으면 다음 번에 다시. */
-export async function growNews(meter: Meter): Promise<{ from: string; grown: string[] } | null> {
-  if (await kvGetJson(OFF)) return null;
+/** 기사 하나의 새 낱말을 사전에 더한다(wordGrow.ts) — 아직 안 본 기사 가운데 새것부터. 못 했으면 다음 번에 다시. 시험 기사(안 보이는 동안)의 말은 모두의 사전에 넣지 않는다. */
+export async function growNews(meter: Meter, open: boolean = NEWS_OPEN): Promise<{ from: string; grown: string[] } | null> {
+  if (!open || (await kvGetJson(OFF))) return null;
   const row = (await list()).find((one) => !one.grown);
   if (!row || !(await kvSetJsonIfAbsent("news:v1:lock", 1, 330))) return null;
   try {

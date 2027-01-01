@@ -119,7 +119,7 @@ try {
       localStorage.setItem("appTargetLanguage", target);
       localStorage.setItem("appUiLocale", ui);
       localStorage.setItem("chatOwnLanguageTipSeen", "1");
-      localStorage.setItem("whatsNewSeenVersion", "999");
+      localStorage.setItem("whatsNewSeenVersion", "999"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
       localStorage.setItem("ec_auth_token", token);
       localStorage.setItem("ec_account", JSON.stringify(acct));
       localStorage.setItem("roomsInviteCode", code);

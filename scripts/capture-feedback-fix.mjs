@@ -105,7 +105,7 @@ for (const locale of LOCALES) {
       localStorage.setItem("appTargetLanguage", t);
       localStorage.setItem("appUiLocale", ui);
       localStorage.setItem("chatOwnLanguageTipSeen", "1");
-      localStorage.setItem("whatsNewSeenVersion", "999");
+      localStorage.setItem("whatsNewSeenVersion", "999"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
       localStorage.setItem("callDataNoticeSeen.v1", "1");
     }, [target, locale]);
     await page.goto(BASE + (SCREEN ? `/?screen=${encodeURIComponent(SCREEN)}` : "/"), { waitUntil: "networkidle" });

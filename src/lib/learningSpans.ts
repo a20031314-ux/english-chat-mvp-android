@@ -4,12 +4,9 @@
  */
 
 import { selectionFitsSentence } from "./expressionInsight";
-import { isLearningLanguageCode } from "./learningLanguages";
 import {
   isWordToken,
   listWordSpans,
-  tokenize,
-  type WordSpan,
 } from "./textTokens";
 
 export type LearningSpanKind = "expression" | "word" | "grammar_unit";
@@ -33,30 +30,8 @@ export type LearningSpan = {
   inner?: LearningInnerUnit[];
 };
 
-const cache = new Map<string, LearningSpan[]>();
-
 function asLine(value: unknown): string {
   return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
-}
-
-function cacheKey(sentence: string, targetLanguage: string) {
-  return `${targetLanguage}:${sentence.replace(/\s+/g, " ").trim()}`;
-}
-
-export function peekLearningSpans(
-  sentence: string,
-  targetLanguage: string,
-): LearningSpan[] | null {
-  const hit = cache.get(cacheKey(sentence, targetLanguage));
-  return hit ?? null;
-}
-
-export function rememberLearningSpans(
-  sentence: string,
-  targetLanguage: string,
-  spans: LearningSpan[],
-) {
-  cache.set(cacheKey(sentence, targetLanguage), spans);
 }
 
 function asSpanKind(value: unknown): LearningSpanKind {
@@ -235,58 +210,3 @@ export function fallbackLearningSpans(sentence: string): LearningSpan[] {
   return fillCoverage(sentence, []);
 }
 
-/** English: always Segmenter word spans. Other languages: cached AI spans, else Segmenter. */
-export function listClickableSpans(
-  sentence: string,
-  targetLanguage: string,
-): WordSpan[] {
-  if (!isLearningLanguageCode(targetLanguage) || targetLanguage === "en") {
-    return listWordSpans(sentence);
-  }
-  const cached = peekLearningSpans(sentence, targetLanguage);
-  if (cached && cached.length > 0) {
-    return cached.map((span) => ({
-      text: span.text,
-      start: span.start,
-      end: span.end,
-    }));
-  }
-  return listWordSpans(sentence);
-}
-
-export function tokensFromLearningSpans(
-  sentence: string,
-  spans: LearningSpan[],
-): string[] {
-  if (spans.length === 0) return tokenize(sentence);
-  const out: string[] = [];
-  let cursor = 0;
-  for (const span of spans) {
-    if (span.start < cursor) continue;
-    if (span.start > cursor) {
-      out.push(sentence.slice(cursor, span.start));
-    }
-    out.push(span.text);
-    cursor = span.end;
-  }
-  if (cursor < sentence.length) out.push(sentence.slice(cursor));
-  return out.filter((part) => part.length > 0);
-}
-
-export function findLearningSpan(
-  spans: LearningSpan[] | null | undefined,
-  text: string,
-  hintStart?: number,
-): LearningSpan | null {
-  if (!spans?.length) return null;
-  const needle = text.replace(/\s+/g, " ").trim();
-  if (!needle) return null;
-  const matches = spans.filter((span) => span.text === needle);
-  if (matches.length === 0) return null;
-  if (hintStart == null || matches.length === 1) return matches[0] ?? null;
-  return matches.reduce((best, span) =>
-    Math.abs(span.start - hintStart) < Math.abs(best.start - hintStart)
-      ? span
-      : best,
-  );
-}

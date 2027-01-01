@@ -16,6 +16,9 @@ export const OFF = "news:v1:off";
 /** 시험 열 편에 든 호출 수와 토큰 — 한 편 비용을 재려고. */
 export const SPENT = "news:v1:spent";
 export const PROBE = "news:v1:probe";
+/** 예약 작업이 마지막으로 돈 때와 결과 — 기사가 안 생길 때 불리지 않은 것인지 실패한 것인지 가르려고. */
+const LAST = "news:v1:last";
+export const noteRun = (result: object) => kvSetJson(LAST, { at: new Date().toISOString(), ...result });
 export const pieceKey = (id: string) => `news:v1:piece:${id}`;
 
 /** 저장한 기사 — 앱에 보이는 Work와 점검에만 쓰는 것. */
@@ -36,7 +39,7 @@ export async function newsTrial() {
   if (NEWS_OPEN) return null;
   const rows = await list();
   const pieces = await Promise.all(rows.flatMap(({ work }) => work.parts.map((_, index) => kvGetJson<Piece>(pieceKey(`${work.id}-${index + 1}`)))));
-  return { works: rows.map((row) => row.work), pieces, gone: await gone(), probe: await kvGetJson(PROBE), spent: await kvGetJson(SPENT) };
+  return { works: rows.map((row) => row.work), pieces, gone: await gone(), probe: await kvGetJson(PROBE), spent: await kvGetJson(SPENT), last: await kvGetJson(LAST) };
 }
 export async function opsNews() {
   const dropped = await droppedWords();

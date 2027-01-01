@@ -1,0 +1,79 @@
+kind: news
+title: How a 1970s Polish TV Cartoon Can Help Promote Science, Technology, Engineering and Math Education Today
+author: Filip Stojanovski
+publisher: Global Voices
+year: 2017
+url: https://globalvoices.org/2017/04/22/how-a-1970s-polish-tv-cartoon-can-help-promote-science-technology-engineering-and-math-education-today/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: participle
+date: 2017-04-22
+
+# 
+How can Science, Technology, Engineering and Math or STEM subjects become more appealing to children?
+= 과학, 기술, 공학, 수학, 곧 STEM 과목은 어떻게 하면 아이들에게 더 매력 있게 다가갈까?
+~ Engineering=공학; subjects=과목; appealing=매력 있는
+
+A Polish TV cartoon series from the 1970s proved that STEM subjects can be both entertaining and popular at the same time.
+= 1970년대의 한 폴란드 텔레비전 만화 시리즈는 STEM 과목이 재미있으면서 동시에 인기도 있을 수 있음을 보여 주었다.
+~ series=시리즈; proved=증명했다; entertaining=재미있는
+* at the same time=동시에:두 가지가 함께일 때 써요.
+
+Pomysłowy Dobromir is a popular series of animated cartoons produced in Poland from 1973 to 1975 by Roman Huszczo and Adam Słodowy.
+= 『포미스워비 도브로미르』는 로만 후슈초와 아담 스워도비가 1973년부터 1975년까지 폴란드에서 만든 인기 만화 영화 시리즈다.
+~ animated=만화 영화로 만든; cartoons=만화; produced=만든
+The title is a loose translation for “Inventive Dobromir”.
+= 이 제목은 대강 옮기면 ‘발명 잘하는 도브로미르’다.
+~ loose=느슨한, 대강의; translation=번역; Inventive=발명을 잘하는
+The word pomysłowy can also mean clever or ingenious, while the name Dobromir comes from the root “dobro” which means “good” in all Slavic languages.
+= 포미스워비는 영리하거나 재주가 뛰어나다는 뜻도 되고, 도브로미르라는 이름은 모든 슬라브어에서 ‘좋은’을 뜻하는 ‘도브로’에서 왔다.
+~ clever=영리한; ingenious=재주가 뛰어난; root=뿌리, 어근
+
+The main character is Dobromir, a bright kid who thinks of solutions to various everyday problems on his grandfather's farm.
+= 주인공 도브로미르는 할아버지 농장에서 날마다 생기는 여러 문제를 풀 방법을 생각해 내는 똑똑한 아이다.
+~ solutions=해결책; various=여러 가지의; everyday=날마다 있는
+After analyzing a problem, he makes models and prototypes of mechanical devices.
+= 문제를 살펴본 뒤 기계 장치의 모형과 시제품을 만든다.
+~ analyzing=분석하는 것; prototypes=시제품; mechanical=기계의; devices=장치
+The process is presented in an entertaining animation with catchy sound effects.
+= 그 과정이 귀에 쏙 들어오는 효과음과 함께 재미있는 만화로 나온다.
+~ process=과정; presented=보여 준; catchy=귀에 쏙 들어오는
+* sound effects=효과음:영화나 만화에 넣는 소리예요.
+But more importantly, it explains the basic principles and functions of the mechanical devices made by Dobromir.
+= 더 중요한 것은, 도브로미르가 만든 기계 장치의 기본 원리와 하는 일을 설명해 준다는 점이다.
+~ basic=기본의; principles=원리; functions=기능
+
+The series has 20 episodes promoting the scientific approach among children.
+= 이 시리즈는 아이들에게 과학적으로 생각하는 법을 북돋는 20편으로 되어 있다.
+~ episodes=(이야기의) 편; promoting=북돋는; scientific=과학의; approach=접근 방식
+Each episode combines concepts and practical applications related to science, technology, engineering and mathematics, which reflects the interdisciplinary approach of the current STEM curriculum.
+= 편마다 과학, 기술, 공학, 수학에 관한 개념과 실제로 쓰는 법을 한데 묶는다. 여러 학문을 잇는 지금의 STEM 교육 과정과 같은 방식이다.
+~ combines=한데 묶다; concepts=개념; practical=실제의; applications=쓰임, 응용; reflects=반영하다; curriculum=교육 과정
+
+The screenwriter of the series was Adam Słodowy, an inventor and TV personality who for decades hosted the “Do-it-Yourself” show on Polish national TV.
+= 대본을 쓴 아담 스워도비는 발명가이자 방송인으로, 폴란드 국영 텔레비전에서 수십 년 동안 ‘스스로 만들기’ 프로그램을 진행했다.
+~ screenwriter=대본 작가; inventor=발명가; decades=수십 년; hosted=진행했다
+
+Some of the devices featured on the series included water pumps, harvesters, and timepieces.
+= 시리즈에 나온 장치로는 물 펌프, 수확기, 시계가 있다.
+~ featured=나온; pumps=펌프; harvesters=수확기; timepieces=시계
+
+Poland did not have much opportunity for cultural export as a country situated deep behind the Iron Curtain during the Cold War era.
+= 냉전 때 철의 장막 깊숙이 있던 폴란드는 문화를 수출할 기회가 많지 않았다.
+~ opportunity=기회; export=수출; situated=자리한; era=시대
+* the Iron Curtain=철의 장막:냉전 때 서유럽과 동유럽을 가르던 경계를 이르는 말이에요.
+However, its cartoon industry managed to transcend both the national and the Soviet bloc borders, and became popular all over Central and Eastern Europe, including the non-aligned Yugoslavia.
+= 그러나 이 나라의 만화 산업은 자기 나라와 소련권의 경계를 모두 넘어, 어느 편에도 서지 않은 유고슬라비아를 비롯한 중부와 동부 유럽 전체에서 인기를 얻었다.
+~ industry=산업; transcend=넘어서다; borders=국경
+* managed to=용케 ~해냈다:어려운데도 해냈다는 말이에요.
+
+Many Polish cartoons, including Dobromir, have little or no talking among the main characters, which adds to their universal appeal even decades after their original broadcast.
+= 도브로미르를 비롯한 많은 폴란드 만화는 주인공들이 말을 거의 또는 전혀 하지 않는다. 그래서 처음 방송되고 수십 년이 지난 지금도 누구에게나 매력이 있다.
+~ universal=누구에게나 통하는; appeal=매력; original=처음의; broadcast=방송
+* adds to=~를 더하다:더 커지게 한다는 말이에요.
+Most of them are available online on both official Youtube channels and also through the versions posted by enthusiastic fans.
+= 대부분 공식 유튜브 채널과 열성 팬이 올린 영상으로 온라인에서 볼 수 있다.
+~ available=볼 수 있는, 구할 수 있는; official=공식의; versions=판; enthusiastic=열성적인

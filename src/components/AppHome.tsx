@@ -10,7 +10,7 @@ import { entitlementHeaders } from "@/lib/billing/billingService";
 import { ChatWindow } from "@/components/ChatWindow";
 import { AppLanguageRow, FirstLanguagePick, LanguageSettingsButton } from "@/components/LanguagePick";
 import { AccountCard, LearnsSync } from "@/components/account/AccountCard";
-import { EnglishAnalysisProvider } from "@/components/EnglishAnalysisProvider";
+import { SharedText } from "@/components/SharedText";
 import { ExpressionInsightProvider } from "@/components/ExpressionInsightProvider";
 import { TAB_ICON_META } from "@/components/TabIcons";
 import { deviceUiLocale, languagePickPending, subscribeLanguagePick } from "@/lib/firstLanguage";
@@ -31,7 +31,10 @@ import { VideoLearningTab } from "@/components/videoLearning/VideoLearningTab";
 import { BillingUiProvider, BillingOpenButton } from "@/components/BillingScreen";
 import { GuideButton } from "@/components/GuideSheet";
 import type { GuideGo } from "@/lib/guide/content";
-import { NoticeBoardButton } from "@/components/NoticeBoard";
+import { NoticeLine, ReportsButton } from "@/components/NoticeBoard";
+import { GoalCheck } from "@/components/home/GoalCheck";
+import { HomeTab } from "@/components/home/HomeTab";
+import { readGoals, subscribeGoals } from "@/lib/home/goals";
 import { readEntryDoor } from "@/lib/doors";
 import { FeedbackFixedSheet } from "@/components/FeedbackFixedSheet";
 import { SuspendedNotice } from "@/components/SuspendedNotice";
@@ -47,7 +50,7 @@ import { useInbox } from "@/components/rooms/RoomDm";
 import { useGroups } from "@/components/rooms/RoomGroups";
 import { readCachedAccount, subscribeSession } from "@/lib/account/session";
 import { readMiniRoom, subscribeMiniRoom } from "@/lib/rooms/miniRoom";
-import { isIosApp, socialFeaturesEnabled, voiceCallAvailable } from "@/lib/platform";
+import { isIosApp, purchasesAvailable, socialFeaturesEnabled, voiceCallAvailable } from "@/lib/platform";
 import { bottomTabs } from "@/lib/features";
 import { guideOpen } from "@/lib/guideOpen";
 import { useVideoOpen, videoOpen } from "@/lib/videoOpen";
@@ -70,7 +73,7 @@ export type AppTab = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" |
 
 const TABS: AppTab[] = ["map", "chat", "roleplay", "video", "vocab", "rooms", "people", "messages", "talk", "random", "exam", "log", "scenes", "reading", "my"];
 /**
- * 하단 탭(사용자 2026-12-29): 영어는 시험(exam) · 회화(talk) · 영상 회화(scenes) · 읽기(reading) · MY(my), 시험이 없는 언어는 홈(map) · 회화 · 기록(log) — lib/features.ts bottomTabs. 옛 영상 학습(video)은 남은 사람만(lib/videoOpen.ts).
+ * 하단 탭(사용자 2027-01-01): 영어는 홈(map) · 시험(exam) · 회화(talk) · 영상 학습(scenes) · 읽기(reading) · MY(my), 시험이 없는 언어는 홈 · 회화 · 기록(log) — lib/features.ts bottomTabs. 옛 영상 학습(video)은 남은 사람만(lib/videoOpen.ts), 영상 학습 맨 위 줄에서.
  * 회화는 튜터 목록·숙제·지난 통화(SoloTalkTab), 커뮤니티를 다시 열면 1:1·단체방까지 있는 대화 목록(MessagesTab).
  * AI 채팅은 회화 안에서 열리는 화면이라 하단에서는 회화가 켜져 보이고, 위에 "‹ 회화"가 생긴다.
  */
@@ -89,7 +92,7 @@ function resolveTab(raw: string | null | undefined): AppTab {
 }
 
 function tabOfLink(raw: string | null | undefined): AppTab {
-  // 첫 화면은 홈(시험이 있는 언어면 시험 — shownTab이 바꾼다).
+  // 첫 화면은 홈.
   if (!raw) return "map";
   if (raw === "home" || raw === "saved") return "chat";
   if (raw === "reports" || raw === "sessions" || raw === "monthly") return "chat";
@@ -146,11 +149,11 @@ function AppHomeInner({
     if ((value === "exam" || value === "scenes" || value === "reading" || value === "my") && !examOn) return true;
     if (value === "chat" && !chatOpen) return true;
     if (value === "video" && !videoTab) return true;
-    // 시험이 있는 언어에는 홈·기록이 없다(lib/exams.ts wordQuizOpen).
-    if ((value === "map" || value === "log") && examOn) return true;
+    // 시험이 있는 언어의 기록은 MY에(lib/exams.ts wordQuizOpen).
+    if (value === "log" && examOn) return true;
     return false;
   };
-  const shownTab: AppTab = tabHidden(tab) ? (tab === "exam" ? "map" : tab === "map" || tab === "log" ? "exam" : talkOn ? "talk" : examOn ? "exam" : "map") : tab === "messages" ? "talk" : tab;
+  const shownTab: AppTab = tabHidden(tab) ? (tab === "exam" ? "map" : tab === "log" ? "my" : tab === "video" ? "scenes" : talkOn ? "talk" : "map") : tab === "messages" ? "talk" : tab;
 
   const miniRoom = useSyncExternalStore(subscribeMiniRoom, readMiniRoom, () => null);
   const signedIn = useSyncExternalStore(subscribeSession, () => readCachedAccount() !== null, () => false);
@@ -159,8 +162,14 @@ function AppHomeInner({
   // 단체방(받은 초대·안 읽음 포함)도 같은 배지에.
   const groups = useGroups(socialOn && signedIn, shownTab === "talk" ? 8_000 : 30_000);
   const messagesUnread = inbox.unread + groups.unread;
-  // 하단에서 켜져 보일 칸: 채팅·통화는 대화 안의 화면.
-  const bottomTab: AppTab = TALK_SCREENS.includes(shownTab) ? "talk" : shownTab;
+  // 하단에서 켜져 보일 칸: 채팅·통화는 대화 안의 화면, 옛 영상 학습은 영상 학습 안의 화면.
+  const bottomTab: AppTab = TALK_SCREENS.includes(shownTab) ? "talk" : shownTab === "video" && examOn ? "scenes" : shownTab;
+  // 영어는 위쪽 줄이 홈에만 — 나머지 탭은 화면 전체를 쓴다. 옛 영상 학습은 포인트를 쓰는 화면이라 그대로.
+  // 요금제를 팔지 않는 앱(iOS 첫 출시)은 홈 위에 둘 것이 없다.
+  const sellsPlans = useSyncExternalStore(noSubscribe, purchasesAvailable, () => true);
+  const topBar = Boolean(door) || !examOn || (shownTab === "map" && sellsPlans) || shownTab === "video";
+  // 첫 체크(영어의 홈에서 한 번, lib/home/goals.ts) — undefined는 이 폰을 아직 안 읽은 첫 그림.
+  const goals = useSyncExternalStore(subscribeGoals, readGoals, () => undefined);
 
   // 광고(lib/ads.ts, 무료·안드로이드만): 첫 화면이 뜬 뒤 조용히 준비만 한다. 앱을 열 때·탭을 옮길 때 띄우는 광고는 없다(hub/app/ADS.md).
   useEffect(() => {
@@ -251,8 +260,8 @@ function AppHomeInner({
   const openTab = useCallback(
     (asked: AppTab) => {
       // 사람 기능이 없는 앱에서 옛 버튼·링크가 그 탭을 부르면 회화로(사용법에도 그 장이 없다).
-      const closed = (PEOPLE_TABS.includes(asked) && !socialFeaturesEnabled()) || (asked === "chat" && !aiChatOpen()) || (asked === "video" && !videoOpen());
-      const requested: AppTab = closed ? "talk" : asked;
+      const closed = (PEOPLE_TABS.includes(asked) && !socialFeaturesEnabled()) || (asked === "chat" && !aiChatOpen());
+      const requested: AppTab = closed ? "talk" : asked === "video" && !videoOpen() ? (hasExams(targetLanguage) ? "scenes" : "talk") : asked;
       // AI 통화는 탭이 아니다(2026-10-23): 📞·"통화 해보기"는 바로 통화(CallHost), 화면은 그대로.
       if (requested === "roleplay") {
         sendAppIntent("startCall", {});
@@ -264,7 +273,7 @@ function AppHomeInner({
       setTab(next);
       syncUrl(next);
     },
-    [syncUrl],
+    [syncUrl, targetLanguage],
   );
 
   // The study map sends learners to the tab a topic is practised in.
@@ -284,7 +293,7 @@ function AppHomeInner({
   const labelOf: Partial<Record<AppTab, string>> = {
     map: ui.homeTabProfile,
     exam: ui.examTitle,
-    scenes: ui.homeTabScenes,
+    scenes: ui.homeTabVideo,
     reading: ui.discoverTypeReading,
     talk: talkLabel,
     video: ui.homeTabVideo,
@@ -314,7 +323,7 @@ function AppHomeInner({
     ...(chatOpen ? (["chat"] as const) : []),
     ...(roleplayAvailable ? (["roleplay"] as const) : []),
     ...(videoTab ? (["video"] as const) : []),
-    ...(examOn ? [] : (["map"] as const)),
+    "map",
     ...(socialOn ? (["talk", "people", "rooms"] as const) : []),
   ];
   const goFromGuide = (go: GuideGo) => openTab(go === "notes" ? "log" : go);
@@ -334,13 +343,13 @@ function AppHomeInner({
     {/* 로그인했으면 배울 언어를 프로필의 배우는 언어에 더한다(2026-10-31). */}
     <LearnsSync />
     <ExpressionInsightProvider locale={locale} ui={ui}>
-      <EnglishAnalysisProvider locale={locale} ui={ui}>
+      <SharedText locale={locale} ui={ui}>
           <div
             className="mx-auto flex h-[100dvh] w-full max-w-4xl flex-col bg-transparent"
             dir={learningLanguageTextDir(locale)}
             lang={locale}
           >
-            <div data-app-chrome className="relative z-[60] flex shrink-0 flex-wrap items-center gap-2 overflow-visible border-b border-white/10 bg-[#050505]/80 px-3 py-1.5 backdrop-blur-md sm:px-4">
+            {topBar ? <div data-app-chrome className="relative z-[60] flex shrink-0 flex-wrap items-center gap-2 overflow-visible border-b border-white/10 bg-[#050505]/80 px-3 py-1.5 backdrop-blur-md sm:px-4">
               {door ? (
                 <span data-door={door.theme} className="me-1 text-body font-bold text-door-accent">
                   {door.name}
@@ -351,11 +360,15 @@ function AppHomeInner({
               <BillingOpenButton ui={ui} />
               {/* 사람 탭은 말하는 방의 일부라 사용법도 말하는 방 것을 연다. */}
               {guideOpen() ? <GuideButton ui={ui} locale={locale} tab={shownTab} availableGo={guideGo} onGo={goFromGuide} /> : null}
-              <NoticeBoardButton ui={ui} locale={locale} tab={shownTab} />
-              <span className="ms-auto flex">
-                <AccountCard ui={ui} locale={locale} compact settings={<AppLanguageRow ui={ui} locale={locale} onLocale={setLocale} />} />
-              </span>
-            </div>
+              {/* 영어는 계정·앱 언어·제보가 MY에 있다(MySettings). */}
+              {examOn ? null : (
+                <span className="ms-auto flex items-center">
+                  <ReportsButton ui={ui} locale={locale} tab={shownTab} />
+                  <AccountCard ui={ui} locale={locale} compact settings={<AppLanguageRow ui={ui} locale={locale} onLocale={setLocale} />} />
+                </span>
+              )}
+            </div> : null}
+            {examOn ? <AccountCard ui={ui} locale={locale} host /> : null}
             {/* Above everything, because it is about everything: this is the
                 only way anyone gets told their build has to be replaced. */}
             <UpdateNotice ui={ui} locale={locale} />
@@ -363,6 +376,7 @@ function AppHomeInner({
             <ShellUpdate ui={ui} />
             {/* Once, on the first launch after an update. */}
             <WhatsNewSheet ui={ui} locale={locale} onOpenTab={openTab} />
+            {shownTab === "map" && goals !== undefined ? <NoticeLine ui={ui} locale={locale} /> : null}
             {/* 앱을 열 때 한 번: 내가 보낸 의견이 반영됐다는 소식(고치기 전·후 그림). */}
             <FeedbackFixedSheet locale={locale} />
             {/* 운영자가 사람 기능을 정지한 계정이 쓰려 할 때(lib/rooms/suspended.ts). */}
@@ -403,7 +417,10 @@ function AppHomeInner({
                 />
               </div> : null}
 
-              {shownTab === "map" ? (
+              {shownTab === "map" && examOn && goals ? <HomeTab ui={ui} locale={locale} goals={goals} /> : null}
+              {shownTab === "map" && examOn && goals === null ? <GoalCheck ui={ui} onDone={() => undefined} /> : null}
+
+              {shownTab === "map" && !examOn ? (
                 <StudyMapTab
                   key={`home-${targetLanguage}`}
                   view="home"
@@ -419,10 +436,10 @@ function AppHomeInner({
 
               {shownTab === "exam" ? <ExamTab ui={ui} locale={locale} /> : null}
 
-              {shownTab === "scenes" ? <ScenesTab ui={ui} locale={locale} /> : null}
+              {shownTab === "scenes" ? <ScenesTab ui={ui} locale={locale} onOld={videoTab ? () => openTab("video") : undefined} /> : null}
               {shownTab === "reading" ? <ReadingTab ui={ui} locale={locale} /> : null}
 
-              {shownTab === "my" ? <MyTab ui={ui} locale={locale} targetLanguage={targetLanguage} /> : null}
+              {shownTab === "my" ? <MyTab ui={ui} locale={locale} targetLanguage={targetLanguage} onLocale={setLocale} /> : null}
 
               {shownTab === "talk" && !socialOn ? (
                 <SoloTalkTab
@@ -541,7 +558,7 @@ function AppHomeInner({
               </div>
             </nav>
           </div>
-        </EnglishAnalysisProvider>
+        </SharedText>
     </ExpressionInsightProvider>
     </BillingUiProvider>
   );

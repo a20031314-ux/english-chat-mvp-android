@@ -6,6 +6,8 @@ import { ItemPractice } from "@/components/exam/ItemPractice";
 import { ExamLayer } from "@/components/exam/TypeMap";
 import { WordPractice } from "@/components/exam/WordPractice";
 import { DictionarySheet } from "@/components/studyMap/Dictionary";
+import { openLesson } from "@/lib/appIntents";
+import { grammarOfPoint } from "@/lib/curriculum/grammarBook/en";
 import type { ItemExam } from "@/lib/exam/items";
 import { examText, type ExamScreen } from "@/lib/exam/kit";
 import { onExamRecords } from "@/lib/exam/marks";
@@ -74,10 +76,16 @@ export function GoalScreen({ exam, ui, locale, onClose }: ExamScreen & { exam: I
               <ul>
                 {group.points.filter((one) => inGoal(one, score)).map((one) => {
                   const level = levelOf(progress.get(one.id));
+                  const mark = <StateMark mark={MARK[level]} name={names[level]} />;
+                  const name = examText(one.name, locale);
+                  const grammar = grammarOfPoint(one.id);
                   return (
-                    <li key={one.id} data-exam-point={one.id} className="flex min-h-12 items-center gap-3 border-b border-line py-2.5 text-chat text-ink last:border-b-0">
-                      <StateMark mark={MARK[level]} name={names[level]} />
-                      {examText(one.name, locale)}
+                    <li key={one.id} data-exam-point={one.id} className="border-b border-line last:border-b-0">
+                      {grammar ? (
+                        <GoRow data-exam-point-card={grammar} mark={mark} label={name} onClick={() => openLesson({ language: "en", key: grammar, above: true })} />
+                      ) : (
+                        <p className="flex min-h-14 items-center gap-3 py-2.5 text-chat font-semibold text-ink">{mark}{name}</p>
+                      )}
                     </li>
                   );
                 })}

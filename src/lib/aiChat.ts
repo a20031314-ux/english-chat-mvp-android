@@ -3,7 +3,7 @@
  * 2026-12-30 "구독 중인 사람에겐 남기기".
  *
  * 숨기는 것: AI 채팅 화면(ChatWindow)과 그리로 가는 문. 회화 탭 문장 고치기도 숨김(lib/sentenceFixOpen.ts).
- * 보이는 사람: 숨기기 전부터 구독 중인 사람(billing/plans.ts subscribedBeforeChatHidden) — 구독이 끝나면 숨는다.
+ * 보이는 사람: 숨기기 전부터 구독 중인 사람(billing/plans.ts subscribedBefore) — 구독이 끝나면 숨는다.
  *   무료·새 구독·초대 보상·운영자 계정에는 안 보인다. 값은 요금을 확인할 때(billing/billingService.ts) 이 폰에 적어 둔다.
  * 지우지 않는다: 화면 코드·문구·서버 API·이 폰의 지난 대화는 그대로 — 모두에게 다시 열려면 AI_CHAT_OPEN을 true로.
  * 켜진 화면이 필요하면 NEXT_PUBLIC_AI_CHAT=1로 빌드한다.

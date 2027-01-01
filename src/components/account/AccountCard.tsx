@@ -6,7 +6,7 @@ import type { UICopy } from "@/lib/copy";
 import { CountryMark, FactsEditor, ShowToggles } from "./ProfileFacts";
 import { factsOf, showOf, type ProfileFacts, type ProfileShow } from "@/lib/account/profileFacts";
 import { profileCopy } from "@/lib/account/profileCopy";
-import { MenuCard } from "@/components/Controls";
+import { GoRow } from "@/components/Controls";
 import { BodyLayer } from "@/components/FullScreenLayer";
 import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
 import { pingPresence } from "@/lib/rooms/client";
@@ -242,8 +242,11 @@ function AvatarFace({ account, size }: { account: PublicAccount | null; size: nu
   );
 }
 
-/** `settings`: 계정 창 맨 위에 두는 앱 설정 줄(상단바의 카드만 — 앱 언어). 로그인하지 않아도 열린다. */
-export function AccountCard({ ui, locale, compact = false, row = false, settings }: { ui: UICopy; locale: string; compact?: boolean; /** 메뉴 카드로(MY) — 로그인하지 않았을 때만 보인다. */ row?: boolean; settings?: ReactNode }) {
+/**
+ * `settings`: 계정 창 맨 위에 두는 앱 설정 줄(상단바의 카드만 — 앱 언어). 로그인하지 않아도 열린다.
+ * `host`: 버튼 없이 늘 떠 있는 것(영어 — 상단바에 계정이 없음) — 카카오·Apple에서 돌아온 로그인을 마무리하고, 안 됐으면 창을 연다.
+ */
+export function AccountCard({ ui, locale, compact = false, host = false, row = false, settings }: { ui: UICopy; locale: string; compact?: boolean; host?: boolean; /** 설정 화면의 한 줄(MY). */ row?: boolean; settings?: ReactNode }) {
   const account = useAccount();
   const [open, setOpen] = useState(false);
   const [config, setConfig] = useState<AuthConfig | null>(null);
@@ -264,14 +267,14 @@ export function AccountCard({ ui, locale, compact = false, row = false, settings
 
   const [openedSignedOut, setOpenedSignedOut] = useState(false);
   useEffect(() => {
-    if (!compact) return;
+    if (!compact && !host) return;
     void resumeSocialLogin().then((error) => {
       if (!error) return;
       setReturnError(error);
       setOpenedSignedOut(true);
       setOpen(true);
     });
-  }, [compact]);
+  }, [compact, host]);
 
   // 로그인 직후 한 번: 로그인하려고 연 시트에서 계정이 생기면 나를 소개하는 칩 화면. 이미 사실을 정한 계정은 건너뛴다.
   const [setupDone, setSetupDone] = useState<string | null>(null);
@@ -289,8 +292,6 @@ export function AccountCard({ ui, locale, compact = false, row = false, settings
   // 로그인 방식이 하나도 켜지지 않았고(서버 설정 전) 보여 줄 설정도 없으면 카드를 숨긴다.
   if (!account && !canSignIn && !settings) return null;
 
-  if (row && !open && (account || !canSignIn)) return null;
-
   const openSheet = () => {
     setOpenedSignedOut(!account);
     setOpen(true);
@@ -301,7 +302,7 @@ export function AccountCard({ ui, locale, compact = false, row = false, settings
   };
   return (
     <>
-      {compact ? (
+      {host ? null : compact ? (
         <button
           type="button"
           onClick={openSheet}
@@ -311,7 +312,7 @@ export function AccountCard({ ui, locale, compact = false, row = false, settings
           <Avatar account={account} size={32} locale={locale} />
         </button>
       ) : row ? (
-        <MenuCard data-my-row="signin" icon="person" tone="gray" size="small" label={ui.accountLoginTitle} onClick={openSheet} />
+        <GoRow data-my-row="account" label={account ? account.profile.nickname || ui.accountNoNickname : ui.accountLoginTitle} onClick={openSheet} />
       ) : (
       <button
         type="button"

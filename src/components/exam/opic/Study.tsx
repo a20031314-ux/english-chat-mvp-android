@@ -7,61 +7,57 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Asked, Plain } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import { baseKindName } from "@/components/exam/opic/Result";
+import { DictNotes } from "@/components/studyMap/DictNotes";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { TTSButton } from "@/components/TTSButton";
 import type { UICopy } from "@/lib/copy";
 import { examText, type ExamScreen } from "@/lib/exam/kit";
-import { DRILL_KINDS, type DrillKind } from "@/lib/exam/opic/drill";
+import { DRILL_KINDS } from "@/lib/exam/opic/drill";
 import { onExamRecords } from "@/lib/exam/marks";
+import { loadStudy, scriptsNow } from "@/lib/exam/opic/models";
 import { loadScripts, saveScripts, withScript } from "@/lib/exam/opic/scripts";
-import { ASKS_TITLE, PARTS, STEPS, STUCK_STEPS, attached, fill, framesFor, placesOf, situationOf, wordsIn, type Frame, type Model, type MyScript, type Pair, type ScriptLine, type Situation as SituationInfo, type Study as StudyData, type StudyKind, type Swap } from "@/lib/exam/opic/study";
+import { ASKS_TITLE, PARTS, STEPS, STUCK_STEPS, attached, fill, framesFor, placesOf, wordsIn, type Frame, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type StudyKind, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 import { noteStudied, studiedDay } from "@/lib/studied";
 import { useStudied } from "@/lib/useStudied";
 
 /**
- * 스크립트 공부(무료) — 유형 → 스크립트 전체 → 문장 하나(해석·분석·따라 말하기·그 상황에 쓰는 다른 문장). 거기서 만든 내 스크립트도 같은 화면.
+ * 스크립트 공부(무료) — 유형 → 스크립트 전체 → 문장 하나(해석·듣기·사전 주석·그 상황에 쓰는 다른 문장). 거기서 만든 내 스크립트도 같은 화면.
  * 한국어 뜻은 앱 언어가 한국어일 때만 보인다(자료가 영어와 한국어로만 있다). 광고는 없다.
  */
 
 type Group = { by: "kind"; kind: StudyKind } | { by: "topic"; topic: string };
-type At = { at: "home" } | ({ at: "list" } & Group) | { at: "model"; model: Model; back: At; line?: number } | { at: "script"; id: string; back: At | null; line?: number };
+type At = { at: "home" } | ({ at: "list" } & Group) | { at: "model"; id: string; back: At | null; line?: number } | { at: "script"; id: string; back: At | null; line?: number };
 type Swaps = readonly (Swap | undefined)[];
 const swapKey = (model: Model, grade: number, line: number) => `${model.id}:${grade}:${line}`;
 
-/** 스크립트 자료 — 답은 시험에 자주 나오는 상황부터. */
-type Loaded = StudyData & { /** 먼저 볼 것. */ first: Model[] };
-let bundled: Loaded | null = null;
+/** 이 스크립트 하나만 그 등급으로 — 시험 결과에서 온다. */
+export type OneModel = { model: string; grade: number };
 const FIRST_SHOWN = 5;
 
-const topicName = (ui: UICopy, topic?: string) => (topic && TOPIC_NAME[topic] ? (ui[TOPIC_NAME[topic]!] as string) : "");
+export const topicName = (ui: UICopy, topic?: string) => (topic && TOPIC_NAME[topic] ? (ui[TOPIC_NAME[topic]!] as string) : "");
 /** 들어가는 줄 — 상자 없이, 줄 사이에 가는 선. */
 const rows = "flex flex-col divide-y divide-line";
 const rowClass = "flex min-h-14 w-full items-center gap-3 px-1 py-3 text-start text-ink hover:bg-white/5";
 const heading = "text-title font-semibold text-ink";
 const More = () => <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>;
 
-export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: DrillKind | "mine" | { script: string } }) {
-  /** MY에서 내 스크립트만 보러 왔나. */
-  const mine = start === "mine";
-  const first: At = typeof start === "object" ? { at: "script", id: start.script, back: null } : start && start !== "mine" ? { at: "list", by: "kind", kind: start } : { at: "home" };
+export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: { script: string } | OneModel }) {
+  const only = typeof start === "object" && "model" in start ? start : null;
+  const first: At = typeof start === "object" ? ("script" in start ? { at: "script", id: start.script, back: null } : { at: "model", id: start.model, back: null }) : { at: "home" };
   const [at, setAt] = useState<At>(first);
-  const [data, setData] = useState(bundled);
+  const [data, setData] = useState(scriptsNow);
   const [scripts, setScripts] = useState<MyScript[]>(loadScripts);
   const [swaps, setSwaps] = useState<Record<string, Swaps>>({});
   /** 고른 등급(0 IM2 · 1 IH · 2 AL) — 어느 스크립트를 열어도 그 등급으로. */
-  const [grade, setGrade] = useState(0);
+  const [grade, setGrade] = useState(only?.grade ?? 0);
   const [by, setBy] = useState<Group["by"]>("kind");
   const [every, setEvery] = useState(false);
   useEffect(() => {
     if (data) return;
     let gone = false;
-    void Promise.all([import("@/lib/exam/opic/study.json"), import("@/lib/exam/opic/situations.json")]).then(([loaded, table]) => {
-      const study = loaded.default as StudyData;
-      const situations = table.default as Record<string, SituationInfo>;
-      const models = byShare(study.models, situations);
-      bundled = { ...study, models, first: models.filter((model) => situations[situationOf(model.id)]?.first === 0) };
-      if (!gone) setData(bundled);
+    void loadStudy().then((loaded) => {
+      if (!gone) setData(loaded);
     });
     return () => {
       gone = true;
@@ -74,18 +70,17 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
     saveScripts(next);
   };
   const ko = locale === "ko";
-  const openModel = (model: Model) => setAt({ at: "model", model, back: at });
+  const openModel = (model: Model) => setAt({ at: "model", id: model.id, back: at });
 
   let title: string = ui.examStudy;
   let back: At | null = null;
   let body: ReactNode = null;
   if (at.at === "home") {
-    if (mine) title = ui.opicMyScript;
     body = (
       <>
         {scripts.length ? (
           <section className="flex flex-col gap-2">
-            {mine ? null : <h2 className="text-chat font-semibold text-ink">{ui.opicMyScript}</h2>}
+            <h2 className="text-chat font-semibold text-ink">{ui.opicMyScript}</h2>
             <div className={rows}>
             {scripts.map((one) => (
               <button key={one.id} type="button" data-study-script={one.id} onClick={() => setAt({ at: "script", id: one.id, back: at })} className={rowClass}>
@@ -99,7 +94,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
             </div>
           </section>
         ) : null}
-        {data && !mine ? (
+        {data ? (
           <>
             <ViewTabs mark="study-tab" label={ui.opicModels} value={String(grade)} onPick={(id) => setGrade(Number(id))} tabs={GRADE_NAMES.map((name, id) => ({ id: String(id), name }))} />
             <section data-study-first className="flex flex-col gap-1">
@@ -122,12 +117,13 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
     );
   } else if (at.at === "list") {
     title = groupName(ui, at);
-    back = start ? null : { at: "home" };
+    back = { at: "home" };
     body = data ? (
       <ModelRows ui={ui} locale={locale} models={data.models.filter((model) => (at.by === "kind" ? model.kind === at.kind : model.topic === at.topic))} onModel={openModel} />
     ) : null;
   } else if (at.at === "model" && data) {
-    const { model, line } = at;
+    const { line } = at;
+    const model = data.models.find((one) => one.id === at.id)!;
     const answer = model.answers[grade]!;
     title = [baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ");
     if (line === undefined) {
@@ -143,8 +139,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
           onGrade={setGrade}
           onLine={(index) => setAt({ ...at, line: index })}
           onMake={(lines) => {
-            const now = Date.now();
-            const script: MyScript = { id: `script-${now}`, at: now, kind: model.kind, topic: model.topic, question: model.question, lines };
+            const script = scriptFrom(model, lines);
             keep(withScript(scripts, script));
             setAt({ at: "script", id: script.id, back: at });
           }}
@@ -155,7 +150,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
       const mine = swaps[key] ?? [];
       const one = answer.lines[line]!;
       const en = fill(one.en, mine);
-      back = { at: "model", model, back: at.back };
+      back = { at: "model", id: model.id, back: at.back };
       body = (
         <SentenceBody
           key={key}
@@ -168,7 +163,6 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
           place={line}
           count={answer.lines.length}
           onMove={(to) => setAt({ ...at, line: to })}
-          onSaid={() => noteStudied("script", model.id)}
         >
           <Words ui={ui} ko={ko} words={attached(answer.lines, answer.words)[line]!} />
           <Situation ui={ui} locale={locale} steps={[one.step]} frames={data.frames} line={{ kind: model.kind, topic: model.topic, level: grade }} first={attached(answer.lines, answer.frames)[line]!} skip={en} />
@@ -207,34 +201,32 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
           place={index}
           count={lines.length}
           onMove={(to) => setAt({ ...at, line: to })}
-          onSaid={() => noteStudied("script", script.id)}
         >
           <Words ui={ui} ko={ko} words={wordsIn(data.models, one.en)} />
           {one.step === undefined ? null : <Situation ui={ui} locale={locale} steps={[one.step]} frames={data.frames} line={{ kind: script.kind, topic: script.topic, level: 1 }} skip={one.en} onAdd={(next) => change([...lines.slice(0, index + 1), next, ...lines.slice(index + 1)])} />}
         </SentenceBody>
       );
     } else if (script) {
-      body = <ScriptScreen key={script.id} ui={ui} script={script} ko={ko} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onLine={(index) => setAt({ ...at, line: index })} onDelete={() => { keep(scripts.filter((old) => old.id !== script.id)); if (at.back && !(mine && scripts.length === 1)) setAt({ at: "home" }); else onClose(); }} />;
+      body = <ScriptScreen key={script.id} ui={ui} locale={locale} script={script} ko={ko} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onLine={(index) => setAt({ ...at, line: index })} onDelete={() => { keep(scripts.filter((old) => old.id !== script.id)); if (at.back) setAt(at.back); else onClose(); }} />;
     }
   }
   return (
     <FullScreenLayer>
-      <Plain key={at.at === "list" ? (at.by === "kind" ? at.kind : at.topic) : at.at === "script" ? `${at.id}-${at.line ?? ""}` : at.at === "model" ? `${at.model.id}-${at.line ?? ""}` : "home"} title={title} back={ui.guideClose} inner={back !== null} onBack={() => (back ? setAt(back) : onClose())}>
+      <Plain key={at.at === "list" ? (at.by === "kind" ? at.kind : at.topic) : at.at === "script" ? `${at.id}-${at.line ?? ""}` : at.at === "model" ? `${at.id}-${at.line ?? ""}` : "home"} title={title} back={ui.guideClose} inner={back !== null} onBack={() => (back ? setAt(back) : onClose())}>
         {body}
       </Plain>
     </FullScreenLayer>
   );
 }
 
+function scriptFrom({ kind, topic, question }: Model, lines: ScriptLine[]): MyScript {
+  const at = Date.now();
+  return { id: `script-${at}`, at, kind, topic, question, lines };
+}
+
 const GRADE_NAMES = ["IM2", "IH", "AL"] as const;
 
 const groupName = (ui: UICopy, group: Group): string => (group.by === "kind" ? baseKindName(ui, group.kind) : topicName(ui, group.topic));
-
-/** 시험에 자주 나오는 상황부터(situations.json). */
-const byShare = (models: readonly Model[], table: Record<string, SituationInfo>): Model[] => {
-  const share = (model: Model) => table[situationOf(model.id)]?.share ?? 0;
-  return [...models].sort((a, b) => share(b) - share(a));
-};
 
 /** 스크립트가 있는 유형이나 주제 — 자기소개가 먼저, 주제는 자주 나오는 것부터. */
 function groupsBy(models: readonly Model[], by: Group["by"]): Group[] {
@@ -242,7 +234,7 @@ function groupsBy(models: readonly Model[], by: Group["by"]): Group[] {
   return [...new Set(models.filter((model) => model.kind !== "intro").map((model) => model.topic))].map((topic) => ({ by, topic }));
 }
 
-/** 스크립트 고르는 줄 — 유형 · 주제와 시험 질문. 끝까지 들었거나 따라 말한 것은 앞에 표시와 그 날짜. */
+/** 스크립트 고르는 줄 — 유형 · 주제와 시험 질문. 끝까지 들은 것은 앞에 표시와 그 날짜. */
 function ModelRows({ ui, locale, models, onModel }: { ui: UICopy; locale: ExamScreen["locale"]; models: readonly Model[]; onModel: (model: Model) => void }) {
   const studied = useStudied();
   const dayOf = (model: Model) => studiedDay(studied("script", model.id)?.last ?? 0, locale);
@@ -252,11 +244,12 @@ function ModelRows({ ui, locale, models, onModel }: { ui: UICopy; locale: ExamSc
         <GoRow
           key={model.id}
           learned={studied("script", model.id) ? ui.learnedMark : undefined}
+          day={dayOf(model)}
           data-study-model={model.id}
           onClick={() => onModel(model)}
           label={
             <span className="flex flex-col gap-0.5 font-normal">
-              <span className="text-note text-slate-400">{[dayOf(model), baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
+              <span className="text-note text-slate-400">{[baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
               <span lang="en" dir="ltr" className="line-clamp-2 text-body leading-relaxed">{model.question.replace(/^Here is a situation for you to act out\. /, "")}</span>
             </span>
           }
@@ -308,9 +301,10 @@ function FrameCard({ ui, ko, frame, onAdd }: { ui: UICopy; ko: boolean; frame: P
   );
 }
 
-/** 스크립트 한 줄 — 누르면 그 문장 화면. */
-function Row({ en, ko, index, onOpen }: { en: string; ko?: string; index: number; onOpen: () => void }) {
+/** 스크립트 한 줄 — 누르면 그 문장 화면. 아래에 그 문장의 사전 주석. */
+function Row({ locale, en, ko, index, onOpen }: { locale: ExamScreen["locale"]; en: string; ko?: string; index: number; onOpen: () => void }) {
   return (
+    <div className="flex flex-col pb-3">
     <button type="button" data-study-line={index} onClick={onOpen} className="flex w-full items-center gap-2 px-1 py-3 text-start hover:bg-white/5">
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span lang="en" dir="ltr" className="text-chat leading-relaxed text-ink">{en}</span>
@@ -318,6 +312,8 @@ function Row({ en, ko, index, onOpen }: { en: string; ko?: string; index: number
       </span>
       <More />
     </button>
+    <DictNotes text={en} language="en" locale={locale} className="px-1" />
+    </div>
   );
 }
 
@@ -353,7 +349,7 @@ function ModelScreen({ ui, locale, data, model, grade, swaps, onGrade, onLine, o
       </div>
       <ViewTabs mark="study-tab" label={ui.opicModels} value={String(grade)} onPick={(id) => onGrade(Number(id))} tabs={model.answers.map((one, id) => ({ id: String(id), name: one.grade }))} />
       <section data-study-answer className={rows}>
-        {mine.map((line, index) => <Row key={index} en={line.en} ko={ko ? line.ko : undefined} index={index} onOpen={() => onLine(index)} />)}
+        {mine.map((line, index) => <Row key={index} locale={locale} en={line.en} ko={ko ? line.ko : undefined} index={index} onOpen={() => onLine(index)} />)}
       </section>
       <Situation ui={ui} locale={locale} steps={STUCK_STEPS} frames={data.frames} line={{ kind: model.kind, topic: model.topic, level: grade }} />
     </>
@@ -400,7 +396,7 @@ function Situation({ ui, locale, steps, frames, line, first = [], skip, onAdd }:
 }
 
 /** 내 스크립트 — 전체를 이어 읽고, 문장을 누르면 그 문장만. */
-function ScriptScreen({ ui, script, ko, part, onLine, onDelete }: { ui: UICopy; script: MyScript; ko: boolean; part: (index: number) => string; onLine: (index: number) => void; onDelete: () => void }) {
+function ScriptScreen({ ui, locale, script, ko, part, onLine, onDelete }: { ui: UICopy; locale: ExamScreen["locale"]; script: MyScript; ko: boolean; part: (index: number) => string; onLine: (index: number) => void; onDelete: () => void }) {
   const { lines } = script;
   /** 앞줄과 자리(시작·이어 가기…)가 달라지는 줄 앞에만 제목. */
   const places = placesOf(lines);
@@ -413,7 +409,7 @@ function ScriptScreen({ ui, script, ko, part, onLine, onDelete }: { ui: UICopy; 
         {lines.map((line, index) => (
           <li key={index} className="flex flex-col">
             {placeName(index) ? <h2 className="px-1 pt-3 text-note font-semibold text-slate-300">{placeName(index)}</h2> : null}
-            <Row en={line.en} ko={ko ? line.ko : undefined} index={index} onOpen={() => onLine(index)} />
+            <Row locale={locale} en={line.en} ko={ko ? line.ko : undefined} index={index} onOpen={() => onLine(index)} />
           </li>
         ))}
       </ol>

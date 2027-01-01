@@ -127,7 +127,10 @@ export function voiceCallAvailable(platform: AppPlatform = appPlatform()): boole
   return platform !== "ios" || process.env.NEXT_PUBLIC_IOS_CALLS?.trim() === "1";
 }
 
-/** 통화가 없는 앱에서 통화와 튜터를 말하는 문구 → 빼고 쓴 문구(lib/resolveUiCopy.ts). */
+/**
+ * 통화가 없는 앱에서 통화와 튜터를 말하는 문구 → 빼고 쓴 문구(lib/resolveUiCopy.ts). 동의 글은 목소리를 보내지 않는다고 적는다:
+ * 통화도 답안 분석(구독)도 없는 동안만 맞다. 둘 중 하나라도 켜면 이 글을 바꾸고 동의를 다시 받는다.
+ */
 export const NO_CALL_WORDING = {
   aiConsentTitle: "aiConsentTitleNoCalls",
   aiConsentBody: "aiConsentBodyNoCalls",

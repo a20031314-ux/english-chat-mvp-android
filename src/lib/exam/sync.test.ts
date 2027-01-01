@@ -10,6 +10,8 @@ import { CLIPS, finishClip, openClip, readPlace } from "../scenes/scenes.ts";
 import * as reading from "../reading/reading.ts";
 import { keepVocabulary, loadVocabulary, saveVocabularyWords, saveWithLine } from "../vocabulary.ts";
 import { loadTutors, removeTutor, saveTutor, tutorVoices } from "../tutors/myTutors.ts";
+import { discardCall, keepCall, readCalls } from "../roleplay/callStore.ts";
+import type { SavedConversation } from "../roleplay/saved.ts";
 import { noteProgress, readProgress } from "./mastery.ts";
 import { noteWord, readWordStates } from "./words.ts";
 import { clearExamRecords, flushExamRecords } from "./sync.ts";
@@ -258,7 +260,7 @@ test("오픽 결과가 다른 기기로 가고, 고친 것·지운 것이 따라
   assert.equal((await loadAttempts()).length, KEEP.drill.all);
 });
 
-test("영상 회화에서 본 영상은 두 기기 것을 더하고, 이어 볼 자리가 따라간다", async () => {
+test("영상 학습에서 본 영상은 두 기기 것을 더하고, 이어 볼 자리가 따라간다", async () => {
   const [one, two] = [new Phone(), new Phone()];
   const [a, b, c] = CLIPS.map((clip) => clip.id) as [string, string, string];
   use(one, "A");
@@ -404,4 +406,47 @@ test("서버는 학습한 것을 덮지 않고 합치고, 달라졌으면 보낸
   await syncRecords("A", {}, [{ key, at: 1000, value: { casa: [1, 1] } }]);
   const answer = await syncRecords("A", { [key]: 2000 }, [{ key, at: 2000, value: { mesa: [2, 2] } }]);
   assert.deepEqual(answer.give, [{ key, at: 2001, value: { casa: [1, 1], mesa: [2, 2] } }]);
+});
+
+const call = (id: string, at: number, text = "こんにちは"): SavedConversation =>
+  ({ id, scenarioId: "open", language: "ja", title: text, startedAt: at, updatedAt: at, finishedAt: at, state: { nodeId: "a", history: [], queue: ["x"], pending: null }, said: [{ who: "learner", text, stuck: { asked: "", heard: "", attempts: 1, hesitationMs: 0, history: [] } }], memory: { text: "", upTo: 0 } }) as unknown as SavedConversation;
+
+test("통화 기록의 글이 다른 기기로 가고, 이어서 한 것과 지운 것이 따라가며, 로그아웃하면 이 폰에서 지운다", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  use(one, "A");
+  keepCall(call("c1", 1_000));
+  keepCall(call("c2", 2_000, "¿Qué tal?"));
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(readCalls().map((row) => row.title), ["¿Qué tal?", "こんにちは"]);
+  assert.deepEqual(readCalls()[0]!.state.queue, [], "말하던 순간의 상태는 남기지 않는다");
+  keepCall(call("c1", 3_000, "またね"));
+  discardCall("c2");
+  assert.equal(await sync(), "done");
+  use(one, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(readCalls().map((row) => row.title), ["またね"]);
+  await clearExamRecords();
+  assert.deepEqual(readCalls(), []);
+  assert.equal(await sync(), "done");
+  assert.deepEqual(readCalls().map((row) => row.id), ["c1"]);
+});
+
+test("통화는 최근 20통 — 밀려난 것은 계정에서도 빠지고, 아주 긴 통화는 막힌 차례의 지난 대화를 빼고 간다", async () => {
+  use(new Phone(), "A");
+  const long = call("long", 30_000);
+  long.said[0]!.stuck!.history = [{ who: "tutor", text: "x".repeat(400_000) }] as never;
+  for (let n = 1; n <= 20; n += 1) keepCall(call(`n${n}`, n * 1_000));
+  assert.equal(await sync(), "done");
+  keepCall(long);
+  assert.equal(await sync(), "done");
+  use(new Phone(), "A");
+  assert.equal(await sync(), "done");
+  assert.equal(readCalls().length, 20);
+  assert.equal(readCalls()[0]!.id, "long");
+  assert.equal(readCalls()[0]!.said[0]!.stuck, undefined);
+  assert.ok(!readCalls().some((row) => row.id === "n1"));
+  const { give } = await syncRecords("A", {}, []);
+  assert.ok(!give.some((row) => row.key === "c:n1" && row.at > 0));
 });

@@ -32,50 +32,6 @@ function sitsOnTokenEdge(sentence: string, start: number, end: number) {
   return !isWordChar(before) && !isWordChar(after);
 }
 
-/** All occurrences of `needle` in `sentence` that sit on word boundaries. */
-export function locatePiece(
-  sentence: string,
-  needleRaw: string,
-): ExpressionUnitSpan[] {
-  const needle = normalizePiece(needleRaw);
-  if (!needle || !selectionFitsSentence(sentence, needle)) return [];
-  const hay = sentence.toLowerCase();
-  const want = needle.toLowerCase();
-  const out: ExpressionUnitSpan[] = [];
-  let from = 0;
-  while (from <= hay.length) {
-    const index = hay.indexOf(want, from);
-    if (index < 0) break;
-    const end = index + want.length;
-    if (sitsOnTokenEdge(sentence, index, end)) {
-      out.push({
-        text: sentence.slice(index, end),
-        start: index,
-        end,
-      });
-    }
-    from = index + 1;
-  }
-  return out;
-}
-
-export function locateUnits(
-  sentence: string,
-  unitTexts: string[],
-): ExpressionUnitSpan[] {
-  const seen = new Set<string>();
-  const spans: ExpressionUnitSpan[] = [];
-  for (const unit of unitTexts) {
-    for (const span of locatePiece(sentence, unit)) {
-      const key = `${span.start}:${span.end}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      spans.push(span);
-    }
-  }
-  return spans.sort((a, b) => a.start - b.start || a.end - b.end);
-}
-
 /**
  * Local backup when the model is unavailable: known phrases, then
  * leftover content words. Phrases are greedy and non-overlapping.

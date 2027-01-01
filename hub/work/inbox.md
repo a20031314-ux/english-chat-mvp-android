@@ -4,6 +4,7 @@
 
 형식: `- YYYY-MM-DD 보내는역할 → 받는역할: 무엇을 (어디서, 왜)`
 
+- 2027-01-01 dev → store: 새 로고(말풍선 체크)가 든 앱을 Play에 올릴 때 등록정보 아이콘도 같이 — `node scripts/app-icon.mjs --store` → `fastlane/metadata/android/en-US/images/icon.png`. 대표 그림(featureGraphic.png)과 스크린샷에 옛 LB 로고가 있는지도 확인(병합하면 바로 공개라 앱보다 먼저 바꾸지 않음)
 - 2026-12-29 dev → store: AI 채팅 화면을 숨기고 회화 탭에 "문장 고치기"를 넣음(스위치 `src/lib/aiChat.ts`). 다음 버전의 등록정보·출시 노트·요금 문구에서 "채팅 하루 n번"을 앱 결제 화면과 같이 "문장 고치기 하루 n번"으로
 - 2026-12-29 dev → qa: 배포 뒤 회화 탭 문장 고치기를 실제 모델 답으로 — 틀린 줄·맞는 줄·편한 말 줄, 분석 시트. 조합: en/ko, ja/ko, en/ja, es/ar
 - 2026-12-21 dev(예약 작업) → dev: `src/lib/billing/modelPrices.ts` scribe_v2 단가 0.0036 → 0.00333(ElevenLabs 2026-11-17부터 시간당 $0.20, https://elevenlabs.io/pricing/api). 예약 작업은 src를 안 고쳐서 넘김 — 고치면 비용표·손익이 저절로 다시 계산됨

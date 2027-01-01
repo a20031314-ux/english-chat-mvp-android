@@ -28,7 +28,7 @@ async function context(learn, stage) {
     sessionStorage.setItem("store-init", "1");
     localStorage.setItem("appTargetLanguage", learn);
     localStorage.setItem("appUiLocale", ui);
-    localStorage.setItem("whatsNewSeenVersion", "9.99");
+    localStorage.setItem("whatsNewSeenVersion", "9.99"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
     localStorage.setItem("firstLanguagePicked.v1", "1");
     localStorage.setItem("appFeatures", JSON.stringify({ off: [], chosen: true }));
   }, [learn, ui]);
@@ -172,6 +172,7 @@ async function pastCall(learn, prefix, said) {
   await page.getByRole("button", { name: copy.packSeeRetro, exact: true }).first().click();
   await wait(page, 2500);
   await shot(`${prefix}-review-first`, page);
+  await page.locator("[data-call-transcript]").first().click();
   const next = page.locator(`[data-call-pages] button[aria-label="${copy.studyChapterNext}"]`).last();
   for (let i = 0; i < 12 && (await next.count()) && (await next.isEnabled().catch(() => false)); i += 1) {
     await next.click();

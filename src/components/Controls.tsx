@@ -39,7 +39,18 @@ const PATHS = {
   record: "M4.500 12a7.500 7.500 0 1 0 2.300-5.400L4.500 9M4.500 4.500V9H9M12 8v4.300l2.800 1.700",
   mic: "M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3ZM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3",
   work: "M6 8h12a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 18 19H6a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 6 8ZM9 8V5h6v3M4.500 12.500h15",
+  crown: "M4.5 17.500 3.500 7.500l4.800 3.700L12 5l3.700 6.200 4.800-3.700-1 10ZM5 20.500h14",
+  horn: "M4.500 10v4h3l8.500 4.500v-13L7.500 10ZM19 9.500a4 4 0 0 1 0 5M7.500 14l1 5h2.500l-1-4",
+  home: "m3.500 11.500 8.500-7.500 8.500 7.500M5.500 10v9.500h13V10M10 19.500v-5.500h4v5.500",
+  cap: "M12 5 2.500 9.500 12 14l9.500-4.500ZM6.500 11.500v4.500c3 2.500 8 2.500 11 0v-4.500M21.500 9.500v5.500",
+  film: "M4.500 5.500h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1ZM10 9v6l5-3Z",
+  ear: "M4.500 14v-2a7.500 7.500 0 0 1 15 0v2M4.500 14h3v5.500h-1.500A1.500 1.500 0 0 1 4.500 18ZM19.500 14h-3v5.500H18a1.500 1.500 0 0 0 1.500-1.500Z",
+  note: "M5.500 5h13a1.500 1.500 0 0 1 1.500 1.500v8a1.500 1.500 0 0 1-1.500 1.500H12l-4.500 4v-4h-2A1.500 1.500 0 0 1 4 14.500v-8A1.500 1.500 0 0 1 5.500 5ZM8 9h8M8 12h5",
+  gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM10.500 3.500h3l.5 2.500 1.700 1 2.400-.9 1.500 2.600-1.900 1.700v2l1.900 1.700-1.500 2.600-2.400-.9-1.700 1-.5 2.500h-3l-.5-2.500-1.700-1-2.400.9-1.500-2.600 1.900-1.700v-2L4.400 8.700l1.500-2.600 2.400.9 1.700-1Z",
   flag: "M6 20.500V4.500M6 5h11.500l-2.500 4 2.500 4H6",
+  exam: "M3 9.500 12 5l9 4.500-9 4.500ZM7 11.700V16c1.500 1.300 3 2 5 2s3.500-.700 5-2v-4.300M21 9.500V15",
+  video: "M4.500 6h15v12h-15ZM10.500 9.500v5l4-2.500Z",
+  search: "M10.500 4.500a6 6 0 1 0 0 12 6 6 0 0 0 0-12ZM15 15l5 5",
   book: "M12 6.500c-2-1.500-4.500-2-8-2V18c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4.500c-3.500 0-6 .5-8 2ZM12 6.500V20",
 } as const;
 export type LineIconName = keyof typeof PATHS;
@@ -111,11 +122,12 @@ export function LearnedMark({ label, small = false, className = "" }: { label: s
 }
 
 /** 다른 화면으로 들어가는 줄 — 이름 하나, 끝에 › 하나. 유료면 › 자리에 자물쇠. 상태가 있으면 이름 앞에 표시(StateMark). */
-export function GoRow({ label, mark, learned, locked = false, lang, onClick, ...data }: { label: ReactNode; mark?: ReactNode; /** 한 번 학습한 줄이면 `ui.learnedMark` — 앞에 초록 체크, 글자는 흐리게. */ learned?: string; locked?: boolean; lang?: string; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
+export function GoRow({ label, mark, learned, day, locked = false, lang, onClick, ...data }: { label: ReactNode; mark?: ReactNode; /** 한 번 학습한 줄이면 `ui.learnedMark` — 앞에 초록 체크, 글자는 흐리게. */ learned?: string; /** 마지막으로 학습한 날(studiedDay) — 줄 끝에. */ day?: string; locked?: boolean; lang?: string; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
   return (
     <button type="button" {...data} onClick={onClick} className={`flex min-h-14 w-full items-center gap-3 border-b border-line py-2.5 text-start text-chat font-semibold last:border-b-0 hover:text-white ${learned ? LEARNED_TEXT : "text-ink"}`}>
       {learned ? <LearnedMark label={learned} /> : mark}
       <span lang={lang} dir={lang ? "ltr" : "auto"} className="min-w-0 flex-1">{label}</span>
+      {day ? <span className="shrink-0 text-note font-normal text-slate-400">{day}</span> : null}
       <LineIcon name={locked ? "lock" : "go"} className={`size-5 ${locked ? "text-warn" : "text-slate-400"}`} />
     </button>
   );
@@ -142,22 +154,20 @@ const CARD_TONE = {
 } as const;
 
 /**
- * 탭 첫 화면의 메뉴 — 가로로 긴 카드에 아이콘과 이름만(사용자 2026-12-31). 유료면 끝에 자물쇠.
- * 탭 전체를 나누는 갈래(시험 고르기)는 정사각형 square 셋을 한 줄로, 자주 쓰는 것은 big(MenuCards 안에서 남는 높이를 나눠 채움), 덜 쓰는 것은 small. 첫 화면이 아닌 곳의 목록은 GoRow.
+ * 탭 첫 화면의 메뉴 — 가로로 긴 카드에 아이콘과 이름만(사용자 2026-12-31).
+ * 자주 쓰는 것은 big(MenuCards 안에서 남는 높이를 나눠 채움), 덜 쓰는 것은 small. 첫 화면이 아닌 곳의 목록은 GoRow.
  */
-export function MenuCard({ icon, tone, label, size = "big", locked = false, onClick, ...data }: { icon: LineIconName; tone: keyof typeof CARD_TONE; label: string; size?: "square" | "big" | "small"; locked?: boolean; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
+export function MenuCard({ icon, tone, label, size = "big", onClick, ...data }: { icon: LineIconName; tone: keyof typeof CARD_TONE; label: string; size?: "big" | "small"; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
   const [box, tile, mark, name] = {
-    square: ["aspect-square flex-col justify-center gap-1.5 p-1 text-center", "size-12", "size-8", "text-title font-bold"],
     big: ["min-h-18 max-h-36 flex-1 gap-4 px-4 py-2", "size-14", "size-8", "text-heading font-bold"],
     small: ["min-h-16 gap-4 px-4 py-2.5", "size-11", "size-6", "text-chat font-semibold"],
   }[size];
   return (
-    <button type="button" {...data} onClick={onClick} className={`flex w-full items-center rounded-2xl bg-surface-raised text-ink hover:bg-white/10 ${size === "square" ? "" : "text-start"} ${box}`}>
+    <button type="button" {...data} onClick={onClick} className={`flex w-full items-center rounded-2xl bg-surface-raised text-ink hover:bg-white/10 text-start ${box}`}>
       <span className={`grid shrink-0 place-items-center rounded-xl ${CARD_TONE[tone]} ${tile}`}>
         <LineIcon name={icon} className={mark} />
       </span>
-      <span dir="auto" className={`min-w-0 ${size === "square" ? "" : "flex-1"} ${name}`}>{label}</span>
-      {locked ? <LineIcon name="lock" className="size-5 text-warn" /> : null}
+      <span dir="auto" className={`min-w-0 flex-1 ${name}`}>{label}</span>
     </button>
   );
 }
@@ -190,15 +200,15 @@ export function MenuCards({ children }: { children: ReactNode }) {
   return <div className="flex flex-1 flex-col gap-3">{children}</div>;
 }
 
-/** 보기 전환 — 한 화면에 한 줄. 고른 쪽만 라임 밑줄. */
-export function ViewTabs<T extends string>({ label, value, tabs, onPick, big = false, mark }: { label: string; value: T; tabs: readonly { id: T; name: string }[]; onPick: (id: T) => void; big?: boolean; /** data-<mark>={id} — 점검 스크립트가 찾는 이름. */ mark?: string }) {
+/** 보기 전환 — 한 화면에 한 줄. 고른 쪽만 라임 밑줄. 아이콘을 주면 글 대신 아이콘만, 한 줄을 고르게 나눈다(이름은 aria-label). */
+export function ViewTabs<T extends string>({ label, value, tabs, onPick, big = false, wide = false, mark }: { label: string; value: T; tabs: readonly { id: T; name: string; icon?: LineIconName }[]; onPick: (id: T) => void; big?: boolean; /** 탭 첫 화면의 두 갈래 — 너비를 똑같이 나눈다. */ wide?: boolean; /** data-<mark>={id} — 점검 스크립트가 찾는 이름. */ mark?: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex gap-6 overflow-x-auto border-b border-line">
+    <div role="radiogroup" aria-label={label} className={`flex border-b border-line ${tabs[0]?.icon ? "" : wide ? "overflow-x-auto" : "gap-6 overflow-x-auto"}`}>
       {tabs.map((tab) => {
         const on = tab.id === value;
         return (
-          <button key={tab.id} type="button" role="radio" aria-checked={on} {...(mark ? { [`data-${mark}`]: tab.id } : {})} onClick={() => onPick(tab.id)} className={`min-h-11 min-w-8 shrink-0 whitespace-nowrap border-b-3 ${big ? "text-title" : "text-chat"} ${on ? "border-pick font-bold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
-            {tab.name}
+          <button key={tab.id} type="button" role="radio" aria-checked={on} aria-label={tab.icon ? tab.name : undefined} title={tab.icon ? tab.name : undefined} {...(mark ? { [`data-${mark}`]: tab.id } : {})} onClick={() => onPick(tab.id)} className={`${wide ? "min-h-13 flex-1" : `min-h-11 min-w-8 ${tab.icon ? "grid flex-1 place-items-center" : "shrink-0"}`} whitespace-nowrap border-b-3 ${big ? "text-title" : "text-chat"} ${on ? "border-pick font-bold text-ink" : "border-transparent text-slate-400 hover:text-ink"}`}>
+            {tab.icon ? <LineIcon name={tab.icon} /> : tab.name}
           </button>
         );
       })}

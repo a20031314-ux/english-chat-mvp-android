@@ -25,22 +25,6 @@ export function asTranslationSourceType(value: unknown): TranslationSourceType {
     : "unknown";
 }
 
-export function inferTranslationSourceType(url?: string | null): TranslationSourceType {
-  if (!url) return "web";
-  const lower = url.toLowerCase();
-  if (lower.includes("reddit")) return "community";
-  if (
-    lower.includes("twitter.com") ||
-    lower.includes("://x.com") ||
-    lower.includes("instagram.com") ||
-    lower.includes("tiktok.com") ||
-    lower.includes("threads.net")
-  ) {
-    return "social";
-  }
-  return "web";
-}
-
 export type TranslationRole =
   | "utterance"
   | "gloss"

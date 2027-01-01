@@ -2,8 +2,7 @@
 
 import { ChatFaceSlot } from "@/components/speech/CallKit";
 import { useState, type ReactNode } from "react";
-import { SelectableEnglishText } from "./SelectableEnglishText";
-import { AnalyzableEnglish } from "./AnalyzableEnglish";
+import { LearningText } from "./LearningText";
 import { CorrectionChip, LineTools } from "./conversation/LineTools";
 
 type MessageBubbleProps = {
@@ -13,8 +12,8 @@ type MessageBubbleProps = {
   message: string;
   /** English line attached under a how-to-say user message */
   attachedEnglish?: string;
-  /** User line only: offer sentence analysis because it is in the learning language. */
-  analyzeUserLine?: boolean;
+  /** User line only: show dictionary notes because it is in the learning language. */
+  learningUserLine?: boolean;
   /** Inline correction attached to a chat user message */
   correction?: { original: string; corrected: string } | null;
   /**
@@ -29,76 +28,25 @@ type MessageBubbleProps = {
   naturalTip?: { label: string; text: string; note: string; open: boolean; onOpen: () => void } | null;
   /** Conversational reading in the UI language — not a second translation */
   reading?: string;
-  pickMode?: boolean;
-  isWordSaved?: (word: string) => boolean;
-  savingWord?: string | null;
-  onWordClick?: (word: string) => void;
   labels: {
     listen: string;
     reading?: string;
     report?: string;
-    /** 줄을 눌렀을 때 "분석"(학습 언어 줄만). */
-    analyze?: string;
   };
   /** Present on AI output only, so learners can flag what the model said. */
   onReport?: () => void;
   imageUrl?: string;
 };
 
-function EnglishLine({
-  text,
-  pickMode,
-  tone,
-  isWordSaved,
-  savingWord,
-  onWordClick,
-  className,
-  translation,
-}: {
-  text: string;
-  pickMode: boolean;
-  tone: "default" | "onDark";
-  isWordSaved?: (word: string) => boolean;
-  savingWord?: string | null;
-  onWordClick?: (word: string) => void;
-  className?: string;
-  translation?: string;
-}) {
-  return (
-    <AnalyzableEnglish
-      sentence={text}
-      tone={tone}
-      className={className}
-      translation={translation}
-      sentenceRail={false}
-    >
-      {pickMode && onWordClick ? (
-        <SelectableEnglishText
-          text={text}
-          pickMode={pickMode}
-          tone={tone}
-          isWordSaved={isWordSaved}
-          savingWord={savingWord}
-          onWordClick={onWordClick}
-        />
-      ) : undefined}
-    </AnalyzableEnglish>
-  );
-}
-
 export function MessageBubble({
   role,
   message,
   attachedEnglish,
-  analyzeUserLine = false,
+  learningUserLine = false,
   correction,
   correctionChip,
   naturalTip,
   reading,
-  pickMode = false,
-  isWordSaved,
-  savingWord = null,
-  onWordClick,
   labels,
   imageUrl,
   onReport,
@@ -107,7 +55,7 @@ export function MessageBubble({
   const isUser = role === "user";
   const readingText = reading?.replace(/\s+/g, " ").trim() || "";
   const [readingOpen, setReadingOpen] = useState(false);
-  // 줄을 누르면 할 일 한 줄(듣기·번역·분석·신고)이 열린다 — 말풍선에 버튼을 늘 달지 않는다(conversation/LineTools).
+  // 줄을 누르면 할 일 한 줄(듣기·번역·📕·신고)이 열린다 — 말풍선에 버튼을 늘 달지 않는다(conversation/LineTools).
   const [toolsOpen, setToolsOpen] = useState(false);
   const correctedLine = correction?.corrected.trim() || "";
   const showCorrection = Boolean(correctedLine);
@@ -115,14 +63,11 @@ export function MessageBubble({
     ? correctedLine
     : attachedEnglish?.trim() || message;
   const tone = isUser ? "default" : "onDark";
-  // The learner's own line gets the analysis bar only when it is in the
-  // language they are learning. Any letter used to be enough, so a line typed
-  // in the app's own language was offered up for analysis as if it were
-  // practice.
-  const analyzeMain =
+  // 내 줄은 배우는 언어로 쓴 것만.
+  const learningLine =
     !attachedEnglish?.trim() &&
     !showCorrection &&
-    (!isUser || analyzeUserLine);
+    (!isUser || learningUserLine);
 
   return (
     <div className={`flex w-full items-end gap-2 ${isUser ? "justify-end" : "justify-start"}`}>
@@ -152,37 +97,19 @@ export function MessageBubble({
           />
         ) : null}
         {showCorrection && correction ? (
-          <AnalyzableEnglish
-            sentence={correction.original}
+          <LearningText
+            text={correction.original}
             tone={tone}
-            sentenceRail={false}
             diff={{
               original: correction.original,
               corrected: correction.corrected,
               side: "original",
             }}
           />
-        ) : analyzeMain ? (
-          <EnglishLine
-            text={message}
-            pickMode={pickMode}
-            tone={tone}
-            isWordSaved={isWordSaved}
-            savingWord={savingWord}
-            onWordClick={onWordClick}
-            translation={readingText || undefined}
-          />
+        ) : learningLine ? (
+          <LearningText text={message} tone={tone} />
         ) : (
-          <p>
-            <SelectableEnglishText
-              text={message}
-              pickMode={pickMode}
-              tone={tone}
-              isWordSaved={isWordSaved}
-              savingWord={savingWord}
-              onWordClick={onWordClick}
-            />
-          </p>
+          <p className="whitespace-pre-wrap">{message}</p>
         )}
 
         {correctionChip && !showCorrection ? (
@@ -201,19 +128,17 @@ export function MessageBubble({
               isUser ? "border-slate-600" : "border-white/10"
             }`}
           >
-            <AnalyzableEnglish
-              sentence={correction.corrected}
+            <LearningText
+              text={correction.corrected}
               tone={tone}
               className={`text-sm leading-relaxed ${
                 isUser ? "text-neutral-800" : ""
               }`}
-              sentenceRail={false}
               diff={{
                 original: correction.original,
                 corrected: correction.corrected,
                 side: "corrected",
               }}
-              translation={readingText || undefined}
             />
           </div>
         ) : attachedEnglish?.trim() ? (
@@ -222,14 +147,9 @@ export function MessageBubble({
               isUser ? "border-slate-600" : "border-white/10"
             }`}
           >
-            <EnglishLine
+            <LearningText
               text={attachedEnglish}
-              pickMode={pickMode}
               tone={tone}
-              isWordSaved={isWordSaved}
-              savingWord={savingWord}
-              onWordClick={onWordClick}
-              translation={message}
               className={`text-sm leading-relaxed ${
                 isUser ? "text-neutral-800" : ""
               }`}
@@ -260,11 +180,10 @@ export function MessageBubble({
             className={`mt-2 border-t pt-2 ${isUser ? "border-slate-600" : "border-white/10"}`}
           >
             <p className={`text-meta ${isUser ? "text-slate-600" : "text-slate-400"}`}>💡 {naturalTip.label}</p>
-            <AnalyzableEnglish
-              sentence={naturalTip.text}
+            <LearningText
+              text={naturalTip.text}
               tone={tone}
               className={`text-sm leading-relaxed ${isUser ? "text-slate-800" : ""}`}
-              sentenceRail={false}
             />
             {naturalTip.note ? (
               <p className={`mt-1 text-meta leading-snug ${isUser ? "text-slate-600" : "text-slate-400"}`}>{naturalTip.note}</p>
@@ -288,7 +207,7 @@ export function MessageBubble({
           <LineTools
             text={listenText}
             listenLabel={labels.listen}
-            analyzeLabel={analyzeMain || showCorrection || attachedEnglish?.trim() ? labels.analyze : undefined}
+            notes={learningLine || showCorrection || Boolean(attachedEnglish?.trim())}
             translation={
               readingText && labels.reading
                 ? { label: labels.reading, shown: readingOpen, onToggle: () => setReadingOpen((open) => !open) }

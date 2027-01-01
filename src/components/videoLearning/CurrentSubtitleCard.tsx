@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
+import { INLINE_BUTTON } from "@/components/Controls";
+import { LineMeaning } from "@/components/conversation/LineMeaning";
 import { DictNotes } from "@/components/studyMap/DictNotes";
-import { AnalyzableEnglish } from "@/components/AnalyzableEnglish";
+import { LearningText } from "@/components/LearningText";
 import { useLearningLanguageOptional } from "@/contexts/LearningLanguageContext";
 import { SegmentPlayButton } from "@/components/videoLearning/SegmentPlayButton";
 import type { UICopy } from "@/lib/copy";
@@ -10,6 +13,7 @@ import { formatSubtitleTime } from "@/lib/videoLearning";
 
 export function CurrentSubtitleCard({
   ui,
+  locale,
   cue,
   videoId,
   context,
@@ -19,9 +23,10 @@ export function CurrentSubtitleCard({
   onSaveSession,
 }: {
   ui: UICopy;
+  locale: string;
   cue: VideoSubtitle | null;
   videoId?: string | null;
-  /** The video's summary and neighbouring lines, for the sentence sheet. */
+  /** The video's summary and neighbouring lines, so a pronoun is translated right. */
   context?: string[];
   playing: boolean;
   sessionSaved: boolean;
@@ -29,6 +34,8 @@ export function CurrentSubtitleCard({
   onSaveSession: () => void;
 }) {
   const ledgerLanguage = useLearningLanguageOptional()?.targetLanguage ?? "en";
+  /** 뜻을 펼친 줄. */
+  const [read, setRead] = useState<string | null>(null);
   if (!cue) {
     return (
       <div className="px-4 py-5">
@@ -45,11 +52,6 @@ export function CurrentSubtitleCard({
       </div>
     );
   }
-
-  // Not shown under the line: subtitles are the learning language only, and
-  // the translation is in the sheet the bar opens. A translation a saved
-  // session already carries is handed to that sheet so it costs nothing.
-  const interpretation = cue.translation.trim();
 
   return (
     <div className="px-4 py-4">
@@ -69,20 +71,14 @@ export function CurrentSubtitleCard({
       >
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <AnalyzableEnglish
-              sentence={cue.original}
-              analyzeLabel={ui.insightAnalyze}
-              sourceType="subtitle"
-              translation={interpretation || undefined}
-              analysisTranslation={cue.analysisTranslation}
-              context={context}
-              videoId={videoId ?? undefined}
-              tone={playing ? "default" : "onDark"}
+            <LearningText
+              text={cue.original}
               className={`text-[1.05rem] font-semibold leading-snug ${
                 playing ? "text-neutral-900" : "text-slate-100"
               }`}
             />
             <DictNotes text={cue.original} language={ledgerLanguage} tone={playing ? "light" : "dark"} className="mt-1.5" />
+            {read === cue.id ? <LineMeaning ui={ui} text={cue.original} language={ledgerLanguage} locale={locale} known={cue.translation.trim()} videoId={videoId ?? undefined} context={context} light={playing} /> : null}
           </div>
           <SegmentPlayButton
             ariaLabel={ui.listen}
@@ -101,7 +97,12 @@ export function CurrentSubtitleCard({
           {formatSubtitleTime(cue.endTime)}
         </p>
       </div>
-      <div className="mt-3 flex justify-center">
+      <div className="mt-3 flex items-center justify-center gap-4">
+        {ledgerLanguage === locale ? null : (
+          <button type="button" data-cue-meaning aria-pressed={read === cue.id} onClick={() => setRead((now) => (now === cue.id ? null : cue.id))} className={INLINE_BUTTON}>
+            {ui.translation}
+          </button>
+        )}
         <button
           type="button"
           onClick={onSaveSession}

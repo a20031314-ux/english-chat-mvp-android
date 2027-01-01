@@ -1,0 +1,146 @@
+kind: news
+title: Chai? Tea? How do Indians take their tea?
+author: Ameya Nagarajan
+publisher: Global Voices
+year: 2024
+url: https://globalvoices.org/2024/05/22/chai-tea-how-do-indians-take-their-tea/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: clause compare
+date: 2024-05-22
+
+# 
+My home state of Tamil Nadu, at the southern end of India, is famous for its coffee.
+= 인도 남쪽 끝에 있는 내 고향 타밀나두주는 커피로 유명하다.
+~ southern=남쪽의
+* is famous for=~로 유명하다:이름난 까닭을 말할 때 써요.
+“Filter kaapi,” as we call it, is the definitive drink, hot, milky, bitter with chicory, and served in an iconic combination of steel tumbler and bowl that both act as a vacuum seal and a way to cool the drink.
+= 우리가 ‘필터 카피’라고 부르는 이 커피야말로 타밀나두를 대표하는 음료다. 뜨겁고, 우유가 넉넉하고, 치커리 때문에 쌉쌀하며, 상징과도 같은 강철 컵과 그릇에 담아 낸다. 이 한 벌은 김이 새지 않게 막아 주면서 식히는 데도 쓰인다.
+~ definitive=대표가 되는, 결정판인; bitter=쓴; chicory=치커리; iconic=상징이 된; tumbler=손잡이 없는 컵
+My father has his specific blend of coffee that he orders, and very strict rituals about how to make and consume coffee (never ever EVER reheat it in the microwave).
+= 아버지는 늘 주문하는 정해진 커피 배합이 있고, 커피를 내리고 마시는 데도 아주 엄격한 의식이 있다(절대, 절대로 전자레인지에 다시 데우지 말 것).
+~ specific=특정한; blend=배합; strict=엄격한; rituals=의식; consume=마시다, 먹다; reheat=다시 데우다
+And yet, in that same house, we had another set of rituals, across three generations, around the beverage often cast as the opposite of coffee, and globally recognized as quintessentially Indian: tea.
+= 그런데 바로 그 집에서, 커피의 반대쪽에 놓이곤 하며 온 세계가 가장 인도답다고 여기는 음료를 두고 우리는 삼대에 걸쳐 또 다른 의식을 지켰다. 바로 차다.
+~ generations=세대; beverage=음료; opposite=반대; quintessentially=가장 전형으로
+
+India is one of the largest producers of tea in the world, and we consume most of what we produce.
+= 인도는 세계에서 차를 가장 많이 만드는 나라의 하나이고, 만든 차의 대부분을 우리가 마신다.
+~ producers=생산자
+Assam and Darjeeling tea are instantly recognized and much in demand the world over.
+= 아삼 차와 다르질링 차는 누구나 금세 알아보고, 온 세계에서 찾는 사람이 많다.
+~ instantly=곧바로; recognized=알아보는
+* in demand=찾는 사람이 많은:인기가 있어 수요가 많다는 말이에요.
+While it was the East India Company that began the tea plantation culture in India, a variant of tea is native to the country and was consumed by people who lived in the northeast, at the time under the rule of the Ahom kings.
+= 인도에서 차 농장 문화를 시작한 것은 동인도회사였지만, 이 나라에는 본래 자라던 차 품종이 있었고, 당시 아홈 왕들이 다스리던 북동부 사람들이 그 차를 마셨다.
+~ plantation=대규모 농장; variant=변종; native=본래 그곳에서 나는
+* under the rule of=~의 다스림 아래:어떤 왕이나 나라가 지배하던 때를 말해요.
+When the colonial British rulers took over the region, they decided to grow the tea they smuggled in from China there, because they needed to break their dependence on China for this wildly popular commodity.
+= 영국 식민 통치자들은 그 지역을 차지하자 중국에서 몰래 들여온 차를 그곳에서 기르기로 했다. 엄청나게 인기 있는 이 상품을 중국에 기대는 데서 벗어나야 했기 때문이다.
+~ colonial=식민지의; smuggled=몰래 들여온; dependence=의존; wildly=엄청나게; commodity=상품
+* took over=넘겨받다, 차지하다:다스리거나 맡는 자리를 넘겨받는다는 말이에요.
+Today, Assam tea is one of the black teas in the English and Irish breakfast tea blends.
+= 오늘날 아삼 차는 잉글리시 브렉퍼스트와 아이리시 브렉퍼스트 차에 들어가는 홍차의 하나다.
+* black tea=홍차:우리는 붉은 차라고 하지만 영어로는 검은 차라고 해요.
+
+# 
+There are three main regions where we grow tea in India: in the northeast, most famously in Darjeeling and Assam; in the north in Kangra, and in the southern Nilgiri hills.
+= 인도에서 차를 기르는 주요 지역은 셋이다. 다르질링과 아삼이 가장 유명한 북동부, 북부의 캉그라, 그리고 남부의 닐기리 구릉이다.
+~ regions=지역
+In India, we usually make boiled tea with milk and sugar — the ubiquitous beverage called chai that you get all over the country, that made its way onto the Starbucks menu with the hilarious name “chai tea,” or “tea tea.”
+= 인도에서는 보통 우유와 설탕을 넣고 차를 끓인다. 전국 어디서나 만나는 ‘차이’라는 음료인데, ‘차이 티’, 곧 ‘차 차’라는 우스운 이름으로 스타벅스 메뉴에까지 올랐다.
+~ ubiquitous=어디에나 있는; hilarious=아주 우스운
+* made its way=나아가다, 이르다:여기서는 메뉴에까지 오르게 되었다는 뜻이에요.
+But even within our boiled milk tea, we have variations.
+= 하지만 이 끓인 밀크티도 여러 가지로 나뉜다.
+~ variations=변형
+In the south of India, the tea is thick, and very strong, boiled down with cardamom and cinnamon and served in tiny servings that are almost like tea shots.
+= 인도 남부의 차는 걸쭉하고 아주 진하다. 카다멈과 계피를 넣고 졸여서, 샷에 가까운 아주 적은 양으로 낸다.
+~ cardamom=카다멈(향신료); cinnamon=계피; servings=한 사람 몫
+* boiled down=졸이다:오래 끓여 양을 줄인다는 말이에요.
+In the north, they also use spices, but often just boil the tea with fresh ginger.
+= 북부에서도 향신료를 쓰지만, 생강만 넣고 끓일 때가 많다.
+~ spices=향신료; ginger=생강
+There’s less milk, and the tea is less strong.
+= 우유가 덜 들어가고 차도 덜 진하다.
+In the Deccan region, especially the cities of Hyderabad and Mumbai, you have Irani chai, which is served in the several Iranian cafes scattered about the cities..
+= 데칸 지역, 특히 하이데라바드와 뭄바이에는 도시 곳곳에 흩어진 이란식 카페에서 내는 이라니 차이가 있다.
+~ scattered=흩어진
+These cafes were begun by Zoroastrian emigrants from Iran who arrived in Mumbai and moved further inland to end up in Hyderabad.
+= 이 카페들은 이란에서 이주해 온 조로아스터교도가 시작했다. 그들은 뭄바이에 닿은 뒤 더 안쪽으로 옮겨 가 하이데라바드에 자리를 잡았다.
+~ emigrants=고국을 떠난 사람; inland=내륙으로
+* end up in=결국 ~에 이르다:처음 뜻과 상관없이 마지막에 닿은 곳을 말해요.
+Even though Iranians drink black tea, the thick sweet milky tea takes its name from the cafes it is served in, part of a larger culture of snacks, from salted biscuits to sweet buns with butter and mutton samosas.
+= 이란 사람들은 홍차를 그냥 마시지만, 이 걸쭉하고 달콤한 밀크티는 그것을 파는 카페에서 이름을 얻었다. 짭짤한 비스킷부터 버터 바른 달콤한 빵, 양고기 사모사까지, 더 넓은 간식 문화의 일부다.
+~ salted=소금을 친; mutton=양고기
+
+In the northeast of India, however, chai is often drunk black, or red as it is called in Assamese “lal-sa,” meaning red tea.
+= 그런데 인도 북동부에서는 차이를 우유 없이 검게 마실 때가 많다. 아삼어로는 붉은 차라는 뜻의 ‘랄사’라고 하니, 붉게 마신다고 해도 되겠다.
+This tea is made with long-leaf Assam tea, steeped in boiled water, often served with sugar and a bay leaf, and sometimes lime juice.
+= 이 차는 잎이 긴 아삼 차를 끓인 물에 우려 만들고, 설탕과 월계수 잎을, 때로는 라임즙을 곁들여 낸다.
+~ steeped=우려낸
+* bay leaf=월계수 잎:국물 요리에 향을 내려고도 넣어요.
+A nod to the British style of tea drinking does exist in India: dip tea.
+= 영국식으로 차를 마시는 방식을 닮은 것도 인도에 있기는 하다. 바로 ‘딥 티’다.
+~ exist=있다
+* A nod to=~를 떠올리게 하는 것:어떤 것을 존중하며 살짝 따라 한 것을 말해요.
+That’s what we call it when you use a tea bag.
+= 티백을 쓰는 차를 우리는 그렇게 부른다.
+Most often seen in catering services on board trains, people generally look down on this option, where a sweetened hot milk and water mixture is poured over the teabag in a paper cup.
+= 기차 안 식사 서비스에서 가장 자주 볼 수 있는데, 종이컵에 든 티백 위에 설탕을 넣은 뜨거운 우유와 물을 붓는 이 방식을 사람들은 대체로 낮추어 본다.
+~ catering=음식 제공; option=선택; mixture=섞은 것
+* look down on=낮추어 보다, 깔보다:반대로 우러러보는 것은 look up to예요.
+Plenty of upper-class Indians have been influenced by British tea drinking enough to only use tea bags, and develop a taste for blends like Earl Grey.
+= 상류층 인도 사람 가운데는 영국식 차 문화의 영향을 많이 받아 티백만 쓰고 얼그레이 같은 차를 좋아하게 된 이도 많다.
+~ influenced=영향을 받은; upper-class=상류층의
+* develop a taste for=~를 좋아하게 되다:먹거나 겪다 보니 입맛이 들었다는 말이에요.
+
+# 
+I myself am firmly in the “proper chai” camp, where I make my favorite tea — Society Tea, rolled leaves from Assam — by pouring water, milk, sugar and tea leaves into a pan and bringing it to a boil.
+= 나로 말하면 확고한 ‘제대로 된 차이’ 편이다. 아삼에서 난 말린 잎인 소사이어티 차를 가장 좋아하는데, 물과 우유, 설탕, 찻잎을 냄비에 넣고 끓여 만든다.
+~ firmly=확고하게; proper=제대로 된; camp=편, 진영
+* bringing it to a boil=끓이다:요리법에 자주 나오는 말이에요.
+This practice was viewed with horror by my mother, who likes her favorite tea — Nonesuch from the Nilgiris — brewed by adding leaves to the water once it has boiled, and then turning off the fire to let the tea steep, before adding a splash of water and very little sugar.
+= 어머니는 이런 방식을 끔찍하게 여겼다. 어머니가 좋아하는 차는 닐기리의 논서치인데, 물이 끓으면 잎을 넣고 불을 끈 뒤 우러나게 두었다가 우유를 조금 붓고 설탕을 아주 조금만 넣는다.
+~ horror=끔찍함; brewed=우려낸; steep=우러나다
+* a splash of=살짝 부은:음료에 조금 넣는 양을 말해요.
+But the finickiest of all three generations was my grandmother, who had devised over the years an elaborate method of making her tea — Ceylon was her favorite, but she would settle for Nilgiri or Darjeeling — that she insisted we always use, and somehow she could magically tell when we had skipped a step.
+= 하지만 삼대 가운데 가장 까다로운 사람은 할머니였다. 할머니는 실론 차를 가장 좋아했고 없으면 닐기리나 다르질링에도 만족했는데, 여러 해에 걸쳐 공들인 차 끓이는 법을 만들어 우리에게 늘 그대로 하라고 했다. 그리고 우리가 한 단계를 건너뛰면 어찌 된 일인지 마법처럼 알아챘다.
+~ finickiest=가장 까다로운; devised=고안한; elaborate=공들인, 복잡한; magically=마법처럼; skipped=건너뛴
+* settle for=(아쉬운 대로) ~로 만족하다:가장 바라던 것이 아닐 때 써요.
+
+Here is how she demanded we make her tea.
+= 할머니가 이렇게 끓이라고 한 방법은 다음과 같다.
+~ demanded=요구했다
+First, take a pot and measure out a mug full of water.
+= 먼저 냄비를 꺼내 머그잔 하나만큼 물을 붓는다.
+* measure out=재어서 덜다:필요한 만큼만 잰다는 말이에요.
+Put it on the fire to boil.
+= 불에 올려 끓인다.
+Meanwhile, take a couple of teaspoons of milk, and put them in a tiny steel tumbler and put that tumbler inside the pot where the water is heating.
+= 그동안 우유 두어 숟가락을 아주 작은 강철 컵에 담아, 물을 데우고 있는 냄비 안에 그 컵을 넣는다.
+~ Meanwhile=그동안; teaspoons=찻숟가락
+This, she explained, ensured the milk and the water would be at similar temperatures and the flavor of the tea would be enhanced.
+= 할머니 말로는, 그래야 우유와 물의 온도가 비슷해지고 차 맛이 좋아진다고 했다.
+~ ensured=확실하게 했다; temperatures=온도; enhanced=더 좋아진
+Once the water is boiling, put one teaspoon of tea leaves in a metal strainer over another tumbler, and pour the hot water over them.
+= 물이 끓으면 다른 컵 위에 금속 거름망을 걸치고 찻잎 한 숟가락을 담은 뒤, 그 위로 뜨거운 물을 붓는다.
+~ strainer=거름망
+Then, put the strainer with the leaves over the mug and pour the tumbler water over the leaves once more.
+= 그런 다음 잎이 든 거름망을 머그잔 위에 놓고, 컵에 받은 물을 잎 위로 한 번 더 붓는다.
+Now, add a few drops of the hot milk, and a very small amount of sugar.
+= 이제 뜨거운 우유 몇 방울과 아주 적은 양의 설탕을 넣는다.
+~ amount=양
+Stir, and serve.
+= 저어서 낸다.
+~ Stir=젓다
+
+It’s a testament to tea and the myriad kinds we have and ways we make it in India, that three such very different women in the same house could all claim that ours was the best and most authentic way while fighting over who was going to make the tea and in whose way.
+= 이렇게 다른 세 여자가 한집에 살며, 누가 누구의 방식으로 차를 끓일지 다투면서도 저마다 자기 방식이 가장 좋고 가장 정통이라고 할 수 있었다는 것은, 인도의 차가 얼마나 좋고 그 종류와 끓이는 법이 얼마나 많은지를 보여 준다.
+~ testament=증거; myriad=수많은; claim=주장하다; authentic=정통의, 진짜의
+We even managed to export it to my niece who, all the way in the US, insists that she has to make her own tea with a tea bag, and do it only her way.
+= 우리는 이 버릇을 조카에게까지 수출했다. 멀리 미국에 사는 조카는 꼭 자기가 직접, 티백으로, 자기 방식대로만 차를 만들어야 한다고 고집한다.
+~ export=수출하다; insists=고집하다

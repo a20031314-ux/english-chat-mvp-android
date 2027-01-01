@@ -1,0 +1,93 @@
+kind: news
+title: A rare, golden turtle — first of its kind — discovered in Nepal
+author: Sanjib Chaudhary
+publisher: Global Voices
+year: 2020
+url: https://globalvoices.org/2020/08/08/the-first-time-a-rare-golden-turtle-was-found-was-actually-in-nepal/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 3
+topic: nature
+words: basic
+grammar: passive
+date: 2020-08-08
+
+# 
+After news of the existence of a yellow turtle in India's eastern state of Odisha went viral this past July, Nepalis wanted to remind the world that they made a similar discovery first — on April 14, 2018, to be exact — when a rare, golden turtle — but a different species — was found for the first time in southeastern Nepal’s Dhanushadham municipality.
+= 지난 7월 인도 동부 오디샤주에 노란 거북이 있다는 소식이 널리 퍼지자, 네팔 사람들은 비슷한 발견을 자기네가 먼저 했다는 것을 세상에 일러 주고 싶어 했다. 정확히는 2018년 4월 14일, 다른 종이긴 하지만 드문 금빛 거북이 네팔 남동부 다누샤담시에서 처음 발견되었다.
+~ existence=있음, 존재; eastern=동쪽의; similar=비슷한; discovery=발견; rare=드문; species=(생물의) 종; southeastern=남동쪽의; municipality=시, 지방 자치체
+* went viral=널리 퍼졌다:인터넷에서 빠르게 퍼졌다는 말이에요.
+
+According to a research paper by Kamal Devkota, Dev Narayan Mandal and Hinrich Kaiser, which was published in the journal Herpetology Notes, the turtle was released into its natural habitat after pictures were taken as proof.
+= 『헤르페톨로지 노츠』에 실린 카말 데브코타, 데브 나라얀 만달, 힌리히 카이저의 논문에 따르면, 이 거북은 증거 사진을 찍은 뒤 본래 살던 자연으로 돌려보냈다.
+~ published=실린; journal=학술지; released=놓아준; habitat=서식지; proof=증거
+
+A normal Indian flapshell turtle is greenish-grey in colour, with yellow marks on its head and neck.
+= 보통 인도자라는 초록빛 도는 회색이고, 머리와 목에 노란 무늬가 있다.
+~ greenish-grey=초록빛 도는 회색의; marks=무늬
+It has a grey carapace dotted with dark yellow spots and derives its name from the femoral flaps at the plastron, the ventral part of the shell.
+= 회색 등딱지에는 짙은 노란 점이 흩어져 있고, 배 쪽 껍데기인 배딱지의 넓적다리 덮개에서 이름이 왔다.
+~ carapace=등딱지; dotted=점이 흩어진; femoral=넓적다리의; flaps=덮개; plastron=배딱지; ventral=배 쪽의; shell=껍데기
+* derives its name from=~에서 이름이 왔다:이름의 뿌리를 말할 때 써요.
+
+These turtles are found in Bangladesh, India, Myanmar, Nepal, Pakistan and Sri Lanka, most typically in ditches, lakes, ponds and paddy fields with stagnant water.
+= 방글라데시, 인도, 미얀마, 네팔, 파키스탄, 스리랑카에 살고, 주로 물이 고인 도랑과 호수, 연못, 논에서 볼 수 있다.
+~ typically=보통; ditches=도랑; paddy=논; stagnant=고여 있는
+Omnivorous in nature, they eat anything from leaves and flowers to snails, fish and frogs.
+= 무엇이든 먹는 동물이라 잎과 꽃부터 달팽이, 물고기, 개구리까지 먹는다.
+~ Omnivorous=무엇이든 먹는; snails=달팽이
+* in nature=본래 성질이:타고난 성질을 말할 때 써요.
+
+While a normal-coloured flapshell turtle can easily camouflage itself in the murky, greenish water, its golden-coloured variant — a turtle with chromatic leucism — is easily recognisable and therefore more vulnerable.
+= 보통 색의 인도자라는 탁하고 푸르스름한 물에 쉽게 몸을 숨긴다. 그러나 금빛을 띤 것, 곧 색이 있는 루시즘을 지닌 거북은 쉽게 눈에 띄어 그만큼 위험하다.
+~ camouflage=둘레와 비슷하게 숨다; murky=탁한; variant=다른 꼴; chromatic=색이 있는; leucism=루시즘(색소가 모자란 상태); recognisable=알아볼 수 있는; vulnerable=위험에 약한
+Its luminous golden colour, in particular, makes it a prized pet.
+= 특히 빛나는 금빛 때문에 탐내는 애완동물이 된다.
+~ luminous=빛나는; prized=귀하게 여기는
+* in particular=특히:여럿 가운데 하나를 짚을 때 써요.
+
+The congenital disorder of albinism creates a complete absence of pigmentation in the skin, hair and eyes due to the lack of tyrosinase, an enzyme involved in the production of melanin.
+= 타고나는 병인 알비니즘은, 멜라닌을 만드는 데 쓰이는 효소 티로시나아제가 모자라 살갗과 털, 눈에 색소가 전혀 없는 것이다.
+~ congenital=타고난; disorder=병, 이상; absence=없음; pigmentation=색소; enzyme=효소; involved=관계된; melanin=멜라닌(색소의 하나)
+* due to=~ 때문에:까닭을 말할 때 써요.
+Researchers estimate that albinism occurs once in every 10,000 mammal births.
+= 연구자들은 젖먹이 동물 1만 마리 가운데 한 마리꼴로 알비니즘이 나타난다고 본다.
+~ Researchers=연구자; estimate=추정하다; occurs=일어나다; mammal=젖먹이 동물, 포유류
+
+Leucism, on the other hand, is an extremely rare genetic condition in which animals have reduced pigmentation.
+= 반면 루시즘은 색소가 줄어드는, 아주 드문 유전 현상이다.
+~ extremely=아주; genetic=유전의; reduced=줄어든
+* on the other hand=반면에:앞과 다른 쪽을 견줄 때 써요.
+Most leucistic animals have normal-coloured eyes, whereas those with albinism tend to have red or pink eyes.
+= 루시즘 동물은 대부분 눈 색깔이 보통과 같지만, 알비니즘 동물은 눈이 빨갛거나 분홍인 편이다.
+~ whereas=~인 반면
+* tend to=~하는 편이다:대체로 그렇다는 말이에요.
+
+Nepal is home to 16 species of turtles, of which four are critically endangered: the three-striped roofed turtle (Kachuga dhongoka), the red-crowned roofed turtle (Kachuga kachuga), the Indian narrow-headed softshell turtle (Chitra indica) and the elongated tortoise (Indotestudo elongata).
+= 네팔에는 거북 16종이 살고, 그 가운데 넷은 곧 사라질 위험이 아주 크다. 세줄지붕거북, 붉은관지붕거북, 인도좁은머리자라, 긴거북이다.
+~ critically=매우 위급하게; endangered=사라질 위험이 있는; softshell=껍데기가 무른; elongated=길쭉한; tortoise=(땅에 사는) 거북
+* is home to=~가 사는 곳이다:그곳에 무엇이 있는지 소개할 때 써요.
+
+Though turtles play an important role in reducing pollution by feeding on insects, vegetation and dead animals, factors like habitat loss, fragmentation and degradation have been threatening their survival.
+= 거북은 벌레와 풀, 죽은 동물을 먹어 물이 더러워지는 것을 줄이는 중요한 일을 한다. 그런데도 살 곳이 사라지고 조각나고 나빠지는 것 같은 원인이 거북의 생존을 위협해 왔다.
+~ reducing=줄이는 것; pollution=오염; insects=벌레; vegetation=풀, 식물; factors=원인; fragmentation=조각남; degradation=나빠짐; threatening=위협하는; survival=생존
+* feeding on=~를 먹고 사는:동물이 무엇을 먹는지 말할 때 써요.
+
+According to “Turtles of Nepal – A Field Guide for Species Accounts and Distribution,” the draining of wetlands for irrigation and fishing, the excessive use of agrochemicals which eventually seep into waterways and unsustainable fishing methods all negatively impact turtle populations.
+= 『네팔의 거북: 종 설명과 분포를 담은 야외 도감』에 따르면, 물을 대거나 고기를 잡으려고 습지의 물을 빼고, 농약을 지나치게 써서 결국 물길로 스며들고, 물고기를 마구 잡는 것이 모두 거북 수에 나쁜 영향을 준다.
+~ Distribution=분포; draining=물 빼기; wetlands=습지; irrigation=물 대기; excessive=지나친; agrochemicals=농약; eventually=결국; seep=스며들다; waterways=물길; unsustainable=오래 이어 갈 수 없는; impact=영향을 주다; populations=개체 수
+
+Adding to their woes is the illegal trade for keeping turtles as pets, as well as their use in traditional medicine.
+= 거북을 애완동물로 기르려는 불법 거래와, 전통 약으로 쓰는 것이 어려움을 더한다.
+~ illegal=불법의; trade=거래; traditional=전통의
+* Adding to their woes=그들의 어려움을 더하는:나쁜 일에 나쁜 일이 겹칠 때 써요.
+Some people believe in eating turtles and their eggs to achieve improved health, longevity and virility.
+= 거북과 그 알을 먹으면 더 건강해지고 오래 살고 힘이 세진다고 믿는 사람도 있다.
+~ achieve=이루다; improved=더 나아진; longevity=오래 삶; virility=남자다운 힘
+Turtle shells are also used to make curio items.
+= 거북 껍데기는 장식품을 만드는 데도 쓴다.
+~ curio=진귀한 장식품; items=물건
+
+Despite such threats to Nepal’s turtles, conservationists and other local bodies, such as the Turtle Rescue and Conservation Center in eastern Nepal, have been working to save these magnificent creatures.
+= 네팔의 거북은 이런 위협을 겪고 있지만, 자연을 지키는 사람들과 네팔 동부의 거북 구조 보전 센터 같은 지역 단체가 이 멋진 동물을 구하려고 애쓰고 있다.
+~ Despite=~에도 불구하고; threats=위협; conservationists=자연 보호 활동가; Rescue=구조; Conservation=보전; magnificent=멋진; creatures=생물

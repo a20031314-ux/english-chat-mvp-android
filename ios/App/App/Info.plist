@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>languagebank</string>
+        <string>영어공부</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -48,7 +48,7 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>The microphone lets the app record and transcribe your voice when you read scripts aloud and answer speaking test questions.</string>
+	<string>The microphone lets you record your answers to speaking test questions and play them back.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera lets you take a photo for your profile or for feedback you send.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

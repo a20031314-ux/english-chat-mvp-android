@@ -25,7 +25,7 @@ const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, de
 await ctx.route("**/api/**", (route) => route.continue({ headers: { ...route.request().headers(), "x-rc-user": UID, "x-app-version": "2.80.0" } }));
 await ctx.addInitScript(([l, u, ledger]) => {
   localStorage.setItem("appTargetLanguage", l); localStorage.setItem("appUiLocale", u);
-  localStorage.setItem("whatsNewSeenVersion", "9.99"); localStorage.removeItem("resumeSpot.v1"); localStorage.setItem("appFeatures", JSON.stringify({ off: [], chosen: true }));
+  localStorage.setItem("whatsNewSeenVersion", "9.99"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}'); localStorage.removeItem("resumeSpot.v1"); localStorage.setItem("appFeatures", JSON.stringify({ off: [], chosen: true }));
   if (!localStorage.getItem(`logbank.v1.${l}`)) localStorage.setItem(`logbank.v1.${l}`, JSON.stringify({ v: 1, migrated: true, rows: ledger }));
 }, [LEARN, LOC, rows]);
 const page = await ctx.newPage();

@@ -6,6 +6,10 @@
   ],
   "same": [
     [
+      "examMocksN",
+      "opicSet"
+    ],
+    [
       "gramCompare",
       "opicCompare"
     ],
@@ -107,7 +111,7 @@
       "notebookGrammar+partGrammar",
       "inspectTabSentence+videoLearnSessionLines",
       "amountFrames+framesTitle",
-      "chatReading+roleplayTranslations+translate+translation",
+      "chatReading+translate+translation",
       "homeTabPeople+topicPeople",
       "replayType+tlWrite",
       "discoverTopicTravel+selfUseTravel",

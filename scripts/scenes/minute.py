@@ -1,4 +1,4 @@
-"""영상 회화 "관용 표현" 자료 만들기 — VOA English in a Minute 208편(한 편에 표현 하나).
+"""영상 학습 "관용 표현" 자료 만들기 — VOA English in a Minute 208편(한 편에 표현 하나).
 
   python3 -I scripts/scenes/minute.py
 

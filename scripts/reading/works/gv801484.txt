@@ -1,0 +1,90 @@
+kind: news
+title: How Dominica's designation of the world's first sperm whale sanctuary can help fight climate change
+author: Janine Mendes-Franco
+publisher: Global Voices
+year: 2023
+url: https://globalvoices.org/2023/11/20/how-dominicas-designation-of-the-worlds-first-sperm-whale-sanctuary-can-help-fight-climate-change/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 3
+topic: environment
+words: academic
+grammar: passive clause
+date: 2023-11-20
+
+# 
+There's a reason Dominica is called “The Nature Island.”
+= 도미니카를 ‘자연의 섬’이라고 하는 데는 까닭이 있다.
+Lush and verdant, it is known for its rainforests and rivers, sulphur springs and waterfalls.
+= 푸르게 우거진 이 섬은 우림과 강, 유황 온천과 폭포로 이름나 있다.
+~ Lush=우거진; verdant=푸른; rainforests=우림; sulphur=유황; springs=샘, 온천; waterfalls=폭포
+The ability to immerse yourself in the local flora and fauna makes it one of the region's most idyllic eco-tourism destinations — and now, it is also being lauded for creating the world's first sanctuary for sperm whales.
+= 그곳의 꽃과 동물 속에 푹 빠져들 수 있어, 이 지역에서 가장 평화로운 생태 여행지의 하나로 꼽힌다. 그리고 이제는 세계에서 처음으로 향유고래 보호 구역을 만든 것으로도 칭찬받고 있다.
+~ ability=할 수 있음; idyllic=그림처럼 평화로운; destinations=여행지; lauded=칭찬받는; sanctuary=보호 구역; whales=고래
+* flora and fauna=식물과 동물:한 지역에 사는 모든 동식물을 묶어 이르는 말이에요.
+
+The designation of nearly 800 square kilometres (300 square miles) of ocean on the western side of the island, where the endangered species currently feeds and nurses its young, is a significant move, according to an Associated Press report.
+= AP 통신 보도에 따르면, 사라질 위험이 있는 이 고래가 지금 먹이를 먹고 새끼에게 젖을 먹이는 섬 서쪽 바다를 거의 800제곱킬로미터(300제곱마일)나 지정한 것은 뜻깊은 조치다.
+~ designation=지정; endangered=사라질 위험이 있는; species=(생물의) 종; currently=지금; nurses=젖을 먹이다; significant=뜻깊은, 중요한
+Not only can it help improve the whales’ chances of reproduction and survival, but it will also go a long way in battling the effects of climate change.
+= 고래가 새끼를 낳고 살아남을 가능성을 높일 뿐 아니라, 기후 변화의 영향에 맞서는 데도 큰 도움이 될 것이다.
+~ reproduction=번식; survival=생존; battling=맞서 싸우는; effects=영향; climate=기후
+* go a long way in=~에 큰 도움이 되다:효과가 크다는 말이에요.
+
+This is because sperm whales, which can reach up to 15 metres (50 feet) in length, defecate near the surface — all non-vital functions are suspended once they dive to depths of up to 3,000 metres (10,000 feet) — and plankton benefits tremendously from the nutrient-rich faeces, increasing their populations as a result.
+= 몸길이가 15미터(50피트)까지 자라는 향유고래는 물 위쪽에서 똥을 누기 때문이다. 3,000미터(1만 피트) 깊이까지 잠수하면 목숨에 꼭 필요하지 않은 기능은 모두 멈춘다. 플랑크톤은 영양 많은 이 똥 덕을 크게 보아 그 수가 늘어난다.
+~ surface=표면; non-vital=목숨에 꼭 필요하지 않은; functions=기능; suspended=잠시 멈춘; depths=깊이; plankton=플랑크톤; tremendously=엄청나게; nutrient-rich=영양이 많은; faeces=똥; populations=개체 수
+* as a result=그 결과:앞일 때문에 생긴 일을 말할 때 써요.
+These plankton blooms, by capturing carbon dioxide in the atmosphere, are vital soldiers in the climate change fight, and Dominica's role cannot be underestimated, since sperm whales that live in the island's waters have been found to poop more than their counterparts in other locations.
+= 이렇게 불어난 플랑크톤은 공기 속 이산화탄소를 붙잡아, 기후 변화와 싸우는 중요한 병사가 된다. 도미니카의 구실도 얕볼 수 없다. 이 섬 바다에 사는 향유고래는 다른 곳의 고래보다 똥을 더 많이 누는 것으로 밝혀졌기 때문이다.
+~ blooms=(플랑크톤이) 크게 불어남; capturing=붙잡는; atmosphere=공기, 대기; vital=아주 중요한; underestimated=얕보인; counterparts=같은 처지의 상대; locations=곳
+* carbon dioxide=이산화탄소:숨을 내쉴 때나 연료를 태울 때 나오는 기체예요.
+More excrement equals more plankton, which translates into more CO2, a greenhouse gas, being trapped.
+= 똥이 많으면 플랑크톤이 많아지고, 그러면 온실가스인 이산화탄소를 더 많이 가둔다.
+~ excrement=배설물; trapped=갇힌
+* translates into=~로 이어지다:어떤 일이 다른 결과가 된다는 말이에요.
+
+# 
+Dominica's prime minister, Roosevelt Skerrit, who also chairs the Caribbean Community (CARICOM) until the end of 2023, has been very outspoken about the adverse effects of the climate crisis on Small Island Developing States (SIDS).
+= 2023년 말까지 카리브 공동체(CARICOM) 의장도 맡은 도미니카 총리 루스벨트 스케릿은, 기후 위기가 작은 섬 개발 도상국에 미치는 나쁜 영향에 대해 거침없이 말해 왔다.
+~ chairs=의장을 맡다; outspoken=거침없이 말하는; adverse=나쁜; crisis=위기
+* prime minister=총리:정부를 이끄는 사람이에요.
+In 2018, his country was ravaged by Hurricane Maria, a Category 5 storm.
+= 2018년 그의 나라는 5등급 폭풍인 허리케인 마리아에 큰 피해를 입었다.
+~ ravaged=크게 망가진; Hurricane=허리케인; Category=등급
+Skerrit, along with other regional leaders, have been making it clear at the last few COP conferences, that the creation of a Loss and Damage Fund is imperative.
+= 스케릿은 이 지역의 다른 지도자들과 함께, 지난 몇 번의 기후 총회에서 ‘손실과 피해 기금’을 꼭 만들어야 한다고 분명히 말해 왔다.
+~ regional=지역의; conferences=회의; creation=만듦; Loss=손실; Fund=기금; imperative=꼭 해야 하는
+* making it clear=분명히 말하는:오해가 없게 한다는 말이에요.
+Island nations like the Caribbean, which contribute the least to global greenhouse gas emissions, are on the frontline of the adverse effects of the climate crisis as, among other things, they are vulnerable to storms and sea level rise, and do not have economies that can pay for the massive losses their countries experience.
+= 카리브 같은 섬나라는 온 세계가 내뿜는 온실가스에 보탠 것이 가장 적은데도, 기후 위기의 나쁜 영향을 맨 앞에서 겪는다. 무엇보다 폭풍과 해수면 상승에 약하고, 나라가 입는 엄청난 손실을 감당할 경제력이 없기 때문이다.
+~ contribute=보태다; global=온 세계의; emissions=내뿜는 것, 배출; vulnerable=약한; economies=경제; massive=엄청난; losses=손실
+* on the frontline of=~의 맨 앞에서:가장 먼저 겪는 자리를 말해요.
+
+Now, Dominica's sperm whale sanctuary is doing its part to help counteract the adverse effects of climate change.
+= 이제 도미니카의 향유고래 보호 구역은 기후 변화의 나쁜 영향을 줄이는 데 제 몫을 하고 있다.
+~ counteract=(나쁜 영향을) 막다
+* doing its part=제 몫을 하는:맡은 만큼 힘을 보탠다는 말이에요.
+It is estimated that fewer than 500 sperm whales live in Dominica's waters, but with young males leaving the pod at some stage, and females typically producing a single calf every five to seven years, their protection is paramount.
+= 도미니카 바다에 사는 향유고래는 500마리가 안 되는 것으로 본다. 그런데 어린 수컷은 언젠가 무리를 떠나고 암컷은 보통 5~7년에 한 마리만 낳으므로, 지키는 일이 무엇보다 중요하다.
+~ estimated=추정되는; males=수컷; pod=(고래) 무리; stage=때, 단계; females=암컷; typically=보통; calf=(고래·소의) 새끼; protection=보호; paramount=무엇보다 중요한
+
+The new protected area, which will allow sustainable artisanal fishing and delineate an international shipping lane, will help augment the sperm whale population by reducing the numbers that are injured or killed by ships or become entangled in fishing nets.
+= 새 보호 구역에서는 오래 이어 갈 수 있는 소규모 전통 어업을 허용하고 국제 뱃길을 따로 정한다. 배에 다치거나 죽거나 그물에 걸리는 수를 줄여 향유고래가 늘도록 돕는 것이다.
+~ sustainable=오래 이어 갈 수 있는; artisanal=전통 방식의; delineate=경계를 정하다; augment=늘리다; reducing=줄이는 것; injured=다친; entangled=(그물에) 걸린
+* shipping lane=뱃길:배가 정해 놓고 다니는 길이에요.
+The government plans to monitor the area to ensure that the rules are respected, and the tourism regulations surrounding whale watching are enforced, though visitors will still be able to swim with the whales and observe them from boats, albeit in limited numbers.
+= 정부는 이 구역을 살펴서 규칙이 지켜지고 고래 관광 규정이 시행되게 할 계획이다. 그래도 관광객은 수를 제한하긴 하지만 고래와 함께 헤엄치고 배에서 볼 수 있다.
+~ monitor=살피다; ensure=반드시 ~하게 하다; respected=지켜지는; regulations=규정; surrounding=~에 관한; enforced=시행되는; observe=지켜보다; albeit=비록 ~이지만; limited=제한된
+
+The announcement, made on November 13, quickly garnered international attention, in both mainstream and social media.
+= 11월 13일에 나온 이 발표는 곧 주요 언론과 소셜 미디어 모두에서 온 세계의 눈길을 끌었다.
+~ announcement=발표; garnered=모았다; attention=관심; mainstream=주류의
+
+Trinidadian environmentalist Ian Lambie shared the good news and some interesting facts about sperm whales, noting that “Dominica has the most social groups, who are used to human presence, offering exceptional interactions.”
+= 트리니다드의 환경 운동가 이언 램비는 이 좋은 소식과 향유고래에 관한 재미있는 사실을 알리면서, “도미니카에는 사람에게 익숙한 고래 무리가 가장 많아서, 아주 특별한 만남을 겪을 수 있다”고 했다.
+~ environmentalist=환경 운동가; noting=짚어 말하는; presence=있음; exceptional=아주 특별한; interactions=서로 만나 어울림
+* used to=~에 익숙한:여기서는 used to 뒤에 이름말이 와서 익숙하다는 뜻이에요.
+He added, “Congratulations to the Government of Dominica for this initiative.”
+= 그는 “이 일을 해낸 도미니카 정부에 축하를 보냅니다”라고 덧붙였다.
+~ initiative=계획, 사업

@@ -35,7 +35,7 @@ await api("/api/learner/self-check", { language: LEARN, stage: `${LEARN}-1` });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: "dark" });
 await ctx.addInitScript(([learn, locale, ledger]) => {
   localStorage.setItem("appTargetLanguage", learn); localStorage.setItem("appUiLocale", locale);
-  localStorage.setItem("whatsNewSeenVersion", "9.99"); localStorage.setItem("appFeatures", JSON.stringify({ off: [], chosen: true }));
+  localStorage.setItem("whatsNewSeenVersion", "9.99"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}'); localStorage.setItem("appFeatures", JSON.stringify({ off: [], chosen: true }));
   if (!localStorage.getItem(`logbank.v1.${learn}`)) localStorage.setItem(`logbank.v1.${learn}`, JSON.stringify({ v: 1, migrated: true, rows: ledger }));
 }, [LEARN, LOCALE, rows]);
 const page = await ctx.newPage();

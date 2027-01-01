@@ -1,0 +1,624 @@
+# yt-ExJZAegsOis-1 | interview | answers | My biggest strength is
+c 은행 면접, 강점과 약점 | 은행 창구 직원 면접을 본다. 상대는 지점장이고 강점과 약점을 묻는다. | Good afternoon. Please have a seat. So, tell me a little bit about yourself.
+@3
+Mrs. Clark: Good afternoon. You must be Mr. Wang? | 안녕하세요. 왕 씨 맞으시죠?
+Mr. Wang: Yes, good afternoon. Pleased to meet you! | 네, 안녕하세요. 만나서 반갑습니다!
+Mrs. Clark: I'm Mrs. Clark, the bank manager. Please have a seat. | 저는 지점장 클라크예요. 앉으세요.
+Mr. Wang: Thank you. | 감사합니다.
+@12
+Mrs. Clark: So [tell me a little bit about yourself=자기소개를 조금 해 주세요=면접이나 첫 만남에서 소개를 부탁할 때], Mr. Wang. | 자기소개를 조금 해 주세요, 왕 씨.
+@15
+Mr. Wang: Well, I grew up in China and studied accounting, then I worked at an accounting firm there for two years before coming to the States. | 저는 중국에서 자라 회계를 공부했고, 미국에 오기 전에 그곳 회계 사무소에서 2년 일했습니다. | accounting=회계, firm=회사
+@21
+Mr. Wang: I [work well with others=다른 사람들과 잘 일하다=함께 일하는 능력을 말할 때], and I like to challenge myself to constantly improve my skills. | 다른 사람들과 잘 일하고, 늘 실력을 키우려고 스스로 도전하는 걸 좋아합니다. | constantly=끊임없이
+Mrs. Clark: That's great! As you know, this job is for a bank teller. | 좋네요! 아시다시피 이 자리는 은행 창구 직원이에요. | bank teller=은행 창구 직원
+@31
+Mrs. Clark: What would you say are some of your strengths or skills that might help you succeed in this job? | 이 일을 잘하는 데 도움이 될 만한 강점이나 기술은 뭐라고 생각하세요?
+Mr. Wang: [My biggest strength is=제 가장 큰 강점은=면접에서 강점을 말할 때] my attention to detail. | 제 가장 큰 강점은 꼼꼼함입니다. | attention to detail=꼼꼼함
+@38
+Mr. Wang: That has helped me a lot in this line of work. Also, I [work well under pressure=압박 속에서도 일을 잘하다=바쁘고 힘든 상황에도 강하다고 말할 때]. | 이 분야에서 일할 때 큰 도움이 됐습니다. 그리고 압박이 있어도 일을 잘합니다.
+Mrs. Clark: Wonderful. And what would you say are some of your weaknesses? | 훌륭해요. 그럼 약점은 뭐라고 생각하세요? | weakness=약점
+@49
+Mr. Wang: One of my biggest weaknesses is asking for help when I need it. I'd like to do better at that. | 가장 큰 약점 하나는 필요할 때 도움을 청하는 일입니다. 더 잘하고 싶습니다.
+Mrs. Clark: I appreciate your honesty, Mr. Wang. | 솔직하게 말해 줘서 고마워요, 왕 씨. | honesty=솔직함
+end 57
+
+# yt-ExJZAegsOis-2 | interview | answers | My primary goal is
+c 은행 면접, 목표와 연봉 | 면접의 뒷부분이다. 상대는 지점장이고 앞으로의 목표와 원하는 연봉을 묻는다. | So, what can you tell me about your goals over the next few years?
+@57
+Mrs. Clark: What can you tell me about some of your goals [over the next few years=앞으로 몇 년 동안=앞날의 계획을 묻거나 말할 때]? | 앞으로 몇 년 동안의 목표를 말해 주시겠어요?
+@61
+Mr. Wang: [My primary goal is=제 첫째 목표는=가장 중요한 목표를 말할 때] to gain more work experience, so a position like this would help me meet that goal. I'd also like to learn more about the different aspects of banking. | 제 첫째 목표는 업무 경험을 더 쌓는 것이라, 이런 자리가 그 목표에 도움이 될 겁니다. 은행 업무의 여러 면도 더 배우고 싶습니다. | gain=얻다, aspect=측면
+@70
+Mrs. Clark: I think those goals are very smart. I also wanted to ask you what salary range you'd be most comfortable with? | 아주 좋은 목표네요. 원하시는 연봉 범위도 여쭤보고 싶었어요. | salary range=연봉 범위
+@77
+Mr. Wang: I would be hoping to start somewhere between $35,000 and $38,000 a year which is [based on=~을 바탕으로=근거를 댈 때] my experience and education. | 제 경력과 학력을 바탕으로 연 3만 5천에서 3만 8천 달러 사이에서 시작하기를 바랍니다.
+@85
+Mrs. Clark: Thank you. Those are all the questions I have for you today. Do you have any questions for me? | 고마워요. 오늘 드릴 질문은 여기까지예요. 저에게 궁금한 게 있나요?
+Mr. Wang: Can you tell me about the working hours? | 근무 시간을 알려 주시겠어요?
+@93
+Mrs. Clark: We'd like whoever fills the position to work nine to five each weekday. There may be some occasional overtime. | 이 자리를 맡을 분은 평일 9시부터 5시까지 일하면 좋겠어요. 가끔 초과 근무가 있을 수 있어요. | occasional=가끔의, overtime=초과 근무
+@99
+Mr. Wang: Alright. Thank you. And when do you expect to be making your decision? | 네, 감사합니다. 결정은 언제쯤 하실 예정인가요?
+Mrs. Clark: We'll [give you a call=전화하다=나중에 전화로 알려 주겠다고 할 때] within a week and let you know. | 일주일 안에 전화로 알려 드릴게요.
+@107
+Mrs. Clark: Do you have any other questions? | 다른 질문 있으세요?
+Mr. Wang: [Not at the moment=지금은 없어요=지금은 필요한 것이 없다고 답할 때], thank you. | 지금은 없습니다, 감사합니다.
+Mrs. Clark: Well, if you think of any more, you're always welcome to call me. | 더 생각나면 언제든 전화 주세요.
+Mr. Wang: Thank you so much. | 정말 감사합니다.
+@115
+Mrs. Clark: It was great to meet you. Thanks for coming in today. | 만나서 반가웠어요. 오늘 와 줘서 고마워요.
+Mr. Wang: Thank you. It was a pleasure meeting you as well. | 감사합니다. 저도 만나 뵙게 되어 기뻤습니다.
+end 125
+
+# yt-naIkpQ_cIt0-1 | interview | answers | I want to learn
+c 경험 없는 일에 지원 | 해 본 적 없는 주방 일에 지원했다. 상대는 인사 담당자이고 경험이 있는지 묻는다. | Hi, have a seat. So, do you have any experience working in a kitchen?
+@3
+Susan: Mary? | 메리 씨?
+Mary: Hi. | 안녕하세요.
+Susan: Hello. I'm Susan Thompson, Human Resource Manager here. | 안녕하세요. 저는 인사 담당자 수전 톰프슨이에요. | human resource manager=인사 담당자
+@9
+Mary: Hi. I'm Mary Hansen, and [I'm applying for=~에 지원하다=어떤 자리에 지원했는지 말할 때] one of your kitchen jobs. | 안녕하세요. 저는 메리 핸슨이고, 주방 일에 지원했어요.
+Susan: Great. | 좋아요.
+Mary: [Here's a copy of=여기 ~ 사본이 있어요=서류를 건넬 때] my resume. | 여기 제 이력서예요. | resume=이력서
+Susan: Great. Have a seat, Mary. | 좋아요. 앉으세요, 메리 씨.
+@17
+Mary: Thank you. | 감사합니다.
+Susan: Mary, do you have any experience working in the kitchen? | 메리 씨, 주방에서 일해 본 경험이 있나요?
+@26
+Mary: No, but [I want to learn=배우고 싶어요=경험은 없지만 의지가 있다고 말할 때]. I work hard and I cook a lot at home. | 아니요, 하지만 배우고 싶어요. 열심히 일하고, 집에서 요리를 많이 해요.
+Susan: Okay, well, tell me about yourself. | 네, 그럼 자기소개를 해 주세요.
+@34
+Mary: Well, I love to learn new things. | 저는 새로운 걸 배우는 걸 아주 좋아해요.
+@37
+Mary: I'm very organized, and I follow directions exactly. | 정리를 아주 잘하고, 지시를 정확히 따라요. | organized=정리를 잘하는, directions=지시
+@43
+Mary: Uh, that's when my boss at my last job made me a trainer, and the company actually gave me a special certificate for [coming to work on time=제시간에 출근하기=지각하지 않는다고 말할 때] every day for a year. | 그래서 지난 직장 상사가 저를 교육 담당으로 세웠고, 1년 동안 매일 제시간에 출근했다고 회사에서 특별 증서도 줬어요. | certificate=증서
+@55
+Mary: And I'm taking an English class to improve my writing skills. | 그리고 글쓰기 실력을 키우려고 영어 수업도 듣고 있어요.
+Susan: That's great. | 훌륭해요.
+end 63
+
+# yt-naIkpQ_cIt0-2 | interview | answers | Why did you leave your last job?
+c 지난 직장을 그만둔 까닭 | 면접에서 인사 담당자가 지난 직장을 그만둔 까닭과 일할 수 있는 시간을 묻는다. | I see you've worked before. Why did you leave your last job?
+@63
+Susan: [Why did you leave your last job?=지난 직장은 왜 그만두셨어요?=면접에서 퇴사 까닭을 물을 때] | 지난 직장은 왜 그만두셨어요?
+Mary: It was graveyard, and I need to work days. | 야간 근무였는데, 저는 낮에 일해야 해서요. | graveyard=야간 근무
+Susan: I see. Well, what hours can you work? | 그렇군요. 그럼 몇 시에 일할 수 있나요?
+@71
+Mary: Um, from 8 a.m. until 5 p.m. | 오전 8시부터 오후 5시까지요.
+Susan: Okay, well, do you have any questions for me, Mary? | 네, 저에게 질문 있으세요, 메리 씨?
+Mary: Yes, [what kind of training=어떤 교육=새 일에 필요한 교육을 물을 때] is needed? | 네, 어떤 교육이 필요한가요?
+@80
+Susan: Not a lot. Most new workers can learn everything the first day. Do you have any other questions? | 많지 않아요. 새로 온 분들은 대부분 첫날 다 배워요. 다른 질문 있으세요?
+@87
+Mary: No, I don't think so, but [I've heard a lot of good things about=~에 대해 좋은 이야기를 많이 들었어요=회사나 사람을 칭찬할 때] your company, and I would really like to work here. | 없는 것 같아요. 그런데 이 회사에 대해 좋은 이야기를 많이 들었고, 여기서 꼭 일하고 싶어요.
+@93
+Susan: Well, I have a few more interviews to do today, but I will call you tomorrow if you get the job. | 오늘 면접이 몇 개 더 있어요. 합격하시면 내일 전화드릴게요.
+Mary: Okay. It was sure nice to meet you. | 네. 만나서 정말 반가웠어요.
+Susan: Nice meeting you, too. | 저도 반가웠어요.
+@100
+Mary: Thank you so much for your time. | 시간 내 주셔서 정말 감사합니다.
+Susan: Yes, good luck. | 네, 행운을 빌어요.
+@103
+Mary: Thank you. | 감사합니다.
+end 105
+
+# yt-JSLhP8i-5U0-1 | interview | answers | I'm a hard worker
+c 경력과 지원한 까닭 | 식품 회사 주방 일에 지원했다. 인사 담당자가 자기소개와 경력을 묻는다. | Great, thanks for coming in. Tell me about yourself. Why do you want to work here?
+@6
+Adam: Adam, right here. | 애덤, 여기 있어요.
+Susan: Hello, I'm Susan Thompson, human resource manager here. | 안녕하세요, 저는 인사 담당자 수전 톰프슨이에요.
+@13.8
+Adam: Hello, I'm Adam Thorne. Here's my resume. | 안녕하세요, 애덤 손입니다. 여기 제 이력서예요.
+Susan: Great, thanks. Have a seat. So tell me about yourself. | 좋아요, 고마워요. 앉으세요. 자기소개를 해 주세요.
+@23.5
+Adam: Well, [I'm a hard worker=저는 열심히 일하는 사람이에요=성실함을 말할 때]. I will do anything you need me to. I'm never late and I [get along very well with=~와 아주 잘 지내다=사람들과 사이가 좋다고 말할 때] co-workers. | 저는 열심히 일해요. 필요한 건 뭐든 할게요. 지각한 적이 없고 동료들과도 아주 잘 지내요.
+@31.8
+Adam: I have 2 years of experience working in a kitchen and I understand that good quality is very important to your company. | 주방에서 2년 일한 경험이 있고, 이 회사가 좋은 품질을 아주 중요하게 여긴다는 걸 알고 있어요. | quality=품질
+Adam: I want to work here because I like your products and I would be very happy to work for this company. | 이 회사 제품을 좋아해서 여기서 일하고 싶고, 일하게 되면 정말 기쁠 거예요. | product=제품
+@46.5
+Susan: That's great. Um, it says here that your kitchen experience was in a small cafe. Have you ever had experience working in a large commercial kitchen before? | 좋네요. 여기 보니 주방 경험이 작은 카페였네요. 큰 업소 주방에서 일해 본 적도 있나요? | commercial=영업용의
+@56
+Adam: No, but I think it would be very interesting. [I learn quickly=저는 빨리 배워요=경험이 모자란 것을 메울 때]. | 아니요, 하지만 아주 흥미로울 것 같아요. 저는 빨리 배워요.
+end 61.5
+
+# yt-JSLhP8i-5U0-2 | interview | answers | I can do that
+c 일이 끝난 뒤에 할 일 | 주방 일 면접이다. 상대는 맡은 일을 끝낸 뒤 무엇을 하는지 묻는다. | Okay, when you finish a task, how do you know what to do next?
+@61.5
+Susan: Okay, when you finish a task, how do you know what to do next? | 네, 맡은 일을 끝내면 다음에 뭘 할지 어떻게 아나요? | task=맡은 일
+@66
+Adam: Well, I look around to [see if anyone needs help=도움이 필요한 사람이 있는지 보다=먼저 나서서 돕는다고 말할 때]. If no one needs help, then I find something to clean. Sometimes I ask the supervisor what I can do. | 도움이 필요한 사람이 있는지 둘러봐요. 없으면 청소할 것을 찾고요. 가끔은 관리자에게 할 일을 물어봐요. | supervisor=관리자
+@77.5
+Susan: Very good. Do you have any questions for me? | 아주 좋아요. 저에게 질문 있으세요?
+Adam: Yes. What is [the most important part of=~에서 가장 중요한 부분=일의 핵심을 물을 때] this job? | 네. 이 일에서 가장 중요한 건 뭔가요?
+@84.5
+Susan: Well, as you said before, quality is very important to our company. Employees must follow directions exactly for us to get the best product possible. | 아까 말씀하셨듯이 우리 회사는 품질을 아주 중요하게 여겨요. 가장 좋은 제품이 나오려면 직원이 지시를 정확히 따라야 해요. | employee=직원
+@94
+Adam: [I can do that=할 수 있어요=맡은 일을 해낼 수 있다고 답할 때]. I believe in doing things the right way every time. | 할 수 있어요. 저는 언제나 제대로 해야 한다고 믿어요.
+Susan: Great. Well, it's been nice meeting you. We will make phone calls tomorrow and let you know if you get the job. | 좋아요. 만나서 반가웠어요. 내일 전화해서 합격 여부를 알려 드릴게요.
+@105
+Adam: It's been nice to meet you too. I really hope you call me. I would love to work here. | 저도 만나서 반가웠어요. 꼭 전화 주시면 좋겠어요. 여기서 정말 일하고 싶어요.
+Susan: We'll let you know tomorrow. Have a good afternoon. | 내일 알려 드릴게요. 좋은 오후 보내세요.
+end 118
+
+# yt-3AgfK3R8Pgs-1 | interview | answers | You're 10 minutes late
+c 면접에 늦었을 때 | 면접에 10분 늦었다. 영상 속 지원자와 달리 제대로 사과하고 면접을 이어 간다. | Hi, I'm the hiring manager. You're ten minutes late. What happened?
+@22
+Susan: John? | 존 씨?
+John: Sorry I'm late. Are you Susan? I'm here for the job interview. | 늦어서 죄송해요. 수전 씨인가요? 면접 보러 왔어요.
+@28.5
+Susan: Hi, I'm Susan Thompson, resource manager. [You're 10 minutes late=10분 늦으셨네요=늦은 것을 짚을 때]. | 안녕하세요, 인사 담당자 수전 톰프슨이에요. 10분 늦으셨네요.
+John: The traffic was terrible. | 차가 너무 막혔어요. | traffic=교통
+@38
+Susan: Have a seat. Are you John Hillel? | 앉으세요. 존 힐렐 씨인가요?
+John: Yeah. | 네.
+Susan: Okay, tell me about yourself. | 네, 자기소개를 해 주세요.
+@47.5
+John: My main hobbies are watching classical movies, riding my motorcycle and I have two granddaughters. They're so cute. Let me show you. | 제 주된 취미는 고전 영화 보기랑 오토바이 타기예요. 손녀도 둘 있는데 정말 귀여워요. 보여 드릴게요.
+@60.5
+Susan: Oh, that's okay. [I'll take your word for it=말씀만 들어도 알겠어요=확인하지 않고 그 말을 믿겠다고 할 때]. Do you have a resume? | 아, 괜찮아요. 말씀만 들어도 알겠어요. 이력서 있으세요?
+John: I [turned it in=그것을 냈다=서류나 과제를 냈다고 말할 때] with my application. | 지원서랑 같이 냈어요. | application=지원서
+@71
+Susan: Okay. All right, it says here... | 네. 좋아요, 여기 보니까...
+John: Look, I found them. Aren't they adorable? And wait, there's my dog. Isn't that cute? | 봐요, 찾았어요. 정말 사랑스럽죠? 잠깐만요, 우리 개도 있어요. 귀엽죠? | adorable=사랑스러운
+Susan: Very cute. | 아주 귀엽네요.
+end 80.5
+
+# yt-3AgfK3R8Pgs-2 | interview | answers | I think I've heard enough
+c 짧게 끝난 지난 직장 | 면접관이 지난 직장을 왜 두 달 만에 그만뒀는지 묻는다. 남을 탓하지 않고 답한다. | It says here you only had your last job for a couple of months. Can you tell me why?
+@80.5
+Susan: Um, it says here that you only had your last job for [a couple of months=두어 달=짧은 기간을 말할 때]. Can you tell me why it was so short? | 여기 보니 지난 직장에 두어 달만 계셨네요. 왜 그렇게 짧았는지 말씀해 주시겠어요?
+@90
+John: You know, I hated that place. My supervisor was such a jerk. All he did was complain, complain about my work. | 거기 정말 싫었어요. 상사가 아주 못됐거든요. 제 일에 불평만 했어요. | jerk=못된 사람, complain=불평하다
+@100
+Susan: Oh, what was the problem? | 아, 뭐가 문제였나요?
+John: Oh, they had all these rules. I followed the most important ones the best I could, but he would [get mad=화를 내다=누가 화냈다고 말할 때] if I didn't follow all the rules all the time. | 규칙이 너무 많았어요. 중요한 건 최대한 지켰는데, 모든 규칙을 늘 지키지 않으면 화를 냈어요.
+@115.5
+Susan: I see. Well, can you tell me why you want to work here? | 그렇군요. 여기서 일하고 싶은 까닭을 말씀해 주시겠어요?
+John: Oh yeah. Somebody told me you guys have a really good dental policy. I've got trouble with this tooth right here. Needs a lot of work, a lot of work. | 아, 네. 누가 여기 치과 보험이 아주 좋다고 하더라고요. 이 이가 문제인데, 치료할 게 아주 많아요. | dental policy=치과 보험
+@129.8
+Susan: Okay, [I think I've heard enough=충분히 들은 것 같아요=이야기를 끝내려 할 때]. Do you have any questions for me? | 네, 충분히 들은 것 같아요. 저에게 질문 있으세요?
+John: You know, what does this place do? | 그런데 여기는 뭐 하는 곳이에요?
+@138.8
+Susan: Well, we have a restaurant and we make frozen desserts that are shipped all across the country. | 식당을 운영하고, 전국으로 보내는 냉동 디저트를 만들어요. | frozen=냉동의, ship=보내다
+John: Cool. | 좋네요.
+Susan: Well, it's been nice meeting you. | 만나서 반가웠어요.
+@149.5
+John: Well now, when will I know if I get the job? | 그럼 합격했는지 언제 알 수 있나요?
+Susan: We'll make phone calls tomorrow. | 내일 전화드릴 거예요.
+John: Okay, see you later. | 네, 나중에 봐요.
+Susan: See you. | 안녕히 가세요.
+end 161
+
+# yt-Pt2ZZBZ4Mow-1 | interview | answers | I put everything on the application
+c 준비 없이 간 면접 | 이력서를 안 가져온 채 면접을 보게 됐다. 상대는 인사 담당자다. | Hello. Did you bring a resume with you?
+@3
+Susan: Sarah? Hello, I'm Susan Thompson, Human Resource Manager here. | 세라 씨? 안녕하세요, 인사 담당자 수전 톰프슨이에요.
+Sarah: Hi. | 안녕하세요.
+@13
+Susan: Have a seat. Uh, Sarah, tell me about yourself. | 앉으세요. 세라 씨, 자기소개를 해 주세요.
+@23
+Sarah: Um, well, my baby doesn't sleep at night, and my dad's been really sick and he needs my help a lot. | 음, 아기가 밤에 잠을 안 자고, 아버지가 많이 편찮으셔서 제 도움이 많이 필요해요.
+@33
+Susan: I see. Um, [did you bring=가져오셨어요?=필요한 것을 가져왔는지 물을 때] a resumé with you? | 그렇군요. 이력서는 가져오셨어요?
+Sarah: No. I [put everything on the application=지원서에 다 적었다=필요한 내용을 이미 적어 냈다고 말할 때]. | 아니요. 지원서에 다 적었어요. | application=지원서
+@43
+Susan: Okay, um I don't see any work experience here. What kind of work experience do you have? | 네, 여기에는 업무 경험이 안 보이네요. 어떤 일을 해 보셨나요?
+Sarah: I haven't had a job. | 일해 본 적이 없어요.
+end 53
+
+# yt-Pt2ZZBZ4Mow-2 | interview | answers | Why should I hire you
+c 뽑아야 하는 까닭 말하기 | 면접관이 왜 당신을 뽑아야 하는지 묻는다. 사정 대신 잘할 수 있는 것을 말한다. | We have a lot of people applying for this job. So, why should I hire you?
+@53
+Susan: Okay, do you have anyone who could [give you a reference=추천해 주다=일한 모습을 보증해 줄 사람을 말할 때]? | 네, 추천해 줄 만한 분이 있나요? | reference=추천인
+Sarah: Um... | 음...
+@65
+Sarah: Hi. At 7. The party's at 7. Um, yeah, I'll bring the chips. Okay. Bye. | 안녕. 7시야. 파티는 7시. 응, 내가 과자 가져갈게. 그래, 끊어.
+@74
+Sarah: What did you say? | 뭐라고 하셨죠?
+Susan: I said do you have any references? | 추천인이 있냐고 했어요.
+Sarah: What's a reference? | 추천인이 뭐예요?
+@81
+Susan: A person who can tell us [whether or not=~인지 아닌지=둘 중 어느 쪽인지 말할 때] you're a good worker. | 세라 씨가 일을 잘하는 사람인지 말해 줄 수 있는 사람이요.
+Sarah: Mmm, no. | 음, 없어요.
+Susan: Okay, do you have any questions for me? | 네, 저에게 질문 있으세요?
+@90
+Sarah: Mmm, no. | 음, 없어요.
+Susan: Okay, um, [why should I hire you=왜 당신을 뽑아야 하나요=면접에서 자주 나오는 질문], Sarah? | 네, 제가 왜 세라 씨를 뽑아야 할까요? | hire=뽑다
+Sarah: Well, because I really need the money. | 음, 돈이 정말 필요해서요.
+@99
+Sarah: I have a lot of problems and I really need a job. | 문제가 많아서 일자리가 정말 필요해요.
+@102
+Susan: I have a lot of problems, too, and I don't need any more. Nice to meet you. | 저도 문제가 많아서 더는 필요 없어요. 만나서 반가웠어요.
+Sarah: Can I have the job? How much does it pay? | 저 합격인가요? 급여는 얼마예요?
+@109
+Susan: Oh, I don't think you're [the right person for the job=이 일에 맞는 사람=어떤 일에 알맞은 사람을 말할 때]. Good luck. | 이 일에 맞는 분은 아닌 것 같아요. 행운을 빌어요.
+end 114
+
+# yt-7dPWVjQSad4-1 | work | tasks | You worked me hard today
+c 지각한 날의 사과 | 이번 주에 두 번째로 지각했다. 상대는 일을 가르쳐 주는 선배다. | Good morning. You're late. That's the second time this week. What are you going to do about it?
+@7
+Ramon: Good morning, Jason. | 좋은 아침이야, 제이슨.
+@12
+Jason: Good morning, Ramon. | 안녕하세요, 라몬.
+Ramon: You're late, Jason. | 늦었네, 제이슨.
+Jason: I know, Ramon. | 알아요, 라몬.
+Ramon: Second time this week, Jason. | 이번 주에 두 번째야, 제이슨.
+Jason: I know, Ramon. | 알아요, 라몬.
+@19
+Ramon: Well, [what are you gonna do about it=그걸 어떻게 할 건데=문제를 어떻게 풀지 물을 때], Jason? | 그럼 어떻게 할 건데, 제이슨?
+Jason: Okay, I know, I get it. | 네, 알아요, 알겠어요.
+Ramon: You better get it. We got a thing around here called professionalism. And professionalism means getting to work on time. | 알아야지. 여기엔 프로다움이라는 게 있어. 프로다움은 제시간에 출근하는 거야. | professionalism=프로다운 태도
+@28
+Jason: Okay, I know, I get it. | 네, 알겠어요.
+Ramon: You better get it. All right, we got a truck to unload. Let's go. Tuck in that shirttail, all right? | 그래야지. 자, 내릴 트럭이 있어. 가자. 셔츠 자락 좀 넣고, 알았지? | unload=짐을 내리다, tuck in=집어넣다
+@37
+Jason: Ready for a lunch break? | 점심 먹을까요?
+Ramon: Sure. Not bad, not bad. Are you done? | 그래. 나쁘지 않네. 다 했어?
+@42
+Jason: Yeah, I'm done, I've straightened up those shelves [just like you told me to=시키신 대로=부탁받은 그대로 했다고 말할 때]. | 네, 다 했어요. 시키신 대로 저 선반들 정리했어요. | straighten up=정리하다, shelf=선반
+@45
+Ramon: Why didn't you straighten up those other shelves [while you were at it=하는 김에=하던 일에 이어 함께 할 것을 말할 때]? | 하는 김에 저 다른 선반은 왜 정리 안 했어?
+Jason: Well, you didn't tell me to do that. | 그건 하라고 안 하셨잖아요.
+Ramon: So, you just do only what I tell you to? You don't have any initiative of your own? | 그럼 내가 시킨 것만 하는 거야? 스스로 하려는 마음은 없고? | initiative=스스로 나서는 힘
+@53
+Ramon: You know, we got a little thing around here called professionalism... | 있잖아, 여기엔 프로다움이라는 게 있어서...
+Jason: Yeah, yeah. | 네, 네.
+@57
+Ramon: And professionalism means if you see something that needs to be done, you do it, without anybody telling you. | 프로다움은 할 일이 보이면 누가 말하지 않아도 하는 거야.
+Jason: Okay, I'll do these shelves after lunch. | 네, 점심 먹고 이 선반들 할게요.
+@64
+Jason: And I'll make sure the rest are straight, too. | 나머지도 잘 정리할게요.
+@69
+Jason: [You worked me hard today=오늘 일을 많이 시키셨네요=힘들게 일한 날 웃으며 말할 때], Ramon. | 오늘 일을 많이 시키셨네요, 라몬.
+Ramon: Yeah, well, you did a good job. | 그래도 잘했어.
+@76
+Ramon: And hard work is good for you. | 열심히 일하는 건 너한테도 좋아.
+@85
+Jason: Hey, Ramon, could I leave that stuff there and get it [first thing tomorrow morning=내일 아침 가장 먼저=내일 바로 하겠다고 말할 때]? | 라몬, 저건 저기 두고 내일 아침에 가장 먼저 해도 될까요?
+@89
+Ramon: Well, yeah, you could, but, you know, we got a little thing around here... | 그래도 되지. 그런데 있잖아, 여기엔...
+Jason: Called professionalism, I know. All right, I'll get it now. | 프로다움이라는 게 있죠, 알아요. 네, 지금 할게요.
+@96
+Ramon: You're learning, pal. | 배우고 있네, 친구.
+end 98
+
+# yt-sMFh9QYFh2I-1 | work | coworker | It really was a total team effort
+c 칭찬받고 동료에게 공 돌리기 | 상사가 내 발표 자료를 크게 칭찬한다. 함께 만든 동료 이야기를 한다. | I was just looking over your presentation. It looks great! You're a genius!
+@8
+Ana: Hi, Jessica. | 안녕하세요, 제시카.
+@12
+Jessica: Hi, Ana. I was just [looking over=훑어보다=자료를 살펴볼 때] your presentation. | 안녕, 애나. 마침 발표 자료를 보고 있었어. | presentation=발표
+@16
+Jessica: We've been [trying for ages=아주 오랫동안 애쓰다=오래 시도해 온 일을 말할 때] to figure out a way to streamline our system for submitting the briefs to the partners and this looks great! | 파트너들에게 서면을 내는 과정을 간단하게 만들 방법을 정말 오래 찾았는데, 이거 아주 좋아 보여! | streamline=간소화하다, submit=제출하다, brief=서면
+@23
+Jessica: You're a genius! | 너 천재야!
+Ana: Well, thank you, but... | 고맙습니다, 그런데...
+Jessica: I'm going upstairs right now to show this to the partners, and I'll be sure to tell them what a wonderful job you did. | 지금 바로 위층에 가서 파트너들에게 보여 줄게. 네가 얼마나 잘했는지 꼭 말할게.
+@32
+Ana: Well, thank you again, but really it [wasn't just me=저 혼자 한 게 아니에요=함께한 사람이 있다고 말할 때] by any means. Michael and I brainstormed some ideas. | 다시 한번 고맙습니다. 그런데 정말 저 혼자 한 게 아니에요. 마이클과 제가 아이디어를 냈어요. | brainstorm=아이디어를 내다
+@40
+Ana: Andrea figured out a plan of action. And we all worked on the presentation together. | 앤드리아가 실행 계획을 세웠고, 발표는 모두 함께 만들었어요.
+@47
+Ana: So, it really was [a total team effort=온전히 팀이 함께 한 일=공을 팀 전체에 돌릴 때]. | 그러니까 정말 팀이 다 함께 한 일이에요.
+@51
+Jessica: Well, your team did a fantastic job, and I'll be sure to thank Michael and Andrea when I see them. And I'll tell the partners, too. | 팀이 정말 잘했네. 마이클과 앤드리아를 보면 꼭 고맙다고 할게. 파트너들에게도 말하고.
+end 60
+
+# yt-ZcOCJbvUY-w-1 | work | tasks | I think you're going places
+c 인턴이 된 과정 이야기 | 인턴인 내게 선배가 이 자리를 어떻게 얻었는지 묻는다. | Wow, that was quick. Not bad for an intern! How did you land this internship, anyway?
+@9
+Coworker: Hi, how's it going? | 안녕, 잘 지내?
+@12
+Coworker: Chelsea, I need you to [give me a call=나에게 전화하다=나중에 전화해 달라고 할 때] about that meeting later. | 첼시, 그 회의 일로 나중에 전화 좀 줘.
+Chelsea: Absolutely. | 그럼요.
+Coworker: Thank you. | 고마워.
+Chelsea: Yes. | 네.
+Mark: Hey, Chelsea. | 안녕하세요, 첼시.
+@19
+Mark: Here's the data compilation you asked for. | 부탁하신 자료 모음이에요. | data compilation=자료 모음
+Chelsea: Wow, Mark, that was quick. Not bad for an intern. How'd you [land this internship=이 인턴 자리를 얻다=좋은 자리를 얻었다고 말할 때], anyway? | 와, 마크, 빠르네. 인턴치고 나쁘지 않은데. 이 인턴 자리는 어떻게 얻었어?
+@27
+Mark: Well, obviously my superior skills. | 물론 제 뛰어난 실력 덕분이죠. | superior=뛰어난
+Chelsea: [Goes without saying=말할 것도 없지=당연하다고 맞장구칠 때]. What else? | 말할 것도 없지. 또?
+Mark: Networking played a big part. | 인맥 쌓기가 큰 몫을 했어요. | networking=인맥 쌓기
+Chelsea: Yeah, how so? | 그래? 어떻게?
+@36
+Mark: Well, my first step was to go on LinkedIn, and do a search for companies in the area that I might be interested in working for. | 먼저 링크트인에 들어가서 일하고 싶을 만한 근처 회사를 찾아봤어요.
+@43
+Mark: I found this company, then found Jim Cooper's name and I saw that he was going to represent the company at a job fair. | 이 회사를 찾았고, 짐 쿠퍼 씨 이름을 봤는데, 채용 박람회에 회사 대표로 나온다고 했어요. | represent=대표하다, job fair=채용 박람회
+@51
+Mark: So I went to the job fair and introduced myself to him. | 그래서 박람회에 가서 그분께 제 소개를 했죠.
+@54
+Mark: I told him how I found him and the company on LinkedIn, and we talked for a few minutes, and we scheduled a follow-up interview, and after the interview, he hired me. | 링크트인에서 그분과 회사를 찾은 이야기를 하고, 몇 분 이야기하고, 다음 면접을 잡았어요. 면접 뒤에 저를 뽑으셨고요. | follow-up=뒤이은
+@65
+Chelsea: Very good. I think [you're going places=넌 크게 될 거야=앞날이 밝다고 칭찬할 때]. | 아주 좋아. 넌 크게 될 것 같아.
+@68
+Chelsea: And the first place you're going is back to your desk to do the weekly supply order. | 가장 먼저 갈 곳은 네 책상이야. 주간 비품 주문을 해야지. | supply order=비품 주문
+Mark: Gee, thanks. | 아이고, 고맙네요.
+end 75
+
+# yt-hPiI44XEKgs-1 | work | tasks | How'd the early shift go?
+c 교대하며 듣는 아침 이야기 | 어린이집에서 일한다. 먼저 일한 동료가 힘든 아침이었다고 한다. 까닭을 묻고 방법을 찾는다. | Oh, I'm so glad you're here. The early shift was terrible!
+@7
+Coworker: Hi, Allie. | 안녕, 앨리.
+@10
+Coworker: [How'd the early shift go?=아침 근무는 어땠어?=일이 어떻게 됐는지 물을 때] | 아침 근무는 어땠어? | shift=근무 시간
+Allie: Terrible. | 끔찍했어.
+Coworker: Why? What happened? | 왜? 무슨 일이야?
+@15
+Allie: Well, Jackie took Brandon's shoes during nap time, and he hid them somewhere and he can't remember where he hid them. | 낮잠 시간에 재키가 브랜던 신발을 가져다 어딘가 숨겼는데, 어디에 숨겼는지 기억을 못 해. | nap=낮잠, hide=숨기다
+@23
+Allie: These kids [drive me crazy=나를 미치게 하다=몹시 힘들게 한다고 말할 때]. | 이 애들 때문에 미치겠어.
+Coworker: Does he do this kind of thing often? | 그 애가 이런 일을 자주 해?
+Allie: Only [every other day=이틀에 한 번=하루걸러 일어나는 일을 말할 때]. | 이틀에 한 번뿐이야.
+@27
+Allie: You wouldn't know 'cause you're new here, but kids are always losing their shoes, their jackets, everything. | 너는 새로 와서 모르겠지만, 애들은 늘 신발이며 겉옷이며 다 잃어버려.
+Coworker: Did you look in his cubby? | 그 애 사물함은 봤어? | cubby=아이 사물함
+Allie: I've looked in all the cubbies. | 사물함은 다 봤어.
+@37
+Coworker: Well, just about time for the kids to go outside. How about this, do Brandon and Jackie wear the same shoe size? | 이제 애들이 밖에 나갈 시간이네. 이건 어때, 브랜던이랑 재키 신발 치수가 같아?
+Allie: Yeah, that's why Jackie took them [in the first place=애초에=처음 까닭을 말할 때]. | 응, 그래서 애초에 재키가 가져간 거야.
+@45
+Coworker: Well, how about Brandon can wear Jackie's shoes outside, and I'll keep Jackie inside with me while he helps me look for Brandon's shoes? | 그럼 브랜던은 재키 신발을 신고 나가고, 재키는 나랑 안에 남아서 브랜던 신발을 같이 찾으면 어때?
+Allie: That's a great idea. | 좋은 생각이야.
+end 53
+
+# yt-hPiI44XEKgs-2 | work | tasks | That's a terrific idea
+c 되풀이되는 문제의 해결책 | 아이들이 물건을 자꾸 잃어버린다. 동료에게 내 생각을 내놓고 설명한다. | The kids keep losing their things. What do you think we should do?
+@66
+Allie: Hey, I see you found Brandon's shoes. | 어, 브랜던 신발 찾았네.
+@73
+Coworker: They were buried in the tub with the Legos. | 레고 통 안에 묻혀 있었어. | buried=묻힌, tub=통
+Allie: That Jackie. [What's with=~은 뭐야?=이상하거나 눈에 띄는 것을 물을 때] the color labels? | 재키도 참. 그 색깔 이름표는 뭐야? | label=이름표
+@79
+Coworker: I was thinking, the kids have labels in all their clothing, but they still lose things [from time to time=이따금=가끔 일어나는 일을 말할 때], right? | 생각해 봤는데, 애들 옷에 다 이름표가 있어도 이따금 물건을 잃어버리잖아.
+Allie: Yeah. | 그렇지.
+@86
+Coworker: Well, maybe it would help if we use color labels for all their items. | 그럼 물건마다 색깔 이름표를 쓰면 도움이 될지도 몰라.
+@90
+Coworker: Kids are big on colors, and even if they can't read the labels so well, they can still recognize the colors. What do you think? | 애들은 색깔을 아주 좋아하고, 글씨는 잘 못 읽어도 색깔은 알아보잖아. 어떻게 생각해? | recognize=알아보다
+@97
+Allie: [I think that's a terrific idea=아주 좋은 생각인 것 같아=남의 생각에 크게 찬성할 때]. I'll go get the kids into their shoes. | 아주 좋은 생각인 것 같아. 가서 애들 신발 신길게. | terrific=아주 좋은
+end 102
+
+# yt-B5U1jC_ZMtI-1 | solve | phone | We want to invite you
+c 전화로 강연 부탁 | 학교 수업에 와서 이야기해 달라고 전화로 부탁한다. 날짜와 시간, 장소를 정한다. | Hello, this is Mrs. Miller. How can I help you?
+@5
+Carlos: Hi, my name is Carlos. I'm a student at Tacoma Community College. [Can I speak with=~와 통화할 수 있을까요?=전화로 사람을 찾을 때] Mrs. Doyle, please? | 안녕하세요, 저는 카를로스예요. 터코마 커뮤니티 칼리지 학생이에요. 도일 선생님과 통화할 수 있을까요?
+@13.5
+Mrs. Doyle: This is Mrs. Doyle. How can I help you? | 제가 도일이에요. 무엇을 도와드릴까요?
+Carlos: My class is learning about careers. [We want to invite you to=~해 주시기를 부탁드리고 싶어요=정중하게 초대할 때] speak to the class. | 저희 반이 직업에 대해 배우고 있어요. 오셔서 이야기해 주시면 좋겠어요. | career=직업
+@22.5
+Mrs. Doyle: Sure, [I'd be happy to=기꺼이 ~할게요=부탁을 반갑게 받아들일 때] meet the students. What is a good time to visit? | 그럼요, 기꺼이 학생들을 만날게요. 언제 가면 좋을까요?
+Carlos: Are you free next Thursday? | 다음 주 목요일에 시간 괜찮으세요?
+@29.8
+Mrs. Doyle: Yes, next Thursday is fine. Is 10:00 okay? | 네, 다음 주 목요일 좋아요. 10시 괜찮아요?
+Carlos: 10:00? Sure. | 10시요? 네.
+@38
+Mrs. Doyle: Great. Where is the school? | 좋아요. 학교는 어디예요?
+Carlos: Our address is 3101 South 43rd Street. | 주소는 사우스 43번가 3101번지예요. | address=주소
+@45.8
+Mrs. Doyle: Okay, so I'll be there next Thursday at 10. | 네, 그럼 다음 주 목요일 10시에 갈게요.
+Carlos: Thank you. See you next week. | 감사합니다. 다음 주에 봬요.
+Mrs. Doyle: You're welcome. Goodbye. | 천만에요. 안녕히 계세요.
+end 56
+
+# yt-opJiN2r7-Gc-1 | solve | school | She's doing well in class
+c 아이 읽기 걱정 상담 | 학부모 상담에 왔다. 상대는 아이의 선생님이고, 아이가 집에서 책을 더 읽어야 한다고 한다. | Thank you for coming in. Your daughter is doing well, but I'm a bit concerned about her reading.
+@2
+Mrs. Kusuma: Hi Mrs. Harris. | 안녕하세요, 해리스 선생님.
+Mrs. Harris: Hi Mrs. Kusuma. Come in. Please, sit down. | 안녕하세요, 쿠수마 씨. 들어오세요. 앉으세요.
+@11
+Mrs. Harris: So, we're here to talk about your daughter, Kali. [She's doing well=잘하고 있어요=아이의 학교생활이나 일이 좋다고 말할 때] in class this year. I'd say she's particularly good at science. | 따님 칼리 이야기를 하려고 모셨어요. 올해 수업을 잘하고 있어요. 특히 과학을 잘해요. | particularly=특히
+@20
+Mrs. Kusuma: That's good to hear. Kali loves looking at the stars. | 반가운 말씀이네요. 칼리는 별 보는 걸 아주 좋아해요.
+Mrs. Harris: Yes, she enjoyed the astronomy unit we did. | 네, 천문학 단원을 재미있어했어요. | astronomy=천문학, unit=단원
+@29
+Mrs. Harris: [I am a bit concerned about=~이 조금 걱정돼요=걱정을 부드럽게 꺼낼 때] her reading, though. She needs extra practice. | 그런데 읽기는 조금 걱정돼요. 연습이 더 필요해요. | extra=추가의
+Mrs. Kusuma: Oh no! Is it very bad? | 어머! 많이 안 좋은가요?
+@37
+Mrs. Harris: No, it's not that bad, but if you can read with her every night at home, that would be very helpful. | 아니요, 그렇게 나쁘진 않아요. 집에서 매일 밤 같이 읽어 주시면 큰 도움이 될 거예요.
+@44
+Mrs. Kusuma: Every night? But, I'm so busy in the evenings. Sometimes I have to work late. | 매일 밤이요? 저녁에는 너무 바빠요. 늦게까지 일할 때도 있고요.
+Mrs. Harris: I understand. | 이해해요.
+@52
+Mrs. Harris: But if you could read with her for even ten minutes a night, I think that would help. Do you think you can do that? | 하룻밤에 10분이라도 같이 읽어 주시면 도움이 될 거예요. 하실 수 있을까요?
+@59
+Mrs. Kusuma: If it's just ten minutes, yes, [I can manage that=그건 할 수 있어요=어렵지만 해낼 수 있다고 답할 때]. Or, her father can. | 10분이면 할 수 있어요. 아니면 아이 아빠가 하고요.
+Mrs. Harris: Great. Was there anything on Kali's report card that you were concerned about? | 좋아요. 칼리 성적표에서 걱정되신 부분이 있나요? | report card=성적표
+end 71
+
+# yt-opJiN2r7-Gc-2 | solve | school | I'll speak with her about it
+c 수업 태도 상담 | 상대는 아이의 선생님이다. 아이의 참여 점수가 낮은 까닭을 묻고 어떻게 할지 이야기한다. | Was there anything on the report card you wanted to ask about?
+@71
+Mrs. Kusuma: Oh yes. I wanted to know why her grade is so low for class participation. | 네. 수업 참여 점수가 왜 그렇게 낮은지 알고 싶었어요. | participation=참여
+@77
+Mrs. Harris: Well, as you know, Mrs. Kusuma, Kali is a very smart girl, but sometimes she doesn't listen very well or [pay attention=집중하다=주의 깊게 듣거나 본다고 말할 때] in class. | 아시다시피 칼리는 아주 똑똑해요. 그런데 가끔 수업 시간에 잘 안 듣거나 집중하지 않아요.
+@87
+Mrs. Harris: That's why her grade is low. | 그래서 점수가 낮아요.
+Mrs. Kusuma: She's a very energetic child. And so smart! | 아주 활발한 아이예요. 정말 똑똑하고요! | energetic=활발한
+@94
+Mrs. Harris: She sure is. But [I would appreciate=~해 주시면 고맙겠어요=정중하게 부탁할 때] you talking to her about trying to focus better and listen to me when I'm speaking. | 정말 그래요. 그런데 더 집중하고, 제가 말할 때 들으라고 이야기해 주시면 고맙겠어요.
+@104
+Mrs. Harris: I think that would help her improve her grade. | 그러면 점수를 올리는 데 도움이 될 거예요.
+Mrs. Kusuma: OK. [I'll speak with her about it=그 일로 아이와 이야기해 볼게요=맡아서 이야기하겠다고 할 때]. | 네. 아이와 이야기해 볼게요.
+@111
+Mrs. Harris: Wonderful, thank you. I appreciate it. Do you have any other questions or concerns about Kali that you'd like to talk about? | 좋아요, 고맙습니다. 칼리에 대해 더 궁금하거나 걱정되는 점이 있으세요?
+@121
+Mrs. Harris: We have plenty of time left. | 시간은 많이 남았어요.
+Mrs. Kusuma: I just want her to do well and be happy. | 그저 아이가 잘하고 행복하면 좋겠어요.
+Mrs. Harris: We want the same for her. | 저희도 같은 마음이에요.
+@128
+Mrs. Harris: I think with the extra reading, and a little more attention paid in class, Kali will be just great. | 책을 더 읽고 수업에 조금 더 집중하면 칼리는 아주 잘할 거예요.
+@134
+Mrs. Kusuma: I'm glad. Thank you very much. I don't have any more questions right now. | 다행이에요. 정말 고맙습니다. 지금은 더 궁금한 게 없어요.
+@140
+Mrs. Harris: Alright. Please call or email me if you ever want to ask anything else. | 네. 더 묻고 싶은 게 있으면 전화나 이메일 주세요.
+@147
+Mrs. Harris: Otherwise, we'll see you again in a couple of months. | 아니면 두어 달 뒤에 다시 봬요.
+Mrs. Kusuma: OK. I'll do that. Thank you Mrs. Harris. | 네, 그럴게요. 고맙습니다, 해리스 선생님.
+@154
+Mrs. Harris: Great to see you, Mrs. Kusuma. Take care. | 만나서 반가웠어요, 쿠수마 씨. 살펴 가세요.
+end 160
+
+# yt-V8eLdbKXGzk-1 | solve | school | Give him their full attention
+c 발표 시작 부탁 | 수업에서 내 발표 차례다. 상대는 선생님이고 무엇을 발표할지 묻는다. | Alright everyone, let's give our next speaker our full attention. What will you be talking about today?
+@3
+Teacher: Hello everyone! Welcome to public speaking. Today's first presenter is Ranjit. | 여러분, 안녕하세요! 말하기 수업에 온 걸 환영해요. 오늘 첫 발표자는 란짓이에요. | presenter=발표자
+@10
+Teacher: And, I would ask everyone to [give him their full attention=그에게 온전히 집중하다=발표를 잘 들어 달라고 할 때]. Chantal, could you [dim the lights=불을 어둡게 하다=조명을 낮춰 달라고 할 때], please? | 모두 집중해서 들어 주세요. 샨탈, 불 좀 어둡게 해 줄래요?
+@24
+Ranjit: The British imposed a lot of unpopular taxes on the American colonists and didn't let them elect representatives to the British government. | 영국은 미국 식민지 사람들에게 반발이 큰 세금을 많이 매겼고, 영국 정부에 보낼 대표를 뽑지 못하게 했습니다. | impose=부과하다, tax=세금, colonist=식민지 주민, elect=뽑다
+@34
+Ranjit: In retaliation, the Americans started to boycott British goods. | 그 보복으로 미국 사람들은 영국 물건을 사지 않기 시작했습니다. | retaliation=보복, boycott=불매 운동을 하다
+@40
+Ranjit: In 1773, Americans in Massachusetts dumped a shipload of British tea into Boston Harbor. | 1773년, 매사추세츠의 미국인들이 배에 가득 실린 영국 차를 보스턴 항구에 쏟아 버렸습니다. | dump=쏟아 버리다, harbor=항구
+@48
+Ranjit: This [became known as=~로 알려지게 되었다=이름이나 별명이 생긴 일을 말할 때] the Boston Tea Party. | 이 일은 보스턴 차 사건으로 알려지게 되었습니다.
+@61
+Ranjit: As punishment, the British imposed laws known as the Intolerable Acts, including the Quartering Act which made Americans let British soldiers live in their homes. | 그 벌로 영국은 '참을 수 없는 법'이라 불린 법들을 시행했는데, 미국인 집에 영국 군인이 살게 하는 법도 있었습니다. | punishment=벌, intolerable=참을 수 없는
+@72
+Ranjit: Some of the American colonies created a Declaration of Rights and Grievances which they sent to Britain. | 몇몇 식민지는 권리와 불만을 적은 선언문을 만들어 영국에 보냈습니다. | declaration=선언, grievance=불만
+@78
+Ranjit: But, the British just sent soldiers to the colonies to put down any rebellion. This [led to=~로 이어졌다=어떤 일의 결과를 말할 때] the first battles of the revolution at Lexington and Concord. | 그러나 영국은 반란을 누르려고 군인을 보냈을 뿐입니다. 이것이 렉싱턴과 콩코드에서 벌어진 독립 전쟁의 첫 전투로 이어졌습니다. | rebellion=반란, battle=전투
+end 92
+
+# yt-V8eLdbKXGzk-2 | solve | school | Make eye contact with
+c 친구 발표에 조언 | 친구가 발표를 마쳤다. 친구가 고칠 점을 알려 달라고 한다. | So, how was my presentation? Be honest. What should I do differently next time?
+@92
+Teacher: Thank you Ranjit. I know it's very hard to give a presentation in front of the entire class. | 고마워요, 란짓. 반 전체 앞에서 발표하는 건 정말 어려운 일이죠. | entire=전체의
+@98
+Teacher: Now, would anyone like to offer Ranjit constructive feedback about his presentation? | 자, 란짓의 발표에 도움이 될 의견을 줄 사람 있나요? | constructive feedback=도움이 되는 의견
+@106
+Teacher: Any tips for what he might [do differently next time=다음에는 다르게 하다=고칠 점을 이야기할 때]? For example, were you all able to hear what Ranjit was saying? | 다음에 다르게 하면 좋을 점이 있을까요? 예를 들어, 란짓이 하는 말이 다 들렸나요?
+@117
+Student: Not really! He needs to speak louder and face the audience. | 별로요! 더 크게 말하고 청중을 봐야 해요. | audience=청중
+Teacher: Yes, great suggestion. Anyone else? | 네, 좋은 의견이에요. 또 있나요? | suggestion=제안
+@126
+Student: He was reading from his paper so it didn't feel like he was really talking to us, you know? | 종이를 보고 읽어서 우리에게 말하는 느낌이 안 들었어요.
+@131
+Teacher: Exactly. It's important, when you're speaking, to look up every sentence or two and [make eye contact with=~와 눈을 맞추다=상대를 보며 말한다고 할 때] someone in the audience. | 맞아요. 말할 때는 한두 문장마다 고개를 들고 청중 한 사람과 눈을 맞추는 게 중요해요.
+@140
+Teacher: Anything else that Ranjit could do to appear more relaxed and feel more confident? | 란짓이 더 편안해 보이고 자신감을 느끼려면 또 뭘 할 수 있을까요? | confident=자신 있는
+@149
+Student: He could smile more. | 더 웃으면 좋겠어요.
+Teacher: Yes! Smiling makes us feel relaxed. Oh, and make sure your phone is off before you speak, next time! | 네! 웃으면 마음이 편해지죠. 아, 그리고 다음에는 말하기 전에 휴대폰을 꼭 꺼 두세요!
+@161
+Teacher: I do have one more suggestion. | 제안이 하나 더 있어요.
+@163
+Teacher: To connect with listeners, it's a great idea to use a personal story or experience as an example. | 듣는 사람과 통하려면 자기 이야기나 경험을 예로 드는 게 좋아요.
+@172
+Teacher: Can you [try that next time=다음에 그렇게 해 보다=새 방법을 권할 때]? | 다음에 그렇게 해 볼래요?
+Ranjit: I think so, yes. Next week, my presentation will be about the causes and effects of stress. | 네, 그럴게요. 다음 주 제 발표는 스트레스의 원인과 영향에 관한 거예요. | cause=원인, effect=영향
+end 181
+
+# yt-V8eLdbKXGzk-3 | solve | school | I know how hard it can be
+c 스트레스 이겨 낸 경험 | 친구가 요즘 스트레스가 심하다고 한다. 내 경험을 들려주며 조언한다. | I'm so stressed these days. I can't sleep, and my grades are going down. Has that ever happened to you?
+@181
+Teacher: We [look forward to=~을 기대하다=앞으로의 일을 기다린다고 말할 때] hearing it! | 기대할게요!
+Teacher: Ranjit is first up again today, and I look forward to his new presentation. | 오늘도 란짓이 첫 차례예요. 새 발표가 기대되네요.
+@195
+Teacher: Jorge, could you dim the lights please? | 호르헤, 불 좀 어둡게 해 줄래요?
+@198
+Ranjit: Good morning! Today, I'd like to talk about the causes and effects of stress and how to cope with stress. | 안녕하세요! 오늘은 스트레스의 원인과 영향, 그리고 스트레스를 다루는 법을 이야기하겠습니다. | cope with=~을 다루다
+skip 204
+@224
+Ranjit: [I know how hard it can be=얼마나 힘든지 저도 알아요=겪어 본 일이라 공감할 때] to deal with stress. Last year, I started working after school to save for college. | 스트레스를 다루는 게 얼마나 힘든지 저도 압니다. 작년에 대학 갈 돈을 모으려고 방과 후에 일을 시작했어요.
+@230
+Ranjit: But, I didn't have time to do homework, and my grades went down. | 그런데 숙제할 시간이 없어서 성적이 떨어졌어요.
+@234
+Ranjit: I [had trouble sleeping=잠을 잘 못 잤다=잠들기 어려웠다고 말할 때], I only ate junk food, and I stopped hanging out with my friends. | 잠을 잘 못 자고, 몸에 안 좋은 음식만 먹고, 친구들도 안 만나게 됐어요. | junk food=몸에 안 좋은 음식
+@241
+Ranjit: Fortunately, I was able to talk with a school counselor to manage my stress. | 다행히 학교 상담 선생님과 이야기하며 스트레스를 다룰 수 있었어요. | counselor=상담 선생님
+@245
+Ranjit: She suggested that I reduce my hours at my job, eat healthy foods, and get some exercise. So I literally started walking home from school and bringing my lunch. | 일하는 시간을 줄이고, 건강하게 먹고, 운동을 하라고 하셨어요. 그래서 정말로 학교에서 집까지 걷고 도시락을 싸기 시작했어요. | reduce=줄이다, literally=말 그대로
+@255
+Ranjit: I also asked my teachers for extra help. Now, I feel better! It's important to recognize when you are stressed and to ask for help. Thank you. | 선생님들께도 도움을 청했고, 이제는 나아졌어요! 스트레스를 받을 때 그걸 알아차리고 도움을 청하는 게 중요합니다. 감사합니다. | recognize=알아차리다
+end 273
+
+# yt-vowdaG_JjN0-1 | solve | school | Can we get started now?
+c 산만한 친구와 시험공부 | 친구와 기말시험을 공부하기로 했는데 친구가 자꾸 휴대폰을 본다. | Oh my gosh, look at this joke my friend just sent me. It's so funny!
+@41
+Student 1: I think we need to study for the final exam now. Don't you? | 이제 기말시험 공부를 해야 할 것 같아. 안 그래? | final exam=기말시험
+Student 2: Umm... uh... yeah. | 음... 어... 응.
+@51
+Student 1: [What's so funny?=뭐가 그렇게 웃겨?=상대가 웃는 까닭을 물을 때] | 뭐가 그렇게 웃겨?
+Student 2: My BFF just sent me this joke on Facebook. Too funny. | 제일 친한 친구가 페이스북으로 농담을 보냈어. 너무 웃겨. | BFF=제일 친한 친구
+@60
+Student 1: So, [can we get started now=이제 시작할까=미루던 일을 시작하자고 할 때]? We really need to study. | 그럼 이제 시작할까? 우리 정말 공부해야 해.
+Student 2: Okey-dokey. There's my friend! He's over there! Does he see me? | 그래그래. 내 친구다! 저기 있어! 날 봤을까?
+@70
+Student 2: I want to say hi. | 인사하고 싶어.
+Student 1: Shush!!! Not now, okay? We need to study. [How about you=네가 ~하는 건 어때?=할 일을 나누거나 권할 때] take half of these review questions? Is that okay? | 쉿! 지금은 안 돼, 알았지? 공부해야 해. 이 복습 문제 절반을 네가 맡으면 어때? 괜찮아? | review=복습
+@78
+Student 2: Sure, I can do that. Oh, my cell phone. | 응, 할 수 있어. 아, 내 휴대폰.
+@83
+Student 2: Hello? Hello? Really? I can't believe it. | 여보세요? 여보세요? 정말? 믿을 수가 없어.
+@90
+Student 1: Excuse me? You're going to need to [take that outside=나가서 하다=시끄러운 통화나 다툼을 밖에서 하라고 할 때]. | 저기요? 그건 나가서 해야지.
+Student 2: I'll be just a second. | 금방 끝나.
+Student 1: Wait! No, stop! We need to study! | 잠깐! 안 돼, 멈춰! 우리 공부해야 해!
+@99
+Student 2: I want to hear everything! | 전부 다 듣고 싶어!
+end 105
+
+# yt-JP8yIKeTR3s-1 | solve | school | I thought the meeting was tomorrow
+c 회의에 안 온 팀원 | 조별 과제 회의에 오지 않은 친구에게 전화했다. 과제는 내일까지다. | Hello? Oh, hey! What's up? I'm at the beach right now!
+@12
+Student 1: Where is he? He's always late... | 어디 있는 거야? 늘 늦는다니까...
+?: Come [hang out with=~와 어울려 놀다=같이 시간을 보내자고 할 때] me, and I'll show you how to be more... laid back, yeah! | 나랑 놀자, 더 느긋해지는 법을 보여 줄게, 좋아! | laid back=느긋한
+@24
+Student 1: I'll call him. | 전화해 볼게.
+Student 2: Hello? | 여보세요?
+@32
+Student 1: Hey dude, where are you? We have a meeting for our group project, for English class. Everyone needs to be here now! | 야, 어디야? 영어 수업 조별 과제 회의가 있잖아. 지금 모두 와 있어야 해! | group project=조별 과제
+@45
+Student 2: Oh, man, [I thought the meeting was tomorrow=회의가 내일인 줄 알았어=날짜를 잘못 알았다고 말할 때]. I'm trying to catch some waves right now! | 아, 회의가 내일인 줄 알았어. 지금 파도 타려는 중이야! | catch a wave=파도를 타다
+Student 1: You need to catch a wave to our team meeting dude! Our project is due tomorrow! | 우리 회의로 오는 파도를 타야지! 과제가 내일까지야! | due=마감인
+@55
+Student 2: Tomorrow? Tomorrow, [that's no good=그건 안 돼=날짜나 제안이 맞지 않을 때]! I want to go to a beach party tonight... | 내일? 내일은 안 돼! 오늘 밤 바닷가 파티에 가고 싶은데...
+@62
+Student 1: Dude? Don't forget this project [counts for=~만큼 차지하다=점수에서 차지하는 몫을 말할 때] fifty percent of our grade. | 야? 이 과제가 성적의 50퍼센트인 거 잊지 마. | grade=성적
+Student 2: About that? Aw man... I'll get to it... | 그거? 아... 할게...
+@72
+Student 2: Dude? This is how I manage my time. I can't hear you! It's really really loud! It's really super extremely loud... | 야? 난 시간을 이렇게 써. 안 들려! 여기 정말 시끄러워! 정말 엄청나게 시끄러워... | manage=관리하다
+@84
+Student 1: Dude? | 야?
+end 88
+
+# yt-U1ChCDTvGFA-1 | solve | school | I need to look at that menu
+c 모든 걸 직접 보려는 팀장 | 학생 행사를 함께 준비한다. 팀장이 내가 맡은 메뉴를 하나하나 다시 보려 한다. | Is that the menu? Let me check it. Everything needs to be perfect.
+@7
+Leader: Let's begin our meeting on the student entertainment committee. I'm already [behind on=~이 밀린=할 일이 밀렸다고 말할 때] the many things I have to do. | 학생 행사 위원회 회의를 시작합시다. 할 일이 벌써 많이 밀렸어요. | committee=위원회
+@17
+Student 1: I have the menu of our student mixer. We have delicious snacks, and lemonade to serve. | 학생 친목회 메뉴를 가져왔어요. 맛있는 간식과 레모네이드를 낼 거예요. | mixer=친목 모임
+Leader: I need to look at that menu. We all want everything to look and taste perfect. | 그 메뉴를 봐야겠어요. 모두 보기에도 맛도 완벽하기를 바라니까요.
+@27
+Student 1: Well okay... | 네, 뭐...
+Leader: You know we just need everything to be perfect. | 모든 게 완벽해야 하잖아요.
+@35
+Leader: [Who's next?=다음은 누구죠?=차례를 넘길 때] | 다음은 누구죠?
+Student 2: Uh... I am? Here's the music list. I think we picked music that students will really like. | 어... 저요? 여기 음악 목록이에요. 학생들이 정말 좋아할 음악으로 고른 것 같아요.
+@43
+Leader: Can I check that list? | 그 목록 좀 확인해도 될까요?
+Student 2: Well... okay. | 음... 네.
+Leader: [Don't worry=걱정 마요=상대를 안심시킬 때], I just want to make sure the songs are perfect. | 걱정 마요, 노래가 완벽한지 확인하려는 것뿐이에요.
+end 53
+
+# yt-U1ChCDTvGFA-2 | solve | school | I have to do it myself
+c 팀에서 나가려는 친구 설득 | 팀장 때문에 지친 친구가 행사 준비를 그만두겠다고 한다. 이야기를 들어 주고 방법을 찾는다. | That's it, I quit! She wants to check every little thing I do!
+@53
+Leader: Who wants to share next? I said, 'who's next'? | 다음에 이야기할 사람? "다음은 누구냐"고 했어요.
+@61
+Student 3: I guess we could talk about the advertising... | 홍보 이야기를 해도 될 것 같은데요... | advertising=홍보
+Leader: Oh yes, the posters. They really need to be perfect. Where are they? | 아, 포스터요. 정말 완벽해야 해요. 어디 있죠?
+@72
+Leader: I want to see [what they look like=어떻게 생겼는지=모양을 보거나 물을 때]. | 어떤 모양인지 보고 싶어요.
+@89
+Student 3: [I quit!=그만둘래요!=더는 못 하겠다고 할 때] | 그만둘래요! | quit=그만두다
+Leader: Some people just don't understand [what it takes to=~하는 데 무엇이 필요한지=필요한 노력을 말할 때] do things right. If I want to do something right, I have to do it myself. | 일을 제대로 하려면 뭐가 필요한지 모르는 사람들이 있어요. 제대로 하려면 내가 직접 해야 해요.
+@99
+Leader: And I always want everything to be perfect. I just don't know where I'm ever going to find the time. | 그리고 난 늘 모든 게 완벽하면 좋겠어요. 대체 어디서 시간을 낼지 모르겠네요.
+end 108

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { meterRequest, recordTokens } from "@/lib/server/meterRequest";
 import { growNews, makeNews } from "@/lib/server/newsMake";
+import { noteRun } from "@/lib/server/newsStore";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -18,11 +19,15 @@ export async function GET(request: NextRequest) {
       void meterRequest(request, op);
       void recordTokens(op, usage);
     };
+    await noteRun({ started: true });
     const made = await makeNews(meter);
+    await noteRun(made);
     // 기사를 만들지 않은 번에는 이미 올린 기사의 새 낱말을 사전에.
     return NextResponse.json(made.stopped ? { ...made, words: await growNews(meter) } : made);
   } catch (error) {
     console.error("[news]", error);
-    return NextResponse.json({ error: error instanceof Error ? error.message.slice(0, 200) : "failed" }, { status: 502 });
+    const why = error instanceof Error ? error.message.slice(0, 200) : "failed";
+    await noteRun({ error: why });
+    return NextResponse.json({ error: why }, { status: 502 });
   }
 }

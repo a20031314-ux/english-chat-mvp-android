@@ -1,0 +1,57 @@
+kind: news
+title: A group of volunteers in Madagascar is dedicated to preserving their national heritage and environment
+author: Miora
+publisher: Global Voices
+year: 2025
+url: https://globalvoices.org/2025/06/01/a-group-of-volunteers-in-madagascar-are-dedicated-to-preserving-their-national-heritage-and-environment/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: environment
+words: basic
+grammar: verbal participle
+date: 2025-06-01
+translator: Miora
+originalUrl: https://mg.globalvoices.org/2025/04/02/174160/
+
+# 
+One day in February, I chanced upon a Facebook post looking for volunteers who wanted to take part in conservation work in the privately run park at Tsarasaotra, also known as “Tsarasaotra Park” or “The Park of the Birds.”
+= 2월 어느 날, 나는 우연히 페이스북 글을 보았다. ‘차라사오트라 공원’ 또는 ‘새들의 공원’이라고도 하는 차라사오트라의 개인 공원에서 자연을 지키는 일에 함께할 자원봉사자를 찾는 글이었다.
+~ volunteers=자원봉사자; conservation=보호; privately=개인이
+* chanced upon=우연히 보았다:찾지 않았는데 눈에 띄었다는 말이에요.
+
+A peaceful haven at the heart of Antananarivo, Madagascar, designated as a RAMSAR site since 2005, the park is a true sanctuary for birds.
+= 마다가스카르 안타나나리보 한복판의 평화로운 쉼터이자 2005년부터 람사르 습지로 지정된 이 공원은, 새들의 진정한 안식처다.
+~ haven=쉼터; designated=지정된; sanctuary=안식처
+* at the heart of=~의 한복판에:가운데이자 중요한 곳이라는 말이에요.
+According to the RAMSAR website and a report on the official website for the Madagascan National Tourist Office in 2024, Tsarasaotra is home to 14 species and subspecies of birds that are indigenous to Madagascar, including the Meller’s duck, an endangered duck species that we were lucky enough to see during our first visit.
+= 람사르 웹사이트와 마다가스카르 국립관광청 공식 웹사이트의 2024년 보고에 따르면, 차라사오트라에는 마다가스카르에만 있는 새 14종과 아종이 산다. 그중 멜러오리는 사라질 위험이 있는 오리인데, 우리는 운 좋게도 첫날 볼 수 있었다.
+~ official=공식의; species=(생물의) 종; subspecies=아종(종을 더 잘게 나눈 것); indigenous=그 땅 본래의; endangered=사라질 위험이 있는
+
+While organizers were initially doubtful that local residents would be interested in volunteering, the person heading the initiative was pleasantly surprised that the advertisement attracted not just a dozen, but nearly 40 volunteers from a variety of backgrounds: biodiversity researchers, tour guides, photographers, translators, university students, and even children showed an interest and enthusiasm for participating and clearing up the park.
+= 행사를 연 사람들은 처음에 주민들이 자원봉사에 관심이 있을지 미심쩍어했다. 그러나 이끄는 사람은, 광고를 보고 열 명 남짓이 아니라 거의 마흔 명이 모인 데에 놀라고 기뻤다. 생물 다양성 연구자, 여행 안내인, 사진작가, 번역가, 대학생, 어린이까지 관심과 열의를 보이며 함께 공원을 치웠다.
+~ organizers=행사를 여는 사람; initially=처음에; doubtful=미심쩍은; residents=주민; initiative=사업, 활동; advertisement=광고; attracted=끌었다; backgrounds=배경; researchers=연구자; enthusiasm=열의
+* pleasantly surprised=뜻밖이라 기쁜:생각보다 좋을 때 써요.
+The volunteers were very different but united by their desire to preserve the environment and limit the impact of human pollution on the natural world.
+= 자원봉사자들은 저마다 아주 달랐지만, 환경을 지키고 사람이 일으킨 오염이 자연에 미치는 영향을 줄이고 싶다는 마음은 하나였다.
+~ united=하나가 된; desire=바람; preserve=지키다; limit=줄이다, 제한하다; impact=영향; pollution=오염
+
+These days, around 10 volunteers actively take part in each session: weeding, removing invasive plants, particularly the water hyacinths and vines, and picking up plastic litter.
+= 요즘은 모일 때마다 자원봉사자 열 명쯤이 부지런히 일한다. 잡초를 뽑고, 부레옥잠과 덩굴 같은 침입 식물을 걷어 내고, 플라스틱 쓰레기를 줍는다.
+~ actively=적극적으로; session=한 번의 모임; weeding=잡초 뽑기; removing=없애는 것; invasive=밖에서 들어와 퍼지는; vines=덩굴; litter=쓰레기
+
+These activities will not be a one-off.
+= 이 활동은 한 번으로 끝나지 않는다.
+~ activities=활동; one-off=한 번뿐인 일
+Instead, the aim is for this to become a long-term project, which will eventually be put in place at other sites.
+= 오히려 오래 이어 가고, 나중에는 다른 곳에서도 하는 것이 목표다.
+~ aim=목표; long-term=오래 이어지는; eventually=나중에는; sites=장소
+* put in place=마련된:제도나 계획을 갖추어 놓는다는 말이에요.
+Through these initiatives, we plan to bring awareness to our fellow residents of the importance of being united, of not waiting to be financed by a large organisation or to unlock funding, and of getting started with whatever resources are available.
+= 이런 활동으로 이웃 주민들에게 알리려고 한다. 하나로 뭉치는 것이 중요하고, 큰 단체가 돈을 대 주거나 지원금이 풀리기를 기다리지 말고, 있는 것으로 시작하는 것이 중요하다는 것을.
+~ awareness=알아차림, 인식; importance=중요함; financed=돈을 지원받은; organisation=단체; unlock=풀다; funding=지원금; resources=자원
+* getting started with=~로 시작하는 것:가진 것으로 일을 벌인다는 말이에요.
+After all, it's better to take baby steps forward than to simply watch the destruction of Madagascar, our beautiful island, over time.
+= 결국, 우리의 아름다운 섬 마다가스카르가 세월 속에 망가지는 것을 그저 지켜보기보다 아기 걸음이라도 내딛는 편이 낫다.
+~ destruction=파괴; simply=그저
+* baby steps=아기 걸음:아주 작지만 조금씩 나아가는 것을 말해요.

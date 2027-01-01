@@ -1,6 +1,6 @@
 "use client";
 
-import { ACT_BUTTON, CALL_BUTTON, GoRow, IconButton, INLINE_BUTTON, LineIcon } from "@/components/Controls";
+import { ACT_BUTTON, CALL_BUTTON, GoRow, ICON_BUTTON, IconButton, LineIcon } from "@/components/Controls";
 import { useEffect, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { RightWithChanges, SaidWithMistakes } from "@/components/RoleplayReview";
@@ -101,6 +101,7 @@ export function CallReplay({
   const [stored, setStored] = useState<StoredReplay | null>(() => (callId ? replayFor(storage(), language, callId) : null));
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const asked = useRef(false);
   const canMake = Boolean(callId) && replayable(said);
 
@@ -108,6 +109,7 @@ export function CallReplay({
     if (asked.current || !canMake) return;
     asked.current = true;
     setLoading(true);
+    setFailed(false);
     const scenes = freshPieces(await fetchScenes({ scenarioId, said, nativeLanguage: locale, level, isPremium }), said);
     setLoading(false);
     if (!scenes.length) {
@@ -122,55 +124,21 @@ export function CallReplay({
 
   if (!canMake && !stored) return null;
 
-  const body = stored ? (
-    <ReplayRow ui={ui} language={language} locale={locale} stored={stored} gender={gender} voice={ownVoice} isPremium={isPremium} onStored={setStored} />
-  ) : loading ? (
-    <p className="mt-2 text-meta text-slate-400">{ui.replayMaking}</p>
-  ) : (
-    <button
-      type="button"
-      data-replay-make
-      onClick={() => void make()}
-      className={`mt-2 ${INLINE_BUTTON}`}    >
-      {failed ? ui.roleplayPracticeRetry : ui.replaySim}
-    </button>
-  );
-
-  return (
-    <section className="shrink-0 border-b border-white/10 px-4 py-2.5" data-call-replay={stored ? "ready" : loading ? "making" : "idle"}>
-      <p className="truncate text-note font-semibold text-ink">{ui.replayTitle}</p>
-      {body}
-    </section>
-  );
-}
-
-type Shared = {
-  ui: UICopy;
-  language: string;
-  locale: LearningLanguageCode;
-  stored: StoredReplay;
-  gender?: TutorGender;
-  voice?: string;
-  isPremium: boolean;
-  onStored: (row: StoredReplay) => void;
-};
-
-/** 대화 시뮬레이션 하나(통화 흐름 그대로 → 한 걸음 더, 2026-11-19) → 장면 연습. 이 폰의 옛 기록(장면 둘)은 첫 장면만. */
-function ReplayRow({ ui, language, locale, stored, gender, voice: ownVoice, isPremium, onStored }: Shared) {
-  const [playing, setPlaying] = useState(false);
-  const scene = stored.scenes[0];
-  if (!scene) return null;
+  const scene = stored?.scenes[0];
+  // 만든 것이 없으면 만들어서 바로 연다. 이 폰의 옛 기록(장면 둘)은 첫 장면만.
+  const open = async () => {
+    if (!stored) await make();
+    setPlaying(true);
+  };
   return (
     <>
-      <div className="mt-2">
-        <GoRow
-          label={ui.replaySim}
-          mark={stored.results[scene.kind] ? <LineIcon name="check" className="size-5 text-good" /> : undefined}
-          data-replay-scene={scene.kind}
-          onClick={() => setPlaying(true)}
-        />
-      </div>
-      {playing ? (
+      <GoRow
+        label={loading ? ui.replayMaking : failed ? ui.roleplayPracticeRetry : ui.replaySim}
+        learned={scene && stored.results[scene.kind] ? ui.learnedMark : undefined}
+        data-call-replay={stored ? "ready" : loading ? "making" : "idle"}
+        onClick={() => void open()}
+      />
+      {playing && stored && scene ? (
         <ReplayPlayer
           ui={ui}
           language={language}
@@ -181,7 +149,7 @@ function ReplayRow({ ui, language, locale, stored, gender, voice: ownVoice, isPr
           isPremium={isPremium}
           onDone={(result) => {
             const next = noteReplayResult(storage(), language, stored.callId, scene.kind, { ...result, at: Date.now() });
-            if (next) onStored(next);
+            if (next) setStored(next);
           }}
           onClose={() => setPlaying(false)}
         />
@@ -313,22 +281,18 @@ function ReplayPlayer({
     setStep(whole ? { at: "whole" } : { at: "end" });
   };
 
-  const results = scene.lines.map((one, at) => (one.who === "me" ? answers[String(at)] : null)).filter(Boolean);
-
   return (
     <FullScreenLayer>
-      <div className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 py-3" data-replay-player={scene.kind}>
-        <span className="min-w-0 flex-1 truncate text-note font-semibold text-white">{ui.replaySim}</span>
-        <button type="button" onClick={onClose} aria-label={ui.guideClose} title={ui.guideClose} className="px-2 text-title text-slate-300">
-          ✕
-        </button>
-      </div>
+      <header className="flex min-h-13 shrink-0 items-center border-b border-line ps-4 pe-1 pt-[env(safe-area-inset-top)]" data-replay-player={scene.kind}>
+        <h2 className="min-w-0 flex-1 truncate text-title font-bold text-ink">{ui.replaySim}</h2>
+        <IconButton name="close" label={ui.billingClose} onClick={onClose} />
+      </header>
       <ol className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
         {shown.map((one, at) => {
           if (one.who === "tutor") {
             return (
               <li key={at} className="me-8 flex">
-                <p dir="auto" className="rounded-2xl bg-white/10 px-3 py-2 text-chat text-white">{one.text}</p>
+                <p dir="auto" className="rounded-2xl bg-surface-raised px-3 py-2 text-chat leading-relaxed text-ink">{one.text}</p>
               </li>
             );
           }
@@ -336,40 +300,34 @@ function ReplayPlayer({
           // 한 줄 전체로 차례엔 그 줄의 답을 위에서 가린다(바로 위 초록 줄을 읽으면 끝 — 2026-11-08 점검 easy-leak).
           const hide = step.at === "whole" && !answers.whole && whole === one;
           return (
-            <li key={at} className="ms-8 rounded-2xl border border-white/15 px-3 py-2">
-              <p className="text-meta text-slate-400">{one.meaning}</p>
+            <li key={at} className="ms-8 rounded-2xl bg-white/10 px-3 py-2">
+              <p className="text-note text-slate-400">{one.meaning}</p>
               {hide ? (
-                <p className="mt-1 text-chat text-slate-500">…</p>
+                <p className="mt-1 text-chat text-slate-400">…</p>
               ) : done ? (
                 <AnswerView ui={ui} target={one.text} answer={done} />
               ) : (
-                <p dir="auto" className="mt-1 text-chat text-white">{blanked(one) ?? "…"}</p>
+                <p dir="auto" className="mt-1 text-chat text-ink">{blanked(one) ?? "…"}</p>
               )}
             </li>
           );
         })}
         {step.at === "whole" && whole ? (
-          <li className="rounded-2xl border border-white/30 px-3 py-2" data-replay-whole>
-            <p className="text-meta font-semibold text-slate-200">{ui.replayWhole}</p>
-            <p className="mt-1 text-chat text-slate-200">{whole.meaning}</p>
+          <li className="flex flex-col gap-1 pt-4" data-replay-whole>
+            <p className="text-note text-slate-400">{ui.replayWhole}</p>
+            <p className="text-title leading-relaxed text-ink">{whole.meaning}</p>
             {answer ? <AnswerView ui={ui} target={whole.text} answer={answer} /> : null}
           </li>
         ) : null}
         {step.at === "end" ? (
-          <li className="py-4 text-center" data-replay-end>
-            <p className="text-title font-semibold tabular-nums text-white">
-              ✓ {results.filter((one) => one!.ok).length}/{results.length}
-              {whole ? ` · ${ui.replayWhole} ${answers.whole?.ok ? "✓" : "✗"}` : ""}
-            </p>
-            {/* 장면 끝 점수 아래 네이티브 하나(끝 화면 — 닫기는 위의 ✕ 하나). */}
-            <div className="mt-4">
-              <NativeAdSlot feedId="results" slotKey={`replay-end-${scene.kind}`} spaced />
-            </div>
+          <li className="py-4" data-replay-end>
+            {/* 끝난 자리의 네이티브 하나 — 맞은 수는 세지 않는다. 닫기는 위의 ✕ 하나. */}
+            <NativeAdSlot feedId="results" slotKey={`replay-end-${scene.kind}`} spaced />
           </li>
         ) : null}
       </ol>
-      <div className="shrink-0 border-t border-white/10 px-4 py-3">
-        {step.at === "end" ? null : target && !answer ? (
+      <div className={step.at === "end" ? "hidden" : "shrink-0 border-t border-line px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3"}>
+        {target && !answer ? (
           typing ? (
             <form
               className="flex gap-2"
@@ -384,10 +342,10 @@ function ReplayPlayer({
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 aria-label={ui.replayType}
-                className="min-w-0 flex-1 rounded-xl border border-white/20 bg-transparent px-3 py-2 text-chat text-white"
+                className="min-h-12 min-w-0 flex-1 rounded-xl bg-white/10 px-3 text-chat text-ink"
               />
-              <button type="submit" className="rounded-xl bg-white/15 px-4 text-note font-semibold text-white">
-                ›
+              <button type="submit" aria-label={ui.askSend} className={ICON_BUTTON}>
+                <LineIcon name="send" />
               </button>
             </form>
           ) : (
@@ -434,18 +392,18 @@ type ReplayAnswer = {
 function AnswerView({ ui, target, answer }: { ui: UICopy; target: string; answer: ReplayAnswer }) {
   const note =
     answer.note === null ? (
-      <p aria-hidden className="mt-2 text-meta text-slate-500">…</p>
+      <p aria-hidden className="mt-2 text-note text-slate-400">…</p>
     ) : answer.note ? (
-      <p className="mt-2 text-meta leading-relaxed text-slate-200" data-replay-note>{answer.note}</p>
+      <p className="mt-2 text-note leading-relaxed text-slate-200" data-replay-note>{answer.note}</p>
     ) : null;
   if (answer.ok) {
     // 판단으로 통과한 내 말(대본과 다름): 내 말 + 수업 말하기와 같은 표시(✓ 자연스러워요 · △ 어색해요 + 더 자연스러운 말, 연결 say-grade).
     if (answer.verdict && answer.heard.trim()) {
       return (
         <>
-          <p dir="auto" className="mt-1 text-chat text-emerald-300">{answer.heard}</p>
+          <p dir="auto" className="mt-1 text-chat text-good">{answer.heard}</p>
           <LineGrade ui={ui} exact={false} unclear={[]} typed={answer.typed} practice={{ good: true, note: answer.note ?? "", verdict: answer.verdict, ...(answer.better ? { better: answer.better } : {}) }} />
-          <p dir="auto" className="mt-1 text-meta text-slate-500">{target}</p>
+          <p dir="auto" className="mt-1 text-note text-slate-400">{target}</p>
           {note}
         </>
       );
@@ -455,8 +413,8 @@ function AnswerView({ ui, target, answer }: { ui: UICopy; target: string; answer
     const differs = Boolean(mine) && mine.toLocaleLowerCase() !== target.trim().toLocaleLowerCase();
     return (
       <>
-        <p dir="auto" className="mt-1 text-chat text-emerald-300">✓ {differs ? mine : target}</p>
-        {differs ? <p dir="auto" className="mt-1 text-meta text-slate-500">{target}</p> : null}
+        <p dir="auto" className="mt-1 text-chat text-good">✓ {differs ? mine : target}</p>
+        {differs ? <p dir="auto" className="mt-1 text-note text-slate-400">{target}</p> : null}
         {note}
       </>
     );
@@ -472,8 +430,8 @@ function AnswerView({ ui, target, answer }: { ui: UICopy; target: string; answer
       <p dir="auto" className="mt-1 text-chat text-slate-100" data-replay-right>
         {mark ? <RightWithChanges said={answer.heard} right={right} /> : right}
       </p>
-      <div className="mt-2 rounded-xl bg-white/5 p-3" data-replay-said>
-        <p className="text-meta text-slate-500">{answer.typed ? ui.reviewMySentence : ui.roleplayPracticeHeard}</p>
+      <div className="mt-2" data-replay-said>
+        <p className="text-note text-slate-400">{answer.typed ? ui.reviewMySentence : ui.roleplayPracticeHeard}</p>
         <p dir="auto" className="mt-1 text-chat text-slate-200">
           {mark ? <SaidWithMistakes said={answer.heard} right={right} /> : answer.heard}
         </p>

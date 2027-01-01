@@ -19,9 +19,8 @@ export function ExpressionInsightProvider({
   const value = useMemo(
     () => ({
       open: insight.open,
-      analyzeLabel: ui.insightAnalyze,
     }),
-    [insight.open, ui.insightAnalyze],
+    [insight.open],
   );
 
   return (

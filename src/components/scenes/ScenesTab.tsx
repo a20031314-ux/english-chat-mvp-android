@@ -1,20 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { LEARNED_TEXT, LearnedMark } from "@/components/Controls";
+import { useEffect, useState } from "react";
+import { GoRow, LEARNED_TEXT, LearnedMark, ViewTabs } from "@/components/Controls";
+import { Plain } from "@/components/exam/opic/ExamParts";
+import { FullScreenLayer } from "@/components/FullScreenLayer";
+import { ClipRow } from "@/components/scenes/SceneParts";
 import { ScenePlayer } from "@/components/scenes/ScenePlayer";
-import { TabTitle } from "@/components/TabIcons";
+import { onAppIntent, takeAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
 import { onExamRecords } from "@/lib/exam/marks";
-import { CLIPS, clipOf, GROUPS, openClip, PURPOSES, readPlace, stillOf, type Group, type Purpose } from "@/lib/scenes/scenes";
+import { clipOf, clipsOf, GROUPS, openClip, readPlace, SCENE_PURPOSES, stillOf, type Clip, type Group, type Purpose } from "@/lib/scenes/scenes";
+import { studiedDay } from "@/lib/studied";
+import { useStudied } from "@/lib/useStudied";
 
 /**
- * 영상 회화 탭(영어만) — 맨 위 큰 그림 하나가 지금 볼 영상(보던 것, 없으면 첫 영상), 아래로 분야를 고르면(처음엔 보던 영상의 분야) 작은 묶음마다 그림 줄.
+ * 영상 학습 탭(영어만) — 맨 위 큰 그림 하나가 지금 볼 영상(보던 것, 없으면 첫 영상), 아래는 [장면 | 표현] 두 갈래(처음엔 보던 영상의 쪽).
+ * 장면은 분야마다 묶음 카드 한 줄, 표현은 관용 표현 묶음 카드. 묶음을 누르면 그 안의 영상 목록.
  * 제목은 그 영상에 나오는 말을 영어 그대로, 본 영상은 학습함 표시. 점수·개수·진척 표시는 두지 않는다.
+ * onOld가 있으면(숨기기 전부터 구독 중인 사람) 맨 위 줄로 옛 영상 학습을 연다.
  */
-export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
+export function ScenesTab({ ui, locale, onOld }: { ui: UICopy; locale: Locale; onOld?: () => void }) {
   const [place, setPlace] = useState(readPlace);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<{ id: string; s?: number } | null>(() => takeAppIntent("openScene", ({ id }) => clipOf(id) !== null));
+  const [group, setGroup] = useState<Group | null>(null);
   const names: Record<Purpose, string> = { daily: ui.purposeDaily, solve: ui.purposeSolve, work: ui.purposeWork, travel: ui.selfUseTravel, interview: ui.purposeInterview, idiom: ui.notebookIdioms };
   const groupNames: Record<Group, string> = {
     home: ui.sceneGroupHome,
@@ -25,6 +33,7 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     favors: ui.sceneGroupFavors,
     health: ui.sceneGroupHealth,
     learning: ui.sceneGroupLearning,
+    school: ui.sceneGroupSchool,
     first: ui.sceneGroupFirst,
     plans: ui.sceneGroupPlans,
     news: ui.sceneGroupNews,
@@ -40,7 +49,8 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     depart: ui.sceneGroupDepart,
     sights: ui.sceneGroupSights,
     local: ui.sceneGroupLocal,
-    interview: ui.purposeInterview,
+    answers: ui.sceneGroupAnswers,
+    interview: ui.sceneGroupJobHunt,
     nerves: ui.sceneIdiomNerves,
     joy: ui.sceneIdiomJoy,
     upset: ui.sceneIdiomUpset,
@@ -58,96 +68,96 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     trouble: ui.sceneIdiomTrouble,
     money: ui.sceneIdiomMoney,
   };
+  const now = clipOf(place.id)!;
+  const [side, setSide] = useState<"scenes" | "idiom">(now.purpose === "idiom" ? "idiom" : "scenes");
+  // 계정에서 받은 것이 들어오면 다시 읽는다.
+  useEffect(() => onExamRecords((event) => (event === "synced" ? setPlace(readPlace()) : undefined)), []);
+  useEffect(
+    () =>
+      onAppIntent("openScene", ({ id, s }) => {
+        if (clipOf(id)) setOpen({ id, s });
+      }),
+    [],
+  );
   const close = () => {
     setOpen(null);
     setPlace(readPlace());
   };
-  // 계정에서 받은 것이 들어오면 다시 읽는다.
-  useEffect(() => onExamRecords((event) => (event === "synced" ? setPlace(readPlace()) : undefined)), []);
-  const now = clipOf(place.id)!;
-  const scroller = useRef<HTMLDivElement>(null);
-  const purposes = useRef<HTMLElement>(null);
-  // 보던 분야가 줄 끝에 있으면 처음부터 보이게 옆으로 민다.
-  useEffect(() => {
-    const nav = purposes.current!.getBoundingClientRect();
-    const on = purposes.current!.querySelector("[aria-pressed=true]")!.getBoundingClientRect();
-    purposes.current!.scrollBy({ left: on.left + on.width / 2 - nav.left - nav.width / 2 });
-  }, []);
-  const [purpose, setPurpose] = useState<Purpose>(now.purpose);
   // 연 영상이 다음에 이어 볼 영상.
   const start = (id: string) => {
     openClip(id);
-    setOpen(id);
+    setOpen({ id });
   };
+  const seen = (clip: Clip) => place.seen.includes(clip.id);
+  const studied = useStudied();
+  const dayOf = (clip: Clip) => studiedDay(studied("clip", clip.id)?.last ?? 0, locale);
+  const groupCard = (one: Group) => (
+    <ImageCard key={one} data-group={one} still={clipsOf(one)[0]!.id} name={groupNames[one]} learned={clipsOf(one).every(seen) ? ui.learnedMark : undefined} onClick={() => setGroup(one)} />
+  );
 
   return (
-    <div className="tb-panel flex h-full min-h-0 flex-col overflow-hidden rounded-2xl">
-      <header className="flex shrink-0 items-center border-b border-line px-4 py-3">
-        <TabTitle tab="scenes" label={ui.homeTabScenes} />
-      </header>
-      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto pb-6">
-        <div className="mx-auto flex max-w-3xl flex-col gap-7">
-          <button type="button" data-scene-now={now.id} onClick={() => start(now.id)} className="relative block w-full text-start">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={stillOf(now.id)} alt="" className="aspect-[16/10] w-full object-cover sm:aspect-[64/27]" />
-            <span className="absolute inset-x-0 bottom-0 flex items-end gap-4 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-4 pb-4 pt-16">
-              <span dir="ltr" lang="en" className="min-w-0 flex-1 text-heading font-semibold text-white rtl:text-end">
-                {now.say}
-              </span>
-              <span aria-hidden className="tb-btn grid h-14 w-14 shrink-0 place-items-center rounded-full ps-1 text-heading">▶</span>
+    <div aria-label={ui.homeTabVideo} className="h-full min-h-0 overflow-y-auto pb-6">
+      <div className="mx-auto flex max-w-3xl flex-col">
+        {onOld ? <div className="px-4"><GoRow data-video-old label={ui.videoOldTitle} onClick={onOld} /></div> : null}
+        <button type="button" data-scene-now={now.id} onClick={() => start(now.id)} className="relative block w-full text-start">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={stillOf(now.id)} alt="" className="aspect-[5/3] w-full object-cover sm:aspect-[64/27]" />
+          <span className="absolute inset-x-0 bottom-0 flex items-end gap-4 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-4 pb-4 pt-16">
+            <span dir="ltr" lang="en" className="min-w-0 flex-1 text-focus font-bold text-white rtl:text-end">
+              {now.say}
             </span>
-          </button>
-
-          <div className="flex flex-col gap-6">
-            <nav ref={purposes} className="sticky top-0 z-10 flex gap-6 overflow-x-auto border-b border-line bg-canvas px-4">
-              {PURPOSES.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  data-purpose={id}
-                  aria-pressed={id === purpose}
-                  onClick={(event) => {
-                    setPurpose(id);
-                    // 아래까지 내려가 있었으면 새 분야의 첫 묶음부터 보이게.
-                    const nav = event.currentTarget.parentElement!;
-                    scroller.current!.scrollTop -= nav.getBoundingClientRect().top - nav.parentElement!.getBoundingClientRect().top;
-                    event.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-                  }}
-                  className={`min-h-12 shrink-0 whitespace-nowrap border-b-2 text-body ${id === purpose ? "border-platinum font-semibold text-ink" : "border-transparent text-slate-500"}`}
-                >
-                  {names[id]}
-                </button>
-              ))}
-            </nav>
-            {GROUPS[purpose].map((group: Group) => (
-              <section key={group} data-group={group} className="flex flex-col gap-3">
-                {GROUPS[purpose].length > 1 ? <h2 className="px-4 text-title font-semibold text-ink">{groupNames[group]}</h2> : null}
-                <ol className="flex snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-1">
-                  {CLIPS.filter((clip) => clip.group === group).map((clip) => {
-                    const seen = place.seen.includes(clip.id);
-                    return (
-                      <li key={clip.id} className="w-52 shrink-0 snap-start">
-                        <button type="button" data-clip={clip.id} onClick={() => start(clip.id)} className="block w-full text-start">
-                          <span className="relative block">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={stillOf(clip.id)} alt="" loading="lazy" className={`aspect-video w-full rounded-xl object-cover ${seen ? "opacity-50" : ""}`} />
-                            {seen ? <LearnedMark label={ui.learnedMark} className="absolute end-2 top-2" /> : null}
-                          </span>
-                          <span dir="ltr" lang="en" className={`mt-2 block text-body rtl:text-end ${seen ? LEARNED_TEXT : "text-slate-200"}`}>
-                            {clip.say}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ol>
+            <span aria-hidden className="grid size-13 shrink-0 place-items-center rounded-full bg-act ps-1 text-heading text-white">▶</span>
+          </span>
+        </button>
+        <div className="sticky top-0 z-10 bg-canvas">
+          <ViewTabs big wide mark="scene-side" label={ui.homeTabVideo} value={side} onPick={setSide} tabs={[{ id: "scenes", name: ui.sceneSideScenes }, { id: "idiom", name: ui.partExpression }]} />
+        </div>
+        {side === "idiom" ? (
+          <div className="grid grid-cols-2 gap-x-3 gap-y-6 px-4 pt-5 sm:grid-cols-3">{GROUPS.idiom.map(groupCard)}</div>
+        ) : (
+          <div className="flex flex-col gap-8 pt-5">
+            {SCENE_PURPOSES.map((purpose) => (
+              <section key={purpose} data-purpose={purpose} className="flex flex-col gap-3">
+                <h2 className="px-4 text-title font-bold text-ink">{names[purpose]}</h2>
+                <div className="flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 *:w-39 *:shrink-0 *:snap-start">
+                  {GROUPS[purpose].map(groupCard)}
+                </div>
               </section>
             ))}
           </div>
-          <p className="px-4 text-caption text-slate-500" dir="ltr">VOA Learning English</p>
-        </div>
+        )}
+        <p className="px-4 pt-8 text-note text-slate-400" dir="ltr">VOA Learning English</p>
       </div>
-      {open ? <ScenePlayer start={open} ui={ui} locale={locale} onClose={close} /> : null}
+      {group ? (
+        <FullScreenLayer>
+          <Plain title={groupNames[group]} back={ui.guideClose} inner onBack={() => setGroup(null)}>
+            <ol className="flex flex-col gap-5">
+              {clipsOf(group).map((clip) => (
+                <li key={clip.id}>
+                  <ClipRow clip={clip} learned={seen(clip) ? ui.learnedMark : undefined} day={dayOf(clip)} onClick={() => start(clip.id)} />
+                </li>
+              ))}
+            </ol>
+          </Plain>
+        </FullScreenLayer>
+      ) : null}
+      {open ? <ScenePlayer start={open.id} line={open.s} ui={ui} locale={locale} onClose={close} /> : null}
     </div>
+  );
+}
+
+/** 그림과 이름 — 묶음 하나. */
+function ImageCard({ still, name, learned, onClick, ...data }: { still: string; name: string; /** 다 본 것이면 `ui.learnedMark`. */ learned?: string; onClick: () => void; [key: `data-${string}`]: string | undefined }) {
+  return (
+    <button type="button" {...data} onClick={onClick} className="block w-full self-start text-start">
+      <span className="relative block">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={stillOf(still)} alt="" loading="lazy" className={`aspect-video w-full rounded-xl object-cover ${learned ? "opacity-50" : ""}`} />
+        {learned ? <LearnedMark label={learned} className="absolute start-2 top-2" /> : null}
+      </span>
+      <span dir="auto" className={`mt-2 block text-chat font-semibold ${learned ? LEARNED_TEXT : "text-ink"}`}>
+        {name}
+      </span>
+    </button>
   );
 }
