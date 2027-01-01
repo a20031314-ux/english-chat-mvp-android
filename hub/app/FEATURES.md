@@ -220,7 +220,7 @@
 - 공용: 홈·기록 탭 틀 — `studyMap/StudyMapTab.tsx`
 - 공용: 화면 덮는 층 — `FullScreenLayer.tsx`
 
-## 이름 정리할 것 — 같은 말을 쓰는 다른 문구 키 (19)
+## 이름 정리할 것 — 같은 말을 쓰는 다른 문구 키 (18)
 
 > `node scripts/check-copy-keys.mjs`가 찾는다. 같은 기능이면 한 키로 합치고, 다른 기능이면 이름을 바꾼다. 고치면 `--write`로 기준을 줄인다. 새로 생기면 CI가 실패한다.
 
@@ -233,12 +233,11 @@
 - "문법" — `notebookGrammar`, `partGrammar`
 - "문장" — `inspectTabSentence`, `videoLearnSessionLines`
 - "문장구조" — `amountFrames`, `framesTitle`
-- "번역" — `chatReading`, `roleplayTranslations`, `translate`, `translation`
+- "번역" — `chatReading`, `translate`, `translation`
 - "사람" — `homeTabPeople`, `topicPeople`
 - "쓰기" — `replayType`, `tlWrite`
 - "여행" — `discoverTopicTravel`, `selfUseTravel`
 - "예문" — `dictionaryExample`, `example`
-- "" — `exploreMeaningHere`, `insightInSentence`
 - "읽기" — `discoverOpenRead`, `discoverTypeReading`
 - "자막" — `discoverCaptionsLabel`, `roleplayCaptions`
 - "표현" — `partExpression`, `reportStatExpressions`, `vocabFilterPhrases`
