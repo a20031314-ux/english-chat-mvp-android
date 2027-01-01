@@ -1,0 +1,237 @@
+kind: general
+title: A Delicious Story Made of Chocolate
+author: Rodriguez-Medina C, Escobar S, Caro-Quintero A and Yockteng R
+year: 2020
+source: Frontiers for Young Minds
+url: https://doi.org/10.3389/frym.2020.00033
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 3
+topic: culture
+words: academic
+grammar: compare passive participle
+
+# Where Does Chocolate Come From?
+Chocolate is obtained from the transformation process of beans extracted from the fruit of a tree called Theobroma cacao.
+= 초콜릿은 테오브로마 카카오라는 나무의 열매에서 꺼낸 콩을 여러 과정으로 바꾸어 얻는다.
+~ obtained=얻은; transformation=바꿈, 변화; process=과정; beans=콩; extracted=꺼낸
+Cacao beans are removed from yellow or deep red fruit pods harvested from cacao trees and are transformed into chocolate through several processes, such as fermentation, drying, and roasting.
+= 카카오 콩은 나무에서 거둔 노랗거나 짙붉은 꼬투리 열매에서 꺼내, 발효, 건조, 볶기 같은 여러 과정을 거쳐 초콜릿이 된다.
+~ removed=꺼낸; pods=꼬투리; harvested=거둔; transformed=바뀐; fermentation=발효; drying=말리기; roasting=볶기
+The chocolate flavor is influenced by different factors: the cacao genotype, the growing conditions of the cacao trees, and how the beans are treated after harvest.
+= 초콜릿의 맛은 여러 요인의 영향을 받는다. 카카오의 유전자형, 나무가 자란 조건, 수확한 뒤 콩을 다룬 방식이다.
+~ flavor=맛; influenced=영향받는; factors=요인; genotype=유전자형; conditions=조건; treated=다룬; harvest=수확
+Cacao originated in the Amazon region of South America which has the highest genetic diversity of the species.
+= 카카오는 남아메리카의 아마존 지역에서 비롯되었고, 이곳은 이 종의 유전적 다양성이 가장 높다.
+~ originated=비롯되었다; region=지역; genetic=유전의; diversity=다양성; species=종
+Cacao played an important role in the history of some pre-Hispanic indigenous civilizations and was taken to Europe by the Spaniards who came to the American continent.
+= 카카오는 에스파냐 사람들이 오기 전 몇몇 원주민 문명의 역사에서 중요한 몫을 했고, 아메리카 대륙에 온 에스파냐 사람들이 유럽으로 가져갔다.
+~ role=몫, 역할; pre-hispanic=에스파냐 사람이 오기 전의; indigenous=원주민의; civilizations=문명; spaniards=에스파냐 사람들; continent=대륙
+
+Theobroma cacao played an important role in the social and political organization of several pre-Hispanic indigenous civilizations from Central Mexico through Belize, Guatemala, El Salvador, Honduras, Nicaragua, and Northern Costa Rica, that used to live in the Mesoamerican region before the arrival of Spanish explorers.
+= 테오브로마 카카오는 에스파냐 탐험가들이 도착하기 전 메소아메리카 지역에 살던 여러 원주민 문명의 사회 조직과 정치 조직에서 중요한 몫을 했다. 그 지역은 멕시코 중부에서 벨리즈, 과테말라, 엘살바도르, 온두라스, 니카라과를 거쳐 코스타리카 북부에 이른다.
+~ role=몫, 역할; political=정치의; organization=조직; indigenous=원주민의; civilizations=문명; region=지역; arrival=도착; explorers=탐험가
+In pre-Hispanic Mesoamerica, cacao was a sign of wealth and power.
+= 에스파냐 사람들이 오기 전 메소아메리카에서 카카오는 부와 힘의 표시였다.
+~ sign=표시; wealth=부
+Archaeological studies have found some interesting things about the consumption of chocolate in ancient societies.
+= 고고학 연구는 고대 사회의 초콜릿 소비에 대해 흥미로운 사실을 몇 가지 알아냈다.
+~ archaeological=고고학의; consumption=소비; ancient=고대의; societies=사회
+For instance, for the indigenous people of the Late Classic Maya Period, drinking chocolate was associated with important events, such as political alliances, marriage arrangements, and civic agreements between individuals.
+= 예를 들어 고전기 후기 마야의 원주민에게 초콜릿을 마시는 일은 정치 동맹, 혼인 약속, 사람 사이의 공적인 합의 같은 중요한 일과 이어져 있었다.
+~ instance=예; indigenous=원주민의; period=시기; associated=관련된; alliances=동맹; arrangements=약속, 준비; civic=시민의; agreements=합의; individuals=개인
+Cacao beans also became a precious form of currency for commercial transactions.
+= 카카오 콩은 거래에 쓰는 귀한 돈이 되기도 했다.
+~ precious=귀한; form=형태; currency=돈, 화폐; commercial=상업의; transactions=거래
+The evidence suggests that T. cacao was used in funeral rituals, to feed those who began their journey toward the afterlife.
+= 증거에 따르면 카카오는 장례 의식에서, 저세상으로 길을 떠나는 이들의 먹을거리로도 쓰였다.
+~ evidence=증거; suggests=내비치다; funeral=장례; rituals=의식; afterlife=저세상
+This hypothesis is supported by cacao seeds found in burial caves.
+= 이 가설은 무덤 동굴에서 발견된 카카오 씨앗이 뒷받침한다.
+~ hypothesis=가설; supported=뒷받침된; seeds=씨앗; burial=매장; caves=동굴
+In the case of the Aztec empire, drinking chocolate became a symbol of political power and social prestige contributing to the birth of the elites, a small group of people who held political and economic power.
+= 아즈텍 제국에서는 초콜릿을 마시는 것이 정치권력과 사회적 위신의 상징이 되어, 정치와 경제의 힘을 쥔 작은 무리인 엘리트층이 생겨나는 데 한몫했다.
+~ empire=제국; symbol=상징; political=정치의; prestige=위신; contributing=이바지하는; birth=탄생; elites=엘리트층; economic=경제의
+* In the case of=~의 경우에는:여럿 가운데 하나를 들어 말할 때 써요.
+
+# How Did Cacao Arrive in Europe?
+The Spaniards who came to the American continent enslaved the people living there and demanded cacao beans as payment.
+= 아메리카 대륙에 온 에스파냐 사람들은 그곳에 살던 사람들을 노예로 삼고, 카카오 콩을 바치라고 요구했다.
+~ spaniards=에스파냐 사람들; enslaved=노예로 삼았다; demanded=요구했다; payment=지불
+Because cacao was a symbol of wealth and social status in the Mesoamerican indigenous civilizations, the Spaniards were attracted to the most cacao-producing regions.
+= 메소아메리카 원주민 문명에서 카카오는 부와 사회적 지위의 상징이었기에, 에스파냐 사람들은 카카오가 가장 많이 나는 지역에 끌렸다.
+~ symbol=상징; wealth=부; status=지위; indigenous=원주민의; civilizations=문명; attracted=끌린; cacao-producing=카카오를 생산하는; regions=지역
+After the arrival of the Spaniards, the production of cacao continued for a long time in the hands of the local people, who had to increase production to pay their tribute to the Spaniards and still have enough cacao to sell.
+= 에스파냐 사람들이 온 뒤에도 카카오 생산은 오랫동안 현지 사람들의 손에 있었다. 그들은 에스파냐 사람들에게 공물을 바치고도 팔 카카오가 남도록 생산을 늘려야 했다.
+~ arrival=도착; production=생산; local=현지의; increase=늘리다; tribute=공물
+
+The first cacao trees grown outside the Americas were established in Africa in 1590 by the Spaniards, in what is now known as Equatorial Guinea, a former Spanish colony.
+= 아메리카 밖에서 처음 기른 카카오나무는 1590년 에스파냐 사람들이 아프리카에 심은 것으로, 지금은 적도 기니로 알려진, 한때 에스파냐 식민지였던 곳이다.
+~ established=자리 잡은; former=예전의; colony=식민지
+Chocolate consumption expanded from Spain to Italy and later to France and England.
+= 초콜릿 소비는 에스파냐에서 이탈리아로, 나중에는 프랑스와 영국으로 퍼졌다.
+~ consumption=소비; expanded=퍼졌다
+Initially, cacao was used to prepare a drink that was consumed in the great aristocratic courts.
+= 처음에 카카오는 큰 귀족 궁정에서 마시는 음료를 만드는 데 쓰였다.
+~ initially=처음에; prepare=만들다; consumed=마신; aristocratic=귀족의; courts=궁정
+
+Cameroon and Ghana were the first cacao growers in mainland Africa, from the late 1870s.
+= 아프리카 본토에서는 1870년대 말부터 카메룬과 가나가 처음으로 카카오를 길렀다.
+~ growers=기르는 곳, 재배자; mainland=본토
+Today, the highest production of cacao occurs in the Ivory Coast, Ghana, and Indonesia.
+= 오늘날 카카오가 가장 많이 나는 곳은 코트디부아르, 가나, 인도네시아다.
+~ production=생산; occurs=일어나다
+It is very interesting that, even though cacao originated in the tropical area of the Americas and the greatest diversity of cacao plants is found there, the main producers of cacao today are the African countries!
+= 카카오가 아메리카의 열대 지역에서 비롯되었고 그곳에 카카오나무의 종류가 가장 많은데도, 오늘날 주된 생산지는 아프리카 나라들이라니 아주 흥미롭다!
+~ originated=비롯되었다; tropical=열대의; diversity=다양성; producers=생산지
+* even though=~인데도:사실과 어긋나 보이는 일을 이을 때 써요.
+
+# Is All Cacao the Same?
+Cacao originated in the Amazon region of South America.
+= 카카오는 남아메리카의 아마존 지역에서 비롯되었다.
+~ originated=비롯되었다; region=지역
+Since its origin, cacao has evolved into different types as it has grown in different geographical populations.
+= 처음 생겨난 뒤로 카카오는 여러 지역의 집단으로 나뉘어 자라며 여러 종류로 진화했다.
+~ origin=생겨난 때, 기원; evolved=진화한; geographical=지리의; populations=집단
+Two populations of cacao, with different origins, were initially thought to exist: one from Central America and the other from South America.
+= 처음에는 카카오에 기원이 다른 두 집단이 있다고 생각했다. 하나는 중앙아메리카, 다른 하나는 남아메리카에서 왔다고 보았다.
+~ populations=집단; origins=기원; initially=처음에; exist=존재하다
+These two groups were initially recognized as two subspecies, called cacao and sphaerocarpum, which were also recognized as the two cacao types most commonly known as Criollo and Forastero, respectively.
+= 이 두 무리는 처음에 카카오와 스파에로카르품이라는 두 아종으로 나뉘었는데, 각각 크리오요와 포라스테로라는 이름으로 가장 널리 알려진 두 종류이기도 하다.
+~ initially=처음에; recognized=인정된; subspecies=아종; commonly=흔히; respectively=각각
+These subspecies differed not only in where they grew, but also differed in some of their morphological features.
+= 이 아종들은 자라는 곳뿐 아니라 생김새의 몇 가지 특징도 달랐다.
+~ subspecies=아종; differed=달랐다; morphological=생김새의; features=특징
+* not only in where they grew, but also=자라는 곳뿐 아니라 ~도:not only A but also B는 A뿐 아니라 B도라는 말이에요.
+The crossing between Criollo and Forastero trees gave rise to a third type, known as Trinitario.
+= 크리오요와 포라스테로 나무가 섞여 트리니타리오라는 세 번째 종류가 생겼다.
+~ crossing=섞임, 교배
+* gave rise to=~을 생겨나게 했다:어떤 결과를 낳았다는 말이에요.
+Now we know that Criollo, as well as other cacao types, came from an ancestral population in South America, and only spread into Central America when humans migrated there.
+= 이제 우리는 크리오요도 다른 카카오처럼 남아메리카의 조상 집단에서 왔고, 사람이 중앙아메리카로 옮겨 갈 때 비로소 그곳에 퍼졌다는 것을 안다.
+~ ancestral=조상의; population=집단; spread=퍼졌다; migrated=옮겨 갔다
+We also now know that cacao can be divided not only in two or three groups, but into more than 10 different genetic groups.
+= 또한 카카오는 두세 무리가 아니라 열 가지가 넘는 유전 집단으로 나눌 수 있다는 것도 안다.
+~ divided=나뉜; genetic=유전의
+
+Chocolate flavor is influenced by different factors: the cacao variety (called the genotype), the growing conditions of the cacao trees, how the beans are treated post-harvest, the fermentation and drying processes, as well as the processing of the beans into chocolate, in which roasting has a special effect on flavor.
+= 초콜릿의 맛은 여러 요인의 영향을 받는다. 카카오의 품종(유전자형), 나무가 자란 조건, 수확한 뒤 콩을 다룬 방식, 발효와 건조 과정, 그리고 콩을 초콜릿으로 만드는 가공이다. 가공 중에서는 볶기가 맛에 특별한 영향을 준다.
+~ flavor=맛; influenced=영향받는; factors=요인; variety=품종; genotype=유전자형; conditions=조건; post-harvest=수확한 뒤에; fermentation=발효; processing=가공; roasting=볶기; effect=영향
+
+The cacao genotype determines the type and concentration of chemical compounds stored inside the seed, known as flavor precursors, such as the carbohydrates and proteins that are generated during fermentation.
+= 카카오의 유전자형은 씨앗 속에 쌓이는 화합물의 종류와 농도를 정한다. 발효하는 동안 생기는 탄수화물과 단백질 같은 이 물질을 맛 전구체라고 한다.
+~ genotype=유전자형; determines=정하다; concentration=농도; chemical=화학의; compounds=화합물; stored=쌓인; carbohydrates=탄수화물; proteins=단백질; generated=생긴; fermentation=발효
+* flavor precursors=맛 전구체:나중에 맛으로 바뀌는, 맛의 바탕이 되는 물질이에요.
+The flavor precursors play a big role in the final flavor and aroma of chocolate.
+= 맛 전구체는 초콜릿의 마지막 맛과 향에 큰 몫을 한다.
+~ precursors=전구체; role=몫, 역할; final=마지막의; aroma=향
+The typical chocolate flavor is generated once the flavor precursors are transformed, during the roasting of the cacao beans, into key compounds that, also depending on the genotype can have flowery, chocolate, caramel, sweaty, nutty, or fruity notes.
+= 초콜릿다운 맛은, 카카오 콩을 볶는 동안 맛 전구체가 핵심 화합물로 바뀌면서 생긴다. 이 화합물은 유전자형에 따라 꽃, 초콜릿, 캐러멜, 땀, 견과, 과일 같은 향을 낼 수 있다.
+~ typical=전형적인; generated=생긴; precursors=전구체; transformed=바뀐; roasting=볶기; key=핵심; compounds=화합물; genotype=유전자형; flowery=꽃 같은; caramel=캐러멜; sweaty=땀 같은; nutty=견과 같은; fruity=과일 같은; notes=(은은한) 향, 맛
+
+The transformation of cacao beans into chocolate includes several processes, such as fermentation and drying, which are carried out by the producer on the cacao farm after the ripe fruits are harvested.
+= 카카오 콩을 초콜릿으로 바꾸는 데에는 발효와 건조 같은 여러 과정이 들어 있다. 이 과정은 익은 열매를 거둔 뒤 카카오 농장에서 생산자가 한다.
+~ transformation=바꿈; includes=포함하다; fermentation=발효; drying=말리기; producer=생산자; ripe=익은; harvested=거둔
+Another process is roasting, which is done during processing to transform cacao beans into chocolate.
+= 또 하나는 볶기로, 카카오 콩을 초콜릿으로 바꾸는 가공 때 이루어진다.
+~ process=과정; roasting=볶기; processing=가공; transform=바꾸다
+
+# Cacao Fermentation
+Cacao bean fermentation is one of the fundamental processes for the generation of the delicious flavor and aroma characteristic of the chocolate.
+= 카카오 콩의 발효는 초콜릿 특유의 맛있는 맛과 향을 만드는 데 기본이 되는 과정이다.
+~ fermentation=발효; fundamental=기본이 되는; generation=만들어 냄; delicious=맛있는; aroma=향; characteristic=특유의
+Fermentation of cacao beans is performed using equipment called fermenters.
+= 카카오 콩의 발효는 발효기라는 장비로 한다.
+~ fermentation=발효; performed=이루어지는; equipment=장비; fermenters=발효기
+The most common fermenters are wooden boxes that hold from 100 to 400 kg of beans.
+= 가장 흔한 발효기는 콩이 100~400kg 들어가는 나무 상자다.
+~ common=흔한; fermenters=발효기; wooden=나무로 된
+Fermentation takes from 4 to 7 days, and the process is performed through the activity of microbes, including yeast and bacteria.
+= 발효에는 4~7일이 걸리며, 효모와 세균을 비롯한 미생물의 활동으로 이루어진다.
+~ fermentation=발효; performed=이루어지는; activity=활동; microbes=미생물; including=~을 포함한; yeast=효모; bacteria=세균
+
+The process starts when the cacao fruits are harvested and opened, and the seeds are placed in the fermenter.
+= 이 과정은 카카오 열매를 거두어 갈라 씨앗을 발효기에 넣으면서 시작된다.
+~ harvested=거둔; seeds=씨앗; fermenter=발효기
+Usually, the farmers let the seeds sit without mixing for 24–48 h.
+= 농부들은 대개 24~48시간 동안 씨앗을 섞지 않고 그대로 둔다.
+~ seeds=씨앗; mixing=섞는 것
+At this point, the bacteria and yeast (same as the ones used to make pizza crust and bread) will start growing on the beans and eating the white pulp surrounding them, transforming it into chemical compounds, such as ethanol and breaking down other compounds that cause undesirable tastes, like bitterness.
+= 이때 세균과 효모(피자 빵과 식빵을 만들 때 쓰는 것과 같다)가 콩 위에서 자라며 콩을 둘러싼 하얀 과육을 먹기 시작한다. 그러면서 과육을 에탄올 같은 화합물로 바꾸고, 쓴맛처럼 달갑지 않은 맛을 내는 다른 화합물을 분해한다.
+~ bacteria=세균; yeast=효모; crust=(피자의) 빵 부분; pulp=과육; surrounding=둘러싼; transforming=바꾸는; chemical=화학의; compounds=화합물; ethanol=에탄올; cause=일으키다; undesirable=달갑지 않은; bitterness=쓴맛
+
+Approximately 48 h after the fermentation has started, the farmer will start mixing the seeds, which introduces oxygen into the fermenter.
+= 발효가 시작되고 약 48시간 뒤 농부는 씨앗을 섞기 시작하는데, 그러면 발효기 안으로 산소가 들어간다.
+~ approximately=약; fermentation=발효; mixing=섞는 것; seeds=씨앗; introduces=들여오다; oxygen=산소; fermenter=발효기
+The introduction of oxygen favors the growth of other groups of bacteria that use ethanol and produce acetic acid.
+= 산소가 들어오면, 에탄올을 써서 아세트산을 만드는 다른 세균 무리가 잘 자란다.
+~ introduction=들어옴; oxygen=산소; favors=~에 유리하다; growth=자람; bacteria=세균; ethanol=에탄올; acid=산
+* acetic acid=아세트산:식초의 신맛을 내는 성분이에요.
+The acetic acid produced by these bacteria causes a chemical reaction that will generate heat, up to 51°C.
+= 이 세균이 만든 아세트산은 화학 반응을 일으켜 섭씨 51도까지 열을 낸다.
+~ acid=산; bacteria=세균; causes=일으키다; chemical=화학의; reaction=반응; generate=만들어 내다; heat=열
+This heat will lead to the death of the seed and the formation of the flavor precursors that will later generate the characteristic chocolate flavor.
+= 이 열 때문에 씨앗이 죽고, 나중에 초콜릿 특유의 맛을 낼 맛 전구체가 생긴다.
+~ heat=열; seed=씨앗; formation=생김; precursors=전구체; generate=만들어 내다; characteristic=특유의
+* lead to=~으로 이어지다:원인이 어떤 결과를 낳는다는 말이에요.
+Microbes are therefore fundamental for cacao fermentation and, by controlling the organisms involved in the fermentation, it might be possible in the future to produce distinct and more delicious chocolate flavors!
+= 그러므로 미생물은 카카오 발효의 바탕이다. 발효에 끼어드는 생물을 조절하면 앞으로 색다르고 더 맛있는 초콜릿을 만들 수 있을지도 모른다!
+~ microbes=미생물; therefore=그러므로; fundamental=바탕이 되는; controlling=조절하는 것; organisms=생물; involved=관여하는; distinct=색다른; delicious=맛있는
+
+Once the fermentation process is complete, cacao beans are dried in order to reduce the moisture content to about 7.5%.
+= 발효가 끝나면 카카오 콩을 말려 수분을 약 7.5%까지 줄인다.
+~ fermentation=발효; dried=말린; reduce=줄이다; moisture=수분; content=들어 있는 양
+Some farmers spread cacao beans out on mats, wooden floors with sliding roofs, trays, or directly on the floor under the sun.
+= 카카오 콩을 멍석이나, 미닫이 지붕이 달린 나무 바닥, 쟁반에 펴 놓거나, 햇볕 아래 땅바닥에 바로 펴 놓는 농부도 있다.
+~ spread=펴 놓다; mats=멍석, 깔개; wooden=나무로 된; sliding=밀어 여닫는; trays=쟁반; directly=바로
+
+# From Cacao Beans Into Chocolate!
+Once the cacao beans have been fermented and dried, they are ready to be transformed into chocolate!
+= 카카오 콩을 발효하고 말리면 이제 초콜릿으로 바꿀 준비가 끝난다!
+~ fermented=발효된; dried=말린; transformed=바뀐
+This process includes roasting, shelling, grinding, refining, and conching.
+= 이 과정에는 볶기, 껍질 벗기기, 갈기, 정제, 콘칭이 들어 있다.
+~ process=과정; roasting=볶기; shelling=껍질 벗기기; grinding=갈기; refining=곱게 다듬기, 정제; conching=콘칭(데우며 오래 젓기)
+Of all these steps, roasting is the most important, because this is the process that most influences the quality of the chocolate and forms the chocolate flavor.
+= 이 모든 단계 가운데 볶기가 가장 중요하다. 초콜릿의 질에 가장 큰 영향을 주고 초콜릿 맛을 만드는 과정이기 때문이다.
+~ steps=단계; roasting=볶기; influences=영향을 주다; quality=질; forms=만들다; flavor=맛
+During roasting, cacao beans are exposed to temperatures from 110 to 160°C, for times between 5 and 120 min.
+= 볶는 동안 카카오 콩은 섭씨 110~160도의 온도에서 5~120분을 보낸다.
+~ roasting=볶기; exposed=~에 놓인; temperatures=온도
+Due to the high temperatures, the flavor precursors, formed during fermentation, react with each other, resulting in new compounds that make the chocolate taste more delicious and acquire its characteristic brown color!
+= 높은 온도 때문에, 발효 때 생긴 맛 전구체들이 서로 반응해 새로운 화합물을 만든다. 그 덕분에 초콜릿은 더 맛있어지고 특유의 갈색을 띤다!
+~ temperatures=온도; precursors=전구체; formed=생긴; fermentation=발효; react=반응하다; resulting=~라는 결과를 낳는; compounds=화합물; delicious=맛있는; acquire=얻다; characteristic=특유의
+* Due to=~ 때문에:까닭을 밝힐 때 써요.
+
+After roasting the cacao beans, the husk that covers them is removed, then they are ground.
+= 카카오 콩을 볶은 뒤 겉껍질을 벗기고 간다.
+~ roasting=볶기; husk=겉껍질; removed=벗긴; ground=간(grind의 과거분사)
+By a process called refining, the size of the solid particles in the liquid chocolate is reduced to improve the texture, so that when we eat the chocolate it feels softer in our mouths.
+= 정제라는 과정으로 액체 초콜릿 속 알갱이를 작게 만들어 질감을 좋게 한다. 그래서 초콜릿을 먹을 때 입안에서 더 부드럽게 느껴진다.
+~ refining=정제; solid=고체의; particles=알갱이; liquid=액체의; reduced=줄인; improve=좋게 하다; texture=질감; softer=더 부드러운
+Another important step in the transformation is conching, a process in which liquid chocolate goes through intense heating and mixing, which helps to improve the final flavor and to eliminate undesirable flavors, such as acid, bitter, or astringent.
+= 또 하나 중요한 단계는 콘칭이다. 액체 초콜릿을 세게 데우며 섞는 과정으로, 마지막 맛을 좋게 하고 신맛, 쓴맛, 떫은맛처럼 달갑지 않은 맛을 없애는 데 도움이 된다.
+~ transformation=바꿈; conching=콘칭; liquid=액체의; intense=센; heating=데우기; mixing=섞기; improve=좋게 하다; eliminate=없애다; undesirable=달갑지 않은; acid=신; bitter=쓴; astringent=떫은
+* goes through=(과정을) 거치다:어떤 단계나 일을 겪는다는 말이에요.
+
+Chocolate is obtained from the beans of a fruit of a tree called Theobroma cacao, which originated in the Amazon region, explaining why South America has the highest genetic diversity of the species.
+= 초콜릿은 테오브로마 카카오라는 나무의 열매 속 콩에서 얻는다. 이 나무가 아마존 지역에서 비롯되었기에, 남아메리카가 이 종의 유전적 다양성이 가장 높은 것이다.
+~ obtained=얻은; originated=비롯되었다; region=지역; explaining=설명해 주는; genetic=유전의; diversity=다양성; species=종
+Theobroma cacao played an important role in the social and political structure of several indigenous civilizations.
+= 테오브로마 카카오는 여러 원주민 문명의 사회 구조와 정치 구조에서 중요한 몫을 했다.
+~ role=몫, 역할; structure=구조; indigenous=원주민의; civilizations=문명
+Spanish colonizers of America took cacao pods to Europe, where cacao became appreciated by social groups with political and economic power.
+= 아메리카를 식민지로 삼은 에스파냐 사람들은 카카오 꼬투리를 유럽으로 가져갔고, 카카오는 그곳에서 정치와 경제의 힘을 쥔 계층의 사랑을 받게 되었다.
+~ colonizers=식민지를 만든 사람들; pods=꼬투리; appreciated=(가치를) 인정받는; economic=경제의
+The transformation of cacao beans into chocolate has three important steps: fermentation, drying, and roasting.
+= 카카오 콩을 초콜릿으로 바꾸는 데에는 중요한 세 단계가 있다. 발효, 건조, 볶기다.
+~ transformation=바꿈; fermentation=발효; drying=말리기; roasting=볶기
+Chocolate flavor is influenced by several factors: the genotype of the cacao, the growing conditions of the cacao trees, and the post-harvest operations, including fermentation, drying, and the processing of the beans into chocolate, in which roasting has a very important effect on flavor.
+= 초콜릿의 맛은 여러 요인의 영향을 받는다. 카카오의 유전자형, 나무가 자란 조건, 그리고 발효와 건조와 가공 같은 수확 뒤의 작업이다. 가공 중에서는 볶기가 맛에 아주 중요한 영향을 준다.
+~ influenced=영향받는; factors=요인; genotype=유전자형; conditions=조건; post-harvest=수확 뒤의; operations=작업; including=~을 포함한; processing=가공; roasting=볶기; effect=영향
+Cacao is an important source of income for several families in some African and South American countries.
+= 카카오는 아프리카와 남아메리카의 몇몇 나라에서 여러 가정의 중요한 수입원이다.
+~ source=원천; income=수입; several=여러
+Nowadays, the transformation of cacao beans into chocolate represents a very important industry worldwide.
+= 오늘날 카카오 콩을 초콜릿으로 바꾸는 일은 전 세계에서 아주 중요한 산업이다.
+~ nowadays=오늘날; transformation=바꿈; represents=~이다, 나타내다; industry=산업; worldwide=전 세계에서

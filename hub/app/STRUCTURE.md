@@ -56,11 +56,11 @@
 │          └ ScenePlayer 전체 화면(public/scenes/<편>-<번호>.json, 영상은 VOA 서버) — 영상 + 대사 한 화면: 줄 누르기 = 그 줄만(spanOf), 영상 누르기 = 이어 보기(restFrom), [번역](sceneKorean.v1), 📕 표현 설명 → 다음 영상
 │          자료는 scripts/scenes/build.py(1분 안팎으로 자르기, 해석·표현 설명은 scripts/scenes/ko/)·stills.py(그림)로 만든다.
 │
-├ 읽기 reading(영어만) ─ reading/ReadingTab — 읽던 글 카드(readPlace.v1 이 폰, readingNow) · [문학 | 독서 | 논문] 표지 · 수준·주제·단어·문법 고르기(PeekLayer 시트, reading.ts findWorks·choicesOf)
+├ 읽기 reading(영어만) ─ reading/ReadingTab — 읽던 글 카드(readPlace.v1 이 폰, readingNow) · [문학 | 독서 | 뉴스 | 논문] 표지 · 수준·주제·단어·문법 고르기(PeekLayer 시트, reading.ts findWorks·choicesOf)
 │          ├ 여러 편인 작품 → 차례(Plain + GoRow) → Reader
-│          └ Reader 전체 화면(public/reading/<작품>-<번호>.json) — 낱말 누르기 = 아래 작은 사전 WordCard(뜻 차례: 글에 써 둔 주석·낱말 뜻 → 단어 사전 lookup.ts → 서버 curriculum/words·vocab/gloss) · [번역](readKorean.v1, 한국어 앱만) · 글 끝 출처 → 다음 글
+│          └ Reader 전체 화면(public/reading/<작품>-<번호>.json) — 낱말 누르기 = 아래 작은 사전 WordCard(뜻 차례: 글에 써 둔 주석·낱말 뜻 → 단어 사전 lookup.ts → 서버 curriculum/words·vocab/gloss) · [번역](readKorean.v1, 한국어 앱만) · 글 끝 출처(기사는 맨 위에도 Byline) → 다음 글
 │               책갈피 = 저장한 단어 + 그 문장(vocabulary.ts SavedLine) → MY 저장한 단어 → openReading으로 그 문장에
-│          자료는 scripts/reading/works/*.txt(영어·해석·낱말·주석) → scripts/reading/build.mjs가 만든다.
+│          뉴스는 서버가 하루 한 편(예약 작업 /api/reading/news/make → server/newsMake.ts → /api/reading/news, 목록 readNews.v1 이 폰, 운영자 /ops 뉴스)도 더한다. 그 밖의 자료는 scripts/reading/works/*.txt(영어·해석·낱말·주석) → scripts/reading/build.mjs가 만든다.
 │
 ├ MY my(영어만) ─ MyTab — 맨 위 마지막에 남긴 것 하나(내 스크립트 · 오픽 결과 · 통화) · 메뉴 카드(MenuCard, 있는 것만, 내 스크립트·오픽 기록·단어 사전은 늘 — 앞의 셋이 큰 칸): 내 스크립트(kit.Study start) · 시험마다 기록(kit.Past) · 통화 기록(openCall) · 저장한 단어(SavedWords, lib/vocabulary.ts — 저장할 때 읽던 문장 → openReading) · 단어 사전(DictionarySheet, 늘) · 로그인 카드(AccountCard row)
 │          저장: 이 폰 + 로그인했으면 계정, 시험 기록과 같은 길(lib/exam/sync.ts) — 줄 열쇠 q: p: k: s: a: v: r: w: t:(lib/exam/records.ts)
@@ -207,6 +207,7 @@
 
 ### 읽기 탭 — 서적·논문 `reading`
 - 화면: `reading/Reader` · `reading/ReadingTab` · `reading/WordCard`
+- API: `reading/news`(앱 틀, MY 탭)
 - 다른 영역이 씀: `reading/ReadingTab` ← 앱 틀
 
 ### MY 탭 — 내가 남긴 것 다시 열기 `keep`
@@ -239,7 +240,7 @@
 - 웹 페이지: `/door/[id]/[[...lang]]` · `/privacy`
 
 ### 예약 작업·점검·개발용 (앱 화면 아님) `ops`
-- API: `account/purge` · `build` · `curriculum/fixed-lesson/seed` · `curriculum/qbank/seed` · `media/sweep` · `ops/board` · `ops/reports` · `simcheck/forget`
+- API: `account/purge` · `build` · `curriculum/fixed-lesson/seed` · `curriculum/qbank/seed` · `media/sweep` · `ops/board` · `ops/news` · `ops/reports` · `reading/news/make` · `simcheck/forget`
 - 웹 페이지: `/dev/call-preview` · `/dev/roleplay-review` · `/dev/update-notice` · `/ops`
 
 ## 자동: 화면끼리 부르는 신호 (`src/lib/appIntents.ts`)
@@ -259,6 +260,6 @@
 
 - 아무도 안 가져다 쓰는 화면 코드: 없음
 - 앱·스크립트 어디서도 안 부르는 API: `exam/opic/analyze` · `exam/opic/listen`
-- 밖에서 부르는 API: `ops/board` 운영자 신고함 페이지 /ops 게시판(운영자 키) · `ops/reports` 운영자 신고함 페이지 /ops(운영자 키) · `ads/ssv` AdMob 서버가 보상 확인으로 부름 · `ads/txt` AdSense가 /ads.txt로 읽음(next.config.ts rewrites) · `account/purge` Vercel 예약 작업(vercel.json) · `account/social/go` 카카오·Apple 로그인 — 브라우저가 여는 주소(server/socialLogin.ts가 만듦) · `account/social/callback/[provider]` 카카오·Apple이 로그인 뒤 돌려보내는 주소(각 콘솔에 등록) · `account/social/apple-events` Apple이 계정 변경 알림을 보내는 주소(개발자 콘솔에 등록) · `media/sweep` Vercel 예약 작업(vercel.json) · `curriculum/qbank/seed` Vercel 예약 작업(vercel.json) — 출시 초반 문제은행 미리 채우기 · `curriculum/fixed-lesson/seed` Vercel 예약 작업(vercel.json) — Stagebank 고정 수업 미리 만들기(앱 언어 ko·en) · `feedback/fixed` 의견함 예약 작업(scripts/feedback-notify.mjs) · `feedback/image` 의견함 정리(scripts/feedback-pull.mjs) · `simcheck/forget` 가상 사용자 점검이 끝날 때 · `curriculum/spots` 퀴즈 다시 짜기 — 틀린 곳 고르기 문항 미리 만들기(server/spotMake.ts), 화면은 설계안 5단계에서 붙임. 지금은 운영 확인만 · `learner/growth` 옛 앱 2.48~2.74가 My 망·그래프(여섯 요소)에 씀 — 2.75부터 화면은 네 갈래(/api/notebook parts), 최소 지원 버전을 2.75 이상으로 올리면 화면용으로는 지움(점검 스크립트는 씀) · `learner/brief` 가상 사용자 점검(next·map 묶음)이 튜터 요약 확인에 씀 · `learner/next` 옛 앱 2.80 이하 채팅 빈 화면 '오늘 해볼 것' 카드가 씀 — 새 앱은 카드를 지움, 최소 지원 버전을 2.81 이상으로 올리면 지움(가상 사용자 점검 next 묶음도 같이) · `build` 시험 앱 껍데기(운영 웹을 불러 쓰는 디버그 APK)의 ShellUpdate가 새 배포 확인에 씀 · `curriculum/recall` 꺼내 쓰기(RecallPlayer) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/ask` 오늘 배운 것 직접 묻기 — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/fixed-lesson` 지나온 단계 돌아보기(StageReview) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움
+- 밖에서 부르는 API: `ops/news` 운영자 신고함 페이지 /ops 뉴스(운영자 키) · `reading/news/make` Vercel 예약 작업(vercel.json) — 읽기 탭 뉴스 하루 한 편 · `ops/board` 운영자 신고함 페이지 /ops 게시판(운영자 키) · `ops/reports` 운영자 신고함 페이지 /ops(운영자 키) · `ads/ssv` AdMob 서버가 보상 확인으로 부름 · `ads/txt` AdSense가 /ads.txt로 읽음(next.config.ts rewrites) · `account/purge` Vercel 예약 작업(vercel.json) · `account/social/go` 카카오·Apple 로그인 — 브라우저가 여는 주소(server/socialLogin.ts가 만듦) · `account/social/callback/[provider]` 카카오·Apple이 로그인 뒤 돌려보내는 주소(각 콘솔에 등록) · `account/social/apple-events` Apple이 계정 변경 알림을 보내는 주소(개발자 콘솔에 등록) · `media/sweep` Vercel 예약 작업(vercel.json) · `curriculum/qbank/seed` Vercel 예약 작업(vercel.json) — 출시 초반 문제은행 미리 채우기 · `curriculum/fixed-lesson/seed` Vercel 예약 작업(vercel.json) — Stagebank 고정 수업 미리 만들기(앱 언어 ko·en) · `feedback/fixed` 의견함 예약 작업(scripts/feedback-notify.mjs) · `feedback/image` 의견함 정리(scripts/feedback-pull.mjs) · `simcheck/forget` 가상 사용자 점검이 끝날 때 · `curriculum/spots` 퀴즈 다시 짜기 — 틀린 곳 고르기 문항 미리 만들기(server/spotMake.ts), 화면은 설계안 5단계에서 붙임. 지금은 운영 확인만 · `learner/growth` 옛 앱 2.48~2.74가 My 망·그래프(여섯 요소)에 씀 — 2.75부터 화면은 네 갈래(/api/notebook parts), 최소 지원 버전을 2.75 이상으로 올리면 화면용으로는 지움(점검 스크립트는 씀) · `learner/brief` 가상 사용자 점검(next·map 묶음)이 튜터 요약 확인에 씀 · `learner/next` 옛 앱 2.80 이하 채팅 빈 화면 '오늘 해볼 것' 카드가 씀 — 새 앱은 카드를 지움, 최소 지원 버전을 2.81 이상으로 올리면 지움(가상 사용자 점검 next 묶음도 같이) · `build` 시험 앱 껍데기(운영 웹을 불러 쓰는 디버그 APK)의 ShellUpdate가 새 배포 확인에 씀 · `curriculum/recall` 꺼내 쓰기(RecallPlayer) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/ask` 오늘 배운 것 직접 묻기 — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움 · `curriculum/fixed-lesson` 지나온 단계 돌아보기(StageReview) — 옛 앱 2.79 이하 My Stagebank가 씀 — 2026-11-09 개편을 모두에게 켜며 새 앱 화면을 지움, 최소 지원 버전을 2.80 이상으로 올리면 지움
 
 <!-- 자동 끝 -->

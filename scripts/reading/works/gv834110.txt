@@ -1,0 +1,114 @@
+kind: news
+title: Tobago's coral reefs brace for ‘imminent threat’
+author: Janine Mendes-Franco
+publisher: Global Voices
+year: 2025
+url: https://globalvoices.org/2025/05/13/tobagos-coral-reefs-brace-for-imminent-threat/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 3
+topic: environment
+words: basic
+grammar: modal perfect
+date: 2025-05-13
+
+#
+From hotter temperatures that contribute to ocean acidification and coral degradation to instances of coral bleaching caused by a combination of warmer oceans, overfishing and pollution, Caribbean reefs have been facing some serious challenges.
+= 바닷물을 산성으로 만들고 산호를 망가뜨리는 기온 상승부터, 따뜻해진 바다와 남획과 오염이 겹쳐 생기는 산호 백화까지, 카리브해의 산호초는 심각한 어려움을 겪어 왔다.
+~ acidification=산성화; coral=산호; degradation=악화; bleaching=백화(하얗게 변함); overfishing=남획; pollution=오염; reefs=암초, 산호초
+* a combination of=~이 합쳐진 것:여러 까닭이 함께 작용할 때 써요.
+Now, Trinidad and Tobago's Institute of Marine Affairs (IMA) has warned of another threat — Stony Coral Tissue Loss Disease (SCTLD), which it says is “wreaking havoc on coral reefs in the Caribbean.”
+= 이제 트리니다드 토바고 해양 연구소(IMA)가 또 다른 위협을 경고했다. “카리브해 산호초를 쑥대밭으로 만들고 있다”는 돌산호 조직 손실병(SCTLD)이다.
+~ institute=연구소; warned=경고했다; threat=위협; tissue=(생물의) 조직; disease=병
+* wreaking havoc on=~을 쑥대밭으로 만드는:큰 피해를 준다는 말로, 태풍이나 병 이야기에 자주 나와요.
+
+Since it was first noticed in Florida in 2014, SCTLD has spread to several other regional territories, including The Bahamas, The Cayman Islands, Jamaica, the Dutch Caribbean, and even islands in the Lesser and Greater Antilles.
+= 2014년 플로리다에서 처음 발견된 뒤로 이 병은 바하마, 케이맨 제도, 자메이카, 네덜란드령 카리브, 나아가 소앤틸리스와 대앤틸리스의 섬들까지 이 지역 여러 곳으로 퍼졌다.
+~ noticed=발견된; spread=퍼졌다; territories=영토, 지역
+This is because the SCTLD pathogen is both highly transmissible and easily spread through direct contact with infected coral, water currents, and ballast water, making ports a common “early site of infection.”
+= 이 병의 병원체는 전염성이 아주 높은 데다, 감염된 산호와 직접 닿거나 해류와 선박 평형수를 타고 쉽게 퍼지기 때문이다. 그래서 항구가 흔히 ‘초기 감염지’가 된다.
+~ pathogen=병원체; transmissible=전염되는; direct=직접적인; infected=감염된; currents=물의 흐름; ports=항구
+* ballast water=평형수:배가 기울지 않게 바닥에 채우는 물이에요.
+
+Infected corals have lesions in spots where there is dead tissue.
+= 감염된 산호는 조직이 죽은 자리에 상처가 생긴다.
+~ lesions=(병으로 생긴) 상처; spots=자리
+These areas get bigger as the disease advances — and it's a fast mover, killing coral within weeks to months.
+= 병이 깊어지면 이 자리가 커진다. 게다가 진행이 빨라 몇 주에서 몇 달 안에 산호를 죽인다.
+~ advances=진행되다
+The cause of the disease may be wholly bacterial, or perhaps a combination of bacteria and a virus.
+= 병의 원인은 온전히 세균일 수도 있고, 세균과 바이러스가 합쳐진 것일 수도 있다.
+~ cause=원인; wholly=온전히; bacterial=세균의; virus=바이러스
+In an effort to save regional reefs, infected corals are being treated with antibiotics, with some even being moved to land-based facilities in the short term for a better chance of survival.
+= 이 지역 산호초를 살리려고 감염된 산호를 항생제로 치료하고 있으며, 살아날 가능성을 높이려고 잠시 육지 시설로 옮기기도 한다.
+~ treated=치료받는; antibiotics=항생제; facilities=시설; survival=생존
+* In an effort to=~하려고:애써서 이루려는 목적을 말할 때 써요.
+* in the short term=단기간:길게는 in the long term이라고 해요.
+
+Of the 45 stony coral species found in the Caribbean, the IMA reports that SCTLD has infected over 20 of them, including the maze, mountainous and brain corals that are abundant in tourism-focused Tobago, long known as a dive location.
+= IMA에 따르면 카리브해에 사는 돌산호 45종 가운데 20종 넘게 이 병에 걸렸다. 다이빙 명소로 오래 알려진 관광 섬 토바고에 많은 미로산호, 산산호, 뇌산호도 들어 있다.
+~ species=종; maze=미로; abundant=풍부한; tourism-focused=관광이 중심인; location=장소
+According to the IMA, “even the world-renowned, giant brain coral found in Speyside is a species that is highly susceptible to the disease.”
+= IMA는 “스페이사이드에 있는 세계적으로 유명한 거대한 뇌산호조차 이 병에 매우 걸리기 쉬운 종”이라고 밝혔다.
+~ world-renowned=세계적으로 유명한; giant=거대한
+* susceptible to=~에 걸리기 쉬운:병이나 나쁜 영향을 잘 받는다는 말이에요.
+
+Should there be an outbreak of the disease in Tobago's coral populations, it could be devastating for the island.
+= 토바고의 산호에 이 병이 번진다면 섬에는 재앙이 될 수 있다.
+~ outbreak=(병의) 발생; populations=개체 무리; devastating=엄청난 피해를 주는
+* Should there be=만약 ~이 있다면:If there should be에서 if를 빼고 should를 앞으로 보낸 격식 있는 꼴이에요.
+In a June 2008 research paper titled “Coastal Capital – Economic Valuation of Coral Reefs in Tobago and St. Lucia by Lauretta Burke, Suzie Greenhalgh, Daniel Prager and Emily Cooper, the annual value of Tobago’s coral reefs was cited as anywhere between USD 120–160 million.
+= 로레타 버크, 수지 그린핼시, 대니얼 프레이저, 에밀리 쿠퍼가 2008년 6월에 낸 ‘연안 자본: 토바고와 세인트루시아 산호초의 경제 가치 평가’라는 연구에서는 토바고 산호초의 한 해 가치를 1억 2천만~1억 6천만 달러로 보았다.
+~ coastal=연안의; valuation=가치 평가; annual=한 해의; cited=언급된
+
+While SCTLD does not appear to have yet reached Tobago, affected reefs in other areas have been dying quickly, which has been raising local concerns.
+= 이 병이 아직 토바고에 이른 것 같지는 않지만, 다른 지역의 산호초가 빠르게 죽어 가면서 걱정이 커지고 있다.
+~ appear=~인 것 같다; affected=영향을 받은; concerns=걱정
+Citing a study conducted by William Precht on coral reef sites in southeast Florida, the IMA blog post noted that some heavily impacted species were reduced to less than three percent of their initial population; others, like the brain coral so dominant in Tobago, to less than 25 percent.
+= IMA는 윌리엄 프렉트가 플로리다 남동부 산호초에서 한 연구를 들어, 피해가 심한 몇몇 종은 처음의 3퍼센트도 안 되게 줄었고, 토바고에 아주 많은 뇌산호 같은 종은 25퍼센트도 안 되게 줄었다고 블로그에 적었다.
+~ citing=인용하며; conducted=수행된; heavily=심하게; impacted=피해를 본; initial=처음의; dominant=가장 많은
+* reduced to=~까지 줄어든:줄고 난 뒤 남은 양을 to 뒤에 써요.
+SCTLD has already been confirmed in neighbouring Grenada and some Dutch Caribbean islands, however, leading the IMA to predict that it will be “only a matter of time until it arrives.”
+= 그러나 이 병은 이미 이웃한 그레나다와 네덜란드령 카리브의 몇몇 섬에서 확인되었고, IMA는 “도착하는 것은 시간문제일 뿐”이라고 내다본다.
+~ confirmed=확인된; neighbouring=이웃한; predict=예측하다
+* only a matter of time=시간문제일 뿐:언젠가는 꼭 일어난다는 말이에요.
+
+#
+How, then, to be prepared?
+= 그렇다면 어떻게 준비해야 할까?
+~ prepared=준비된
+“Survival is most probable when there is action from authorities, education of the public, and built capacity to strengthen defences against the threat,” the post continued.
+= 글은 이렇게 이어진다. “당국이 나서고, 사람들을 가르치고, 위협을 막아 낼 힘을 길러 둘 때 살아남을 가능성이 가장 크다.”
+~ probable=있을 법한; authorities=당국; capacity=역량; strengthen=강하게 하다; defences=방어
+From the IMA perspective, a grant it received in 2024 from the Specially Protected Areas and Wildlife Regional Activity Centre (SPAW RAC) for a one-year project focused on building preparedness and resilience against coral disease, will prove valuable.
+= IMA는 2024년에 특별 보호 구역·야생 생물 지역 활동 센터(SPAW RAC)에서 받은 지원금이 값지게 쓰일 것으로 본다. 산호 병에 대비하는 힘과 회복력을 기르는 1년짜리 사업에 쓰는 돈이다.
+~ perspective=관점; grant=지원금; preparedness=대비; resilience=회복력; valuable=값진
+
+In January of this year, IMA coral reef ecologists received training in January 2025 from the Perry Institute of Marine Science (PIMS) in San Andres, Colombia, to assess coral disease, identify SCTLD, and prepare and apply the antibiotic treatment to infected corals.
+= 올해 1월 IMA의 산호초 생태학자들은 콜롬비아 산안드레스에서 페리 해양 과학 연구소(PIMS)의 교육을 받았다. 산호의 병을 살피고, 이 병을 알아내고, 감염된 산호에 쓸 항생제를 준비해 바르는 법이다.
+~ ecologists=생태학자; assess=살펴 판단하다; identify=알아내다; apply=바르다; treatment=치료
+By strengthening their capacity, the IMA is now better equipped to raise SCTLD awareness, as well as implement strategies to monitor coral reefs and spare them from the vagaries of the disease.
+= 역량을 키운 덕분에 IMA는 이제 이 병을 더 잘 알리고, 산호초를 지켜보며 병의 변덕에서 지켜 낼 방법을 더 잘 실행할 수 있게 되었다.
+~ strengthening=강하게 함; awareness=인식, 앎; implement=실행하다; strategies=전략; monitor=지켜보다; spare=(나쁜 일을) 면하게 하다; vagaries=변덕
+* better equipped to=~할 준비를 더 잘 갖춘:능력이나 도구가 더 갖추어졌다는 말이에요.
+
+The organisation is educating local sea-goers as to what to look for to spot SCTLD in coral, which they can report by using the IMA's seaiTT app.
+= 이 기관은 바다에 나가는 주민들에게 산호에서 이 병을 알아보려면 무엇을 살펴야 하는지 알려 주고 있으며, 발견하면 IMA의 seaiTT 앱으로 신고할 수 있다.
+~ organisation=기관; spot=알아보다; report=신고하다
+* look for=~을 찾다, 살피다:눈여겨보아야 할 것을 말할 때 써요.
+It has also urged snorkellers and divers not to touch corals — good advice even with healthy reefs — but if there is an infection, touching corals hastens the potential spread.
+= 또 스노클링이나 다이빙을 하는 사람들에게 산호를 만지지 말라고 당부했다. 건강한 산호초에서도 좋은 충고지만, 감염이 있을 때 산호를 만지면 병이 더 빨리 퍼진다.
+~ urged=당부했다; snorkellers=스노클링하는 사람; infection=감염; hastens=앞당기다; potential=일어날 수 있는
+In the same vein, divers should make sure to sanitise their gear, just in case they have come into contact with infected coral; bilge water in boats should also be routinely disinfected — small steps that can make a big difference when it comes to controlling spread.
+= 같은 맥락에서 다이버는 감염된 산호에 닿았을 때를 대비해 장비를 꼭 소독해야 하고, 배 밑바닥에 고인 물도 늘 소독해야 한다. 병이 퍼지는 것을 막는 데는 이런 작은 일이 큰 차이를 낸다.
+~ sanitise=소독하다; gear=장비; bilge=배 밑바닥; routinely=늘, 정해 놓고; disinfected=소독된
+* In the same vein=같은 맥락에서:앞말과 비슷한 이야기를 이어 갈 때 써요.
+* just in case=혹시 모르니:일어나지 않을 수도 있지만 대비한다는 말이에요.
+
+“We must […] work together to be guardians for our coral reefs,” said the IMA.
+= IMA는 말했다. “우리는 […] 힘을 모아 우리 산호초의 지킴이가 되어야 합니다.”
+~ guardians=지킴이
+Charged with “the duty to preserve the ecological and economic services of our reefs,” it sees only one way to minimise the potential devastation SCTLD can bring: to be proactive in responding to the threat.
+= ‘산호초가 주는 생태와 경제의 혜택을 지킬 의무’를 맡은 이 기관은 이 병이 가져올 수 있는 피해를 줄이는 길은 하나뿐이라고 본다. 위협에 앞장서서 맞서는 것이다.
+~ duty=의무; ecological=생태의; minimise=가장 적게 하다; devastation=큰 피해; proactive=앞장서서 움직이는; responding=대응함
+* Charged with=~의 책임을 맡은:공식으로 일을 맡았을 때 써요. 범죄 혐의를 받는다는 뜻도 있어요.

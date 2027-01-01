@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { Locale, UICopy } from "@/lib/copy";
+import { EXPRESSION_MARK } from "@/components/Controls";
 import type { Piece, Span } from "@/lib/scenes/scenes";
 import { translateUtterance } from "@/lib/translateUtterance";
 
@@ -141,7 +142,7 @@ export function LineText({ pieces }: { pieces: readonly Piece[] }) {
         piece.x === null ? (
           <span key={index}>{piece.text}</span>
         ) : (
-          <span key={index} className="rounded-lg box-decoration-clone bg-warn/20 px-0.5 font-semibold">
+          <span key={index} className={`${EXPRESSION_MARK} font-semibold`}>
             {piece.text}
           </span>
         ),

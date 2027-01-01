@@ -8,7 +8,7 @@ import { Reader } from "@/components/reading/Reader";
 import { onAppIntent, takeAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
 import { onExamRecords } from "@/lib/exam/marks";
-import { choicesOf, findWorks, GROUPS, KINDS, partIds, partOf, readingNow, readPlace, workDone, type Filter, type Group, type Kind, type Work } from "@/lib/reading/reading";
+import { choicesOf, findWorks, GROUPS, KINDS, partIds, partOf, readingNow, readPlace, refreshNews, workDone, type Filter, type Group, type Kind, type Work } from "@/lib/reading/reading";
 
 /** 표지 색 — 주제마다. */
 const COVER: Record<string, string> = {
@@ -16,20 +16,27 @@ const COVER: Record<string, string> = {
   science: "bg-menu-sky/15 text-menu-sky",
   mind: "bg-menu-violet/15 text-menu-violet",
   society: "bg-white/10 text-slate-300",
+  culture: "bg-menu-orange/15 text-menu-orange",
+  life: "bg-menu-orange/15 text-menu-orange",
+  history: "bg-menu-violet/15 text-menu-violet",
+  health: "bg-menu-sky/15 text-menu-sky",
+  nature: "bg-menu-sky/15 text-menu-sky",
+  environment: "bg-menu-sky/15 text-menu-sky",
+  sports: "bg-menu-violet/15 text-menu-violet",
 };
 
 /** 갈래마다 값의 차례와 이름. 자료에 새 값이 생기면 여기 더한다(reading.test.ts가 빠진 것을 잡는다). */
 export const valueNames = (ui: UICopy): Record<Group, Record<string, string>> => ({
   level: { 1: ui.readEasy, 2: ui.readMiddle, 3: ui.readHard },
-  topic: { story: ui.readTopicStory, science: ui.readTopicScience, mind: ui.readTopicMind, society: ui.topicSociety },
+  topic: { story: ui.readTopicStory, science: ui.readTopicScience, mind: ui.readTopicMind, society: ui.topicSociety, culture: ui.readTopicCulture, life: ui.readTopicLife, history: ui.readTopicHistory, health: ui.readTopicHealth, business: ui.readTopicBusiness, nature: ui.topicNature, environment: ui.opicTopicEnvironment, sports: ui.discoverTopicSports },
   words: { basic: ui.readWordsBasic, academic: ui.readWordsAcademic },
-  grammar: { past: ui.readPast, compare: ui.readCompare, passive: ui.readPassive, relative: ui.readRelative, if: ui.readIf, inversion: ui.readInversion },
+  grammar: { past: ui.readPast, compare: ui.readCompare, passive: ui.readPassive, relative: ui.readRelative, if: ui.readIf, inversion: ui.readInversion, perfect: ui.readPerfect, modal: ui.readModal, participle: ui.readParticiple, verbal: ui.readVerbal, clause: ui.readClause },
 });
 
 type Open = { at: "work"; id: string } | { at: "part"; id: string; s?: number; /** 차례 화면에서 열었으면 닫을 때 그리로. */ from?: string };
 
 /**
- * 읽기 탭(영어만) — 맨 위 큰 카드 하나가 읽던 글(없으면 첫 글), 아래로 자료 종류(문학·독서·논문)마다 표지. 수준·주제·단어·문법으로 고른다.
+ * 읽기 탭(영어만) — 맨 위 큰 카드 하나가 읽던 글(없으면 첫 글), 아래로 자료 종류(문학·독서·뉴스·논문)마다 표지. 수준·주제·단어·문법으로 고른다.
  * 점수·개수·진척 표시는 두지 않는다. 다 읽은 글과 작품은 학습함 표시.
  */
 export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
@@ -37,7 +44,9 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     const want = takeAppIntent("openReading");
     return want && partOf(want.id) ? { at: "part", ...want } : null;
   };
-  const [open, setOpen] = useState<Open | null>(asked);
+  const [opened, setOpen] = useState<Open | null>(asked);
+  // 보던 기사가 서버에서 내려갔으면 닫는다.
+  const open = opened && partOf(opened.at === "work" ? `${opened.id}-1` : opened.id) ? opened : null;
   const [now, setNow] = useState(readingNow);
   const [done, setDone] = useState(() => readPlace().done);
   const [kind, setKind] = useState<Kind>(() => partOf(readingNow().id)!.work.kind);
@@ -48,6 +57,7 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     setNow(readingNow());
     setDone(readPlace().done);
   };
+  useEffect(() => void refreshNews().then((fresh) => (fresh ? reload() : undefined)), []);
   useEffect(() => onExamRecords((event) => (event === "synced" ? reload() : undefined)), []);
   useEffect(
     () =>
@@ -59,7 +69,7 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
 
   const names = valueNames(ui);
   const groupName: Record<Group, string> = { level: ui.readLevel, topic: ui.vocabByTopic, words: ui.partVocab, grammar: ui.partGrammar };
-  const kindName: Record<Kind, string> = { literature: ui.readLiterature, general: ui.readGeneral, paper: ui.readPapers };
+  const kindName: Record<Kind, string> = { literature: ui.readLiterature, general: ui.readGeneral, news: ui.readNews, paper: ui.readPapers };
   const choices = (group: Group) => choicesOf(kind, filter, group, Object.keys(names[group]));
   const openWork = (work: Work) => setOpen(work.parts.length > 1 ? { at: "work", id: work.id } : { at: "part", id: `${work.id}-1` });
   const inWork = open?.at === "work" ? partOf(`${open.id}-1`)!.work : null;
@@ -141,7 +151,7 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
                   key={id}
                   data-part={id}
                   lang="en"
-                  label={inWork.parts[index]!.title ?? inWork.parts[index]!.first}
+                  label={<span className="line-clamp-2">{inWork.parts[index]!.title ?? inWork.parts[index]!.first}</span>}
                   learned={done.includes(id) ? ui.learnedMark : undefined}
                   onClick={() => setOpen({ at: "part", id, from: inWork.id })}
                 />

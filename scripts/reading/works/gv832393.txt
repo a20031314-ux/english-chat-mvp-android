@@ -1,0 +1,116 @@
+kind: news
+title: How lemons became Tajikistan’s national brand
+author: Nurbek Bekmurzaev
+publisher: Global Voices
+year: 2025
+url: https://globalvoices.org/2025/04/20/how-lemons-became-tajikistans-national-brand/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: business
+words: basic
+grammar: compare passive participle
+date: 2025-04-20
+
+#
+Lemons are one of the most popular agricultural exports of Tajikistan, known for their exceptional quality and sought after in Central Asian countries and beyond.
+= 레몬은 타지키스탄에서 가장 인기 있는 수출 농산물 가운데 하나로, 품질이 뛰어나기로 이름나 중앙아시아와 그 너머에서도 찾는 사람이 많다.
+~ agricultural=농업의; exports=수출품; exceptional=뛰어난; quality=품질; beyond=그 너머
+* sought after=찾는 사람이 많은:seek의 과거 분사로, 인기가 많아 다들 구하려 한다는 말이에요.
+In contrast to other varieties, Tajik lemons are noticeably sweeter and juicier, with thinner skin and a strong aroma.
+= 다른 품종과 달리 타지키스탄 레몬은 눈에 띄게 달고 즙이 많으며, 껍질이 얇고 향이 진하다.
+~ varieties=품종; noticeably=눈에 띄게; juicier=즙이 더 많은; aroma=향
+* In contrast to=~와 달리:둘을 견주어 다른 점을 드러낼 때 써요.
+Additionally, their orange color gives them a distinct look.
+= 게다가 주황빛이 돌아 생김새도 남다르다.
+~ distinct=뚜렷이 다른
+
+Their story dates back to the 1930s, a time when Tajikistan was part of the Soviet Union.
+= 이 레몬의 이야기는 타지키스탄이 소련에 속해 있던 1930년대로 거슬러 올라간다.
+~ union=연방, 연합
+* dates back to=~로 거슬러 올라가다:언제 처음 생겼는지 말할 때 써요.
+In 1934, a native of Soviet Georgia, Vladimir Tsulaya, arrived in Stalinabad, as Tajikistan’s capital Dushanbe was called at the time, with the first seedlings of lemons.
+= 1934년, 소련 조지아 출신인 블라디미르 출라야가 첫 레몬 묘목을 들고, 지금의 수도 두샨베를 당시 부르던 이름인 스탈리나바드에 도착했다.
+~ native=~ 출신인 사람; capital=수도; seedlings=묘목
+It was customary in the Soviet Union to send young professionals off to remote places, where their knowledge and skills were needed to develop new industries.
+= 소련에서는 새 산업을 일으킬 지식과 기술이 필요한 외딴곳으로 젊은 전문가를 보내는 것이 관례였다.
+~ customary=관례인; professionals=전문가; remote=외딴; industries=산업
+
+Tsulaya’s seedlings were of the Meyer lemon, a cross between a lemon and a mandarin orange, named after Frank Nicholas Meyer, an American agricultural explorer, who first brought the plant from China in 1908.
+= 출라야의 묘목은 레몬과 만다린 귤의 교배종인 마이어 레몬이었다. 1908년 중국에서 이 나무를 처음 들여온 미국 농업 탐험가 프랭크 니컬러스 마이어의 이름을 딴 것이다.
+~ explorer=탐험가
+* a cross between=~ 사이의 교배종:두 가지를 섞어 놓은 듯한 것을 말할 때도 써요.
+* named after=~의 이름을 딴:사람이나 장소의 이름을 그대로 붙였을 때 써요.
+A certified agronomist, Tsulaya spent his entire life in Tajikistan, working to create and perfect a new breed of lemons and earning himself the nickname of “father of lemons.”
+= 공인 농학자였던 출라야는 평생을 타지키스탄에서 보내며 새 레몬 품종을 만들고 다듬었고, ‘레몬의 아버지’라는 별명을 얻었다.
+~ certified=자격을 갖춘; agronomist=농학자; entire=전체의; perfect=완벽하게 다듬다; nickname=별명
+
+He crossed the Meyer lemon with the Georgian lemon, creating a new variety, which later became known as the Tajik lemon.
+= 그는 마이어 레몬을 조지아 레몬과 교배해 새 품종을 만들었고, 이것이 나중에 타지키스탄 레몬으로 알려졌다.
+~ crossed=교배했다; variety=품종
+All this work was carried out at the zonal and experimental station located in the Vakhsh Valley in the southern Khatlon province, where 90 percent of households today are lemon farmers.
+= 이 모든 일은 남쪽 하틀론주 바흐시 계곡의 지역 시험장에서 이루어졌는데, 오늘날 이곳 가구의 90퍼센트가 레몬 농가다.
+~ experimental=실험의; valley=계곡; province=주; households=가구
+* carried out=실행된:계획한 일이나 연구, 조사를 해냈다는 말이에요.
+
+#
+In addition, Tsulaya and his colleagues developed a new method of growing lemons in the region not suited to citrus plants.
+= 그뿐 아니라 출라야와 동료들은 감귤류에 맞지 않는 이 지역에서 레몬을 기르는 새 방법을 개발했다.
+~ colleagues=동료; method=방법; citrus=감귤류
+* suited to=~에 알맞은:조건이나 성질이 잘 맞는다는 말이에요.
+Lemons were planted in deep trench greenhouses to help them withstand cold winter temperatures.
+= 레몬이 추운 겨울 기온을 견디도록 깊은 도랑을 판 온실에 심은 것이다.
+~ trench=도랑; greenhouses=온실; withstand=견디다; temperatures=기온
+It proved successful and was subsequently adopted in the neighboring Uzbekistan, Kyrgyzstan, and Turkmenistan.
+= 이 방법은 성공했고, 뒤이어 이웃한 우즈베키스탄, 키르기스스탄, 투르크메니스탄에서도 받아들였다.
+~ successful=성공한; subsequently=뒤이어; adopted=받아들여진; neighboring=이웃한
+
+Decades later, Tajikistan is still one of the regional leaders in cultivating and exporting lemons.
+= 수십 년이 지난 지금도 타지키스탄은 레몬 재배와 수출에서 이 지역을 이끄는 나라 가운데 하나다.
+~ decades=수십 년; regional=지역의; cultivating=재배하는
+The lemon industry has even managed to survive the civil war, which started in 1992, a year after Tajikistan gained independence, and ended in 1997.
+= 레몬 산업은 독립 이듬해인 1992년에 시작되어 1997년에 끝난 내전까지도 견뎌 냈다.
+~ managed=(어렵게) 해냈다; survive=살아남다; independence=독립
+* civil war=내전:한 나라 안에서 벌어지는 전쟁이에요.
+Nowadays, lemonariums occupy over 5,000 hectares of land.
+= 오늘날 레몬 온실은 5,000헥타르가 넘는 땅을 차지한다.
+~ nowadays=오늘날; occupy=차지하다
+In 2024, Tajikistan exported over 2,000 tons of lemons, mainly to Russia, Belarus, and Kazakhstan.
+= 2024년에 타지키스탄은 주로 러시아, 벨라루스, 카자흐스탄에 레몬 2,000톤 이상을 수출했다.
+~ exported=수출했다; mainly=주로
+
+In Tajikistan, farmers sell lemons for USD 0.3 per kilogram.
+= 타지키스탄에서 농부들은 레몬을 1킬로그램에 0.3달러에 판다.
+~ per=~당
+Although very cheap by Western standards, the lemon industry is considered lucrative in Tajikistan, since profits from growing lemons can be 8–10 times higher than other crops.
+= 서구 기준으로는 아주 싸지만, 레몬은 다른 작물보다 이익이 8~10배 클 수 있어 타지키스탄에서는 돈이 되는 산업으로 여겨진다.
+~ standards=기준; considered=여겨지는; lucrative=돈이 되는; profits=이익; crops=작물
+
+The government has promoted the expansion of lemonariums.
+= 정부는 레몬 온실을 늘리도록 장려해 왔다.
+~ promoted=장려했다; expansion=확대
+The Program for the Development of Horticulture, Viticulture, and Citrus Growing for 2025–2029 aims to introduce new types of greenhouses and technologies to increase yields and exports.
+= 2025~2029년 원예·포도·감귤 재배 발전 계획은 새로운 온실과 기술을 들여와 수확과 수출을 늘리는 것을 목표로 한다.
+~ horticulture=원예; viticulture=포도 재배; introduce=들여오다; yields=수확량
+* aims to=~을 목표로 하다:계획이나 제도가 이루려는 것을 말할 때 써요.
+It envisions creating 113 hectares of new citrus orchards in various provinces.
+= 이 계획은 여러 주에 113헥타르의 감귤 과수원을 새로 만들 것을 내다본다.
+~ envisions=내다보다, 그리다; orchards=과수원; various=여러
+Ultimately, the country wants to increase the annual export of lemons to 7,000 tons.
+= 최종 목표는 한 해 레몬 수출을 7,000톤으로 늘리는 것이다.
+~ ultimately=최종적으로; annual=한 해의
+
+The popularity of Tajik lemons is growing internationally.
+= 타지키스탄 레몬의 인기는 국제적으로 높아지고 있다.
+~ popularity=인기; internationally=국제적으로
+The most famous person to acknowledge their superiority is the Chinese Foreign Minister Wang Yi.
+= 그 뛰어남을 인정한 가장 유명한 사람은 중국 외교부장 왕이다.
+~ acknowledge=인정하다; superiority=뛰어남
+* Foreign Minister=외교 장관:다른 나라와의 일을 맡은 장관이에요.
+In 2019, he called Tajik lemons one of the best in the world, while visiting an international charity fair in Beijing, where Tajik goods, including lemons, were displayed.
+= 2019년 그는 레몬을 비롯한 타지키스탄 상품이 진열된 베이징의 국제 자선 장터를 찾아, 타지키스탄 레몬이 세계 최고 가운데 하나라고 말했다.
+~ charity=자선; fair=장터, 박람회; goods=상품; displayed=진열된
+Those who have tried them find it hard to argue against this statement.
+= 먹어 본 사람이라면 이 말에 반박하기 어렵다.
+~ statement=말, 발언
+* argue against=~에 반박하다:반대 의견을 내세울 때 써요. 찬성은 argue for예요.

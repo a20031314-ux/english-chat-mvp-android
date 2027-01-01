@@ -70,6 +70,9 @@ export const TASKS = {
   spotJudge: { tier: "high", openai: () => D.spotJudge, about: "퀴즈 문항 판정 — 틀린 곳 고르기·문제은행 문법 칸 빈칸(답이 둘로 읽히나·오답이 정말 틀리나, 통과만 저장)" },
   opicAnswer: { tier: "basic", openai: () => D.opicAnswer, about: "오픽 답 하나 — 고칠 곳·빠뜨린 것·추천 스크립트" },
   opicReport: { tier: "high", openai: () => D.opicReport, about: "오픽 한 시험의 답을 함께 — 예상 등급, 다시 말한 답 견주기" },
+  newsPick: { tier: "basic", openai: () => D.newsPick, about: "읽기 뉴스 자동 업데이트 — 기사가 맞는지, 주제·수준·문법" },
+  newsWrite: { tier: "high", openai: () => D.newsWrite, about: "읽기 뉴스 자동 업데이트 — 문장마다 해석·낱말 뜻·주석(걸린 문장 다시 쓰기)" },
+  newsJudge: { tier: "high", openai: () => D.newsJudge, about: "읽기 뉴스 자동 업데이트 — 해석 검사(원문과 해석만 보고)" },
 } satisfies Record<TextTask, { tier: Tier; openai: () => string; about: string }>;
 
 export type Task = keyof typeof TASKS;

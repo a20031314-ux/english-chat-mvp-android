@@ -1,0 +1,71 @@
+kind: paper
+title: A century of trends in adult human height
+author: NCD Risk Factor Collaboration
+year: 2016
+source: eLife
+url: https://doi.org/10.7554/eLife.13410
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 1
+topic: health
+words: basic
+grammar: compare clause
+
+#
+People from different countries grow to different heights.
+= 나라가 다르면 사람들이 자라는 키도 다르다.
+~ heights=키
+This may be partly due to genetics, but most differences in height between countries have other causes.
+= 여기에는 유전도 얼마쯤 작용하지만, 나라 사이의 키 차이는 대부분 다른 데서 온다.
+~ partly=얼마쯤; genetics=유전; causes=원인
+* due to=~ 때문인:까닭을 밝힐 때 써요.
+For example, children and adolescents who are malnourished, or who suffer from serious diseases, will generally be shorter as adults.
+= 예를 들어 영양이 부족하거나 심한 병을 앓는 어린이와 청소년은 대체로 어른이 되었을 때 키가 더 작다.
+~ adolescents=청소년; malnourished=영양이 부족한; suffer=(병을) 앓다; serious=심한; generally=대체로
+This is important because taller people generally live longer, are less likely to suffer from heart disease and stroke, and taller women and their children are less likely to have complications during and after birth.
+= 이것이 중요한 까닭은, 키가 큰 사람이 대체로 더 오래 살고 심장병과 뇌졸중에 덜 걸리며, 키가 큰 여성과 그 아이는 출산 중이나 출산 뒤에 합병증을 겪을 가능성이 낮기 때문이다.
+~ stroke=뇌졸중; complications=합병증; birth=출산
+Taller people may also earn more and be more successful at school.
+= 키가 큰 사람은 돈을 더 벌고 학교에서 더 잘할 수도 있다.
+~ earn=벌다
+However, they are also more likely to develop some cancers.
+= 그러나 몇 가지 암에는 더 잘 걸린다.
+~ develop=(병에) 걸리다; cancers=암
+
+The NCD Risk Factor Collaboration set out to find out how tall people are, on average, in every country in the world at the moment, and how this has changed over the past 100 years.
+= NCD 위험 요인 협력단은 지금 세계 모든 나라 사람의 평균 키가 얼마인지, 지난 100년 동안 어떻게 달라졌는지 알아보기로 했다.
+~ risk=위험; factor=요인; collaboration=협력단, 협력
+* set out to=~하기로 나섰다:목표를 정하고 일을 시작한다는 말이에요.
+* on average=평균으로:모두 더해 고르게 나눈 값을 말할 때 써요.
+The analysis revealed large differences in height between countries.
+= 분석해 보니 나라마다 키 차이가 컸다.
+~ analysis=분석; revealed=드러냈다
+The tallest men were born in the last part of the 20th century in the Netherlands, and were nearly 183 cm tall on average.
+= 키가 가장 큰 남성은 20세기 끝 무렵 네덜란드에서 태어난 사람들로, 평균 키가 거의 183cm였다.
+~ average=평균
+The shortest women were born in 1896 in Guatemala, and were on average 140 cm tall.
+= 키가 가장 작은 여성은 1896년 과테말라에서 태어난 사람들로, 평균 140cm였다.
+~ average=평균
+The difference between the shortest and tallest countries is about 20 cm for both men and women.
+= 키가 가장 작은 나라와 가장 큰 나라의 차이는 남녀 모두 20cm쯤이다.
+This means there are large differences between countries in terms of nutrition and the risk of developing some diseases.
+= 이는 영양과 몇몇 병에 걸릴 위험이 나라마다 크게 다르다는 뜻이다.
+~ nutrition=영양; risk=위험; developing=(병에) 걸리는
+* in terms of=~의 면에서:무엇을 기준으로 말하는지 밝힐 때 써요.
+
+The way in which height has changed over the past 100 years also varies from country to country.
+= 지난 100년 동안 키가 달라진 모습도 나라마다 다르다.
+~ varies=다르다
+Iranian men born in 1996 were around 17 cm taller than those born in 1896, and South Korean women were 20 cm taller.
+= 1996년에 태어난 이란 남성은 1896년에 태어난 남성보다 17cm쯤 컸고, 한국 여성은 20cm 더 컸다.
+~ iranian=이란의
+In other parts of the world, particularly in South Asia and parts of Africa, people are only slightly taller than 100 years ago, and in some countries people are shorter than they were 50 years ago.
+= 다른 곳, 특히 남아시아와 아프리카 일부에서는 100년 전보다 아주 조금 클 뿐이고, 어떤 나라에서는 50년 전보다 오히려 작다.
+~ particularly=특히; slightly=조금
+
+There is a need to better understand why height has changed in different countries by different amounts, and use this information to improve nutrition and health across the world.
+= 나라마다 키가 왜 다른 만큼 달라졌는지 더 잘 이해하고, 그것을 이용해 전 세계의 영양과 건강을 나아지게 할 필요가 있다.
+~ amounts=정도, 양; improve=나아지게 하다; nutrition=영양
+It would also be valuable to understand how much becoming taller has been responsible for improved health and longevity throughout the world.
+= 키가 커진 것이 전 세계에서 건강이 좋아지고 수명이 늘어난 데 얼마나 이바지했는지 이해하는 것도 값진 일일 것이다.
+~ valuable=값진; responsible=~의 원인인; improved=나아진; longevity=긴 수명

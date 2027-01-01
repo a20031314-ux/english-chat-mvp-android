@@ -1,0 +1,233 @@
+kind: general
+title: Are Eggs a Superpower for the Brain and Memory?
+author: Ylilauri MPT and Virtanen JK
+year: 2022
+source: Frontiers for Young Minds
+url: https://doi.org/10.3389/frym.2022.697754
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 1
+topic: mind
+words: basic
+grammar: modal if past
+
+# Will You Be a Master of the Memory Game When You Are Older?
+We predict that you can easily beat your parents at a memory game!
+= 기억력 게임을 하면 여러분이 부모님을 쉽게 이길 것이라고 우리는 내다본다!
+~ predict=내다보다; beat=이기다; memory=기억력
+Kids are fast learners, and they remember things easily.
+= 아이들은 빨리 배우고 쉽게 기억한다.
+~ learners=배우는 사람
+When you get older, it may not be so easy anymore.
+= 나이가 들면 더는 그렇게 쉽지 않을 수도 있다.
+By “older” we mean very old, when you have a wrinkly face and gray hair.
+= 여기서 ‘나이가 들면’은 얼굴이 쭈글쭈글하고 머리가 희끗한 아주 많은 나이를 말한다.
+~ wrinkly=쭈글쭈글한
+
+It is normal to slow down a bit when you age.
+= 나이가 들면서 조금 느려지는 것은 정상이다.
+~ normal=정상인; age=나이 들다
+Many people, however, get an illness that causes them to lose their memories little by little.
+= 그러나 기억을 조금씩 잃게 하는 병에 걸리는 사람이 많다.
+~ illness=병; causes=일으키다; memories=기억
+* little by little=조금씩:천천히 조금씩 나아간다는 말이에요.
+This kind of illness is called a memory disorder.
+= 이런 병을 기억 장애라고 한다.
+~ illness=병; disorder=장애, 질환
+You may even know someone who suffers from a memory disorder such as Alzheimer’s disease.
+= 알츠하이머병 같은 기억 장애를 앓는 사람을 이미 알고 있을지도 모른다.
+~ disorder=장애, 질환; disease=병
+* suffers from=~을 앓다:병 이름 앞에 from을 써요.
+That person may have difficulty recognizing you, or he or she may forget what you just said or may behave in strange ways.
+= 그 사람은 여러분을 잘 알아보지 못하거나, 방금 한 말을 잊거나, 이상하게 행동할 수도 있다.
+~ recognizing=알아보는; behave=행동하다; strange=이상한
+Those are some of the symptoms of brain and memory disorders, and they make it hard for the older person to manage in everyday life.
+= 이것은 뇌와 기억 장애의 몇 가지 증상으로, 나이 든 사람이 일상생활을 꾸려 가기 어렵게 만든다.
+~ symptoms=증상; disorders=질환; manage=꾸려 가다
+
+Sadly, we do not yet have a cure for memory disorders like Alzheimer’s disease.
+= 안타깝게도 알츠하이머병 같은 기억 장애를 고치는 약은 아직 없다.
+~ cure=치료법; disorders=질환
+We only have some medicines to slow down the speed of memory loss, but we do not have pills or treatments to bring back the lost memory.
+= 기억을 잃는 속도를 늦추는 약이 몇 가지 있을 뿐, 잃은 기억을 되찾아 주는 알약이나 치료는 없다.
+~ medicines=약; loss=잃음; pills=알약; treatments=치료
+So, we are very keen to do everything we can to stop these disorders from happening in the first place.
+= 그래서 우리는 애초에 이런 병이 생기지 않도록 할 수 있는 일은 모두 해 보고 싶다.
+~ keen=몹시 ~하고 싶은; disorders=질환
+* in the first place=애초에:일이 벌어지기 전 맨 처음이라는 말이에요.
+If you want to put up a reasonable fight against your grandkids at a memory game in the future, please keep reading!
+= 먼 훗날 기억력 게임에서 손주와 제대로 겨루고 싶다면, 계속 읽어 보라!
+~ reasonable=웬만한; grandkids=손주
+* put up a reasonable fight=웬만큼 맞서 싸우다:put up a fight는 쉽게 지지 않고 버틴다는 말이에요.
+
+# Things That You Eat Can Impact Your Memory
+Even though a cure for Alzheimer’s disease and other memory disorders does not yet exist, you can help to prevent these disorders by your choices.
+= 알츠하이머병이나 다른 기억 장애를 고치는 방법은 아직 없지만, 여러분의 선택으로 이런 병을 막는 데 도움을 줄 수 있다.
+~ cure=치료법; exist=존재하다; prevent=막다; choices=선택
+For example, eating a healthy diet may help your brain.
+= 예를 들어 건강하게 먹으면 뇌에 도움이 될 수 있다.
+~ diet=식사
+So, keep eating your veggies, have regular mealtimes, and save the sweets for special occasions.
+= 그러니 채소를 계속 먹고, 끼니를 제때 챙기고, 단것은 특별한 날을 위해 아껴 두라.
+~ veggies=채소; regular=규칙적인; mealtimes=식사 시간; occasions=날, 때
+If your parents make you healthy foods and you eat them, you may have a better chance of keeping your mind sharp in the future.
+= 부모님이 건강한 음식을 만들어 주고 여러분이 그것을 먹으면, 앞으로도 머리를 맑게 지킬 가능성이 더 커질지 모른다.
+~ chance=가능성; sharp=(머리가) 맑은
+
+However, this is more complicated when we consider particular food items, such as milk, tomatoes, ham, or seeds.
+= 하지만 우유, 토마토, 햄, 씨앗처럼 음식 하나하나를 따져 보면 이야기가 더 복잡해진다.
+~ complicated=복잡한; consider=따져 보다; particular=특정한; items=품목; seeds=씨앗
+Which foods are healthy brain foods?
+= 어떤 음식이 뇌에 좋은 음식일까?
+This is a difficult question—we do not actually know which specific foods are the best ones to maintain good memory and brain health.
+= 어려운 질문이다. 기억력과 뇌 건강을 지키는 데 정확히 어떤 음식이 가장 좋은지 우리는 사실 모른다.
+~ specific=특정한; maintain=지키다
+We are not even sure if there are specific foods that might speed up memory loss!
+= 기억을 더 빨리 잃게 하는 특정한 음식이 있는지조차 확실하지 않다!
+~ specific=특정한; loss=잃음
+This is something that researchers, including us, are trying to find out.
+= 이것은 우리를 비롯한 연구자들이 알아내려고 애쓰는 점이다.
+~ researchers=연구자; including=~을 포함한
+
+Eggs have long been a mystery when it comes to healthy eating.
+= 건강한 식사를 이야기할 때 달걀은 오랫동안 수수께끼였다.
+~ mystery=수수께끼
+* when it comes to=~에 관해서라면:이야깃거리를 꺼낼 때 써요.
+You may have heard someone say that eggs are unhealthy and that you should avoid eating them, but maybe you know other people who eat eggs every day and claim that eggs have health benefits.
+= 달걀은 몸에 나쁘니 먹지 말아야 한다는 말을 들어 보았을 것이다. 하지만 날마다 달걀을 먹으며 몸에 좋다고 하는 사람도 알고 있을지 모른다.
+~ unhealthy=몸에 나쁜; avoid=피하다; claim=주장하다; benefits=이로움
+Well, are eggs bad for you or not?
+= 그렇다면 달걀은 몸에 나쁠까, 아닐까?
+Who do we believe?
+= 누구 말을 믿어야 할까?
+
+One thing that makes eggs tricky is that they have a lot of cholesterol.
+= 달걀이 까다로운 까닭 하나는 콜레스테롤이 많다는 것이다.
+~ tricky=까다로운; cholesterol=콜레스테롤
+Cholesterol is a type of fat.
+= 콜레스테롤은 지방의 한 종류다.
+~ cholesterol=콜레스테롤; fat=지방
+Some people may develop diseases if they have too much cholesterol in their diets.
+= 음식으로 콜레스테롤을 너무 많이 먹으면 병에 걸리는 사람도 있다.
+~ develop=(병에) 걸리다; diseases=병; cholesterol=콜레스테롤; diets=식사
+This may happen if they inherited a gene called APOE4 from their parents.
+= 부모에게서 APOE4라는 유전자를 물려받은 사람에게 이런 일이 생길 수 있다.
+~ inherited=물려받은; gene=유전자
+However, most people can eat some eggs without anything bad happening to their health.
+= 그러나 대부분의 사람은 달걀을 어느 정도 먹어도 건강에 나쁜 일이 생기지 않는다.
+Eggs are not just packages of cholesterol; they are also a very good source of many important nutrients.
+= 달걀은 콜레스테롤 꾸러미이기만 한 것이 아니라, 중요한 영양소를 많이 얻을 수 있는 아주 좋은 음식이기도 하다.
+~ packages=꾸러미; source=얻는 곳; nutrients=영양소
+Nutrients in foods are substances that you need to grow and stay healthy.
+= 음식 속 영양소란 자라고 건강을 지키는 데 필요한 물질이다.
+~ nutrients=영양소; substances=물질
+Eggs contain high-quality protein, good-quality fat, vitamins, and minerals.
+= 달걀에는 질 좋은 단백질과 지방, 비타민, 미네랄이 들어 있다.
+~ contain=담고 있다; high-quality=질 좋은; protein=단백질; fat=지방; minerals=미네랄
+Eggs are also a very good source of a nutrient called choline, which may be important for brain health.
+= 달걀은 뇌 건강에 중요할지 모르는 콜린이라는 영양소도 많이 들어 있다.
+~ source=얻는 곳; nutrient=영양소; choline=콜린
+Even though this sounds pretty good, no one has ever investigated what eggs do to our chances of getting memory disorders.
+= 꽤 좋은 이야기로 들리지만, 달걀이 기억 장애에 걸릴 가능성에 어떤 영향을 주는지는 아무도 조사한 적이 없었다.
+~ investigated=조사한; chances=가능성; disorders=질환
+So, when thinking of brain health, are eggs bad, good, or just an ordinary food?
+= 그러면 뇌 건강으로 볼 때 달걀은 나쁠까, 좋을까, 아니면 그저 평범한 음식일까?
+~ ordinary=평범한
+
+# Could a 30-Year Finnish Study Give Us Answers?
+As far as we know, no one had ever studied whether eggs have a link with memory disorders.
+= 우리가 아는 한, 달걀이 기억 장애와 관련 있는지 연구한 사람은 아무도 없었다.
+~ link=관련; disorders=질환
+We were also interested in discovering whether eggs could help the brain to perform its tasks, like think and memorize.
+= 우리는 달걀이 생각하고 외우는 것 같은 뇌의 일을 도울 수 있는지도 알고 싶었다.
+~ discovering=알아내는 것; perform=해내다; tasks=일; memorize=외우다
+Would eating eggs help people to complete those tasks, or would eggs make it harder?
+= 달걀을 먹으면 그런 과제를 해내는 데 도움이 될까, 아니면 더 어려워질까?
+~ complete=마치다; tasks=과제
+And would people with the APOE4 gene have more difficulties with the tasks if they ate more eggs?
+= 그리고 APOE4 유전자가 있는 사람이 달걀을 더 먹으면 과제를 더 어려워할까?
+~ gene=유전자; difficulties=어려움; tasks=과제
+You may remember that eggs may not be good for people with that gene.
+= 그 유전자가 있는 사람에게는 달걀이 좋지 않을 수 있다고 한 말을 기억할 것이다.
+~ gene=유전자
+Luckily, we had a lot of data available, waiting for us to dig in and find out!
+= 다행히 우리에게는 파고들어 알아봐 주기를 기다리는 자료가 많이 있었다!
+~ luckily=다행히; available=쓸 수 있는
+* dig in=파고들다:땅을 파듯 열심히 살펴보기 시작한다는 말이에요.
+
+Over 30 years ago, some Finnish researchers studied about 2500 middle-aged men from Finland.
+= 삼십 년도 더 전에 핀란드 연구자들이 핀란드의 중년 남성 2,500명쯤을 연구했다.
+~ finnish=핀란드의; researchers=연구자; middle-aged=중년의
+The men were examined by doctors and study nurses.
+= 의사와 연구 간호사가 이 남성들을 진찰했다.
+~ examined=진찰받은
+The men also gave blood samples and the lab workers checked whether they had the APOE4 gene.
+= 남성들은 피도 뽑았고, 실험실 직원들은 그들에게 APOE4 유전자가 있는지 확인했다.
+~ samples=시료; lab=실험실; gene=유전자
+Some of the men also did brain tasks, so researchers could see how well their brains and memories worked.
+= 몇몇은 뇌를 쓰는 과제도 해서, 연구자들은 그들의 뇌와 기억력이 얼마나 잘 작동하는지 볼 수 있었다.
+~ tasks=과제; researchers=연구자; memories=기억력
+Then, the men kept food diaries for 4 days, meaning they wrote down everything they ate and drank.
+= 그다음 남성들은 4일 동안 음식 일기를 썼다. 먹고 마신 것을 모두 적었다는 뜻이다.
+~ diaries=일기
+Based on the food diaries, the researchers could count what the men had eaten.
+= 음식 일기를 바탕으로 연구자들은 남성들이 무엇을 먹었는지 셀 수 있었다.
+~ diaries=일기; researchers=연구자
+For example, they could count the number of eggs and the amount of cholesterol in the men’s diets.
+= 예를 들어 남성들이 먹은 달걀의 수와 콜레스테롤의 양을 셀 수 있었다.
+~ amount=양; cholesterol=콜레스테롤; diets=식사
+
+After 30 years, the men in that study had become very old.
+= 30년이 지나자 연구에 참여한 남성들은 아주 나이가 많아졌다.
+Some of them had developed diseases like heart disease or Alzheimer’s disease, and some of them had died.
+= 심장병이나 알츠하이머병 같은 병에 걸린 사람도 있었고, 세상을 떠난 사람도 있었다.
+~ developed=(병에) 걸린; diseases=병
+We investigated whether there was a link between the number of eggs and the amount of cholesterol the men ate and memory disorders.
+= 우리는 남성들이 먹은 달걀의 수와 콜레스테롤의 양이 기억 장애와 관련 있는지 조사했다.
+~ investigated=조사했다; link=관련; disorders=질환
+We also investigated whether eggs and cholesterol were related to the men’s performance in the brain tasks.
+= 달걀과 콜레스테롤이 뇌 과제 성적과 관련 있는지도 조사했다.
+~ related=관련된; performance=성적, 해낸 정도; tasks=과제
+
+# So Which Is It—Are Eggs Bad or Good for the Brain?
+After many computer calculations, we learned that eating one egg per day had no effect on the memory.
+= 컴퓨터로 많은 계산을 한 끝에, 하루에 달걀 한 개를 먹는 것은 기억력에 아무 영향이 없다는 것을 알았다.
+~ calculations=계산; effect=영향
+Likewise, eating cholesterol was neither good nor bad for the memory, even for men with APOE4.
+= 마찬가지로 콜레스테롤을 먹는 것도 APOE4가 있는 남성에게조차 기억력에 좋지도 나쁘지도 않았다.
+~ likewise=마찬가지로; cholesterol=콜레스테롤
+* neither good nor bad=좋지도 나쁘지도 않은:neither A nor B는 둘 다 아니라는 말이에요.
+So, in this study, it seems that eggs were neither bad nor good.
+= 그러니 이 연구에서 달걀은 나쁘지도 좋지도 않은 것 같다.
+When we say “in this study,” we mean that the results may only be true in the Finnish study population.
+= ‘이 연구에서’라고 하는 것은, 이 결과가 핀란드 연구 대상자에게만 맞을 수도 있다는 뜻이다.
+~ finnish=핀란드의; population=(연구 대상) 집단
+If we want to know whether the results hold true elsewhere, we need to do more studies in different study populations, such as women and people from other countries.
+= 다른 곳에서도 이 결과가 맞는지 알고 싶다면, 여성이나 다른 나라 사람처럼 다른 집단을 더 연구해야 한다.
+~ elsewhere=다른 곳에서; populations=집단
+* hold true=들어맞다:다른 경우에도 여전히 사실이라는 말이에요.
+
+But hold on!
+= 그런데 잠깐!
+* hold on=잠깐 기다려:말을 멈추고 주의를 끌 때 써요.
+Even though eggs seemed to be neither bad nor good for memory, they might be more than just an ordinary food.
+= 달걀은 기억력에 나쁘지도 좋지도 않은 것 같았지만, 그저 평범한 음식만은 아닐지도 모른다.
+~ ordinary=평범한
+We saw that those men who ate more eggs were slightly better at completing some brain tasks compared to the men who ate fewer eggs.
+= 달걀을 더 먹은 남성은 덜 먹은 남성보다 몇몇 뇌 과제를 조금 더 잘 해냈다.
+~ slightly=조금; completing=해내는; tasks=과제; compared=견주어
+So, it may be that eating eggs benefits brain function, but we need to do more studies to know for sure.
+= 그러니 달걀이 뇌 기능에 이로울 수도 있지만, 확실히 알려면 더 연구해야 한다.
+~ benefits=이롭게 하다; function=기능
+The take-home message of this study is that it is at least safe to eat eggs as part of a healthy diet.
+= 이 연구에서 기억해 둘 점은, 건강한 식사의 하나로 달걀을 먹는 것이 적어도 안전하다는 것이다.
+~ diet=식사
+* take-home message=기억해 둘 핵심:듣고 나서 집에 가져갈 한마디라는 뜻이에요.
+
+So, if eggs do not turn out to be a superpower for the brain and the memory, what is?
+= 달걀이 뇌와 기억력의 초능력이 아니라면, 무엇이 초능력일까?
+~ superpower=초능력
+* turn out to be=~인 것으로 드러나다:알고 보니 그렇더라는 말이에요.
+Lots of research is happening on this topic, but some things are already known to help keep the brain fresh and nimble.
+= 이 주제를 두고 많은 연구가 이루어지고 있지만, 뇌를 산뜻하고 민첩하게 지키는 데 도움이 된다고 이미 알려진 것도 있다.
+~ research=연구; topic=주제; nimble=민첩한
