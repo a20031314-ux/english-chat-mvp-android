@@ -9,10 +9,16 @@
 
 없음
 
-## 탭이 확인할 것 (374)
+## 탭이 확인할 것 (377)
 
 ### 탭 1 메인
 
+- **a270101-watch-3** 🔧 고칠 것 (2027-01-01 17:26, 변경 감시) src/lib/server/newsMake.ts:243 — growNews가 NEWS_OPEN을 안 봐서 아직 사용자가 읽지 않은 시험 기사의 낱말 카드가 모두의 사전(wordsgrow:v1)에 바로 들어감 (NEWS_OPEN이 false면 멈추거나 켤 때까지 따로 두기)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-3 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-watch-4** 🔧 고칠 것 (2027-01-01 17:26, 변경 감시) src/lib/server/newsMake.ts:217 — 하루 시도 수(tries) 검사가 newsPick 모델 호출 뒤라 몫을 다 쓴 날에도 한 시간마다 같은 기사에 Haiku 호출이 나감 (모델 부르기 전에 tries 먼저 보기)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-watch-5** 🔧 고칠 것 (2027-01-01 17:26, 변경 감시) src/app/api/reading/news/route.ts:22 — ?trial=1이 키 없이 열려 켜기 전 시험 기사·버린 까닭·토큰 수를 누구나 받음 (ops 키 확인 붙이거나 /api/ops/news로 옮기기)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-5 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-4** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/account/client.ts:287 — 로그아웃 때 동기화가 401(signedOut)이면 clearExamRecords를 건너뛰어 시험 기록·오픽 답의 글·스크립트가 폰에 남음(refreshAccount SIGNED_OUT 243~247줄도 같음, 처리방침과 어긋남) (failed가 아니면 지우고 SIGNED_OUT 갈래에도 clearExamRecords)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-5** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/exam/records.ts:15 — 계정 하나가 줄 5000개×400KB까지 Upstash에 쌓을 수 있고 계정 전체 상한이 없음(종량제 저장 비용이 샐 길) (examRecordStore.syncRecords에 계정 전체 크기 상한)
@@ -63,7 +69,7 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-69 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-72** 🔧 고칠 것 (2026-11-01 00:00, 변경 감시) src/lib/server/voxtralSpeech.ts:167 — 스트림 읽기 오류·20초 제한도 done으로 보고 정상 close — 잘린 소리가 공용 캐시에 들어갈 수 있음 — 끝 표시 없으면 오류로 → realtime 대체
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-72 --status 고침`, 아니면 `--status 해당없음 --note 이유`
-- **a270101-2-12** (2027-01-01 16:50, 탭 2 · 94a84cdc3) 사전 주석에 그 문장의 문법 칩이 붙고 한 문장 여덟까지, 떨어져 쓰인 표현도 나옴 — 문장이 나오는 화면에서 칩이 너무 많거나 가리지 않는지
+- **a270101-2-12** (2027-01-01 17:28, 탭 2 · a7cea1918) 사전 주석에 그 문장의 문법 칩이 붙고 한 문장 여덟까지, 떨어져 쓰인 표현도 나옴 — 문장이 나오는 화면에서 칩이 너무 많거나 가리지 않는지
   - 기능: 통화 · 읽기 · 시험 · 목표 범위 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명
   - 볼 곳: `components/reading/WordCard.tsx` · `components/reading/Reader.tsx` · `components/exam/NoteTag.tsx` · `components/exam/SentenceScreen.tsx` · `components/exam/opic/Result.tsx` · `components/reading/ReadingTab.tsx` · `components/exam/GoalScreen.tsx` · `components/exam/WordPractice.tsx` · `components/studyMap/DictionaryScreen.tsx` · `components/exam/ItemPractice.tsx` … 1개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
@@ -839,7 +845,7 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261127-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261126-watch-1** 🔧 고칠 것 (2026-11-26 05:27, 변경 감시) src/components/roleplay/CallReplay.tsx:620 — 대화 시뮬레이션 틀린 줄 판단(fetchPractice)을 받는 중에도 '다음'이 눌려 onDone이 옛 ok로 한 번만 보고 → 화면은 ✓인데 저장 점수·숙제 결과(noteReplayResult)는 틀림 (받는 중엔 다음을 막거나 모든 판단 뒤에 끝 보고)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261126-watch-1 --status 고침`, 아니면 `--status 해당없음 --note 이유`
-- **a270101-2-13** (2027-01-01 16:50, 탭 2 · 94a84cdc3) 사전 주석에 그 문장의 문법 칩이 붙고 한 문장 여덟까지, 떨어져 쓰인 표현도 나옴 — 문장이 나오는 화면에서 칩이 너무 많거나 가리지 않는지
+- **a270101-2-13** (2027-01-01 17:28, 탭 2 · a7cea1918) 사전 주석에 그 문장의 문법 칩이 붙고 한 문장 여덟까지, 떨어져 쓰인 표현도 나옴 — 문장이 나오는 화면에서 칩이 너무 많거나 가리지 않는지
   - 기능: 통화 · 읽기 · 시험 · 목표 범위 · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명
   - 볼 곳: `components/conversation/LineTools.tsx` · `components/videoLearning/CurrentSubtitleCard.tsx` · `components/roleplay/callHooks.ts` · `components/RoleplayScreen.tsx` · `components/CallHost.tsx`
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
