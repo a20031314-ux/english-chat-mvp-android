@@ -18392,6 +18392,34 @@
       "base": "origin/claude/project-thread-ss9r49",
       "head": "bf0140d1",
       "status": "open"
+    },
+    {
+      "id": "a270101-watch-1",
+      "at": "2027-01-01 13:26",
+      "kind": "fix",
+      "from": "watch",
+      "to": "3",
+      "severity": "minor",
+      "what": "entitlementStore.ts:848 — 통화 차감이 앱이 보낸 pausedMs를 상한 없이 믿어 조작 요청이면 차례마다 3초만 차감, 무료·매일 분이 수 배로 늘 길 (서버가 일시정지 합을 통화 경과 안으로 묶거나 일시정지 뒤 첫 차례만 빼기)",
+      "files": [
+        "src/lib/server/entitlementStore.ts"
+      ],
+      "head": "c1f1747c",
+      "status": "open"
+    },
+    {
+      "id": "a270101-watch-2",
+      "at": "2027-01-01 13:26",
+      "kind": "fix",
+      "from": "watch",
+      "to": "3",
+      "severity": "minor",
+      "what": "castCheck.ts:19 — 만든 튜터 통과 기억이 인스턴스 메모리뿐이라 차례마다 moderation 재호출, moderation이 잠깐 실패하면 통화 차례가 422 CAST_REFUSED로 막히고 저장 화면엔 '사용할 수 없는 내용'으로 잘못 보임 (호출 실패는 503, 통과 지문은 KV 짧은 TTL로 공유)",
+      "files": [
+        "src/lib/server/castCheck.ts"
+      ],
+      "head": "c1f1747c",
+      "status": "open"
     }
   ],
   "scopes": [
@@ -19031,9 +19059,6 @@
     }
   ],
   "seq": {
-    "261231-1": 40,
-    "261231-2": 1,
-    "261231-3": 6,
-    "261231-watch": 5
+    "270101-watch": 2
   }
 }
