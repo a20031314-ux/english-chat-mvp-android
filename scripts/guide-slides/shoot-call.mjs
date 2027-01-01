@@ -25,7 +25,7 @@ state.uid = `simcheck-guidemy-call-${Date.now().toString(36)}`;
 await api("/api/learner/self-check", { language: LEARN, stage: `${LEARN}-1` });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: "dark", permissions: ["microphone"] });
 await ctx.addInitScript(([learn, locale]) => {
-  localStorage.setItem("appTargetLanguage", learn); localStorage.setItem("appUiLocale", locale); localStorage.setItem("whatsNewSeenVersion", "9.99");
+  localStorage.setItem("appTargetLanguage", learn); localStorage.setItem("appUiLocale", locale); localStorage.setItem("whatsNewSeenVersion", "9.99"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
   localStorage.setItem("roleplayCaptions", "1");
 }, [LEARN, LOCALE]);
 const page = await ctx.newPage();

@@ -15,7 +15,7 @@ import { bringStudied } from "./studiedBefore.ts";
 import { isStudiedKey, RECORD_LIMITS, type RecordIndex, type RecordRow, type RecordsAnswer, type RecordsRequest } from "./records.ts";
 
 /**
- * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제와 목표 범위에서 익힌 정도와 단어, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 회화에서 본 영상, 읽기에서 읽던 자리와 읽은 글, 저장한 단어, 내 튜터, 한 번 학습한 것과 때.
+ * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제와 목표 범위에서 익힌 정도와 단어, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 학습에서 본 영상, 읽기에서 읽던 자리와 읽은 글, 저장한 단어, 내 튜터, 한 번 학습한 것과 때.
  * 녹음은 보내지 않는다. 로그인하지 않으면 아무것도 보내지 않는다.
  */
 const EXAMS: readonly ItemExam[] = ["toeic", "toefl"];

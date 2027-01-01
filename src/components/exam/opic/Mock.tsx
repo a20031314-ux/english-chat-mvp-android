@@ -13,14 +13,14 @@ import { playTts, stopTts } from "@/lib/ttsPlayer";
 /** 40분 모의고사에만 있는 화면 — 회차 고르기 · 배경 설문 · 시작 안내 · 7번 뒤 난이도 다시 고르기 · 안내 음성. */
 
 /** 내 설문으로 뽑는 시험이 첫 줄, 그 아래 정해진 회차. 아래 버튼은 아직 안 푼 첫 회차. */
-export function SetsScreen({ ui, done, onSet, onSurvey }: { ui: UICopy; done: readonly number[]; onSet: (set: number) => void; onSurvey: () => void }) {
+export function SetsScreen({ ui, done, dayOf, onSet, onSurvey }: { ui: UICopy; done: readonly number[]; /** 그 회차를 마지막으로 푼 날. */ dayOf: (set: number) => string; onSet: (set: number) => void; onSurvey: () => void }) {
   const sets = MOCK_SETS.map((_, at) => at + 1);
   const next = sets.find((set) => !done.includes(set));
   return (
     <>
       <GoRow data-opic-own label={ui.opicOwnSurvey} onClick={onSurvey} />
       <div className="mt-8">
-        {sets.map((set) => <GoRow key={set} data-opic-set={set} label={ui.opicSet.replace("{n}", String(set))} learned={done.includes(set) ? ui.learnedMark : undefined} onClick={() => onSet(set)} />)}
+        {sets.map((set) => <GoRow key={set} data-opic-set={set} label={ui.opicSet.replace("{n}", String(set))} learned={done.includes(set) ? ui.learnedMark : undefined} day={dayOf(set)} onClick={() => onSet(set)} />)}
       </div>
       {next ? (
         <BottomBar>

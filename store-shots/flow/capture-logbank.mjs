@@ -25,7 +25,7 @@ for (const locale of locales) {
     if (localStorage.getItem("appUiLocale")) return;
     localStorage.setItem("appTargetLanguage", learn);
     localStorage.setItem("appUiLocale", locale);
-    localStorage.setItem("whatsNewSeenVersion", "9.99");
+    localStorage.setItem("whatsNewSeenVersion", "9.99"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
     localStorage.setItem("appFeatures", JSON.stringify({ off: [], chosen: true }));
     const now = Date.now();
     const day = (n) => { const d = new Date(now - n * 86400000); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };

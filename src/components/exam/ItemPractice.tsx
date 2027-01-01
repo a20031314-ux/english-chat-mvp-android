@@ -9,7 +9,7 @@ import { QuestionView, type Answer } from "@/components/studyMap/QuizPlayer";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
 import { byDay } from "@/lib/exam/days";
-import { dropSolved, ITEM_GROUPS, isChoice, isOrder, isWords, itemsOf, lastSolved, lineOf, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
+import { dropSolved, ITEM_GROUPS, isChoice, isOrder, isWords, itemsOf, lastSolved, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
 import { goalUnit, noteProgress } from "@/lib/exam/mastery";
 import { typeName, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 import { stopTts } from "@/lib/ttsPlayer";
@@ -22,13 +22,20 @@ type Done = { id: string; right: boolean };
 
 export function itemNext(exam: ItemExam): ExamNext | null {
   const item = pickItem(itemsOf(exam), readSolved(exam));
-  return item ? { itemId: item.id, typeId: item.type, text: lineOf(exam, item) ?? "" } : null;
+  return item ? { itemId: item.id, typeId: item.type } : null;
 }
 
 /** onDelete — 기록에서 연 문제를 답하기 전에만 지울 수 있다(답하면 새 기록). */
-export function ItemPractice({ exam, ui, locale, itemId, typeId, goal, onClose, onDelete }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string; /** 목표 범위에서 지금 물을 것만 — 다 물으면 끝. */ goal?: { name: string }; onDelete?: () => void }) {
+export function ItemPractice({ exam, ui, locale, itemId, typeId, only, goal, onClose, onDelete }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string; /** 이 문제들만 차례로 — 다 풀면 끝. */ only?: readonly string[]; /** 목표 범위에서 지금 물을 것만 — 다 물으면 끝. */ goal?: { name: string }; onDelete?: () => void }) {
   const items = itemsOf(exam);
+  const [done, setDone] = useState<Done[]>([]);
   const pick = (): ExamItem[] => {
+    if (only) {
+      const left = only.filter((id) => !done.some((one) => one.id === id)).flatMap((id) => items.find((one) => one.id === id) ?? []);
+      // 같은 지문의 문제는 지문을 두고 이어서.
+      const set = left[0] ? setOf(exam, left[0]) : null;
+      return set ? left.filter((one) => setOf(exam, one) === set) : left.slice(0, 1);
+    }
     if (goal) return goalUnit(exam);
     const item = pickItem(items, readSolved(exam), typeId);
     return item ? unitOf(exam, item) : [];
@@ -40,7 +47,6 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, goal, onClose, 
   });
   /** 지금 문제에 답했는가 — 지문에 근거와 이름표가 붙는 때. */
   const [solved, setSolved] = useState(false);
-  const [done, setDone] = useState<Done[]>([]);
   const [ended, setEnded] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -59,7 +65,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, goal, onClose, 
   const next = () => {
     setSolved(false);
     if (unit.at + 1 < unit.items.length) setUnit({ ...unit, at: unit.at + 1 });
-    else if (done.length >= ROUND) setEnded(true);
+    else if (!only && done.length >= ROUND) setEnded(true);
     else fresh();
   };
   const item = unit.items[unit.at];
@@ -74,7 +80,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, goal, onClose, 
           exam={exam}
           done={done}
           onContinue={
-            goal && !pick().length
+            only ? close : goal && !pick().length
               ? undefined
               : () => {
                   setEnded(false);

@@ -14,7 +14,8 @@ import { examText, type ExamScreen } from "@/lib/exam/kit";
 import { DRILL_KINDS, type DrillKind } from "@/lib/exam/opic/drill";
 import { onExamRecords } from "@/lib/exam/marks";
 import { loadScripts, saveScripts, withScript } from "@/lib/exam/opic/scripts";
-import { ASKS_TITLE, PARTS, STEPS, STUCK_STEPS, attached, fill, framesFor, placesOf, situationOf, wordsIn, type Frame, type Model, type MyScript, type Pair, type ScriptLine, type Situation as SituationInfo, type Study as StudyData, type StudyKind, type Swap } from "@/lib/exam/opic/study";
+import { ASKS_TITLE, PARTS, STEPS, STUCK_STEPS, attached, fill, framesFor, placesOf, wordsIn, type Frame, type Model, type MyScript, type Pair, type ScriptLine, type StudyKind, type Swap } from "@/lib/exam/opic/study";
+import { loadStudy, modelFor, studyNow, type StudyData } from "@/lib/exam/opic/studyData";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 import { noteStudied, studiedDay } from "@/lib/studied";
 import { useStudied } from "@/lib/useStudied";
@@ -25,13 +26,11 @@ import { useStudied } from "@/lib/useStudied";
  */
 
 type Group = { by: "kind"; kind: StudyKind } | { by: "topic"; topic: string };
-type At = { at: "home" } | ({ at: "list" } & Group) | { at: "model"; model: Model; back: At; line?: number } | { at: "script"; id: string; back: At | null; line?: number };
+/** asked — 자료를 기다리는 스크립트 하나. */
+type At = { at: "home" } | ({ at: "list" } & Group) | { at: "model"; model: Model; back: At | null; line?: number } | { at: "asked"; id: string } | { at: "script"; id: string; back: At | null; line?: number };
 type Swaps = readonly (Swap | undefined)[];
 const swapKey = (model: Model, grade: number, line: number) => `${model.id}:${grade}:${line}`;
 
-/** 스크립트 자료 — 답은 시험에 자주 나오는 상황부터. */
-type Loaded = StudyData & { /** 먼저 볼 것. */ first: Model[] };
-let bundled: Loaded | null = null;
 const FIRST_SHOWN = 5;
 
 const topicName = (ui: UICopy, topic?: string) => (topic && TOPIC_NAME[topic] ? (ui[TOPIC_NAME[topic]!] as string) : "");
@@ -41,27 +40,27 @@ const rowClass = "flex min-h-14 w-full items-center gap-3 px-1 py-3 text-start t
 const heading = "text-title font-semibold text-ink";
 const More = () => <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>;
 
-export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: DrillKind | "mine" | { script: string } }) {
+export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: DrillKind | "mine" | { script: string } | { model: string; grade?: number } }) {
   /** MY에서 내 스크립트만 보러 왔나. */
   const mine = start === "mine";
-  const first: At = typeof start === "object" ? { at: "script", id: start.script, back: null } : start && start !== "mine" ? { at: "list", by: "kind", kind: start } : { at: "home" };
-  const [at, setAt] = useState<At>(first);
-  const [data, setData] = useState(bundled);
+  /** 홈에서 스크립트 하나로 바로 왔나 — 자료를 받은 뒤에 연다. */
+  const asked = typeof start === "object" && "model" in start ? start : null;
+  const first: At = asked ? { at: "asked", id: asked.model } : typeof start === "object" && "script" in start ? { at: "script", id: start.script, back: null } : typeof start === "string" && start !== "mine" ? { at: "list", by: "kind", kind: start } : { at: "home" };
+  const [data, setData] = useState(studyNow);
+  const [went, setAt] = useState<At>(first);
+  const wanted = went.at === "asked" && data ? modelFor(data, went.id) : null;
+  const at: At = wanted ? { at: "model", model: wanted, back: null } : went;
   const [scripts, setScripts] = useState<MyScript[]>(loadScripts);
   const [swaps, setSwaps] = useState<Record<string, Swaps>>({});
   /** 고른 등급(0 IM2 · 1 IH · 2 AL) — 어느 스크립트를 열어도 그 등급으로. */
-  const [grade, setGrade] = useState(0);
+  const [grade, setGrade] = useState(asked?.grade ?? 0);
   const [by, setBy] = useState<Group["by"]>("kind");
   const [every, setEvery] = useState(false);
   useEffect(() => {
     if (data) return;
     let gone = false;
-    void Promise.all([import("@/lib/exam/opic/study.json"), import("@/lib/exam/opic/situations.json")]).then(([loaded, table]) => {
-      const study = loaded.default as StudyData;
-      const situations = table.default as Record<string, SituationInfo>;
-      const models = byShare(study.models, situations);
-      bundled = { ...study, models, first: models.filter((model) => situations[situationOf(model.id)]?.first === 0) };
-      if (!gone) setData(bundled);
+    void loadStudy().then((study) => {
+      if (!gone) setData(study);
     });
     return () => {
       gone = true;
@@ -230,12 +229,6 @@ const GRADE_NAMES = ["IM2", "IH", "AL"] as const;
 
 const groupName = (ui: UICopy, group: Group): string => (group.by === "kind" ? baseKindName(ui, group.kind) : topicName(ui, group.topic));
 
-/** 시험에 자주 나오는 상황부터(situations.json). */
-const byShare = (models: readonly Model[], table: Record<string, SituationInfo>): Model[] => {
-  const share = (model: Model) => table[situationOf(model.id)]?.share ?? 0;
-  return [...models].sort((a, b) => share(b) - share(a));
-};
-
 /** 스크립트가 있는 유형이나 주제 — 자기소개가 먼저, 주제는 자주 나오는 것부터. */
 function groupsBy(models: readonly Model[], by: Group["by"]): Group[] {
   if (by === "kind") return (["intro", ...DRILL_KINDS] as const).filter((kind) => models.some((model) => model.kind === kind)).map((kind) => ({ by, kind }));
@@ -252,11 +245,12 @@ function ModelRows({ ui, locale, models, onModel }: { ui: UICopy; locale: ExamSc
         <GoRow
           key={model.id}
           learned={studied("script", model.id) ? ui.learnedMark : undefined}
+          day={dayOf(model)}
           data-study-model={model.id}
           onClick={() => onModel(model)}
           label={
             <span className="flex flex-col gap-0.5 font-normal">
-              <span className="text-note text-slate-400">{[dayOf(model), baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
+              <span className="text-note text-slate-400">{[baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
               <span lang="en" dir="ltr" className="line-clamp-2 text-body leading-relaxed">{model.question.replace(/^Here is a situation for you to act out\. /, "")}</span>
             </span>
           }

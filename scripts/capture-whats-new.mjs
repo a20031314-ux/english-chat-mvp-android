@@ -2664,7 +2664,7 @@ for (const locale of only ?? Object.keys(copy)) {
       if (!localStorage.getItem("appUiLocale")) {
         localStorage.setItem("appTargetLanguage", target);
         localStorage.setItem("appUiLocale", uiLocale);
-        localStorage.setItem("whatsNewSeenVersion", "999");
+        localStorage.setItem("whatsNewSeenVersion", "999"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
       }
     } catch {}
   }, [TARGET_FOR(locale), locale]);
@@ -2752,7 +2752,7 @@ for (const locale of only ?? Object.keys(copy)) {
       localStorage.setItem("appTargetLanguage", target);
       localStorage.setItem("appUiLocale", uiLocale);
       localStorage.setItem("chatOwnLanguageTipSeen", "1");
-      localStorage.setItem("whatsNewSeenVersion", "999");
+      localStorage.setItem("whatsNewSeenVersion", "999"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
       localStorage.setItem("callDataNoticeSeen.v1", "1");
       localStorage.setItem("myViewMode.stageShown", "1"); // 장면이 고른 My 보기를 첫 열기 "단계"가 덮지 않게
     }, [TARGET_FOR(locale), locale]);

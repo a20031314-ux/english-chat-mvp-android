@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { LineIcon, type LineIconName } from "@/components/Controls";
 
 type TabIconProps = {
   active: boolean;
@@ -9,59 +10,11 @@ type TabId = "map" | "chat" | "roleplay" | "video" | "vocab" | "rooms" | "people
 
 const iconBox = "h-6 w-6";
 
-export function HomeTabIcon({ active, className = "" }: TabIconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
-      <path
-        d="M4 10.8 12 4.2l8 6.6v7.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2v-7.4Z"
-        className={active ? "fill-platinum" : "fill-white/40"}
-      />
-      <path d="M9.8 20v-4.6a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1V20" className="fill-canvas" />
-    </svg>
-  );
-}
-
-export function ExamTabIcon({ active, className = "" }: TabIconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
-      {/* A test paper with checked lines. */}
-      <rect x="5" y="3.5" width="14" height="17" rx="2.2" className={active ? "fill-platinum" : "fill-white/40"} />
-      <path d="m8 9 1.2 1.2L11.4 8M8 15l1.2 1.2 2.2-2.2M13.5 9.3H16M13.5 15.3H16" className="stroke-canvas" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function ScenesTabIcon({ active, className = "" }: TabIconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
-      {/* A clapperboard: the open stick over the slate. */}
-      <path d="m3.6 8.2 15.2-4.1a1 1 0 0 1 1.2.7l.4 1.5L4.3 10.6l-.7-2.4Z" className={active ? "fill-white/70" : "fill-white/30"} />
-      <path d="M4 11.2h16.5v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7Z" className={active ? "fill-platinum" : "fill-white/40"} />
-      <path d="M10.6 13.4v4.6l3.8-2.3-3.8-2.3Z" className="fill-canvas" />
-    </svg>
-  );
-}
-
-export function MyTabIcon({ active, className = "" }: TabIconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
-      {/* A folder with a sheet standing in it: what I kept. */}
-      <rect x="7" y="3.5" width="10" height="9" rx="1.4" className={active ? "fill-white/55" : "fill-white/20"} />
-      <path d="M3.5 9.8c0-1 .8-1.8 1.8-1.8h3.4l1.8 2h8.2c1 0 1.8.8 1.8 1.8v6.4c0 1-.8 1.8-1.8 1.8H5.3c-1 0-1.8-.8-1.8-1.8V9.8Z" className={active ? "fill-platinum" : "fill-white/40"} />
-    </svg>
-  );
-}
-
-export function LogTabIcon({ active, className = "" }: TabIconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
-      {/* Bars growing day by day. */}
-      <rect x="4" y="13" width="4" height="7" rx="1.2" className={active ? "fill-white/55" : "fill-white/20"} />
-      <rect x="10" y="9" width="4" height="11" rx="1.2" className={active ? "fill-white/75" : "fill-white/30"} />
-      <rect x="16" y="4" width="4" height="16" rx="1.2" className={active ? "fill-platinum" : "fill-white/40"} />
-    </svg>
-  );
-}
+/** 선 아이콘 탭 — 켜진 탭만 라임. 홈의 칸 머리와 같은 그림. */
+const line = (name: LineIconName) =>
+  function LineTabIcon({ active, className = "" }: TabIconProps) {
+    return <LineIcon name={name} className={`${className || "size-6"} ${active ? "text-pick" : "text-slate-400"}`} />;
+  };
 
 export function ChatTabIcon({ active, className = "" }: TabIconProps) {
   return (
@@ -150,17 +103,6 @@ export function VocabTabIcon({ active, className = "" }: TabIconProps) {
   );
 }
 
-export function ReadingTabIcon({ active, className = "" }: TabIconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
-      {/* 펼친 책. */}
-      <path d="M12 6.300C10 4.800 7.300 4.300 3.500 4.300V17.700c3.800 0 6.500.5 8.500 2 2-1.500 4.700-2 8.500-2V4.300c-3.800 0-6.500.5-8.500 2Z" className={active ? "fill-white/25" : "fill-white/10"} stroke="white" strokeOpacity={active ? 0.9 : 0.5} strokeWidth="1.3" strokeLinejoin="round" />
-      <path d="M12 6.300v13.400" stroke="white" strokeOpacity={active ? 0.9 : 0.5} strokeWidth="1.3" />
-      <path d="M6 8.200c1.500.1 2.700.3 3.700.7M6 11.400c1.500.1 2.700.3 3.700.7M18 8.200c-1.500.1-2.700.3-3.700.7M18 11.400c-1.500.1-2.700.3-3.700.7" stroke="white" strokeOpacity={active ? 0.9 : 0.5} strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function RoomsTabIcon({ active, className = "" }: TabIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={`${iconBox} ${className}`} aria-hidden>
@@ -219,33 +161,33 @@ export const TAB_ICON_META: Record<
   }
 > = {
   map: {
-    Icon: HomeTabIcon,
-    activeBg: "bg-white/10 tb-glow-platinum",
+    Icon: line("home"),
+    activeBg: "",
     idleBg: "hover:bg-white/5",
   },
   exam: {
-    Icon: ExamTabIcon,
-    activeBg: "bg-white/10 tb-glow-platinum",
+    Icon: line("cap"),
+    activeBg: "",
     idleBg: "hover:bg-white/5",
   },
   scenes: {
-    Icon: ScenesTabIcon,
-    activeBg: "bg-white/10 tb-glow-platinum",
+    Icon: line("film"),
+    activeBg: "",
     idleBg: "hover:bg-white/5",
   },
   reading: {
-    Icon: ReadingTabIcon,
-    activeBg: "bg-white/10 tb-glow-platinum",
+    Icon: line("book"),
+    activeBg: "",
     idleBg: "hover:bg-white/5",
   },
   my: {
-    Icon: MyTabIcon,
-    activeBg: "bg-white/10 tb-glow-platinum",
+    Icon: line("person"),
+    activeBg: "",
     idleBg: "hover:bg-white/5",
   },
   log: {
-    Icon: LogTabIcon,
-    activeBg: "bg-white/10 tb-glow-platinum",
+    Icon: line("record"),
+    activeBg: "",
     idleBg: "hover:bg-white/5",
   },
   chat: {
@@ -278,10 +220,9 @@ export const TAB_ICON_META: Record<
     activeBg: "bg-white/10 tb-glow-platinum",
     idleBg: "hover:bg-white/5",
   },
-  // 대화 목록(AI 튜터 + 사람): 채팅과 같은 말풍선.
   talk: {
-    Icon: ChatTabIcon,
-    activeBg: "bg-white/10 tb-glow-platinum",
+    Icon: line("phone"),
+    activeBg: "",
     idleBg: "hover:bg-white/5",
   },
   people: {

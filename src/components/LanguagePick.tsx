@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ACT_BUTTON } from "@/components/Controls";
+import { ACT_BUTTON, LineIcon } from "@/components/Controls";
 import { BodyLayer } from "@/components/FullScreenLayer";
 import { LearningLanguageFlag } from "@/components/LearningLanguageFlag";
 import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
@@ -213,13 +213,13 @@ export function AppLanguageRow({ ui, locale, onLocale }: { ui: UICopy; locale: L
         type="button"
         data-app-language
         onClick={() => setOpen(true)}
-        className="flex min-h-11 w-full items-center gap-3 rounded-xl border border-line px-3 text-start hover:bg-white/5"
+        className="flex min-h-14 w-full items-center gap-3 border-b border-line py-2.5 text-start hover:text-white"
       >
-        <span className="min-w-0 flex-1 truncate text-note text-ink">{ui.uiLanguageLabel}</span>
+        <span className="min-w-0 flex-1 truncate text-chat font-semibold text-ink">{ui.uiLanguageLabel}</span>
         <span className="shrink-0 text-note text-slate-400" dir={learningLanguageTextDir(locale)}>
           {getLearningLanguage(locale).nativeLabel}
         </span>
-        <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>
+        <LineIcon name="go" className="size-5 text-slate-400" />
       </button>
       {open ? (
         <LanguageSheet title={ui.uiLanguageLabel} locale={locale} close={ui.accountClose} onClose={() => setOpen(false)}>

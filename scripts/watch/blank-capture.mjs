@@ -205,15 +205,19 @@ const SCENES = [
     await page.getByRole("button", { name: exactly(ui.talkAiTutor) }).first().click();
     await wait(2000);
   } },
-  { id: "lang-sheet", label: "앱 언어 고르기(계정 창)", run: async ({ page, wait, ui }) => {
-    await openMy(page, wait, ui);
-    await page.locator("[data-app-chrome] button").last().click();
+  { id: "lang-sheet", label: "앱 언어 고르기(MY 설정)", run: async ({ page, wait, ui }) => {
+    await page.goto(`${BASE}/?screen=my`, { waitUntil: "domcontentloaded" });
+    await wait(4500);
+    // 영어는 MY의 설정, 그 밖의 학습 언어는 상단바 계정.
+    const gear = page.locator("[data-my-settings-open]");
+    await ((await gear.count()) ? gear.first() : page.locator("[data-app-chrome] button").last()).click();
     await page.locator("[data-app-language]").first().click();
     await wait(2000);
   } },
-  { id: "feedback-sheet", label: "공지·제보 게시판 → 제보하기", run: async ({ page, wait, ui }) => {
-    await openMy(page, wait, ui);
-    await page.getByRole("button", { name: exactly(ui.noticeBoardTitle) }).first().click();
+  { id: "feedback-sheet", label: "제보 → 제보 작성", run: async ({ page, wait, ui }) => {
+    await page.goto(`${BASE}/?screen=my`, { waitUntil: "domcontentloaded" });
+    await wait(4500);
+    await page.getByRole("button", { name: exactly(ui.noticeReports) }).first().click();
     await page.getByRole("button", { name: exactly(ui.feedbackOpen) }).first().click();
     await wait(2000);
   } },
@@ -262,7 +266,7 @@ for (const { target, ui: locale } of COMBOS) {
       localStorage.setItem("appTargetLanguage", t);
       localStorage.setItem("appUiLocale", l);
       localStorage.setItem("chatOwnLanguageTipSeen", "1");
-      localStorage.setItem("whatsNewSeenVersion", "999");
+      localStorage.setItem("whatsNewSeenVersion", "999"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
       localStorage.setItem("myViewMode.stageShown", "1");
     }, [target, locale]);
     for (const scene of SCENES) {

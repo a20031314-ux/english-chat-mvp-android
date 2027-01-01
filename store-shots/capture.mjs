@@ -114,7 +114,7 @@ async function capture(content, scene, sceneContent, ui) {
       localStorage.setItem("appTargetLanguage", targetLanguage);
       // A store screenshot shows the app in use, not the "what's new" sheet a
       // first launch of a new version opens over it (src/lib/whatsNew.ts).
-      localStorage.setItem("whatsNewSeenVersion", version);
+      localStorage.setItem("whatsNewSeenVersion", version); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
       // The one-time tip about writing in your own language would cover the chat.
       localStorage.setItem("chatOwnLanguageTipSeen", "1");
     },

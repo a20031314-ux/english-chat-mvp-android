@@ -92,7 +92,7 @@ await context.addInitScript(([t, l]) => {
   localStorage.setItem("appTargetLanguage", t);
   localStorage.setItem("appUiLocale", l);
   localStorage.setItem("chatOwnLanguageTipSeen", "1");
-  localStorage.setItem("whatsNewSeenVersion", "999");
+  localStorage.setItem("whatsNewSeenVersion", "999"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
   localStorage.setItem("chatCorrectionViewMode", "tap");
     // 화면 전송은 바뀐 프레임만 보낸다 — 가끔 멈춰 마지막 장면(열린 교정)이 안 찍혔다(ko). 보이지 않는 점을 매 프레임 바꿔 계속 받는다.
     addEventListener("DOMContentLoaded", () => {
