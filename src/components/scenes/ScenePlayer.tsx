@@ -88,7 +88,7 @@ export function ScenePlayer({ start, line, ui, locale, onClose }: { start: strin
         />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={stillOf(id)} alt="" className="aspect-[64/27] w-full max-w-3xl animate-pulse self-center object-cover" />
+        <img src={stillOf(id)} alt="" className={`aspect-video max-h-[50dvh] w-full max-w-3xl animate-pulse self-center ${id.startsWith("yt-") ? "object-cover" : "object-contain object-top"}`} />
       )}
     </FullScreenLayer>
   );
