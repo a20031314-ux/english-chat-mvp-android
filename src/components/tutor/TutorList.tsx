@@ -38,8 +38,8 @@ export function TutorList({ ui, locale, language, canCall }: { ui: UICopy; local
           </div>
           {canCall ? <button type="button" data-call-door onClick={() => sendAppIntent("startCall", { tutorId: now.id, ...(again ? { again: true } : {}) })} className={CALL_BUTTON}>{again ? t.callOn : t.call}</button> : null}
         </div>
-        {canCall ? <MenuCard data-tutor-scenes-door icon="script" tone="sky" label={t.scenes} onClick={() => setOpen({ at: "scenes" })} /> : null}
-        {tutors.filter((tutor) => tutor.id !== now.id).map((tutor) => <MenuCard key={tutor.id} data-tutor-card={tutor.id} icon="person" tone="violet" label={tutor.name} onClick={() => setOpen({ at: "page", id: tutor.id })} />)}
+        {canCall ? <MenuCard data-tutor-scenes-door icon="place" tone="sky" label={t.scenes} onClick={() => setOpen({ at: "scenes" })} /> : null}
+        {tutors.filter((tutor) => tutor.id !== now.id).map((tutor) => <MenuCard key={tutor.id} data-tutor-card={tutor.id} icon="tutor" tone="violet" label={tutor.name} onClick={() => setOpen({ at: "page", id: tutor.id })} />)}
         {tutors.length <= TUTORS_MAX ? (
           <button type="button" data-tutor-add aria-label={t.add} onClick={() => setOpen({ at: "make" })} className="grid min-h-18 place-items-center rounded-2xl bg-surface-raised text-info hover:bg-white/10">
             <LineIcon name="plus" className="size-8" />

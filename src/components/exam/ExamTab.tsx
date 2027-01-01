@@ -101,7 +101,7 @@ function ExamPart({ id, name, kit, ui, locale }: { id: ExamId; name: string; kit
   const item = id === "opic" ? undefined : itemsOf(id).find((one) => one.id === next?.itemId);
   const count = (text: string, n: number) => (n ? text.replace("{n}", String(n)) : "");
   const cells = [
-    ...(goal ? [<Cell key="goal" mark="goal" icon="flag" tone="text-menu-orange" label={ui.examGoal.replace("{n}", String(goal.score()))} onClick={() => setScreen({ at: "goal" })} />] : []),
+    ...(goal ? [<Cell key="goal" mark="goal" icon="target" tone="text-menu-orange" label={ui.examGoal.replace("{n}", String(goal.score()))} onClick={() => setScreen({ at: "goal" })} />] : []),
     <Cell key="types" mark="types" icon="types" tone="text-menu-violet" label={ui.examTypes} amount={count(ui.examTypesN, groups.flatMap((group) => group.types).length)} onClick={() => setScreen({ at: "types" })} />,
     ...(Study ? [<Cell key="study" mark="study" icon="script" tone="text-menu-sky" label={ui.examStudy} amount={count(ui.examScriptsN, scripts)} onClick={() => setScreen({ at: "study" })} />] : []),
     ...(Mock ? [<Cell key="mock" mark="mock" icon="mock" tone="text-menu-orange" label={ui.examMock} amount={count(ui.examMocksN, amounts?.mocks ?? 0)} onClick={() => setScreen({ at: "mock" })} />] : []),

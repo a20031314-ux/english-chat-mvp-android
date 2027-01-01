@@ -150,7 +150,7 @@ function Tag({ id, locale }: { id: string; locale: Locale }) {
   if (!key) return <span data-opic-tag={id} className={`${look} text-slate-400`}>{name}</span>;
   return (
     <button type="button" data-opic-tag={id} onClick={() => openLesson({ language: "en", key, above: true, peek: true })} className={`${look} text-info hover:text-white`}>
-      <LineIcon name="book" className="size-4" />
+      <LineIcon name="dictionary" className="size-4" />
       {name}
     </button>
   );
