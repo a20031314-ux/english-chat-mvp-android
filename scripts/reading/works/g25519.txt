@@ -1,0 +1,419 @@
+kind: literature
+title: The Cowardly Lion and the Hungry Tiger
+author: L. Frank Baum
+year: 1913
+source: Little Wizard Stories of Oz
+url: https://www.gutenberg.org/ebooks/25519
+license: public domain
+level: 2
+topic: story
+words: basic
+grammar: past clause if
+
+#
+In the splendid palace of the Emerald City, which is in the center of the fairy Land of Oz, is a great Throne Room, where Princess Ozma, the Ruler, for an hour each day sits in a throne of glistening emeralds and listens to all the troubles of her people, which they are sure to tell her about.
+= 요정의 나라 오즈 한가운데 있는 에메랄드 시, 그 화려한 궁전에는 커다란 왕좌의 방이 있다. 나라를 다스리는 오즈마 공주는 날마다 한 시간씩 반짝이는 에메랄드 왕좌에 앉아 백성의 온갖 걱정을 들어 준다. 백성은 걱정거리를 빠짐없이 털어놓는다.
+~ splendid=화려한; palace=궁전; emerald=에메랄드; fairy=요정; throne=왕좌; ruler=다스리는 사람; glistening=반짝이는; emeralds=에메랄드
+Around Ozma's throne, on such occasions, are grouped all the important personages of Oz, such as the Scarecrow, Jack Pumpkinhead, Tiktok the Clockwork Man, the Tin Woodman, the Wizard of Oz, the Shaggy Man and other famous fairy people.
+= 그럴 때면 오즈마의 왕좌 둘레에는 허수아비, 호박머리 잭, 태엽 인간 틱톡, 양철 나무꾼, 오즈의 마법사, 털북숭이 아저씨 같은 오즈의 중요한 인물과 이름난 요정 나라 사람들이 모여 있다.
+~ throne=왕좌; occasions=때; personages=중요한 인물; scarecrow=허수아비; clockwork=태엽; woodman=나무꾼; wizard=마법사; shaggy=털이 덥수룩한; fairy=요정
+Little Dorothy usually has a seat at Ozma's feet, and crouched on either side the throne are two enormous beasts known as the Hungry Tiger and the Cowardly Lion.
+= 어린 도로시는 대개 오즈마의 발치에 앉고, 왕좌 양옆에는 배고픈 호랑이와 겁쟁이 사자라는 커다란 짐승 둘이 웅크리고 있다.
+~ crouched=웅크린; throne=왕좌; enormous=커다란; beasts=짐승; cowardly=겁 많은
+
+These two beasts are Ozma's chief guardians, but as everyone loves the beautiful girl Princess there has never been any disturbance in the great Throne Room, or anything for the guardians to do but look fierce and solemn and keep quiet until the Royal Audience is over and the people go away to their homes.
+= 이 두 짐승은 오즈마의 으뜸 호위병이다. 하지만 모두가 아름다운 공주를 사랑하므로 왕좌의 방에서는 소란이 일어난 적이 없었다. 호위병이 할 일이라고는 사납고 근엄한 얼굴로, 알현이 끝나 사람들이 집으로 돌아갈 때까지 조용히 있는 것뿐이었다.
+~ beasts=짐승; chief=으뜸가는; guardians=지키는 이; disturbance=소란; throne=왕좌; fierce=사나운; solemn=근엄한; royal=왕의
+* Royal Audience=왕을 만나는 자리(알현):audience는 여기서 관객이 아니라 높은 사람과의 공식 만남이에요.
+
+Of course no one would dare be naughty while the huge Lion and Tiger crouched beside the throne; but the fact is, the people of Oz are very seldom naughty.
+= 물론 커다란 사자와 호랑이가 왕좌 곁에 웅크리고 있으니 아무도 감히 말썽을 부리지 못할 것이다. 하지만 사실 오즈 사람들은 말썽을 부리는 일이 거의 없다.
+~ dare=감히 ~하다; naughty=말썽부리는; huge=커다란; crouched=웅크렸다; throne=왕좌; seldom=거의 ~않다
+So Ozma's big guards are more ornamental than useful, and no one realizes that better than the beasts themselves.
+= 그래서 오즈마의 커다란 호위병은 쓸모보다는 장식에 가깝고, 그것을 누구보다 잘 아는 것은 바로 그 짐승들이다.
+~ guards=호위병; ornamental=장식용의; realizes=깨닫다; beasts=짐승
+
+One day, after everybody had left the Throne Room except the Cowardly Lion and the Hungry Tiger, the Lion yawned and said to his friend:
+= 어느 날 겁쟁이 사자와 배고픈 호랑이만 남고 모두 왕좌의 방을 떠난 뒤, 사자가 하품을 하며 친구에게 말했다.
+~ throne=왕좌; except=~을 빼고; cowardly=겁 많은; yawned=하품했다
+
+"I'm getting tired of this job.
+= “이 일에 점점 질려.
+* getting tired of=~에 질려 가는:tired of는 피곤한 것이 아니라 싫증 난다는 뜻이에요.
+No one is afraid of us and no one pays any attention to us."
+= 아무도 우리를 무서워하지 않고, 아무도 우리에게 관심을 두지 않아.”
+~ afraid=무서워하는; attention=관심
+
+"That is true," replied the big Tiger, purring softly.
+= 커다란 호랑이가 나직이 가르랑거리며 대답했다. “맞아.
+~ replied=대답했다; purring=가르랑거리는; softly=나직이
+"We might as well be in the thick jungles where we were born, as trying to protect Ozma when she needs no protection.
+= 지킬 필요도 없는 오즈마를 지키려 애쓰느니, 우리가 태어난 깊은 밀림에 있는 편이 낫겠어.
+~ thick=울창한; jungles=밀림; protect=지키다; protection=보호
+* We might as well be=~에 있는 편이 낫겠다:might as well은 이왕이면 그러는 것이 낫다는 말이에요.
+And I'm dreadfully hungry all the time."
+= 게다가 나는 늘 배가 지독하게 고파.”
+~ dreadfully=지독하게
+
+"You have enough to eat, I'm sure," said the Lion, swaying his tail slowly back and forth.
+= 사자가 꼬리를 천천히 앞뒤로 흔들며 말했다. “먹을 것은 분명 넉넉하잖아.”
+~ swaying=흔드는
+
+"Enough, perhaps; but not the kind of food I long for," answered the Tiger.
+= 호랑이가 대답했다. “넉넉할지는 모르지. 하지만 내가 간절히 바라는 먹이가 아니야.
+* long for=간절히 바라다:long은 여기서 동사로, 몹시 바란다는 뜻이에요.
+"What I'm hungry for is fat babies.
+= 내가 먹고 싶은 것은 통통한 아기야.
+I have a great desire to eat a few fat babies.
+= 통통한 아기를 몇 명 꼭 먹어 보고 싶어.
+~ desire=바람, 욕망
+Then, perhaps, the people of Oz would fear me and I'd become more important."
+= 그러면 오즈 사람들도 나를 무서워하고 나는 더 중요해지겠지.”
+~ fear=무서워하다
+
+#
+"True," agreed the Lion.
+= 사자가 맞장구쳤다. “그렇지.
+~ agreed=맞장구쳤다
+"It would stir up quite a rumpus if you ate but one fat baby.
+= 통통한 아기를 하나만 먹어도 한바탕 난리가 날 거야.
+~ rumpus=난리, 소동
+* stir up=(소란을) 일으키다:휘저어 가라앉은 것을 떠오르게 한다는 데서 온 말이에요.
+As for myself; my claws are sharp as needles and strong as crowbars, while my teeth are powerful enough to tear a person to pieces in a few seconds.
+= 나로 말하자면, 발톱은 바늘처럼 날카롭고 쇠지레처럼 튼튼한 데다, 이빨은 몇 초 만에 사람을 갈가리 찢을 만큼 힘이 세지.
+~ claws=발톱; needles=바늘; crowbars=쇠지레; powerful=힘센
+* As for myself=나로 말하자면:as for는 이야기를 다른 대상으로 돌릴 때 써요.
+If I should spring upon a man and make chop suey of him, there would be wild excitement in the Emerald City and the people would fall upon their knees and beg me for mercy.
+= 내가 사람에게 달려들어 잘게 다져 놓으면, 에메랄드 시는 발칵 뒤집히고 사람들은 무릎을 꿇고 살려 달라고 빌 거야.
+~ spring=달려들다; wild=걷잡을 수 없는; excitement=흥분; beg=빌다; mercy=자비
+* make chop suey of him=그를 잘게 다져 놓다:chop suey는 고기와 채소를 잘게 썰어 볶은 음식이에요.
+That, in my opinion, would render me of considerable importance."
+= 내 생각에는 그러면 내가 꽤 중요해질 거야.”
+~ opinion=생각; considerable=꽤 큰; importance=중요함
+* render me of considerable importance=나를 꽤 중요하게 만들다:render는 어떤 상태가 되게 한다는 딱딱한 말이에요.
+
+"After you had torn the person to pieces, what would you do next?" asked the Tiger sleepily.
+= 호랑이가 졸린 듯 물었다. “사람을 갈가리 찢은 다음에는 어떻게 할 거야?”
+~ torn=찢은; sleepily=졸린 듯
+
+"Then I would roar so loudly it would shake the earth and stalk away to the jungle to hide myself, before anyone could attack me or kill me for what I had done."
+= “그러면 땅이 흔들릴 만큼 크게 울부짖고, 내가 한 짓 때문에 누가 나를 공격하거나 죽이기 전에 성큼성큼 밀림으로 가서 숨을 거야.”
+~ roar=울부짖다; stalk=성큼성큼 걷다; jungle=밀림; attack=공격하다
+
+"I see," nodded the Tiger.
+= 호랑이가 고개를 끄덕였다. “그렇군.
+~ nodded=고개를 끄덕였다
+"You are really cowardly."
+= 너는 정말 겁쟁이구나.”
+~ cowardly=겁 많은
+
+"To be sure.
+= “그렇고말고.
+* To be sure=그렇고말고:맞는 말이라고 받아 줄 때 쓰는 예스러운 말이에요.
+That is why I am named the Cowardly Lion.
+= 그래서 내 이름이 겁쟁이 사자잖아.
+~ cowardly=겁 많은
+That is why I have always been so tame and peaceable.
+= 그래서 늘 그렇게 얌전하고 온순했던 거고.
+~ tame=길든, 얌전한; peaceable=온순한
+But I'm awfully tired of being tame," added the Lion, with a sigh, "and it would be fun to raise a row and show people what a terrible beast I really am."
+= 하지만 얌전한 데는 정말 질렸어.” 사자가 한숨을 쉬며 덧붙였다. “한바탕 소란을 피워서 내가 얼마나 무서운 짐승인지 사람들에게 보여 주면 재미있을 거야.”
+~ awfully=정말, 몹시; tame=얌전한; sigh=한숨; beast=짐승
+* raise a row=소란을 피우다:여기서 row는 줄이 아니라 시끄러운 다툼이에요. ‘라우’라고 읽어요.
+
+The Tiger remained silent for several minutes, thinking deeply as he slowly washed his face with his left paw.
+= 호랑이는 왼쪽 앞발로 천천히 얼굴을 씻으며 몇 분 동안 말없이 깊은 생각에 잠겼다.
+~ remained=~인 채로 있었다; silent=말없는; paw=(짐승의) 발
+Then he said:
+= 그러더니 말했다.
+
+"I'm getting old, and it would please me to eat at least one fat baby before I die.
+= “나도 늙어 가는데, 죽기 전에 통통한 아기를 하나라도 먹으면 좋겠어.
+Suppose we surprise these people of Oz and prove our power.
+= 우리가 오즈 사람들을 깜짝 놀라게 해서 우리 힘을 보여 주면 어떨까?
+~ suppose=~하면 어떨까; prove=증명하다
+What do you say?
+= 네 생각은 어때?
+We will walk out of here just as usual and the first baby we meet I'll eat in a jiffy, and the first man or woman you meet you will tear to pieces.
+= 여느 때처럼 여기서 걸어 나가서, 처음 만나는 아기를 내가 눈 깜짝할 새에 먹고, 처음 만나는 남자나 여자를 네가 갈가리 찢는 거야.
+* in a jiffy=눈 깜짝할 새에:아주 짧은 시간을 이르는 입말이에요.
+Then we will both run out of the city gates and gallop across the country and hide in the jungle before anyone can stop us."
+= 그러고는 누가 막기 전에 둘 다 성문 밖으로 달려 나가, 들판을 가로질러 밀림에 숨는 거지.”
+~ gates=문; gallop=전속력으로 달리다; jungle=밀림
+
+"All right; I'm game," said the Lion, yawning again so that he showed two rows of dreadfully sharp teeth.
+= 사자가 또 하품을 하며 지독하게 날카로운 이빨 두 줄을 드러냈다. “좋아, 해 보자.”
+~ yawning=하품하는; rows=줄; dreadfully=지독하게
+* I'm game=나도 할게:game이 형용사로 쓰이면 기꺼이 해 볼 마음이 있다는 뜻이에요.
+
+The Tiger got up and stretched his great, sleek body.
+= 호랑이는 일어나서 크고 매끈한 몸을 쭉 뻗었다.
+~ stretched=쭉 뻗었다; sleek=매끈한
+
+"Come on," he said.
+= “가자.” 호랑이가 말했다.
+The Lion stood up and proved he was the larger of the two, for he was almost as big as a small horse.
+= 사자가 일어서니 둘 가운데 더 큰 쪽임이 드러났다. 거의 작은 말만 했기 때문이다.
+~ proved=증명했다
+
+#
+Out of the palace they walked, and met no one.
+= 둘은 궁전 밖으로 걸어 나갔지만 아무도 만나지 못했다.
+~ palace=궁전
+They passed through the beautiful grounds, past fountains and beds of lovely flowers, and met no one.
+= 아름다운 뜰을 지나고 분수와 예쁜 꽃밭을 지났지만 아무도 만나지 못했다.
+~ grounds=(건물 둘레의) 뜰; fountains=분수; beds=꽃밭
+Then they unlatched a gate and entered a street of the city, and met no one.
+= 그러고는 문고리를 풀고 시내 거리로 들어섰지만 아무도 만나지 못했다.
+~ unlatched=문고리를 풀었다; gate=문; entered=들어섰다
+
+"I wonder how a fat baby will taste," remarked the Tiger, as they stalked majestically along, side by side.
+= 나란히 위풍당당하게 걸어가며 호랑이가 말했다. “통통한 아기는 어떤 맛일까?”
+~ remarked=말했다; stalked=성큼성큼 걸었다; majestically=위풍당당하게
+
+"I imagine it will taste like nutmegs," said the Lion.
+= 사자가 말했다. “육두구 맛이 날 것 같은데.”
+~ nutmegs=육두구(향신료)
+
+"No," said the Tiger, "I've an idea it will taste like gumdrops."
+= 호랑이가 말했다. “아니야, 젤리 맛이 날 것 같아.”
+~ gumdrops=(동글동글한) 젤리 사탕
+
+They turned a corner, but met no one, for the people of the Emerald City were accustomed to take their naps at this hour of the afternoon.
+= 모퉁이를 돌았지만 아무도 만나지 못했다. 에메랄드 시 사람들은 오후 이 시간이면 낮잠을 자는 버릇이 있었기 때문이다.
+~ accustomed=~하는 버릇이 든; naps=낮잠
+
+"I wonder how many pieces I ought to tear a person into," said the Lion, in a thoughtful voice.
+= 사자가 생각에 잠긴 목소리로 말했다. “사람을 몇 조각으로 찢어야 할까?”
+~ tear=찢다; thoughtful=생각에 잠긴
+
+"Sixty would be about right," suggested the Tiger.
+= 호랑이가 말했다. “예순 조각쯤이면 알맞겠지.”
+~ suggested=의견을 냈다
+
+"Would that hurt any more than to tear one into about a dozen pieces?" inquired the Lion, with a little shudder.
+= 사자가 살짝 몸서리치며 물었다. “열두 조각쯤으로 찢는 것보다 그게 더 아플까?”
+~ inquired=물었다; shudder=몸서리; tear=찢다
+
+"Who cares whether it hurts or not?" growled the Tiger.
+= 호랑이가 으르렁댔다. “아프든 말든 누가 신경 써?”
+~ growled=으르렁댔다
+
+The Lion did not reply.
+= 사자는 대답하지 않았다.
+They entered a side street, but met no one.
+= 둘은 골목길로 들어섰지만 아무도 만나지 못했다.
+~ entered=들어섰다
+
+Suddenly they heard a child crying.
+= 갑자기 아이 우는 소리가 들렸다.
+
+"Aha!" exclaimed the Tiger.
+= 호랑이가 외쳤다. “아하!
+~ exclaimed=외쳤다
+"There is my meat."
+= 저기 내 고기가 있다.”
+
+He rushed around a corner, the Lion following, and came upon a nice fat baby sitting in the middle of the street and crying as if in great distress.
+= 호랑이가 모퉁이를 돌아 달려가고 사자가 뒤따르니, 포동포동한 아기가 길 한가운데 앉아 몹시 괴로운 듯 울고 있었다.
+~ rushed=달려갔다; distress=괴로움
+* came upon=~을 마주쳤다:뜻밖에 만나거나 발견한다는 말이에요.
+
+"What's the matter?" asked the Tiger, crouching before the baby.
+= 호랑이가 아기 앞에 웅크리고 물었다. “무슨 일이니?”
+~ crouching=웅크린
+
+"I — I — I-lost my m-m-mamma!" wailed the baby.
+= 아기가 목 놓아 울었다. “나, 나, 나, 어, 엄마를 잃어버렸어요!”
+~ wailed=목 놓아 울었다
+
+"Why, you poor little thing," said the great beast, softly stroking the child's head with its paw.
+= 커다란 짐승은 발로 아이 머리를 부드럽게 쓰다듬으며 말했다. “저런, 가엾은 꼬마야.
+~ beast=짐승; softly=부드럽게; stroking=쓰다듬는; paw=(짐승의) 발
+"Don't cry, my dear, for mamma can't be far away and I'll help you to find her."
+= 울지 마라, 얘야. 엄마는 멀리 있지 않을 테니 내가 찾도록 도와주마.”
+
+"Go on," said the Lion, who stood by.
+= 곁에 서 있던 사자가 말했다. “어서 해.”
+* Go on=어서 해:계속하거나 시작하라고 재촉하는 말이에요.
+
+"Go on where?" asked the Tiger, looking up.
+= 호랑이가 올려다보며 물었다. “뭘 어서 해?”
+
+"Go on and eat your fat baby."
+= “어서 통통한 아기를 먹으라고.”
+
+"Why, you dreadful creature!" said the Tiger reproachfully; "would you want me to eat a poor little lost baby, that doesn't know where its mother is?"
+= 호랑이가 나무라듯 말했다. “이런, 끔찍한 녀석! 엄마가 어디 있는지도 모르는 길 잃은 가엾은 아기를 나더러 먹으란 말이야?”
+~ dreadful=끔찍한; creature=녀석, 생물; reproachfully=나무라듯
+And the beast gathered the little one into its strong, hairy arms and tried to comfort it by rocking it gently back and forth.
+= 그러고는 짐승은 어린것을 튼튼하고 털 많은 팔에 안고, 앞뒤로 살살 흔들며 달래려 했다.
+~ beast=짐승; gathered=끌어안았다; hairy=털 많은; comfort=달래다; rocking=흔들어 주는; gently=살살
+
+#
+The Lion growled low in his throat and seemed very much disappointed; but at that moment a scream reached their ears and a woman came bounding out of a house and into the street.
+= 사자는 목구멍에서 낮게 으르렁대며 몹시 실망한 것 같았다. 그런데 그때 비명이 들리더니 한 여자가 집에서 거리로 뛰쳐나왔다.
+~ growled=으르렁댔다; throat=목구멍; disappointed=실망한; scream=비명; bounding=껑충 뛰는
+Seeing her baby in the embrace of the monster Tiger the woman screamed again and rushed forward to rescue it, but in her haste she caught her foot in her skirt and tumbled head over heels and heels over head, stopping with such a bump that she saw many stars in the heavens, although it was broad daylight.
+= 아기가 무시무시한 호랑이 품에 안긴 것을 보고 여자는 또 비명을 지르며 구하러 달려왔다. 그런데 서두르다 치맛자락에 발이 걸려 데굴데굴 구르다가 어찌나 세게 부딪혀 멈췄는지, 환한 대낮인데도 하늘에 별이 잔뜩 보였다.
+~ embrace=품; monster=괴물; screamed=비명을 질렀다; rescue=구하다; haste=서두름; skirt=치마; tumbled=굴렀다; bump=쾅 부딪힘; heavens=하늘
+* head over heels=데굴데굴:머리가 발뒤꿈치 위로 넘어가게 구르는 모습이에요. 뒤의 heels over head는 거꾸로 한 번 더 구른 것을 재미있게 이은 말이에요.
+And there she lay, in a helpless manner, all tangled up and unable to stir.
+= 여자는 옷에 온통 뒤엉켜 꼼짝도 못 한 채 힘없이 누워 있었다.
+~ helpless=힘없는; manner=모습; tangled=뒤엉킨; stir=움직이다
+
+With one bound and a roar like thunder the huge Lion was beside her.
+= 천둥 같은 울음소리를 내며 단 한 번에 껑충 뛰어, 커다란 사자가 여자 곁으로 왔다.
+~ bound=껑충 뛰기; roar=울부짖는 소리; thunder=천둥; huge=커다란
+With his strong jaws he grasped her dress and raised her into an upright position.
+= 사자는 튼튼한 턱으로 옷을 물어 여자를 똑바로 일으켜 세웠다.
+~ jaws=턱; grasped=꽉 물었다; raised=일으켰다; upright=똑바로 선; position=자세
+
+"Poor thing!
+= 사자가 부드럽게 물었다. “가엾어라!
+Are you hurt?" he gently asked.
+= 다쳤나요?”
+~ gently=부드럽게
+
+Gasping for breath the woman struggled to free herself and tried to walk, but she limped badly and tumbled down again.
+= 여자는 숨을 헐떡이며 벗어나려고 버둥거리고 걸어 보려 했지만, 몹시 절뚝거리다 다시 넘어졌다.
+~ gasping=헐떡이는; breath=숨; struggled=버둥거렸다; limped=절뚝거렸다; tumbled=넘어졌다
+
+"My baby!" she said pleadingly.
+= 여자가 애원하듯 말했다. “내 아기!”
+~ pleadingly=애원하듯
+
+"The baby is all right; don't worry," replied the Lion; and then he added: "Keep quiet, now, and I'll carry you back to your house, and the Hungry Tiger will carry your baby."
+= 사자가 대답했다. “아기는 괜찮으니 걱정 마세요.” 그러고는 덧붙였다. “이제 가만히 계세요. 내가 집까지 업어다 드리고, 배고픈 호랑이가 아기를 데려다줄 겁니다.”
+
+The Tiger, who had approached the place with the child in its arms, asked in astonishment:
+= 아이를 안고 다가온 호랑이가 깜짝 놀라 물었다.
+~ approached=다가온; astonishment=깜짝 놀람
+
+"Aren't you going to tear her into sixty pieces?"
+= “저 여자를 예순 조각으로 찢지 않을 거야?”
+~ tear=찢다
+
+"No, nor into six pieces," answered the Lion indignantly.
+= 사자가 발끈해서 대답했다. “아니, 여섯 조각으로도 안 찢어.
+~ indignantly=발끈해서
+"I'm not such a brute as to destroy a poor woman who has hurt herself trying to save her lost baby.
+= 나는 잃어버린 아기를 구하려다 다친 가엾은 여자를 해치는 그런 짐승이 아니야.
+~ brute=짐승 같은 자; destroy=해치다
+* such a brute as to=~할 만큼 짐승 같은 자:such ~ as to는 ~할 정도로 그러하다는 말이에요.
+If you are so ferocious and cruel and bloodthirsty, you may leave me and go away, for I do not care to associate with you."
+= 네가 그렇게 사납고 잔인하고 피에 굶주렸다면, 나를 두고 가 버려. 너와는 어울리고 싶지 않으니까.”
+~ ferocious=사나운; cruel=잔인한; bloodthirsty=피에 굶주린; associate=어울리다
+
+"That's all right," answered the Tiger.
+= 호랑이가 대답했다. “괜찮아.
+"I'm not cruel — not in the least — I'm only hungry.
+= 나는 잔인하지 않아. 조금도 그렇지 않아. 그저 배가 고플 뿐이야.
+~ cruel=잔인한
+* not in the least=조금도 ~않다:아니라고 강하게 말할 때 써요.
+But I thought you were cruel."
+= 하지만 나는 네가 잔인한 줄 알았지.”
+~ cruel=잔인한
+
+"Thank heaven I'm respectable," said the Lion, with dignity.
+= 사자가 점잖게 말했다. “다행히 나는 점잖은 사자라고.”
+~ respectable=점잖은; dignity=위엄
+He then raised the woman and with much gentleness carried her into her house, where he laid her upon a sofa.
+= 그러고는 여자를 일으켜 아주 조심스럽게 집 안으로 옮겨 소파에 눕혔다.
+~ raised=일으켰다; gentleness=부드러움; sofa=소파
+The Tiger followed with the baby, which he safely deposited beside its mother.
+= 호랑이는 아기를 안고 뒤따라와 엄마 곁에 무사히 내려놓았다.
+~ safely=무사히; deposited=내려놓았다; beside=곁에
+The little one liked the Hungry Tiger and grasping the enormous beast by both ears the baby kissed the beast's nose to show he was grateful and happy.
+= 꼬마는 배고픈 호랑이가 마음에 들었다. 아기는 커다란 짐승의 두 귀를 붙잡고 코에 입을 맞추어, 고맙고 행복하다는 것을 보여 주었다.
+~ grasping=붙잡는; enormous=커다란; beast=짐승; beast's=짐승의; grateful=고마워하는
+
+#
+"Thank you very much," said the woman.
+= 여자가 말했다. “정말 고마워요.
+"I've often heard what good beasts you are, in spite of your power to do mischief to mankind, and now I know that the stories are true.
+= 사람을 해칠 힘이 있는데도 당신들이 얼마나 착한 짐승인지 자주 들었는데, 이제 그 이야기가 사실인 것을 알겠어요.
+~ beasts=짐승; mischief=해, 피해; mankind=사람들, 인류
+* in spite of=~에도 불구하고:앞일과 어긋나는 결과를 말할 때 써요.
+I do not think either of you have ever had an evil thought."
+= 두 분은 나쁜 생각을 한 번도 한 적이 없을 거예요.”
+~ evil=나쁜
+
+The Hungry Tiger and the Cowardly Lion hung their heads and did not look into each other's eyes, for both were shamed and humbled.
+= 배고픈 호랑이와 겁쟁이 사자는 고개를 떨구고 서로 눈을 마주치지 않았다. 둘 다 부끄럽고 겸연쩍었기 때문이다.
+~ cowardly=겁 많은; shamed=부끄러운; humbled=겸손해진
+* hung their heads=고개를 떨구었다:부끄러워 고개를 숙이는 모습이에요.
+They crept away and stalked back through the streets until they again entered the palace grounds, where they retreated to the pretty, comfortable rooms they occupied at the back of the palace.
+= 둘은 슬그머니 빠져나와 거리를 지나 다시 궁전 뜰로 들어간 다음, 궁전 뒤쪽에 있는 예쁘고 편안한 자기들 방으로 물러갔다.
+~ crept=슬그머니 갔다; stalked=성큼성큼 걸었다; entered=들어갔다; palace=궁전; retreated=물러갔다; comfortable=편안한; occupied=차지했다, 썼다
+There they silently crouched in their usual corners to think over their adventure.
+= 둘은 늘 있던 구석에 말없이 웅크리고 앉아 그날의 모험을 곰곰이 되짚었다.
+~ silently=말없이; crouched=웅크렸다; usual=늘 그러는; adventure=모험
+
+After a while the Tiger said sleepily:
+= 얼마 뒤 호랑이가 졸린 듯 말했다.
+~ sleepily=졸린 듯
+
+"I don't believe fat babies taste like gumdrops.
+= “통통한 아기에게서 젤리 맛이 날 것 같지는 않아.
+~ gumdrops=젤리 사탕
+I'm quite sure they have the flavor of raspberry tarts.
+= 틀림없이 산딸기 타르트 맛일 거야.
+~ flavor=맛; raspberry=산딸기; tarts=타르트
+My, how hungry I am for fat babies!"
+= 아, 통통한 아기가 얼마나 먹고 싶은지!”
+
+The Lion grunted disdainfully.
+= 사자가 업신여기듯 콧소리를 냈다.
+~ grunted=끙 소리를 냈다; disdainfully=업신여기듯
+
+"You're a humbug," said he.
+= “너는 허풍쟁이야.” 사자가 말했다.
+~ humbug=허풍쟁이
+
+"Am I?" retorted the Tiger, with a sneer.
+= 호랑이가 비웃으며 맞받았다. “그래?
+~ retorted=맞받아쳤다; sneer=비웃음
+"Tell me, then, into how many pieces you usually tear your victims, my bold Lion?"
+= 그럼 말해 봐, 용감한 사자야. 너는 대개 먹잇감을 몇 조각으로 찢지?”
+~ tear=찢다; victims=희생자; bold=용감한
+
+The Lion impatiently thumped the floor with his tail.
+= 사자는 못 참겠다는 듯 꼬리로 바닥을 쿵쿵 쳤다.
+~ impatiently=못 참겠다는 듯; thumped=쿵쿵 쳤다
+
+"To tear anyone into pieces would soil my claws and blunt my teeth," he said.
+= 사자가 말했다. “누구든 갈가리 찢으면 내 발톱이 더러워지고 이빨이 무뎌질 거야.
+~ tear=찢다; soil=더럽히다; claws=발톱; blunt=무디게 하다
+"I'm glad I didn't muss myself up this afternoon by hurting that poor mother."
+= 오늘 오후에 그 가엾은 엄마를 해쳐서 내 모습을 구기지 않은 게 다행이야.”
+~ muss=헝클어뜨리다
+
+The Tiger looked at him steadily and then yawned a wide, wide yawn.
+= 호랑이는 사자를 물끄러미 바라보다가 입을 아주아주 크게 벌려 하품했다.
+~ steadily=가만히, 꾸준히; yawned=하품했다; yawn=하품
+
+"You're a coward," he remarked.
+= 호랑이가 말했다. “너는 겁쟁이야.”
+~ coward=겁쟁이; remarked=말했다
+
+"Well," said the Lion, "it's better to be a coward than to do wrong."
+= 사자가 말했다. “글쎄, 나쁜 짓을 하느니 겁쟁이인 편이 나아.”
+~ coward=겁쟁이
+* do wrong=나쁜 짓을 하다:wrong은 여기서 옳지 못한 일이라는 명사예요.
+
+"To be sure," answered the other.
+= 호랑이가 대답했다. “그렇고말고.
+"And that reminds me that I nearly lost my own reputation.
+= 그러고 보니 나도 하마터면 내 이름값을 잃을 뻔했네.
+~ nearly=거의, 하마터면; reputation=명성
+For, had I eaten that fat baby I would not now be the Hungry Tiger.
+= 그 통통한 아기를 먹었더라면, 나는 지금 배고픈 호랑이가 아닐 테니까.
+* had I eaten=내가 먹었더라면:if I had eaten에서 if를 빼고 had를 앞으로 보낸 꼴이에요.
+It's better to go hungry, seems to me, than to be cruel to a little child."
+= 어린아이에게 잔인하게 구느니 배고픈 채로 지내는 편이 나은 것 같아.”
+~ cruel=잔인한
+
+And then they dropped their heads on their paws and went to sleep.
+= 그러고는 둘은 앞발에 머리를 떨구고 잠이 들었다.
+~ paws=발

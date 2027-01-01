@@ -1,0 +1,176 @@
+kind: literature
+title: How the Camel Got His Hump
+author: Rudyard Kipling
+year: 1902
+source: Just so stories
+url: https://www.gutenberg.org/ebooks/2781
+license: public domain
+level: 2
+topic: story
+words: basic
+grammar: clause
+
+#
+Now this is the next tale, and it tells how the Camel got his big hump.
+= 자, 이번은 그다음 이야기로, 낙타가 어떻게 커다란 혹을 갖게 되었는지 들려준다.
+~ tale=이야기; camel=낙타; hump=(낙타의) 혹
+
+In the beginning of years, when the world was so new and all, and the Animals were just beginning to work for Man, there was a Camel, and he lived in the middle of a Howling Desert because he did not want to work; and besides, he was a Howler himself.
+= 세상이 아주 새롭고 동물들이 막 사람을 위해 일하기 시작하던 맨 처음에, 낙타 한 마리가 있었다. 낙타는 일하기 싫어서 바람이 울부짖는 사막 한가운데 살았고, 게다가 스스로도 울부짖는 녀석이었다.
+~ desert=사막; besides=게다가
+* a Howler himself=그 자신도 울부짖는 녀석:Howling Desert(울부짖는 사막)와 짝을 맞춘 말장난이에요.
+So he ate sticks and thorns and tamarisks and milkweed and prickles, most ‘scruciating idle; and when anybody spoke to him he said ‘Humph!’
+= 그래서 낙타는 나뭇가지와 가시와 위성류와 박주가리와 가시풀을 먹으며 지독하게 게으름을 피웠고, 누가 말을 걸면 “흥!” 하고 말했다.
+~ thorns=가시; prickles=뾰족한 가시; idle=게으른
+* ‘scruciating idle=지독하게 게으른:excruciatingly(지독하게)를 아이 말투로 줄여 쓴 말이에요.
+* Humph=흥:못마땅할 때 내는 소리예요. 뒤에서 hump(혹)와 이어져요.
+Just ‘Humph!’ and no more.
+= 그저 “흥!”뿐, 다른 말은 없었다.
+
+Presently the Horse came to him on Monday morning, with a saddle on his back and a bit in his mouth, and said, ‘Camel, O Camel, come out and trot like the rest of us.’
+= 이윽고 월요일 아침, 말이 등에 안장을 얹고 입에 재갈을 문 채 찾아와 말했다. “낙타야, 오 낙타야, 나와서 우리처럼 달리렴.”
+~ presently=이윽고; saddle=안장; bit=재갈; trot=(말이) 빠르게 걷다
+* the rest of us=우리 나머지:너를 뺀 다른 모두라는 말이에요.
+
+‘Humph!’ said the Camel; and the Horse went away and told the Man.
+= 낙타는 “흥!” 했고, 말은 가서 사람에게 일렀다.
+
+Presently the Dog came to him, with a stick in his mouth, and said, ‘Camel, O Camel, come and fetch and carry like the rest of us.’
+= 이윽고 개가 입에 막대기를 물고 찾아와 말했다. “낙타야, 오 낙타야, 와서 우리처럼 물건을 물어 나르렴.”
+~ presently=이윽고
+* fetch and carry=물건을 가져오고 나르다:이런저런 심부름을 한다는 뜻으로도 써요.
+
+‘Humph!’ said the Camel; and the Dog went away and told the Man.
+= 낙타는 “흥!” 했고, 개는 가서 사람에게 일렀다.
+
+Presently the Ox came to him, with the yoke on his neck and said, ‘Camel, O Camel, come and plough like the rest of us.’
+= 이윽고 황소가 목에 멍에를 메고 찾아와 말했다. “낙타야, 오 낙타야, 와서 우리처럼 밭을 갈렴.”
+~ ox=황소; yoke=멍에; plough=밭을 갈다
+
+‘Humph!’ said the Camel; and the Ox went away and told the Man.
+= 낙타는 “흥!” 했고, 황소는 가서 사람에게 일렀다.
+
+At the end of the day the Man called the Horse and the Dog and the Ox together, and said, ‘Three, O Three, I’m very sorry for you (with the world so new-and-all); but that Humph-thing in the Desert can’t work, or he would have been here by now, so I am going to leave him alone, and you must work double-time to make up for it.’
+= 하루가 끝날 무렵 사람은 말과 개와 황소를 불러 모아 말했다. “셋아, 오 셋아, (세상이 이렇게 새로운데) 너희에게 정말 미안하구나. 하지만 사막의 저 흥 하는 녀석은 일을 못 하는 모양이다. 할 줄 알면 벌써 여기 왔겠지. 그러니 녀석은 내버려 두고, 대신 너희가 두 배로 일해야겠다.”
+* make up for=~을 메우다:모자란 것을 다른 것으로 채운다는 말이에요.
+* or he would have been here by now=그렇지 않다면 벌써 여기 왔을 것이다:실제로 오지 않은 일을 거꾸로 생각해 보는 말이에요.
+
+That made the Three very angry (with the world so new-and-all), and they held a palaver, and an indaba, and a punchayet, and a pow-wow on the edge of the Desert; and the Camel came chewing on milkweed most ‘scruciating idle, and laughed at them.
+= 그 말에 셋은 (세상이 이렇게 새로운데) 몹시 화가 나서, 사막 가장자리에 모여 의논하고 상의하고 회의하고 또 회의했다. 그때 낙타가 지독하게 게으른 모습으로 박주가리를 씹으며 다가와 셋을 비웃었다.
+~ edge=가장자리; chewing=씹는
+* a palaver, and an indaba, and a punchayet, and a pow-wow=의논과 회의:넷 다 여러 나라 말로 모여서 하는 의논을 뜻해요. 같은 뜻을 늘어놓은 장난이에요.
+Then he said ‘Humph!’ and went away again.
+= 그러고는 “흥!” 하고 다시 가 버렸다.
+
+Presently there came along the Djinn in charge of All Deserts, rolling in a cloud of dust (Djinns always travel that way because it is Magic), and he stopped to palaver and pow-pow with the Three.
+= 이윽고 모든 사막을 맡은 정령이 먼지구름을 굴리며 나타났다(정령은 마법이라서 늘 그렇게 다닌다). 정령은 멈춰 서서 셋과 의논을 했다.
+~ djinn=(아라비아 이야기의) 정령; dust=먼지; magic=마법
+* in charge of=~을 맡은:책임지고 다스린다는 말이에요.
+
+#
+‘Djinn of All Deserts,’ said the Horse, ‘is it right for any one to be idle, with the world so new-and-all?’
+= 말이 말했다. “모든 사막의 정령님, 세상이 이렇게 새로운데 누가 게으름을 피워도 되나요?”
+~ idle=게으른
+
+‘Certainly not,’ said the Djinn.
+= 정령이 말했다. “당연히 안 되지.”
+* Certainly not=당연히 안 되지:강하게 아니라고 답할 때 써요.
+
+‘Well,’ said the Horse, ‘there’s a thing in the middle of your Howling Desert (and he’s a Howler himself) with a long neck and long legs, and he hasn’t done a stroke of work since Monday morning.
+= 말이 말했다. “그런데요, 정령님의 울부짖는 사막 한가운데에 목도 길고 다리도 긴 녀석이 하나 있는데(그 녀석도 울부짖어요), 월요일 아침부터 일을 하나도 안 했어요.
+* hasn’t done a stroke of work=일을 손톱만큼도 안 했다:stroke는 한 번의 손놀림이에요. 늘 부정문에 써요.
+He won’t trot.’
+= 달리려고도 안 해요.”
+
+‘Whew!’ said the Djinn, whistling, ‘that’s my Camel, for all the gold in Arabia!
+= 정령이 휘파람을 불며 말했다. “휘유! 아라비아의 금을 다 걸고, 그건 내 낙타로구나!
+~ whistling=휘파람을 불며
+What does he say about it?’
+= 그래, 녀석은 뭐라고 하더냐?”
+
+‘He says “Humph!”’ said the Dog; ‘and he won’t fetch and carry.’
+= 개가 말했다. “‘흥!’이라고 해요. 물건을 물어 나르려고도 안 해요.”
+
+‘Does he say anything else?’
+= “다른 말은 안 하고?”
+
+‘Only “Humph!”; and he won’t plough,’ said the Ox.
+= 황소가 말했다. “‘흥!’뿐이에요. 밭을 갈려고도 안 하고요.”
+~ plough=밭을 갈다
+
+‘Very good,’ said the Djinn.
+= 정령이 말했다. “좋다.
+‘I’ll humph him if you will kindly wait a minute.’
+= 잠깐만 기다려 주면 내가 그 녀석을 흥 하게 해 주마.”
+* I’ll humph him=내가 그 녀석을 흥 하게 해 주마:소리를 동사처럼 쓴 말장난이에요. 혼내 주겠다는 뜻이에요.
+
+The Djinn rolled himself up in his dust-cloak, and took a bearing across the desert, and found the Camel most ‘scruciatingly idle, looking at his own reflection in a pool of water.
+= 정령은 먼지 망토로 몸을 감싸고 사막 저편의 방향을 가늠해, 낙타가 지독하게 게으른 모습으로 웅덩이에 비친 제 모습을 들여다보고 있는 것을 찾아냈다.
+~ dust-cloak=먼지 망토; reflection=(물에) 비친 모습
+* took a bearing=방향을 가늠했다:길을 찾으려고 자기 자리와 방향을 재는 것이에요.
+
+‘My long and bubbling friend,’ said the Djinn, ‘what’s this I hear of your doing no work, with the world so new-and-all?’
+= 정령이 말했다. “길쭉하고 부글부글하는 친구야, 세상이 이렇게 새로운데 네가 일을 안 한다니 이게 무슨 소리냐?”
+~ bubbling=부글거리는
+
+‘Humph!’ said the Camel.
+= 낙타가 말했다. “흥!”
+
+The Djinn sat down, with his chin in his hand, and began to think a Great Magic, while the Camel looked at his own reflection in the pool of water.
+= 정령은 앉아서 턱을 괴고 큰 마법을 생각하기 시작했고, 낙타는 웅덩이에 비친 제 모습을 들여다보았다.
+~ chin=턱; reflection=비친 모습
+
+‘You’ve given the Three extra work ever since Monday morning, all on account of your ‘scruciating idleness,’ said the Djinn; and he went on thinking Magics, with his chin in his hand.
+= 정령이 말했다. “네가 지독하게 게으름을 피운 탓에, 월요일 아침부터 셋이 일을 더 떠맡았다.” 그러고는 턱을 괸 채 계속 마법을 생각했다.
+~ extra=추가의
+* on account of=~ 때문에:까닭을 밝힐 때 쓰는 조금 딱딱한 말이에요.
+
+#
+‘Humph!’ said the Camel.
+= 낙타가 말했다. “흥!”
+
+‘I shouldn’t say that again if I were you,’ said the Djinn; you might say it once too often.
+= 정령이 말했다. “내가 너라면 그 말은 다시 안 하겠다. 한 번 더 했다가는 큰일이 날지도 모르니.
+* if I were you=내가 너라면:충고할 때 써요. I 뒤에도 were를 써요.
+* once too often=한 번 더 했다가 탈이 나게:그동안 괜찮았지만 이번에는 안 좋은 일이 생긴다는 말이에요.
+Bubbles, I want you to work.’
+= 부글아, 나는 네가 일하면 좋겠다.”
+
+And the Camel said ‘Humph!’ again; but no sooner had he said it than he saw his back, that he was so proud of, puffing up and puffing up into a great big lolloping humph.
+= 그런데도 낙타는 또 “흥!” 했다. 그 말을 하자마자, 그토록 자랑스러워하던 등이 부풀고 또 부풀어 커다랗고 출렁이는 흥 덩어리가 되는 것이 보였다.
+~ puffing=부푸는; lolloping=출렁거리는
+* no sooner had he said it than=그 말을 하자마자:no sooner가 앞에 나와 had he처럼 차례가 바뀌었어요.
+
+‘Do you see that?’ said the Djinn.
+= 정령이 말했다. “저게 보이느냐?
+‘That’s your very own humph that you’ve brought upon your very own self by not working.
+= 네가 일을 안 해서 스스로 불러들인 너만의 흥 혹이다.
+* brought upon your very own self=스스로에게 불러들인:bring ~ upon oneself는 나쁜 일을 자초한다는 말이에요.
+To-day is Thursday, and you’ve done no work since Monday, when the work began.
+= 오늘은 목요일인데, 너는 일이 시작된 월요일부터 아무 일도 하지 않았다.
+Now you are going to work.’
+= 이제 너는 일을 할 것이다.”
+
+‘How can I,’ said the Camel, ‘with this humph on my back?’
+= 낙타가 말했다. “등에 이런 혹을 달고 어떻게 일을 해요?”
+
+‘That’s made a-purpose,’ said the Djinn, ‘all because you missed those three days.
+= 정령이 말했다. “일부러 그렇게 만든 것이다. 네가 그 사흘을 빼먹었으니까.
+~ missed=빼먹었다
+* a-purpose=일부러:on purpose를 옛 입말로 쓴 것이에요.
+You will be able to work now for three days without eating, because you can live on your humph; and don’t you ever say I never did anything for you.
+= 너는 이제 사흘 동안 먹지 않고도 일할 수 있다. 그 혹으로 살 수 있으니까. 그러니 내가 너에게 아무것도 안 해 주었다는 말은 절대 하지 마라.
+* live on your humph=네 혹으로 살아가다:live on은 ~을 먹고 산다는 말이에요.
+Come out of the Desert and go to the Three, and behave.
+= 사막에서 나와 셋에게 가서 얌전히 굴어라.
+~ behave=얌전히 굴다
+Humph yourself!’
+= 어서 흥 하고 움직여라!”
+
+And the Camel humphed himself, humph and all, and went away to join the Three.
+= 그래서 낙타는 혹이고 뭐고 다 단 채 흥 하고 몸을 일으켜, 셋에게 갔다.
+* humph and all=혹까지 모두 단 채:~ and all은 그것까지 전부라는 말이에요.
+And from that day to this the Camel always wears a humph (we call it ‘hump’ now, not to hurt his feelings); but he has never yet caught up with the three days that he missed at the beginning of the world, and he has never yet learned how to behave.
+= 그날부터 지금까지 낙타는 늘 흥 혹을 달고 다닌다(낙타의 마음이 상할까 봐 지금은 그냥 ‘혹’이라고 부른다). 하지만 낙타는 세상이 시작될 때 빼먹은 사흘을 아직도 따라잡지 못했고, 얌전히 구는 법도 아직 배우지 못했다.
+~ behave=얌전히 굴다
+* caught up with=따라잡은:뒤처진 것을 쫓아가 같아진다는 말이에요.

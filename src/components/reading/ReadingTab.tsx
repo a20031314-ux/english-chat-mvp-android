@@ -17,6 +17,9 @@ const COVER: Record<string, string> = {
   mind: "bg-menu-violet/15 text-menu-violet",
   society: "bg-white/10 text-slate-300",
   culture: "bg-menu-orange/15 text-menu-orange",
+  life: "bg-menu-orange/15 text-menu-orange",
+  history: "bg-menu-violet/15 text-menu-violet",
+  health: "bg-menu-sky/15 text-menu-sky",
   nature: "bg-menu-sky/15 text-menu-sky",
   environment: "bg-menu-sky/15 text-menu-sky",
   sports: "bg-menu-violet/15 text-menu-violet",
@@ -25,7 +28,7 @@ const COVER: Record<string, string> = {
 /** 갈래마다 값의 차례와 이름. 자료에 새 값이 생기면 여기 더한다(reading.test.ts가 빠진 것을 잡는다). */
 export const valueNames = (ui: UICopy): Record<Group, Record<string, string>> => ({
   level: { 1: ui.readEasy, 2: ui.readMiddle, 3: ui.readHard },
-  topic: { story: ui.readTopicStory, science: ui.readTopicScience, mind: ui.readTopicMind, society: ui.topicSociety, culture: ui.readTopicCulture, business: ui.readTopicBusiness, nature: ui.topicNature, environment: ui.opicTopicEnvironment, sports: ui.discoverTopicSports },
+  topic: { story: ui.readTopicStory, science: ui.readTopicScience, mind: ui.readTopicMind, society: ui.topicSociety, culture: ui.readTopicCulture, life: ui.readTopicLife, history: ui.readTopicHistory, health: ui.readTopicHealth, business: ui.readTopicBusiness, nature: ui.topicNature, environment: ui.opicTopicEnvironment, sports: ui.discoverTopicSports },
   words: { basic: ui.readWordsBasic, academic: ui.readWordsAcademic },
   grammar: { past: ui.readPast, compare: ui.readCompare, passive: ui.readPassive, relative: ui.readRelative, if: ui.readIf, inversion: ui.readInversion, perfect: ui.readPerfect, modal: ui.readModal, participle: ui.readParticiple, verbal: ui.readVerbal, clause: ui.readClause },
 });
@@ -147,7 +150,7 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
                   key={id}
                   data-part={id}
                   lang="en"
-                  label={inWork.parts[index]!.title ?? inWork.parts[index]!.first}
+                  label={<span className="line-clamp-2">{inWork.parts[index]!.title ?? inWork.parts[index]!.first}</span>}
                   mark={<StateMark mark={done.includes(id) ? "full" : "empty"} name={done.includes(id) ? ui.readDone : undefined} />}
                   onClick={() => setOpen({ at: "part", id, from: inWork.id })}
                 />

@@ -1,0 +1,40 @@
+kind: paper
+title: Investigating the Global Dispersal of Chickens in Prehistory Using Ancient Mitochondrial DNA Signatures
+author: Alice A. Storey, J. Stephen Athens, David Bryant 외 16명
+year: 2012
+source: PLoS One
+url: https://doi.org/10.1371/journal.pone.0039171
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 3
+topic: history
+words: academic
+grammar: passive relative
+
+# Abstract
+Data from morphology, linguistics, history, and archaeology have all been used to trace the dispersal of chickens from Asian domestication centers to their current global distribution.
+= 형태학, 언어학, 역사, 고고학의 자료는 모두, 닭이 아시아의 가축화 중심지에서 지금처럼 전 세계로 퍼져 나간 길을 추적하는 데 쓰여 왔다.
+~ morphology=형태학; linguistics=언어학; archaeology=고고학; trace=추적하다; dispersal=퍼져 나감; domestication=가축화; current=지금의; distribution=분포
+Each provides a unique perspective which can aid in the reconstruction of prehistory.
+= 각 분야는 선사 시대를 다시 그려 내는 데 도움이 되는 고유한 시각을 준다.
+~ unique=고유한; perspective=시각; aid=돕다; reconstruction=다시 그려 냄; prehistory=선사 시대
+This study expands on previous investigations by adding a temporal component from ancient DNA and, in some cases, direct dating of bones of individual chickens from a variety of sites in Europe, the Pacific, and the Americas.
+= 이 연구는 고대 DNA로 얻은 시간 정보와, 경우에 따라서는 유럽, 태평양, 아메리카의 여러 유적에서 나온 닭 뼈를 하나하나 직접 연대 측정한 결과를 더해 앞선 연구를 넓힌다.
+~ expands=넓히다; previous=앞선; investigations=조사, 연구; temporal=시간의; component=요소; ancient=고대의; direct=직접의; sites=유적, 장소
+* direct dating=직접 연대 측정:여기서 dating은 만남이 아니라 얼마나 오래되었는지 재는 일이에요.
+The results from the ancient DNA analyses of forty-eight archaeologically derived chicken bones provide support for archaeological hypotheses about the prehistoric human transport of chickens.
+= 유적에서 나온 닭 뼈 마흔여덟 점의 고대 DNA를 분석한 결과는, 선사 시대에 사람이 닭을 옮겼다는 고고학의 가설을 뒷받침한다.
+~ analyses=분석; derived=~에서 나온; support=뒷받침; hypotheses=가설; prehistoric=선사 시대의; transport=옮김
+Haplogroup E mtDNA signatures have been amplified from directly dated samples originating in Europe at 1000 B.P. and in the Pacific at 3000 B.P. indicating multiple prehistoric dispersals from a single Asian centre.
+= 연대를 직접 잰 시료에서 하플로그룹 E의 미토콘드리아 DNA 특징이 증폭되었다. 유럽은 1000년 전, 태평양은 3000년 전 시료였으며, 이는 아시아의 한 중심지에서 선사 시대에 여러 차례 퍼져 나갔음을 보여 준다.
+~ signatures=(알아볼 수 있는) 특징; amplified=증폭된; samples=시료; originating=~에서 나온; indicating=보여 주는; multiple=여러 번의; dispersals=퍼져 나감
+* B.P.=지금으로부터 ~년 전:before present의 줄임말이에요. 학계에서는 1950년을 기준으로 세요.
+These two dispersal pathways converged in the Americas where chickens were introduced both by Polynesians and later by Europeans.
+= 이 두 이동 경로는 아메리카에서 만났다. 그곳에는 폴리네시아인이, 나중에는 유럽인도 닭을 들여왔다.
+~ dispersal=퍼져 나감; pathways=경로; converged=한곳에서 만났다; introduced=들여온
+The results of this study also highlight the inappropriate application of the small stretch of D-loop, traditionally amplified for use in phylogenetic studies, to understanding discrete episodes of chicken translocation in the past.
+= 이 연구의 결과는 또한, 계통 연구에서 흔히 증폭해 온 짧은 D-루프 구간을, 과거에 닭이 옮겨진 개별 사건을 이해하는 데 쓰는 것이 알맞지 않음을 드러낸다.
+~ highlight=뚜렷이 보여 주다; inappropriate=알맞지 않은; application=적용; stretch=구간; traditionally=전통적으로; phylogenetic=계통 발생의; discrete=따로 떨어진; episodes=사건; translocation=옮겨짐
+The results of this study lead to the proposal of four hypotheses which will require further scrutiny and rigorous future testing.
+= 이 연구의 결과로 네 가지 가설을 제안하며, 이 가설들은 앞으로 더 꼼꼼한 검토와 엄밀한 검증이 필요하다.
+~ proposal=제안; hypotheses=가설; require=필요로 하다; scrutiny=꼼꼼한 검토; rigorous=엄밀한

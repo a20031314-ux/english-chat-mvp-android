@@ -1,0 +1,368 @@
+kind: general
+title: Why Do Little Kids Ask to Hear the Same Story Over and Over?
+author: Flack ZM and Horst JS
+year: 2017
+source: Frontiers for Young Minds
+url: https://doi.org/10.3389/frym.2017.00030
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 1
+topic: society
+words: basic
+grammar: past clause compare
+
+# What Helps Learning from Storybooks?
+Kids learn best from stories with plots that are easy to understand and relate to.
+= 아이들은 줄거리를 이해하기 쉽고 자기 일처럼 느껴지는 이야기에서 가장 잘 배운다.
+~ plots=줄거리
+* relate to=~에 공감하다:나와 이어진 일처럼 느낀다는 말이에요.
+They also learn better from books with photos than from books with cartoon-style drawings.
+= 또 만화 같은 그림이 있는 책보다 사진이 있는 책에서 더 잘 배운다.
+~ cartoon-style=만화 같은; drawings=그림
+We know that pointing to things in the pictures helps kids learn words from stories.
+= 그림 속 물건을 손가락으로 가리켜 주면 아이가 이야기에서 낱말을 배우는 데 도움이 된다는 것을 우리는 안다.
+~ pointing=가리키는 것
+Giving definitions of new words is helpful too, and so is asking the kids questions about things mentioned in the story.
+= 새 낱말의 뜻을 알려 주는 것도, 이야기에 나온 것을 아이에게 물어보는 것도 도움이 된다.
+~ definitions=뜻, 정의; mentioned=나온, 말한
+* so is asking=묻는 것도 그렇다:so + be동사 + 주어는 앞말처럼 그것도 그렇다는 뜻이에요.
+The more times kids hear the new words the more chance they have of learning them, so repeating the words is really helpful in storybooks.
+= 아이가 새 낱말을 많이 들을수록 그것을 배울 가능성이 커지므로, 이야기책에서 낱말을 되풀이하는 것은 정말 도움이 된다.
+~ chance=가능성; repeating=되풀이하는 것; storybooks=이야기책
+
+We know kids love hearing the same stories over and over, so we wondered whether this was helpful for word learning.
+= 아이들은 같은 이야기를 듣고 또 듣기를 아주 좋아한다. 그래서 우리는 이것이 낱말 배우기에 도움이 되는지 궁금했다.
+~ wondered=궁금했다
+* over and over=되풀이해서:같은 일을 자꾸 한다는 말이에요.
+This is what our studies are about.
+= 우리 연구는 바로 이것을 다룬다.
+
+Do kids learn more words from hearing the same story over and over or from hearing different stories?
+= 아이들은 같은 이야기를 되풀이해 들을 때 낱말을 더 많이 배울까, 아니면 여러 이야기를 들을 때 더 많이 배울까?
+Our studies will tell us.
+= 우리 연구가 알려 줄 것이다.
+
+If we want to see if kids learn new words from hearing a book, there are different ways we could do this.
+= 아이가 책을 듣고 새 낱말을 배우는지 보려면 여러 방법이 있다.
+We would, of course, read them a story and then measure how many words from the story they know.
+= 물론 아이에게 이야기를 읽어 준 다음, 이야기에 나온 낱말을 몇 개나 아는지 재면 된다.
+~ measure=재다
+But is it really that simple?
+= 그런데 정말 그렇게 간단할까?
+How would we know that the kids did not already know those words before they heard the stories?
+= 아이가 이야기를 듣기 전부터 그 낱말을 알고 있었던 것은 아닌지 어떻게 알까?
+We have a really fun solution: we write our own storybooks so we can put special words in them!
+= 우리에게는 아주 재미있는 해결책이 있다. 우리가 직접 이야기책을 써서 특별한 낱말을 넣는 것이다!
+~ solution=해결책; storybooks=이야기책
+These special words are called “target words.”
+= 이 특별한 낱말을 ‘목표 낱말’이라고 한다.
+~ target=목표
+The special words we use are made-up words like “sprock” and “manu.”
+= 우리가 쓰는 특별한 낱말은 ‘스프록’이나 ‘마누’처럼 지어낸 말이다.
+~ made-up=지어낸
+They sound like real words but we make them up.
+= 진짜 낱말처럼 들리지만 우리가 지어낸 것이다.
+* make them up=그것을 지어내다:없는 것을 꾸며 만든다는 말이에요.
+That way, we can know that kids do not already know the words before we even read the stories.
+= 그러면 이야기를 읽기 전에 아이가 그 낱말을 이미 알고 있지는 않다는 것을 확실히 할 수 있다.
+Lots of studies use made-up words like these for the same reason.
+= 같은 까닭으로 이렇게 지어낸 낱말을 쓰는 연구가 많다.
+~ made-up=지어낸
+One famous study is “the Wug Test”.
+= 유명한 연구로 ‘워그 시험’이 있다.
+Kids have not heard the word wug before, but if you tell them “Here is a wug, here is another wug, now there are two ___” they know the next word is “wugs.”
+= 아이들은 워그라는 낱말을 들어 본 적이 없다. 하지만 “여기 워그 한 마리가 있어. 여기 또 한 마리가 있네. 이제 두 마리의 ___가 있어.”라고 하면, 다음 말이 ‘wugs’라는 것을 안다.
+* wugs=워그들:처음 듣는 말에도 복수의 s를 붙일 줄 안다는 것을 보여 주는 시험이에요.
+
+The special words in our stories are names for weird objects.
+= 우리 이야기에 나오는 특별한 낱말은 이상한 물건의 이름이다.
+~ weird=이상한; objects=물건
+Like the words, we use weird objects so we know that kids do not already have a name for them.
+= 낱말과 마찬가지로 물건도 이상한 것을 쓴다. 아이가 이미 그 이름을 알고 있지 않게 하려는 것이다.
+~ weird=이상한; objects=물건
+These weird objects are called “novel objects” because they are new to the kids.
+= 이 이상한 물건은 아이에게 새롭기 때문에 ‘새로운 물건’이라고 한다.
+~ weird=이상한; objects=물건; novel=새로운
+
+# Our Stories
+For these studies, we wrote nine stories about a girl named Rosie.
+= 이 연구를 위해 우리는 로지라는 여자아이의 이야기를 아홉 편 썼다.
+We tried to make them sound like real storybooks.
+= 진짜 이야기책처럼 들리게 하려고 애썼다.
+~ storybooks=이야기책
+Each story has a beginning, a middle, and an end.
+= 이야기마다 처음과 가운데와 끝이 있다.
+~ middle=가운데
+Each story has a happy ending.
+= 이야기는 모두 행복하게 끝난다.
+~ ending=결말
+In one story, Rosie makes cookies.
+= 한 이야기에서 로지는 쿠키를 만든다.
+But she uses salt instead of sugar by mistake!
+= 그런데 실수로 설탕 대신 소금을 넣는다!
+~ salt=소금; instead=대신
+* by mistake=실수로:일부러 한 것이 아니라는 말이에요.
+The cookies taste really bad.
+= 쿠키는 맛이 정말 없다.
+But her family still has a nice day.
+= 그래도 가족은 즐거운 하루를 보낸다.
+
+Each story is nine pages long with nine pictures.
+= 이야기마다 아홉 쪽이고 그림이 아홉 장 있다.
+We took photos of real people acting out each page.
+= 쪽마다 실제 사람이 연기하는 모습을 사진으로 찍었다.
+* acting out=연기해 보이는:이야기 속 장면을 몸으로 보여 준다는 말이에요.
+One picture shows Rosie and her father putting cookies into the oven.
+= 한 그림에는 로지와 아버지가 쿠키를 오븐에 넣는 모습이 나온다.
+~ oven=오븐
+Then, we used the computer to make the pictures look more like drawings.
+= 그다음 컴퓨터로 사진을 더 그림처럼 보이게 만들었다.
+~ drawings=그림
+
+In some of the pictures, you can see the novel objects.
+= 몇몇 그림에는 새로운 물건이 보인다.
+~ novel=새로운; objects=물건
+But the stories are not really about the objects.
+= 하지만 이야기가 정말로 그 물건을 다루는 것은 아니다.
+~ objects=물건
+The stories are really about something Rosie is doing.
+= 이야기는 로지가 하는 일을 다룬다.
+
+There are two weird objects in each story.
+= 이야기마다 이상한 물건이 두 개 나온다.
+~ weird=이상한; objects=물건
+Each weird object has a name like “sprock.”
+= 이상한 물건에는 저마다 ‘스프록’ 같은 이름이 있다.
+~ weird=이상한; object=물건
+The name is always the same for the same object.
+= 같은 물건은 이름도 늘 같다.
+~ object=물건
+For example, the object with the green wheel is always the “sprock.”
+= 예를 들어 초록 바퀴가 달린 물건은 늘 ‘스프록’이다.
+~ object=물건; wheel=바퀴
+We say the name (target word) for each object four times in each story.
+= 한 이야기에서 물건마다 이름(목표 낱말)을 네 번씩 말한다.
+~ target=목표; object=물건
+So, if a child reads a story three times he or she will hear the target words 12 times.
+= 그러니 아이에게 이야기를 세 번 읽어 주면, 아이는 목표 낱말을 열두 번 듣는다.
+~ target=목표
+
+In three stories, the two objects are the “sprock” and the “tannin.”
+= 세 이야기에서는 두 물건이 ‘스프록’과 ‘태닌’이다.
+~ objects=물건
+In another set of three stories, the two objects are the “manu” and the “zorch.”
+= 다른 세 이야기에서는 두 물건이 ‘마누’와 ‘조치’다.
+~ objects=물건
+In the last set of three stories, the two objects are the “gaz” and the “coodle.”
+= 마지막 세 이야기에서는 두 물건이 ‘개즈’와 ‘쿠들’이다.
+~ objects=물건
+Remember, these are supposed to be new names and weird objects that kids do not know before they read the stories!
+= 잊지 말자. 이것은 아이가 이야기를 읽기 전에는 모르는 새 이름과 이상한 물건이어야 한다!
+~ weird=이상한; objects=물건
+* are supposed to be=~이기로 되어 있다:그렇게 하기로 정했다는 말이에요.
+
+# Learning and Testing
+We wanted to know if kids learn more words from hearing the same story over and over or from hearing different stories.
+= 우리는 아이들이 같은 이야기를 되풀이해 들을 때와 여러 이야기를 들을 때 가운데 언제 낱말을 더 많이 배우는지 알고 싶었다.
+So, we read our stories to two groups of preschool kids.
+= 그래서 아직 학교에 들어가지 않은 아이들을 두 모둠으로 나누어 이야기를 읽어 주었다.
+~ preschool=학교에 들어가기 전의
+Kids were English-speaking and from average homes in a seaside town in the South of England.
+= 아이들은 영어를 썼고, 잉글랜드 남부 바닷가 마을의 평범한 가정에서 자랐다.
+~ english-speaking=영어를 쓰는; average=평범한; seaside=바닷가
+The same stories group heard the same story three times in a row.
+= 같은 이야기 모둠은 같은 이야기를 연달아 세 번 들었다.
+* in a row=연달아:한 줄로 늘어선 듯 잇따른다는 말이에요.
+The different stories group heard three different stories instead, but these three different stories had the same target words.
+= 여러 이야기 모둠은 서로 다른 이야기 세 편을 들었지만, 이 세 편에는 같은 목표 낱말이 나왔다.
+~ instead=대신; target=목표
+Each kid in the same stories group heard one of the stories with “sprock” and “tannin” three times.
+= 같은 이야기 모둠의 아이는 ‘스프록’과 ‘태닌’이 나오는 이야기 한 편을 세 번 들었다.
+Each kid in the different stories group heard all three of the different stories with “sprock” and “tannin.”
+= 여러 이야기 모둠의 아이는 ‘스프록’과 ‘태닌’이 나오는 서로 다른 이야기 세 편을 모두 들었다.
+But every kid heard “sprock” and “tannin” 12 times.
+= 하지만 모든 아이가 ‘스프록’과 ‘태닌’을 열두 번씩 들었다.
+
+In our first study, we visited kids at home on 3 days over about 1 week.
+= 첫 연구에서 우리는 일주일쯤 되는 동안 사흘, 아이의 집에 찾아갔다.
+For example, Tuesday and Friday and then Monday.
+= 예를 들면 화요일과 금요일, 그리고 월요일이다.
+Every time we visited we read three times: either the same story three times or three different stories.
+= 갈 때마다 이야기를 세 번 읽었다. 같은 이야기를 세 번 읽거나, 다른 이야기 세 편을 읽었다.
+After we read the stories, we wanted to see if the kids learned the names for the objects.
+= 이야기를 읽은 뒤 우리는 아이들이 물건의 이름을 배웠는지 보고 싶었다.
+~ objects=물건
+So, we showed them pictures of the novel objects and asked them “can you point to the sprock?”
+= 그래서 새로운 물건이 나온 그림을 보여 주며 물었다. “스프록을 가리켜 볼래?”
+~ novel=새로운; objects=물건
+(or one of the words they heard).
+= (또는 아이들이 들은 다른 낱말로 물었다.)
+We asked them to point to each of that day’s objects twice.
+= 그날 나온 물건마다 두 번씩 가리켜 보라고 했다.
+~ objects=물건; twice=두 번
+There were always four pictures on a page, so if kids had not really learned the word and were just guessing, they should point to the correct object for about one of the four questions.
+= 한 쪽에는 늘 그림이 네 개 있었다. 그러니 아이가 낱말을 제대로 배우지 못하고 그냥 찍는다면, 네 질문 가운데 하나쯤 맞는 물건을 가리킬 것이다.
+~ guessing=찍는, 어림짐작하는; correct=맞는; object=물건
+So, we asked kids to point out each target object once and did not say whether they were right or wrong.
+= 그래서 아이에게 목표 물건을 한 번씩 가리켜 보라고 하고, 맞았는지 틀렸는지는 말해 주지 않았다.
+~ target=목표; object=물건; whether=~인지
+* point out=가리켜 보이다:여럿 가운데 하나를 짚어 준다는 말이에요.
+Then, we asked them to point out each target object again.
+= 그다음 목표 물건을 하나씩 다시 가리켜 보라고 했다.
+~ target=목표; object=물건
+So, if kids pointed to the correct objects for more than about two questions we knew they were not guessing and had really learned the words!
+= 그래서 맞는 물건을 가리킨 질문이 두 개쯤을 넘으면, 찍은 것이 아니라 정말 낱말을 배웠다는 것을 알 수 있었다!
+~ correct=맞는; objects=물건; guessing=찍는, 어림짐작하는
+
+Every day that we visited the kids we read them stories with a new pair of words and tested them on that pair of words.
+= 아이를 찾아간 날마다 새로운 낱말 한 쌍이 나오는 이야기를 읽어 주고 그 낱말을 시험했다.
+~ pair=쌍; tested=시험했다
+Our favorite part of this study was that, on the last day, we also tested them again on the words from the first and second days (which they had not heard since those earlier stories).
+= 이 연구에서 우리가 가장 좋아하는 부분은, 마지막 날에 첫째 날과 둘째 날의 낱말도 다시 시험한 것이다(아이들은 그때 이야기를 들은 뒤로 그 낱말을 들은 적이 없었다).
+~ tested=시험했다; earlier=앞선
+Would kids remember the words?
+= 아이들은 낱말을 기억할까?
+Would they remember more words from hearing the same stories over and over?
+= 같은 이야기를 되풀이해 들으면 낱말을 더 많이 기억할까?
+
+# Learning and Testing
+Kids in the same stories group always did better than kids in the different stories group.
+= 같은 이야기 모둠의 아이들은 여러 이야기 모둠의 아이들보다 늘 더 잘했다.
+But what about the last test?
+= 그런데 마지막 시험은 어땠을까?
+Kids in the same stories group remembered the words really well!
+= 같은 이야기 모둠의 아이들은 낱말을 정말 잘 기억했다!
+And kids in the different stories group did not score any better than if they were just guessing.
+= 그리고 여러 이야기 모둠의 아이들은 그냥 찍었을 때보다 나은 점수를 얻지 못했다.
+~ score=점수를 얻다; guessing=찍는, 어림짐작하는
+They had forgotten the words.
+= 낱말을 잊어버린 것이다.
+~ forgotten=잊은
+
+In our second study, we also had a same stories group and a different stories group.
+= 두 번째 연구에도 같은 이야기 모둠과 여러 이야기 모둠이 있었다.
+Sometimes kids do ask for the same story over and over, but not on the same day.
+= 아이들은 같은 이야기를 자꾸 읽어 달라고 하기도 하지만, 같은 날에 그러지는 않는다.
+* do ask=정말로 부탁한다:do를 넣어 사실임을 힘주어 말한 것이에요.
+So in this study, the same stories group heard three stories, but they were the same three stories on each day.
+= 그래서 이 연구에서 같은 이야기 모둠은 이야기 세 편을 들었는데, 날마다 같은 세 편이었다.
+In the different stories group, kids heard three different stories every day.
+= 여러 이야기 모둠의 아이들은 날마다 서로 다른 세 편을 들었다.
+This study was a lot harder for kids, because they heard all six target words (but only four times each) each day.
+= 이 연구는 아이들에게 훨씬 어려웠다. 날마다 목표 낱말 여섯 개를 모두(그러나 네 번씩만) 들었기 때문이다.
+~ target=목표
+
+Once again, the kids who heard the same stories over and over learned the words really well.
+= 이번에도 같은 이야기를 되풀이해 들은 아이들이 낱말을 정말 잘 배웠다.
+* Once again=이번에도:앞에서와 같은 일이 또 일어났다는 말이에요.
+They learned more words than the kids who heard different stories.
+= 여러 이야기를 들은 아이들보다 낱말을 더 많이 배웠다.
+
+For another study, we teamed up with a lab in Germany and tested reading the same stories in preschool children diagnosed with developmental language disorder (DLD, previously known as specific language impairment).
+= 또 다른 연구에서는 독일의 한 연구실과 힘을 합쳐, 발달성 언어 장애(DLD, 예전에는 단순 언어 장애라고 했다) 진단을 받은 취학 전 아이들에게 같은 이야기를 읽어 주는 것을 시험했다.
+~ lab=연구실; preschool=학교에 들어가기 전의; diagnosed=진단받은; developmental=발달의; disorder=장애; previously=예전에; specific=특정한; impairment=손상, 장애
+* teamed up with=~과 힘을 합쳤다:한 팀이 되어 함께 일한다는 말이에요.
+Children diagnosed with DLD may have trouble speaking and understanding language, and as they get older they may struggle with reading and writing.
+= 발달성 언어 장애 진단을 받은 아이는 말하고 알아듣는 것을 어려워하기도 하고, 자라면서 읽기와 쓰기에 애를 먹기도 한다.
+~ diagnosed=진단받은; struggle=애를 먹다
+* have trouble speaking=말하기를 어려워하다:have trouble 뒤에는 ~ing를 써요.
+The lab in Germany translated our storybooks into German.
+= 독일의 연구실은 우리 이야기책을 독일어로 옮겼다.
+~ lab=연구실; translated=옮겼다; storybooks=이야기책
+Then, all of the German kids were tested the same way as the English children in the same stories group of the first study.
+= 그다음 독일 아이들을 모두, 첫 연구의 같은 이야기 모둠에 있던 영국 아이들과 같은 방식으로 시험했다.
+~ tested=시험받은
+Children diagnosed with DLD did not learn the target words as well as kids in our other studies.
+= 발달성 언어 장애 진단을 받은 아이들은 우리의 다른 연구에 나온 아이들만큼 목표 낱말을 잘 배우지 못했다.
+~ diagnosed=진단받은; target=목표
+However, on the last day of the study, there was no longer a real difference between the children with DLD and the typically developing children.
+= 그러나 연구 마지막 날에는, 발달성 언어 장애가 있는 아이와 보통으로 발달하는 아이 사이에 더는 뚜렷한 차이가 없었다.
+~ typically=보통으로; developing=발달하는
+This means that repeating stories is a good idea for children with special needs too.
+= 이는 특별한 도움이 필요한 아이에게도 이야기를 되풀이하는 것이 좋다는 뜻이다.
+~ repeating=되풀이하는 것
+* special needs=특별한 도움이 필요함:장애 따위로 남다른 도움이 필요한 것을 이르는 말이에요.
+
+# Summary
+Remember that, in each study, all kids heard the target words the same number of times.
+= 연구마다 모든 아이가 목표 낱말을 같은 횟수만큼 들었다는 것을 기억하자.
+~ target=목표
+This means the only difference was whether or not the stories were repeated.
+= 그러니 다른 점은 이야기를 되풀이했는가뿐이었다.
+~ repeated=되풀이된
+Kids learned more words from repeated stories than from different stories.
+= 아이들은 여러 이야기보다 되풀이한 이야기에서 낱말을 더 많이 배웠다.
+~ repeated=되풀이된
+Even when stories were repeated days later, kids still learned more words, so there must be something very special about hearing things over and over again.
+= 며칠 뒤에 되풀이해도 여전히 낱말을 더 많이 배웠으니, 무언가를 듣고 또 듣는 데에는 아주 특별한 것이 있는 모양이다.
+~ repeated=되풀이된
+
+But reading and hearing different books are still good for learning, too.
+= 하지만 여러 책을 읽고 듣는 것도 배우는 데 좋다.
+It could be that kids hearing the different stories are learning something different.
+= 여러 이야기를 들은 아이들은 다른 것을 배우고 있을지도 모른다.
+Maybe they are learning more about the different uses of the objects.
+= 어쩌면 물건의 여러 쓰임을 더 배우고 있을 것이다.
+~ objects=물건
+Or maybe they learn how to use the word correctly in a sentence better.
+= 아니면 문장에서 낱말을 바르게 쓰는 법을 더 잘 배우고 있을지도 모른다.
+~ correctly=바르게
+There is still a lot we do not know.
+= 아직 모르는 것이 많다.
+Our work in this research area isn’t over yet!
+= 이 분야에서 우리가 할 일은 아직 끝나지 않았다!
+~ research=연구; area=분야
+
+Kids learn more words from hearing the same stories over and over.
+= 아이들은 같은 이야기를 되풀이해 들을 때 낱말을 더 많이 배운다.
+It reminds us of how kids like to watch the same TV shows over and over.
+= 아이들이 같은 텔레비전 프로그램을 보고 또 보기를 좋아하는 것이 떠오른다.
+* reminds us of=우리에게 ~을 떠올리게 하다:무엇을 보고 다른 것이 생각난다는 말이에요.
+Sometimes when you watch a movie for the first time it can be a little confusing to follow the story and work out who the key characters are.
+= 영화를 처음 볼 때는 줄거리를 따라가고 주요 인물이 누구인지 알아내느라 조금 헷갈리기도 한다.
+~ confusing=헷갈리는; key=주요한; characters=등장인물
+* work out=알아내다:따져 보고 답을 찾는다는 말이에요.
+But when you watch the same movie for a second or even third time, you know what is coming and can think about different parts of the movie because you no longer need to concentrate so hard on the story.
+= 하지만 같은 영화를 두 번, 세 번 보면 무엇이 나올지 알고 있고, 더는 줄거리에 그렇게 집중하지 않아도 되니 영화의 다른 부분을 생각할 수 있다.
+~ concentrate=집중하다
+
+This is what we think is happening here.
+= 우리는 여기서도 이런 일이 일어난다고 생각한다.
+With each new reading of the story, kids are able to focus on something new: they have time to work out what these novel objects are and to learn their names.
+= 이야기를 새로 읽을 때마다 아이는 새로운 것에 집중할 수 있다. 새로운 물건이 무엇인지 알아내고 그 이름을 배울 틈이 생기는 것이다.
+~ focus=집중하다; novel=새로운; objects=물건
+Kids hearing different stories are always hearing the story for the first time, so they have to concentrate on understanding the story.
+= 여러 이야기를 듣는 아이는 늘 이야기를 처음 듣는 것이라, 이야기를 이해하는 데 집중해야 한다.
+~ concentrate=집중하다
+They just do not have enough time or brain power to concentrate on anything extra.
+= 다른 것에 더 집중할 시간이나 머리의 힘이 모자랄 뿐이다.
+~ concentrate=집중하다; extra=더, 추가로
+
+It is important to understand how kids learn words.
+= 아이가 낱말을 어떻게 배우는지 이해하는 것은 중요하다.
+We want to find ways to help kids learn words even better, so we can help everyone do well at school.
+= 우리는 아이들이 낱말을 더 잘 배우도록 도울 방법을 찾아, 모두가 학교에서 잘하도록 돕고 싶다.
+But understanding how kids learn helps in lots of other ways, too.
+= 그런데 아이가 어떻게 배우는지 이해하면 다른 여러 면에서도 도움이 된다.
+Not everybody learns to speak in the same way.
+= 모두가 같은 방식으로 말을 배우는 것은 아니다.
+Some kids take longer to learn language, and some might always find reading difficult.
+= 말을 배우는 데 더 오래 걸리는 아이도 있고, 읽기를 늘 어려워하는 아이도 있다.
+Imagine if we could use storybooks to help some of these kids learn a little bit more.
+= 이야기책으로 이런 아이들이 조금 더 배우도록 도울 수 있다고 상상해 보자.
+~ imagine=상상하다; storybooks=이야기책
+What an easy way to help!
+= 얼마나 쉽게 돕는 방법인가!
+* What an easy way=얼마나 쉬운 방법인가:what a + 명사는 감탄할 때 써요.
+Even adults like to hear stories when they already know the ending.
+= 어른도 결말을 이미 아는 이야기를 듣기 좋아한다.
+~ ending=결말
+Maybe you are learning a second language.
+= 여러분은 제2 언어를 배우고 있을지도 모른다.
+Maybe English is a second language to you.
+= 영어가 여러분의 제2 언어일 수도 있다.
+Maybe you just find it hard to concentrate when reading.
+= 그저 읽을 때 집중하기가 어려울 수도 있다.
+~ concentrate=집중하다
+Reading the same stories and books over and over might help you, too.
+= 같은 이야기와 책을 읽고 또 읽는 것이 여러분에게도 도움이 될지 모른다.
