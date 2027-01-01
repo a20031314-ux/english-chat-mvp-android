@@ -23329,7 +23329,7 @@
       "status": "open"
     },
     {
-      "id": "a270101-2-12",
+      "id": "a270101-2-17",
       "at": "2027-01-01 18:42",
       "kind": "apply",
       "from": "2",
@@ -23379,7 +23379,7 @@
       "status": "open"
     },
     {
-      "id": "a270101-2-13",
+      "id": "a270101-2-18",
       "at": "2027-01-01 18:42",
       "kind": "apply",
       "from": "2",
@@ -23414,6 +23414,34 @@
       ],
       "base": "origin/main",
       "head": "6b56e7175",
+      "status": "open"
+    },
+    {
+      "id": "a270101-watch-6",
+      "at": "2027-01-01 19:26",
+      "kind": "fix",
+      "from": "watch",
+      "to": "1",
+      "severity": "minor",
+      "what": "src/components/AppHome.tsx:1123 — 숨긴 video 탭을 시험 유무와 상관없이 scenes로 보내, 시험 없는 언어 빌드에선 영어 VOA 화면이 뜨고 하단 탭이 안 켜짐 (examOn일 때만 scenes, 아니면 talk·map으로)",
+      "files": [
+        "src/components/AppHome.tsx"
+      ],
+      "head": "94f01b76c",
+      "status": "open"
+    },
+    {
+      "id": "a270101-watch-7",
+      "at": "2027-01-01 19:26",
+      "kind": "fix",
+      "from": "watch",
+      "to": "1",
+      "severity": "minor",
+      "what": "hub/app/STRUCTURE.md:24 — 공지 한 줄이 '어느 탭이든 맨 위'라고 적혔지만 코드는 홈(map)에서만 NoticeLine을 그림 (문서를 '홈 맨 위'로)",
+      "files": [
+        "hub/app/STRUCTURE.md"
+      ],
+      "head": "94f01b76c",
       "status": "open"
     }
   ],
@@ -24060,10 +24088,10 @@
     }
   ],
   "seq": {
-    "270101-watch": 5,
+    "270101-watch": 7,
     "270101-3": 3,
     "270101-1": 13,
-    "270101-2": 13,
+    "270101-2": 18,
     "270101-6": 8
   }
 }

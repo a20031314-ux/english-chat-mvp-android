@@ -1,12 +1,12 @@
 [
  {
   "kind": "model",
-  "what": "손익 계산(economics.json)을 영어 하단 탭(시험·회화·영상 회화·읽기·MY)에 맞추기 — 영어엔 없는 문제 아래 카드(quiz-inline 5)·홈 맨 아래(home-end, native.perSession 0.9)·기록 끝(log-end 0.6)·넘겨 보기 끝(flip-end 0.3·flipEnd 전면 0.15)·글자 끝(letters-end)을 영어 몫만큼 빼고, 세지 않던 시험 유형 구조도 끝(exam-types-end)을 더하기",
-  "where": "scripts/sim-users/economics.json extraAds quiz-inline(native 5 my) · native.perSession 0.9 · log-end 0.6 any · flip-end 0.3 my · letters-end 0.05 my · my.flipEndsPerDay 0.15 ／ 시험 탭 `exam` · exam/TypeMap.tsx 31줄·exam/opic/Drill.tsx 56줄 exam-types-end(손익에 줄 없음) ／ studyMap/InlineQuiz.tsx 177줄(adKey를 주는 곳은 홈 퀴즈 Quizbank뿐) ／ src/lib/features.ts bottomTabs · src/lib/exams.ts wordQuizOpen",
-  "why": "손익 계산 빠짐(보는 것 4)·없어진 자리(보는 것 3). 지난 두 model 안(문제 아래 카드 빼기 · 영어 하단 탭 맞추기)을 하나로 합쳐 이어 적음 — 둘 다 미반영. 새 사용자는 누구나 영어(otherLanguages.ts)인데 economics는 무료 모두가 홈 퀴즈·홈·기록·넘겨 보기를 쓴다고 셈 → 무료 광고 수입을 크게 높게 잡음. 반대로 영어에서 실제로 보이는 유형 구조도 끝 카드는 안 셈. 이번 범위에서 전면 순간 homeworkEnd가 없어지고(ADS.md 원칙 줄의 '숙제 끝'은 남은 글자) quizEnd를 exam/WordPractice.tsx도 부르게 됐지만 시험 한 판 끝은 지금 어림(quizEndsPerDay 0.8, exam-end·quizbank-end 0.8) 안에 듦 — 바꿀 것 없음.",
+  "what": "손익 계산(economics.json)에서 영어에 없는 자리 빼기 — 문제 아래 카드(quiz-inline 5)·기록 끝(log-end 0.6)·수업·퀴즈 끝(lesson-end 0.3)·넘겨 보기 끝(flip-end 0.3·flipEnd 전면 0.15)·글자 끝(letters-end 0.05)을 영어 몫만큼 줄이고, 세지 않던 시험 유형 구조도 끝(exam-types-end)을 더하기",
+  "where": "scripts/sim-users/economics.json extraAds quiz-inline(native 5 my) · log-end 0.6 any · lesson-end 0.3 my · flip-end 0.3 my · letters-end 0.05 my · my.flipEndsPerDay 0.15 ／ 시험 탭 `exam` · exam/TypeMap.tsx 31줄·exam/opic/Drill.tsx 56줄 exam-types-end(extraAds 설명 줄에 없음) ／ studyMap/InlineQuiz.tsx 177줄(adKey를 주는 곳은 홈 퀴즈 Quizbank뿐) ／ src/lib/exams.ts wordQuizOpen",
+  "why": "손익 계산 빠짐(보는 것 4)·없어진 자리(보는 것 3). 지난 model 안을 줄여 이어 적음: 이번 범위(1fc450d·ed99edc)에서 economics.json에 새 탭 맨 아래(exam·talk·scenes·reading·my 2)·목록과 글 끝(exam-past·read-end 0.8)·문제 풀이 배너(3)가 들어갔고, 영어 홈 맨 아래(home-end)가 생겨 native.perSession 0.9는 이제 맞음 — 그 부분은 반영됨. 남은 것: 새 사용자는 누구나 영어(otherLanguages.ts)인데 시험이 없는 언어에만 있는 퀴즈 문제 아래·기록·수업·넘겨 보기·글자 자리를 무료 모두가 본다고 셈 → 무료 광고 수입을 높게 잡음. quizEndsPerDay 0.8은 이제 시험 한 판 끝·단어 풀이 끝·오픽 무료 한 문제 끝(quizEnd)을 세는 값으로 맞고, quizbank-end 0.8은 영어의 exam-end 카드와 같은 몫이라 그대로 둠.",
   "appBuild": false,
   "severity": "notify",
-  "basis": "다시 확인(94a84cd): economics.json quiz-inline 5·perSession 0.9·log-end 0.6·flip-end 0.3·letters-end 0.05·flipEndsPerDay 0.15 그대로, exam-types-end 줄 없음. grep adKey — exam/*에 없음, InlineQuiz에 adKey를 넘기는 곳은 Quizbank.tsx(홈 퀴즈, 시험이 없는 언어만), FrameLesson 문제 아래는 수업 퀴즈 단계(영어는 wordQuizOpen으로 가림). 영어 몫 0.9(예전부터 다른 언어를 배우던 0.1만 남김): quiz-inline −4.5 my · 홈 끝 0.9×평균 세션 약 1.67×0.9 ≈ −1.35 any(perSession은 scenario로 못 덮어 extraAds 음수로) · 기록 끝 −0.54 any · 넘겨 보기 끝 −0.27 my · 글자 끝 −0.045 my · flipEndsPerDay 0.015 · 유형 구조도 끝 +0.27 any(시험 탭 유형별 학습·오픽 유형 고르기 두 곳). 새 MY 탭·사전 화면에는 광고가 없어 더할 것 없음. 실측(AdMob 피드별 노출)이 생기면 고침.",
+  "basis": "다시 확인(94f01b7): economics.json quiz-inline 5 my·log-end 0.6·lesson-end 0.3·flip-end 0.3·letters-end 0.05·flipEndsPerDay 0.15 그대로, exam-types 줄 없음. grep adKey — exam/*에 없음, InlineQuiz에 adKey를 넘기는 곳은 Quizbank.tsx(홈 퀴즈, 시험이 없는 언어만), FrameLesson 문제 아래·끝은 수업(영어는 wordQuizOpen으로 가림). economics의 when my는 scriptLines>0인 날이라 영어 무료도 여기에 듦. 영어 몫 0.9(예전부터 다른 언어를 배우던 0.1만 남김): quiz-inline −4.5 my · log-end −0.54 any · lesson-end −0.27 my · flip-end −0.27 my · letters-end −0.045 my · flipEndsPerDay 0.015 · 유형 구조도 끝 +0.27 any(시험 탭 유형별 학습·오픽 유형 고르기 두 곳). 실측(AdMob 피드별 노출)이 생기면 고침.",
   "econ": {
    "extraAds": [
     {
@@ -16,13 +16,13 @@
     },
     {
      "format": "native",
-     "perActiveDay": -1.35,
+     "perActiveDay": -0.54,
      "when": "any"
     },
     {
      "format": "native",
-     "perActiveDay": -0.54,
-     "when": "any"
+     "perActiveDay": -0.27,
+     "when": "my"
     },
     {
      "format": "native",
@@ -44,112 +44,17 @@
     "flipEndsPerDay": 0.015
    }
   },
-  "per1000Mid": -314959,
-  "freePersonMid": -324
- },
- {
-  "kind": "add",
-  "what": "읽기 탭 광고 자리(새 탭) — ① 표지 목록(작품 그림 격자) 맨 아래 카드 하나(새 피드 reading-list, 고르기 시트·차례·Reader가 덮이면 뗌) ② 글 하나 화면(Reader) 출처 줄·'다음 글' 카드 아래 카드 하나(results read-end, spaced, 작은 사전 WordCard가 열리면 뗌) ③ 끝까지 읽은 글(finishPart)을 ✕로 닫을 때 전면(새 순간 readEnd — '다음 글'을 누를 때·읽다가 닫을 때·저장한 단어에서 그 문장으로 들어왔다 닫을 때는 없음)",
-  "where": "읽기 탭 `reading` · reading/ReadingTab.tsx 111줄 작품 격자 ul 뒤 ／ reading/Reader.tsx 162줄 Source·165줄 data-read-next 버튼 뒤(active={!pick}) · 57~75줄 닫기(readPlace().done에 id가 있을 때만 전면) — 새 순간이면 scripts/ads-map.mjs MOMENTS·economics MODELED_MOMENTS에 줄",
-  "why": "새 UI(보는 것 0): 이번 범위에서 읽기 탭(서적·논문·뉴스)이 하단 탭으로 새로 생겼고 광고가 하나도 없음. 표지 격자는 둘러보는 목록 — 격자 칸 사이는 그림 버튼 옆이라 안 되고 맨 아래 한 자리만. 글 끝은 읽기를 마친 논리적 쉼(AdMob) — 읽는 중인 문단 사이·WordCard 위·글 맨 위 Byline 옆에는 두지 않음. '다음 글'은 다음 학습으로 가는 버튼이라 전면 없음(원칙). 전면은 '끝 화면을 닫을 때만, 하루 한 번'에 맞춰 끝까지 읽은 글을 닫을 때만.",
-  "appBuild": true,
-  "severity": "report",
-  "basis": "새 안. 확인(94a84cd): reading/*.tsx에 NativeAdSlot·maybeShowInterstitial 없음. 영어 무료가 쓰는 날 읽기 탭을 여는 몫 0.3 × 영어 0.9 ≈ 0.27, 표지 격자 맨 아래까지 내리는 몫 0.5 → +0.14 native any. 연 날 글 하나를 끝까지 읽는 몫 0.5 → +0.14 native any(글이 짧아 끝 카드에 거의 닿음). 끝까지 읽은 글을 ✕로 닫는 몫 0.6 → +0.08 interstitial any(하루 1번 한도 안, 다른 끝 화면과 겹치면 잘림). 뉴스는 NEWS_OPEN 꺼짐이라 셈 밖. 빈 공간 캡처 없음(tmp/ads-blank·tmp/sim-users 없음) — 격자 맨 아래·글 끝 높이는 기기 확인 필요.",
-  "econ": {
-   "extraAds": [
-    {
-     "format": "native",
-     "perActiveDay": 0.14,
-     "when": "any"
-    },
-    {
-     "format": "native",
-     "perActiveDay": 0.14,
-     "when": "any"
-    },
-    {
-     "format": "interstitial",
-     "perActiveDay": 0.08,
-     "when": "any"
-    }
-   ]
-  },
-  "per1000Mid": 15410,
-  "freePersonMid": 16
- },
- {
-  "kind": "add",
-  "what": "영상 회화 탭 광고 자리 — ① 목록: 고른 분야의 작은 묶음 두 번째 줄 뒤에 카드 하나(새 피드 scenes-list, 묶음이 하나뿐인 분야(관용 표현 등)는 맨 아래, ScenePlayer가 덮이면 뗌) ② 영상 한 편 화면(ScenePlayer) 대사 목록 끝 '다음 영상' 줄 아래 카드 하나(results scene-end, spaced) ③ 끝까지 본 영상(finishClip)을 ✕로 닫을 때 전면(새 순간 sceneEnd — '다음 영상'을 누를 때·보다가 ✕에는 없음)",
-  "where": "영상 회화 탭 `scenes` · scenes/ScenesTab.tsx 122줄 GROUPS[purpose].map(작은 묶음 section) 두 번째 section 뒤 ／ scenes/ScenePlayer.tsx 178줄 data-next-scene 버튼 뒤 · 31줄 ✕ onClose(그 영상이 끝까지 재생됐을 때만 전면) — 새 순간이면 scripts/ads-map.mjs MOMENTS·economics MODELED_MOMENTS에 줄",
-  "why": "새 UI(보는 것 0): 영상 회화는 1분 안팎 영상 + 대사 한 화면이고, 이번 범위에서 관용 표현 분야(English in a Minute 208편, 538ce79)가 더해져 둘러볼 목록이 늘었는데 여전히 광고 자리가 없음. 묶음 줄 사이는 둘러보는 목록의 논리적 경계(가로 줄 안·그림 사이·분야 탭 nav 옆은 잘못 누름 위험이라 안 됨). 영상 한 편 끝은 콘텐츠 사이 논리적 쉼(AdMob)이고 '전면은 끝 화면을 닫을 때만, 하루 한 번'에 맞음. 영상 위·대사 줄 사이에는 두지 않음.",
-  "appBuild": true,
-  "severity": "notify",
-  "basis": "지난 안 이어 적음. 다시 확인(94a84cd): scenes/*.tsx에 NativeAdSlot·maybeShowInterstitial 없음 — 미반영, 줄 번호만 고침. 영어 무료가 쓰는 날 영상 회화 탭을 여는 몫 0.4 × 영어 0.9 ≈ +0.36 native any(목록). 탭을 연 날 한 편 이상 끝까지 보고 대사 끝까지 내리는 몫 0.5 → +0.18 native any. 끝까지 본 영상을 ✕로 닫는 몫 0.5 → +0.09 interstitial any(하루 1번 한도 안). 빈 공간 캡처 없음 — 대사 끝 아래 높이는 기기 확인 필요.",
-  "econ": {
-   "extraAds": [
-    {
-     "format": "native",
-     "perActiveDay": 0.36,
-     "when": "any"
-    },
-    {
-     "format": "native",
-     "perActiveDay": 0.18,
-     "when": "any"
-    },
-    {
-     "format": "interstitial",
-     "perActiveDay": 0.09,
-     "when": "any"
-    }
-   ]
-  },
-  "per1000Mid": 27477,
-  "freePersonMid": 29
- },
- {
-  "kind": "add",
-  "what": "시험 탭 끝 화면·목록 카드 — ① 오픽 무료 한 문제 끝(FreeEnd) 링크 두 줄 아래·[다음 문제] 띠 위에 카드 하나(results opic-free-end, spaced) + 그 화면을 ✕로 닫을 때 전면(quizEnd와 같은 하루 한도 — [다음 문제]·스크립트·결제로 갈 때는 없음) ② 기록 목록(ItemPast·오픽 기록) 맨 아래 카드 하나(exam-past-end) ③ 스크립트 첫 화면(유형 목록) 맨 아래 카드 하나(exam-study-end) ④ 목표 범위(GoalScreen) 문제 유형 목록 맨 아래·[문제 풀이] 띠 위 카드 하나(exam-goal-end, spaced — 점수 고르기·단어 사전 시트가 열리면 뗌)",
-  "where": "시험 탭 `exam` · exam/opic/Doors.tsx 11줄 FreeEnd(28줄 BottomBar 위) · exam/opic/OpicExam.tsx FreeEnd·352줄 goHome ／ exam/ItemPractice.tsx 203줄 ItemPast · OpicExam.tsx 기록 ／ exam/opic/Study.tsx 82줄 home 단계 ／ exam/GoalScreen.tsx 71~88줄 goal.groups 목록 뒤(BottomBar 위)",
-  "why": "새 UI(보는 것 0): 오픽 화면에는 광고가 하나도 없고, 무료 한 문제 끝은 끝 화면, 기록·스크립트 첫 화면은 둘러보는 목록 — 원칙 '새 화면은 끝 화면이나 목록일 때만 후보'에 맞음. 이번 범위의 새 화면 목표 범위(GoalScreen)는 익힐 항목 63~105줄의 긴 목록(읽는 목록, 바탕 버튼은 맨 아래 하나)이라 맨 아래 한 자리가 맞음 — 단어 연습(WordPractice)은 이미 exam-end·quizEnd가 있음. 모의고사(회차 목록 포함 — 실전 모의고사는 넣지 않는 곳)·문항 화면·유료 분석 결과는 넣지 않음.",
-  "appBuild": true,
-  "severity": "report",
-  "basis": "지난 안 이어 적고 ④를 더함. 다시 확인(94a84cd): exam/opic/Doors·OpicExam·Study·ItemPast·GoalScreen에 광고 없음. 오픽 무료 한 문제 끝: 영어 0.9 × 시험 중 오픽 몫 0.4 × 쓰는 날 한 문제 끝까지 0.5 ≈ +0.18 native any, ✕로 닫는 몫 0.5 → +0.09 interstitial any. 기록 목록 0.05, 스크립트 첫 화면 0.15 → +0.2 native any. 목표 범위: 영어 0.9 × 토익 몫 0.4 × 목표 화면을 열고 목록 끝까지 0.3 ≈ +0.11 native any. FreeEnd는 🔒 줄 바로 아래, GoalScreen은 [문제 풀이] 띠 바로 위라 카드와 한 줄 넘게 띄워야 함(spaced). 빈 공간 캡처 없음 — 기기 확인 필요.",
-  "econ": {
-   "extraAds": [
-    {
-     "format": "native",
-     "perActiveDay": 0.18,
-     "when": "any"
-    },
-    {
-     "format": "interstitial",
-     "perActiveDay": 0.09,
-     "when": "any"
-    },
-    {
-     "format": "native",
-     "perActiveDay": 0.2,
-     "when": "any"
-    },
-    {
-     "format": "native",
-     "perActiveDay": 0.11,
-     "when": "any"
-    }
-   ]
-  },
-  "per1000Mid": 25156,
-  "freePersonMid": 26
+  "per1000Mid": -264833,
+  "freePersonMid": -273
  },
  {
   "kind": "move",
   "what": "통화 끝 화면 광고 맞추기(지난 안 이어 적음) — ① [할 수 있었던 말] 창이 끝 화면 위에 열린 동안 call-end 카드 떼기(active={!reviewing}) ② 통화 기록 돌아보기(RoleplayPast) 대본 아래에 카드 하나(results call-past, 창이 열리면 뗌) ③ 내가 끊고 끝낸 통화도 끝 화면을 ✕·닫기로 닫을 때 callEnd 전면(내 말 두 줄 이상일 때만)",
-  "where": "AI 통화 `call` · RoleplayScreen.tsx 1253줄 call-end NativeAdSlot(active 없음)·1258줄 RoleplayReviewPanel ／ RoleplayPast.tsx(광고 없음) ／ RoleplayScreen.tsx 1096줄 closeEnd·1097줄 !hungUp 조건",
-  "why": "원칙 위반 — 끝 화면 [할 수 있었던 말] 창(RoleplayReviewPanel)은 층이 아니라 같은 FullScreenLayer 안이라 call-end 카드가 창 곁에 그대로 붙어 '한 번 말해 보기'(마이크)·닫기 버튼 옆에 뜸(말하는 중·버튼 옆). 돌아보기는 읽는 전체 화면 층인데 광고 없음. 끊기가 통화를 끝내는 보통 길인데 끊고 끝낸 통화의 끝 화면 닫기에는 전면이 없음(이번 범위에서 callEnd 설명의 '통화 정리'만 빠짐).",
+  "where": "AI 통화 `call` · RoleplayScreen.tsx 1185줄 call-end NativeAdSlot(active 없음)·1180줄 panel=RoleplayReviewPanel ／ RoleplayPast.tsx(광고 없음) ／ RoleplayScreen.tsx 1093줄 closeEnd·1094줄 !hungUp 조건",
+  "why": "원칙 위반 — 끝 화면 [할 수 있었던 말] 창(RoleplayReviewPanel)은 층이 아니라 CallEnd의 panel로 같은 FullScreenLayer 안이라 call-end 카드가 창 곁에 그대로 붙어 '한 번 말해 보기'(마이크)·닫기 버튼 옆에 뜸(말하는 중·버튼 옆). 돌아보기는 읽는 전체 화면 층인데 광고 없음. 끊기가 통화를 끝내는 보통 길인데 끊고 끝낸 통화의 끝 화면 닫기에는 전면이 없음.",
   "appBuild": true,
   "severity": "report",
-  "basis": "다시 확인(94a84cd): RoleplayScreen.tsx 1253줄 call-end(active 없음)·1097줄 !hungUp 조건 그대로, RoleplayPast.tsx NativeAdSlot 없음 — 미반영, 줄 번호만 고침. 어림 그대로: 창 −0.01 native any, 돌아보기 +0.01 native any, 끊고 끝낸 통화 +0.02 interstitial any(무료 통화는 맛보기 평생 10분이라 드묾).",
+  "basis": "다시 확인(94f01b7): RoleplayScreen.tsx call-end(active 없음)·!hungUp 조건 그대로, RoleplayPast.tsx NativeAdSlot 없음 — 미반영, 줄 번호만 고침. 어림 그대로: 창 −0.01 native any, 돌아보기 +0.01 native any, 끊고 끝낸 통화 +0.02 interstitial any(무료 통화는 맛보기 평생 10분이라 드묾).",
   "econ": {
    "extraAds": [
     {
@@ -169,18 +74,68 @@
     }
    ]
   },
-  "per1000Mid": 2414,
+  "per1000Mid": 2413,
   "freePersonMid": 3
  },
  {
   "kind": "add",
-  "what": "(넣지 않음 — 기록) 읽기: 글을 읽는 중의 문단 사이·작은 사전 WordCard·'다음 글'을 누를 때 전면·읽기 탭을 열 때·고르기 시트·여러 편 작품의 차례 · 영상 회화 '다음 영상'을 누를 때 전면·영상 위·대사 줄 사이·탭을 열 때 · MY 탭(MenuCards)·저장한 단어 목록 · 사전 화면(DictionaryBoard — 찾기·주제 목록·문법 한 장) · 목표 범위 점수 고르기·단어 연습 도중 · 시험 탭 첫 화면·시험 문제 화면·실전 모의고사(회차 목록·설문·기기 점검·문항·결과)·오픽 난이도 창·유료 분석 결과 · 튜터 만들기·튜터 화면·상황별 통화 목록·통화 일시정지 · 공지·제보 게시판 · 결제 화면·요금제 창 · 계정 창 로그인",
-  "where": "읽기 탭 `reading` · Reader.tsx·WordCard.tsx·ReadingTab.tsx PeekLayer·차례 ／ 영상 회화 탭 `scenes` · ScenePlayer.tsx ／ MY 탭 `keep` · MyTab.tsx·studyMap/DictionaryScreen.tsx ／ 시험 탭 `exam` · GoalScreen.tsx picking·WordPractice · ExamTab · ItemPractice · opic/QuestionScreen·Mock·Setup LevelButton·Result ／ 회화 탭 `talk` · tutor/* ／ NoticeBoard · BillingScreen · PlanSheet · account/AccountCard",
-  "why": "넘어가는 시점 전부(보는 것 0-1)를 AdMob 규칙으로 가른 기록. 읽는 중 문단 사이·WordCard는 과제 도중(낱말을 누르는 자리 곁) · '다음 글'/'다음 영상' 전면은 다음 학습으로 바로 이어 가는 흐름 한가운데 · 탭 열기는 행동마다 · 고르기 시트·차례는 버튼 줄 사이 · MY 탭은 MenuCards가 남는 높이를 채워 카드 사이·아래가 곧 버튼 옆, 저장한 단어는 줄마다 휴지통 · 사전은 ADS.md '읽는 시트와 창'(넣지 않는 곳) · 점수 고르기·단어 연습 도중은 고르는 중·푸는 중 · 시험 문제·모의고사는 사용자 결정으로 넣지 않는 곳(이번 범위의 회차 목록·난이도 창도 모의고사 안) · 튜터 만들기는 쓰는 중, 상황 목록은 누르면 바로 통화(마이크) · 게시판은 쓰는 중 · 결제 화면·요금제 창은 '광고 없이 쓰기'가 구독 이유 · 로그인은 누르기 직전 버튼 옆.",
+  "what": "영상 학습 묶음의 영상 목록(FullScreenLayer) 맨 아래 카드 하나(새 피드 scenes-list, spaced — ScenePlayer가 덮이면 층 규칙으로 뗌)",
+  "where": "영상 학습 탭 `scenes` · scenes/ScenesTab.tsx 126~137줄 group 층 Plain의 ol(ClipRow 목록) 뒤",
+  "why": "새 UI(보는 것 0): 이번 범위(67fac91)에서 영상 학습이 분야 → 묶음 카드 → 묶음의 영상 목록(전체 화면 층)으로 바뀜. 탭 맨 아래(scenes-end)는 생겼지만 묶음 목록 층은 탭 위를 덮어 탭의 카드가 떨어지고 목록 층에는 광고가 없음. 둘러보는 목록의 끝은 원칙 '목록과 글의 끝'에 맞고, 영상을 보는 화면(ScenePlayer)이 아니며 맨 아래 고정 버튼도 없음. 줄 사이(ClipRow 버튼 옆)에는 두지 않음.",
+  "appBuild": true,
+  "severity": "report",
+  "basis": "새 안. 확인(94f01b7): ScenesTab.tsx의 NativeAdSlot은 123줄 탭 맨 아래 하나, group 층 안에는 없음. 영어 무료가 쓰는 날 영상 학습 탭을 여는 몫 0.4 × 영어 0.9 × 묶음 목록에 들어가는 몫 0.6 × 목록 끝까지 내리는 몫 0.4 ≈ +0.09 native any. 빈 공간 캡처 없음(tmp/ads-blank·tmp/sim-users 없음) — 목록 끝 높이는 확인 필요.",
+  "econ": {
+   "extraAds": [
+    {
+     "format": "native",
+     "perActiveDay": 0.09,
+     "when": "any"
+    }
+   ]
+  },
+  "per1000Mid": 4177,
+  "freePersonMid": 5
+ },
+ {
+  "kind": "add",
+  "what": "끝까지 읽은 글(finishPart)을 ✕로 닫을 때 전면(새 순간 readEnd, 하루 한도 공유) — '다음 글'을 누를 때·읽다가 닫을 때·저장한 단어에서 그 문장으로 들어왔다 닫을 때는 없음",
+  "where": "읽기 탭 `reading` · reading/Reader.tsx 73~76줄 닫기(readPlace().done에 id가 있을 때만) — 새 순간이면 scripts/ads-map.mjs MOMENTS·economics MODELED_MOMENTS에 줄",
+  "why": "지난 읽기 안에서 남은 것만 이어 적음: 표지 맨 아래(reading-end)와 글 끝(read-end) 카드는 이번 범위(1fc450d)에서 반영돼 뺌. 글 하나를 다 읽고 닫는 것은 콘텐츠 사이 논리적 쉼(AdMob)이고 '전면은 끝 화면을 닫을 때만, 하루 한 번'에 맞음. ADS.md '넣지 않는 곳'은 글을 읽는 '도중'만 막음. 영상(ScenePlayer)을 닫을 때 전면은 ADS.md '영상이나 채팅에서 나올 때 전면' 금지라 지난 sceneEnd 안은 뺌.",
+  "appBuild": true,
+  "severity": "report",
+  "basis": "확인(94f01b7): reading/*.tsx에 maybeShowInterstitial 없음. 영어 무료가 쓰는 날 읽기 탭을 여는 몫 0.3 × 영어 0.9 × 끝까지 읽은 글을 ✕로 닫는 몫 0.3 ≈ +0.08 interstitial any(하루 1번 한도 안, 다른 끝 화면과 겹치면 잘림). 뉴스는 NEWS_OPEN 꺼짐이라 셈 밖.",
+  "econ": {
+   "extraAds": [
+    {
+     "format": "interstitial",
+     "perActiveDay": 0.08,
+     "when": "any"
+    }
+   ]
+  },
+  "per1000Mid": 2413,
+  "freePersonMid": 3
+ },
+ {
+  "kind": "move",
+  "what": "읽기 탭 맨 아래 카드(reading-end)에 spaced 붙이기 — 작품 표지 격자(누르는 그림 버튼)와 24px(gap-6)만 떨어져 있음",
+  "where": "읽기 탭 `reading` · reading/ReadingTab.tsx 131줄 <NativeAdSlot feedId=\"reading\" slotKey=\"reading-end\" />(spaced 없음, 116줄 표지 ul 바로 뒤)",
+  "why": "원칙 '버튼과 한 줄 넘게 띄운다(spaced)'·AdMob 잘못 누름 정책. 같은 범위의 다른 탭 맨 아래 카드(exam·talk·scenes·my)는 spaced이고, 홈(home-end)은 gap-8(32px)이라 괜찮지만 읽기는 gap-6만이라 마지막 표지 바로 아래에 붙음. 수입 차이 없음.",
+  "appBuild": true,
+  "severity": "report",
+  "basis": "확인(94f01b7): ReadingTab.tsx 86줄 바깥 flex gap-6, 131줄 spaced 없음 — spaced면 광고가 채워졌을 때 my-6가 더해짐(NativeAdSlot.tsx 131줄). 캡처 없음 — 기기에서 한 줄 넘는지 확인 필요.",
+  "per1000Mid": 0
+ },
+ {
+  "kind": "add",
+  "what": "(넣지 않음 — 기록) 영상 한 편 화면(ScenePlayer) 안 카드와 닫을 때 전면 · 읽기 '다음 글'/영상 '다음 영상'을 누를 때 전면 · 글 읽는 중 문단 사이·작은 사전 WordCard · 읽기 고르기 시트·여러 편 작품의 차례 · 오픽 무료 한 문제 끝(FreeEnd) 카드 · 목표 범위(GoalScreen) 목록·점수 고르기 · 스크립트 첫 화면 · 문제 목록(ItemList) · 홈 첫 체크(GoalCheck)·오늘의 학습 카드 사이 · MY 저장한 단어 줄 사이·기록 찾기 · 튜터 만들기·상황별 통화 목록 · 실전 모의고사 전부 · 결제 화면·요금제 창",
+  "where": "영상 학습 탭 `scenes` · ScenePlayer.tsx ／ 읽기 탭 `reading` · Reader.tsx·WordCard.tsx·ReadingTab.tsx PeekLayer·차례 ／ 시험 탭 `exam` · opic/Doors.tsx FreeEnd·GoalScreen.tsx·opic/Study.tsx·ItemList.tsx·opic/Mock ／ 홈 탭(영어) `home` · GoalCheck·TodayStudy ／ MY 탭 `keep` · my/Records·RecordSearch ／ 회화 탭 `talk` · tutor/* ／ BillingScreen·PlanSheet",
+  "why": "넘어가는 시점 전부(보는 것 0-1)와 새 화면(0)을 원칙으로 가른 기록. 지난 영상·시험 안의 나머지(ScenePlayer 끝 카드·sceneEnd 전면·FreeEnd 카드·목표 범위·스크립트 첫 화면 카드)는 이번 범위에서 ADS.md '넣지 않는 곳'에 사용자 결정으로 들어감(영상을 보는 화면·영상에서 나올 때 전면·맨 아래 고정 버튼 화면: 문제 목록·목표 범위·오픽 한 문제 끝·읽는 시트: 스크립트) — 그래서 안에서 뺌. '다음 글/영상' 전면은 다음 학습으로 바로 이어 가는 흐름 한가운데, 문단 사이·WordCard는 과제 도중, 고르기 시트·차례·오늘의 학습·저장한 단어는 버튼 줄 사이, 첫 체크는 온보딩, 튜터 만들기는 쓰는 중, 상황 목록은 누르면 바로 통화, 모의고사·결제는 넣지 않는 곳.",
   "appBuild": true,
   "severity": "report",
   "risky": true,
-  "basis": "다시 확인(94a84cd), 이번 범위의 새 화면(읽기·사전·목표 범위 점수 고르기·오픽 회차·난이도)을 더함. 숫자는 읽기 '다음 글'과 영상 회화 '다음 영상'을 누를 때 전면을 넣었다고 칠 때만(합계 제외): 영어 무료가 쓰는 날 다음 글로 넘어가는 몫 0.15 + 다음 영상으로 넘어가는 몫 0.36 ≈ 0.51 interstitial any — 흐름 한가운데·하루 1번 한도라 다른 끝 화면과 겹쳐 권하지 않음.",
+  "basis": "숫자는 읽기 '다음 글'과 영상 '다음 영상'을 누를 때 전면을 넣었다고 칠 때만(합계 제외): 영어 무료가 쓰는 날 다음 글로 넘어가는 몫 0.15 + 다음 영상으로 넘어가는 몫 0.36 ≈ 0.51 interstitial any — 흐름 한가운데·하루 1번 한도라 다른 끝 화면과 겹쳐 권하지 않음.",
   "econ": {
    "extraAds": [
     {
@@ -190,7 +145,7 @@
     }
    ]
   },
-  "per1000Mid": 2414,
+  "per1000Mid": 2413,
   "freePersonMid": 3
  }
 ]

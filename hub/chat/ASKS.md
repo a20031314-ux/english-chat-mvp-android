@@ -9,10 +9,14 @@
 
 없음
 
-## 탭이 확인할 것 (406)
+## 탭이 확인할 것 (408)
 
 ### 탭 1 메인
 
+- **a270101-watch-6** 🔧 고칠 것 (2027-01-01 19:26, 변경 감시) src/components/AppHome.tsx:1123 — 숨긴 video 탭을 시험 유무와 상관없이 scenes로 보내, 시험 없는 언어 빌드에선 영어 VOA 화면이 뜨고 하단 탭이 안 켜짐 (examOn일 때만 scenes, 아니면 talk·map으로)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-6 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-watch-7** 🔧 고칠 것 (2027-01-01 19:26, 변경 감시) hub/app/STRUCTURE.md:24 — 공지 한 줄이 '어느 탭이든 맨 위'라고 적혔지만 코드는 홈(map)에서만 NoticeLine을 그림 (문서를 '홈 맨 위'로)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-7 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-4** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/account/client.ts:287 — 로그아웃 때 동기화가 401(signedOut)이면 clearExamRecords를 건너뛰어 시험 기록·오픽 답의 글·스크립트가 폰에 남음(refreshAccount SIGNED_OUT 243~247줄도 같음, 처리방침과 어긋남) (failed가 아니면 지우고 SIGNED_OUT 갈래에도 clearExamRecords)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-5** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/exam/records.ts:15 — 계정 하나가 줄 5000개×400KB까지 Upstash에 쌓을 수 있고 계정 전체 상한이 없음(종량제 저장 비용이 샐 길) (examRecordStore.syncRecords에 계정 전체 크기 상한)
@@ -63,7 +67,7 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-69 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261125-watch-72** 🔧 고칠 것 (2026-11-01 00:00, 변경 감시) src/lib/server/voxtralSpeech.ts:167 — 스트림 읽기 오류·20초 제한도 done으로 보고 정상 close — 잘린 소리가 공용 캐시에 들어갈 수 있음 — 끝 표시 없으면 오류로 → realtime 대체
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-72 --status 고침`, 아니면 `--status 해당없음 --note 이유`
-- **a270101-2-12** (2027-01-01 18:42, 탭 2 · 6b56e7175) 사전이 단어 · 표현 · 문법 카드 → 주제와 단계 표 → 낱말 칩으로 바뀌고, 표현과 문법에도 단계가 생김(DictEntry.stage)
+- **a270101-2-17** (2027-01-01 18:42, 탭 2 · 6b56e7175) 사전이 단어 · 표현 · 문법 카드 → 주제와 단계 표 → 낱말 칩으로 바뀌고, 표현과 문법에도 단계가 생김(DictEntry.stage)
   - 기능: 통화 끝 화면 · 읽기 · 홈 추천 줄 · 시험 · 목표 범위 · 스크립트 · MY · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명 · 다른 앱에서 보낸 글
   - 볼 곳: `components/studyMap/DictionaryScreen.tsx` · `components/MyTab.tsx` · `components/my/Records.tsx` · `components/reading/WordCard.tsx` · `components/exam/GoalScreen.tsx` · `components/exam/ItemPractice.tsx` · `components/home/HomeTab.tsx` · `components/reading/Reader.tsx` · `components/exam/NoteTag.tsx` · `components/exam/WordPractice.tsx` … 6개 더
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
@@ -887,7 +891,7 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261127-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261126-watch-1** 🔧 고칠 것 (2026-11-26 05:27, 변경 감시) src/components/roleplay/CallReplay.tsx:620 — 대화 시뮬레이션 틀린 줄 판단(fetchPractice)을 받는 중에도 '다음'이 눌려 onDone이 옛 ok로 한 번만 보고 → 화면은 ✓인데 저장 점수·숙제 결과(noteReplayResult)는 틀림 (받는 중엔 다음을 막거나 모든 판단 뒤에 끝 보고)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261126-watch-1 --status 고침`, 아니면 `--status 해당없음 --note 이유`
-- **a270101-2-13** (2027-01-01 18:42, 탭 2 · 6b56e7175) 사전이 단어 · 표현 · 문법 카드 → 주제와 단계 표 → 낱말 칩으로 바뀌고, 표현과 문법에도 단계가 생김(DictEntry.stage)
+- **a270101-2-18** (2027-01-01 18:42, 탭 2 · 6b56e7175) 사전이 단어 · 표현 · 문법 카드 → 주제와 단계 표 → 낱말 칩으로 바뀌고, 표현과 문법에도 단계가 생김(DictEntry.stage)
   - 기능: 통화 끝 화면 · 읽기 · 홈 추천 줄 · 시험 · 목표 범위 · 스크립트 · MY · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 사전 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명 · 다른 앱에서 보낸 글
   - 볼 곳: `components/RoleplayReview.tsx` · `components/conversation/LineTools.tsx` · `components/roleplay/CallEnd.tsx` · `components/videoLearning/CurrentSubtitleCard.tsx`
   - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
