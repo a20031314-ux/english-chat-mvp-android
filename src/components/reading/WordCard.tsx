@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { IconButton, INLINE_BUTTON } from "@/components/Controls";
 import type { Pick } from "@/components/reading/Reader";
 import { Meaning } from "@/components/scenes/SceneParts";
+import { DictNotes } from "@/components/studyMap/DictNotes";
 import { TTSButton } from "@/components/TTSButton";
 import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
 import type { Locale, UICopy } from "@/lib/copy";
@@ -114,6 +115,7 @@ export function WordCard({ pick, line, part, ui, locale, onReady, onClose }: { p
           </button>
         ) : null}
       </div>
+      <DictNotes text={line.t} language="en" locale={locale} className="mt-1" />
     </div>
   );
 }

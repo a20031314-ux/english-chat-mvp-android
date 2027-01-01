@@ -59,7 +59,7 @@
 │
 ├ 읽기 reading(영어만) ─ reading/ReadingTab — 읽던 글 카드(readPlace.v1 이 폰, readingNow) · [문학 | 독서 | 뉴스 | 논문] 표지 · 수준·주제·단어·문법 고르기(PeekLayer 시트, reading.ts findWorks·choicesOf)
 │          ├ 여러 편인 작품 → 차례(Plain + GoRow) → Reader
-│          └ Reader 전체 화면(public/reading/<작품>-<번호>.json) — 낱말 누르기 = 아래 작은 사전 WordCard(뜻 차례: 글에 써 둔 주석·낱말 뜻 → 단어 사전 lookup.ts → 서버 curriculum/words·vocab/gloss) · [번역](readKorean.v1, 한국어 앱만) · 글 끝 출처(기사는 맨 위에도 Byline) → 다음 글
+│          └ Reader 전체 화면(public/reading/<작품>-<번호>.json) — 낱말 누르기 = 아래 작은 사전 WordCard(뜻 차례: 글에 써 둔 주석·낱말 뜻 → 단어 사전 lookup.ts → 서버 curriculum/words·vocab/gloss, 아래에 그 문장의 사전 주석 DictNotes) · [번역](readKorean.v1, 한국어 앱만) · 글 끝 출처(기사는 맨 위에도 Byline) → 다음 글
 │               책갈피 = 저장한 단어 + 그 문장(vocabulary.ts SavedLine) → MY 저장한 단어 → openReading으로 그 문장에
 │          뉴스는 서버가 하루 한 편(예약 작업 /api/reading/news/make → server/newsMake.ts → /api/reading/news, 목록 readNews.v1 이 폰, 운영자 /ops 뉴스)도 더한다. 그 밖의 자료는 scripts/reading/works/*.txt(영어·해석·낱말·주석) → scripts/reading/build.mjs가 만든다. 사전에 없는 낱말이 있으면 CI가 막는다(vocab-bank/missing.mjs --check).
 │          뉴스의 새 낱말은 서버 wordGrow.ts가 카드로 더함(wordsgrow:v1) → /api/curriculum/words?grown=1 → curriculum/grownWords.ts가 사전·사전 주석·읽기 낱말 찾기에 붙임
@@ -100,7 +100,7 @@
          · 이번 통화의 고쳐 씀(CallGrowthPairs) · 글자부터면 📝 글자·소리 숙제(openLettersBank)
      통화 기록 CallList(회화 탭 지난 통화 → 전체, 한 목록, lib/roleplay/callStore.ts 이 폰)
   소재 수업 studyMap/LessonHost(openLesson) → FrameLesson [설명 › 퀴즈 › 대화] · GrammarExplain(문법 한 장) · ExpressionCard(표현 카드) · FixedExplain(고정 수업)
-  사전 시트 Dictionary DictionarySheet · 사전 주석 studyMap/DictNotes(대화 줄 LineTools · 영상 자막 · 퀴즈 답 뒤 · 예문 옆 📕)
+  사전 시트 Dictionary DictionarySheet · 사전 주석 studyMap/DictNotes(낱말·표현 dictNotes.ts → 사전 시트, 문법 grammarNotes.ts → 문법 한 장 — 문장 화면 · 읽기 낱말 창 · 대화 줄 LineTools · 영상 자막 · 퀴즈 답 뒤 · 예문 옆 📕)
   문장분석 시트 · 표현 시트 · 결제 화면(바로 여는 곳은 상단바뿐) · 요금제 창 PlanSheet(결제가 필요한 순간 useBillingUi().askPlan(한 줄) → 결제 화면)
 ```
 
@@ -198,7 +198,7 @@
 ### 홈·기록 탭 — 계정 카드·퀴즈·오늘의 학습·배운 것·단어 사전·첫 측정·소재 수업 `my`
 - 화면: `notes/NotebookSection` · `studyMap/BankFlip` · `studyMap/DictNotes` · `studyMap/Dictionary` · `studyMap/ExpressionCard` · `studyMap/FirstCheck` · `studyMap/FixedExplain` · `studyMap/FrameLesson` · `studyMap/GrammarExplain` · `studyMap/Growth` · `studyMap/InlineQuiz` · `studyMap/LanguageBank` · `studyMap/LessonHost` · `studyMap/LineParts` · `studyMap/Logbank` · `studyMap/QuizEnd` · `studyMap/QuizPlayer` · `studyMap/Quizbank` · `studyMap/ScriptPractice` · `studyMap/StudyChips` · `studyMap/StudyMapTab` · `studyMap/TodayCards` · `studyMap/bankTone`
 - API: `curriculum/ask` · `curriculum/blank-note` · `curriculum/fixed-lesson` · `curriculum/frame-lesson` · `curriculum/item-lesson` · `curriculum/option-notes` · `curriculum/qbank` · `curriculum/quiz-stats` · `curriculum/recall` · `curriculum`(AI 통화, 시험 탭, 읽기 탭) · `curriculum/script` · `curriculum/scripts`(AI 통화) · `curriculum/spots` · `curriculum/stages` · `curriculum/typed-check` · `curriculum/words`(시험 탭, 읽기 탭) · `notebook`
-- 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, 영상 학습 탭, 시험 탭 · `studyMap/Dictionary` ← 시험 탭, MY 탭 · `studyMap/Growth` ← AI 통화 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화, 시험 탭 · `studyMap/QuizPlayer` ← 시험 탭 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀 · `studyMap/bankTone` ← 시험 탭
+- 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, 영상 학습 탭, 시험 탭, 읽기 탭 · `studyMap/Dictionary` ← 시험 탭, MY 탭 · `studyMap/Growth` ← AI 통화 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화, 시험 탭 · `studyMap/QuizPlayer` ← 시험 탭 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀 · `studyMap/bankTone` ← 시험 탭
 
 ### 시험 탭 — 시험 목록과 시험 화면 `exam`
 - 화면: `exam/ExamTab` · `exam/GoalScreen` · `exam/ItemPractice` · `exam/NoteTag` · `exam/SentenceLayer` · `exam/SentenceScreen` · `exam/SetQuestion` · `exam/TypeMap` · `exam/WordPractice` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study` · `exam/opic/SwapLine`
