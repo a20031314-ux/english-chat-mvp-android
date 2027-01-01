@@ -54,7 +54,7 @@
 │              분석(연습, 그리고 모의고사 분석을 빼기 전부터 구독 중인 사람의 모의고사 — OpicExam reads): client.ts → /api/exam/opic/listen 글로 옮기기 · analyze 문항마다 answer → report(등급만) → opic/Result ResultScreen(등급은 분석한 모의고사만 → 발화 분석 speech.ts → 추천 스크립트 ScriptAdvice → 문장 exam/SentenceScreen · 휴지통) · 같은 질문 재도전 again. 질문은 bank.ts
 │              무료·유료: /api/exam/opic/access(서버 lib/server/opicAccess.ts — 한 달 몫). 무료의 한 문제도 같은 ResultScreen(질문 · 내 녹음 · 모범답안 · 답안 분석 🔒 → 요금제 창 · 다음 문제), 여러 개 고르기·재도전 → 요금제 창. keepsMock = plans.ts MOCK_ANALYSIS_HIDDEN_FROM 전부터 구독. 유료 몫이 모자라면 시작할 때 요금제 창
 │              질문 → 모범답안: lib/exam/opic/models.ts modelFor(그 질문 → 같은 상황)·gradeFor → opic/Study start {model, grade}
-│              스크립트 opic/Study: 등급 탭 → 먼저 볼 것 | 유형·주제 목록(순서는 situations.json) → 스크립트 전체(등급 탭, study.json) → 문장 하나(뜻·듣기·DictNotes·상황 문장 study.ts framesFor) → 내 스크립트(scripts.ts opicScripts.v1, 같은 두 화면)
+│              스크립트 opic/Study: 등급 탭 → 먼저 볼 것 | 처음 보는 질문(rescue.ts, 목록 → 하나: 첫마디·본보기 답) | 유형·주제 목록(순서는 situations.json) → 스크립트 전체(등급 탭, study.json) → 문장 하나(뜻·듣기·DictNotes·상황 문장 study.ts framesFor) → 내 스크립트(scripts.ts opicScripts.v1, 같은 두 화면)
 │              기록: 모의고사 · 연습 목록 → 그 결과. IndexedDB opicExam(store.ts)
 │          기록 저장: 이 폰 + 로그인했으면 계정(lib/exam/sync.ts → /api/exam/records, AppHome이 앱을 열 때 켬). 바꿀 때마다 marks.ts에 표시 → 계정에서 받으면 열린 화면이 다시 읽음(onExamRecords). 녹음은 이 폰에만, 로그아웃하면 이 폰에서 지움
 │          한 번 학습한 것과 때: lib/studied.ts(studied.v1, 계정 열쇠 d:) — 푼 문제·모의고사·스크립트·영상·글·통화 상황·퀴즈 장부가 남기고, 화면은 useStudied로 읽고 날짜는 studiedDay. 전 기록에서 가져오기는 exam/studiedBefore.ts

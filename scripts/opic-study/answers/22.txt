@@ -1,0 +1,397 @@
+## idcard:RA
+? 무엇을 가져가야 하나요? / 사진은 어떤 것이어야 하나요? / 비용은 얼마인가요? / 언제 받을 수 있나요?
+@IM2
+0 Hello, is this the city office? | 안녕하세요, 시청이죠?
+6 I need a new ID card. | 신분증을 새로 만들어야 해요.
+7 What should I bring? | 뭘 가져가야 하나요?
+7 Do I need {two photos}? | 사진이 두 장 필요해요?
+7 How much is it? | 얼마예요?
+7 Can I pay by card? | 카드로 내도 돼요?
+7 How long does it take? | 얼마나 걸려요?
+7 What time do you close {today}? | 오늘 몇 시에 닫아요?
+24 Thank you. I'll come this afternoon. | 감사합니다. 오늘 오후에 갈게요.
++ pay by card = 카드로 내다 ; how long = 얼마나 오래 ; this afternoon = 오늘 오후
+@IH
+0 Hello, I'm calling because I'd like to apply for a new identification card. | 안녕하세요, 신분증을 새로 신청하고 싶어서 전화드렸어요.
+2 I've only just moved here, so this will be my first visit to your office. | 이사 온 지 얼마 안 돼서 그 사무실은 처음 가요.
+7 Could you tell me exactly which papers I should bring? | 정확히 어떤 서류를 가져가야 하는지 알려 주시겠어요?
+7 I have {my old card} and {my passport}. Would those be enough? | 예전 신분증과 여권이 있는데, 그거면 충분할까요?
+-
+7 I also have a question about the photo. | 사진에 대해서도 여쭤볼게요.
+7 Does it have to be a recent one, and is it all right if I'm wearing glasses? | 최근 사진이어야 하나요? 안경을 써도 괜찮아요?
+9 The last one I had taken was {three years ago}, and my hair was pink. | 마지막으로 찍은 게 3년 전인데, 그때 머리가 분홍색이었거든요.
+-
+7 Then about the cost: how much is the fee, and do you accept cards? | 비용은요, 수수료가 얼마이고 카드도 되나요?
+7 Finally, once I've applied, how long will I have to wait? | 마지막으로, 신청하면 얼마나 기다려야 해요?
+9 I'm starting a new job on {the fifteenth}, and they've asked to see it. | 15일에 새 직장에 나가는데 보여 달라고 했거든요.
+24 Great, I've written it all down. Which window should I go to when I arrive? | 네, 다 적었어요. 도착하면 몇 번 창구로 가면 되나요?
++ apply for = ~를 신청하다 ; a recent one = 최근 것 ; once I've applied = 신청하고 나면 ; write it all down = 전부 적다
+@AL
+0 Good morning. I'd like to come in and get this right the first time, so may I borrow you for two minutes? | 안녕하세요. 한 번에 제대로 끝내고 싶은데, 2분만 시간을 빌려도 될까요?
+6 I need a new identity card, and I've never dealt with your office before. | 신분증을 새로 만들어야 하는데, 그쪽 사무실은 처음이에요.
+7 Let's begin with paper. | 서류부터요.
+7 Apart from {the old card}, what do people usually forget? | 예전 신분증 말고, 사람들이 보통 뭘 빠뜨려요?
+9 I ask it that way round because the list on the website says {"other documents,"} and that has kept me awake. | 이렇게 여쭤보는 건, 홈페이지에 "기타 서류"라고 돼 있어서 잠을 못 잤거든요.
+-
+7 Next, the photograph. | 다음은 사진이요.
+7 How strict are you about the background, the ears, the expression? | 배경, 귀, 표정은 얼마나 엄격하게 보세요?
+2 My last one was turned down somewhere else on the grounds that I looked {pleased}. | 지난번 사진은 다른 데서 즐거워 보인다는 이유로 거절당했어요.
+7 And does it have to be printed, or will a file do? | 그리고 꼭 인화해야 하나요, 파일도 되나요?
+-
+7 Then the two things everybody asks: what's the damage, and when do I get it? | 그다음은 누구나 묻는 두 가지요. 얼마이고, 언제 나와요?
+7 If it's {three weeks}, is there something official I can carry in the meantime? | 3주가 걸리면 그동안 들고 다닐 공식 서류가 있나요?
+9 I start work on the fifteenth, and the guard there has already told me he goes by plastic, not by faces. | 15일에 출근하는데, 거기 경비분이 얼굴이 아니라 카드만 본다고 벌써 말씀하셨거든요.
+24 That's everything, and you've been far more helpful than "other documents." | 이게 다예요. "기타 서류"보다 훨씬 큰 도움이 됐어요.
++ get this right = 제대로 하다 ; on the grounds that = ~라는 이유로 ; in the meantime = 그동안 ; go by = ~를 기준으로 판단하다
+
+## idcard:S1
+? 무엇이 안 된다고 했나요? / 왜 곤란한가요? / 대신 할 수 있는 방법 두세 가지는? / 무엇을 부탁하나요?
+@IM2
+0 Excuse me, can you help me? | 저기요, 좀 도와주시겠어요?
+6 You said {my photo} is too old. | 제 사진이 너무 오래됐다고 하셨잖아요.
+9 But I need my card {this week}. | 그런데 이번 주에 신분증이 필요해요.
+8 Is there a photo shop near here? | 근처에 사진관이 있어요?
+8 I can go now and come back {in thirty minutes}. | 지금 갔다가 30분 뒤에 올 수 있어요.
+8 Or can I send you a new photo by email? | 아니면 새 사진을 이메일로 보내도 돼요?
+7 Do I have to wait in line again? | 줄을 다시 서야 하나요?
+24 Thank you so much. I'll hurry! | 정말 감사합니다. 서두를게요!
++ come back = 돌아오다 ; by email = 이메일로 ; wait in line = 줄 서서 기다리다
+@IH
+0 I see, so the photo is too old and {this paper} isn't the right one. | 그렇군요, 사진은 너무 오래됐고 이 서류는 맞는 게 아니라는 말씀이시죠.
+6 I understand the rule, but I'm in a difficult position. | 규정은 이해하지만 제가 좀 곤란해요.
+9 I took the morning off to come here, and I need the card before {the twentieth}. | 오전 휴가를 내고 왔는데, 20일 전에 신분증이 필요하거든요.
+7 Is there any way to start the application today? | 오늘 신청을 시작할 방법이 있을까요?
+-
+8 For the photo, I saw a machine in {the subway station}, so I could run there and be back before lunch. | 사진은 지하철역에서 기계를 봤으니, 뛰어갔다가 점심 전에 올 수 있어요.
+8 As for the paper, could I print the correct one on {your computer}? | 서류는, 여기 컴퓨터로 맞는 걸 출력해도 될까요?
+8 If that isn't possible, maybe you could accept everything else now, and I'll bring the last page tomorrow morning. | 그게 안 되면 나머지를 지금 받아 주시고, 마지막 한 장은 내일 아침에 가져올게요.
+-
+7 Would you mind writing down exactly what's missing? | 빠진 걸 정확히 적어 주실 수 있을까요?
+9 I don't want to get it wrong twice. | 두 번 틀리고 싶지 않아서요.
+7 And when I come back, may I come straight to you instead of taking a new number? | 그리고 돌아오면 번호표를 다시 안 뽑고 바로 와도 될까요?
+24 Thank you for being so patient with me. | 친절하게 기다려 주셔서 감사해요.
++ take the morning off = 오전 휴가를 내다 ; as for = ~에 대해서는 ; run there = 뛰어갔다 오다 ; come straight to = 바로 ~로 오다
+@AL
+0 Right. So to be clear, it's the photo and {the proof of address}, and I, personally, am still acceptable. | 네. 정리하면 문제는 사진과 주소 증명이고, 저 자체는 아직 괜찮다는 거죠.
+14 I'm not going to argue with the rules; you didn't write them. | 규정을 두고 다투지는 않을게요. 선생님이 만드신 것도 아니니까요.
+6 My trouble is the calendar. | 문제는 날짜예요.
+9 This morning cost me half a day's leave, and the card has to be in my hand by {the twentieth}. | 오늘 아침에 반차를 썼고, 20일까지는 신분증이 손에 있어야 해요.
+7 So can we work out what can be fixed before you close? | 닫기 전에 고칠 수 있는 게 뭔지 같이 따져 볼까요?
+-
+8 The photo's easy. There's a booth in the station, and I can look miserable in under ten minutes. | 사진은 쉬워요. 역에 기계가 있고, 10분 안에 우울한 표정을 지을 수 있어요.
+8 For the address, I've got {the gas bill} on my phone. | 주소는, 가스 요금 고지서가 휴대폰에 있어요.
+7 Would you take it if it were printed here, or does it have to arrive in an envelope to count? | 여기서 출력하면 받아 주시나요, 아니면 봉투에 담겨 와야 인정되나요?
+8 Failing that, could the application go in today with a note that one page is to follow? | 그것도 안 되면, 한 장은 나중에 낸다고 적어서 오늘 접수할 수 있을까요?
+-
+7 I'd also ask one small kindness. | 작은 부탁도 하나 드릴게요.
+7 Put it in writing for me, would you, just the two items, so that whoever's here at {three o'clock} tells me the same thing. | 그 두 가지만 글로 적어 주시겠어요? 세 시에 누가 계시든 같은 말씀을 해 주시게요.
+5 I've been sent home by contradictions before. | 전에 서로 다른 말 때문에 집에 돌아간 적이 있거든요.
+24 Thanks. Keep my chair warm. | 감사해요. 제 자리 좀 맡아 주세요.
++ work out = 따져서 알아내다 ; failing that = 그것도 안 되면 ; put it in writing = 글로 적다 ; to be clear = 분명히 하자면
+
+## idcard:RP
+? 무슨 서류가 왜 급했나요? / 무엇이 어려웠나요? / 어떻게 했나요? / 제때 받았나요?
+@IM2
+2 Last year, I wanted to go to {Japan} with my friends. | 작년에 친구들과 일본에 가고 싶었어요.
+5 Three days before, I looked at my passport. | 사흘 전에 여권을 봤어요.
+5 It was too old! | 기간이 지났더라고요!
+5 I went to {the city office} very early. | 아주 일찍 시청에 갔어요.
+5 There was a long line, and I waited for {two hours}. | 줄이 길어서 두 시간을 기다렸어요.
+5 The woman was kind, and she helped me. | 직원분이 친절하게 도와주셨어요.
+5 I got my passport one day before the trip. | 여행 하루 전에 여권을 받았어요.
+20 I was so lucky. | 정말 운이 좋았어요.
++ a long line = 긴 줄 ; one day before = 하루 전에 ; be lucky = 운이 좋다
+@IH
+2 Yes, and it was the longest Thursday of my life. | 네, 제 인생에서 제일 긴 목요일이었어요.
+2 I was going to {Japan} with four friends, and we'd been planning it since {winter}. | 친구 넷과 일본에 가기로 했고, 겨울부터 계획한 여행이었어요.
+5 Two days before the flight I took out my passport to copy the number, and I noticed it had ended in {April}. | 비행 이틀 전 번호를 옮겨 적으려고 여권을 꺼냈는데, 4월에 끝난 걸 알았어요.
+-
+5 I didn't tell anyone. | 아무한테도 말 안 했어요.
+5 I searched online all night and read that the airport could make a temporary one. | 밤새 찾아보다가 공항에서 임시 여권을 만들어 준다는 글을 읽었어요.
+12 What made it difficult was that I needed a reason, a photo, and a piece of paper from {city hall}, which opened at nine. | 이유와 사진, 그리고 아홉 시에 여는 시청 서류가 필요해서 어려웠어요.
+5 So I ran from one office to another with a ticket in my hand, and every clock I passed seemed to be fast. | 그래서 표를 쥐고 이 사무실 저 사무실로 뛰었는데, 지나치는 시계마다 빠른 것 같았어요.
+-
+5 In the end a very calm officer gave me a thin new passport {four hours} before we left. | 결국 아주 침착한 직원이 출발 네 시간 전에 얇은 새 여권을 주셨어요.
+5 My friends were already eating at the airport, and one of them said, "You're early!" | 친구들은 벌써 공항에서 밥을 먹고 있었고, 하나가 "일찍 왔네!" 했어요.
+19 I check the date every {New Year's Day} now, before I eat anything. | 이제 해마다 1월 1일이면 뭘 먹기도 전에 날짜부터 확인해요.
++ take out = 꺼내다 ; all night = 밤새 ; from one office to another = 이 사무실에서 저 사무실로 ; in the end = 결국
+@AL
+0 The document was a passport, and the hurry was entirely of my own making. | 서류는 여권이었고, 급해진 건 순전히 제 탓이었어요.
+2 Five of us, {Osaka}, booked since {February}. | 다섯 명, 오사카, 2월부터 예약한 여행이었어요.
+2 I was the organized one. I'd made a spreadsheet. | 저는 꼼꼼한 사람이었어요. 표까지 만들었거든요.
+5 Thirty-six hours before take-off I opened my passport to fill in column {F}, and column F informed me that I'd been nobody since {April}. | 이륙 서른여섯 시간 전에 F 칸을 채우려고 여권을 폈더니, 제가 4월부터 아무도 아니었다는 걸 알게 됐어요.
+-
+5 I said nothing to the others, which tells you about pride. | 다른 친구들한테는 말 안 했어요. 자존심이 뭔지 알 만하죠.
+5 What followed was a tour of public buildings. | 그 뒤로는 관공서 순례였어요.
+5 This window needed a form from that window, which had just gone to lunch. | 이 창구는 저 창구 서류가 필요하다는데, 저 창구는 막 점심을 먹으러 갔고요.
+5 I had my picture taken by {a machine} that waited until I blinked. | 사진은 제가 눈을 깜빡일 때까지 기다리는 기계가 찍었어요.
+5 At one point a security guard, seeing my face, simply gave me a mint. | 한번은 경비 아저씨가 제 얼굴을 보시더니 말없이 박하사탕을 주셨어요.
+-
+5 The emergency one came through at the airport itself, still warm, four hours ahead of the flight. | 긴급 여권은 공항에서, 아직 따끈한 채로, 비행 네 시간 전에 나왔어요.
+5 In the photo my eyes are shut. | 사진 속 저는 눈을 감고 있어요.
+5 I strolled up to the others as if I'd come by taxi. "You're early," said {Yuna}. "I like to be organized," I said. | 택시라도 타고 온 듯 느긋하게 다가갔더니 유나가 "일찍 왔네" 하길래, "나 원래 꼼꼼하잖아" 했어요.
+20 They found out when a border officer laughed out loud. | 출입국 직원이 소리 내어 웃는 바람에 다 들켰어요.
++ of my own making = 내가 자초한 ; fill in = 채워 넣다 ; come through = (서류가) 나오다 ; find out = 알아내다
+
+## dayoff:RA
+? 언제 쉬는 게 좋은가요? / 일은 누가 맡나요? / 어떻게 신청하나요? / 집에서 일해도 되나요?
+@IM2
+0 Hi, {Ms. Han}. Do you have a minute? | 한 부장님, 잠깐 시간 되세요?
+6 I want to take a day off next week. | 다음 주에 하루 쉬고 싶어요.
+9 It's {my grandmother's} birthday. | 할머니 생신이거든요.
+7 Is {Thursday} okay, or is Friday better? | 목요일이 괜찮을까요, 금요일이 나을까요?
+7 Who can do my work that day? | 그날 제 일은 누가 할 수 있을까요?
+7 Do I need to write a paper? | 서류를 써야 하나요?
+7 Can I work at home {in the morning}? | 오전에는 집에서 일해도 돼요?
+24 Thank you very much! | 정말 감사합니다!
++ have a minute = 잠깐 시간이 있다 ; take a day off = 하루 쉬다 ; that day = 그날
+@IH
+0 {Ms. Han}, could I talk to you about next month when you have a moment? | 한 부장님, 잠깐 괜찮으실 때 다음 달 일로 말씀드려도 될까요?
+6 My family is celebrating my grandmother turning ninety in {Jeju}, and I'd like to take three days off. | 가족이 제주도에서 할머니 구순 잔치를 하는데, 사흘 휴가를 내고 싶어요.
+7 The party is on {the twelfth}, so which days would cause the least trouble for the team? | 잔치가 12일이라서요, 팀에 가장 지장이 적은 날이 언제일까요?
+-
+7 I've been thinking about my work, too. | 제 일도 생각해 봤어요.
+8 I can finish {the monthly report} early, but someone would have to answer the customer emails. | 월간 보고서는 미리 끝낼 수 있는데, 고객 메일은 누가 답해 줘야 해요.
+7 Would it be fair to ask {Jihun}, or is he already too busy? | 지훈 씨한테 부탁해도 될까요, 아니면 이미 너무 바쁜가요?
+7 And if something urgent comes up, would you like me to work from there for an hour or two? | 급한 일이 생기면 거기서 한두 시간 일할까요?
+-
+7 As for the form, do I fill it out online, or do you need to sign something? | 신청은 온라인으로 하나요, 아니면 서명해 주셔야 하나요?
+7 How many days before should I send it? | 며칠 전에 내야 하나요?
+24 Thanks for listening. She keeps asking whether I'm coming, so I'd love to give her an answer tonight. | 들어 주셔서 감사해요. 할머니가 올 거냐고 계속 물으셔서 오늘 저녁에 답을 드리고 싶어요.
++ when you have a moment = 잠깐 시간 나실 때 ; come up = 생기다 ; fill out = 작성하다 ; an hour or two = 한두 시간
+@AL
+0 {Ms. Han}, I've come early in the month and early in the day, so you'll have guessed I want something. | 한 부장님, 월초에, 그것도 아침 일찍 왔으니 부탁이 있는 줄 짐작하셨을 거예요.
+6 It's three days in {October}. | 10월에 사흘이요.
+9 My grandmother turns ninety, and she's hired {a boat}, which nobody approved. | 할머니가 아흔이 되시는데, 아무도 허락 안 한 배를 빌리셨어요.
+7 The day itself is {the twelfth}, and I can't move that, but I can move everything around it. | 당일은 12일이라 못 옮기지만, 앞뒤는 다 옮길 수 있어요.
+7 Which side of it would hurt you less? | 어느 쪽으로 붙이는 게 덜 곤란하세요?
+-
+7 Then there's the question of who gets my leftovers. | 그다음은 제 남은 일을 누가 떠맡느냐는 거죠.
+8 The report I'll have done before I go. | 보고서는 가기 전에 끝내 놓을게요.
+7 {The customer inbox} is another matter, and I'd rather ask you than simply leave it on Jihun's desk with a cake: is he drowning, or could he manage? | 고객 메일함은 다른 문제인데, 지훈 씨 책상에 케이크랑 같이 슬쩍 두느니 먼저 여쭤볼게요. 지훈 씨가 허덕이나요, 아니면 할 만할까요?
+-
+7 How available would you like me to be? | 제가 어느 정도까지 연락되면 좋으시겠어요?
+8 I could look in for an hour each evening, though I can't vouch for the signal at sea. | 저녁마다 한 시간씩 들여다볼 수는 있는데, 바다 위 전파는 장담 못 해요.
+7 And is this a form, an email, or does your nod count? | 그리고 이건 신청서예요, 메일이에요, 아니면 고개만 끄덕이셔도 돼요?
+24 I'll put it in writing by lunchtime either way, and there'll be {tangerines} in it for everybody. | 어느 쪽이든 점심때까지 글로 올릴게요. 모두에게 귤도 돌아갈 거고요.
++ would rather = 차라리 ~하고 싶다 ; another matter = 다른 문제 ; vouch for = ~를 보장하다 ; either way = 어느 쪽이든
+
+## dayoff:S1
+? 무엇이 문제인가요? / 그날 무슨 일이 있나요? / 어떤 대안이 있나요? / 무엇을 부탁하나요?
+@IM2
+0 Hi, {Ms. Han}. I got your message. | 한 부장님, 메시지 받았어요.
+6 I'm sorry, but I can't come on {Friday}. | 죄송하지만 금요일에는 못 나와요.
+9 It's my day off, and my family has a party. | 제 휴가고, 가족 잔치가 있어요.
+8 Can we have the meeting on {Thursday}? | 회의를 목요일에 하면 안 될까요?
+8 Or I can join by phone {in the morning}. | 아니면 오전에 전화로 들어갈 수 있어요.
+8 I can also send my notes to {Jihun}. | 지훈 씨한테 제 메모를 보낼 수도 있어요.
+7 Is that okay with you? | 그래도 괜찮으세요?
+24 Thank you for understanding. | 이해해 주셔서 감사해요.
++ day off = 쉬는 날 ; by phone = 전화로 ; thank you for = ~해 주셔서 감사해요
+@IH
+0 Hello, {Ms. Han}. I've just read your message about the meeting on {the thirteenth}. | 안녕하세요, 한 부장님. 13일 회의 메시지 방금 봤어요.
+6 I know how important it is, but it falls on one of the days you approved for me. | 얼마나 중요한지 알지만, 승인해 주신 휴가 날이에요.
+9 By then I'll be in {Jeju} with my whole family, and the tickets were bought {two months ago}. | 그때 저는 온 가족과 제주도에 있을 거고, 표는 두 달 전에 샀어요.
+9 I honestly can't be in the office that day. | 솔직히 그날은 사무실에 갈 수가 없어요.
+-
+8 But I don't want to leave you with a problem, so here are some ideas. | 하지만 곤란하게 해 드리고 싶지 않아서 몇 가지 생각해 봤어요.
+8 Could the customers come on {the tenth} instead? I'll still be here, and I can prepare everything. | 고객이 대신 10일에 올 수 있을까요? 그때는 제가 있으니 다 준비할 수 있어요.
+8 If the date can't be changed, I'll join by video from the hotel for the first hour. | 날짜를 못 바꾸면 처음 한 시간은 호텔에서 화상으로 들어갈게요.
+-
+8 And if even that is difficult, {Jihun} knows this project well. | 그것도 어려우면, 지훈 씨가 이 일을 잘 알아요.
+8 I could practice with him twice before I leave and write out the answers to the hard questions. | 가기 전에 두 번 같이 연습하고, 어려운 질문의 답도 적어 둘 수 있어요.
+7 Which of these would you be most comfortable with? | 이 중 어느 쪽이 제일 마음 편하세요?
+24 I can call the customers this afternoon if you say yes. | 괜찮다고 하시면 오늘 오후에 고객에게 전화할게요.
++ fall on = (날짜가) ~에 해당하다 ; by then = 그때쯤에는 ; be comfortable with = ~가 편하다 ; write out = 자세히 적다
+@AL
+0 {Ms. Han}, about {the thirteenth}: I've read your message three times, hoping it would say the fourteenth. | 한 부장님, 13일 말인데요. 14일이라고 써 있기를 바라며 메시지를 세 번 읽었어요.
+6 The difficulty is that on that morning I'll be on a boat, in a matching T-shirt, with {twenty-six relatives}. | 문제는 그날 아침 제가 단체 티셔츠를 입고 친척 스물여섯 명과 배 위에 있을 거라는 거예요.
+9 The leave was signed off in {August}, and I'm afraid it isn't a thing I can come back from at lunchtime. | 휴가는 8월에 승인됐고, 점심때 잠깐 돌아올 수 있는 자리가 아니에요.
+-
+14 That said, I'm not going to pretend this meeting is nothing. | 그렇다고 이 회의가 별것 아니라고 하지는 않을게요.
+8 So, three ways out, in the order I'd choose them. | 그래서 제가 고르고 싶은 순서대로 세 가지 방법이요.
+8 One: I ring the clients now and offer them the tenth, with {a better lunch}. | 하나, 제가 지금 고객에게 전화해서 더 좋은 점심과 함께 10일을 제안한다.
+8 Two: {Jihun} leads. He's sharper on the figures than I am, and I'd sit with him until he could do it in his sleep. | 둘, 지훈 씨가 맡는다. 숫자는 저보다 밝고, 자면서도 할 수 있을 때까지 제가 붙어 있을게요.
+8 Three, and I say this quietly, I dial in from the port before we sail. | 셋, 작은 소리로 말씀드리는데, 배 뜨기 전에 항구에서 전화로 들어간다.
+-
+15 If I were in your shoes I'd want to know it won't happen again. | 제가 부장님이라면 이런 일이 또 없을지 알고 싶을 거예요.
+8 I'll put the family dates in the team calendar for the whole year, including {the boat}. | 가족 일정을 1년 치 팀 달력에 넣어 둘게요. 배까지 포함해서요.
+24 Say the word and I'll start with number one. | 말씀만 하시면 첫 번째부터 시작할게요.
++ sign off = 승인하다 ; that said = 그렇긴 해도 ; in your shoes = 당신 처지라면 ; say the word = 말만 하다
+
+## dayoff:RP
+? 어떤 두 가지 사이에서 골라야 했나요? / 왜 어려웠나요? / 무엇을 골랐나요? / 사람들은 어떻게 반응했나요?
+@IM2
+2 In {college}, I had a big test on {Friday}. | 대학 때 금요일에 큰 시험이 있었어요.
+2 But it was also {my sister's} wedding day. | 그런데 언니 결혼식 날이기도 했어요.
+5 I couldn't sleep for a week. | 일주일 동안 잠을 못 잤어요.
+5 I went to see my teacher and told him about it. | 교수님을 찾아가 말씀드렸어요.
+5 He smiled and said, "Go to the wedding." | 교수님이 웃으며 "결혼식에 가세요" 하셨어요.
+5 I took the test on {Monday}. | 시험은 월요일에 봤어요.
+20 My sister was so happy, and I passed! | 언니도 정말 좋아했고, 저는 합격했어요!
++ for a week = 일주일 동안 ; go to see = 찾아가다 ; take the test = 시험을 보다
+@IH
+2 In my second year at my first company, two big things landed on the same Saturday. | 첫 회사 2년 차에 큰일 둘이 같은 토요일에 겹쳤어요.
+2 One was the opening of {a store} I had worked on for six months, and the other was my father's last day of work after {thirty-one years}. | 하나는 여섯 달 동안 준비한 매장 개업이고, 하나는 31년 일하신 아버지의 마지막 출근 날이었어요.
+12 It was hard because my father said, "Go to work, it's only a small party." | 아버지가 "회사 가라, 그냥 작은 잔치야" 하셔서 더 힘들었어요.
+-
+5 I said I would, and I even got on the bus. | 그러겠다고 하고 버스까지 탔어요.
+5 Three stops later I got off, called my boss, and told her where I had to be. | 세 정거장 뒤에 내려서 팀장님께 전화해 제가 있어야 할 곳을 말했어요.
+5 She wasn't pleased, and I won't pretend she was. | 팀장님은 좋아하지 않으셨고, 그건 사실이에요.
+5 For two weeks our conversations were very short. | 2주 동안 대화가 아주 짧았어요.
+-
+5 But when I walked into {the factory hall}, my father was holding flowers and looking at the door. | 하지만 공장 강당에 들어가니 아버지가 꽃을 들고 문 쪽을 보고 계셨어요.
+5 He didn't say anything; he just gave me half of them. | 아무 말씀 없이 꽃 절반을 저한테 주셨어요.
+17 Stores open every week, but he only stopped working once. | 매장은 매주 열지만, 아버지의 은퇴는 한 번뿐이었어요.
+20 Later my boss told me she would have done the same. | 나중에 팀장님도 자기라도 그랬을 거라고 하셨어요.
++ work on = ~를 준비하다 ; get off = 내리다 ; do the same = 똑같이 하다 ; thirty-one years = 31년
+@AL
+0 I chose badly first and then well, about {eleven minutes} apart. | 처음에는 잘못 골랐고, 11분쯤 뒤에 제대로 골랐어요.
+2 A shop I'd slaved over for half a year was opening on a Saturday, and on that same Saturday {my father} was clocking out for the last time. | 반년을 매달린 매장이 토요일에 열었고, 바로 그 토요일에 아버지가 마지막으로 퇴근하시는 날이었어요.
+2 Thirty-one years of nights at {a tire plant}. | 타이어 공장에서 야간 근무만 31년이요.
+12 He made it worse by being reasonable. "It's only cake," he said. "You go and do your shop." | 아버지가 너그러우셔서 더 괴로웠어요. "케이크나 먹는 건데 뭐. 가서 매장 일 봐" 하셨거든요.
+-
+5 So I went, and sat on the bus with my good shoes on, feeling terribly professional. | 그래서 갔어요. 좋은 구두를 신고 버스에 앉아 대단히 프로다운 기분으로요.
+5 Opposite me was a man in work boots, fast asleep, with his lunch held in both arms the way he used to hold his. | 맞은편에 작업화를 신은 아저씨가 도시락을 두 팔로 안고 곯아떨어져 있었는데, 아버지가 꼭 그렇게 안고 주무셨어요.
+5 I was off at the next stop. | 다음 정거장에서 내렸어요.
+-
+5 My manager used the word "disappointed," and then used very few words at all until {June}. | 팀장님은 "실망"이라는 말을 쓰시고는, 6월까지 거의 아무 말도 안 쓰셨어요.
+5 I'd have taken a year of it. | 1년이라도 감수했을 거예요.
+5 When I came in, he was by the door pretending to read {a fire notice}. | 들어가니 아버지가 문 옆에서 소방 안내문을 읽는 척하고 계셨어요.
+5 "You're late," he said, and his ears went red. | "늦었네" 하시는데 귀가 빨개지셨어요.
+17 The shop has since become {a phone shop}, and then another phone shop. | 그 매장은 그 뒤 휴대폰 가게가 됐다가, 또 다른 휴대폰 가게가 됐어요.
+20 I still have a slice of that cake in the freezer, against all advice. | 그 케이크 한 조각은 다들 말리는데도 아직 냉동실에 있어요.
++ slave over = ~에 매달려 고생하다 ; clock out = 퇴근하다 ; fast asleep = 곯아떨어진 ; against all advice = 다들 말리는데도
+
+## jobinterview:RA
+? 어떤 일을 하게 되나요? / 근무 시간은? / 급여는? / 무엇을 준비하나요?
+@IM2
+0 Hello, my name is {Minsu Kim}. | 안녕하세요, 김민수라고 합니다.
+6 I have an interview next {Tuesday}. | 다음 주 화요일에 면접이 있어요.
+7 Can I ask some questions? | 몇 가지 여쭤봐도 될까요?
+7 What will I do every day? | 매일 어떤 일을 하게 되나요?
+7 What time does work start? | 몇 시에 일을 시작하나요?
+7 Do people work on {weekends}? | 주말에도 일하나요?
+7 How much is the pay? | 급여는 얼마예요?
+7 What should I bring to the interview? | 면접에 뭘 가져가야 하나요?
+24 Thank you. See you on Tuesday! | 감사합니다. 화요일에 뵐게요!
++ next Tuesday = 다음 주 화요일 ; work on weekends = 주말에 일하다 ; see you on = ~에 뵐게요
+@IH
+0 Hello, this is {Minsu Kim}. Thank you for inviting me to the interview next Tuesday. | 안녕하세요, 김민수입니다. 다음 주 화요일 면접에 불러 주셔서 감사합니다.
+2 I'm really excited about it, and I'd like to ask a few things so that I can prepare well. | 정말 기대되고, 잘 준비하고 싶어서 몇 가지 여쭤보려고요.
+7 First, could you describe a normal day for the person in this position? | 먼저, 이 자리에 있는 사람의 평범한 하루를 말씀해 주시겠어요?
+7 The notice said {"various tasks,"} and I'd love to know what those are. | 공고에 "여러 업무"라고 되어 있던데, 그게 뭔지 궁금해요.
+-
+7 Next, what are the usual working hours, and how often does the team stay late? | 그다음, 보통 근무 시간은 어떻게 되고, 야근은 얼마나 자주 하나요?
+9 I take {a class} on Wednesday nights, so that would help me plan. | 수요일 밤에 수업을 듣고 있어서 계획하는 데 도움이 될 것 같아요.
+7 If it isn't too early to ask, could you give me an idea of the salary? | 여쭤보기 이르지 않다면, 급여가 대략 어느 정도인지 알 수 있을까요?
+-
+7 About the interview itself, how many people will I meet, and will there be {a test}? | 면접은 몇 분을 뵙게 되고, 시험도 있나요?
+7 Should I bring examples of my work, or is my résumé enough? | 작업물을 가져갈까요, 아니면 이력서면 충분할까요?
+24 That's all. I'm looking forward to seeing the office. | 이게 다예요. 사무실을 보게 될 날이 기다려져요.
++ give me an idea of = ~를 대략 알려 주다 ; stay late = 야근하다 ; look forward to = ~를 고대하다 ; so that I can = ~할 수 있도록
+@AL
+0 Good afternoon, {Minsu Kim} speaking. I'm the one you're seeing on Tuesday at ten, and I'd like to be worth your hour. | 안녕하세요, 김민수입니다. 화요일 열 시에 만나실 사람인데, 그 한 시간이 아깝지 않게 해 드리고 싶어서요.
+7 May I ask what the job looks like on a dull Wednesday? | 그 일이 평범하고 지루한 수요일에는 어떤 모습인지 여쭤봐도 될까요?
+9 The advert was all {"passion" and "challenge,"} and I've learned to wonder who empties the inbox. | 공고는 온통 "열정"과 "도전"이던데, 저는 이제 메일함은 누가 치우는지가 궁금하거든요.
+7 Who held the post before, and what became of them? | 전에는 누가 그 자리에 있었고, 그분은 어떻게 되셨어요?
+-
+7 On hours, I've no objection to a late night with a reason. | 시간은, 이유 있는 야근은 상관없어요.
+7 What I'd like to know is whether it's {the exception} or the furniture. | 다만 그게 예외인지 붙박이 가구인지 알고 싶어요.
+7 As to pay, I'm happy to leave the bargaining for later, but a range would save us both some embarrassment. | 급여 흥정은 나중으로 미뤄도 좋지만, 범위라도 알면 서로 민망할 일이 줄 것 같아요.
+-
+7 And then the day itself. | 그리고 면접 당일이요.
+7 Is it a conversation, a panel, or one of those where I'm handed {a marker} and asked to design an airport? | 대화인가요, 여러 명이 보는 건가요, 아니면 마커를 주고 공항을 설계하라고 하는 그런 건가요?
+7 I can bring the actual project that went wrong as well as the ones that didn't. Would that interest you? | 잘된 작업 말고 실제로 망한 프로젝트도 가져갈 수 있는데, 관심 있으실까요?
+24 Lovely. Tuesday at ten, then, and I'll be the one in {the borrowed tie}. | 좋습니다. 그럼 화요일 열 시에, 빌린 넥타이를 맨 사람이 저예요.
++ be worth your hour = 그 시간의 값을 하다 ; what became of = ~는 어떻게 됐는지 ; have no objection to = ~에 이의가 없다 ; leave for later = 나중으로 미루다
+
+## jobinterview:S1
+? 누구인지, 언제 면접인지 / 왜 못 가나요? / 어떤 대안이 있나요? / 무엇을 부탁하나요?
+@IM2
+0 Hello, this is {Minsu Kim}. | 안녕하세요, 김민수입니다.
+6 I have an interview {tomorrow}, but I'm very sick. | 내일 면접인데 많이 아파요.
+6 I'm in bed with a fever. | 열이 나서 누워 있어요.
+6 I'm really sorry. | 정말 죄송합니다.
+8 Can I come on {Friday}? | 금요일에 가도 될까요?
+8 Or can we talk {by video}? | 아니면 화상으로 할 수 있을까요?
+8 I can send a note from my doctor. | 진단서를 보낼 수 있어요.
+9 I want this job very much. | 이 일을 정말 하고 싶어요.
+24 Please call me back. Thank you. | 다시 전화 부탁드려요. 감사합니다.
++ in bed = 누워 있는 ; by video = 화상으로 ; call back = 다시 전화하다
+@IH
+0 Hello, this is {Minsu Kim}. I have an interview with you tomorrow at {ten}. | 안녕하세요, 김민수입니다. 내일 열 시에 면접이 있습니다.
+6 I'm sorry to call so late, but I've come down with a high fever, and the doctor has told me to stay in bed. | 늦게 전화드려 정말 죄송한데요, 고열이 나서 의사 선생님이 누워 있으라고 하셨어요.
+9 I thought about coming anyway, but I don't want to make your whole team sick. | 그래도 갈까 했지만, 팀 전체에 옮기고 싶지 않아서요.
+-
+8 Can we find another way? | 다른 방법을 찾을 수 있을까요?
+8 Would it be possible to move the interview to {Thursday or Friday}? | 면접을 목요일이나 금요일로 옮길 수 있을까요?
+8 I'm free all day, so I can come whenever it suits you. | 종일 비어 있으니 편하신 때 갈 수 있어요.
+8 If you have to decide this week, I could do it by video tomorrow afternoon. | 이번 주에 결정하셔야 한다면 내일 오후에 화상으로 할 수 있어요.
+8 My voice is terrible, but my head is clear. | 목소리는 엉망이지만 머리는 맑아요.
+-
+8 In the meantime, I can email you {my portfolio}, so you can look at it first. | 그동안 포트폴리오를 메일로 보낼 테니 먼저 봐 주세요.
+8 I'll also send the doctor's note tonight. | 오늘 밤에 진단서도 보내겠습니다.
+9 I've wanted to work with you for a long time, and I'd hate to lose the chance because of a cold. | 오래전부터 함께 일하고 싶었는데, 감기 때문에 기회를 놓치고 싶지 않아요.
+24 Could you let me know which day works? | 어느 날이 괜찮은지 알려 주시겠어요?
++ come down with = (병에) 걸리다 ; stay in bed = 누워 있다 ; whenever it suits you = 편하실 때 언제든 ; lose the chance = 기회를 놓치다
+@AL
+0 Hello, {Minsu Kim} here, your ten o'clock tomorrow, and I'm sorry to say the voice you're hearing is the healthiest part of me. | 안녕하세요, 내일 열 시 김민수입니다. 죄송하게도 지금 들으시는 이 목소리가 제 몸에서 제일 멀쩡한 부분이에요.
+6 I've got a temperature of {thirty-nine}, and a doctor who has used the word "contagious" twice. | 열이 39도이고, 의사 선생님이 "전염"이라는 말을 두 번 쓰셨어요.
+14 My first instinct was to turn up regardless and be heroic, and my second was to imagine being remembered as the candidate who took out {the finance department}. | 처음엔 그래도 나가서 영웅이 되자 했는데, 곧 재무팀을 쓰러뜨린 지원자로 기억될 상상을 했어요.
+-
+8 So may I offer you some choices? | 그래서 몇 가지 선택지를 드려도 될까요?
+8 The cleanest would be {Friday}, any hour, including silly ones. | 가장 깔끔한 건 금요일이에요. 말도 안 되는 시간이라도 좋아요.
+8 If your list closes before then, put me on a screen tomorrow after lunch, when the tablets are working. | 그 전에 명단을 확정하셔야 하면, 내일 점심 뒤 약 기운이 돌 때 화면으로 봐 주세요.
+8 I'd be slower than usual, but you'd at least see what I'm like under pressure. | 평소보다 느리겠지만, 적어도 압박 속의 제 모습은 보실 수 있어요.
+-
+8 Either way, tonight you'll have {my portfolio}, a doctor's letter, and written answers to the two questions in your email, so nobody's hour is wasted. | 어느 쪽이든 오늘 밤 포트폴리오와 진단서, 메일에 주신 두 질문의 답을 글로 보내 드릴게요. 아무도 시간을 버리지 않게요.
+9 I'd be lying if I said I was calm about this. | 태연하다고 하면 거짓말이에요.
+9 I've wanted this one since I saw {the advert}, and it would be awful to lose it to a germ. | 공고를 봤을 때부터 바랐던 자리라, 세균한테 뺏기면 정말 분할 거예요.
+24 Tell me which you'd prefer, and I'll go back to being horizontal. | 어느 쪽이 좋으신지 말씀해 주시면, 저는 다시 눕겠습니다.
++ turn up = 나타나다 ; under pressure = 압박 속에서 ; at least = 적어도 ; lose it to = ~에게 빼앗기다
+
+## jobinterview:RP
+? 어떤 시험이나 면접이었나요? / 어떻게 준비했나요? / 무엇이 뜻밖이었나요? / 결과는?
+@IM2
+2 I had an interview at {a hotel} two years ago. | 2년 전에 호텔에서 면접을 봤어요.
+5 I practiced in front of a mirror every night. | 매일 밤 거울 앞에서 연습했어요.
+5 I wore my {father's} tie. | 아버지 넥타이를 맸어요.
+5 But they didn't ask my questions. | 그런데 준비한 질문은 안 나왔어요.
+5 They asked, "Can you {sing} for us?" | "노래해 줄 수 있어요?" 하더라고요.
+5 I sang a short song, and my face was red. | 짧은 노래를 불렀는데 얼굴이 빨개졌어요.
+5 They all clapped. | 모두 박수를 쳤어요.
+20 I got the job, and I still work there! | 합격했고, 아직도 거기서 일해요!
++ in front of a mirror = 거울 앞에서 ; get the job = 일자리를 얻다 ; still work = 아직도 일하다
+@IH
+2 The one I remember best was for a job at {a hotel}, right after I finished university. | 제일 기억나는 건 대학을 막 졸업하고 본 호텔 면접이에요.
+5 I prepared like a student. | 학생처럼 준비했어요.
+5 I wrote down {fifty questions}, learned the answers by heart, and made my brother play the manager every evening for two weeks. | 질문 50개를 적어 답을 외우고, 2주 동안 저녁마다 동생에게 매니저 역할을 시켰어요.
+5 By the end he was asking better questions than I was answering. | 끝날 무렵엔 제 대답보다 동생 질문이 더 나았어요.
+-
+5 On the day, I sat down, and the manager closed my file without opening it. | 당일에 앉으니 매니저가 제 서류를 펴 보지도 않고 덮으셨어요.
+5 She said, "Somebody has lost {a teddy bear}, and the child is crying. What do you do?" | "누가 곰 인형을 잃어버려서 아이가 울고 있어요. 어떻게 하실래요?" 하셨어요.
+5 None of my fifty answers was about bears. | 제 답 50개 중에 곰에 관한 건 없었어요.
+5 So I said I'd ask the child what the bear was called. | 그래서 아이에게 곰 이름을 묻겠다고 했어요.
+-
+5 She didn't smile, and I went home sure that I'd failed. | 웃지 않으셔서 떨어졌다고 확신하고 집에 갔어요.
+5 Two days later she phoned and said, "You start on {Monday}." | 이틀 뒤 전화하셔서 "월요일부터 나오세요" 하셨어요.
+17 I think what she wanted was someone who would ask the first question, not someone with all the answers. | 답을 다 아는 사람이 아니라 먼저 물어볼 사람을 찾으셨던 것 같아요.
++ learn by heart = 외우다 ; by the end = 끝날 무렵에는 ; on the day = 당일에 ; go home sure that = ~라고 확신하고 집에 가다
+@AL
+0 I've never been so well prepared for the wrong thing. | 엉뚱한 것을 그렇게 철저히 준비한 적은 없었어요.
+2 {A hotel by the port}, front desk, my first proper interview. | 항구 옆 호텔, 프런트, 첫 정식 면접이었어요.
+5 I'd rehearsed fifty answers on my brother, who by the second week had developed a cruel streak and an accent. | 동생을 상대로 답 50개를 연습했는데, 2주째에는 동생에게 잔인한 면과 억양까지 생겼어요.
+5 I could discuss my weaknesses in {ninety seconds}, with a smile. | 제 단점을 90초 안에 웃으면서 말할 수 있었죠.
+-
+5 The manager was a small woman with a pencil in her hair. | 매니저는 머리에 연필을 꽂은 작은 분이었어요.
+5 She looked at my folder, moved it to one side like a plate she'd finished with, and said there was a boy in the lobby who'd lost his bear. | 제 서류철을 보시더니 다 먹은 접시처럼 옆으로 치우고, 로비에 곰을 잃어버린 남자아이가 있다고 하셨어요.
+5 "Go on," she said. "He's crying." | "해 봐요. 울고 있잖아요" 하셨어요.
+5 I waited for the question, and it dawned on me that that was the question. | 질문을 기다리다가, 그게 질문이었다는 걸 깨달았어요.
+-
+5 I heard myself ask, "What's the bear's name?" | 저도 모르게 "곰 이름이 뭐예요?" 하고 물었어요.
+5 She took out the pencil and wrote one word, which I spent the bus ride home assuming was "no." | 연필을 뽑아 한 단어를 쓰셨는데, 집에 오는 버스 내내 "탈락"일 거라 생각했어요.
+5 I got the job. | 붙었어요.
+5 Years later, when she retired, I asked what she'd written. It was {"Gomi."} She'd made up a name for the bear. | 몇 년 뒤 은퇴하실 때 뭐라고 쓰셨느냐고 물었더니 "고미"래요. 곰 이름을 지으신 거예요.
+17 I interview people now myself, and I've never found a better question. | 지금은 제가 면접을 보는데, 그보다 나은 질문을 못 찾았어요.
++ it dawned on me that = ~라는 걸 깨달았다 ; move to one side = 옆으로 치우다 ; make up = 지어내다 ; hear myself ask = 나도 모르게 묻다
