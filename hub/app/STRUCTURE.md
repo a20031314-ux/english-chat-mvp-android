@@ -70,8 +70,9 @@
 │          뉴스는 서버가 하루 한 편(예약 작업 /api/reading/news/make → server/newsMake.ts → /api/reading/news, 목록 readNews.v1 이 폰, 운영자 /ops 뉴스)도 더한다. 그 밖의 자료는 scripts/reading/works/*.txt(영어·해석·낱말·주석) → scripts/reading/build.mjs가 만든다. 사전에 없는 낱말이 있으면 CI가 막는다(vocab-bank/missing.mjs --check).
 │          뉴스의 새 낱말은 서버 wordGrow.ts가 카드로 더함(wordsgrow:v1) → /api/curriculum/words?grown=1 → curriculum/grownWords.ts가 사전·사전 주석·읽기 낱말 찾기에 붙임
 │
-├ MY my(영어만) ─ MyTab — 맨 위 마지막에 남긴 것 하나(내 스크립트 · 오픽 결과 · 통화) · 메뉴 카드(MenuCard, 있는 것만, 내 스크립트·오픽 기록·사전은 늘 — 앞의 셋이 큰 칸): 내 스크립트(kit.Study start) · 시험마다 기록(kit.Past) · 통화 기록(openCall) · 저장한 단어(SavedWords, lib/vocabulary.ts — 저장할 때 읽던 문장 → openReading) · 사전(studyMap/DictionaryScreen, 늘). 오른쪽 위: 제보 ReportsButton · 설정 MySettings(계정 AccountCard row · 앱 언어 AppLanguageRow · 학습 목표 GoalCheck · 공지 NoticePages)
-│          저장: 이 폰 + 로그인했으면 계정, 시험 기록과 같은 길(lib/exam/sync.ts) — 줄 열쇠 q: p: k: s: a: v: r: w: t: d:(lib/exam/records.ts)
+├ MY my(영어만) ─ MyTab — 이 폰에 남은 것을 한 모양으로(gather → lib/myRecords.ts) · my/Records: 종류 아이콘 줄(ViewTabs icon — 있는 것만, 단어는 늘) → 전체 = 날짜순 카드(daysOf) · 시험 = 시험마다 틀린 문제·최근 셋·기록 · 스크립트 = 유형마다 · 통화 = CallRow · 영상 = 그림 · 단어 = 사전 카드와 단어 · 돋보기 → RecordSearch(findRecords)
+│          여는 곳: kit.Past(openId · start 틀린 문제나 그날) · kit.Study(start script) · openCall · scenes/ScenePlayer · reading/Reader · SavedWord(저장할 때 읽던 문장 → openReading) · studyMap/DictionaryScreen(늘). 닫으면 목록. 오른쪽 위: 찾기 · 제보 ReportsButton · 설정 MySettings(계정 AccountCard row · 앱 언어 AppLanguageRow · 학습 목표 GoalCheck · 공지 NoticePages)
+│          저장: 이 폰 + 로그인했으면 계정, 시험 기록과 같은 길(lib/exam/sync.ts) — 줄 열쇠 q: p: k: s: a: v: r: w: t: c: d:(lib/exam/records.ts)
 │
 │          ├ 사전 studyMap/DictionaryScreen 전체 화면 — 찾기(DictionaryHits, 셋을 한 번에) · [단어 | 표현 | 문법] → 주제나 종류(lib/curriculum/grammarBook/en.ts GRAMMAR_GROUPS) → 목록 → 단어·표현은 DictionarySheet, 문법은 openLesson
 │          │    한 번 학습한 표시와 날짜 lib/curriculum/learned.ts(카드를 열면 noteOpened → lib/studied.ts, 푼 시험 문제는 그 주석과 항목의 카드로). 시험 항목 → 문법 카드는 grammarOfPoint
@@ -104,7 +105,7 @@
        교정 = 코치 띠(CallParts CoachCardView — 카드만, 얼굴 없음·소리 없음, 뜨면 아래 반을 넓히고 내 얼굴을 줄임) — 채점 없음, 다음 차례가 지나면 흐려짐
      끝: roleplay/CallEnd(지난 통화 RoleplayPast와 같은 화면) — 튜터 메모 · 고친 문장(FixedLine, 시험 결과와 같은 모양 · DictNotes · 같이 배우기 studyMap/StudyChips → openLesson) · 대본 › (RoleplayLine을 CallPages로 넘겨 보기) · 대화 시뮬레이션 ›(roleplay/CallReplay — 장면 ReplayPlayer)
          · 이번 통화의 고쳐 씀(CallGrowthPairs) · 글자부터면 📝 글자·소리 숙제(openLettersBank)
-     통화 기록 CallList(회화 탭 지난 통화 → 전체, 한 목록, lib/roleplay/callStore.ts 이 폰)
+     통화 기록 CallList(회화 탭 지난 통화 → 전체, 한 목록, lib/roleplay/callStore.ts 최근 20통 — 이 폰 + 로그인했으면 계정에 글만)
   소재 수업 studyMap/LessonHost(openLesson) → FrameLesson [설명 › 퀴즈 › 대화] · GrammarExplain(문법 한 장) · ExpressionCard(표현 카드) · FixedExplain(고정 수업)
   사전 시트 Dictionary DictionarySheet · 사전 주석 studyMap/DictNotes(대화 줄 LineTools · 영상 자막 · 퀴즈 답 뒤 · 예문 옆 📕)
   다른 앱에서 보낸 글 SharedText(안드로이드 — 그 글 · 뜻 · 듣기 · DictNotes) · 표현 시트 · 결제 화면(바로 여는 곳은 홈 상단바뿐) · 요금제 창 PlanSheet(결제가 필요한 순간 useBillingUi().askPlan(한 줄) → 결제 화면)
@@ -167,7 +168,7 @@
 ### AI 통화 (어디서나 뜨는 층 CallHost — 회화 탭·튜터 화면) `call`
 - 화면: `CallHost` · `CallList` · `RoleplayPast` · `RoleplayReview` · `RoleplayScreen` · `roleplay/CallEnd` · `roleplay/CallParts` · `roleplay/CallReplay` · `roleplay/TurnDiagBox` · `roleplay/callHooks`
 - API: `roleplay/cast`(회화 탭, 홈 탭(영어)) · `roleplay/context`(홈·기록 탭, 시험 탭) · `roleplay/listen`(여러 영역 6곳) · `roleplay/practice`(홈·기록 탭, 시험 탭) · `roleplay/replay` · `roleplay/review`(홈·기록 탭, 시험 탭) · `roleplay/turn`(홈·기록 탭, 시험 탭)
-- 다른 영역이 씀: `CallHost` ← 앱 틀 · `CallList` ← 회화 탭 · `RoleplayReview` ← 홈·기록 탭 · `roleplay/CallParts` ← 홈·기록 탭
+- 다른 영역이 씀: `CallHost` ← 앱 틀 · `CallList` ← 회화 탭, MY 탭 · `RoleplayReview` ← 홈·기록 탭 · `roleplay/CallParts` ← 홈·기록 탭
 
 ### 말하기·통화 공용 부품 — 한 줄 말해 보기, 통화 화면 조각·말풍선 얼굴 자리 (AI 통화·사람 통화·채팅·My가 같이 씀) `speech`
 - 화면: `TutorSettings` · `conversation/FixedLine` · `speech/Attempt` · `speech/CallKit`
@@ -209,23 +210,23 @@
 ### 시험 탭 — 시험 목록과 시험 화면 `exam`
 - 화면: `exam/ExamTab` · `exam/GoalScreen` · `exam/ItemList` · `exam/ItemPractice` · `exam/NoteTag` · `exam/QuestionFace` · `exam/SentenceLayer` · `exam/SentenceScreen` · `exam/SetQuestion` · `exam/TypeMap` · `exam/WordPractice` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study` · `exam/opic/SwapLine`
 - API: `exam/opic/access`(홈 탭(영어)) · `exam/opic/analyze` · `exam/opic/listen` · `exam/opic/weights`(홈 탭(영어)) · `exam/records`(앱 틀, 계정·로그인, 친구 초대·보상)
-- 다른 영역이 씀: `exam/ExamTab` ← 앱 틀, 홈 탭(영어), MY 탭 · `exam/QuestionFace` ← 홈 탭(영어) · `exam/opic/ExamParts` ← 회화 탭, 읽기 탭, MY 탭, 공지·제보 게시판·반영 소식 · `exam/opic/OpicExam` ← 홈 탭(영어), MY 탭 · `exam/opic/Result` ← 홈 탭(영어), MY 탭
+- 다른 영역이 씀: `exam/ExamTab` ← 앱 틀, 홈 탭(영어), MY 탭 · `exam/QuestionFace` ← 홈 탭(영어) · `exam/opic/ExamParts` ← 회화 탭, 읽기 탭, MY 탭, 공지·제보 게시판·반영 소식 · `exam/opic/OpicExam` ← 홈 탭(영어), MY 탭 · `exam/opic/Result` ← 홈 탭(영어), MY 탭 · `exam/opic/Study` ← MY 탭
 
 ### 영상 학습 탭 — VOA 대화 장면 `scenes`
 - 화면: `scenes/SceneParts` · `scenes/ScenePlayer` · `scenes/ScenesTab`
-- 다른 영역이 씀: `scenes/SceneParts` ← 읽기 탭 · `scenes/ScenePlayer` ← 홈 탭(영어) · `scenes/ScenesTab` ← 앱 틀
+- 다른 영역이 씀: `scenes/SceneParts` ← 읽기 탭 · `scenes/ScenePlayer` ← 홈 탭(영어), MY 탭 · `scenes/ScenesTab` ← 앱 틀
 
 ### 읽기 탭 — 서적·논문 `reading`
 - 화면: `reading/Reader` · `reading/ReadingTab` · `reading/WordCard`
 - API: `reading/news`(홈 탭(영어), MY 탭)
-- 다른 영역이 씀: `reading/Reader` ← 홈 탭(영어) · `reading/ReadingTab` ← 앱 틀
+- 다른 영역이 씀: `reading/Reader` ← 홈 탭(영어), MY 탭 · `reading/ReadingTab` ← 앱 틀
 
 ### 홈 탭(영어) — 첫 체크·오늘의 학습·최근에 한 것·추천 `home`
 - 화면: `home/GoalCheck` · `home/HomeTab` · `home/TodayStudy`
 - 다른 영역이 씀: `home/GoalCheck` ← 앱 틀, MY 탭 · `home/HomeTab` ← 앱 틀
 
 ### MY 탭 — 내가 남긴 것 다시 열기·설정 `keep`
-- 화면: `MySettings` · `MyTab` · `studyMap/DictionaryScreen`
+- 화면: `MySettings` · `MyTab` · `my/Records` · `studyMap/DictionaryScreen`
 - 다른 영역이 씀: `MyTab` ← 앱 틀, 홈 탭(영어)
 
 ### 계정·로그인 `account`

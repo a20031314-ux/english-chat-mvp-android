@@ -6,7 +6,7 @@ import { KITS } from "@/components/exam/ExamTab";
 import { attemptName, holdOpic } from "@/components/exam/opic/OpicExam";
 import { baseKindName } from "@/components/exam/opic/Result";
 import { CallCircle, TodayStudy } from "@/components/home/TodayStudy";
-import { SavedWords } from "@/components/MyTab";
+import { SavedWord } from "@/components/MyTab";
 import { Reader } from "@/components/reading/Reader";
 import { ScenePlayer } from "@/components/scenes/ScenePlayer";
 import { sendAppIntent } from "@/lib/appIntents";
@@ -45,7 +45,7 @@ type Open =
   | { at: "past"; id: string }
   | { at: "clip"; id: string }
   | { at: "read"; id: string }
-  | { at: "words" };
+  | { at: "word"; id: string };
 
 /**
  * 홈 — 오늘 할 것을 여는 곳(영어). 맨 위는 오늘의 학습, 그 아래 최근 기록과 갈래마다 한 줄(시험 · 영상 학습 · 읽기 · 회화).
@@ -113,7 +113,7 @@ export function HomeTab({ ui, locale, goals }: { ui: UICopy; locale: Locale; goa
       {open?.at === "past" ? <kit.Past ui={ui} locale={locale} openId={open.id} onClose={close} /> : null}
       {open?.at === "clip" ? <ScenePlayer start={open.id} ui={ui} locale={locale} onClose={close} /> : null}
       {open?.at === "read" ? <Reader key={open.id} id={open.id} ui={ui} locale={locale} onNext={(id) => setOpen({ at: "read", id })} onClose={close} /> : null}
-      {open?.at === "words" ? <SavedWords ui={ui} locale={locale} language="en" onClose={close} /> : null}
+      {open?.at === "word" ? <SavedWord id={open.id} ui={ui} locale={locale} language="en" onClose={close} /> : null}
     </div>
   );
 }
@@ -165,7 +165,7 @@ function Recent({ ui, locale, tick, onOpen, onClip }: { ui: UICopy; locale: Loca
     ...(kept.script ? [{ at: kept.script.at, icon: "script" as const, name: ui.opicMyScript, sub: baseKindName(ui, kept.script.kind), open: () => onOpen({ at: "study", start: { script: kept.script!.id } }) }] : []),
     ...(last ? [{ at: last.updatedAt, icon: "phone" as const, name: ui.callRecordsTitle, sub: last.title, lang: "en", open: () => sendAppIntent("openCall", { id: last.id }) }] : []),
     ...(kept.clip ? [{ at: kept.clip.last, icon: "film" as const, name: ui.homeTabVideo, sub: clipOf(kept.clip.id)!.say, lang: "en", open: () => onClip(kept.clip!.id) }] : []),
-    ...(kept.word ? [{ at: kept.word.createdAt, icon: "bookmark" as const, name: ui.vocabSavedTitle, sub: kept.word.word, lang: "en", open: () => onOpen({ at: "words" }) }] : []),
+    ...(kept.word ? [{ at: kept.word.createdAt, icon: "bookmark" as const, name: ui.vocabSavedTitle, sub: kept.word.word, lang: "en", open: () => onOpen({ at: "word", id: kept.word!.id }) }] : []),
   ];
   return (
     <Row icon="record" name={ui.recentTitle}>

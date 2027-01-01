@@ -205,20 +205,26 @@ function Solved({ exam, id }: { exam: ItemExam; id: string }) {
   );
 }
 
-/** 기록 — 푼 문제를 새것부터, [전체 | 틀린 문제]. 누르면 그 문제를 다시 푼다. */
-export function ItemPast({ exam, ui, locale, onClose }: ExamScreen & { exam: ItemExam }) {
-  const [wrongOnly, setWrongOnly] = useState(false);
+/** 기록 — 푼 문제를 새것부터, [전체 | 틀린 문제]. 누르면 그 문제를 다시 푼다. start = 틀린 문제부터, 또는 그날 푼 것이 보이게. */
+export function ItemPast({ exam, ui, locale, start, onClose }: ExamScreen & { exam: ItemExam; start?: "wrong" | number }) {
+  const [wrongOnly, setWrongOnly] = useState(start === "wrong");
   const [open, setOpen] = useState<string | null>(null);
   const solved = lastSolved(readSolved(exam)).filter((one) => itemsOf(exam).some((item) => item.id === one.id));
   const shown = solved.filter((one) => !wrongOnly || !one.right);
+  const day = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // 새 브라우저에서는 약속을 돌려줘서 그대로 넘기지 않는다.
+    day.current?.scrollIntoView();
+  }, []);
+  const isStart = (at: number) => typeof start === "number" && new Date(at).toDateString() === new Date(start).toDateString();
   if (open) return <ItemPractice exam={exam} ui={ui} locale={locale} itemId={open} onClose={() => setOpen(null)} onDelete={() => { dropSolved(exam, open); setOpen(null); }} />;
   return (
     <ExamLayer title={ui.examPast} close={ui.billingClose} onClose={onClose}>
       <ViewTabs mark="exam-past" label={ui.examPast} value={wrongOnly ? "wrong" : "all"} tabs={[{ id: "all", name: ui.filterAll }, { id: "wrong", name: ui.examWrong }]} onPick={(id) => setWrongOnly(id === "wrong")} />
       {shown.length ? (
-        byDay(shown, locale).map(([day, list]) => (
-          <section key={day}>
-            <h2 className="text-note text-slate-400">{day}</h2>
+        byDay(shown, locale).map(([name, list]) => (
+          <section key={name} ref={isStart(list[0]!.at) ? day : undefined}>
+            <h2 className="text-note text-slate-400">{name}</h2>
             {list.map((one) => <GoRow key={one.id} label={<Solved exam={exam} id={one.id} />} data-exam-solved={one.id} onClick={() => setOpen(one.id)} />)}
           </section>
         ))

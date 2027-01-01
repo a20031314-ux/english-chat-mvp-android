@@ -35,10 +35,10 @@ export type ExamKit = {
   amounts?: { scripts: () => Promise<number>; mocks: number };
   /** 모의고사와 여럿 고르기가 유료인가 — 무료에게는 자물쇠를 보이고, 누르면 요금제 화면. */
   locks?: true;
-  /** 스크립트. start = 내 스크립트 목록만("mine") 그 스크립트 하나, 또는 추천 스크립트 하나. */
-  Study?: (props: ExamScreen & { start?: "mine" | { script: string } | { model: string; grade?: number } }) => ReactNode;
-  /** 기록. openId = 그 결과를 바로(오픽). */
-  Past: (props: ExamScreen & { openId?: string }) => ReactNode;
+  /** 스크립트. start = 내 스크립트 하나, 또는 추천 스크립트 하나를 바로. */
+  Study?: (props: ExamScreen & { start?: { script: string } | { model: string; grade?: number } }) => ReactNode;
+  /** 기록. openId = 그 결과를 바로(오픽), start = 틀린 문제부터 또는 그날 푼 것이 보이게(토익·토플). */
+  Past: (props: ExamScreen & { openId?: string; start?: "wrong" | number }) => ReactNode;
 };
 
 export const typeName = (groups: readonly ExamGroup[], id: string, locale: string): string => {

@@ -33,19 +33,17 @@ const swapKey = (model: Model, grade: number, line: number) => `${model.id}:${gr
 
 const FIRST_SHOWN = 5;
 
-const topicName = (ui: UICopy, topic?: string) => (topic && TOPIC_NAME[topic] ? (ui[TOPIC_NAME[topic]!] as string) : "");
+export const topicName = (ui: UICopy, topic?: string) => (topic && TOPIC_NAME[topic] ? (ui[TOPIC_NAME[topic]!] as string) : "");
 /** 들어가는 줄 — 상자 없이, 줄 사이에 가는 선. */
 const rows = "flex flex-col divide-y divide-line";
 const rowClass = "flex min-h-14 w-full items-center gap-3 px-1 py-3 text-start text-ink hover:bg-white/5";
 const heading = "text-title font-semibold text-ink";
 const More = () => <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>;
 
-export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: DrillKind | "mine" | { script: string } | { model: string; grade?: number } }) {
-  /** MY에서 내 스크립트만 보러 왔나. */
-  const mine = start === "mine";
+export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: DrillKind | { script: string } | { model: string; grade?: number } }) {
   /** 홈에서 스크립트 하나로 바로 왔나 — 자료를 받은 뒤에 연다. */
   const asked = typeof start === "object" && "model" in start ? start : null;
-  const first: At = asked ? { at: "asked", id: asked.model } : typeof start === "object" && "script" in start ? { at: "script", id: start.script, back: null } : typeof start === "string" && start !== "mine" ? { at: "list", by: "kind", kind: start } : { at: "home" };
+  const first: At = asked ? { at: "asked", id: asked.model } : typeof start === "object" && "script" in start ? { at: "script", id: start.script, back: null } : typeof start === "string" ? { at: "list", by: "kind", kind: start } : { at: "home" };
   const [data, setData] = useState(studyNow);
   const [went, setAt] = useState<At>(first);
   const wanted = went.at === "asked" && data ? modelFor(data, went.id) : null;
@@ -79,12 +77,11 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
   let back: At | null = null;
   let body: ReactNode = null;
   if (at.at === "home") {
-    if (mine) title = ui.opicMyScript;
     body = (
       <>
         {scripts.length ? (
           <section className="flex flex-col gap-2">
-            {mine ? null : <h2 className="text-chat font-semibold text-ink">{ui.opicMyScript}</h2>}
+            <h2 className="text-chat font-semibold text-ink">{ui.opicMyScript}</h2>
             <div className={rows}>
             {scripts.map((one) => (
               <button key={one.id} type="button" data-study-script={one.id} onClick={() => setAt({ at: "script", id: one.id, back: at })} className={rowClass}>
@@ -98,7 +95,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
             </div>
           </section>
         ) : null}
-        {data && !mine ? (
+        {data ? (
           <>
             <ViewTabs mark="study-tab" label={ui.opicModels} value={String(grade)} onPick={(id) => setGrade(Number(id))} tabs={GRADE_NAMES.map((name, id) => ({ id: String(id), name }))} />
             <section data-study-first className="flex flex-col gap-1">
@@ -211,7 +208,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
         </SentenceBody>
       );
     } else if (script) {
-      body = <ScriptScreen key={script.id} ui={ui} script={script} ko={ko} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onLine={(index) => setAt({ ...at, line: index })} onDelete={() => { keep(scripts.filter((old) => old.id !== script.id)); if (at.back && !(mine && scripts.length === 1)) setAt({ at: "home" }); else onClose(); }} />;
+      body = <ScriptScreen key={script.id} ui={ui} script={script} ko={ko} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onLine={(index) => setAt({ ...at, line: index })} onDelete={() => { keep(scripts.filter((old) => old.id !== script.id)); if (at.back) setAt({ at: "home" }); else onClose(); }} />;
     }
   }
   return (
