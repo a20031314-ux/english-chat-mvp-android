@@ -92,7 +92,7 @@
        튜터는 대화만(감독 free — 요즘 배운 것 lib/roleplay/recentLearned.ts 장부 최근 7일 퀴즈 낱말·표현 → recent 화제에 녹이기만)
        만든 튜터·상황(CallHost CallWho → turn·context의 cast): 감독이 그 사람과 상황으로 지시, 화제 제한 없음. 멈춘 화면에서 말 빠르기·성격·말투(TutorPickers) · 이어서 통화는 튜터마다 지난 이야기(tutorTalk, 이 폰)
        교정 = 코치 띠(CallParts CoachCardView — 카드만, 얼굴 없음·소리 없음, 뜨면 아래 반을 넓히고 내 얼굴을 줄임) — 채점 없음, 다음 차례가 지나면 흐려짐
-     끝: CallSummary · 튜터 메모 · 이렇게도 말할 수 있었어요(roleplay/CallReplay — 장면 ReplayPlayer) · 대본(CallPages — 고친 말·못 알아들은 말·찾아본 말을 그 줄에 표시, 고친 내 줄에 같이 배우기 studyMap/StudyChips → openLesson)
+     끝: roleplay/CallEnd(지난 통화 RoleplayPast와 같은 화면) — 튜터 메모 · 고친 문장(FixedLine, 시험 결과와 같은 모양 · DictNotes · 같이 배우기 studyMap/StudyChips → openLesson) · 대본 › (RoleplayLine을 CallPages로 넘겨 보기) · 대화 시뮬레이션 ›(roleplay/CallReplay — 장면 ReplayPlayer)
          · 이번 통화의 고쳐 씀(CallGrowthPairs) · 글자부터면 📝 글자·소리 숙제(openLettersBank)
      통화 기록 CallList(회화 탭 지난 통화 → 전체, 한 목록, lib/roleplay/callStore.ts 이 폰)
   소재 수업 studyMap/LessonHost(openLesson) → FrameLesson [설명 › 퀴즈 › 대화] · GrammarExplain(문법 한 장) · ExpressionCard(표현 카드) · FixedExplain(고정 수업)
@@ -105,7 +105,7 @@
 - **영어에서 옛 학습 기능을 가리는 곳은 `src/lib/exams.ts` `wordQuizOpen(언어)` 하나**: 퀴즈·첫 측정·기록·같이 배우기·수업의 문제 풀이·사전의 ✗/n번 씀/단계·통화의 배운 말 화제와 요약 숫자·퀴즈 예문 나누기. 새 화면에 퀴즈나 학습 수를 붙일 때 이것을 묻는다.
 - **버튼은 `components/Controls.tsx` 한 벌**(할 일 `ACT_BUTTON` · 마이크·전화 `CALL_BUTTON` · 그 자리의 동작 `INLINE_BUTTON`·`ICON_BUTTON` · 첫 화면 메뉴 `MenuCard` · 들어가는 줄 `GoRow` · 보기 전환 `ViewTabs` · 맨 아래 자리 `BottomBar` · 아이콘 `LineIcon`), 규칙은 `hub/app/DESIGN.md`.
 - **대화 화면 하나의 문법:** AI 대화·AI 통화·1:1·단체방·Room 줄은 **누르면** 할 일 한 줄(`conversation/LineTools` — 듣기·번역·분석·📕 + 화면마다 `extra`). 내 줄 교정은 어디서나 `CorrectionChip`/`CorrectionCard`. 줄에 버튼을 늘 달지 않는다.
-  통화 화면 파일: `RoleplayScreen`은 차례 흐름만 — 튜터 줄 소리 `lib/roleplay/linePlayer.ts`, 대본 표시 `lib/roleplay/transcriptMarks.ts`, 남은 시간·통화 기록 저장 `roleplay/callHooks.ts`, 머리·바닥 `roleplay/CallParts.tsx`. 한 줄 말해 보기(`sayLine`·`Attempt`)는 `lib/speech/sayLine.ts`·`components/speech/Attempt.tsx`(영역 speech).
+  통화 화면 파일: `RoleplayScreen`은 차례 흐름만 — 튜터 줄 소리 `lib/roleplay/linePlayer.ts`, 대본 표시 `lib/roleplay/transcriptMarks.ts`, 남은 시간·통화 기록 저장 `roleplay/callHooks.ts`, 통화 중 조각 `roleplay/CallParts.tsx`, 끝 화면 `roleplay/CallEnd.tsx`. 한 줄 말해 보기(`sayLine`·`Attempt`)는 `lib/speech/sayLine.ts`·`components/speech/Attempt.tsx`(영역 speech).
 - **안에서 쓰는 이름과 화면 이름이 다르다:** 홈 = `map`, 회화 = `talk`(AI 채팅 `chat`·옛 `messages`도 이 탭 안), 통화 = `roleplay`, Room = `rooms`, 기록 = `log`, 퀴즈 코드 = `Quizbank`, 배운 것 = `Logbank`, 단어 사전 = `LanguageBank`.
   옛 링크 `?screen=…`는 `AppHome.tsx` `resolveTab`이 새 자리로 보낸다 — 탭을 바꾸면 여기와 새로워진 점 `guide` 칸·캡처 스크립트를 같이 본다.
 - **탭끼리는 서로를 직접 부르지 않는다.** 이동은 `appIntents` 신호(아래 자동 표)로 하고, 받는 쪽이 처리한다. 퀴즈를 그 열쇠로 열기(`quizFocus.ts` focusQuiz → 홈)와 글자 칸 열기(`lettersOpen.ts` openLettersBank → 기록)는 탭 이동과 신호를 함께 보낸다.
@@ -142,7 +142,7 @@
 - 화면: `AiConsentGate` · `AppHome` · `Controls` · `FullScreenLayer` · `GuideSheet` · `LanguagePick` · `LearningLanguageFlag` · `Providers` · `ShellUpdate` · `TabIcons` · `UpdateNotice` · `WhatsNewSheet`
 - API: `guide` · `whats-new`
 - 웹 페이지: `/`
-- 다른 영역이 씀: `AppHome` ← 사람 탭, 웹 전용 페이지 · `Controls` ← 여러 영역 13곳 · `FullScreenLayer` ← 여러 영역 13곳 · `TabIcons` ← 여러 영역 7곳
+- 다른 영역이 씀: `AppHome` ← 사람 탭, 웹 전용 페이지 · `Controls` ← 여러 영역 14곳 · `FullScreenLayer` ← 여러 영역 13곳 · `TabIcons` ← 여러 영역 7곳
 
 ### 회화 탭 — 튜터 목록·만들기·상황별 통화·통화 기록 (숨긴 커뮤니티: 1:1 메시지·단체방·팀) `talk`
 - 화면: `SentenceFix` · `SoloTalkTab` · `rooms/MateAsk` · `rooms/MessagesTab` · `rooms/RoomDm` · `rooms/RoomGroups` · `rooms/TeamSpace` · `tutor/TutorList` · `tutor/TutorMaker` · `tutor/TutorPage` · `tutor/TutorPickers` · `tutor/TutorScenes`
@@ -152,16 +152,16 @@
 ### AI 채팅 (회화 → 튜터 목록) `chat`
 - 화면: `ChatHistoryPanel` · `ChatWindow` · `ExpressionPeek` · `MessageBubble` · `ReportContentDialog` · `conversation/LineTools`
 - API: `chat`(회화 탭, 사람 탭, Room 탭, 계정·로그인) · `chat/verify`(회화 탭, 사람 탭, Room 탭, 계정·로그인) · `report`
-- 다른 영역이 씀: `ChatWindow` ← 앱 틀 · `ReportContentDialog` ← AI 통화 · `conversation/LineTools` ← 회화 탭, AI 통화, Room 탭
+- 다른 영역이 씀: `ChatWindow` ← 앱 틀 · `ReportContentDialog` ← AI 통화 · `conversation/LineTools` ← 회화 탭, Room 탭
 
 ### AI 통화 (어디서나 뜨는 층 CallHost — 회화 탭·튜터 화면) `call`
-- 화면: `CallHost` · `CallList` · `RoleplayPast` · `RoleplayReview` · `RoleplayScreen` · `roleplay/CallParts` · `roleplay/CallReplay` · `roleplay/TurnDiagBox` · `roleplay/callHooks`
+- 화면: `CallHost` · `CallList` · `RoleplayPast` · `RoleplayReview` · `RoleplayScreen` · `roleplay/CallEnd` · `roleplay/CallParts` · `roleplay/CallReplay` · `roleplay/TurnDiagBox` · `roleplay/callHooks`
 - API: `roleplay/cast`(회화 탭) · `roleplay/context`(홈·기록 탭, 시험 탭) · `roleplay/listen`(여러 영역 6곳) · `roleplay/practice`(홈·기록 탭, 시험 탭) · `roleplay/replay` · `roleplay/review`(홈·기록 탭, 시험 탭) · `roleplay/turn`(홈·기록 탭, 시험 탭)
 - 다른 영역이 씀: `CallHost` ← 앱 틀 · `CallList` ← 회화 탭 · `RoleplayReview` ← 홈·기록 탭 · `roleplay/CallParts` ← 홈·기록 탭
 
 ### 말하기·통화 공용 부품 — 한 줄 말해 보기, 통화 화면 조각·말풍선 얼굴 자리 (AI 통화·사람 통화·채팅·My가 같이 씀) `speech`
-- 화면: `TutorSettings` · `speech/Attempt` · `speech/CallKit`
-- 다른 영역이 씀: `TutorSettings` ← 회화 탭, AI 채팅 · `speech/Attempt` ← AI 통화, 홈·기록 탭, 시험 탭 · `speech/CallKit` ← 회화 탭, AI 채팅, AI 통화, Room 탭
+- 화면: `TutorSettings` · `conversation/FixedLine` · `speech/Attempt` · `speech/CallKit`
+- 다른 영역이 씀: `TutorSettings` ← 회화 탭, AI 채팅 · `conversation/FixedLine` ← AI 통화, 시험 탭 · `speech/Attempt` ← AI 통화, 홈·기록 탭, 시험 탭 · `speech/CallKit` ← 회화 탭, AI 채팅, AI 통화, Room 탭
 
 ### 문장분석·표현 시트 (여러 화면에서 열림) `sheet`
 - 화면: `AnalyzableEnglish` · `EnglishAnalysisProvider` · `EnglishAnalysisViewer` · `ExpressionInsightProvider` · `ExpressionInsightSheet` · `SelectableEnglishText` · `SentenceAskPanel` · `TTSButton` · `VocabPreviewProvider` · `VocabSenseList` · `VocabWordPreview`
@@ -194,7 +194,7 @@
 ### 홈·기록 탭 — 계정 카드·퀴즈·오늘의 학습·배운 것·단어 사전·첫 측정·소재 수업 `my`
 - 화면: `notes/NotebookSection` · `studyMap/BankFlip` · `studyMap/DictNotes` · `studyMap/Dictionary` · `studyMap/ExpressionCard` · `studyMap/FirstCheck` · `studyMap/FixedExplain` · `studyMap/FrameLesson` · `studyMap/GrammarExplain` · `studyMap/Growth` · `studyMap/InlineQuiz` · `studyMap/LanguageBank` · `studyMap/LessonHost` · `studyMap/LineParts` · `studyMap/Logbank` · `studyMap/QuizEnd` · `studyMap/QuizPlayer` · `studyMap/Quizbank` · `studyMap/ScriptPractice` · `studyMap/StudyChips` · `studyMap/StudyMapTab` · `studyMap/TodayCards` · `studyMap/bankTone`
 - API: `curriculum/ask` · `curriculum/blank-note` · `curriculum/fixed-lesson` · `curriculum/frame-lesson` · `curriculum/item-lesson` · `curriculum/option-notes` · `curriculum/qbank` · `curriculum/quiz-stats` · `curriculum/recall` · `curriculum`(AI 통화, 시험 탭, 읽기 탭) · `curriculum/script` · `curriculum/scripts`(AI 통화) · `curriculum/spots` · `curriculum/stages` · `curriculum/typed-check` · `curriculum/words`(시험 탭, 읽기 탭) · `notebook`
-- 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, 영상 학습 탭, 시험 탭 · `studyMap/Dictionary` ← 시험 탭, MY 탭 · `studyMap/Growth` ← AI 통화 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화, 시험 탭 · `studyMap/QuizPlayer` ← 시험 탭 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀 · `studyMap/bankTone` ← 시험 탭
+- 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, AI 통화, 영상 학습 탭, 시험 탭 · `studyMap/Dictionary` ← 시험 탭, MY 탭 · `studyMap/Growth` ← AI 통화 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화, 시험 탭 · `studyMap/QuizPlayer` ← 시험 탭 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀 · `studyMap/bankTone` ← 시험 탭
 
 ### 시험 탭 — 시험 목록과 시험 화면 `exam`
 - 화면: `exam/ExamTab` · `exam/GoalScreen` · `exam/ItemPractice` · `exam/NoteTag` · `exam/SentenceLayer` · `exam/SentenceScreen` · `exam/SetQuestion` · `exam/TypeMap` · `exam/WordPractice` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study` · `exam/opic/SwapLine`

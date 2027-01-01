@@ -45,7 +45,6 @@
     "planPremium": "プレミアム · 無制限",
     "planFree": "無料プラン · 今日 {used}/{limit}",
     "paywallLimitBanner": "今日の無料チャット上限に達しました。プレミアムで続きを練習できます。",
-    "paywallTitle": "プレミアムで学習を続ける",
     "paywallCta": "月 ₩4,900 で始める",
     "paywallRestore": "購入を復元",
     "paywallNativeOnly": "アプリ内で決済できます",
@@ -255,8 +254,7 @@
     "roleplayPracticeListening": "聞いています…",
     "roleplayPracticeHeard": "こう聞こえました",
     "roleplayPracticeRetry": "もう一度",
-    "roleplayStart": "話しはじめる",
-    "roleplayBetter": "こう言えます"
+    "roleplayStart": "話しはじめる"
   },
   "zh": {
     "send": "发送",
@@ -304,7 +302,6 @@
     "planPremium": "高级版 · 无限制",
     "planFree": "免费计划 · 今天 {used}/{limit}",
     "paywallLimitBanner": "已达今日免费聊天上限。升级高级版可继续练习。",
-    "paywallTitle": "用高级版继续学习",
     "paywallCta": "每月 ₩4,900 开始",
     "paywallRestore": "恢复购买",
     "paywallNativeOnly": "可在应用内完成支付",
@@ -514,8 +511,7 @@
     "roleplayPracticeListening": "正在听…",
     "roleplayPracticeHeard": "听到的是",
     "roleplayPracticeRetry": "再试一次",
-    "roleplayStart": "开始对话",
-    "roleplayBetter": "可以这样说"
+    "roleplayStart": "开始对话"
   },
   "vi": {
     "send": "Gửi",
@@ -563,7 +559,6 @@
     "planPremium": "Premium · Không giới hạn",
     "planFree": "Gói miễn phí · hôm nay {used}/{limit}",
     "paywallLimitBanner": "Bạn đã hết hạn mức chat miễn phí hôm nay. Dùng Premium để luyện tiếp.",
-    "paywallTitle": "Tiếp tục học với Premium",
     "paywallCta": "Bắt đầu với ₩4,900/tháng",
     "paywallRestore": "Khôi phục mua hàng",
     "paywallNativeOnly": "Bạn có thể thanh toán trong ứng dụng",
@@ -773,8 +768,7 @@
     "roleplayPracticeListening": "Đang nghe…",
     "roleplayPracticeHeard": "Nghe được là",
     "roleplayPracticeRetry": "Thử lại",
-    "roleplayStart": "Bắt đầu nói",
-    "roleplayBetter": "Bạn có thể nói"
+    "roleplayStart": "Bắt đầu nói"
   },
   "fr": {
     "send": "Envoyer",
@@ -822,7 +816,6 @@
     "planPremium": "Premium · Illimité",
     "planFree": "Offre gratuite · aujourd'hui {used}/{limit}",
     "paywallLimitBanner": "Limite de chat gratuite atteinte. Passez en Premium pour continuer.",
-    "paywallTitle": "Continuez avec Premium",
     "paywallCta": "Commencer pour ₩4,900/mois",
     "paywallRestore": "Restaurer les achats",
     "paywallNativeOnly": "Le paiement se fait dans l'application",
@@ -1032,8 +1025,7 @@
     "roleplayPracticeListening": "J'écoute…",
     "roleplayPracticeHeard": "Ce qui est passé",
     "roleplayPracticeRetry": "Encore",
-    "roleplayStart": "Commencer à parler",
-    "roleplayBetter": "Vous pourriez dire"
+    "roleplayStart": "Commencer à parler"
   },
   "pt": {
     "send": "Enviar",
@@ -1081,7 +1073,6 @@
     "planPremium": "Premium · Ilimitado",
     "planFree": "Plano grátis · hoje {used}/{limit}",
     "paywallLimitBanner": "Você atingiu o limite gratuito de hoje. Vá de Premium para continuar.",
-    "paywallTitle": "Continue aprendendo com Premium",
     "paywallCta": "Começar por ₩4.900/mês",
     "paywallRestore": "Restaurar compras",
     "paywallNativeOnly": "Você pode pagar no app",
@@ -1291,8 +1282,7 @@
     "roleplayPracticeListening": "Ouvindo…",
     "roleplayPracticeHeard": "O que saiu",
     "roleplayPracticeRetry": "De novo",
-    "roleplayStart": "Começar a falar",
-    "roleplayBetter": "Você poderia dizer"
+    "roleplayStart": "Começar a falar"
   },
   "id": {
     "send": "Kirim",
@@ -1340,7 +1330,6 @@
     "planPremium": "Premium · Tanpa batas",
     "planFree": "Paket gratis · hari ini {used}/{limit}",
     "paywallLimitBanner": "Batas chat gratis hari ini tercapai. Pakai Premium untuk lanjut latihan.",
-    "paywallTitle": "Lanjut belajar dengan Premium",
     "paywallCta": "Mulai dari ₩4.900/bulan",
     "paywallRestore": "Pulihkan pembelian",
     "paywallNativeOnly": "Pembayaran bisa dilakukan di aplikasi",
@@ -1550,8 +1539,7 @@
     "roleplayPracticeListening": "Mendengarkan…",
     "roleplayPracticeHeard": "Yang terdengar",
     "roleplayPracticeRetry": "Ulangi",
-    "roleplayStart": "Mulai bicara",
-    "roleplayBetter": "Bisa juga bilang"
+    "roleplayStart": "Mulai bicara"
   },
   "it": {
     "send": "Invia",
@@ -1767,7 +1755,6 @@
     "planPremium": "Premium · Illimitato",
     "planFree": "Piano gratuito · {used}/{limit} oggi",
     "paywallLimitBanner": "You've reached today's free chat limit. Go Premium to keep practicing.",
-    "paywallTitle": "Keep learning with Premium",
     "paywallCta": "Start for ₩4,900/month",
     "paywallRestore": "Restore purchases",
     "paywallNativeOnly": "You can complete payment in the app",
@@ -1809,8 +1796,7 @@
     "roleplayPracticeListening": "In ascolto…",
     "roleplayPracticeHeard": "Quello che è arrivato",
     "roleplayPracticeRetry": "Ancora",
-    "roleplayStart": "Inizia a parlare",
-    "roleplayBetter": "Potresti dire"
+    "roleplayStart": "Inizia a parlare"
   },
   "ru": {
     "send": "Отправить",
@@ -2026,7 +2012,6 @@
     "planPremium": "Premium · Без ограничений",
     "planFree": "Бесплатный план · {used}/{limit} сегодня",
     "paywallLimitBanner": "You've reached today's free chat limit. Go Premium to keep practicing.",
-    "paywallTitle": "Keep learning with Premium",
     "paywallCta": "Start for ₩4,900/month",
     "paywallRestore": "Restore purchases",
     "paywallNativeOnly": "You can complete payment in the app",
@@ -2068,8 +2053,7 @@
     "roleplayPracticeListening": "Слушаю…",
     "roleplayPracticeHeard": "Что получилось",
     "roleplayPracticeRetry": "Ещё раз",
-    "roleplayStart": "Начать разговор",
-    "roleplayBetter": "Можно сказать"
+    "roleplayStart": "Начать разговор"
   },
   "ar": {
     "send": "إرسال",
@@ -2286,7 +2270,6 @@
     "planPremium": "بريميوم · بلا حدود",
     "planFree": "الخطة المجانية · {used}/{limit} اليوم",
     "paywallLimitBanner": "بلغت حد المحادثة المجانية اليوم. انتقل إلى بريميوم للمتابعة.",
-    "paywallTitle": "واصل التعلم مع بريميوم",
     "paywallCta": "ابدأ مقابل ₩4,900/شهر",
     "paywallRestore": "استعادة المشتريات",
     "paywallNativeOnly": "يمكنك إكمال الدفع داخل التطبيق",
@@ -2327,8 +2310,7 @@
     "roleplayPracticeListening": "أستمع…",
     "roleplayPracticeHeard": "ما وصل",
     "roleplayPracticeRetry": "مرة أخرى",
-    "roleplayStart": "ابدأ الحديث",
-    "roleplayBetter": "يمكنك أن تقول"
+    "roleplayStart": "ابدأ الحديث"
   },
   "th": {
     "send": "ส่ง",
@@ -2545,7 +2527,6 @@
     "planPremium": "พรีเมียม · ไม่จำกัด",
     "planFree": "แพ็กเกจฟรี · วันนี้ {used}/{limit}",
     "paywallLimitBanner": "ถึงลิมิตแชทฟรีวันนี้แล้ว ใช้พรีเมียมเพื่อฝึกต่อ",
-    "paywallTitle": "เรียนต่อด้วยพรีเมียม",
     "paywallCta": "เริ่มต้น ₩4,900/เดือน",
     "paywallRestore": "กู้การซื้อ",
     "paywallNativeOnly": "ชำระเงินได้ในแอป",
@@ -2586,8 +2567,7 @@
     "roleplayPracticeListening": "กำลังฟัง…",
     "roleplayPracticeHeard": "ที่ได้ยินคือ",
     "roleplayPracticeRetry": "ลองอีกครั้ง",
-    "roleplayStart": "เริ่มคุย",
-    "roleplayBetter": "พูดแบบนี้ก็ได้"
+    "roleplayStart": "เริ่มคุย"
   },
   "hi": {
     "send": "भेजें",
@@ -2804,7 +2784,6 @@
     "planPremium": "प्रीमियम · असीमित",
     "planFree": "मुफ़्त योजना · आज {used}/{limit}",
     "paywallLimitBanner": "आज की मुफ़्त चैट सीमा पूरी हो गई। अभ्यास जारी रखने के लिए प्रीमियम लें।",
-    "paywallTitle": "प्रीमियम के साथ सीखते रहें",
     "paywallCta": "₩4,900/माह में शुरू करें",
     "paywallRestore": "खरीदारी बहाल करें",
     "paywallNativeOnly": "भुगतान ऐप में पूरा कर सकते हैं",
@@ -2845,7 +2824,6 @@
     "roleplayPracticeListening": "सुन रहे हैं…",
     "roleplayPracticeHeard": "जो सुनाई दिया",
     "roleplayPracticeRetry": "फिर से",
-    "roleplayStart": "बात शुरू करें",
-    "roleplayBetter": "यह भी कह सकते हैं"
+    "roleplayStart": "बात शुरू करें"
   }
 }

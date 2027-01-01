@@ -94,10 +94,7 @@ export function CallGrowthPairs({ ui, language, locale, since }: { ui: UICopy; l
   if (!pairs.length) return null;
   return (
     <section data-call-growth className="flex flex-col gap-2">
-      <h3 className="text-caption font-semibold text-slate-300" title={ui.growFixed} aria-label={`${ui.growFixed} ${pairs.length}`}>
-        <span aria-hidden>✎✓ </span>
-        <span aria-hidden className="tabular-nums text-ink">{pairs.length}</span>
-      </h3>
+      <h3 className="text-title font-bold text-ink">{ui.growFixed}</h3>
       <PairList pairs={pairs} locale={locale} max={3} />
     </section>
   );

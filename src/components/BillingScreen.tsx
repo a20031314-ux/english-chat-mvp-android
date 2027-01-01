@@ -31,6 +31,7 @@ import { formatPoints } from "@/lib/billing/points";
 import { FREE_CATALOG_TRIAL_COUNT, FREE_DAILY_CHAT_LIMIT } from "@/lib/billing/config";
 import { OPIC_MOCK_ANSWERS, PAID_TIERS, termsFor, type PlanTier } from "@/lib/billing/plans";
 import { monthlyImportPoints } from "@/lib/billing/videoPrep";
+import { ACT_BUTTON, BottomBar, IconButton, LineIcon, ViewTabs } from "@/components/Controls";
 import { PointsIcon } from "@/components/PointsIcon";
 import { PlanSheet } from "@/components/PlanSheet";
 import { PointStore } from "@/components/PointStore";
@@ -47,6 +48,9 @@ type BillingUiValue = {
   askPlan: (line: string) => void;
   closeBilling: () => void;
 };
+
+/** 맨 아래 구매 복원·약관·처리방침 — 작게. */
+const SMALL_LINK = "inline-flex min-h-11 items-center text-note text-info hover:text-white disabled:opacity-50";
 
 const BillingUiContext = createContext<BillingUiValue | null>(null);
 
@@ -260,6 +264,7 @@ export function BillingScreen({
   const [offers, setOffers] = useState<PlanOffer[] | null>(null);
   const [plans, setPlans] = useState<Partial<Record<PlanTier, PlanSummary>>>({});
   const [todayLeftSeconds, setTodayLeftSeconds] = useState<number | null>(null);
+  const [picked, setPicked] = useState<PlanTier | null>(null);
   const [buying, setBuying] = useState<PlanTier | null>(null);
 
   // The plans the store sells, priced as it shows them to this person. Off the
@@ -405,160 +410,104 @@ export function BillingScreen({
     }
   };
 
+  // The script plan is no longer sold (user, 2026-11-08); only someone already on it still sees it as their plan.
+  const shown = (offers ?? []).filter((offer) => offer.tier !== "script" || (isPremium && tier === "script"));
+  const sold = shown.filter((offer) => !(isPremium && tier === offer.tier));
+  const chosen = sold.find((offer) => offer.tier === picked) ?? sold[0] ?? null;
+  // 웹에서는 살 수 없다는 것을 누르기 전에 보인다.
+  const said = notice ?? (isBillingNative ? null : ui.paywallNativeOnly);
+  const noticeLine = said ? <p role="status" className="pb-3 text-center text-note text-slate-300">{said}</p> : null;
+
   return (
-    <div className="fixed inset-0 z-[140] flex flex-col bg-black">
-      <header className="flex shrink-0 items-center gap-2 border-b border-white/10 px-3 py-3">
-        <button
-          type="button"
-          onClick={onClose}
-          className="rounded-lg px-2 py-1.5 text-sm text-slate-300 hover:bg-white/10 hover:text-white"
-        >
-          ← {ui.billingClose}
-        </button>
-        <h1
-          id="billing-screen-title"
-          className="text-base font-semibold text-white"
-        >
-          {ui.billingScreenTitle}
-        </h1>
+    <div className="fixed inset-0 z-[140] flex flex-col bg-canvas" role="dialog" aria-modal="true" aria-labelledby="billing-screen-title" lang={locale}>
+      <header className="flex min-h-13 shrink-0 items-center border-b border-line ps-4 pe-1 pt-[env(safe-area-inset-top)]">
+        <h1 id="billing-screen-title" className="min-w-0 flex-1 truncate text-title font-bold text-ink">{ui.billingScreenTitle}</h1>
+        <IconButton name="close" label={ui.billingClose} onClick={onClose} />
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5">
-        <section
-          className="mx-auto w-full max-w-md"
-          role="dialog"
-          aria-labelledby="billing-screen-title"
-          lang={locale}
-        >
-          <div
-            className="rounded-2xl border border-white/10 bg-[#121212] px-4 py-4"
-            onClick={() => setDiagTaps((n) => n + 1)}
-          >
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-              {planName(tier, ui)}
-            </p>
-            {statusText ? <p className="mt-1 text-sm leading-relaxed text-slate-200">{statusText}</p> : null}
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto flex min-h-full w-full max-w-md flex-col gap-8 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5">
+          <div onClick={() => setDiagTaps((n) => n + 1)}>
+            <p className="text-note text-slate-400">{ui.planCurrent}</p>
+            <p data-plan-now className="text-title font-bold leading-relaxed text-ink">{statusText ?? planName(tier, ui)}</p>
           </div>
 
-          <h2 className="mt-6 text-lg font-semibold text-white">
-            {ui.paywallTitle}
-          </h2>
-
-          {/* Cheapest first, the plan in use marked. A plan the store does not
-              sell yet is not listed (billingService.fetchPlanOffers). */}
-          <div className="mt-4 flex flex-col gap-3">
-            {/* The script plan is no longer sold (user, 2026-11-08); only someone already on it still sees it as their plan. */}
-            {(offers ?? []).filter((offer) => offer.tier !== "script" || (isPremium && tier === "script")).map((offer) => {
-              const mine = isPremium && tier === offer.tier;
-              const name = planName(offer.tier, ui);
-              return (
-                <div
-                  key={offer.tier}
-                  className={`rounded-2xl border px-4 py-3 ${
-                    mine ? "border-emerald-400/40 bg-emerald-400/[0.06]" : "border-white/10 bg-white/5"
-                  }`}
-                >
-                  <p className="text-sm font-semibold text-white">{name}</p>
-                  <ul className="mt-1.5 space-y-1 text-[13px] text-slate-300">
-                    {planLines(termsOf(offer.tier), ui, { chat: chatOpen, video: videoTab }).map((line) => (
-                      <li key={line} className="flex gap-2">
-                        <span className="text-slate-500" aria-hidden>
-                          ·
-                        </span>
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
+          {/* Cheapest first. A plan the store does not sell yet is not listed (billingService.fetchPlanOffers). */}
+          {shown.length ? (
+            <div role="radiogroup" aria-label={ui.billingScreenTitle}>
+              {shown.map((offer) => {
+                const mine = isPremium && tier === offer.tier;
+                const on = offer === chosen;
+                return (
                   <button
+                    key={offer.tier}
                     type="button"
+                    role="radio"
+                    aria-checked={on}
+                    data-plan={offer.tier}
                     disabled={busy || mine}
-                    onClick={() => void handlePurchase(offer.tier)}
-                    className="mt-3 w-full rounded-xl bg-act px-4 py-2.5 text-sm font-medium text-white transition hover:bg-act-hover disabled:cursor-not-allowed disabled:opacity-50"
+                    onClick={() => setPicked(offer.tier)}
+                    className="flex w-full items-start gap-3 border-b border-line py-4 text-start last:border-b-0"
                   >
-                    {mine
-                      ? ui.planCurrent
-                      : buying === offer.tier
-                        ? ui.paywallPurchasing
-                        : offer.priceLabel
-                          ? ui.planChoosePrice.replace("{plan}", name).replace("{price}", offer.priceLabel)
-                          : ui.planChoose.replace("{plan}", name)}
+                    <span className="flex min-w-0 flex-1 flex-col gap-1">
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="text-title font-bold text-ink">{planName(offer.tier, ui)}</span>
+                        <span className="shrink-0 text-chat text-ink">{mine ? ui.planCurrent : offer.priceLabel}</span>
+                      </span>
+                      {planLines(termsOf(offer.tier), ui, { chat: chatOpen, video: videoTab }).map((line) => (
+                        <span key={line} className="text-chat leading-relaxed text-slate-300">{line}</span>
+                      ))}
+                    </span>
+                    <span aria-hidden className="grid h-7 w-5 shrink-0 place-items-center text-pick">{on ? <LineIcon name="check" className="size-5" /> : null}</span>
                   </button>
-                </div>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-[12px] leading-relaxed text-slate-500">{ui.planFootnote}</p>
-          {/* 구독 안내(애플 심사 3.1.2): 자동 갱신·해지 방법, 이용약관(iOS는 애플 표준 EULA)·개인정보처리방침. */}
-          <p className="mt-2 text-meta leading-relaxed text-slate-500">
-            {ui.paywallAutoRenew.replace("{store}", subscriptionStoreName())}
-          </p>
-          <p className="mt-1 flex flex-wrap gap-x-3 text-meta text-slate-400">
-            {subscriptionTermsUrl() ? (
-              <a href={subscriptionTermsUrl()!} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                {ui.paywallTermsLink}
-              </a>
-            ) : null}
-            <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-              {ui.roleplayDataNoticeMore}
-            </a>
-          </p>
-
-          {isLocalPlanDebugEnabled() ? (
-            <div className="mt-4 flex overflow-hidden rounded-full border border-white/10 text-[11px] font-medium">
-              <button
-                type="button"
-                onClick={() => setPremiumForUi(false)}
-                className={`flex-1 px-3 py-1.5 ${
-                  !isPremium
-                    ? "font-semibold text-pick underline decoration-2 underline-offset-8"
-                    : "bg-[#121212] text-slate-300 hover:bg-white/10"
-                }`}
-              >
-                {ui.billingFreeLabel}
-              </button>
-              <button
-                type="button"
-                onClick={() => setPremiumForUi(true)}
-                className={`flex-1 px-3 py-1.5 ${
-                  isPremium
-                    ? "font-semibold text-pick underline decoration-2 underline-offset-8"
-                    : "bg-[#121212] text-slate-300 hover:bg-white/10"
-                }`}
-              >
-                {ui.billingPremiumLabel}
-              </button>
+                );
+              })}
             </div>
           ) : null}
 
-          <div className="mt-5 flex flex-col gap-2">
-            {!isBillingNative ? (
-              <p className="text-center text-xs text-slate-500">
-                {ui.paywallNativeOnly}
-              </p>
-            ) : null}
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void handleRestore()}
-              className="w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-slate-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {isRestoring ? ui.paywallRestoring : ui.paywallRestore}
-            </button>
-            {notice ? (
-              <p className="text-center text-sm text-slate-300">{notice}</p>
-            ) : null}
-            {/*
-              Below the subscription, because a top-up only makes sense once
-              there is a plan whose allowance can run out.
-            */}
-            {isPremium ? <PointStore ui={ui} /> : null}
-            {storeDiag ? (
-              <pre dir="ltr" className="whitespace-pre-wrap break-all rounded-lg bg-white/5 p-2 font-mono text-meta text-slate-400">
-                {storeDiag}
-              </pre>
-            ) : null}
+          {/* Below the plans: a top-up only makes sense once there is a plan whose allowance can run out. */}
+          {isPremium ? <PointStore ui={ui} /> : null}
+
+          <div className="flex flex-col gap-2 text-note leading-relaxed text-slate-400">
+            <p>{ui.planFootnote}</p>
+            {/* 구독 안내(애플 심사 3.1.2): 자동 갱신·해지 방법, 이용약관(iOS는 애플 표준 EULA)·개인정보처리방침. */}
+            <p>{ui.paywallAutoRenew.replace("{store}", subscriptionStoreName())}</p>
+            <p className="flex flex-wrap items-center gap-x-5">
+              <button type="button" data-plan-restore disabled={busy} onClick={() => void handleRestore()} className={SMALL_LINK}>
+                {isRestoring ? ui.paywallRestoring : ui.paywallRestore}
+              </button>
+              {subscriptionTermsUrl() ? (
+                <a href={subscriptionTermsUrl()!} target="_blank" rel="noopener noreferrer" className={SMALL_LINK}>
+                  {ui.paywallTermsLink}
+                </a>
+              ) : null}
+              <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className={SMALL_LINK}>
+                {ui.roleplayDataNoticeMore}
+              </a>
+            </p>
           </div>
-        </section>
+
+          {isLocalPlanDebugEnabled() ? (
+            <ViewTabs label="debug" value={isPremium ? "paid" : "free"} onPick={(id) => setPremiumForUi(id === "paid")} tabs={[{ id: "free", name: ui.billingFreeLabel }, { id: "paid", name: ui.billingPremiumLabel }]} />
+          ) : null}
+          {storeDiag ? (
+            <pre dir="ltr" className="whitespace-pre-wrap break-all rounded-lg bg-white/5 p-2 font-mono text-meta text-slate-400">
+              {storeDiag}
+            </pre>
+          ) : null}
+          {chosen ? (
+            <BottomBar>
+              {noticeLine}
+              <button type="button" data-plan-buy disabled={busy} onClick={() => void handlePurchase(chosen.tier)} className={ACT_BUTTON}>
+                {buying
+                  ? ui.paywallPurchasing
+                  : chosen.priceLabel
+                    ? ui.planChoosePrice.replace("{plan}", planName(chosen.tier, ui)).replace("{price}", chosen.priceLabel)
+                    : ui.planChoose.replace("{plan}", planName(chosen.tier, ui))}
+              </button>
+            </BottomBar>
+          ) : noticeLine}
+        </div>
       </div>
     </div>
   );

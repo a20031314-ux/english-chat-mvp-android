@@ -69,14 +69,14 @@
 | `people-tab` | `people-login` | 로그인 전이면 로그인 카드 아래 빈 공간에 네이티브 하나(무료·안드로이드만) — 📞·로그인 버튼과 띄움. | 사람 탭 `people` · `rooms/PeopleTab.tsx` |
 | `quiz-inline` | `${adKey}-${adRound}` | 퀴즈 문제 아래 빈 공간에 네이티브 하나 — 입력칸·버튼과 한 줄 넘게 띄우고, 키보드가 올라오면 숨김, 문제가 바뀔 때 60초 넘었으면 새 광고. | 홈·기록 탭 `my` · `studyMap/InlineQuiz.tsx` |
 | `quiz-inline` | `lesson-${itemId}-${adRound}` | 수업 퀴즈 아래 빈 공간에 네이티브 하나(사용자 2026-11-01 ‘수업 퀴즈 단계에도’) — 버튼과 띄우고, 키보드가 올라오면 숨김, 문제가 바뀔 때 60초 넘었으면 새 광고. | 홈·기록 탭 `my` · `studyMap/FrameLesson.tsx` |
-| `results` | `call-end` | — | AI 통화 (어디서나 뜨는 층 CallHost `call` · `RoleplayScreen.tsx` |
+| `results` | `call-end` | 끝 화면 네이티브(무료·안드로이드만, 2026-11-02 사용자 요청) — 통화 도중이 아니라 끝난 뒤 맨 아래. | AI 통화 (어디서나 뜨는 층 CallHost `call` · `RoleplayScreen.tsx` |
 | `results` | `exam-end` | 시험 문제를 한 판 푼 끝 화면, 버튼 아래 네이티브 하나. | 시험 탭 `exam` · `exam/ItemPractice.tsx` |
 | `results` | `exam-end` | 한 판 푼 끝 화면, 버튼 아래 네이티브 하나. | 시험 탭 `exam` · `exam/WordPractice.tsx` |
 | `results` | `flip-end` | — | 홈·기록 탭 `my` · `studyMap/BankFlip.tsx` |
 | `results` | `lesson-end-${itemId}` | 끝 화면 점수 아래 네이티브 하나(닫을 때 전면 없음 — 수업은 다른 흐름으로 돌아가는 도중) — 버튼과 한 줄 넘게 띄움. | 홈·기록 탭 `my` · `studyMap/FrameLesson.tsx` |
 | `results` | `letters-end` | 글자 퀴즈 끝 화면 아래 네이티브 하나(버튼과 한 줄 넘게 띄움). | 홈·기록 탭 `my` · `studyMap/ScriptPractice.tsx` |
 | `results` | `quizbank-end` | 퀴즈 10문제 끝 화면, 버튼 아래 네이티브 하나(한 줄 넘게 띄움). | 홈·기록 탭 `my` · `studyMap/QuizEnd.tsx` |
-| `results` | `replay-end-${scene.kind}` | — | AI 통화 (어디서나 뜨는 층 CallHost `call` · `roleplay/CallReplay.tsx` |
+| `results` | `replay-end-${scene.kind}` | 끝난 자리의 네이티브 하나 — 맞은 수는 세지 않는다. 닫기는 위의 ✕ 하나. | AI 통화 (어디서나 뜨는 층 CallHost `call` · `roleplay/CallReplay.tsx` |
 | `room-lobby` | `room-lobby-after-2` | 두 번째 방 뒤에 네이티브 광고 하나(무료·안드로이드만). 방에 들어가면 방 화면이 덮어 멈춘다. | Room 탭 `room` · `rooms/RoomsScreen.tsx` |
 | `room-lobby` | `room-lobby-after-5` | 다섯 번째 방 뒤에 하나 더(같은 피드 3개 한도 안, 2026-11-01). | Room 탭 `room` · `rooms/RoomsScreen.tsx` |
 | `room-lobby` | `room-lobby-login` | 로그인 전이면 로그인 카드 아래 빈 공간에 네이티브 하나(무료·안드로이드만, 방 밖) — 버튼과 띄움. | Room 탭 `room` · `rooms/RoomsScreen.tsx` |

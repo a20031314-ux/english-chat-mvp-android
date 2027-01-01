@@ -160,7 +160,6 @@ export default function RoleplayReviewPreview() {
               line={line}
               ui={ui}
               onReview={() => setShown(0)}
-            onTranslate={(text) => console.log("[dev] translate asked for:", text)}
             />
           ))}
         </ol>

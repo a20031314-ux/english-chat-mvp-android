@@ -72,46 +72,23 @@ export function PointStore({ ui }: { ui: UICopy }) {
   };
 
   return (
-    <section className="flex flex-col gap-2 border-t border-white/10 pt-4">
-      <div className="flex items-baseline justify-between gap-2">
-        <h3 className="text-sm font-semibold text-white">
-          {ui.pointsSectionTitle}
-        </h3>
-        {balance === null ? null : (
-          <span className="text-[12px] tabular-nums text-neutral-400">
-            {ui.pointsBalance.replace("{n}", formatPoints(balance))}
-          </span>
-        )}
-      </div>
-
-      {offers !== null && offers.length === 0 ? (
-        <p className="text-[12px] text-neutral-500">{ui.pointsUnavailable}</p>
-      ) : null}
-
-      <div className="flex flex-col gap-1.5">
-        {(offers ?? []).map((offer) => (
-          <button
-            key={offer.productId}
-            type="button"
-            onClick={() => void buy(offer)}
-            disabled={busyProductId !== null}
-            className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-left transition hover:bg-white/10 disabled:opacity-50"
-          >
-            <span className="text-[13px] tabular-nums text-neutral-100">
-              {offer.points}P
-            </span>
-            <span className="text-[13px] text-neutral-300">
-              {busyProductId === offer.productId ? "…" : offer.priceLabel}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {notice ? (
-        <p className="text-[12px] text-neutral-400" role="status">
-          {notice}
-        </p>
-      ) : null}
+    <section data-point-store className="flex flex-col">
+      <h2 className="text-title font-bold text-ink">{ui.pointsSectionTitle}</h2>
+      {balance === null ? null : <p className="text-note tabular-nums text-slate-400">{ui.pointsBalance.replace("{n}", formatPoints(balance))}</p>}
+      {offers !== null && offers.length === 0 ? <p className="text-note text-slate-400">{ui.pointsUnavailable}</p> : null}
+      {(offers ?? []).map((offer) => (
+        <button
+          key={offer.productId}
+          type="button"
+          onClick={() => void buy(offer)}
+          disabled={busyProductId !== null}
+          className="flex min-h-14 items-center justify-between gap-3 border-b border-line text-start text-chat font-semibold tabular-nums last:border-b-0 disabled:opacity-50"
+        >
+          <span className="text-ink">{offer.points}P</span>
+          <span className="text-info">{busyProductId === offer.productId ? "…" : offer.priceLabel}</span>
+        </button>
+      ))}
+      {notice ? <p className="text-note text-slate-300" role="status">{notice}</p> : null}
     </section>
   );
 }

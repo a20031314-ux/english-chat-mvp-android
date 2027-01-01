@@ -98,6 +98,7 @@ await cut("call-records", [retro.locator("xpath=ancestor::*[self::li or self::di
 await retro.click(); await wait(2500);
 const chip = page.getByRole("button", { name: ui.chatCorrectionChip, exact: true }).first();
 if (await chip.count()) { await chip.click().catch(() => {}); await wait(1500); }
+await page.locator("[data-call-transcript]").first().click();
 const pages = page.locator("[data-call-pages]").first();
 await cut("call-review", [pages], { maxH: 520 });
 const next = page.locator(`[data-call-pages] button[aria-label="${ui.studyChapterNext}"]`).last();

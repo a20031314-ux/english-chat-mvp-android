@@ -1,18 +1,14 @@
 "use client";
 
-import { IconButton } from "@/components/Controls";
 import { useEffect, useMemo, useState } from "react";
 import { translateUtterance } from "@/lib/translateUtterance";
 import { withTranslation } from "@/lib/roleplay/transcriptMarks";
 import { readCallNotes } from "@/lib/roleplay/callNotes";
 import { tutorVoice } from "@/lib/chatPartner";
 import { keepCall, readCalls } from "@/lib/roleplay/callStore";
-import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { CallReplay } from "@/components/roleplay/CallReplay";
+import { CallEnd } from "@/components/roleplay/CallEnd";
 import { findScenario } from "@/lib/roleplay/catalog";
-import { CallPages, CallSummary, MeFace } from "@/components/roleplay/CallParts";
-import { tallyCall } from "@/lib/roleplay/transcriptMarks";
-import { RoleplayLine, RoleplayReviewPanel } from "@/components/RoleplayReview";
+import { RoleplayReviewPanel } from "@/components/RoleplayReview";
 import { fetchReview, fetchPractice, listenOnce } from "@/lib/roleplay/listen";
 import type { Review, StuckTurn } from "@/lib/roleplay/review";
 import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
@@ -64,8 +60,8 @@ export function RoleplayPast({
   const sayAgain = (target: string) =>
     sayLine(target, { targetLanguage: coerceLanguageCode(saved.language), nativeLanguage, isPremium });
   // 튜터가 둘이던 때의 통화는 그때 그 사람의 이름과 목소리로.
-  const [gender] = useState(() => readCallNotes(saved.language).find((note) => note.id === saved.id)?.gender);
-  const voice = saved.voice ?? (gender ? tutorVoice(saved.language, gender) : undefined);
+  const [kept] = useState(() => readCallNotes(saved.language).find((note) => note.id === saved.id));
+  const voice = saved.voice ?? (kept?.gender ? tutorVoice(saved.language, kept.gender) : undefined);
   // 결과창에는 튜터 줄 해석을 붙인다(2026-11-03 사용자) — 그때 안 받아 둔 줄은 열 때 한 번 받아 통화 기록에도 넣어 둔다(다음에 다시 안 받음).
   const [glosses, setGlosses] = useState<Record<string, string>>({});
   const lines = useMemo(() => Object.entries(glosses).reduce((current, [text, translated]) => withTranslation(current, text, translated), saved.said), [saved, glosses]);
@@ -97,64 +93,28 @@ export function RoleplayPast({
           intent: "sentence",
         })
     : undefined;
+  const openEnded = Boolean(findScenario(saved.scenarioId)?.openEnded);
   return (
-    <FullScreenLayer>
-      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
-        <div className="min-w-0">
-          <h2 dir="auto" className="truncate text-start text-sm font-semibold text-white">{saved.title}</h2>
-          <p className="text-[11px] text-neutral-500">
-            {new Date(saved.startedAt).toLocaleString()}
-          </p>
-        </div>
-        <IconButton name="close" label={ui.billingClose} onClick={onClose} className="-me-2" />
-      </header>
-      {/* Scrolls as a whole like the end screen, so the transcript pages are not squeezed (2026-11-18). */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto [&>*]:shrink-0">
-      <CallSummary
-        name={saved.cast?.name}
-        gender={gender}
-        ui={ui}
-        language={saved.language}
-        seconds={callSeconds(saved)}
-        tally={tallyCall(saved.said)}
-      />
-      {findScenario(saved.scenarioId)?.openEnded ? (
-        <CallReplay
-          ui={ui}
-          language={saved.language}
-          locale={nativeLanguage}
-          scenarioId={saved.scenarioId}
-          callId={saved.id}
-          said={saved.said}
-          level={saved.state.difficulty?.level ?? 2}
-          isPremium={isPremium}
-          gender={gender}
-          voice={saved.voice}
-        />
-      ) : null}
-
-      <div className="flex h-[70dvh] min-h-80 flex-col">
-      <CallPages ui={ui}>
-        {lines.map((line, index) => (
-          <RoleplayLine
-            key={index}
-            // 막힌 차례의 [할 수 있었던 말]은 통화 중·끝 화면과 같은 창(사용자 2026-11-27 — 여기선 버튼을 숨겼고 끝 화면에선 눌러도 안 떴음).
-            line={line}
-            ui={ui}
-            face={line.who === "learner" ? <MeFace /> : undefined}
-            flat
-            onReview={openReview}
-            onAnalyze={analyze}
-            onSayAgain={sayAgain}
-            ledgerLanguage={saved.language}
-            voice={voice}
-            report={{ locale: nativeLanguage, language: saved.language }}
-          />
-        ))}
-      </CallPages>
-      </div>
-      </div>
-      {reviewing ? (
+    <CallEnd
+      ui={ui}
+      locale={nativeLanguage}
+      language={saved.language}
+      scenarioId={saved.scenarioId}
+      title={openEnded ? undefined : saved.title}
+      name={saved.cast?.name}
+      gender={kept?.gender}
+      voice={voice}
+      when={new Date(saved.startedAt).toLocaleDateString(nativeLanguage, { month: "long", day: "numeric" })}
+      seconds={callSeconds(saved)}
+      note={kept?.summary}
+      lines={lines}
+      replay={openEnded ? { callId: saved.id, level: saved.state.difficulty?.level ?? 2 } : undefined}
+      isPremium={isPremium}
+      onAnalyze={analyze}
+      onSayAgain={sayAgain}
+      onReview={openReview}
+      onClose={onClose}
+      panel={reviewing ? (
         <RoleplayReviewPanel
           turn={reviewing.turn}
           review={reviewing.review}
@@ -168,6 +128,6 @@ export function RoleplayPast({
           }}
         />
       ) : null}
-    </FullScreenLayer>
+    />
   );
 }

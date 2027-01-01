@@ -2,7 +2,7 @@
 
 /**
  * 통화·대화 화면 미리 보기(개발용, `next dev`의 /dev/call-preview) — 사람끼리 통화(RoomCallStage)와 1:1·단체방 말풍선 얼굴을
- * 계정 둘·마이크 없이 본다. ?v=dm|group|call1|call3|ai(AI 통화 — 코치 띠 &card=fix|meant|offer, 띠 문구 &said=&right=&why=, 흐린 띠 &old=1, 작별 차례 끝내기 강조 &leaving=1, 튜터가 말하는 중 &speaker=tutor, 자막 &caption=1·해석 &meaning=1, 🙉·💡 숨김 &help=0)|ai-end(끝 요약, 숙제 글자·소리 &homework=1, 튜터 메모 &note=1), &lang=ko·&learn=ja 등. 앱 빌드에는 안 들어간다(build-capacitor가 /dev를 옆으로 옮김).
+ * 계정 둘·마이크 없이 본다. ?v=dm|group|call1|call3|ai(AI 통화 — 코치 띠 &card=fix|meant|offer, 띠 문구 &said=&right=&why=, 흐린 띠 &old=1, 작별 차례 끝내기 강조 &leaving=1, 튜터가 말하는 중 &speaker=tutor, 자막 &caption=1·해석 &meaning=1, 🙉·💡 숨김 &help=0)|ai-end(통화 끝, 글자·소리 줄 &homework=1), &lang=ko·&learn=ja 등. 앱 빌드에는 안 들어간다(build-capacitor가 /dev를 옆으로 옮김).
  */
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -10,7 +10,8 @@ import { RoomCallStage, type CallPerson } from "@/components/rooms/RoomCall";
 import { DmBubble } from "@/components/rooms/RoomDm";
 import { GroupBubble } from "@/components/rooms/RoomGroups";
 import { CallButton, CallButtonRow } from "@/components/speech/CallKit";
-import { CallControls, CallStage, CallSummary, LettersHomework, TutorNote } from "@/components/roleplay/CallParts";
+import { CallEnd } from "@/components/roleplay/CallEnd";
+import { CallControls, CallStage } from "@/components/roleplay/CallParts";
 import { resolveUiCopy } from "@/lib/resolveUiCopy";
 import { isLocale } from "@/lib/copy";
 import { roomCopy } from "@/lib/rooms/copy";
@@ -80,11 +81,27 @@ function Preview() {
   }
   if (v === "ai-end") {
     return (
-      <div className="flex h-dvh flex-col bg-black" dir={lang === "ar" ? "rtl" : "ltr"}>
-        <CallSummary ui={ui} language={learn} seconds={312} tally={{ fixed: 4, hints: 1, missed: 0 }} />
-        {params.get("note") === "1" ? <TutorNote text={NOTE[learn] ?? NOTE.en} /> : null}
-        {params.get("homework") === "1" ? <LettersHomework ui={ui} onOpen={noop} /> : null}
-      </div>
+      <CallEnd
+        ui={ui}
+        locale={lang as Parameters<typeof CallEnd>[0]["locale"]}
+        language={learn}
+        scenarioId="preview"
+        seconds={312}
+        note={NOTE[learn] ?? NOTE.en}
+        lines={[
+          { who: "tutor", text: CAPTION[learn]?.text ?? CAPTION.en.text, translation: CAPTION[learn]?.meaning ?? CAPTION.en.meaning },
+          { who: "learner", text: sample.said, better: sample.right, about: sample.why },
+          { who: "tutor", text: CAPTION[learn]?.text ?? CAPTION.en.text, translation: CAPTION[learn]?.meaning ?? CAPTION.en.meaning, missed: true },
+          { who: "learner", text: sample.native, meant: sample.offer },
+        ]}
+        replay={{ callId: "preview", level: 2 }}
+        isPremium
+        onAnalyze={noop}
+        onSayAgain={async (target) => ({ heard: target, practice: null })}
+        onReview={noop}
+        onLetters={params.get("homework") === "1" ? noop : undefined}
+        onClose={noop}
+      />
     );
   }
   if (v === "call1" || v === "call3") {

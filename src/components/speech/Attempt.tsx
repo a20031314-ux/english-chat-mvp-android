@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { CALL_BUTTON, INLINE_BUTTON } from "@/components/Controls";
 import type { UICopy } from "@/lib/copy";
 import { compareToTarget, type Practice, type WordOutcome } from "@/lib/roleplay/practice";
 
@@ -37,8 +38,8 @@ export function Attempt({ outcomes, ui, pauses = [], typed = false }: { outcomes
     shown ? (shown.match(at === "lead" ? /^[^\p{L}\p{M}\p{N}']*/u : /[^\p{L}\p{M}\p{N}']*$/u)?.[0] ?? "") : "";
   return (
     <div className="mt-3 rounded-xl bg-white/5 p-3">
-      <p className="text-[11px] text-neutral-500">{typed ? ui.reviewMySentence : ui.roleplayPracticeHeard}</p>
-      <p dir="auto" className="mt-1 text-[14px] leading-relaxed">
+      <p className="text-note text-slate-400">{typed ? ui.reviewMySentence : ui.roleplayPracticeHeard}</p>
+      <p dir="auto" className="mt-1 text-chat leading-relaxed">
         {outcomes.map((outcome, index) => (
           <span key={index}>
             {pauseAt.has(index) ? <span className="text-warn">⏸ </span> : null}
@@ -74,12 +75,15 @@ export function SayItBack({
   ui,
   onListen,
   onGrew,
+  now = false,
 }: {
   target: string;
   ui: UICopy;
   onListen: (target: string) => Promise<{ heard: string; practice: Practice | null }>;
   /** The panel got taller — bring what appeared into view. */
-  onGrew: () => void;
+  onGrew?: () => void;
+  /** 마이크를 눌러 연 자리 — 다시 누르지 않고 바로 듣는다. */
+  now?: boolean;
 }) {
   const [state, setState] = useState<
     | { at: "idle" }
@@ -93,11 +97,19 @@ export function SayItBack({
     setState({ at: "read", ...result });
   };
 
+  const started = useRef(false);
+  useEffect(() => {
+    if (!now || started.current) return;
+    started.current = true;
+    void listen();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [now]);
+
   // An attempt lands below everything already on screen, and on a phone that is
   // below the fold: without this the learner says the line and nothing visibly
   // happens. After the paint, so the panel has its new height by then.
   useEffect(() => {
-    if (state.at === "read") onGrew();
+    if (state.at === "read") onGrew?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
@@ -106,14 +118,14 @@ export function SayItBack({
       <>
         <Attempt outcomes={compareToTarget(target, state.heard).outcomes} ui={ui} />
         {state.practice ? (
-          <p className="mt-2 text-[13px] leading-relaxed text-neutral-200">
+          <p className="mt-2 text-note leading-relaxed text-slate-300">
             {state.practice.note}
           </p>
         ) : null}
         <button
           type="button"
           onClick={() => void listen()}
-          className="mt-2 rounded-full border border-white/20 px-3 py-1.5 text-[12px] text-neutral-300 hover:bg-white/10"
+          className={INLINE_BUTTON}
         >
           {ui.roleplayPracticeRetry}
         </button>
@@ -126,7 +138,7 @@ export function SayItBack({
       type="button"
       onClick={() => void listen()}
       disabled={state.at === "listening"}
-      className="mt-2 w-full rounded-xl border border-white/20 px-4 py-2.5 text-[13px] text-neutral-200 hover:bg-white/10 disabled:opacity-60"
+      className={`mt-2 ${CALL_BUTTON}`}
     >
       {state.at === "listening" ? ui.roleplayPracticeListening : ui.roleplayPracticeCta}
     </button>
