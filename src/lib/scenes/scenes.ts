@@ -46,8 +46,6 @@ export function callScene(clip: Clip, talk: ClipTalk): TutorScene {
   return { id: `clip-${clip.id}`, title: talk.title, scene: talk.scene, goals: [talk.title, `"${clip.say}" 쓰기`], open: talk.open };
 }
 
-/** 첫 화면의 두 갈래 — 장면(대화)과 표현(관용 표현). */
-export const SCENE_PURPOSES = PURPOSES.filter((purpose) => purpose !== "idiom");
 export const clipsOf = (group: Group) => CLIPS.filter((clip) => clip.group === group);
 
 /** 영상의 그림. YouTube 영상은 YouTube의 그림 — 나눈 영상은 둘째부터 그쯤의 장면. */
@@ -203,13 +201,4 @@ export function clearScenes(): void {
   } catch {
     // 막혀 있으면 남긴 것도 없다.
   }
-}
-
-const KOREAN_KEY = "sceneKorean.v1";
-/** 대사 아래 한국어 해석 — 끈 적이 없으면 켜짐. */
-export function readKorean(): boolean {
-  return read<number>(KOREAN_KEY) !== 0;
-}
-export function writeKorean(on: boolean): void {
-  write(KOREAN_KEY, on ? 1 : 0);
 }

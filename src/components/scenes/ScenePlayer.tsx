@@ -8,17 +8,16 @@ import { YouTubeVideo } from "@/components/scenes/YouTubeVideo";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
 import { voiceCallAvailable } from "@/lib/platform";
-import { callScene, clipOf, finishClip, lineAt, loadClip, nextClip, openClip, piecesOf, readKorean, readPlace, restFrom, spanOf, stillOf, together, writeKorean, type ClipData, type SceneExpression } from "@/lib/scenes/scenes";
+import { callScene, clipOf, finishClip, lineAt, loadClip, nextClip, openClip, piecesOf, readPlace, restFrom, spanOf, stillOf, together, type ClipData, type SceneExpression } from "@/lib/scenes/scenes";
 import { studiedDay } from "@/lib/studied";
 import { useStudied } from "@/lib/useStudied";
 import { dropLine, keepVocabulary, loadVocabulary, normalizeVocabHeadword, saveWithLine, vocabularyKey } from "@/lib/vocabulary";
 
-/** 영상 하나 — 위에 영상, 아래에 대사. 열면 처음부터 끝까지 돌고, 대사를 누르면 그 줄만 틀고 그 줄의 표현과 반복·저장이 나온다. 끝에는 그 상황의 통화와 다음 영상. */
+/** 영상 하나 — 위에 영상, 아래에 대사. 열면 처음부터 끝까지 돌고, 대사를 누르면 그 줄만 틀고 접혀 있던 해석과 그 줄의 표현, 반복·저장이 나온다. 끝에는 그 상황의 통화와 다음 영상. */
 export function ScenePlayer({ start, line, ui, locale, onClose }: { start: string; /** 이 줄부터 — MY에서 저장한 문장으로 올 때. */ line?: number; ui: UICopy; locale: Locale; onClose: () => void }) {
   const [id, setId] = useState(start);
   const [data, setData] = useState<ClipData | "failed" | null>(null);
   const [tries, setTries] = useState(0);
-  const [korean, setKorean] = useState(readKorean);
 
   useEffect(() => {
     let live = true;
@@ -36,24 +35,9 @@ export function ScenePlayer({ start, line, ui, locale, onClose }: { start: strin
     <FullScreenLayer>
       <header className="flex shrink-0 items-center gap-1 px-1 pt-[env(safe-area-inset-top)]">
         <IconButton name="close" label={ui.guideClose} onClick={onClose} />
-        <h2 dir="ltr" lang="en" className="min-w-0 flex-1 truncate text-chat font-semibold text-ink rtl:text-end">
+        <h2 dir="ltr" lang="en" className="min-w-0 flex-1 truncate pe-3 text-chat font-semibold text-ink rtl:text-end">
           {clipOf(id)!.say}
         </h2>
-        {/* 미리 써 둔 해석은 한국어뿐 — 다른 앱 언어는 누른 줄에만 번역이 붙는다. */}
-        {locale === "ko" ? (
-          <button
-            type="button"
-            role="switch"
-            aria-checked={korean}
-            onClick={() => {
-              setKorean(!korean);
-              writeKorean(!korean);
-            }}
-            className={`min-h-13 shrink-0 px-3 text-chat ${korean ? "font-semibold text-info" : "text-slate-400"}`}
-          >
-            {ui.translation}
-          </button>
-        ) : null}
       </header>
       {data === "failed" ? (
         <button
@@ -71,7 +55,6 @@ export function ScenePlayer({ start, line, ui, locale, onClose }: { start: strin
           key={id}
           data={data}
           from={id === start ? line : undefined}
-          korean={korean}
           ui={ui}
           locale={locale}
           onNext={(next) => {
@@ -94,7 +77,7 @@ export function ScenePlayer({ start, line, ui, locale, onClose }: { start: strin
   );
 }
 
-function Stage({ data, from, korean, ui, locale, onNext, onCall, onFail }: { data: ClipData; from?: number; korean: boolean; ui: UICopy; locale: Locale; onNext: (id: string) => void; onCall: () => void; onFail: () => void }) {
+function Stage({ data, from, ui, locale, onNext, onCall, onFail }: { data: ClipData; from?: number; ui: UICopy; locale: Locale; onNext: (id: string) => void; onCall: () => void; onFail: () => void }) {
   const video = useRef<SceneVideoHandle>(null);
   const [line, setLine] = useState(-1);
   /** 누른 줄 — 그 줄만 튼다. 이어 볼 때는 없음. */
@@ -158,6 +141,7 @@ function Stage({ data, from, korean, ui, locale, onNext, onCall, onFail }: { dat
                 <li key={index} ref={index === shown ? now : undefined} data-line={index} className={`px-4 py-3 ${together(data, index, shown) ? "bg-surface-raised" : ""}`}>
                   <button
                     type="button"
+                    aria-expanded={chosen}
                     onClick={() => playLine(index)}
                     className="block w-full text-start"
                   >
@@ -171,9 +155,10 @@ function Stage({ data, from, korean, ui, locale, onNext, onCall, onFail }: { dat
                         <LineText pieces={piecesOf(data, index)} />
                       </span>
                     </span>
-                    {locale === "ko" && korean ? <span className="mt-1 block text-chat text-slate-300">{row.k}</span> : null}
+                    {/* 해석은 접혀 있다가 누른 줄에서만 펴진다. 미리 써 둔 것은 한국어뿐, 다른 앱 언어는 번역. */}
+                    {locale === "ko" && chosen ? <span data-line-meaning className="mt-1 block text-chat leading-relaxed text-slate-400">{row.k}</span> : null}
                   </button>
-                  {locale !== "ko" && chosen ? <Meaning text={row.t} locale={locale} /> : null}
+                  {locale !== "ko" && chosen ? <Meaning text={row.t} locale={locale} className="mt-1 text-chat leading-relaxed text-slate-400" /> : null}
                   {chosen
                     ? notes.map((expression) => {
                         const text = row.t.slice(expression.a, expression.b);
