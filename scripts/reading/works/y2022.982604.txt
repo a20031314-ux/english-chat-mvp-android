@@ -1,0 +1,249 @@
+kind: general
+title: Can Computers Understand Humor?
+author: Shani C and Shahaf D
+year: 2022
+source: Frontiers for Young Minds
+url: https://doi.org/10.3389/frym.2022.982604
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 1
+topic: science
+words: basic
+grammar: modal clause
+
+# Computers Can Do Anything… Right?
+Computers are a big part of our lives.
+= 컴퓨터는 우리 삶에서 큰 부분을 차지한다.
+We all use them for games, homework, watching videos, and much more.
+= 우리는 모두 게임, 숙제, 동영상 보기 등 많은 일에 컴퓨터를 쓴다.
+But a computer is more than just the laptop or desktop you have at home or at school.
+= 하지만 컴퓨터는 집이나 학교에 있는 노트북이나 데스크톱만을 말하지 않는다.
+~ laptop=노트북 컴퓨터; desktop=책상용 컴퓨터
+The word computer actually means any kind of machine that uses electronic data.
+= 컴퓨터라는 말은 사실 전자 데이터를 쓰는 모든 기계를 뜻한다.
+~ actually=사실; electronic=전자의
+For example, cell phones, microwaves, elevators, cars, and even “talking” toys are all types of computers!
+= 예를 들어 휴대 전화, 전자레인지, 승강기, 자동차, 심지어 ‘말하는’ 장난감까지 모두 컴퓨터의 한 종류다!
+~ microwaves=전자레인지; elevators=승강기
+
+Nowadays, the capabilities of computers are extraordinary.
+= 요즘 컴퓨터의 능력은 대단하다.
+~ nowadays=요즘; capabilities=능력; extraordinary=대단한
+They can understand human speech; write music and draw; search for information on the web; diagnose diseases; and even drive a car!
+= 사람의 말을 알아듣고, 곡을 쓰고 그림을 그리고, 인터넷에서 정보를 찾고, 병을 진단하고, 자동차까지 운전할 수 있다!
+~ speech=말; search=찾다; diagnose=진단하다; diseases=병
+But humor is one task which computers still struggle with.
+= 그러나 유머는 컴퓨터가 아직도 애를 먹는 일이다.
+~ humor=유머; task=일
+* struggle with=~에 애를 먹다:어려워서 쩔쩔맨다는 말이에요.
+
+From a young age, we learn to laugh when something is funny and also how to make other people laugh.
+= 우리는 어릴 때부터 재미있으면 웃는 법과 다른 사람을 웃기는 법을 배운다.
+Humor is an important part of human life—in every culture around the world, people tell jokes and laugh daily.
+= 유머는 사람의 삶에서 중요한 부분이다. 세계 어느 문화에서나 사람들은 날마다 농담을 하고 웃는다.
+~ humor=유머; culture=문화; jokes=농담; daily=날마다
+Although humor is very important for humans, computers still struggle with “knowing” when something is funny, let alone being funny themselves.
+= 유머는 사람에게 아주 중요하지만, 컴퓨터는 스스로 웃기기는커녕 무엇이 웃긴지 ‘아는’ 것조차 아직 어려워한다.
+~ although=비록 ~지만; humor=유머; struggle=애를 먹다
+* let alone=~은 말할 것도 없고:앞의 것도 안 되는데 뒤의 것은 더 안 된다는 말이에요.
+Why?
+= 왜 그럴까?
+One of the main reasons is that humor is very subjective, meaning that it is different for each person, time, and place.
+= 큰 까닭 하나는 유머가 아주 주관적이라는 것이다. 사람마다, 때마다, 곳마다 다르다는 뜻이다.
+~ humor=유머; subjective=주관적인
+We ourselves often do not know what makes something funny!
+= 우리 자신도 무엇이 웃음을 주는지 모를 때가 많다!
+Sometimes a certain thing makes one person laugh, while another does not find it funny at all.
+= 똑같은 것을 두고 한 사람은 웃는데, 다른 사람은 조금도 재미있어하지 않을 때도 있다.
+~ certain=어떤
+For example, is the following joke funny to you?
+= 예를 들어 다음 농담이 여러분에게는 웃긴가?
+~ joke=농담
+
+Why was 6 afraid of 7?
+= 6은 왜 7을 무서워했을까?
+~ afraid=무서워하는
+Because 7 ate 9!
+= 7이 9를 먹었으니까!
+* 7 ate 9=7이 9를 먹었다:ate(먹었다)와 eight(8)의 소리가 같아요. 7, 8, 9라고 세는 말이 ‘7이 9를 먹었다’로 들리는 말장난이에요.
+
+Some people may laugh at this joke, and some may not.
+= 이 농담에 웃는 사람도 있고 안 웃는 사람도 있을 것이다.
+~ joke=농담
+Since even individual humans may not always agree on what is funny, will computers ever get the joke?
+= 사람끼리도 무엇이 웃긴지 늘 뜻이 맞지는 않는데, 컴퓨터가 농담을 알아듣는 날이 올까?
+~ individual=저마다의
+* get the joke=농담을 알아듣다:get은 여기서 이해한다는 뜻이에요.
+
+# How Can We Explain Humor?
+Throughout history, people from fields including philosophy, psychology, and linguistics (the study of languages) have tried to develop scientific theories to answer the question of what makes something funny.
+= 역사 내내 철학, 심리학, 언어학(언어를 연구하는 학문) 같은 분야의 사람들이, 무엇이 웃음을 주는가라는 물음에 답할 과학 이론을 세우려 애썼다.
+~ throughout=~ 내내; fields=분야; philosophy=철학; psychology=심리학; linguistics=언어학; develop=세우다; theories=이론
+In their research, they made some interesting discoveries.
+= 그 연구에서 몇 가지 흥미로운 사실을 발견했다.
+~ discoveries=발견
+One discovery was that, for something to be funny, it must contain some element of surprise.
+= 하나는, 무언가가 웃기려면 뜻밖의 요소가 있어야 한다는 것이다.
+~ discovery=발견; contain=담다; element=요소
+Let us look at this joke, for example:
+= 이 농담을 예로 들어 보자.
+~ joke=농담
+
+“Mom, I do not want to go to school today!,” Danny said.
+= 대니가 말했다. “엄마, 오늘 학교에 가기 싫어요!
+“The kids are bothering me, and all the teachers hate me.”
+= 애들은 저를 괴롭히고 선생님들은 다 저를 미워해요.”
+~ bothering=괴롭히는
+
+“But Danny, you must go,” Mother insisted.
+= 어머니가 우겼다. “그래도 대니, 가야 해.”
+~ insisted=우겼다
+
+“But why?”
+= “왜요?”
+Danny asked.
+= 대니가 물었다.
+
+“Because you’re the principal!”
+= “네가 교장이잖니!”
+~ principal=교장
+Mother replied.
+= 어머니가 대답했다.
+~ replied=대답했다
+
+The joke is funny because it is surprising—we expected Danny to be a student!
+= 이 농담은 뜻밖이라서 웃긴다. 우리는 대니가 학생일 거라고 생각했으니까!
+~ expected=예상했다
+So, all we need is for the computer to be able to identify a “surprise.”
+= 그렇다면 컴퓨터가 ‘뜻밖의 것’을 알아볼 수 있기만 하면 된다.
+~ identify=알아보다
+Sounds easy, right?
+= 쉬워 보인다, 그렇지?
+Not so fast.
+= 아직 이르다.
+* Not so fast=아직 이르다:너무 서둘러 결론 내리지 말라는 말이에요.
+We, as human beings, know a lot about how the world works, and we expect certain things to happen because we have experienced them.
+= 우리 사람은 세상이 어떻게 돌아가는지 많이 알고, 겪어 보았기에 어떤 일이 일어날지 예상한다.
+~ certain=어떤; experienced=겪은
+Computers, on the other hand, do not experience the world like we do.
+= 반면 컴퓨터는 우리처럼 세상을 겪지 않는다.
+* on the other hand=반면에:앞말과 맞서는 다른 면을 말할 때 써요.
+They do not know what “usually” happens and therefore cannot know what is surprising!
+= ‘보통’ 무슨 일이 일어나는지 모르니, 무엇이 뜻밖인지도 알 수 없다!
+~ therefore=그러므로
+
+So how can we teach a computer about the world?
+= 그러면 컴퓨터에게 세상을 어떻게 가르칠 수 있을까?
+
+Artificial intelligence (AI) is the field of computer science that tries to make a computer “think” like a human.
+= 인공 지능(AI)은 컴퓨터가 사람처럼 ‘생각하게’ 하려는 컴퓨터 과학의 한 분야다.
+~ artificial=인공의; intelligence=지능; field=분야
+In the beginning of AI research, computer programmers—people who know how to write instructions for a computer—needed to give the computer very specific rules to get it to do what they wanted.
+= AI 연구 초기에는 프로그래머(컴퓨터에게 줄 지시를 쓸 줄 아는 사람)가, 바라는 일을 시키려면 컴퓨터에 아주 자세한 규칙을 주어야 했다.
+~ research=연구; programmers=프로그래머; instructions=지시; specific=자세한
+Here is an example of this type of rule from the human world: “If a person goes to the doctor with a fever and cough—they should have a corona test.”
+= 사람 세상에서 이런 규칙의 예를 들면 이렇다. “열과 기침이 나서 병원에 간 사람은 코로나 검사를 받아야 한다.”
+~ fever=열; cough=기침
+Recently, programmers have started using an AI sub-field called machine learning.
+= 요즘 프로그래머들은 기계 학습이라는 AI의 한 갈래를 쓰기 시작했다.
+~ recently=요즘; sub-field=작은 분야
+With machine learning, you do not need to give the computer any rules; instead, the computer learns from examples, much like humans do.
+= 기계 학습에서는 컴퓨터에 규칙을 줄 필요가 없다. 대신 컴퓨터는 사람처럼 예를 보고 배운다.
+* much like=~과 아주 비슷하게:much가 비슷한 정도를 힘주어 말해요.
+This type of learning can help a computer identify surprise and humor.
+= 이런 학습은 컴퓨터가 뜻밖의 것과 유머를 알아보는 데 도움이 될 수 있다.
+~ identify=알아보다; humor=유머
+
+Machine learning means that programmers give computers examples, each with a label, or tag, that describes it.
+= 기계 학습에서 프로그래머는 컴퓨터에 예를 주는데, 예마다 그것을 설명하는 이름표, 곧 태그를 단다.
+~ label=이름표; tag=태그; describes=설명하다
+After many examples, the computer learns to identify the examples on its own!
+= 예를 많이 보고 나면 컴퓨터는 스스로 예를 알아보게 된다!
+* on its own=스스로:다른 도움 없이 혼자서라는 말이에요.
+Children learn in a similar way—when a child sees an animal (the example), an adult tells the child what kind of animal it is (the tag).
+= 아이들도 비슷하게 배운다. 아이가 동물(예)을 보면 어른이 그것이 무슨 동물인지(태그) 알려 준다.
+~ similar=비슷한; tag=태그
+With enough examples, the child will learn to identify the animals on his own.
+= 예가 충분히 쌓이면 아이는 스스로 동물을 알아보게 된다.
+~ identify=알아보다
+
+So, can computers learn to understand humor?
+= 그러면 컴퓨터가 유머를 이해하도록 배울 수 있을까?
+~ humor=유머
+Yes, they can!
+= 그렇다, 할 수 있다!
+With machine learning, computers can solve humor problems that were previously considered impossible.
+= 기계 학습으로 컴퓨터는 전에는 불가능하다고 여기던 유머 문제를 풀 수 있다.
+~ solve=풀다; previously=전에; considered=여겨진; impossible=불가능한
+
+# How We Taught a Computer to Get the Joke
+In Professor Dafna Shahaf’s laboratory, researchers study AI, including how to teach computers to understand humor.
+= 다프나 샤하프 교수의 연구실에서는 컴퓨터가 유머를 이해하도록 가르치는 방법을 비롯해 AI를 연구한다.
+~ laboratory=연구실; researchers=연구자; including=~을 포함해
+To do this, we create machine learning models, which you are now familiar with!
+= 이를 위해 우리는 여러분도 이제 아는 기계 학습 모델을 만든다!
+~ create=만들다; models=모델
+* familiar with=~을 잘 아는:사람이 무엇을 안다고 할 때는 with를 써요.
+Professor Shahaf’s first project about computers and humor was based on a contest in an American newspaper called The New Yorker.
+= 샤하프 교수가 컴퓨터와 유머를 주제로 한 첫 연구는 미국 매체 《뉴요커》의 대회를 바탕으로 했다.
+~ project=연구 과제; contest=대회
+In this contest, the newspaper publishes a cartoon without any words, and readers are asked to write a funny caption.
+= 이 대회에서는 글이 없는 만화 한 컷을 싣고, 독자에게 웃기는 설명 글을 써 달라고 한다.
+~ publishes=싣다; cartoon=만화; caption=그림에 붙이는 글
+The reader who comes up with the funniest caption wins.
+= 가장 웃기는 글을 떠올린 독자가 이긴다.
+~ caption=그림에 붙이는 글
+* comes up with=떠올리다:생각이나 답을 만들어 낸다는 말이에요.
+There is a person at the newspaper whose job it is to choose the funniest captions from the thousands that come in every week.
+= 그곳에는 매주 들어오는 수천 편 가운데 가장 웃기는 글을 고르는 일을 맡은 사람이 있다.
+~ captions=그림에 붙이는 글
+Sounds like a fun job, right?
+= 재미있는 일 같지 않은가?
+Turns out it is not, because after a few weeks of reading so many funny captions, nothing seems funny anymore!
+= 알고 보면 그렇지 않다. 몇 주 동안 웃기는 글을 잔뜩 읽고 나면 더는 아무것도 웃기지 않으니까!
+~ captions=그림에 붙이는 글; anymore=더는
+* Turns out=알고 보니:It turns out에서 it을 뺀 입말이에요.
+Could a computer help the newspaper to pick the funniest submission?
+= 컴퓨터가 가장 웃기는 응모작을 고르는 일을 도울 수 있을까?
+~ submission=응모작
+Professor Shahaf gave the computer examples of funny captions, and the computer learned to grade them based on how funny they were.
+= 샤하프 교수는 컴퓨터에 웃기는 글의 예를 주었고, 컴퓨터는 얼마나 웃긴지에 따라 점수를 매기는 법을 배웠다.
+~ grade=점수를 매기다; captions=그림에 붙이는 글
+
+In another project, two researchers in Professor Shahaf’s laboratory—a doctoral student named Chen Shani and a master’s student named Nadav Bornstein—taught a computer to identify funny science projects.
+= 또 다른 연구에서는 샤하프 교수 연구실의 두 연구자, 박사 과정생 첸 샤니와 석사 과정생 나다브 보른스타인이 컴퓨터에 웃기는 과학 연구를 알아보도록 가르쳤다.
+~ laboratory=연구실; doctoral=박사의; identify=알아보다
+* master’s student=석사 과정 학생:master는 여기서 석사 학위예요.
+You read that right—funny science projects!
+= 잘못 읽은 것이 아니다. 웃기는 과학 연구다!
+* You read that right=잘못 읽은 게 아니다:믿기 어려운 말을 한 뒤에 정말이라고 짚어 주는 말이에요.
+This project was based on an award called the Ig Nobel Prize, which is a humorous prize given to scientific studies that “first make people laugh, then make them think.”
+= 이 연구는 이그 노벨상이라는 상을 바탕으로 했다. ‘먼저 사람들을 웃기고, 그다음 생각하게 하는’ 과학 연구에 주는 익살스러운 상이다.
+~ award=상; humorous=익살스러운; prize=상; scientific=과학의
+
+Using machine learning, the researchers taught the computer to pick out funny scientific studies!
+= 연구자들은 기계 학습을 써서 컴퓨터가 웃기는 과학 연구를 골라내도록 가르쳤다!
+~ researchers=연구자; scientific=과학의
+
+Another project, led by Chen Shani together with Amazon, looked at humor and Alexa, Amazon’s virtual voice assistant.
+= 첸 샤니가 아마존과 함께 이끈 또 다른 연구는 유머와, 아마존의 가상 음성 비서 알렉사를 살펴보았다.
+~ led=이끈; virtual=가상의; assistant=비서
+People who use Alexa tend to treat her as if she were a human being, and often try to joke with her.
+= 알렉사를 쓰는 사람들은 알렉사를 사람처럼 대하는 편이고, 자주 농담을 걸려고 한다.
+~ tend=~하는 편이다; treat=대하다; joke=농담하다
+* as if she were a human being=마치 사람인 것처럼:사실이 아닌 것을 빗대므로 were를 써요.
+For example, they might say: “Hi, Alexa, do you want to build a snowman?”
+= 이를테면 이렇게 말한다. “안녕, 알렉사, 같이 눈사람 만들래?”
+~ snowman=눈사람
+The problem is that Alexa and other programs like her are not designed to understand humor, but to help with daily tasks like searching the Internet or reporting the weather.
+= 문제는 알렉사와 그 비슷한 프로그램이 유머를 이해하도록 만든 것이 아니라, 인터넷을 찾거나 날씨를 알려 주는 일상의 일을 도우려고 만든 것이라는 점이다.
+~ designed=설계된; daily=일상의; tasks=일; reporting=알려 주는
+Therefore, they usually do not understand or respond in the right way when someone is joking around with them, and that is no fun!
+= 그래서 누가 농담을 해도 대개 이해하지 못하거나 알맞게 답하지 못하는데, 그러면 재미가 없다!
+~ therefore=그래서; respond=답하다; joking=농담하는
+To teach virtual assistants like Alexa to get the joke, the researchers collected examples of playful queries people ask Alexa, such as “Do you have eyes?;” “Want to go to a movie with me?;” “Order me a million gummy bears;” and more.
+= 알렉사 같은 가상 비서가 농담을 알아듣게 하려고, 연구자들은 사람들이 알렉사에게 하는 장난스러운 질문의 예를 모았다. “너는 눈이 있니?”, “나랑 영화 보러 갈래?”, “곰 젤리 백만 개 주문해 줘.” 같은 것들이다.
+~ virtual=가상의; assistants=비서; collected=모았다; playful=장난스러운; queries=질문
+They used these examples and many more to characterize users’ playfulness, toward automatically detecting it.
+= 그들은 이 예들과 더 많은 예로 쓰는 사람의 장난기가 어떤 모습인지 정리해, 장난기를 저절로 알아채게 하는 데 한 걸음 다가갔다.
+~ characterize=특징을 밝히다; playfulness=장난기; automatically=저절로; detecting=알아채는

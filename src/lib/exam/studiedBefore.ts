@@ -6,6 +6,7 @@ import { noteAllStudied } from "../studied.ts";
 import { lastSolved, readSolved } from "./items.ts";
 import { readMarks } from "./marks.ts";
 import { loadAttempts, studiedIn } from "./opic/store.ts";
+import { readWordStates } from "./words.ts";
 
 /** 장부는 로그아웃해도 이 폰에 남는다 — 한 번만 가져와 다른 계정에 섞이지 않게. */
 const LEDGER_DONE = "studiedLedger.v1";
@@ -19,6 +20,7 @@ export async function bringStudied(): Promise<void> {
   const timeOf = (key: string) => ((marks[key] ?? 0) > 1 ? marks[key]! : 0);
   noteAllStudied([
     ...(["toeic", "toefl"] as const).flatMap((exam) => lastSolved(readSolved(exam)).map(({ id, at }) => ({ kind: "item" as const, id: `${exam}:${id}`, at }))),
+    ...(["toeic", "toefl"] as const).flatMap((exam) => Object.entries(readWordStates(exam)).map(([id, state]) => ({ kind: "word" as const, id, at: state[2] }))),
     ...readScenes().seen.map((id) => ({ kind: "clip" as const, id, at: timeOf(`v:${id}`) })),
     ...readReading().done.map((id) => ({ kind: "read" as const, id, at: timeOf(`r:${id}`) })),
     ...(await loadAttempts()).flatMap(studiedIn),

@@ -83,25 +83,25 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 1분 안팎의 대화 영상 245개로. 지금 볼 영상 그림 하나 → 분야(일상·문제 해결·정보·비즈니스·여행·면접) 고르기 → 작은 묶음 24개의 그림 줄(제목 = 나오는 말 영어 그대로, 본 영상은 ✓) → 영상과 대사 한 화면(줄마다 한국어 해석, 밑줄 표현은 📕 뜻·언제 쓰는 말, 줄을 누르면 그 줄만 재생). 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` | 장면 보기 · 표현 · 역할 맡기 차례 · 다시 볼 표현 · 다른 장면에서 |
+| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 1분 안팎의 대화 영상 245개로. 지금 볼 영상 그림 하나 → 분야(일상·문제 해결·정보·비즈니스·여행·면접) 고르기 → 작은 묶음 24개의 그림 줄(제목 = 나오는 말 영어 그대로, 본 영상은 학습함 표시) → 영상과 대사 한 화면(줄마다 한국어 해석, 강조한 표현은 📕 뜻·언제 쓰는 말, 줄을 누르면 그 줄만 재생). 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` | 장면 보기 · 표현 · 역할 맡기 차례 · 다시 볼 표현 · 다른 장면에서 |
 
 ### 읽기 탭 — 서적·논문
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·그 문장의 해석·분석), 밑줄 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 작품은 표시만 | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` |  |
+| 읽기 `discoverTypeReading` | 영어를 배울 때만 — 저작권이 끝난 책과 CC BY 기사·논문을 짧은 글로. 읽던 글 카드 하나 → [문학 \| 독서 \| 뉴스 \| 논문] 표지 → 수준·주제·단어·문법으로 고르기 → 글 하나(번역은 문단마다, 처음엔 꺼짐). 낱말을 누르면 아래에 작은 사전(뜻·듣기·그 문장의 해석·분석), 강조된 표현은 📕 뜻과 언제 쓰는 말. 책갈피를 누르면 그 문장이 저장한 단어의 예문으로 남고 MY에서 그 자리로 돌아옴. 점수·개수 없음, 다 읽은 글과 작품은 학습함 표시. 뉴스는 서버가 하루 한 편씩 더함(지금은 시험 중이라 안 보임, newsStore.ts NEWS_OPEN) | 1 메인 · 3 AI | `components/reading/ReadingTab.tsx` · `components/reading/Reader.tsx` · `components/reading/WordCard.tsx` · `lib/reading/reading.ts` · `lib/reading/lookup.ts` · `lib/reading/newsText.ts` · `lib/server/newsMake.ts` · `lib/server/newsStore.ts` |  |
 
 ### 시험 탭 — 시험 목록과 시험 화면
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
 | 시험 `examTitle` | 영어를 배울 때만 첫 탭 — 첫 화면 정사각형 카드로 시험 고르기(오픽·토익·토플, 화면이 있는 시험만) → 지금 풀 문제 카드(토익·토플은 실제 문제, 오픽은 글 없이 유형과 [답변 시작] — 누르면 전체 화면으로 풀기 — 토익·토플은 다섯 문제 한 판(지문·소리 하나는 끝까지, 대본과 뜻은 마지막 문제 뒤), 답하면 근거를 칠하고 짧은 주석 📕, 칠한 문장을 누르면 문장 하나 화면, 오픽은 말하고 바로 교정) · 유형별 학습(유형 구조도, 오픽은 유형·주제 고르기) · 실전 모의고사(화면이 있는 시험만) · 기록. 잘함·개수·막대 같은 측정 표시 없음(모의고사 결과와 목표 범위만 예외) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/exam/ExamTab.tsx` · `components/exam/TypeMap.tsx` · `components/exam/ItemPractice.tsx` · `components/exam/SetQuestion.tsx` · `components/exam/NoteTag.tsx` · `components/exam/SentenceScreen.tsx` · `components/exam/SentenceLayer.tsx` · `lib/exam/notes.ts` · `lib/exams.ts` · `lib/exam/kit.ts` · `lib/exam/items.ts` |  |
-| 목표 범위 `examGoal` (화면: 목표 {n}점) | 시험 화면의 카드(지금 TOEIC 700점만) — 그 점수를 목표로 확실히 익힐 항목 63개와 익힌 수 → [문제 풀이]는 다시 물을 때가 된 항목, 그다음 새 항목. 서로 다른 날 서로 다른 문제로 세 번 맞히고 마지막은 7일 이상 뒤여야 확실히 익힘, 틀리면 처음부터, 익힌 것도 30일 뒤 다시. 범위는 points.ts 한 파일 | 1 메인 | `components/exam/GoalScreen.tsx` · `lib/exam/points.ts` · `lib/exam/mastery.ts` |  |
-| 오픽 실전 모의고사 `examMock` (화면: 실전 모의고사) | 유료(무료는 🔒 → 요금제 창) — 1~5회(회차끼리 같은 질문 없음, 난이도 3~6) 또는 내 설문으로 풀기(배경 설문) → 말하기 수준 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(난이도 1~2는 12문항, 3~6은 15문항, 7번 뒤 난이도 다시 고르기, 40분이 되면 끝) → 결과 한 화면: 예상 등급 범위 → 문항 이동 → 발화 분석(말한 글에 고친 말, 사전 이름) → 추천 스크립트(문장마다 상황·사전 주석, 책갈피로 저장) → 같은 질문 재도전. 총평 문장 없음. 문항은 최근 출제 비중(weights.json, 서버가 내줌)대로, 지난 두 번의 주제는 피함. 기록 40개, 녹음 최근 3회는 이 폰에만 | 1 메인 · 4 사람 | `components/exam/opic/OpicExam.tsx` · `components/exam/opic/Mock.tsx` · `lib/exam/opic/mock.ts` · `lib/exam/opic/sets.ts` · `lib/exam/opic/survey.ts` · `lib/exam/opic/question.ts` · `lib/exam/opic/analysis.ts` · `lib/exam/opic/speech.ts` · `lib/exam/opic/rules.ts` · `lib/exam/opic/store.ts` | 오픽 짧은 진단(5문항) |
+| 목표 범위 `examGoal` (화면: 목표 {n}점) | 시험 화면의 카드(지금 TOEIC만, 700·900·990점 고르기) — 그 점수를 목표로 확실히 익힐 항목(63·90·105개) · 단어와 익힌 수 → [문제 풀이]는 다시 물을 때가 된 항목, 그다음 새 항목. 서로 다른 날 서로 다른 문제로 세 번 맞히고 마지막은 7일 이상 뒤여야 확실히 익힘, 틀리면 처음부터, 익힌 것도 30일 뒤 다시. 범위는 points.ts 한 파일. 단어는 예문의 빈칸 고르기 — 처음 맞히면 7일 뒤 한 번 더, 틀리면 다른 날 세 번 | 1 메인 | `components/exam/GoalScreen.tsx` · `components/exam/WordPractice.tsx` · `lib/exam/words.ts` · `lib/exam/points.ts` · `lib/exam/mastery.ts` |  |
+| 오픽 실전 모의고사 `examMock` (화면: 실전 모의고사) | 유료(무료는 🔒 → 요금제 창) — 1~15회(가까운 회차끼리 같은 질문 없음, 난이도 3~6) 또는 내 설문으로 풀기(배경 설문) → 말하기 수준 → 기기 점검 → 연습 문항 → 시작 안내 → 40분 본시험(난이도 1~2는 12문항, 3~6은 15문항, 7번 뒤 난이도 다시 고르기, 40분이 되면 끝) → 결과 한 화면: 예상 등급 범위 → 문항 이동 → 발화 분석(말한 글에 고친 말, 사전 이름) → 추천 스크립트(문장마다 상황·사전 주석, 책갈피로 저장) → 같은 질문 재도전. 총평 문장 없음. 문항은 최근 출제 비중(weights.json, 서버가 내줌)대로, 지난 두 번의 주제는 피함. 기록 40개, 녹음 최근 3회는 이 폰에만 | 1 메인 · 4 사람 | `components/exam/opic/OpicExam.tsx` · `components/exam/opic/Mock.tsx` · `lib/exam/opic/mock.ts` · `lib/exam/opic/sets.ts` · `lib/exam/opic/survey.ts` · `lib/exam/opic/question.ts` · `lib/exam/opic/analysis.ts` · `lib/exam/opic/speech.ts` · `lib/exam/opic/rules.ts` · `lib/exam/opic/store.ts` | 오픽 짧은 진단(5문항) |
 | 오픽 유형 연습 | 분석과 여럿 고르기는 유료(무료는 한 문제를 말하고 내 녹음까지) — 문제 카드나 유형 하나 = 한 문제 말하고 바로 발화 분석 → 추천 스크립트 → 다음 문제. 유형별 학습 한 화면에서 유형 일곱·설문 주제·돌발 주제를 고르고(고른 것 빼고도) 1·3·5·10문항 → 말하기 수준 → 모의고사와 같은 문항 화면·분석. 등급·답한 정도·말한 시간 같은 재는 표시 없음. 기록 50개, 녹음 최근 5회는 이 폰에만 | 1 메인 | `components/exam/opic/Drill.tsx` · `lib/exam/opic/drill.ts` · `lib/exam/opic/kit.ts` | 오픽 골라 연습 시작 칸 · 유형·주제 여러 개 고르기 화면 |
 | 스크립트 `examStudy` | 무료 — 등급 고르기 → 먼저 볼 것(자주 나오는 질문) 또는 유형·주제 → 스크립트 전체(상황 326개, 등급마다) → 문장 하나(뜻 · 듣기 · 분석 · 📕 · 쓸 표현 · 따라 말하기, 점선 자리는 다른 말이나 내 말로). 상황마다 쓸 문장은 그 문장 아래 주석으로. 제목 옆 책갈피로 내 스크립트에 저장하면 같은 화면에서 고치기 · 순서 · 상황 문장 넣기 | 1 메인 | `components/exam/opic/Study.tsx` · `lib/exam/opic/study.ts` · `lib/exam/opic/scripts.ts` |  |
 | 시험 기록 계정 저장 | 로그인하면 푼 문제, 목표 범위에서 익힌 정도, 오픽 결과(답의 글·분석), 내 스크립트, 본 영상, 읽은 글과 읽던 자리, 저장한 단어, 만든 튜터, 한 번 학습한 것과 학습한 날이 계정에 저장돼 다른 기기에서 이어짐 — 녹음은 이 폰에만. 로그인 전 기록은 합쳐지고, 로그아웃하면 계정에 넣은 뒤 이 폰에서 지움 | 1 메인 · 2 My · 3 AI · 4 사람 | `lib/exam/sync.ts` · `lib/exam/records.ts` · `lib/exam/marks.ts` |  |
-| 학습한 것과 학습한 날 | 한 번 학습한 것을 한 가지로 남김 — 문제(답함) · 모의고사(끝냄) · 스크립트(끝까지 듣거나 따라 말함) · 영상(끝까지 봄) · 글(다 읽음) · 통화 상황(통화가 끝남) · 단어·표현·문법(퀴즈로 답함)마다 처음과 마지막 때. 전에 남은 기록에서도 가져오고, 로그인하면 계정에도(두 기기 것을 합침), 기록을 지워도 남음. 지금 보이는 곳은 스크립트 목록과 상황 목록(표시와 날짜) | 1 메인 · 2 My · 3 AI · 4 사람 | `lib/studied.ts` · `lib/useStudied.ts` · `lib/exam/studiedBefore.ts` |  |
+| 학습한 것과 학습한 날 | 한 번 학습한 것을 한 가지로 남김 — 문제(답함) · 모의고사(끝냄) · 스크립트(끝까지 듣거나 따라 말함) · 영상(끝까지 봄) · 글(다 읽음) · 통화 상황(통화가 끝남) · 단어·표현·문법(퀴즈나 목표 범위에서 답함)마다 처음과 마지막 때. 전에 남은 기록에서도 가져오고, 로그인하면 계정에도(두 기기 것을 합침), 기록을 지워도 남음. 지금 보이는 곳은 스크립트 목록과 상황 목록(표시와 날짜) | 1 메인 · 2 My · 3 AI · 4 사람 | `lib/studied.ts` · `lib/useStudied.ts` · `lib/exam/studiedBefore.ts` |  |
 
 ### MY 탭 — 내가 남긴 것 다시 열기
 
@@ -133,7 +133,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 문장분석 | 채팅·통화 돌아보기·영상의 문장 → 분석 시트 | 1 메인 | `components/EnglishAnalysisViewer.tsx` |  |
+| 문장분석 | 채팅·통화 돌아보기·영상·읽기·시험의 문장 → 분석 시트: 문장(낱말을 누르면 그 낱말) → 뜻 → 듣기 → 표현 → 질문. 낱말·표현은 저마다 한 화면(뜻·듣기·저장·그 말에 대한 질문) | 1 메인 | `components/EnglishAnalysisViewer.tsx` | 낱말 범위를 고르는 막대 · 질문 번호 표시 |
 | 표현 시트 | 표현을 누르면 — 뜻·이 문장에서·쓰임 | 1 메인 | `components/ExpressionInsightSheet.tsx` · `components/ExpressionInsightProvider.tsx` |  |
 
 ### 요금·포인트·광고
@@ -238,7 +238,7 @@
 - "쓰기" — `replayType`, `tlWrite`
 - "여행" — `discoverTopicTravel`, `selfUseTravel`
 - "예문" — `dictionaryExample`, `example`
-- "이 문장에서는" — `exploreMeaningHere`, `insightInSentence`
+- "" — `exploreMeaningHere`, `insightInSentence`
 - "읽기" — `discoverOpenRead`, `discoverTypeReading`
 - "자막" — `discoverCaptionsLabel`, `roleplayCaptions`
 - "표현" — `partExpression`, `reportStatExpressions`, `vocabFilterPhrases`

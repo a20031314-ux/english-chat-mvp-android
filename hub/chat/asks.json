@@ -20276,6 +20276,17 @@
       ]
     },
     {
+      "at": "2027-01-01 14:57",
+      "from": "1",
+      "base": "claude/project-thread-qulev4",
+      "head": "c734f51a",
+      "what": "OPIc 모의고사 6~15회",
+      "tabs": [
+        "1"
+      ],
+      "asks": []
+    },
+    {
       "at": "2027-01-01 15:57",
       "from": "2",
       "base": "origin/main",

@@ -1,0 +1,122 @@
+kind: news
+title: Bubble tea: A Taiwanese sip that evolved into a global sensation
+author: Yanne C.
+publisher: Global Voices
+year: 2024
+url: https://globalvoices.org/2024/05/21/bubble-tea-a-taiwanese-sip-that-evolved-into-a-global-sensation/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: modal participle clause
+date: 2024-05-21
+
+#
+Have you ever tried bubble tea — a beverage that seems to have endless possibilities?
+= 가능성이 끝이 없어 보이는 음료, 버블티를 마셔 본 적이 있는가?
+~ beverage=음료; endless=끝없는; possibilities=가능성
+Do you know that the original bubble tea actually had no “pearls” in it but only, well, bubbles — or, foam, to be more accurate?
+= 본래의 버블티에는 사실 ‘펄’이 없고 그저 거품, 더 정확히 말하면 포말만 있었다는 것을 아는가?
+~ original=본래의; pearls=(버블티의) 펄, 진주; foam=거품
+* to be more accurate=더 정확히 말하면:방금 한 말을 더 알맞은 말로 고칠 때 써요.
+
+Tea’s history in Taiwan can be traced back to the 18th century.
+= 대만 차의 역사는 18세기로 거슬러 올라간다.
+~ century=세기
+* traced back to=~까지 거슬러 올라가는:시작이 언제, 어디인지 밝힐 때 써요.
+Traditionally, tea is enjoyed warm, involving multiple tools and equipment — and is hence referred to as “old men’s tea” (老人茶), meaning only the elderly would have the time for a cup of tea made this way.
+= 전통적으로 차는 여러 도구와 기구를 써서 따뜻하게 마신다. 그래서 ‘노인차’라고 불리는데, 이렇게 우린 차를 마실 시간이 있는 사람은 노인뿐이라는 뜻이다.
+~ traditionally=전통적으로; involving=필요로 하는; multiple=여럿의; equipment=기구; hence=그래서; elderly=노인들
+Bubble tea, on the other hand, breathed a new life into Taiwan’s tea traditions and changed the tea landscape forever.
+= 반면 버블티는 대만의 차 전통에 새 숨을 불어넣고 차의 세계를 영영 바꾸어 놓았다.
+~ landscape=풍경, 판도; forever=영원히
+* on the other hand=반면에:앞의 것과 다른 쪽 이야기를 꺼낼 때 써요.
+* breathed a new life into=~에 새 숨을 불어넣었다:낡거나 시들해진 것을 다시 살아나게 한다는 말이에요.
+The story of its genesis, however, remains an unsettled case buried in time.
+= 그러나 그것이 어떻게 태어났는지는 시간 속에 묻힌 채 풀리지 않은 사건으로 남아 있다.
+~ genesis=탄생; remains=남아 있다; unsettled=해결되지 않은; buried=묻힌
+
+It is widely believed that bubble tea was born in Taichung, in the middle part of Taiwan, at a teahouse named Chun Shui Tang (春水堂).
+= 버블티는 대만 중부 타이중의 춘수당이라는 찻집에서 태어났다고 널리 알려져 있다.
+~ widely=널리; teahouse=찻집
+As the story goes, its founder, Liu Han-Chieh, got his inspiration from seeing a barista making iced coffee with a shaker during a visit to Japan.
+= 전하는 이야기로는 창업자 류한제가 일본에 갔을 때 바리스타가 셰이커로 아이스커피를 만드는 것을 보고 영감을 얻었다고 한다.
+~ founder=창업자; inspiration=영감; shaker=흔드는 통
+* As the story goes=전하는 이야기로는:사실인지는 몰라도 그렇게 들었다고 할 때 써요.
+A few years later, in 1983, when Liu opened his own teashop, he started selling this hand-shaken iced tea — made with black tea, syrup, and ice only.
+= 몇 해 뒤인 1983년, 자기 찻집을 연 류는 손으로 흔들어 만든 이 아이스티를 팔기 시작했다. 재료는 홍차와 시럽, 얼음뿐이었다.
+~ syrup=시럽; hand-shaken=손으로 흔든
+This beverage, topped with delicate frothy bubbles from the shaking process, was indeed the original bubble tea.
+= 흔드는 동안 생긴 고운 거품이 위에 얹힌 이 음료가 바로 본래의 버블티였다.
+~ delicate=고운; frothy=거품이 이는; process=과정; indeed=정말로
+* topped with=위에 ~을 얹은:음식 위에 무엇을 올렸는지 말할 때 써요.
+Liu further encouraged his staff to brainstorm on what could go into the tea.
+= 류는 나아가 직원들에게 차에 무엇을 넣을 수 있을지 생각을 모아 보라고 했다.
+~ further=더 나아가; encouraged=북돋웠다; staff=직원; brainstorm=생각을 쏟아 내다
+It was Lin Hsiu Hui, a manager of Chun Shui Tang, who came up with the first glass of pearl milk tea by adding tapioca balls to the drink.
+= 음료에 타피오카 알갱이를 넣어 첫 펄 밀크티를 만들어 낸 사람은 춘수당의 관리자 린슈후이였다.
+~ manager=관리자; tapioca=타피오카; adding=넣음
+* came up with=생각해 냈다:새 생각이나 방법을 떠올렸을 때 써요.
+Voilà!
+= 짜잔!
+~ Voilà=자, 보세요(프랑스어에서 온 말)
+A new trend was started.
+= 새로운 유행이 시작되었다.
+~ trend=유행
+
+The other prevailing birth story suggests, however, that the original bubble tea was created in the southern city of Tainan by a mixologist named Chang Fan Shu, pushing its birth date as early as the 1940s.
+= 그러나 널리 퍼진 또 다른 탄생 이야기에서는 본래의 버블티가 남부 도시 타이난에서 장판수라는 음료 기술자의 손에 만들어졌다고 하며, 탄생 시기를 1940년대까지 앞당긴다.
+~ prevailing=널리 퍼진; suggests=시사하다; mixologist=음료를 섞어 만드는 전문가
+* as early as=이르게는 ~에:생각보다 이르다는 느낌을 담아 때를 말해요.
+Chang, a former employee at a local izakaya in the Japanese Rule era, applied his drink-blending skills to black tea-making and there was born the foamy iced beverage that soon became popular.
+= 일제 강점기에 현지 이자카야에서 일했던 장은 음료 섞는 솜씨를 홍차 만들기에 썼고, 그렇게 태어난 거품 이는 찬 음료는 곧 인기를 끌었다.
+~ former=예전의; employee=직원; era=시대; applied=적용했다; foamy=거품이 이는
+It was not until decades later, in 1986, that someone thought of incorporating those little chewy pearls into the beverage, taking it to another level.
+= 그 작고 쫄깃한 펄을 음료에 넣을 생각을 누군가 해낸 것은 수십 년이 지난 1986년이었고, 음료는 한 단계 더 올라섰다.
+~ decades=수십 년; incorporating=넣는; chewy=쫄깃한
+* It was not until decades later=수십 년이 지나서야:It was not until ~ that은 그때가 되어서야 비로소 일어났다는 말이에요.
+* to another level=한 단계 위로:훨씬 좋아졌다는 편한 말이에요.
+The man who claimed to have invented the pearl milk tea was Tu Tsong-He, owner of the Hanlin Tea Room (翰林茶館).
+= 펄 밀크티를 발명했다고 주장한 사람은 한린 찻집 주인 투쭝허였다.
+~ claimed=주장했다; invented=발명한; owner=주인
+Seeking a way to “increase the value of his drink,” Tu experimented with pairing his tea with the white tapioca pearls he came across in a local market — there goes the Tainan version of a birth story to the beloved beverage.
+= ‘음료의 가치를 높일’ 방법을 찾던 투는 동네 시장에서 우연히 본 흰 타피오카 펄을 차와 짝지어 보았다. 이것이 사랑받는 이 음료의 타이난판 탄생 이야기다.
+~ seeking=찾는; value=가치; experimented=실험했다; pairing=짝지음; beloved=사랑받는
+* came across=우연히 보았다:찾던 것이 아닌데 마주쳤을 때 써요.
+
+#
+Now, which story do you like the best?
+= 자, 어느 이야기가 가장 마음에 드는가?
+In 2019, after a 10-year-long lawsuit between Chun Shui Tang and the Hanlin Tea Room, the court finally ruled that it was “irrelevant” to argue over who invented the beverage “because bubble tea [was] not a patented product.”
+= 2019년, 춘수당과 한린 찻집의 10년에 걸친 소송 끝에 법원은 마침내 “버블티는 특허 제품이 아니기 때문에” 누가 이 음료를 발명했는지 다투는 것은 “의미가 없다”고 판결했다.
+~ lawsuit=소송; court=법원; ruled=판결했다; irrelevant=상관없는; patented=특허를 받은
+* argue over=~을 두고 다투다:무엇 때문에 다투는지 over 뒤에 써요.
+Lin (from Chun Shui Tang) admitted in an interview that they “weren’t thinking of patents” at the time; Tu, on the other hand, commented that it was a “battle for truth” and that consumers could be the judge.
+= 춘수당의 린은 인터뷰에서 그때는 “특허를 생각하지 못했다”고 인정했다. 반면 투는 이것이 “진실을 위한 싸움”이었으며 판단은 소비자의 몫이라고 말했다.
+~ admitted=인정했다; patents=특허; truth=진실; consumers=소비자; judge=판단하는 사람
+As dissatisfying to the stakeholders as it may be, this ruling possibly contributed to the quick spreading of bubble tea across the island — because anyone gets to make the drink now.
+= 당사자들에게는 아쉬울지 몰라도, 이 판결은 버블티가 섬 전체로 빠르게 퍼지는 데 보탬이 되었을 것이다. 이제 누구나 만들 수 있게 되었으니까.
+~ dissatisfying=만족스럽지 못한; stakeholders=이해관계자; ruling=판결; possibly=아마
+* contributed to=~에 보탬이 되었다:어떤 결과가 생기는 데 한몫했다는 말이에요.
+
+In the 1990s, bubble tea gradually found its way overseas, from neighboring Asian countries to other parts of the world.
+= 1990년대에 버블티는 이웃 아시아 나라에서 시작해 세계 곳곳으로 차츰 퍼져 나갔다.
+~ gradually=차츰; overseas=해외로; neighboring=이웃한
+* found its way=흘러 들어갔다:일부러 보내지 않았는데 어느새 거기까지 갔다는 느낌이에요.
+Its highly customizable nature not only lends itself to creativity but allows room for adaptation to meet the tastes of its audience worldwide.
+= 입맛대로 바꾸기 쉬운 성격 덕분에 창의력을 펼치기 좋을 뿐 아니라, 세계 손님들의 입맛에 맞게 바꿀 여지도 있다.
+~ customizable=맞춤으로 바꿀 수 있는; creativity=창의력; adaptation=맞추어 바꿈; audience=손님, 대상
+* lends itself to=~에 알맞다:성질이 어떤 쓰임에 잘 맞는다는 말이에요.
+Once a novelty drink, bubble tea has come to be a staple in Australia.
+= 한때 신기한 음료였던 버블티는 호주에서 늘 마시는 음료가 되었다.
+~ novelty=새롭고 신기한 것; staple=늘 먹고 쓰는 것
+In Singapore, people have also grown so fond of bubble tea that it starts to bear sentimental values in their lives.
+= 싱가포르에서도 사람들이 버블티를 무척 좋아하게 되어, 이 음료는 삶에서 애틋한 의미까지 지니기 시작했다.
+~ bear=지니다; sentimental=정이 깃든
+* grown so fond of=~을 무척 좋아하게 된:grow fond of는 시간이 지나면서 점점 정이 든다는 말이에요.
+On normal days, it serves as a social experience where people get to express themselves and connect with one another; in times of crisis, it doubles as a comfort food, providing a sense of control through challenging moments.
+= 평소에는 자기를 표현하고 서로 이어지는 어울림의 자리가 되고, 힘든 때에는 위로가 되는 음식으로서 버거운 순간을 헤쳐 나갈 힘을 준다.
+~ express=표현하다; connect=이어지다; crisis=위기; challenging=힘든
+* doubles as=~ 구실도 하다:한 가지가 다른 쓰임까지 겸할 때 써요.
+* comfort food=위로가 되는 음식:먹으면 마음이 편해지는 익숙한 음식을 말해요.

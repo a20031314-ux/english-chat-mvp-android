@@ -27,6 +27,7 @@ const PATHS = {
   plus: "M12 5v14M5 12h14",
   trash: "M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7M10.500 10.500v5.500M13.500 10.500v5.500",
   edit: "m14.500 5.500 4 4L8.500 19.500l-4.500.5.5-4.500ZM12.500 7.500l4 4",
+  send: "M12 19.500v-15M5.500 11 12 4.500 18.500 11",
   check: "m5.500 12.500 4.200 4.200L18.500 7.500",
   lock: "M7.500 10.500h9a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-5.500a2 2 0 0 1 2-2ZM8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500",
   phone: "M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 6.200 2 2 0 0 1 6.500 4Z",
@@ -88,11 +89,32 @@ export function MarkKey({ marks }: { marks: readonly { mark: Mark; name: string 
   );
 }
 
-/** 다른 화면으로 들어가는 줄 — 이름 하나, 끝에 › 하나. 유료면 › 자리에 자물쇠. 상태가 있으면 이름 앞에 표시(StateMark). */
-export function GoRow({ label, mark, locked = false, lang, onClick, ...data }: { label: ReactNode; mark?: ReactNode; locked?: boolean; lang?: string; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
+/** 문장 속의 표현 — 글자 뒤의 옅은 강조. 밑줄을 쓰지 않는다(사용자 2027-01-01). */
+export const EXPRESSION_MARK = "rounded-lg box-decoration-clone bg-warn/20 px-0.5";
+
+/** 한 번 학습한 것의 이름·제목 글자 — 흐리게. 늘 LearnedMark와 같이 쓴다. */
+export const LEARNED_TEXT = "text-slate-400";
+
+/**
+ * 한 번 학습한 것 — 단어·문제·영상·글 어디서나 이 초록 체크 하나(사용자 2027-01-01 "한번 학습한것들은 다 표시해줘").
+ * 뜻은 "한 번 학습했다"뿐이다. 맞았는지, 몇 번 했는지, 얼마나 아는지는 담지 않는다. label은 늘 `ui.learnedMark`.
+ * small은 낱말처럼 촘촘한 목록에, 그림 위에는 className으로 자리만 준다.
+ */
+export function LearnedMark({ label, small = false, className = "" }: { label: string; small?: boolean; className?: string }) {
   return (
-    <button type="button" {...data} onClick={onClick} className="flex min-h-14 w-full items-center gap-3 border-b border-line py-2.5 text-start text-chat font-semibold text-ink last:border-b-0 hover:text-white">
-      {mark}
+    <span role="img" aria-label={label} data-learned className={`grid shrink-0 place-items-center rounded-full bg-good text-canvas ${small ? "size-5" : "size-7"} ${className}`}>
+      <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className={small ? "size-3.5" : "size-5"}>
+        <path d="m6 12.5 4 4 8-9" />
+      </svg>
+    </span>
+  );
+}
+
+/** 다른 화면으로 들어가는 줄 — 이름 하나, 끝에 › 하나. 유료면 › 자리에 자물쇠. 상태가 있으면 이름 앞에 표시(StateMark). */
+export function GoRow({ label, mark, learned, locked = false, lang, onClick, ...data }: { label: ReactNode; mark?: ReactNode; /** 한 번 학습한 줄이면 `ui.learnedMark` — 앞에 초록 체크, 글자는 흐리게. */ learned?: string; locked?: boolean; lang?: string; onClick: () => void; [key: `data-${string}`]: string | number | boolean | undefined }) {
+  return (
+    <button type="button" {...data} onClick={onClick} className={`flex min-h-14 w-full items-center gap-3 border-b border-line py-2.5 text-start text-chat font-semibold last:border-b-0 hover:text-white ${learned ? LEARNED_TEXT : "text-ink"}`}>
+      {learned ? <LearnedMark label={learned} /> : mark}
       <span lang={lang} dir={lang ? "ltr" : "auto"} className="min-w-0 flex-1">{label}</span>
       <LineIcon name={locked ? "lock" : "go"} className={`size-5 ${locked ? "text-warn" : "text-slate-400"}`} />
     </button>

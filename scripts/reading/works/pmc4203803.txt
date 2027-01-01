@@ -1,0 +1,102 @@
+kind: paper
+title: The Paradox of Music-Evoked Sadness: An Online Survey
+author: Liila Taruffi, Stefan Koelsch
+year: 2014
+source: PLoS One
+url: https://doi.org/10.1371/journal.pone.0110490
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 2
+topic: mind
+words: basic
+grammar: clause verbal participle
+
+# Abstract
+This study explores listeners’ experience of music-evoked sadness.
+= 이 연구는 음악이 불러일으키는 슬픔을 듣는 사람이 어떻게 겪는지 살핀다.
+~ explores=살피다; music-evoked=음악이 불러일으킨; sadness=슬픔
+Sadness is typically assumed to be undesirable and is therefore usually avoided in everyday life.
+= 슬픔은 보통 바람직하지 않다고 여겨져, 일상에서는 대개 피한다.
+~ typically=보통; assumed=여겨지는; undesirable=바람직하지 않은; avoided=피하는
+Yet the question remains: Why do people seek and appreciate sadness in music?
+= 그래도 물음은 남는다. 사람들은 왜 음악에서는 슬픔을 찾고 즐기는가?
+~ remains=남다; seek=찾다; appreciate=(가치를 알고) 즐기다
+We present findings from an online survey with both Western and Eastern participants (N = 772).
+= 우리는 서양과 동양의 참가자 772명에게 한 온라인 설문의 결과를 내놓는다.
+~ present=내놓다; findings=알아낸 것; survey=설문 조사; participants=참가자
+* N = 772=참가자 수 772명:논문에서 N은 조사한 사람이나 자료의 수예요.
+The survey investigates the rewarding aspects of music-evoked sadness, as well as the relative contribution of listener characteristics and situational factors to the appreciation of sad music.
+= 이 설문은 음악이 불러일으킨 슬픔의 좋은 점과, 듣는 사람의 특성과 상황이 슬픈 음악을 즐기는 데 저마다 얼마나 이바지하는지를 조사한다.
+~ investigates=조사하다; rewarding=보람 있는; aspects=면; relative=상대적인; contribution=이바지; characteristics=특성; situational=상황의; factors=요인; appreciation=즐김
+The survey also examines the different principles through which sadness is evoked by music, and their interaction with personality traits.
+= 또한 음악이 슬픔을 불러일으키는 여러 원리와, 그 원리가 성격 특성과 서로 어떻게 작용하는지도 살펴본다.
+~ examines=살펴보다; principles=원리; evoked=불러일으켜진; interaction=상호 작용; personality=성격; traits=특성
+Results show 4 different rewards of music-evoked sadness: reward of imagination, emotion regulation, empathy, and no “real-life” implications.
+= 결과를 보면 음악이 불러일으킨 슬픔에는 네 가지 보상이 있다. 상상, 감정 조절, 공감, 그리고 ‘실제 삶’에 미치는 영향이 없다는 점이다.
+~ rewards=보상; reward=보상; imagination=상상; emotion=감정; regulation=조절; empathy=공감; implications=(뒤따르는) 영향
+Moreover, appreciation of sad music follows a mood-congruent fashion and is greater among individuals with high empathy and low emotional stability.
+= 게다가 슬픈 음악을 즐기는 정도는 기분과 맞아떨어지며, 공감을 잘하고 감정이 덜 안정된 사람일수록 더 크다.
+~ moreover=게다가; appreciation=즐김; fashion=방식; empathy=공감; stability=안정성
+* mood-congruent=기분과 맞아떨어지는:슬플 때 슬픈 음악이 더 와닿는 것처럼 기분과 일치한다는 말이에요.
+Surprisingly, nostalgia rather than sadness is the most frequent emotion evoked by sad music.
+= 놀랍게도 슬픈 음악이 가장 자주 불러일으키는 감정은 슬픔이 아니라 그리움이다.
+~ surprisingly=놀랍게도; nostalgia=지난날에 대한 그리움; frequent=잦은; evoked=불러일으켜진
+Correspondingly, memory was rated as the most important principle through which sadness is evoked.
+= 그에 걸맞게, 슬픔이 일어나는 가장 중요한 원리로는 기억이 꼽혔다.
+~ correspondingly=그에 걸맞게; memory=기억; rated=평가된; principle=원리
+Finally, the trait empathy contributes to the evocation of sadness via contagion, appraisal, and by engaging social functions.
+= 마지막으로 공감하는 성향은 감정의 전염, 평가, 그리고 사회적 기능의 작동을 통해 슬픔을 불러일으키는 데 이바지한다.
+~ trait=특성; contributes=이바지하다; evocation=불러일으킴; contagion=(감정의) 전염; appraisal=(상황에 대한) 평가; engaging=작동시키는
+The present findings indicate that emotional responses to sad music are multifaceted, are modulated by empathy, and are linked with a multidimensional experience of pleasure.
+= 이번 결과는 슬픈 음악에 대한 감정 반응이 여러 면을 지니고, 공감에 따라 달라지며, 여러 갈래의 즐거움과 이어져 있음을 보여 준다.
+~ indicate=보여 주다; emotional=감정의; responses=반응; multifaceted=여러 면을 지닌; modulated=조절되는; linked=이어진; multidimensional=여러 차원의; pleasure=즐거움
+These results were corroborated by a follow-up survey on happy music, which indicated differences between the emotional experiences resulting from listening to sad versus happy music.
+= 이 결과는 즐거운 음악을 다룬 후속 설문에서도 뒷받침되었다. 그 설문은 슬픈 음악을 들을 때와 즐거운 음악을 들을 때의 감정 경험이 다르다는 것을 보여 주었다.
+~ corroborated=뒷받침된; indicated=보여 주었다; versus=~과 비교해
+* follow-up survey=후속 설문:앞선 조사를 이어서 하는 조사예요.
+This is the first comprehensive survey of music-evoked sadness, revealing that listening to sad music can lead to beneficial emotional effects such as regulation of negative emotion and mood as well as consolation.
+= 이것은 음악이 불러일으키는 슬픔을 폭넓게 다룬 첫 설문으로, 슬픈 음악을 들으면 위로를 얻을 뿐 아니라 나쁜 감정과 기분이 조절되는 이로운 효과가 있을 수 있음을 드러낸다.
+~ comprehensive=폭넓은; revealing=드러내는; beneficial=이로운; effects=효과; negative=나쁜, 부정적인; consolation=위로
+Such beneficial emotional effects constitute the prime motivations for engaging with sad music in everyday life.
+= 이런 이로운 감정 효과가 일상에서 슬픈 음악을 듣는 가장 큰 까닭이다.
+~ constitute=이루다; prime=으뜸가는; motivations=동기; engaging=~과 가까이하는
+
+# Conclusions
+The fact that people seek and appreciate sadness in music may appear paradoxical, given the strong popular and scientific emphasis on happiness as a source of personal well-being.
+= 행복이 개인 안녕의 원천이라고 대중도 과학도 크게 강조하는 것을 생각하면, 사람들이 음악에서 슬픔을 찾고 즐긴다는 사실은 모순처럼 보일 수 있다.
+~ appreciate=즐기다; paradoxical=모순되어 보이는; emphasis=강조; happiness=행복; source=원천; well-being=안녕
+The present study demonstrates that for many individuals, listening to sad music can actually lead to beneficial emotional effects.
+= 이 연구는 많은 사람에게 슬픈 음악 듣기가 실제로 이로운 감정 효과를 줄 수 있음을 보여 준다.
+~ demonstrates=보여 주다; individuals=사람, 개인; beneficial=이로운; effects=효과
+Our findings are important for four reasons.
+= 우리의 결과는 네 가지 까닭에서 중요하다.
+~ findings=알아낸 것
+First, the findings (using two large internet samples of participants) reveal sad music’s potential for regulating negative moods and emotions as well as for providing consolation.
+= 첫째, (인터넷으로 모은 큰 참가자 집단 둘에서 나온) 이 결과는 슬픈 음악이 나쁜 기분과 감정을 조절하고 위로를 줄 힘이 있음을 드러낸다.
+~ samples=표본; reveal=드러내다; potential=잠재력; regulating=조절하는; consolation=위로
+In particular, the consolatory and comforting effects are likely to be unique features of sad music, as suggested by the comparison between the uses and functions of listening to sad versus happy music.
+= 특히 슬픈 음악과 즐거운 음악을 듣는 쓰임과 기능을 견주어 보면, 위로하고 달래는 효과는 슬픈 음악만의 특징일 가능성이 크다.
+~ consolatory=위로하는; comforting=달래 주는; unique=고유한; features=특징; comparison=비교; functions=기능
+* In particular=특히:앞말 가운데 하나를 콕 집어 말할 때 써요.
+Second, the results draw a comprehensive picture of situational factors of exposure and personality traits that contribute to the appreciation of sad music.
+= 둘째, 결과는 슬픈 음악을 즐기는 데 이바지하는 상황 요인과 성격 특성을 폭넓게 그려 보인다.
+~ comprehensive=폭넓은; situational=상황의; factors=요인; exposure=접함; traits=특성; contribute=이바지하다
+In particular, the appreciation of sad music is enhanced when listeners are experiencing emotional distress, as well as among individuals with high empathy and low emotional stability.
+= 특히 슬픈 음악을 즐기는 마음은 듣는 사람이 감정적으로 힘들 때, 그리고 공감을 잘하고 감정이 덜 안정된 사람에게서 더 커진다.
+~ enhanced=더 커진; distress=괴로움; empathy=공감; stability=안정성
+Third, our results unveil psychological mechanisms underlying the evocation of sadness by music, showing that memory-related processes are central in music-evoked sadness.
+= 셋째, 결과는 음악이 슬픔을 불러일으키는 심리 작용을 밝혀, 기억과 관련된 과정이 그 중심에 있음을 보여 준다.
+~ unveil=밝히다; psychological=심리의; mechanisms=작용 방식; underlying=바탕에 있는; evocation=불러일으킴; memory-related=기억과 관련된; processes=과정; central=중심이 되는
+Fourth, our findings contribute to the discussion surrounding the paradox of music-evoked sadness by providing the first empirical evidence that music-evoked sadness is related to a multidimensional experience of reward: Music-evoked sadness can be appreciated not only as an aesthetic abstract reward (due to the engagement of imaginative processes or the lack of “real-life” implications), but also plays a role in well-being, by providing consolation as well as by regulating negative moods and emotions.
+= 넷째, 우리의 결과는 음악이 불러일으킨 슬픔이 여러 갈래의 보상 경험과 관련된다는 첫 실증 근거를 내놓아, 이 슬픔의 역설을 둘러싼 논의에 이바지한다. 이 슬픔은 (상상이 작동하거나 ‘실제 삶’에 미치는 영향이 없어서) 미적이고 추상적인 보상으로 즐길 수 있을 뿐 아니라, 위로를 주고 나쁜 기분과 감정을 조절해 안녕에도 한몫한다.
+~ paradox=역설; empirical=실증의; evidence=근거; aesthetic=미적인; abstract=추상적인; engagement=작동; imaginative=상상의; lack=없음; implications=영향; consolation=위로; regulating=조절하는
+* plays a role in=~에 한몫하다:어떤 일에 영향을 준다는 말이에요.
+In particular, the results from the follow-up survey on happy music suggest that two out of the four identified rewards, the reward of no “real-life” implications and the reward of empathy, are rewarding experiences derived from listening to sad music, but not happy music (although rewarding experiences derived from listening to other types of music remain to be specified in future research).
+= 특히 즐거운 음악을 다룬 후속 설문의 결과는, 찾아낸 네 보상 가운데 둘, 곧 ‘실제 삶’에 미치는 영향이 없다는 보상과 공감의 보상이 즐거운 음악이 아니라 슬픈 음악에서 얻는 경험임을 내비친다(다만 다른 음악에서 얻는 보상은 앞으로의 연구에서 밝혀야 한다).
+~ identified=찾아낸; derived=~에서 얻은; specified=분명히 밝혀진; rewarding=보람 있는
+We hope that this study will lead to a deeper understanding of music-evoked sadness and will spur further research into the relationship between sadness and pleasure, particularly in the domain of music-therapeutic applications.
+= 이 연구가 음악이 불러일으키는 슬픔을 더 깊이 이해하게 하고, 특히 음악 치료 분야에서 슬픔과 즐거움의 관계를 다루는 연구를 북돋우기를 바란다.
+~ spur=북돋우다; relationship=관계; domain=분야; music-therapeutic=음악 치료의; applications=적용
+Potential implications include the development of music interventions designed to improve health and well-being in healthy subjects as well as in the treatment of psychiatric disorders.
+= 건강한 사람의 건강과 안녕을 높이거나 정신 질환을 치료하도록 설계한 음악 활동을 개발하는 데에도 쓰일 수 있다.
+~ potential=가능한; interventions=(돕기 위한) 개입; subjects=연구 대상자; treatment=치료; psychiatric=정신과의; disorders=질환

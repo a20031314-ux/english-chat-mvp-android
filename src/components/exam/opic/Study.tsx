@@ -1,6 +1,6 @@
 "use client";
 
-import { GoRow, INLINE_BUTTON, IconButton, StateMark, ViewTabs } from "@/components/Controls";
+import { GoRow, INLINE_BUTTON, IconButton, ViewTabs } from "@/components/Controls";
 import { Line, SwapLine, SwapPanel, optionsOf } from "@/components/exam/opic/SwapLine";
 import { SentenceBody } from "@/components/exam/SentenceScreen";
 import { useEffect, useState, type ReactNode } from "react";
@@ -251,12 +251,12 @@ function ModelRows({ ui, locale, models, onModel }: { ui: UICopy; locale: ExamSc
       {models.map((model) => (
         <GoRow
           key={model.id}
-          mark={studied("script", model.id) ? <StateMark mark="full" /> : undefined}
+          learned={studied("script", model.id) ? ui.learnedMark : undefined}
           data-study-model={model.id}
           onClick={() => onModel(model)}
           label={
             <span className="flex flex-col gap-0.5 font-normal">
-              <span className="text-meta text-slate-400">{[dayOf(model), baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
+              <span className="text-note text-slate-400">{[dayOf(model), baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
               <span lang="en" dir="ltr" className="line-clamp-2 text-body leading-relaxed">{model.question.replace(/^Here is a situation for you to act out\. /, "")}</span>
             </span>
           }

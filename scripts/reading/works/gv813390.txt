@@ -1,0 +1,137 @@
+kind: news
+title: Differences in tea culture in Azerbaijan and Turkey
+author: Arzu Geybullayeva
+publisher: Global Voices
+year: 2024
+url: https://globalvoices.org/2024/05/24/differences-in-tea-culture-in-azerbaijan-and-turkey/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: clause compare verbal
+date: 2024-05-24
+
+#
+One of the first things I noticed when I tasted Turkish tea for the very first time ages ago was how bitter it was.
+= 아주 오래전 튀르키예 차를 처음 맛보았을 때 가장 먼저 느낀 것 가운데 하나는 차가 무척 쓰다는 것이었다.
+~ noticed=알아챘다; tasted=맛보았다; bitter=쓴
+* for the very first time=난생처음으로:very를 넣어 정말 처음이라는 것을 힘주어 말해요.
+Now, having spent some 20 years living in this country, I always ask two things when ordering tea here — whether it has been freshly brewed, and whether they can make it lighter.
+= 이 나라에서 20년쯤 산 지금, 나는 여기서 차를 시킬 때 늘 두 가지를 묻는다. 갓 우린 차인지, 그리고 더 연하게 해 줄 수 있는지.
+~ ordering=주문할 때; freshly=갓; brewed=우려낸; lighter=더 연한
+Otherwise, the taste is too bitter for me.
+= 그러지 않으면 내게는 맛이 너무 쓰다.
+~ otherwise=그러지 않으면
+Back home, in Azerbaijan, the tea is bright and light.
+= 고향 아제르바이잔의 차는 맑고 연하다.
+~ bright=맑은, 밝은
+* Back home=고향에서는:떠나온 고향이나 고국 이야기를 꺼낼 때 써요.
+The tea leaves are also much bigger.
+= 찻잎도 훨씬 크다.
+~ leaves=잎
+In fact, the whole tea culture, from brewing to serving, is vastly different.
+= 사실 우리는 것부터 내는 것까지 차 문화 전체가 아주 다르다.
+~ whole=전체의; vastly=엄청나게
+* In fact=사실:앞말보다 더 나아간 이야기를 덧붙일 때 써요.
+
+In Azerbaijan, the process starts with boiling water.
+= 아제르바이잔에서는 물을 끓이는 것부터 시작한다.
+~ process=과정; boiling=끓이는
+Once the water is boiled, a ceramic teapot is rinsed with freshly boiled water.
+= 물이 끓으면 갓 끓인 물로 도자기 찻주전자를 헹군다.
+~ ceramic=도자기의; teapot=찻주전자; rinsed=헹궈진
+Next, come tea leaves—the amount depends on how many portions you're preparing.
+= 다음은 찻잎이다. 양은 몇 잔을 준비하느냐에 달려 있다.
+~ amount=양; portions=1인분
+* depends on=~에 달려 있다:조건에 따라 달라진다고 말할 때 써요.
+A generous spoonful of tea leaves (or more, depending on the number of guests) goes into the teapot.
+= 찻잎을 넉넉히 한 숟가락(손님 수에 따라 더) 찻주전자에 넣는다.
+~ generous=넉넉한; spoonful=한 숟가락
+The next step is adding the freshly boiled hot water and leaving the teapot on low heat on the stovetop.
+= 그다음에는 갓 끓인 뜨거운 물을 붓고 찻주전자를 가스레인지의 약한 불 위에 올려 둔다.
+~ adding=더하는; stovetop=가스레인지 윗면
+* on low heat=약한 불에:센 불은 on high heat라고 해요.
+
+The magic is in not missing the boiling point, which requires checking the teapot regularly.
+= 비결은 끓기 시작하는 때를 놓치지 않는 것이고, 그러려면 찻주전자를 자주 살펴야 한다.
+~ missing=놓치는; requires=필요로 하다; regularly=자주, 규칙적으로
+* boiling point=끓는점:액체가 끓기 시작하는 온도나 때를 말해요.
+The tea has brewed once all the leaves start floating on the surface.
+= 찻잎이 모두 물 위로 떠오르기 시작하면 차가 다 우러난 것이다.
+~ floating=떠 있는; surface=표면
+
+The freshly brewed tea is then poured into a special tea glass (depending on how strong guests prefer their tea), and filled about halfway.
+= 그런 다음 갓 우린 차를 (손님이 좋아하는 진하기에 맞추어) 전용 찻잔에 반쯤 따른다.
+~ poured=따라진; prefer=더 좋아하다; halfway=반쯤
+You top up the rest of the glass with plain boiled water.
+= 잔의 나머지는 끓인 맹물로 채운다.
+~ rest=나머지; plain=아무것도 섞지 않은
+* top up=가득 채우다:모자란 만큼 더 부어 채울 때 써요. 휴대폰 요금을 충전할 때도 이 말을 써요.
+But in Azerbaijan, we rarely drink tea just by itself, and a glass of tea is often accompanied by a treat — usually anything from dried fruit and nuts to sweets.
+= 그러나 아제르바이잔에서는 차만 마시는 일이 드물고, 차 한 잔에는 흔히 간식이 따라 나온다. 보통 말린 과일과 견과에서 단 과자까지 무엇이든 된다.
+~ rarely=드물게; treat=간식, 특별한 먹을거리; dried=말린; nuts=견과; sweets=단것
+* accompanied by=~이 함께 나오는:음식이나 사람이 곁들여지거나 따라올 때 써요.
+A more sophisticated tea spread (cay desti) includes various jams (white cherries are the best), nuts and dried fruits, sugar cubes, and lemon.
+= 더 제대로 차린 찻상(차이 데스티)에는 갖가지 잼(흰 체리 잼이 최고다)과 견과, 말린 과일, 각설탕, 레몬이 오른다.
+~ sophisticated=공들인, 세련된; spread=한 상 차림; various=여러 가지의; cubes=각설탕 조각
+
+#
+In Azerbaijan, usually, the only time you add sugar to your tea is during breakfast.
+= 아제르바이잔에서 차에 설탕을 넣는 때는 보통 아침 식사 때뿐이다.
+~ sugar=설탕
+The rest of the time, if you must use sugar cubes, you must follow the following steps: You take one cube of sugar, place it on your tongue, and then take a sip of freshly brewed tea.
+= 나머지 시간에 꼭 각설탕을 써야겠다면 이렇게 해야 한다. 각설탕 하나를 혀 위에 올리고, 갓 우린 차를 한 모금 마신다.
+~ following=다음의; steps=단계; tongue=혀; sip=한 모금
+Let the sugar melt as you keep sipping on your tea.
+= 차를 계속 조금씩 마시면서 설탕이 녹게 둔다.
+~ melt=녹다; sipping=조금씩 마시는
+
+After moving to Turkey, whenever I have guests over in the afternoon, I usually try to have at least the basics — some sweets, dried fruits, and, of course, lemon slices.
+= 튀르키예로 옮겨 온 뒤로 오후에 손님이 올 때면 나는 적어도 기본은 갖추려고 한다. 단 과자 조금, 말린 과일, 그리고 물론 레몬 조각이다.
+~ whenever=~할 때마다; basics=기본; slices=얇은 조각
+* have guests over=손님을 집에 부르다:have ~ over는 누구를 집에 초대한다는 말이에요.
+We do love a slice of lemon in our tea.
+= 우리는 차에 레몬 한 조각 넣는 것을 정말 좋아한다.
+* do love=정말 좋아하다:동사 앞에 do를 넣으면 ‘정말 그렇다’고 힘주는 말이 돼요.
+Or some thyme (kəklikotu).
+= 아니면 백리향(캐클리코투)도 좋다.
+~ thyme=백리향
+
+When I was little, my favorite way of drinking tea was either with jams or with one slice of lemon and one sugar cube.
+= 어렸을 때 내가 가장 좋아한 방법은 잼과 함께 마시거나, 레몬 한 조각과 각설탕 하나를 곁들여 마시는 것이었다.
+~ favorite=가장 좋아하는
+We would place a sugar cube on top of a lemon slice, take a bite, mix sweet and tart, and then take a sip of tea.
+= 우리는 레몬 조각 위에 각설탕을 올려 한 입 베어 물고, 단맛과 신맛을 섞은 다음 차를 한 모금 마시곤 했다.
+~ bite=한 입; mix=섞다; tart=신맛, 시큼한
+* on top of=~의 위에:물건 위에 올려놓을 때 써요.
+
+In Turkey, the tea-drinking culture and the brewing technique are very different.
+= 튀르키예의 차 마시는 문화와 우리는 방법은 아주 다르다.
+~ technique=방법, 기술
+For starters, there are typically no snacks or accompaniments, the glasses are smaller when served the traditional way (although to be fair, plenty of places serve their tea in glasses that come in all shapes and sizes), the tea is much darker and bitter, and sugar cubes are added to the tea glass before drinking it.
+= 우선 대개 간식이나 곁들이는 것이 없고, 전통 방식으로 낼 때는 잔이 더 작으며(공평하게 말하면 온갖 모양과 크기의 잔에 내는 곳도 많지만), 차는 훨씬 진하고 쓰고, 마시기 전에 찻잔에 각설탕을 넣는다.
+~ typically=대개; snacks=간식; accompaniments=곁들이는 것; plenty=많음
+* For starters=우선:여러 가지 가운데 첫째를 꺼낼 때 쓰는 편한 말이에요.
+* to be fair=공평하게 말하면:앞말이 한쪽으로 치우치지 않게 덧붙일 때 써요.
+Sugar is an absolute must in Turkish tea—perhaps as a way to take away the bitterness of the brew.
+= 튀르키예 차에 설탕은 절대로 빠질 수 없다. 아마 차의 쓴맛을 덜어 내려는 것일 것이다.
+~ absolute=절대적인; perhaps=아마; bitterness=쓴맛; brew=우려낸 차
+* an absolute must=절대 빠질 수 없는 것:must를 명사로 써서 빼놓을 수 없는 것을 말해요.
+
+There are, of course, alternative tea leaves these days.
+= 물론 요즘은 다른 종류의 찻잎도 있다.
+~ alternative=다른, 대신할
+* these days=요즘:예전과 달라진 지금 이야기를 할 때 써요.
+Turkey has come a long way in diversifying its tea production and offering a wider selection.
+= 튀르키예는 차 생산을 다양하게 하고 더 많은 종류를 내놓는 데 큰 발전을 이루었다.
+~ diversifying=다양하게 하는; production=생산; selection=고를 수 있는 종류
+* come a long way=크게 발전하다:처음과 견주어 많이 나아졌다는 말이에요.
+But in most places, people still prefer the traditional black tea.
+= 하지만 대부분의 곳에서 사람들은 여전히 전통 홍차를 더 좋아한다.
+~ traditional=전통의
+* black tea=홍차:영어로는 잎 색을 따라 black이라고 해요.
+
+I often ask friends who visit Azerbaijan to bring me some tea from home, because the difference is massive.
+= 나는 아제르바이잔에 가는 친구들에게 고향 차를 좀 가져다 달라고 자주 부탁한다. 차이가 정말 크기 때문이다.
+~ massive=엄청난; difference=차이

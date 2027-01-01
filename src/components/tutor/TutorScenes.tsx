@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BottomBar, CALL_BUTTON, ChoiceRow, GoRow, ICON_BUTTON, IconButton, LineIcon, StateMark } from "@/components/Controls";
+import { BottomBar, CALL_BUTTON, ChoiceRow, GoRow, ICON_BUTTON, IconButton, LineIcon } from "@/components/Controls";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { usePremium } from "@/contexts/PremiumContext";
 import { TWISTS, type Twist } from "@/lib/roleplay/cast";
+import type { UICopy } from "@/lib/copy";
 import { scenesFor } from "@/lib/tutors/client";
 import { tutorCopy } from "@/lib/tutors/copy";
 import type { MyTutor } from "@/lib/tutors/myTutors";
@@ -17,7 +18,7 @@ const ALL = Object.keys(TWISTS) as Twist[];
 type Pick = "any" | "none" | Twist;
 
 /** 상황별 통화 — 이 튜터와 있을 법한 상황 하나를 골라 그 장면으로 통화. */
-export function TutorScenes({ locale, tutor, onClose, onCall }: { locale: string; tutor: MyTutor; onClose: () => void; onCall: (scene: TutorScene, twist?: Twist) => void }) {
+export function TutorScenes({ ui, locale, tutor, onClose, onCall }: { ui: UICopy; locale: string; tutor: MyTutor; onClose: () => void; onCall: (scene: TutorScene, twist?: Twist) => void }) {
   const t = tutorCopy(locale);
   const { isPremium } = usePremium();
   const studied = useStudied();
@@ -74,7 +75,7 @@ export function TutorScenes({ locale, tutor, onClose, onCall }: { locale: string
             {list === "offline" ? <IconButton name="again" label={t.scenes} onClick={() => { setList(null); setTries(tries + 1); }} /> : null}
           </div>
         ) : null}
-        {Array.isArray(list) ? <div data-tutor-scenes={list.length}>{list.map((one) => <GoRow key={one.id} data-tutor-scene={one.id} mark={studied("scene", sceneStudyId(one), tutor.lang) ? <StateMark mark="full" /> : undefined} label={dayOf(one) ? <>{one.title}<span className="block text-note font-normal text-slate-400">{dayOf(one)}</span></> : one.title} onClick={() => setPicked(one)} />)}</div> : null}
+        {Array.isArray(list) ? <div data-tutor-scenes={list.length}>{list.map((one) => <GoRow key={one.id} data-tutor-scene={one.id} learned={studied("scene", sceneStudyId(one), tutor.lang) ? ui.learnedMark : undefined} label={dayOf(one) ? <>{one.title}<span className="block text-note font-normal text-slate-400">{dayOf(one)}</span></> : one.title} onClick={() => setPicked(one)} />)}</div> : null}
       </Plain>
     </FullScreenLayer>
   );

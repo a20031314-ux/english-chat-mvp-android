@@ -1,0 +1,206 @@
+kind: news
+title: ‘It was the cow that built your school’: Mama Anna’s grassroots revolution on Mount Meru, Tanzania
+author: Sydney Leigh Smith
+publisher: Global Voices
+year: 2025
+url: https://globalvoices.org/2025/05/31/it-was-the-cow-that-built-your-school-mama-annas-grassroots-revolution-on-mount-meru-tanzania/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 1
+topic: society
+words: basic
+grammar: clause
+date: 2025-05-31
+
+#
+High on the slopes of Mount Meru, in Tanzania’s Arumeru District, lies the quiet village of Mulala.
+= 탄자니아 아루메루 지구, 메루산의 높은 비탈에 물랄라라는 조용한 마을이 있다.
+~ slopes=비탈; district=지구, 구역; lies=(~에) 있다
+With just 2,000 residents, it is easy to miss — but it is here that one woman, known simply as Mama Anna, has reshaped what local development can look like.
+= 주민이 2천 명뿐이라 지나치기 쉽지만, 바로 이곳에서 그저 마마 안나라고 불리는 한 여성이 지역 발전의 모습을 새로 그렸다.
+~ residents=주민; simply=그저, 단순히; reshaped=모양을 바꿔 놓았다; development=발전
+* easy to miss=지나치기 쉬운:작거나 눈에 안 띄어서 못 보고 지나갈 만하다는 말이에요.
+
+Her transformation from subsistence bean farmer to community educator and entrepreneur began with one unexpected gift: a cow.
+= 먹고살 만큼만 콩을 기르던 농부에서 마을 교육자이자 사업가로 바뀐 것은 뜻밖의 선물 하나, 소 한 마리에서 시작되었다.
+~ transformation=변화; subsistence=겨우 먹고사는 것; educator=교육자; entrepreneur=사업가; unexpected=뜻밖의
+
+Mama Anna — Anna Pallangyo — is a Meru woman, a mother of six, and one of 717 women in the FAIDA Small Enterprise Promotion network.
+= 마마 안나, 본명 안나 팔랑교는 메루족 여성으로 여섯 아이의 어머니이며, FAIDA 소기업 진흥 네트워크에 속한 여성 717명 가운데 한 명이다.
+~ enterprise=기업, 사업; promotion=진흥, 장려
+With only a primary school education and limited resources, she began by growing beans to support her family.
+= 초등학교만 나왔고 가진 것도 적었던 그는 가족을 먹여 살리려고 콩을 기르는 일부터 시작했다.
+~ primary=초등의; limited=한정된; resources=자원, 가진 것; support=부양하다
+But the returns were modest, and she saved what she could, determined to find another way.
+= 그러나 벌이는 적었고, 그는 다른 길을 찾겠다고 마음먹고 모을 수 있는 만큼 모았다.
+~ returns=수익; modest=많지 않은; determined=굳게 마음먹은
+
+When a development worker brought her a cow, she wasn’t sure what to do.
+= 개발 활동가가 소 한 마리를 데려다주었을 때, 그는 무엇을 해야 할지 몰랐다.
+~ development=개발
+“What can I do with a gombe [cow]?” she asked aloud.
+= 그는 소리 내어 물었다. “곰베(소)로 내가 뭘 할 수 있지?”
+~ aloud=소리 내어
+Then she learned to milk it.
+= 그러고는 소젖 짜는 법을 배웠다.
+~ milk=젖을 짜다
+
+Each day, she served milk to her family and friends.
+= 날마다 그는 가족과 친구들에게 우유를 내주었다.
+~ served=(음식을) 내주었다
+When the milk began to overflow, she made a decision: “I’ll sell the maziwa (milk).”
+= 우유가 넘치기 시작하자 그는 결심했다. “마지와(우유)를 팔아야겠어.”
+~ overflow=넘치다
+* made a decision=결정을 내렸다:decide와 같은 뜻인데, 고민 끝에 정했다는 느낌이 있어요.
+Every morning, she walked down the long hill to town; every afternoon, she climbed back up, coins chattering in her pockets “like monkeys.”
+= 아침마다 그는 긴 언덕을 걸어 내려가 시내로 갔고, 오후마다 주머니 속 동전을 ‘원숭이들처럼’ 재잘거리게 하며 다시 올라왔다.
+~ climbed=올랐다; coins=동전; chattering=재잘거리는, 달그락거리는
+
+“Tears are a waste of water,” she said.
+= 그는 말했다. “눈물은 물 낭비예요.”
+~ tears=눈물
+* a waste of=~의 낭비:a waste of time처럼 쓸데없이 써 버리는 것을 말해요.
+“So I fill myself with laughter.”
+= “그래서 나는 나를 웃음으로 채워요.”
+~ laughter=웃음
+
+As the cow gave birth, she passed the calves to other women.
+= 소가 새끼를 낳으면 그는 송아지를 다른 여성들에게 나누어 주었다.
+~ calves=송아지들
+* gave birth=새끼를 낳았다:사람이 아이를 낳을 때도 같은 말을 써요.
+Her act of sharing turned into a village-wide cooperative model — spreading not just cows, but ideas.
+= 그의 나눔은 온 마을의 협동 모델로 바뀌어, 소뿐 아니라 생각까지 퍼뜨렸다.
+~ cooperative=협동의; spreading=퍼뜨리는
+* turned into=~으로 바뀌었다:모습이나 성격이 아주 다른 것이 될 때 써요.
+
+Mama Anna observed early on that many households in Songoro Ward had cows, but land scarcity made zero grazing the norm.
+= 마마 안나는 송고로 구의 많은 집에 소가 있지만 땅이 모자라 가축을 풀어놓지 않고 기르는 것이 보통이라는 점을 일찍 알아챘다.
+~ observed=알아챘다; households=가정; scarcity=부족; grazing=방목; norm=보통의 일
+Sensing an opportunity, she began sourcing animal feed from wholesalers in Arusha town and selling it to her neighbors.
+= 기회를 느낀 그는 아루샤 시내의 도매상에게서 사료를 들여와 이웃에게 팔기 시작했다.
+~ sensing=느끼고; sourcing=구해 오는; wholesalers=도매상; neighbors=이웃
+* animal feed=사료:feed는 가축이 먹는 먹이를 말해요.
+For a time, she was the only supplier — until male neighbors joined the trade.
+= 한동안 파는 사람은 그뿐이었지만, 이웃 남자들도 이 장사에 뛰어들었다.
+~ supplier=공급하는 사람; trade=장사
+* For a time=한동안:얼마간 그랬지만 계속되지는 않았다는 말이에요.
+
+She pivoted again.
+= 그는 다시 방향을 틀었다.
+~ pivoted=방향을 바꿨다
+
+Through FAIDA-SEP, she enrolled in a one-week milk processing course, learning to make yogurt and cheese.
+= FAIDA-SEP을 통해 그는 일주일짜리 우유 가공 과정에 등록해 요구르트와 치즈 만드는 법을 배웠다.
+~ processing=가공
+* enrolled in=~에 등록했다:학교나 강좌에 이름을 올릴 때 써요.
+This allowed her to store milk, stabilize sales, and generate more reliable income.
+= 덕분에 그는 우유를 보관하고 판매를 안정시키고 더 꾸준한 수입을 올릴 수 있었다.
+~ store=보관하다; stabilize=안정시키다; generate=만들어 내다; reliable=믿을 만한; income=수입
+She took a business management course, swapped her bean plots for flowers, and installed a biogas unit at home to reduce her domestic workload.
+= 그는 경영 수업을 듣고, 콩밭을 꽃밭으로 바꾸고, 집안일을 줄이려고 집에 바이오가스 설비를 들였다.
+~ management=경영; swapped=바꿨다; installed=설치했다; domestic=집안의; workload=일의 양
+
+#
+She still hosts FAIDA’s Technology Exchange visits today, sharing her story with women from across the region.
+= 그는 지금도 FAIDA의 기술 교류 방문을 맞아, 지역 곳곳에서 온 여성들에게 자기 이야기를 들려준다.
+~ hosts=(손님을) 맞다; exchange=교류; region=지역
+
+When asked what advice she gives to others, her answer is simple: “Perseverance, determination, some imagination — with a little advice, it always goes a long way.”
+= 다른 사람에게 어떤 조언을 하느냐고 물으면 그의 대답은 간단하다. “끈기, 결심, 상상력 조금. 여기에 조언까지 조금 있으면 늘 큰 힘이 되지요.”
+~ perseverance=끈기; determination=결심; imagination=상상력
+* goes a long way=큰 도움이 되다:작은 것이 생각보다 큰 효과를 낸다는 말이에요.
+
+With more milk and more cows came more women, more products, and more questions.
+= 우유와 소가 늘자 여성도, 제품도, 질문도 늘어났다.
+~ products=제품
+“What can we do with all this maziwa (milk)?” the other mamas asked.
+= 다른 어머니들이 물었다. “이 많은 마지와(우유)로 뭘 할까요?”
+~ mamas=어머니들
+Mama Anna replied: “We’ll make chizi (cheese).”
+= 마마 안나가 대답했다. “치지(치즈)를 만들 거예요.”
+~ replied=대답했다
+She walked to the city to learn how, then taught the women what she had learned.
+= 그는 도시까지 걸어가 방법을 배운 뒤, 배운 것을 여성들에게 가르쳤다.
+~ taught=가르쳤다
+
+When the cheese began to exceed local consumption, the mamas turned to her again: “What will we do with all this chizi (cheese)?”
+= 치즈가 마을에서 먹는 양을 넘어서자 어머니들은 다시 그를 찾았다. “이 많은 치지(치즈)로 뭘 할까요?”
+~ exceed=넘어서다; consumption=소비
+* turned to her=그에게 도움을 청했다:turn to는 도움이나 조언을 바라고 누구를 찾을 때 써요.
+Mama Anna had another idea: “We will sell our chizi (cheese) to visitors.”
+= 마마 안나에게는 또 다른 생각이 있었다. “우리 치지(치즈)를 찾아오는 사람들에게 팔 거예요.”
+~ visitors=방문객
+They invited tourists, opened a shop, and began earning income.
+= 그들은 관광객을 초대하고 가게를 열어 수입을 올리기 시작했다.
+~ tourists=관광객; earning=(돈을) 버는; income=수입
+
+The women returned one last time: “What will we do with all this madonge (money)?”
+= 여성들은 마지막으로 한 번 더 찾아왔다. “이 많은 마동게(돈)로 뭘 할까요?”
+~ returned=돌아왔다
+This time, Mama Anna’s answer was transformative.
+= 이번에 마마 안나의 대답은 모든 것을 바꾸어 놓았다.
+~ transformative=크게 바꾸어 놓는
+
+“We will build a skuli (school) for our watoto (children).”
+= “우리 와토토(아이들)를 위해 스쿨리(학교)를 지을 거예요.”
+~ build=짓다
+
+And they did.
+= 그리고 그들은 정말 해냈다.
+The first preschool rose from dairy profits.
+= 첫 유치원이 유제품을 판 돈으로 세워졌다.
+~ preschool=유치원; rose=솟았다, 세워졌다; dairy=유제품; profits=이익
+Then a grammar school.
+= 그다음은 초등학교였다.
+Then a secondary school.
+= 그다음은 중고등학교였다.
+~ secondary=중등의
+In a place where education — especially for girls — was once out of reach, there are now classrooms on the hill, filled with students.
+= 교육이, 특히 여자아이에게는 손 닿지 않던 곳이었는데, 이제 언덕 위에는 학생으로 가득한 교실이 있다.
+~ especially=특히; classrooms=교실
+* out of reach=손이 닿지 않는:얻거나 이루기 어렵다는 뜻으로도 써요.
+
+When the children thanked the women, Mama Anna laughed and said, “Don’t thank us.
+= 아이들이 고마움을 전하자 마마 안나는 웃으며 말했다. “우리한테 고마워하지 마라.
+It was the gombe (cow) that built your school.”
+= 너희 학교를 지은 건 곰베(소)란다.”
+* It was the gombe (cow) that built=지은 것은 바로 소였다:It was ~ that은 누가, 무엇이 했는지를 힘주어 말할 때 써요.
+
+Today, Mama Anna is more than a successful entrepreneur — she is a builder of futures.
+= 오늘날 마마 안나는 성공한 사업가를 넘어 미래를 짓는 사람이다.
+~ successful=성공한; builder=짓는 사람
+* more than=~ 이상의:그 말만으로는 다 담지 못한다는 뜻이에요.
+The women of Mulala now run their own small businesses producing fertilizer, honey, coffee, and dairy.
+= 물랄라의 여성들은 이제 비료, 꿀, 커피, 유제품을 만드는 작은 사업을 직접 꾸린다.
+~ run=운영하다; producing=생산하는; fertilizer=비료
+Many were once financially dependent on men.
+= 많은 이가 한때 남자에게 경제적으로 기대어 살았다.
+~ once=한때; financially=경제적으로
+* dependent on=~에 의존하는:반대말은 independent of예요.
+Now they are sustaining their families and investing in education.
+= 이제 그들은 가족을 부양하고 교육에 돈을 들인다.
+~ sustaining=지탱하는, 부양하는
+* investing in=~에 투자하는:돈뿐 아니라 시간이나 노력을 들일 때도 써요.
+
+Her story is both local and universal: when women are equipped with training, trust, and the tools to succeed, entire communities thrive.
+= 그의 이야기는 한 마을의 이야기이자 모두의 이야기다. 여성이 교육과 신뢰, 성공에 필요한 도구를 갖추면 마을 전체가 피어난다.
+~ universal=보편적인; trust=신뢰; entire=전체의; thrive=번성하다
+* equipped with=~을 갖춘:필요한 도구나 능력을 지니고 있다는 말이에요.
+
+Her vision was never for herself alone.
+= 그의 꿈은 결코 자기 혼자만을 위한 것이 아니었다.
+~ vision=꿈꾸는 미래
+It was always for the children, for the women beside her, and for the girls walking into a classroom built through collective work and shared determination.
+= 그것은 늘 아이들을 위한 것, 곁에 있는 여성들을 위한 것, 함께한 노동과 같은 결심으로 지은 교실에 걸어 들어가는 여자아이들을 위한 것이었다.
+~ collective=함께하는; shared=함께 나눈
+
+Mama Anna’s message to women around the world is as clear as it is powerful:
+= 세계의 여성들에게 전하는 마마 안나의 말은 힘 있는 만큼이나 또렷하다.
+~ message=전하는 말
+* as clear as it is powerful=힘 있는 만큼 또렷한:한 가지에 두 성질이 똑같이 있다고 할 때 쓰는 꼴이에요.
+
+“If they can do it?
+= “그들이 할 수 있다면?
+So can you.”
+= 당신도 할 수 있어요.”
+* So can you=당신도 할 수 있다:앞말에 맞장구쳐 누구도 그렇다고 할 때, so 뒤에 조동사와 주어를 바꿔 써요.

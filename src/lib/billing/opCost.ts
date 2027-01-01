@@ -105,6 +105,10 @@ export const OP_COST: Record<string, OpCost> = {
   qbankJudge: estimated("spotJudge", { input: 600, output: 300 }),
   // 틀린 곳 고르기 한 번(바꾸기 Haiku 또는 판정 Sonnet — 큰 쪽 Sonnet으로 어림, 생각 몫 얹음).
   spotMake: estimated("spotJudge", { input: 700, output: 900 }),
+  // 읽기 뉴스(server/newsMake.ts) — 기사 앞부분 / 기사 전체 + 여덟 문장 → 해석·뜻·주석 / 열여섯 문장 검사(2027-01-01 어림, 첫 10편에서 잼).
+  newsPick: estimated("newsPick", { input: 1200, output: 80 }),
+  newsWrite: estimated("newsWrite", { input: 2600, output: 1500 }),
+  newsJudge: estimated("newsJudge", { input: 3500, output: 250 }),
   qbankOffer: estimated("translate", { input: 300, output: 60 }),
   wordAdd: estimated("translate", { input: 300, output: 120 }),
   // 단계 하나의 줄(약 150~250) 읽는 법 — 60줄 묶음 서너 번(2026-10-29 어림).

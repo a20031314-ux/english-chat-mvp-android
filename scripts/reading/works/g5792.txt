@@ -1,0 +1,147 @@
+kind: general
+title: Sixty-Two Little Tadpoles
+author: Jane Andrews
+year: 1888
+source: The Stories Mother Nature Told Her Children
+url: https://www.gutenberg.org/ebooks/5792
+license: public domain
+level: 2
+topic: nature
+words: basic
+grammar: clause compare modal
+
+#
+Look at this mass of white jelly floating in a bowl of pond water.
+= 연못 물이 담긴 그릇에 둥둥 떠 있는 이 하얀 젤리 덩어리를 보라.
+~ mass=덩어리; jelly=젤리; floating=떠 있는; pond=연못
+It is clear and delicate, formed of little globes the size of pease, held together in one rounded mass.
+= 맑고 여리며, 완두콩만 한 작은 구슬들이 둥근 덩어리 하나로 엉겨 있다.
+~ delicate=여린; globes=구슬; pease=완두콩(옛말); rounded=둥근
+In each globe is a black dot.
+= 구슬마다 검은 점이 하나씩 있다.
+~ globe=구슬; dot=점
+
+I have it all in my room, and I watch it every day.
+= 나는 이것을 모두 내 방에 두고 날마다 지켜본다.
+Before a week passes, the black dots have lengthened into little fishy bodies, each lying curled in his globe of jelly, for these globes are eggs, and these dots are soon to be little living animals; we will see of what kind.
+= 한 주가 채 지나기도 전에 검은 점은 작은 물고기 같은 몸으로 길어져, 저마다 젤리 구슬 안에 웅크리고 누워 있다. 이 구슬은 알이고, 이 점은 곧 살아 있는 작은 동물이 될 것이기 때문이다. 어떤 동물인지는 두고 보자.
+~ lengthened=길어진; fishy=물고기 같은; curled=웅크린; globe=구슬; globes=구슬들; dots=점
+
+Presently they begin to jerk backwards and forwards, and perform such simple gymnastics as the small accommodations of the egg will allow; and at last one morning, to my delight, I find two or three of the little things free from the egg, and swimming like so many tiny fishes in my bowl of water.
+= 이윽고 그것들은 앞뒤로 꿈틀거리기 시작해, 좁은 알 속에서 할 수 있는 만큼 간단한 체조를 한다. 그러다 마침내 어느 날 아침, 기쁘게도 두세 마리가 알에서 빠져나와 아주 작은 물고기처럼 그릇 속을 헤엄치고 있다.
+~ presently=이윽고; jerk=꿈틀거리다; backwards=뒤로; perform=해 보이다; gymnastics=체조; accommodations=머물 자리; tiny=아주 작은
+* to my delight=기쁘게도:to my + 감정은 그 일로 내가 느낀 기분을 나타내요.
+How fast they come out now; five this morning, but twenty to-night, and thrice as many to-morrow!
+= 이제 얼마나 빨리 나오는지! 오늘 아침에는 다섯 마리였는데 밤에는 스무 마리, 내일은 그 세 배다!
+~ thrice=세 배로(옛말)
+The next day I conclude that the remaining eggs will not hatch, for they still show only dull, dead-looking dots: so reluctantly I throw them away, wash out my bowl, and fill it anew with pond water.
+= 다음 날 나는 남은 알은 깨어나지 않을 거라고 판단한다. 아직도 흐릿하고 죽은 듯한 점만 보이기 때문이다. 그래서 아쉽지만 그 알을 버리고, 그릇을 씻은 뒤 연못 물을 새로 채운다.
+~ conclude=판단을 내리다; remaining=남은; hatch=알에서 깨다; dull=흐릿한; reluctantly=마지못해; anew=새로
+But, before doing this, I had to catch all my little family, and put them safely into a tumbler to remain during their house-cleaning.
+= 하지만 그러기 전에, 이 작은 식구를 모두 붙잡아 집 청소가 끝날 때까지 유리잔에 안전하게 넣어 두어야 했다.
+~ safely=안전하게; tumbler=유리잔; remain=머물다; house-cleaning=집 청소
+This was hard work; but I accomplished it with the help of a teaspoon, and soon restored them to a fresh, clean home.
+= 힘든 일이었지만 찻숟가락의 도움으로 해내고, 곧 깨끗한 새집으로 돌려보냈다.
+~ accomplished=해냈다; teaspoon=찻숟가락; restored=되돌려 놓았다
+
+It would be difficult to tell you all their history; for never did little things grow faster, or change more wonderfully, than they.
+= 이들의 이야기를 다 들려주기는 어렵다. 이보다 빨리 자라고 이보다 놀랍게 바뀐 작은 것들은 없었으니까.
+* never did little things grow faster=작은 것들이 이보다 빨리 자란 적은 없었다:never를 앞에 내세워 did가 주어보다 먼저 왔어요.
+
+One morning I found them all arranged round the sides of the bowl in regular military ranks, as straight and stiff as a company on dress parade.
+= 어느 날 아침 보니, 모두 그릇 둘레에 군대처럼 줄을 맞춰, 열병식에 나온 부대만큼이나 곧고 뻣뻣하게 늘어서 있었다.
+~ arranged=늘어선; regular=가지런한; military=군대의; ranks=줄; stiff=뻣뻣한; company=중대
+* on dress parade=열병식에 나온:군인이 차려입고 줄지어 서는 행사를 말해요.
+It was then that I counted them, and discovered that there were just sixty-two.
+= 그때 세어 보고 꼭 예순두 마리인 것을 알았다.
+
+You would think, at first sight, that these sixty-two brothers and sisters were all exactly alike; but, after watching them a while, you see that one begins to distinguish himself as stronger and more advanced than any of the others, — the captain, perhaps, of the military company.
+= 얼핏 보면 이 예순두 형제자매가 모두 똑같다고 생각할 것이다. 하지만 한동안 지켜보면 한 마리가 다른 누구보다 튼튼하고 앞서가며 두드러지기 시작한다. 아마 이 부대의 대장일 것이다.
+~ exactly=똑같이; alike=서로 닮은; distinguish=두드러지게 하다; advanced=앞선; military=군대의; company=중대
+* at first sight=얼핏 보면:처음 한 번 보았을 때라는 말이에요.
+Soon he sports a pair of little feathery gills on each side of his head, as a young officer might sport his mustache; but these gills, unlike the mustache, are for use as well as for ornament, and serve him as breathing tubes.
+= 곧 대장은 젊은 장교가 콧수염을 뽐내듯 머리 양쪽에 깃털 같은 작은 아가미 한 쌍을 뽐낸다. 하지만 콧수염과 달리 이 아가미는 장식일 뿐 아니라 쓸모도 있어서, 숨을 쉬는 관 노릇을 한다.
+~ sports=뽐내며 달다; feathery=깃털 같은; gills=아가미; officer=장교; sport=뽐내다; mustache=콧수염; ornament=장식; tubes=관
+
+#
+How the little fellows grow! no longer a slim little fish, but quite a portly tadpole with rounded body and long tail, but still with no expression in his blunt-nosed face, and only two black-looking pits where the eyes are to grow.
+= 꼬마들이 얼마나 쑥쑥 자라는지! 이제 호리호리한 작은 물고기가 아니라, 둥근 몸에 꼬리가 긴 제법 통통한 올챙이다. 하지만 코가 뭉툭한 얼굴에는 아직 표정이 없고, 눈이 생길 자리에 거무스름한 구멍 두 개만 있다.
+~ slim=호리호리한; portly=통통한; tadpole=올챙이; expression=표정; blunt-nosed=코가 뭉툭한; pits=움푹한 자리
+
+The others are not slow to follow their captain's example.
+= 다른 녀석들도 대장의 본보기를 금세 따른다.
+~ captain's=대장의; example=본보기
+Day after day some new little fellow shows his gills, and begins to swim by paddling with his tail in a very stylish manner.
+= 날마다 새로운 꼬마가 아가미를 내보이며, 아주 멋들어지게 꼬리를 저어 헤엄치기 시작한다.
+~ gills=아가미; paddling=젓는; stylish=멋진; manner=방식
+
+And now a sad thing happens to my family of sixty-two, — something which would never have happened had I left the eggs at home in their own pond; for there there are plenty of tiny water-plants, whose little leaves and stems serve for many a delicious meal to young tadpoles.
+= 그런데 예순두 식구에게 슬픈 일이 생긴다. 알을 원래 살던 연못에 두었더라면 결코 일어나지 않았을 일이다. 연못에는 작은 물풀이 잔뜩 있어서, 그 조그만 잎과 줄기가 어린 올챙이의 맛있는 먹이가 되기 때문이다.
+~ tiny=작은; water-plants=물풀; stems=줄기; delicious=맛있는; tadpoles=올챙이
+* had I left the eggs at home=알을 원래 있던 곳에 두었더라면:if I had left에서 if를 빼고 had를 앞으로 보낸 꼴이에요.
+I did not feed them, not knowing what to give them, and half imagining that they could live very well upon water only; and so it happened that one morning, when I was taking them out with a spoon as usual, to give them fresh water, I counted only fifty.
+= 나는 무엇을 주어야 할지 몰라 먹이를 주지 않았고, 물만으로도 잘 살 수 있으려니 어렴풋이 생각했다. 그래서 어느 날 아침, 여느 때처럼 새 물로 갈아 주려고 숟가락으로 떠내다 보니 쉰 마리밖에 되지 않았다.
+~ imagining=생각하는; usual=여느 때의
+Where were the others?
+= 나머지는 어디로 갔을까?
+
+At the bottom of the bowl lay a dozen little tails, and I was forced to believe that the stronger tadpoles had taken their weaker brothers for supper.
+= 그릇 바닥에 작은 꼬리 열두 개가 놓여 있었다. 힘센 올챙이들이 약한 형제를 저녁밥으로 먹었다고 믿을 수밖에 없었다.
+~ bottom=바닥; tadpoles=올챙이; weaker=더 약한
+* I was forced to believe=믿을 수밖에 없었다:달리 생각할 길이 없었다는 말이에요.
+
+I didn't like to have my family broken up in this way, and yet I didn't at that time know what to give them: so the painful proceeding was not checked; and day after day my strongest tadpoles grew even stronger, and the tails of the weaker lay at the bottom of the bowl.
+= 식구가 이렇게 흩어지는 것이 싫었지만, 그때도 무엇을 주어야 할지 몰랐다. 그래서 이 가슴 아픈 일은 멈추지 않았다. 날마다 가장 힘센 올챙이들은 더 튼튼해지고, 약한 녀석들의 꼬리는 그릇 바닥에 놓였다.
+~ painful=가슴 아픈; proceeding=벌어지는 일; checked=막은; tadpoles=올챙이; weaker=더 약한; bottom=바닥
+
+The captain throve finely, had clear, bright eyes, lost his feathery gills, and showed through his thin skin that he had a set of excellent legs folded up inside.
+= 대장은 무럭무럭 자라 눈이 맑고 초롱초롱했다. 깃털 같은 아가미가 없어지고, 얇은 살갗 너머로 훌륭한 다리 한 벌이 안에 접혀 있는 것이 보였다.
+~ throve=무럭무럭 자랐다; feathery=깃털 같은; gills=아가미; excellent=훌륭한; folded=접힌
+At last, one day, he kicked out the two hind ones, and after that was never tired of displaying his new swimming powers.
+= 마침내 어느 날 대장은 뒷다리 둘을 쑥 내밀었고, 그 뒤로는 새로 얻은 헤엄 솜씨를 지칠 줄 모르고 자랑했다.
+~ hind=뒤쪽의; displaying=보여 주는
+* was never tired of=~에 질릴 줄 몰랐다:아무리 해도 싫증 내지 않는다는 말이에요.
+The fore-legs following in due time; and when all this was done, the tail, which he no longer needed to steer with, dropped off, and my largest tadpole became a little frog.
+= 때가 되자 앞다리도 나왔다. 이 모든 일이 끝나자, 방향을 잡는 데 더는 필요 없는 꼬리가 떨어지고, 가장 큰 올챙이는 작은 개구리가 되었다.
+~ fore-legs=앞다리; steer=방향을 잡다; tadpole=올챙이
+* in due time=때가 되자:알맞은 때가 되어 저절로라는 말이에요.
+
+#
+His brothers and sisters, such of them as were left (for, I grieve to say, he had required a great many hearty meals to enable him to reach the frog state), followed his illustrious example as soon as they were able; and then, of course, my little bowl of water was no suitable home for them; so away they went out into the grass, among the shallow pools, and into the swamps.
+= 남은 형제자매도(슬프게도 대장은 개구리가 되기까지 푸짐한 식사가 아주 많이 필요했다) 힘이 닿는 대로 훌륭한 대장의 본보기를 따랐다. 그러자 물론 나의 작은 물그릇은 그들에게 알맞은 집이 아니었다. 그래서 그들은 풀밭으로, 얕은 웅덩이로, 늪으로 떠나갔다.
+~ grieve=슬퍼하다; required=필요로 한; hearty=푸짐한; illustrious=훌륭한, 이름난; suitable=알맞은; shallow=얕은; swamps=늪
+I never knew exactly where; and I am afraid that, should I meet even my progressive little captain again, I should hardly recognize him, so grown and altered he would be.
+= 정확히 어디로 갔는지는 끝내 몰랐다. 앞장서 가던 그 꼬마 대장을 다시 만난다 해도, 너무 크고 달라져서 거의 알아보지 못할 것 같다.
+~ exactly=정확히; progressive=앞서가는; recognize=알아보다; altered=달라진
+He no longer devours his brothers, but, with a tongue as long as his body, seizes slugs and insects, and swallows them whole.
+= 그는 이제 형제를 잡아먹지 않고, 몸길이만 한 혀로 민달팽이와 벌레를 낚아채 통째로 삼킨다.
+~ devours=잡아먹다; tongue=혀; seizes=낚아채다; slugs=민달팽이; insects=곤충; swallows=삼키다
+
+In the winter he sleeps with his brothers and sisters, with the bottom of some pond or marsh for a bed, where they all pack themselves away, hundreds together, laid so closely that you can't distinguish one from another.
+= 겨울이면 형제자매와 함께 연못이나 늪 바닥을 침대 삼아 잠을 잔다. 수백 마리가 서로 어찌나 바짝 붙어 눕는지 한 마리 한 마리를 가려낼 수 없다.
+~ marsh=늪; closely=바짝; distinguish=가려내다
+
+But early in the spring you may hear their loud croaking; and when the March sun has thawed the ice from the ponds, the mother-frogs are all very busy with their eggs, which they leave in the shallow water, — round jelly-like masses, like the one I told you of at the beginning of this story, made up of hundreds and hundreds of eggs.
+= 그러나 이른 봄이면 시끄럽게 개굴거리는 소리를 들을 수 있다. 삼월의 해가 연못의 얼음을 녹이면 어미 개구리는 모두 알을 낳느라 바쁘다. 알은 얕은 물에 두는데, 이 이야기 첫머리에서 말한 것처럼 수백 개씩 모인 둥근 젤리 같은 덩어리다.
+~ croaking=개굴거림; thawed=녹인; mother-frogs=어미 개구리; shallow=얕은; jelly-like=젤리 같은; masses=덩어리
+For the frog mother hopes for a large family of children, and she knows, by sad experience, that no sooner are they born than the fishes snap them up by the dozen; and even after they have found their legs, and begin to feel old, and competent to take care of themselves, the snakes and the weasels will not hesitate to take two or three for breakfast, if they come in the way.
+= 어미 개구리는 자식이 많기를 바란다. 슬픈 경험으로 알기 때문이다. 태어나자마자 물고기들이 수십 마리씩 덥석덥석 잡아먹고, 다리가 생겨 다 컸다 싶고 제 몸을 돌볼 만해진 뒤에도, 길에서 마주치면 뱀과 족제비가 서슴없이 두세 마리를 아침밥으로 먹어 치운다는 것을.
+~ competent=~할 능력이 있는; weasels=족제비; hesitate=망설이다
+* snap them up=덥석 낚아채다:재빨리 물거나 집어 가는 모습이에요.
+* by the dozen=수십 마리씩:by the + 단위는 그 단위로 묶어 많이라는 말이에요.
+So you see the mother-frog has good reason for laying so many eggs.
+= 그러니 어미 개구리가 알을 그렇게 많이 낳는 데는 그럴 만한 까닭이 있다.
+~ mother-frog=어미 개구리; laying=(알을) 낳는
+
+The toads too, who, by the way, are cousins to the frogs, come down in April to lay their eggs also in the water, — long necklaces of a double row of fine transparent eggs, each one showing its black dot, which is to grow into a tadpole, and swim about with its cousins, the frog tadpoles, while they all look so much alike that I fancy their own mothers do not know them apart.
+= 그런데 개구리의 사촌인 두꺼비도 사월이면 내려와 물속에 알을 낳는다. 곱고 투명한 알이 두 줄로 이어진 긴 목걸이 모양이다. 알마다 보이는 검은 점은 올챙이로 자라 사촌인 개구리 올챙이와 함께 헤엄칠 것이다. 모두 너무 닮아서 제 어미도 가려내지 못할 것 같다.
+~ toads=두꺼비; cousins=사촌; lay=(알을) 낳다; necklaces=목걸이; transparent=투명한; tadpole=올챙이; fancy=~라고 생각하다
+* do not know them apart=서로 가려내지 못하다:tell ~ apart처럼 둘을 구별한다는 뜻이에요.
+
+I once picked up a handful of them, and took them home.
+= 나는 한번 그것을 한 줌 건져 집으로 가져온 적이 있다.
+~ handful=한 줌
+One grew up to be a charming little tree-toad, while some of his companions gave good promise, by their big awkward forms, of growing by and by into great bull-frogs.
+= 그중 하나는 귀여운 작은 청개구리로 자랐고, 몇몇은 크고 어설픈 모습으로 보아 머지않아 커다란 황소개구리가 될 싹수가 보였다.
+~ charming=귀여운; tree-toad=청개구리; companions=동무; awkward=어설픈; bull-frogs=황소개구리
+* by and by=머지않아:예스러운 말로 soon과 비슷해요.

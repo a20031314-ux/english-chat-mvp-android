@@ -1,0 +1,317 @@
+kind: literature
+title: The Selfish Giant
+author: Oscar Wilde
+year: 1888
+source: The Happy Prince, and Other Tales
+url: https://www.gutenberg.org/ebooks/902
+license: public domain
+level: 1
+topic: story
+words: basic
+grammar: past modal
+
+#
+Every afternoon, as they were coming from school, the children used to go and play in the Giant’s garden.
+= 날마다 오후에 학교에서 돌아올 때면, 아이들은 거인의 정원에 가서 놀곤 했다.
+~ giant’s=거인의
+* used to go and play=가서 놀곤 했다:used to ~는 예전에 늘 하던 일을 말해요.
+
+It was a large lovely garden, with soft green grass.
+= 부드러운 초록 잔디가 깔린 크고 아름다운 정원이었다.
+~ lovely=아름다운
+Here and there over the grass stood beautiful flowers like stars, and there were twelve peach-trees that in the spring-time broke out into delicate blossoms of pink and pearl, and in the autumn bore rich fruit.
+= 잔디밭 여기저기에 별 같은 예쁜 꽃들이 피었고, 복숭아나무 열두 그루는 봄이면 분홍빛과 진줏빛의 여린 꽃을 피우고 가을이면 탐스러운 열매를 맺었다.
+~ peach-trees=복숭아나무; delicate=여린; blossoms=(나무의) 꽃; pearl=진줏빛; bore=(열매를) 맺었다
+* broke out into=갑자기 ~로 가득해졌다:꽃이 한꺼번에 피어나는 모습이에요.
+The birds sat on the trees and sang so sweetly that the children used to stop their games in order to listen to them.
+= 새들이 나무에 앉아 어찌나 곱게 노래하는지, 아이들은 놀이를 멈추고 귀를 기울이곤 했다.
+~ sweetly=곱게
+* in order to=~하려고:목적을 밝힐 때 써요.
+“How happy we are here!” they cried to each other.
+= 아이들은 서로 외쳤다. “여기는 정말 행복해!”
+
+One day the Giant came back.
+= 어느 날 거인이 돌아왔다.
+He had been to visit his friend the Cornish ogre, and had stayed with him for seven years.
+= 거인은 친구인 콘월의 도깨비를 찾아가 일곱 해 동안 함께 지냈다.
+~ cornish=(영국) 콘월의; ogre=사람을 잡아먹는 도깨비
+After the seven years were over he had said all that he had to say, for his conversation was limited, and he determined to return to his own castle.
+= 일곱 해가 지나자 거인은 할 말을 다 해 버렸다. 이야깃거리가 많지 않았기 때문이다. 그래서 자기 성으로 돌아가기로 마음먹었다.
+~ limited=한정된; determined=마음먹었다; castle=성
+When he arrived he saw the children playing in the garden.
+= 돌아와 보니 아이들이 정원에서 놀고 있었다.
+
+“What are you doing here?” he cried in a very gruff voice, and the children ran away.
+= “여기서 무엇을 하는 거냐?” 거인이 아주 걸걸한 목소리로 소리치자 아이들은 달아났다.
+~ gruff=걸걸한
+
+“My own garden is my own garden,” said the Giant; “any one can understand that, and I will allow nobody to play in it but myself.”
+= 거인이 말했다. “내 정원은 내 정원이지. 누구나 아는 일이야. 나 말고는 아무도 여기서 놀지 못하게 하겠어.”
+* nobody to play in it but myself=나 말고는 아무도:여기서 but은 ‘~을 빼고’라는 뜻이에요.
+So he built a high wall all round it, and put up a notice-board.
+= 그래서 거인은 정원 둘레에 높은 담을 쌓고 알림판을 세웠다.
+~ notice-board=알림판
+
+TRESPASSERS
+= 무단으로 들어오는 사람은
+~ trespassers=남의 땅에 함부로 들어오는 사람
+
+WILL BE
+= 누구든지
+
+PROSECUTED
+= 고발함
+~ prosecuted=고발된, 기소된
+
+He was a very selfish Giant.
+= 정말 자기밖에 모르는 거인이었다.
+~ selfish=이기적인
+
+The poor children had now nowhere to play.
+= 가엾은 아이들은 이제 놀 곳이 없었다.
+They tried to play on the road, but the road was very dusty and full of hard stones, and they did not like it.
+= 아이들은 길에서 놀아 보려 했지만, 길은 먼지투성이인 데다 딱딱한 돌이 많아서 마음에 들지 않았다.
+~ dusty=먼지투성이의
+They used to wander round the high wall when their lessons were over, and talk about the beautiful garden inside.
+= 수업이 끝나면 아이들은 높은 담 둘레를 거닐며 안에 있는 아름다운 정원 이야기를 하곤 했다.
+~ wander=거닐다
+“How happy we were there,” they said to each other.
+= “저기 있을 때는 정말 행복했는데.” 아이들은 서로 말했다.
+
+#
+Then the Spring came, and all over the country there were little blossoms and little birds.
+= 그러다 봄이 와서, 온 나라에 작은 꽃과 작은 새가 가득했다.
+~ blossoms=(나무의) 꽃
+Only in the garden of the Selfish Giant it was still winter.
+= 자기밖에 모르는 거인의 정원만 여전히 겨울이었다.
+~ selfish=이기적인
+The birds did not care to sing in it as there were no children, and the trees forgot to blossom.
+= 아이들이 없으니 새들은 그곳에서 노래할 마음이 없었고, 나무들은 꽃 피우는 것을 잊어버렸다.
+~ blossom=꽃을 피우다
+* did not care to sing=노래하고 싶어 하지 않았다:care to ~는 ~할 마음이 있다는 말이에요.
+Once a beautiful flower put its head out from the grass, but when it saw the notice-board it was so sorry for the children that it slipped back into the ground again, and went off to sleep.
+= 한번은 예쁜 꽃 한 송이가 잔디 위로 고개를 내밀었다가, 알림판을 보고 아이들이 너무 가엾어서 다시 땅속으로 쏙 들어가 잠들어 버렸다.
+~ notice-board=알림판; slipped=살짝 들어갔다
+The only people who were pleased were the Snow and the Frost.
+= 좋아한 것은 눈과 서리뿐이었다.
+~ frost=서리
+“Spring has forgotten this garden,” they cried, “so we will live here all the year round.”
+= 그들은 외쳤다. “봄이 이 정원을 잊었으니, 우리가 일 년 내내 여기 살자.”
+* all the year round=일 년 내내:round는 한 바퀴 도는 느낌을 줘요.
+The Snow covered up the grass with her great white cloak, and the Frost painted all the trees silver.
+= 눈은 커다란 흰 망토로 잔디를 덮었고, 서리는 나무를 모두 은빛으로 칠했다.
+~ cloak=망토; frost=서리
+Then they invited the North Wind to stay with them, and he came.
+= 그러고는 북풍에게 함께 지내자고 청했고, 북풍이 왔다.
+~ invited=초대했다
+He was wrapped in furs, and he roared all day about the garden, and blew the chimney-pots down.
+= 북풍은 털가죽을 두르고 온종일 정원에서 으르렁거리며 굴뚝 머리를 불어 떨어뜨렸다.
+~ wrapped=감싼; furs=털가죽; roared=으르렁거렸다; chimney-pots=굴뚝 꼭대기의 통
+“This is a delightful spot,” he said, “we must ask the Hail on a visit.”
+= 북풍이 말했다. “여기 참 좋은 곳이네. 우박도 놀러 오라고 하자.”
+~ delightful=아주 기분 좋은; hail=우박
+So the Hail came.
+= 그래서 우박이 왔다.
+~ hail=우박
+Every day for three hours he rattled on the roof of the castle till he broke most of the slates, and then he ran round and round the garden as fast as he could go.
+= 우박은 날마다 세 시간씩 성 지붕을 두드려 기와를 거의 다 깨 놓고는, 있는 힘껏 빠르게 정원을 빙빙 돌았다.
+~ rattled=덜거덕 소리를 냈다; roof=지붕; slates=얇은 돌 기와
+He was dressed in grey, and his breath was like ice.
+= 우박은 회색 옷을 입었고 숨결은 얼음 같았다.
+~ breath=숨결
+
+“I cannot understand why the Spring is so late in coming,” said the Selfish Giant, as he sat at the window and looked out at his cold white garden; “I hope there will be a change in the weather.”
+= 자기밖에 모르는 거인은 창가에 앉아 춥고 하얀 정원을 내다보며 말했다. “봄이 왜 이렇게 늦게 오는지 알 수가 없군. 날씨가 좀 바뀌면 좋겠는데.”
+~ selfish=이기적인
+
+But the Spring never came, nor the Summer.
+= 하지만 봄은 끝내 오지 않았고 여름도 오지 않았다.
+The Autumn gave golden fruit to every garden, but to the Giant’s garden she gave none.
+= 가을은 정원마다 금빛 열매를 주었지만, 거인의 정원에는 하나도 주지 않았다.
+“He is too selfish,” she said.
+= 가을이 말했다. “거인은 너무 자기밖에 몰라.”
+~ selfish=이기적인
+So it was always Winter there, and the North Wind, and the Hail, and the Frost, and the Snow danced about through the trees.
+= 그래서 그곳은 늘 겨울이었고, 북풍과 우박과 서리와 눈이 나무 사이를 춤추며 돌아다녔다.
+~ hail=우박; frost=서리
+
+One morning the Giant was lying awake in bed when he heard some lovely music.
+= 어느 날 아침 거인이 잠에서 깨어 침대에 누워 있는데 아름다운 음악이 들려왔다.
+~ awake=깨어 있는
+It sounded so sweet to his ears that he thought it must be the King’s musicians passing by.
+= 소리가 어찌나 감미로운지, 거인은 왕의 악사들이 지나가는 줄 알았다.
+~ musicians=악사, 음악가
+It was really only a little linnet singing outside his window, but it was so long since he had heard a bird sing in his garden that it seemed to him to be the most beautiful music in the world.
+= 사실은 창밖에서 작은 홍방울새 한 마리가 노래할 뿐이었다. 하지만 정원에서 새 소리를 들은 지 너무 오래되어, 거인에게는 세상에서 가장 아름다운 음악처럼 들렸다.
+~ linnet=홍방울새
+Then the Hail stopped dancing over his head, and the North Wind ceased roaring, and a delicious perfume came to him through the open casement.
+= 그러자 우박은 머리 위에서 추던 춤을 멈추고, 북풍은 으르렁거리기를 그쳤으며, 열린 창으로 향긋한 냄새가 들어왔다.
+~ hail=우박; ceased=그쳤다; perfume=향기; casement=여닫이창
+“I believe the Spring has come at last,” said the Giant; and he jumped out of bed and looked out.
+= “드디어 봄이 온 모양이군.” 거인은 이렇게 말하며 침대에서 뛰어 내려와 밖을 내다보았다.
+
+#
+What did he see?
+= 무엇이 보였을까?
+
+He saw a most wonderful sight.
+= 정말 놀라운 광경이었다.
+~ sight=광경
+Through a little hole in the wall the children had crept in, and they were sitting in the branches of the trees.
+= 담에 난 작은 구멍으로 아이들이 기어 들어와 나뭇가지에 앉아 있었다.
+~ crept=기어갔다, 살금살금 갔다; branches=나뭇가지
+In every tree that he could see there was a little child.
+= 눈에 보이는 나무마다 어린아이가 한 명씩 있었다.
+And the trees were so glad to have the children back again that they had covered themselves with blossoms, and were waving their arms gently above the children’s heads.
+= 나무들은 아이들이 돌아온 것이 너무 기뻐서 온몸을 꽃으로 덮고, 아이들 머리 위에서 가지를 부드럽게 흔들고 있었다.
+~ blossoms=(나무의) 꽃; waving=흔드는; gently=부드럽게
+The birds were flying about and twittering with delight, and the flowers were looking up through the green grass and laughing.
+= 새들은 기쁨에 겨워 지저귀며 날아다니고, 꽃들은 초록 잔디 사이로 고개를 들고 웃고 있었다.
+~ twittering=지저귀는; delight=기쁨
+It was a lovely scene, only in one corner it was still winter.
+= 아름다운 광경이었지만, 한쪽 구석만은 아직 겨울이었다.
+~ scene=광경
+It was the farthest corner of the garden, and in it was standing a little boy.
+= 정원의 가장 먼 구석이었고, 거기에 어린 사내아이가 하나 서 있었다.
+~ farthest=가장 먼
+He was so small that he could not reach up to the branches of the tree, and he was wandering all round it, crying bitterly.
+= 아이는 너무 작아 나뭇가지에 손이 닿지 않아서, 서럽게 울며 나무 둘레를 맴돌고 있었다.
+~ wandering=맴도는; bitterly=서럽게
+The poor tree was still quite covered with frost and snow, and the North Wind was blowing and roaring above it.
+= 가엾은 나무는 아직 서리와 눈에 온통 덮여 있었고, 그 위에서 북풍이 불며 으르렁거리고 있었다.
+~ frost=서리; roaring=으르렁거리는
+“Climb up! little boy,” said the Tree, and it bent its branches down as low as it could; but the boy was too tiny.
+= “올라오렴, 꼬마야.” 나무가 말하며 가지를 한껏 낮게 굽혔지만, 아이는 너무 작았다.
+~ bent=굽혔다; tiny=아주 작은
+
+And the Giant’s heart melted as he looked out.
+= 밖을 내다보던 거인의 마음이 녹아내렸다.
+~ melted=녹았다
+“How selfish I have been!” he said; “now I know why the Spring would not come here.
+= 거인이 말했다. “내가 얼마나 내 생각만 했던가! 봄이 왜 여기 오려 하지 않았는지 이제 알겠다.
+~ selfish=이기적인
+I will put that poor little boy on the top of the tree, and then I will knock down the wall, and my garden shall be the children’s playground for ever and ever.”
+= 저 가엾은 꼬마를 나무 위에 올려 주고, 담을 허물어야겠다. 내 정원은 영원히 아이들의 놀이터가 될 것이다.”
+~ playground=놀이터
+* knock down=허물다:쳐서 넘어뜨린다는 말이에요.
+He was really very sorry for what he had done.
+= 거인은 자기가 한 일을 진심으로 뉘우쳤다.
+
+#
+So he crept downstairs and opened the front door quite softly, and went out into the garden.
+= 그래서 거인은 살금살금 아래층으로 내려가 앞문을 아주 조용히 열고 정원으로 나갔다.
+~ crept=살금살금 갔다; softly=조용히
+But when the children saw him they were so frightened that they all ran away, and the garden became winter again.
+= 하지만 아이들은 거인을 보자 너무 무서워 모두 달아났고, 정원은 다시 겨울이 되었다.
+~ frightened=겁먹은
+Only the little boy did not run, for his eyes were so full of tears that he did not see the Giant coming.
+= 그 어린 사내아이만 달아나지 않았다. 눈에 눈물이 가득 고여 거인이 오는 것을 보지 못했기 때문이다.
+And the Giant stole up behind him and took him gently in his hand, and put him up into the tree.
+= 거인은 아이 뒤로 몰래 다가가, 손으로 살며시 들어 나무 위에 올려 주었다.
+~ gently=살며시
+* stole up behind him=그의 뒤로 몰래 다가갔다:steal에는 훔치다 말고도 소리 없이 움직인다는 뜻이 있어요.
+And the tree broke at once into blossom, and the birds came and sang on it, and the little boy stretched out his two arms and flung them round the Giant’s neck, and kissed him.
+= 그러자 나무는 곧바로 꽃을 피웠고, 새들이 날아와 그 위에서 노래했다. 아이는 두 팔을 뻗어 거인의 목을 끌어안고 입을 맞추었다.
+~ blossom=(나무의) 꽃; stretched=뻗었다; flung=힘껏 던졌다
+And the other children, when they saw that the Giant was not wicked any longer, came running back, and with them came the Spring.
+= 다른 아이들도 거인이 이제 못되지 않은 것을 보고 달려 돌아왔고, 봄도 함께 돌아왔다.
+~ wicked=못된
+“It is your garden now, little children,” said the Giant, and he took a great axe and knocked down the wall.
+= “얘들아, 이제 이곳은 너희 정원이란다.” 거인은 이렇게 말하고 커다란 도끼를 들어 담을 허물었다.
+~ axe=도끼
+And when the people were going to market at twelve o’clock they found the Giant playing with the children in the most beautiful garden they had ever seen.
+= 열두 시에 장에 가던 사람들은, 여태 본 가장 아름다운 정원에서 거인이 아이들과 놀고 있는 것을 보았다.
+
+All day long they played, and in the evening they came to the Giant to bid him good-bye.
+= 아이들은 온종일 놀다가, 저녁이 되자 거인에게 작별 인사를 하러 왔다.
+* bid him good-bye=그에게 작별 인사를 하다:bid는 인사를 한다는 예스러운 말이에요.
+
+“But where is your little companion?” he said: “the boy I put into the tree.”
+= 거인이 말했다. “그런데 너희 꼬마 친구는 어디 있니? 내가 나무에 올려 준 아이 말이다.”
+~ companion=친구, 동무
+The Giant loved him the best because he had kissed him.
+= 자기에게 입을 맞추어 주었기 때문에 거인은 그 아이를 가장 사랑했다.
+
+“We don’t know,” answered the children; “he has gone away.”
+= 아이들이 대답했다. “몰라요. 가 버렸어요.”
+
+“You must tell him to be sure and come here to-morrow,” said the Giant.
+= 거인이 말했다. “내일 꼭 오라고 전해 주렴.”
+* be sure and come=꼭 오다:be sure to come과 같은 뜻의 예스러운 입말이에요.
+But the children said that they did not know where he lived, and had never seen him before; and the Giant felt very sad.
+= 하지만 아이들은 그 아이가 어디 사는지 모르고 전에 본 적도 없다고 말했다. 거인은 몹시 슬펐다.
+
+Every afternoon, when school was over, the children came and played with the Giant.
+= 날마다 오후에 학교가 끝나면 아이들은 와서 거인과 놀았다.
+But the little boy whom the Giant loved was never seen again.
+= 하지만 거인이 사랑한 그 어린 사내아이는 다시 보이지 않았다.
+~ whom=(앞의 사람을 받아) 그를
+The Giant was very kind to all the children, yet he longed for his first little friend, and often spoke of him.
+= 거인은 모든 아이에게 아주 다정했지만, 첫 꼬마 친구를 그리워하며 자주 그 아이 이야기를 했다.
+* longed for=그리워했다:멀리 있는 것을 간절히 바란다는 말이에요.
+“How I would like to see him!” he used to say.
+= “그 아이를 얼마나 보고 싶은지!” 거인은 이렇게 말하곤 했다.
+
+Years went over, and the Giant grew very old and feeble.
+= 세월이 흘러 거인은 아주 늙고 약해졌다.
+~ feeble=약한
+He could not play about any more, so he sat in a huge armchair, and watched the children at their games, and admired his garden.
+= 이제는 뛰어놀 수 없어서, 커다란 안락의자에 앉아 아이들이 노는 것을 지켜보며 자기 정원을 흐뭇하게 바라보았다.
+~ huge=커다란; armchair=안락의자; admired=감탄하며 바라보았다
+“I have many beautiful flowers,” he said; “but the children are the most beautiful flowers of all.”
+= 거인이 말했다. “아름다운 꽃이 많지만, 아이들이 그중 가장 아름다운 꽃이야.”
+
+#
+One winter morning he looked out of his window as he was dressing.
+= 어느 겨울 아침, 거인은 옷을 입으며 창밖을 내다보았다.
+He did not hate the Winter now, for he knew that it was merely the Spring asleep, and that the flowers were resting.
+= 이제 거인은 겨울이 밉지 않았다. 그저 봄이 잠들고 꽃이 쉬고 있을 뿐임을 알았기 때문이다.
+~ merely=그저
+
+Suddenly he rubbed his eyes in wonder, and looked and looked.
+= 문득 거인은 놀라서 눈을 비비고는 보고 또 보았다.
+~ rubbed=비볐다; wonder=놀라움
+It certainly was a marvellous sight.
+= 참으로 놀라운 광경이었다.
+~ certainly=틀림없이; marvellous=놀라운
+In the farthest corner of the garden was a tree quite covered with lovely white blossoms.
+= 정원의 가장 먼 구석에 아름다운 흰 꽃으로 온통 뒤덮인 나무가 있었다.
+~ farthest=가장 먼; blossoms=(나무의) 꽃
+Its branches were all golden, and silver fruit hung down from them, and underneath it stood the little boy he had loved.
+= 가지는 온통 금빛이고 은빛 열매가 매달려 있었으며, 그 아래 거인이 사랑하던 어린 사내아이가 서 있었다.
+~ underneath=~ 아래에
+
+Downstairs ran the Giant in great joy, and out into the garden.
+= 거인은 몹시 기뻐하며 아래층으로 뛰어 내려가 정원으로 나갔다.
+~ joy=기쁨
+He hastened across the grass, and came near to the child.
+= 거인은 서둘러 잔디를 가로질러 아이에게 다가갔다.
+~ hastened=서둘러 갔다
+And when he came quite close his face grew red with anger, and he said, “Who hath dared to wound thee?”
+= 바로 곁에 이르자 거인의 얼굴은 분노로 붉어졌다. “누가 감히 너를 다치게 했느냐?”
+~ anger=분노; wound=다치게 하다
+* hath dared to wound thee=감히 너를 다치게 했다:hath는 has, thee는 you의 옛말이에요.
+For on the palms of the child’s hands were the prints of two nails, and the prints of two nails were on the little feet.
+= 아이의 두 손바닥에 못 자국이 둘 있고, 작은 두 발에도 못 자국이 둘 있었기 때문이다.
+~ palms=손바닥; prints=자국; nails=못
+
+“Who hath dared to wound thee?” cried the Giant; “tell me, that I may take my big sword and slay him.”
+= 거인이 외쳤다. “누가 감히 너를 다치게 했느냐? 말해 다오. 내 큰 칼을 들고 가서 그자를 베어 버리겠다.”
+~ wound=다치게 하다; sword=칼; slay=죽이다
+
+“Nay!” answered the child; “but these are the wounds of Love.”
+= 아이가 대답했다. “아니에요! 이것은 사랑의 상처예요.”
+~ nay=아니요(옛말); wounds=상처
+
+“Who art thou?” said the Giant, and a strange awe fell on him, and he knelt before the little child.
+= “너는 누구냐?” 거인이 말했다. 알 수 없는 경외감이 밀려와, 거인은 어린아이 앞에 무릎을 꿇었다.
+~ strange=알 수 없는; awe=경외감; knelt=무릎을 꿇었다
+* Who art thou=너는 누구냐:Who are you의 옛말이에요.
+
+And the child smiled on the Giant, and said to him, “You let me play once in your garden, to-day you shall come with me to my garden, which is Paradise.”
+= 아이는 거인에게 미소를 지으며 말했다. “당신은 언젠가 나를 당신의 정원에서 놀게 해 주었지요. 오늘은 나와 함께 내 정원으로 가요. 그곳은 낙원이에요.”
+~ paradise=낙원
+
+And when the children ran in that afternoon, they found the Giant lying dead under the tree, all covered with white blossoms.
+= 그날 오후 아이들이 뛰어 들어왔을 때, 거인은 온통 흰 꽃에 덮인 채 나무 아래 숨져 누워 있었다.
+~ blossoms=(나무의) 꽃

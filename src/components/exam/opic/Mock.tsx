@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ACT_BUTTON, BottomBar, GoRow } from "@/components/Controls";
 import { Choice, CloseButton, ExamFrame, NextButton } from "@/components/exam/opic/ExamParts";
 import { EXAM_SPEECH, EXAM_VOICE } from "@/components/exam/opic/QuestionScreen";
 import type { UICopy } from "@/lib/copy";
@@ -11,32 +12,20 @@ import { playTts, stopTts } from "@/lib/ttsPlayer";
 
 /** 40분 모의고사에만 있는 화면 — 회차 고르기 · 배경 설문 · 시작 안내 · 7번 뒤 난이도 다시 고르기 · 안내 음성. */
 
-/** 정해진 회차 — 아래 버튼은 아직 안 푼 첫 회차. 어느 회차든 줄에서 열 수 있고, 내 설문으로 뽑는 시험은 맨 끝 줄. */
+/** 내 설문으로 뽑는 시험이 첫 줄, 그 아래 정해진 회차. 아래 버튼은 아직 안 푼 첫 회차. */
 export function SetsScreen({ ui, done, onSet, onSurvey }: { ui: UICopy; done: readonly number[]; onSet: (set: number) => void; onSurvey: () => void }) {
   const sets = MOCK_SETS.map((_, at) => at + 1);
   const next = sets.find((set) => !done.includes(set));
-  const row = "flex min-h-14 w-full items-center gap-3 px-1 text-start text-chat text-ink hover:bg-white/5";
-  const go = <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>;
   return (
     <>
-      <ul className="flex flex-col divide-y divide-line">
-        {sets.map((set) => (
-          <li key={set}>
-            <button type="button" data-opic-set={set} onClick={() => onSet(set)} className={row}>
-              <span className="min-w-0 flex-1">{ui.opicSet.replace("{n}", String(set))}</span>
-              {go}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <button type="button" data-opic-own onClick={onSurvey} className={`${row} mt-4`}>
-        <span className="min-w-0 flex-1">{ui.opicOwnSurvey}</span>
-        {go}
-      </button>
+      <GoRow data-opic-own label={ui.opicOwnSurvey} onClick={onSurvey} />
+      <div className="mt-8">
+        {sets.map((set) => <GoRow key={set} data-opic-set={set} label={ui.opicSet.replace("{n}", String(set))} onClick={() => onSet(set)} />)}
+      </div>
       {next ? (
-        <div className="sticky bottom-0 -mx-4 mt-auto border-t border-line bg-canvas px-4 py-3">
-          <button type="button" data-opic-next-set onClick={() => onSet(next)} className="min-h-12 w-full rounded-full bg-platinum px-5 text-chat font-semibold text-canvas hover:bg-platinum-hover">{ui.opicSetStart.replace("{n}", String(next))}</button>
-        </div>
+        <BottomBar>
+          <button type="button" data-opic-next-set onClick={() => onSet(next)} className={ACT_BUTTON}>{ui.opicSetStart.replace("{n}", String(next))}</button>
+        </BottomBar>
       ) : null}
     </>
   );
