@@ -1,4 +1,905 @@
 {
+ "sets": [
+  {
+   "id": "toeic-photo-1",
+   "type": "photo",
+   "image": "toeic-photo-1.svg",
+   "audio": "toeic-photo-1.mp3",
+   "lines": [
+    [
+     "A",
+     "She's watering some plants.",
+     "여자가 화분에 물을 주고 있다."
+    ],
+    [
+     "B",
+     "She's picking some flowers.",
+     "여자가 꽃을 따고 있다."
+    ],
+    [
+     "C",
+     "She's washing a window.",
+     "여자가 창문을 닦고 있다."
+    ],
+    [
+     "D",
+     "She's planting a tree.",
+     "여자가 나무를 심고 있다."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-photo-2",
+   "type": "photo",
+   "image": "toeic-photo-2.svg",
+   "audio": "toeic-photo-2.mp3",
+   "lines": [
+    [
+     "A",
+     "He's taking off his helmet.",
+     "남자가 헬멧을 벗고 있다."
+    ],
+    [
+     "B",
+     "He's riding a bicycle along a river.",
+     "남자가 강을 따라 자전거를 타고 있다."
+    ],
+    [
+     "C",
+     "He's repairing a wheel.",
+     "남자가 바퀴를 고치고 있다."
+    ],
+    [
+     "D",
+     "He's crossing a bridge.",
+     "남자가 다리를 건너고 있다."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-photo-3",
+   "type": "photo",
+   "image": "toeic-photo-3.svg",
+   "audio": "toeic-photo-3.mp3",
+   "lines": [
+    [
+     "A",
+     "They're entering an elevator.",
+     "두 사람이 엘리베이터에 타고 있다."
+    ],
+    [
+     "B",
+     "One of them is putting on a jacket.",
+     "한 사람이 재킷을 입는 중이다."
+    ],
+    [
+     "C",
+     "They're exchanging business cards.",
+     "두 사람이 명함을 주고받고 있다."
+    ],
+    [
+     "D",
+     "They're shaking hands.",
+     "두 사람이 악수하고 있다."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-photo-4",
+   "type": "photo",
+   "image": "toeic-photo-4.svg",
+   "audio": "toeic-photo-4.mp3",
+   "lines": [
+    [
+     "A",
+     "She's walking a dog.",
+     "여자가 개를 산책시키고 있다."
+    ],
+    [
+     "B",
+     "She's reading on a bench.",
+     "여자가 벤치에서 책을 읽고 있다."
+    ],
+    [
+     "C",
+     "She's paying for a book.",
+     "여자가 책값을 내고 있다."
+    ],
+    [
+     "D",
+     "She's climbing a tree.",
+     "여자가 나무에 오르고 있다."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-photo-5",
+   "type": "photo",
+   "image": "toeic-photo-5.svg",
+   "audio": "toeic-photo-5.mp3",
+   "lines": [
+    [
+     "A",
+     "He's opening a closet door.",
+     "남자가 벽장 문을 열고 있다."
+    ],
+    [
+     "B",
+     "He's stacking some chairs.",
+     "남자가 의자를 쌓고 있다."
+    ],
+    [
+     "C",
+     "He's sweeping the floor.",
+     "남자가 바닥을 쓸고 있다."
+    ],
+    [
+     "D",
+     "He's hanging a picture.",
+     "남자가 그림을 걸고 있다."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-photo-6",
+   "type": "photo",
+   "image": "toeic-photo-6.svg",
+   "audio": "toeic-photo-6.mp3",
+   "lines": [
+    [
+     "A",
+     "Some chairs are being carried indoors.",
+     "의자 몇 개가 안으로 옮겨지고 있다."
+    ],
+    [
+     "B",
+     "Customers are being seated.",
+     "손님들이 자리로 안내받고 있다."
+    ],
+    [
+     "C",
+     "The tables have been set with plates.",
+     "식탁에 접시가 놓여 있다."
+    ],
+    [
+     "D",
+     "The umbrellas have been closed.",
+     "파라솔이 접혀 있다."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-photo-7",
+   "type": "photo",
+   "image": "toeic-photo-7.svg",
+   "audio": "toeic-photo-7.mp3",
+   "lines": [
+    [
+     "A",
+     "He's carrying a suitcase up some stairs.",
+     "남자가 여행 가방을 들고 계단을 오르고 있다."
+    ],
+    [
+     "B",
+     "He's waiting on a train platform.",
+     "남자가 승강장에서 기다리고 있다."
+    ],
+    [
+     "C",
+     "He's holding on to a railing.",
+     "남자가 난간을 잡고 있다."
+    ],
+    [
+     "D",
+     "He's packing a suitcase.",
+     "남자가 여행 가방을 싸고 있다."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-photo-8",
+   "type": "photo",
+   "image": "toeic-photo-8.svg",
+   "audio": "toeic-photo-8.mp3",
+   "lines": [
+    [
+     "A",
+     "She's looking in a mirror.",
+     "여자가 거울을 보고 있다."
+    ],
+    [
+     "B",
+     "She's putting a hat on a shelf.",
+     "여자가 선반에 모자를 올리고 있다."
+    ],
+    [
+     "C",
+     "She's paying at a counter.",
+     "여자가 계산대에서 돈을 내고 있다."
+    ],
+    [
+     "D",
+     "She's folding a scarf.",
+     "여자가 스카프를 개고 있다."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-photo-9",
+   "type": "photo",
+   "image": "toeic-photo-9.svg",
+   "audio": "toeic-photo-9.mp3",
+   "lines": [
+    [
+     "A",
+     "Some dough is being mixed.",
+     "반죽을 섞고 있다."
+    ],
+    [
+     "B",
+     "The shelves are being cleaned.",
+     "선반이 청소되고 있다."
+    ],
+    [
+     "C",
+     "Some bread has been put on display.",
+     "빵이 진열되어 있다."
+    ],
+    [
+     "D",
+     "A basket has been left on the floor.",
+     "바구니가 바닥에 놓여 있다."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-photo-10",
+   "type": "photo",
+   "image": "toeic-photo-10.svg",
+   "audio": "toeic-photo-10.mp3",
+   "lines": [
+    [
+     "A",
+     "Some people are leaving a room.",
+     "사람들이 방에서 나가고 있다."
+    ],
+    [
+     "B",
+     "A man is pointing at a chart.",
+     "남자가 도표를 가리키고 있다."
+    ],
+    [
+     "C",
+     "A man is handing out some papers.",
+     "남자가 종이를 나눠 주고 있다."
+    ],
+    [
+     "D",
+     "The listeners are raising their hands.",
+     "듣는 사람들이 손을 들고 있다."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-response-1",
+   "type": "response",
+   "audio": "toeic-response-1.mp3",
+   "lines": [
+    [
+     "",
+     "Where do these folding chairs go?",
+     "이 접이식 의자들은 어디에 두나요?"
+    ],
+    [
+     "A",
+     "She went by bus.",
+     "그분은 버스로 갔어요."
+    ],
+    [
+     "B",
+     "Please take a seat.",
+     "앉으세요."
+    ],
+    [
+     "C",
+     "Behind the stage.",
+     "무대 뒤예요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-response-2",
+   "type": "response",
+   "audio": "toeic-response-2.mp3",
+   "lines": [
+    [
+     "",
+     "Who designed the cover of this cookbook?",
+     "이 요리책 표지는 누가 디자인했나요?"
+    ],
+    [
+     "A",
+     "One of my students, actually.",
+     "실은 제 학생 가운데 한 명이요."
+    ],
+    [
+     "B",
+     "By early next spring.",
+     "내년 이른 봄까지요."
+    ],
+    [
+     "C",
+     "Chicken with rice, please.",
+     "닭고기와 밥으로 주세요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-response-3",
+   "type": "response",
+   "audio": "toeic-response-3.mp3",
+   "lines": [
+    [
+     "",
+     "When does your flight leave?",
+     "비행기가 몇 시에 떠나요?"
+    ],
+    [
+     "A",
+     "Seat twenty-two A.",
+     "22A 좌석이요."
+    ],
+    [
+     "B",
+     "Not until after lunch.",
+     "점심때가 지나야 떠나요."
+    ],
+    [
+     "C",
+     "Leave it on the counter.",
+     "계산대에 두세요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-response-4",
+   "type": "response",
+   "audio": "toeic-response-4.mp3",
+   "lines": [
+    [
+     "",
+     "How often do you get your hair cut?",
+     "머리를 얼마나 자주 자르세요?"
+    ],
+    [
+     "A",
+     "Be careful, it's sharp.",
+     "조심하세요, 날카로워요."
+    ],
+    [
+     "B",
+     "It was fifteen dollars.",
+     "15달러였어요."
+    ],
+    [
+     "C",
+     "Not as often as I should.",
+     "잘라야 할 만큼 자주는 못 잘라요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-response-5",
+   "type": "response",
+   "audio": "toeic-response-5.mp3",
+   "lines": [
+    [
+     "",
+     "Why has the fountain been turned off?",
+     "분수를 왜 꺼 놓았나요?"
+    ],
+    [
+     "A",
+     "Yes, just off the main road.",
+     "네, 큰길에서 조금 들어가요."
+    ],
+    [
+     "B",
+     "They're painting the bottom of it.",
+     "바닥을 칠하고 있거든요."
+    ],
+    [
+     "C",
+     "Turn right at the corner.",
+     "모퉁이에서 오른쪽으로 도세요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-response-6",
+   "type": "response",
+   "audio": "toeic-response-6.mp3",
+   "lines": [
+    [
+     "",
+     "Do you want your soup now or with your sandwich?",
+     "수프를 지금 드릴까요, 샌드위치와 함께 드릴까요?"
+    ],
+    [
+     "A",
+     "You can bring them together.",
+     "같이 가져다주세요."
+    ],
+    [
+     "B",
+     "Yes, it was delicious.",
+     "네, 맛있었어요."
+    ],
+    [
+     "C",
+     "There's some soap by the sink.",
+     "개수대 옆에 비누가 있어요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-response-7",
+   "type": "response",
+   "audio": "toeic-response-7.mp3",
+   "lines": [
+    [
+     "",
+     "Would you mind turning the music down?",
+     "음악 소리 좀 줄여 주시겠어요?"
+    ],
+    [
+     "A",
+     "It's down the hall.",
+     "복도 끝에 있어요."
+    ],
+    [
+     "B",
+     "I play the violin.",
+     "저는 바이올린을 켜요."
+    ],
+    [
+     "C",
+     "Sorry, I didn't know you were on the phone.",
+     "미안해요, 통화 중인 줄 몰랐어요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-response-8",
+   "type": "response",
+   "audio": "toeic-response-8.mp3",
+   "lines": [
+    [
+     "",
+     "You're allergic to cats, aren't you?",
+     "고양이 알레르기가 있으시죠?"
+    ],
+    [
+     "A",
+     "At the art gallery.",
+     "미술관에서요."
+    ],
+    [
+     "B",
+     "I take medicine for it.",
+     "그래서 약을 먹어요."
+    ],
+    [
+     "C",
+     "He's feeding them now.",
+     "그 사람이 지금 먹이를 주고 있어요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-response-9",
+   "type": "response",
+   "audio": "toeic-response-9.mp3",
+   "lines": [
+    [
+     "",
+     "My new neighbor plays the drums.",
+     "새로 온 이웃이 드럼을 쳐요."
+    ],
+    [
+     "A",
+     "Not at night, I hope.",
+     "밤에는 안 치면 좋겠네요."
+    ],
+    [
+     "B",
+     "Right next to the bank.",
+     "은행 바로 옆이요."
+    ],
+    [
+     "C",
+     "We've been there twice.",
+     "거기 두 번 가 봤어요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-response-10",
+   "type": "response",
+   "audio": "toeic-response-10.mp3",
+   "lines": [
+    [
+     "",
+     "Haven't you finished that crossword yet?",
+     "그 십자말풀이 아직 안 끝났어요?"
+    ],
+    [
+     "A",
+     "I'm stuck on one word.",
+     "한 단어에서 막혔어요."
+    ],
+    [
+     "B",
+     "Just across the river.",
+     "강 바로 건너편이요."
+    ],
+    [
+     "C",
+     "He came in second.",
+     "그 사람은 2등으로 들어왔어요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-talk-1",
+   "type": "talk",
+   "kind": "2인",
+   "audio": "toeic-talk-1.mp3",
+   "lines": [
+    [
+     "M",
+     "Good morning. And this must be Pepper. A wash and a trim today?",
+     "안녕하세요. 얘가 페퍼군요. 오늘은 목욕하고 털을 다듬을까요?"
+    ],
+    [
+     "W",
+     "Yes, please. I should warn you, though. He's terrified of the dryer. The noise makes him hide under things.",
+     "네, 부탁해요. 그런데 미리 말씀드릴게요. 드라이어를 아주 무서워해요. 소리가 나면 뭐든 밑으로 숨어요."
+    ],
+    [
+     "M",
+     "That's no problem. We can dry him with towels instead. It'll just take longer, about an hour and a half in all.",
+     "괜찮아요. 대신 수건으로 말리면 돼요. 시간이 더 걸려서 모두 한 시간 반쯤 걸릴 거예요."
+    ],
+    [
+     "W",
+     "He's worth it. I'll have a coffee across the street, then. Could you call me when he's ready?",
+     "그럴 만하죠. 그럼 저는 길 건너에서 커피 한잔할게요. 끝나면 전화해 주시겠어요?"
+    ],
+    [
+     "M",
+     "Of course. Is this number on the card still right?",
+     "그럼요. 카드에 적힌 이 번호가 아직 맞나요?"
+    ]
+   ]
+  },
+  {
+   "id": "toeic-talk-2",
+   "type": "talk",
+   "kind": "3인",
+   "audio": "toeic-talk-2.mp3",
+   "lines": [
+    [
+     "W",
+     "Did you both hear? Ben, the new illustrator, starts in April, and he uses sign language.",
+     "둘 다 들었어요? 새 삽화가 벤이 4월부터 나오는데, 수어를 쓴대요."
+    ],
+    [
+     "M",
+     "I did. I'd love to be able to say more than hello by then. What if we practiced together for twenty minutes at lunch?",
+     "들었어요. 그때까지 인사말보다는 더 할 수 있으면 좋겠어요. 점심 때 이십 분씩 함께 연습하면 어때요?"
+    ],
+    [
+     "W",
+     "I'm in. But I wouldn't know where to begin. What do you think, Carla?",
+     "저도 할게요. 그런데 어디서부터 시작해야 할지 모르겠어요. 카를라는 어때요?"
+    ],
+    [
+     "W2",
+     "I took a class in college, and I still have the picture cards at home. They start with colors and food. I'll bring them in tomorrow.",
+     "저는 대학 때 수업을 들었는데, 그림 카드가 아직 집에 있어요. 색깔과 음식부터 시작해요. 내일 가져올게요."
+    ],
+    [
+     "M",
+     "Perfect. That gives us almost two months.",
+     "좋아요. 그럼 두 달 가까이 연습할 수 있겠네요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-talk-3",
+   "type": "talk",
+   "kind": "의도",
+   "audio": "toeic-talk-3.mp3",
+   "lines": [
+    [
+     "M",
+     "Hi, I'm here for the car I reserved. The name's Petrov.",
+     "안녕하세요, 예약한 차를 받으러 왔어요. 이름은 페트로프예요."
+    ],
+    [
+     "W",
+     "Welcome, Mr. Petrov. I have you down for a compact, three days, with snow tires.",
+     "어서 오세요, 페트로프 씨. 소형차, 사흘, 겨울용 타이어로 되어 있네요."
+    ],
+    [
+     "M",
+     "A compact? Oh. There are five of us, and we've all brought skis.",
+     "소형차요? 아. 저희는 다섯 명이고, 모두 스키를 가져왔어요."
+    ],
+    [
+     "W",
+     "I see. Give me a minute. A van was due back this morning, so let me see if it's in the back lot.",
+     "그렇군요. 잠깐만요. 오늘 아침에 승합차가 돌아올 예정이었으니, 뒤쪽 주차장에 있는지 볼게요."
+    ],
+    [
+     "M",
+     "That would be wonderful. I must have clicked the wrong box.",
+     "그러면 정말 좋겠어요. 제가 칸을 잘못 눌렀나 봐요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-talk-4",
+   "type": "talk",
+   "kind": "표",
+   "audio": "toeic-talk-4.mp3",
+   "lines": [
+    [
+     "M",
+     "Excuse me. I'd like to grow something I can eat on my balcony. The trouble is, there's a shelf right above my pot, so I only have forty centimeters.",
+     "실례합니다. 발코니에서 먹을 수 있는 걸 키우고 싶은데요. 문제는 화분 바로 위에 선반이 있어서 40센티미터밖에 안 돼요."
+    ],
+    [
+     "W",
+     "Then you'll want something that stays short. Have a look at this list. When were you hoping to start?",
+     "그럼 키가 작은 게 좋겠네요. 이 목록을 보세요. 언제 시작하실 생각이에요?"
+    ],
+    [
+     "M",
+     "This weekend, if I can. It's already May, so I hope I'm not too late.",
+     "될 수 있으면 이번 주말에요. 벌써 5월이라 늦지 않았으면 좋겠어요."
+    ],
+    [
+     "W",
+     "Not for this one. It's very easy, as long as you don't drown it. I'll put in a page about watering.",
+     "이건 안 늦었어요. 물만 너무 많이 안 주면 아주 쉬워요. 물 주는 법을 적은 종이를 넣어 드릴게요."
+    ],
+    [
+     "M",
+     "Thanks. I've killed a cactus before, so I'll need it.",
+     "고마워요. 선인장도 죽인 적이 있어서 꼭 필요해요."
+    ]
+   ],
+   "body": [
+    "**Seeds at Fern Lane Garden Shop**\n\n| Plant | Height | Plant in |\n| Radishes | 20 cm | March |\n| Tomatoes | 150 cm | April |\n| Basil | 35 cm | May |\n| Peppers | 70 cm | May |"
+   ]
+  },
+  {
+   "id": "toeic-speech-1",
+   "type": "speech",
+   "kind": "전화 메시지",
+   "audio": "toeic-speech-1.mp3",
+   "lines": [
+    [
+     "",
+     "Hello, Ms. Adeyemi. This is Colin, the piano tuner.",
+     "안녕하세요, 아데예미 씨. 피아노 조율사 콜린입니다."
+    ],
+    [
+     "",
+     "I'm supposed to be at your house at three tomorrow, but the customer before you has canceled.",
+     "내일 세 시에 댁에 가기로 했는데, 앞 손님이 취소하셨어요."
+    ],
+    [
+     "",
+     "I could be there at one instead, if that suits you.",
+     "괜찮으시면 대신 한 시에 갈 수 있습니다."
+    ],
+    [
+     "",
+     "Before I arrive, please take any photos or plants off the top of the piano, and leave me some room in front of it.",
+     "제가 가기 전에 피아노 위의 사진이나 화분을 치우고, 앞에 자리를 비워 주세요."
+    ],
+    [
+     "",
+     "And since I do this by ear, I'll need the house to be quiet for about an hour. No vacuum cleaner or television, please.",
+     "그리고 귀로 듣고 하는 일이라 한 시간쯤 집이 조용해야 합니다. 청소기나 텔레비전은 켜지 말아 주세요."
+    ],
+    [
+     "",
+     "Just send me a text to let me know if one o'clock works.",
+     "한 시가 괜찮은지 문자로 알려 주세요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-speech-2",
+   "type": "speech",
+   "kind": "의도",
+   "audio": "toeic-speech-2.mp3",
+   "lines": [
+    [
+     "",
+     "Before we open the doors, I have a number to share with you.",
+     "문을 열기 전에 알려 드릴 숫자가 하나 있어요."
+    ],
+    [
+     "",
+     "Last month, for the first time, we weighed all the food that people left on their plates.",
+     "지난달에 처음으로 사람들이 접시에 남긴 음식을 모두 달아 봤어요."
+    ],
+    [
+     "",
+     "It came to nine hundred kilograms. That's a small car.",
+     "모두 900킬로그램이었어요. 작은 차 한 대예요."
+    ],
+    [
+     "",
+     "Nobody here is doing anything wrong. People simply fill whatever plate we hand them.",
+     "여기 누가 잘못하고 있는 건 아니에요. 사람들은 우리가 주는 접시를 그냥 채우는 거예요."
+    ],
+    [
+     "",
+     "So starting Monday, we'll hand them smaller ones. They're welcome to come back for more.",
+     "그래서 월요일부터는 더 작은 접시를 줄 거예요. 더 먹고 싶으면 다시 와도 되고요."
+    ],
+    [
+     "",
+     "The soup bowls will stay the same, and we'll weigh everything again at the end of the month.",
+     "수프 그릇은 그대로 두고, 이달 말에 다시 모두 달아 볼 거예요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-speech-3",
+   "type": "speech",
+   "kind": "광고",
+   "audio": "toeic-speech-3.mp3",
+   "lines": [
+    [
+     "",
+     "Why spend your vacation looking at a highway? Fall asleep in one city and wake up in another, with Moonline.",
+     "휴가를 왜 고속도로를 보며 보내나요? 문라인과 함께 한 도시에서 잠들어 다른 도시에서 깨어나세요."
+    ],
+    [
+     "",
+     "Each of our buses has just eighteen beds, with curtains, clean sheets, and a light for reading.",
+     "버스마다 침대가 열여덟 개뿐이고, 커튼과 깨끗한 시트, 책 읽는 등이 있습니다."
+    ],
+    [
+     "",
+     "We leave at eleven at night, and we drive slowly, so you won't roll out of bed.",
+     "밤 열한 시에 떠나 천천히 달리므로 침대에서 굴러떨어질 일이 없습니다."
+    ],
+    [
+     "",
+     "Half an hour before we arrive, we'll wake you with coffee and a warm roll. It's all part of your ticket.",
+     "도착 삼십 분 전에 커피와 따뜻한 빵으로 깨워 드립니다. 모두 표에 들어 있습니다."
+    ],
+    [
+     "",
+     "Travel on any night from Sunday to Thursday, and you'll save twenty percent.",
+     "일요일부터 목요일 밤 사이에 타시면 20퍼센트를 아낄 수 있습니다."
+    ],
+    [
+     "",
+     "Find your bed at moonline dot example.",
+     "moonline.example에서 침대를 고르세요."
+    ]
+   ]
+  },
+  {
+   "id": "toeic-speech-4",
+   "type": "speech",
+   "kind": "표",
+   "audio": "toeic-speech-4.mp3",
+   "lines": [
+    [
+     "",
+     "Good morning, everyone. By next week you'll be keeping watch over these rooms on your own, so please look around carefully today.",
+     "안녕하세요, 여러분. 다음 주면 이 방들을 혼자 지키게 되니, 오늘 잘 둘러보세요."
+    ],
+    [
+     "",
+     "Every collection needs its own temperature. What's comfortable for a painting would ruin some of the other things we keep.",
+     "소장품마다 알맞은 온도가 있습니다. 그림에 알맞은 온도가 다른 소장품은 망칠 수도 있지요."
+    ],
+    [
+     "",
+     "We'll begin in the coldest room, so I hope you've all brought a sweater.",
+     "가장 추운 방부터 시작할 테니, 모두 스웨터를 가져오셨길 바랍니다."
+    ],
+    [
+     "",
+     "Beside each door you'll see a small screen. Check it once an hour.",
+     "문 옆마다 작은 화면이 있습니다. 한 시간에 한 번 확인하세요."
+    ],
+    [
+     "",
+     "If the number moves by more than two degrees, don't touch the controls. Just call the office, day or night.",
+     "숫자가 2도 넘게 바뀌면 조절 장치를 만지지 마세요. 낮이든 밤이든 사무실에 전화만 하면 됩니다."
+    ]
+   ],
+   "body": [
+    "**Collection Rooms**\n\n| Room | Collection | Temperature |\n| 1 | Paintings | 20°C |\n| 2 | Clothing | 18°C |\n| 3 | Film | 5°C |\n| 4 | Maps | 16°C |"
+   ]
+  },
+  {
+   "id": "toeic-text-1",
+   "type": "text",
+   "kind": "편지",
+   "body": [
+    "Dear Residents of Dover Street,\n\nTwenty young maple trees ___(1) along your street next month. In a few years they will give the sidewalk some welcome ___(2) in the summer, and they should make the street quieter, too.\n\nThe work will be done in one day, on Tuesday, March 10. Our crew will need room along the curb for a truck and a small digger. ___(3)\n\nThe city will water the trees every week for the first two years. ___(4), if we have a very hot week, a bucket of water from a neighbor would be a great help.\n\nSincerely,\nParks Department"
+   ],
+   "ko": "도버가 주민 여러분께. 다음 달에 여러분의 길을 따라 어린 단풍나무 스무 그루를 심습니다. 몇 해 뒤에는 여름에 인도에 반가운 그늘을 드리우고 길도 더 조용해질 것입니다. 작업은 3월 10일 화요일 하루에 마칩니다. 작업반이 트럭과 작은 굴착기를 세울 자리가 길가에 필요합니다. 그날은 오전 8시까지 차를 옮겨 주세요. 처음 두 해 동안은 시에서 매주 나무에 물을 줍니다. 그렇지만 아주 더운 주에는 이웃이 물 한 양동이를 부어 주시면 큰 도움이 됩니다. 공원과 드림."
+  },
+  {
+   "id": "toeic-text-2",
+   "type": "text",
+   "kind": "이메일",
+   "body": [
+    "To: Hana Novotny\nFrom: Sheepfold Yarns\nSubject: Your two balls of blue yarn\n\nDear Ms. Novotny,\n\nThank you for your message. You are right that the two balls you received are slightly ___(1) in color, even though the name on both labels is \"Harbor Blue.\"\n\nWe dye our wool by hand in small pots, so the color changes a little each time. ___(2) That is why every label also has a four-digit number. When you buy more than one ball for the same sweater, please ___(3) that the numbers are the same.\n\nThis time the mistake was ours, because we packed your order. Send back either ball, and we will ___(4) it for one that matches.\n\nKind regards,\nOndine Barr"
+   ],
+   "ko": "노보트니 씨께. 연락해 주셔서 감사합니다. 두 상표에 모두 '하버 블루'라고 적혀 있지만, 받으신 실 두 뭉치의 색이 조금 다르다는 말씀이 맞습니다. 저희는 양털을 작은 솥에서 손으로 물들이기 때문에 색이 매번 조금씩 달라집니다. 사실 꼭 같은 색이 나오는 일은 없습니다. 그래서 상표마다 네 자리 번호도 적혀 있습니다. 스웨터 하나에 쓸 실을 여러 뭉치 사실 때는 번호가 같은지 확인해 주세요. 이번에는 주문을 싼 저희 잘못입니다. 어느 쪽이든 한 뭉치를 보내 주시면 맞는 것으로 바꿔 드리겠습니다. 온딘 바 드림."
+  },
+  {
+   "id": "toeic-text-3",
+   "type": "text",
+   "kind": "기사",
+   "body": [
+    "**A Cockpit in the Garage**\n\nWESTBURY (May 6)—Sami Koskinen, a pilot who retired two years ago, missed the view from the front of a plane. So he built one. Using parts from an old airliner, he turned his garage ___(1) a cockpit with working switches and three large screens.\n\n___(2), only his grandchildren used it. Then the neighbors' children began to ask for a turn. ___(3) They learn to read the instruments, talk to a control tower, and land in the rain.\n\n\"Landing takes ___(4),\" says Mr. Koskinen. \"Children understand that faster than adults do.\" There is no charge, but visitors are asked to bring a snack for the captain."
+   ],
+   "ko": "차고 안의 조종실. 웨스트베리(5월 6일). 2년 전에 은퇴한 조종사 사미 코스키넨 씨는 비행기 맨 앞에서 보던 풍경이 그리웠다. 그래서 직접 만들었다. 낡은 여객기의 부품으로 차고를 스위치가 작동하고 큰 화면이 세 개 있는 조종실로 바꾸었다. 처음에는 손주들만 썼다. 그러다 이웃 아이들이 자기도 해 보고 싶다고 묻기 시작했다. 지금은 일주일에 마흔 명쯤 되는 아이들과 함께 난다. 아이들은 계기 읽는 법과 관제탑과 이야기하는 법, 빗속에 착륙하는 법을 배운다. \"착륙에는 참을성이 필요해요. 아이들이 어른보다 그걸 빨리 알아요\"라고 코스키넨 씨는 말한다. 돈은 받지 않지만, 오는 사람은 기장이 먹을 간식을 가져와 달라고 한다."
+  },
+  {
+   "id": "toeic-passage-1",
+   "type": "passage",
+   "kind": "문자 대화",
+   "body": [
+    "**Freya Dahl** (9:38 A.M.)\nAre you still at the feeding station? The egg in nest four has a crack in it.\n\n**Kofi Asante** (9:39 A.M.)\nToday? We weren't expecting that until Thursday!\n\n**Freya Dahl** (9:40 A.M.)\nI can hear the chick! Someone really should film this. I can't leave the nest.\n\n**Kofi Asante** (9:41 A.M.)\nOn my way. Is the camera still in your office?\n\n**Freya Dahl** (9:42 A.M.)\nYes, on the shelf. Use the back door, please. There's a school group at the glass, and I don't want the parents to get nervous. The penguin parents, I mean."
+   ],
+   "ko": "달: 아직 먹이 주는 곳에 있어요? 4번 둥지 알에 금이 갔어요. 아산테: 오늘요? 목요일은 되어야 할 줄 알았는데요! 달: 새끼 소리가 들려요! 누가 꼭 찍어야 해요. 저는 둥지를 떠날 수 없어요. 아산테: 가고 있어요. 카메라는 아직 사무실에 있어요? 달: 네, 선반 위에요. 뒷문으로 와 주세요. 유리 앞에 학교 단체가 있는데, 부모들이 불안해지면 안 되니까요. 펭귄 부모 말이에요."
+  },
+  {
+   "id": "toeic-passage-2",
+   "type": "passage",
+   "kind": "이메일",
+   "body": [
+    "To: Matteo Bianchi\nFrom: Ida Sorensen\nDate: January 14\nSubject: Lentil pie\n\nDear Mr. Bianchi,\n\nThank you for offering to help with my next book, *Supper for One*. Every recipe worked in my kitchen, but I have a professional oven and thirty years of practice. I need to know what happens in yours.\n\nI would like you to make the lentil pie on the attached page before the end of the month. Please use exactly what is listed, even if you think another cheese would be nicer. If you change something and it goes wrong, I won't know whether to blame the recipe. Write down anything that confused you, and how long each step really took. Photographs are welcome, especially of disasters.\n\nKeep your grocery receipt, and I will pay you back. I'm afraid I can't offer a fee, but all of my testers will be thanked by name on the last page.\n\nWarmly,\nIda Sorensen"
+   ],
+   "ko": "비안키 씨께. 제 다음 책 『한 사람을 위한 저녁』을 돕겠다고 해 주셔서 고맙습니다. 요리법은 모두 제 부엌에서는 잘되었지만, 저에게는 전문가용 오븐과 30년 경험이 있습니다. 비안키 씨의 부엌에서는 어떻게 되는지 알아야 합니다. 붙인 쪽의 렌틸콩 파이를 이달 말까지 만들어 주세요. 다른 치즈가 더 나을 것 같아도 적힌 것만 그대로 써 주세요. 무언가를 바꿨다가 잘못되면 요리법 탓인지 알 수 없습니다. 헷갈린 것과 단계마다 실제로 걸린 시간을 적어 주세요. 사진은 환영합니다. 망친 사진이면 더욱요. 장 본 영수증을 두시면 돈을 돌려드리겠습니다. 보수는 드리지 못하지만, 시험해 준 분들의 이름을 마지막 쪽에 모두 적어 감사드립니다. 이다 쇠렌센 드림."
+  },
+  {
+   "id": "toeic-passage-3",
+   "type": "passage",
+   "kind": "기사",
+   "body": [
+    "**Something Sweet on the Streets**\n\nELKTON (December 2)—Drivers in Elkton may notice a faint smell of earth and sugar this winter. The city has begun to mix beet juice with the salt that it spreads on frozen roads. — [1] —\n\nThe juice is left over when sugar is made from beets, and it is sticky. \"Dry salt bounces,\" says road manager Ines Falk. \"Only about two-thirds of it stayed where we put it.\" — [2] — With the juice, nearly all of the salt sticks to the road, so the city expects to use far less of it. — [3] —\n\nSome residents have asked whether the brown liquid will stain their cars. According to Ms. Falk, it washes off with water. — [4] — Her own worry is a different one. \"The deer love it,\" she says. \"We've had to put up more signs.\""
+   ],
+   "ko": "거리에 뿌리는 달콤한 것. 엘크턴(12월 2일). 엘크턴의 운전자들은 올겨울 옅은 흙냄새와 단내를 맡을지도 모른다. 시가 언 길에 뿌리는 소금에 비트 즙을 섞기 시작했기 때문이다. 이 즙은 비트로 설탕을 만들고 남은 것으로 끈적하다. \"마른 소금은 튀어요. 뿌린 자리에 남는 것은 3분의 2쯤뿐이었어요\"라고 도로 관리자 이네스 팔크 씨는 말한다. 나머지는 정원과 개울로 들어가곤 했다. 즙을 섞으면 거의 모든 소금이 길에 붙어 있어서, 시는 소금을 훨씬 적게 쓸 것으로 본다. 어떤 주민은 갈색 액체가 차에 얼룩을 남기는지 물었다. 팔크 씨에 따르면 물로 씻긴다. 팔크 씨의 걱정은 다른 데 있다. \"사슴이 아주 좋아해요. 표지판을 더 세워야 했어요.\""
+  },
+  {
+   "id": "toeic-passage-4",
+   "type": "passage",
+   "kind": "이중 지문",
+   "body": [
+    "**Curtain Call Costumes: Rental Prices**\n\n| Type | Price for each |\n| Animals | $20 |\n| Historical dress | $25 |\n| Capes and wings | $18 |\n\n- Prices are for three days and include cleaning. Please do not wash anything yourself.\n- Order ten or more costumes and take 30 percent off the total.\n- We do not rent hats, crowns, or shoes, because they rarely come back in one piece.\n- Small tears happen. Leave them alone, and our own sewing team will mend them.",
+    "To: Curtain Call Costumes\nFrom: Vera Quist\nDate: April 3\nSubject: School play\n\nHello,\n\nI teach at Larkfield Primary School. Our spring play is called *The Bear Who Would Be King*, and I would like to rent eleven animal costumes, all in children's sizes, and one long cape. We also need a crown for the final scene.\n\nThe performance is on Friday evening, April 24. I can pick everything up on Thursday afternoon, but the costumes would then be due on Sunday, when your shop is closed. Would it be possible to bring the costumes back on Monday, April 27, without paying for extra days?\n\nThank you,\nVera Quist"
+   ],
+   "ko": "[요금표] 커튼콜 의상실 대여료. 동물 옷 20달러, 옛날 옷 25달러, 망토와 날개 18달러. 값은 사흘 기준이고 세탁이 들어 있습니다. 직접 빨지 마세요. 열 벌 이상 주문하면 전체에서 30퍼센트를 깎아 드립니다. 모자, 왕관, 신발은 온전히 돌아오는 일이 드물어 빌려드리지 않습니다. 작은 찢어짐은 생기기 마련입니다. 그대로 두시면 저희 재봉사가 고칩니다. [이메일] 저는 라크필드 초등학교 교사입니다. 봄 연극 『왕이 되고 싶은 곰』에 쓸 어린이 치수 동물 옷 열한 벌과 긴 망토 하나를 빌리고 싶습니다. 마지막 장면에 쓸 왕관도 필요합니다. 공연은 4월 24일 금요일 저녁입니다. 목요일 오후에 모두 받아 갈 수 있는데, 그러면 돌려드릴 날이 가게가 닫는 일요일입니다. 날짜를 더한 값을 내지 않고 4월 27일 월요일에 돌려드려도 될까요? 베라 크비스트 드림."
+  }
+ ],
  "items": [
   {
    "id": "toeic-vocab-1",
@@ -12,10 +913,31 @@
    ],
    "answer": 0,
    "ko": "첨부한 청구서를 검토하시고 틀린 항목이 있으면 알려 주세요.",
-   "why": {
-    "ko": "review는 '검토하다'예요. arrive는 목적어를 바로 받지 않고, remind는 사람을, attend는 행사를 목적어로 받아요.",
-    "en": "“Review” means to check something. “Arrive” takes no direct object, “remind” takes a person, and “attend” takes an event."
-   }
+   "notes": [
+    {
+     "at": "the attached invoice",
+     "ko": "확인할 것(목적어)",
+     "en": "thing to check (object)"
+    },
+    {
+     "o": 1,
+     "key": "w|arrive",
+     "ko": "도착하다 · 목적어 없음",
+     "en": "takes no object"
+    },
+    {
+     "o": 2,
+     "key": "w|remind",
+     "ko": "사람을 목적어로",
+     "en": "takes a person"
+    },
+    {
+     "o": 3,
+     "key": "w|attend",
+     "ko": "행사를 목적어로",
+     "en": "takes an event"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-2",
@@ -29,10 +951,31 @@
    ],
    "answer": 1,
    "ko": "그 호텔은 공항을 오가는 무료 셔틀 서비스를 제공합니다.",
-   "why": {
-    "ko": "shuttle service는 '셔틀 운행 서비스'로 함께 쓰는 말이에요.",
-    "en": "“Shuttle service” is a fixed combination for regular transport between two places."
-   }
+   "notes": [
+    {
+     "at": "shuttle service",
+     "ko": "셔틀 운행 서비스",
+     "en": "set phrase"
+    },
+    {
+     "o": 0,
+     "key": "w|value",
+     "ko": "가치, 값",
+     "en": "worth"
+    },
+    {
+     "o": 2,
+     "key": "w|request",
+     "ko": "요청",
+     "en": "something asked for"
+    },
+    {
+     "o": 3,
+     "key": "w|reason",
+     "ko": "이유",
+     "en": "cause"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-3",
@@ -46,10 +989,36 @@
    ],
    "answer": 2,
    "ko": "폭설 때문에 야외 공연이 다음 주 토요일로 연기되었습니다.",
-   "why": {
-    "ko": "until next Saturday가 새 날짜를 알려 주므로 '연기하다'인 postpone이 맞아요.",
-    "en": "“Until next Saturday” gives a new date, so “postponed” fits."
-   }
+   "notes": [
+    {
+     "at": "heavy snow",
+     "ko": "미룬 까닭",
+     "en": "why it was delayed"
+    },
+    {
+     "at": "until next Saturday",
+     "ko": "새 날짜",
+     "en": "the new date"
+    },
+    {
+     "o": 0,
+     "key": "w|reduce",
+     "ko": "줄이다",
+     "en": "made smaller"
+    },
+    {
+     "o": 1,
+     "key": "w|invite",
+     "ko": "초대하다",
+     "en": "asked to come"
+    },
+    {
+     "o": 3,
+     "key": "w|replace",
+     "ko": "교체하다",
+     "en": "changed for another"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-4",
@@ -63,10 +1032,31 @@
    ],
    "answer": 3,
    "ko": "직원들은 창고에서 항상 안전모를 써야 합니다.",
-   "why": {
-    "ko": "at all times는 '항상'이라는 굳은 표현이에요.",
-    "en": "“At all times” is a fixed phrase meaning always."
-   }
+   "notes": [
+    {
+     "at": "at all times",
+     "ko": "항상",
+     "en": "always"
+    },
+    {
+     "o": 0,
+     "key": "w|case",
+     "ko": "in all cases 꼴로",
+     "en": "goes with \"in\""
+    },
+    {
+     "o": 1,
+     "key": "w|place",
+     "ko": "장소 · at all과 안 씀",
+     "en": "not used with \"at all\""
+    },
+    {
+     "o": 2,
+     "key": "w|order",
+     "ko": "주문, 순서",
+     "en": "requests, sequences"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-5",
@@ -80,10 +1070,35 @@
    ],
    "answer": 0,
    "ko": "새 프린터는 쓰기 쉽고 2년 품질 보증이 딸려 있습니다.",
-   "why": {
-    "ko": "제품과 함께 오는 2년짜리는 품질 보증인 warranty예요.",
-    "en": "A product comes with a warranty, a promise to repair or replace it."
-   }
+   "notes": [
+    {
+     "at": "comes with",
+     "ko": "함께 딸려 오다",
+     "en": "is sold together with"
+    },
+    {
+     "at": "two-year warranty",
+     "ko": "2년 품질 보증",
+     "en": "repair promise for two years"
+    },
+    {
+     "o": 1,
+     "key": "w|schedule",
+     "ko": "일정표",
+     "en": "timetable"
+    },
+    {
+     "o": 2,
+     "key": "w|deadline",
+     "ko": "마감일",
+     "en": "last date"
+    },
+    {
+     "o": 3,
+     "ko": "빈자리",
+     "en": "open position"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-6",
@@ -97,10 +1112,37 @@
    ],
    "answer": 1,
    "ko": "오르테가 씨는 판매 목표를 꾸준히 달성해서 승진했습니다.",
-   "why": {
-    "ko": "승진한 까닭이 되려면 '꾸준히'인 consistently가 맞아요.",
-    "en": "A promotion follows from meeting targets regularly, so “consistently” fits."
-   }
+   "notes": [
+    {
+     "at": "was promoted",
+     "ko": "승진함(결과)",
+     "en": "the result"
+    },
+    {
+     "at": "consistently",
+     "key": "w|consistently",
+     "ko": "꾸준히",
+     "en": "every time"
+    },
+    {
+     "o": 0,
+     "key": "w|narrowly",
+     "ko": "간신히",
+     "en": "only just"
+    },
+    {
+     "o": 2,
+     "key": "w|mutually",
+     "ko": "서로",
+     "en": "each other"
+    },
+    {
+     "o": 3,
+     "key": "w|accidentally",
+     "ko": "뜻하지 않게",
+     "en": "by chance"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-7",
@@ -114,10 +1156,37 @@
    ],
    "answer": 1,
    "ko": "영수증을 내면 회사가 직원에게 기차표 값을 돌려줍니다.",
-   "why": {
-    "ko": "reimburse는 '쓴 돈을 돌려주다'예요. 사람을 목적어로 받고, 무엇의 값인지는 for로 이어요.",
-    "en": "“Reimburse” means to pay back money someone has spent, and it takes a person plus “for.”"
-   }
+   "notes": [
+    {
+     "at": "reimburse employees for",
+     "ko": "쓴 돈을 돌려주다",
+     "en": "pay back what was spent"
+    },
+    {
+     "at": "receipts",
+     "key": "w|receipt",
+     "ko": "돈을 쓴 증거",
+     "en": "proof of spending"
+    },
+    {
+     "o": 0,
+     "key": "w|replace",
+     "ko": "교체하다",
+     "en": "put another in its place"
+    },
+    {
+     "o": 2,
+     "key": "w|renew",
+     "ko": "갱신하다",
+     "en": "extend"
+    },
+    {
+     "o": 3,
+     "key": "w|recruit",
+     "ko": "채용하다",
+     "en": "hire"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-8",
@@ -131,10 +1200,36 @@
    ],
    "answer": 2,
    "ko": "그 빵집은 워낙 인기가 많아 주말 아침에는 줄이 길 것으로 생각해야 합니다.",
-   "why": {
-    "ko": "줄이 길 것을 미리 생각해 두라는 뜻이라 expect예요. inspect는 '점검하다', consult는 '상담하다'예요.",
-    "en": "Customers should think ahead of time that there will be a line, so “expect” fits."
-   }
+   "notes": [
+    {
+     "at": "so popular",
+     "ko": "줄이 긴 까닭",
+     "en": "why the line is long"
+    },
+    {
+     "at": "expect a long line",
+     "ko": "긴 줄을 예상하다",
+     "en": "think it will be long"
+    },
+    {
+     "o": 0,
+     "key": "w|inspect",
+     "ko": "점검하다",
+     "en": "check closely"
+    },
+    {
+     "o": 1,
+     "key": "w|regard",
+     "ko": "여기다 · as와 함께",
+     "en": "used with \"as\""
+    },
+    {
+     "o": 3,
+     "key": "w|consult",
+     "ko": "상담하다",
+     "en": "ask for advice"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-9",
@@ -148,10 +1243,31 @@
    ],
    "answer": 0,
    "ko": "호수가 보이는 호텔 방은 8월에 찾는 사람이 아주 많습니다.",
-   "why": {
-    "ko": "in high demand는 '찾는 사람이 많은'이라는 굳은 표현이에요.",
-    "en": "“In high demand” is a fixed phrase meaning many people want it."
-   }
+   "notes": [
+    {
+     "at": "in high demand",
+     "ko": "찾는 사람이 많은",
+     "en": "wanted by many people"
+    },
+    {
+     "o": 1,
+     "key": "w|pressure",
+     "ko": "압박",
+     "en": "force"
+    },
+    {
+     "o": 2,
+     "key": "w|growth",
+     "ko": "성장",
+     "en": "increase in size"
+    },
+    {
+     "o": 3,
+     "key": "w|height",
+     "ko": "높이",
+     "en": "how tall"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-10",
@@ -165,10 +1281,36 @@
    ],
    "answer": 1,
    "ko": "재단사에게는 정확한 치수가 필요하므로 어림짐작으로는 부족합니다.",
-   "why": {
-    "ko": "정확한 치수와 반대되는 '대강의' 짐작이라 rough guess예요.",
-    "en": "“Exact” contrasts with a “rough guess,” one that is only approximate."
-   }
+   "notes": [
+    {
+     "at": "exact measurements",
+     "ko": "rough의 반대 단서",
+     "en": "the opposite of \"rough\""
+    },
+    {
+     "at": "rough guess",
+     "ko": "대강의 짐작",
+     "en": "not exact"
+    },
+    {
+     "o": 0,
+     "key": "w|brief",
+     "ko": "짧은 · 시간, 말",
+     "en": "short in time"
+    },
+    {
+     "o": 2,
+     "key": "w|steep",
+     "ko": "가파른",
+     "en": "rising sharply"
+    },
+    {
+     "o": 3,
+     "key": "w|narrow",
+     "ko": "폭이 좁은",
+     "en": "not wide"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-11",
@@ -182,10 +1324,37 @@
    ],
    "answer": 3,
    "ko": "두 병원은 건물을 함께 쓰지만 따로 운영됩니다.",
-   "why": {
-    "ko": "건물은 같이 쓰지만(but) 운영은 따로 한다는 뜻이라 separately예요.",
-    "en": "“But” contrasts sharing a building with being run “separately.”"
-   }
+   "notes": [
+    {
+     "at": "share a building but",
+     "ko": "but 뒤는 반대 내용",
+     "en": "a contrast follows"
+    },
+    {
+     "at": "separately",
+     "key": "w|separately",
+     "ko": "따로",
+     "en": "not together"
+    },
+    {
+     "o": 0,
+     "key": "w|highly",
+     "ko": "매우",
+     "en": "very"
+    },
+    {
+     "o": 1,
+     "key": "w|previously",
+     "ko": "이전에",
+     "en": "before"
+    },
+    {
+     "o": 2,
+     "key": "w|nearly",
+     "ko": "거의",
+     "en": "almost"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-12",
@@ -199,10 +1368,31 @@
    ],
    "answer": 2,
    "ko": "오카포 씨는 소음이 어디서 나는지 알아낼 수 있었던 유일한 기술자였습니다.",
-   "why": {
-    "ko": "소음의 근원을 '알아내다'는 identify예요. notify는 사람을 목적어로 받아요.",
-    "en": "To find out where a noise comes from is to “identify” its source."
-   }
+   "notes": [
+    {
+     "at": "identify the source",
+     "ko": "근원을 알아내다",
+     "en": "find out what it is"
+    },
+    {
+     "o": 0,
+     "key": "w|satisfy",
+     "ko": "만족시키다",
+     "en": "make pleased"
+    },
+    {
+     "o": 1,
+     "key": "w|notify",
+     "ko": "사람을 목적어로",
+     "en": "takes a person"
+    },
+    {
+     "o": 3,
+     "key": "w|qualify",
+     "ko": "자격을 얻다 · for",
+     "en": "used with \"for\""
+    }
+   ]
   },
   {
    "id": "toeic-vocab-13",
@@ -216,10 +1406,31 @@
    ],
    "answer": 3,
    "ko": "바다가 잔잔하면 항구 관광은 대략 90분쯤 걸립니다.",
-   "why": {
-    "ko": "숫자 앞에서 '대략'을 뜻하는 말은 approximately예요.",
-    "en": "Before a number, “approximately” means about."
-   }
+   "notes": [
+    {
+     "at": "approximately ninety minutes",
+     "ko": "숫자 앞 · 대략",
+     "en": "about, before a number"
+    },
+    {
+     "o": 0,
+     "key": "w|recently",
+     "ko": "최근에",
+     "en": "not long ago"
+    },
+    {
+     "o": 1,
+     "key": "w|gradually",
+     "ko": "점점",
+     "en": "little by little"
+    },
+    {
+     "o": 2,
+     "key": "w|closely",
+     "ko": "면밀히, 가까이",
+     "en": "with care, near"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-14",
@@ -233,10 +1444,31 @@
    ],
    "answer": 0,
    "ko": "이 카드는 구매를 증명하는 유일한 것이니 보관해 주세요.",
-   "why": {
-    "ko": "proof of purchase는 샀다는 '증거'라는 굳은 표현이에요.",
-    "en": "“Proof of purchase” is a fixed phrase for something that shows you bought an item."
-   }
+   "notes": [
+    {
+     "at": "proof of purchase",
+     "ko": "샀다는 증거",
+     "en": "shows you bought it"
+    },
+    {
+     "o": 1,
+     "key": "w|trial",
+     "ko": "시험 사용",
+     "en": "test use"
+    },
+    {
+     "o": 2,
+     "key": "w|truth",
+     "ko": "진실",
+     "en": "what is true"
+    },
+    {
+     "o": 3,
+     "key": "w|belief",
+     "ko": "믿음",
+     "en": "what one thinks"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-15",
@@ -250,10 +1482,36 @@
    ],
    "answer": 1,
    "ko": "그 관현악단은 공연이 계속 매진되어 더 큰 공연장을 찾고 있습니다.",
-   "why": {
-    "ko": "표가 다 팔리니 더 큰 '장소'가 필요해요. venue는 행사가 열리는 곳이에요.",
-    "en": "Sold-out concerts call for a bigger place, and a “venue” is where an event is held."
-   }
+   "notes": [
+    {
+     "at": "keep selling out",
+     "ko": "표가 계속 매진",
+     "en": "no seats left each time"
+    },
+    {
+     "at": "a larger venue",
+     "ko": "더 큰 공연장",
+     "en": "a bigger place for events"
+    },
+    {
+     "o": 0,
+     "key": "w|outcome",
+     "ko": "결과",
+     "en": "result"
+    },
+    {
+     "o": 2,
+     "key": "w|agenda",
+     "ko": "회의 안건",
+     "en": "list for a meeting"
+    },
+    {
+     "o": 3,
+     "key": "w|amount",
+     "ko": "양",
+     "en": "how much"
+    }
+   ]
   },
   {
    "id": "toeic-vocab-16",
@@ -267,10 +1525,31 @@
    ],
    "answer": 0,
    "ko": "하다드 씨는 공장 방문 동안 통역을 맡기로 했습니다.",
-   "why": {
-    "ko": "act as는 '~의 역할을 하다'예요. 나머지는 as 앞에 목적어가 있어야 해요.",
-    "en": "“Act as” means to do the job of. The other verbs would need an object before “as.”"
-   }
+   "notes": [
+    {
+     "at": "act as",
+     "ko": "~의 역할을 하다",
+     "en": "do the job of"
+    },
+    {
+     "o": 1,
+     "key": "w|place",
+     "ko": "place + 목적어 + as",
+     "en": "needs an object"
+    },
+    {
+     "o": 2,
+     "key": "w|treat",
+     "ko": "treat + 목적어 + as",
+     "en": "needs an object"
+    },
+    {
+     "o": 3,
+     "key": "w|hold",
+     "ko": "붙잡다, 열다",
+     "en": "keep, have"
+    }
+   ]
   },
   {
    "id": "toeic-form-1",
@@ -284,10 +1563,31 @@
    ],
    "answer": 2,
    "ko": "위원회는 두 시간 논의한 끝에 최종 결정에 이르렀습니다.",
-   "why": {
-    "ko": "관사 a와 형용사 final 뒤에는 명사가 와요.",
-    "en": "After “a” and the adjective “final,” a noun is needed."
-   }
+   "notes": [
+    {
+     "at": "a final decision",
+     "key": "g|1:2",
+     "ko": "관사 + 형용사 + 명사",
+     "en": "article + adjective + noun"
+    },
+    {
+     "o": 0,
+     "key": "w|decide",
+     "ko": "동사",
+     "en": "verb"
+    },
+    {
+     "o": 1,
+     "key": "w|decisive",
+     "ko": "형용사",
+     "en": "adjective"
+    },
+    {
+     "o": 3,
+     "ko": "부사",
+     "en": "adverb"
+    }
+   ]
   },
   {
    "id": "toeic-form-2",
@@ -301,10 +1601,31 @@
    ],
    "answer": 0,
    "ko": "모든 지원서는 채용 팀이 꼼꼼히 확인합니다.",
-   "why": {
-    "ko": "are와 checked 사이에서 동사를 꾸미는 말은 부사예요.",
-    "en": "An adverb goes between “are” and “checked” to modify the verb."
-   }
+   "notes": [
+    {
+     "at": "are carefully checked",
+     "key": "g|3:8",
+     "ko": "be + 부사 + 과거분사",
+     "en": "be + adverb + participle"
+    },
+    {
+     "o": 1,
+     "key": "w|careful",
+     "ko": "형용사",
+     "en": "adjective"
+    },
+    {
+     "o": 2,
+     "key": "w|care",
+     "ko": "명사, 동사",
+     "en": "noun, verb"
+    },
+    {
+     "o": 3,
+     "ko": "형용사",
+     "en": "adjective"
+    }
+   ]
   },
   {
    "id": "toeic-form-3",
@@ -318,10 +1639,31 @@
    ],
    "answer": 3,
    "ko": "그 박물관은 여섯 개 언어로 유익한 음성 안내를 제공합니다.",
-   "why": {
-    "ko": "명사 audio guides를 앞에서 꾸미는 자리라 형용사가 맞아요.",
-    "en": "An adjective is needed before the noun phrase “audio guides.”"
-   }
+   "notes": [
+    {
+     "at": "informative audio guides",
+     "key": "g|3:8",
+     "ko": "형용사 + 명사",
+     "en": "adjective + noun"
+    },
+    {
+     "o": 0,
+     "key": "w|inform",
+     "ko": "동사",
+     "en": "verb"
+    },
+    {
+     "o": 1,
+     "ko": "부사",
+     "en": "adverb"
+    },
+    {
+     "o": 2,
+     "key": "w|information",
+     "ko": "명사",
+     "en": "noun"
+    }
+   ]
   },
   {
    "id": "toeic-form-4",
@@ -335,10 +1677,31 @@
    ],
    "answer": 1,
    "ko": "탄 씨는 회사 웹사이트의 유지 관리를 맡고 있습니다.",
-   "why": {
-    "ko": "the와 of 사이에는 명사가 와요.",
-    "en": "A noun is needed between “the” and “of.”"
-   }
+   "notes": [
+    {
+     "at": "the maintenance of",
+     "key": "g|3:8",
+     "ko": "the + 명사 + of",
+     "en": "the + noun + of"
+    },
+    {
+     "o": 0,
+     "key": "w|maintain",
+     "ko": "동사",
+     "en": "verb"
+    },
+    {
+     "o": 2,
+     "key": "w|maintain",
+     "ko": "과거분사",
+     "en": "past participle"
+    },
+    {
+     "o": 3,
+     "ko": "형용사",
+     "en": "adjective"
+    }
+   ]
   },
   {
    "id": "toeic-form-5",
@@ -352,10 +1715,30 @@
    ],
    "answer": 2,
    "ko": "3분기에 매출이 급격히 올랐습니다.",
-   "why": {
-    "ko": "자동사 rose를 꾸미는 말은 부사예요.",
-    "en": "An adverb is needed to modify the verb “rose.”"
-   }
+   "notes": [
+    {
+     "at": "rose sharply",
+     "key": "g|3:8",
+     "ko": "자동사 + 부사",
+     "en": "verb + adverb"
+    },
+    {
+     "o": 0,
+     "key": "w|sharp",
+     "ko": "형용사",
+     "en": "adjective"
+    },
+    {
+     "o": 1,
+     "ko": "동사",
+     "en": "verb"
+    },
+    {
+     "o": 3,
+     "ko": "명사",
+     "en": "noun"
+    }
+   ]
   },
   {
    "id": "toeic-form-6",
@@ -369,10 +1752,31 @@
    ],
    "answer": 0,
    "ko": "그 교육은 신입 직원에게 아주 도움이 되었습니다.",
-   "why": {
-    "ko": "was의 보어이고 very의 꾸밈을 받으므로 형용사가 맞아요.",
-    "en": "“Was very” needs an adjective to complete it."
-   }
+   "notes": [
+    {
+     "at": "was very helpful",
+     "key": "g|3:8",
+     "ko": "be + very + 형용사",
+     "en": "be + very + adjective"
+    },
+    {
+     "o": 1,
+     "ko": "부사",
+     "en": "adverb"
+    },
+    {
+     "o": 2,
+     "key": "w|help",
+     "ko": "동사, 명사",
+     "en": "verb, noun"
+    },
+    {
+     "o": 3,
+     "key": "w|help",
+     "ko": "동사",
+     "en": "verb"
+    }
+   ]
   },
   {
    "id": "toeic-form-7",
@@ -386,10 +1790,31 @@
    ],
    "answer": 3,
    "ko": "세 시간이나 늦어졌는데도 승객들은 침착했습니다.",
-   "why": {
-    "ko": "remain은 뒤에 주어의 상태를 말하는 형용사를 받아요.",
-    "en": "“Remain” is followed by an adjective that describes the subject."
-   }
+   "notes": [
+    {
+     "at": "remained calm",
+     "key": "g|3:8",
+     "ko": "remain + 형용사",
+     "en": "remain + adjective"
+    },
+    {
+     "o": 0,
+     "key": "w|calmly",
+     "ko": "부사",
+     "en": "adverb"
+    },
+    {
+     "o": 1,
+     "ko": "명사",
+     "en": "noun"
+    },
+    {
+     "o": 2,
+     "key": "w|calm",
+     "ko": "동사 과거형",
+     "en": "past verb"
+    }
+   ]
   },
   {
    "id": "toeic-form-8",
@@ -403,10 +1828,37 @@
    ],
    "answer": 0,
    "ko": "단골손님들이 메뉴에 더할 것을 몇 가지 제안했습니다.",
-   "why": {
-    "ko": "Several의 꾸밈을 받고 were의 주어가 되므로 복수 명사예요.",
-    "en": "A plural noun is needed after “several” as the subject of “were.”"
-   }
+   "notes": [
+    {
+     "at": "Several additions",
+     "key": "g|1:3",
+     "ko": "several + 복수 명사",
+     "en": "several + plural noun"
+    },
+    {
+     "at": "to the menu",
+     "ko": "더한 곳",
+     "en": "where they are added"
+    },
+    {
+     "o": 1,
+     "key": "w|additional",
+     "ko": "형용사",
+     "en": "adjective"
+    },
+    {
+     "o": 2,
+     "key": "w|add",
+     "ko": "동사",
+     "en": "verb"
+    },
+    {
+     "o": 3,
+     "key": "w|additionally",
+     "ko": "부사",
+     "en": "adverb"
+    }
+   ]
   },
   {
    "id": "toeic-form-9",
@@ -420,10 +1872,32 @@
    ],
    "answer": 3,
    "ko": "다행히 도로는 예정보다 이틀 먼저 고쳐졌습니다.",
-   "why": {
-    "ko": "쉼표 앞에서 문장 전체를 꾸미는 말은 부사예요.",
-    "en": "An adverb set off by a comma can modify the whole sentence."
-   }
+   "notes": [
+    {
+     "at": "Fortunately,",
+     "key": "g|3:8",
+     "ko": "부사 + 쉼표 + 문장",
+     "en": "adverb + comma + sentence"
+    },
+    {
+     "o": 0,
+     "key": "w|fortune",
+     "ko": "명사",
+     "en": "noun"
+    },
+    {
+     "o": 1,
+     "key": "w|fortune",
+     "ko": "복수 명사",
+     "en": "plural noun"
+    },
+    {
+     "o": 2,
+     "key": "w|fortunate",
+     "ko": "형용사",
+     "en": "adjective"
+    }
+   ]
   },
   {
    "id": "toeic-form-10",
@@ -437,10 +1911,32 @@
    ],
    "answer": 2,
    "ko": "복도 끝에서 표시가 뚜렷한 문을 찾으세요.",
-   "why": {
-    "ko": "'표시된'이라는 뜻의 marked를 꾸미므로 부사예요.",
-    "en": "An adverb is needed to modify “marked.”"
-   }
+   "notes": [
+    {
+     "at": "clearly marked",
+     "key": "g|3:8",
+     "ko": "부사 + 과거분사",
+     "en": "adverb + participle"
+    },
+    {
+     "o": 0,
+     "key": "w|clear",
+     "ko": "형용사, 동사",
+     "en": "adjective, verb"
+    },
+    {
+     "o": 1,
+     "key": "w|clear",
+     "ko": "동명사, 현재분사",
+     "en": "-ing form"
+    },
+    {
+     "o": 3,
+     "key": "w|clarity",
+     "ko": "명사",
+     "en": "noun"
+    }
+   ]
   },
   {
    "id": "toeic-form-11",
@@ -454,10 +1950,37 @@
    ],
    "answer": 1,
    "ko": "모든 신청자는 운전면허 시험에 신분증 두 가지를 가져와야 합니다.",
-   "why": {
-    "ko": "신분증을 가져오는 것은 사람이므로 '신청자'인 applicant예요. application은 '신청서'예요.",
-    "en": "A person brings identification, so “applicant,” not “application,” is correct."
-   }
+   "notes": [
+    {
+     "at": "Every applicant",
+     "key": "g|2:4",
+     "ko": "every + 단수 명사",
+     "en": "every + singular noun"
+    },
+    {
+     "at": "bring two forms of identification",
+     "ko": "사람이 하는 일",
+     "en": "something a person does"
+    },
+    {
+     "o": 0,
+     "key": "w|apply",
+     "ko": "동사",
+     "en": "verb"
+    },
+    {
+     "o": 2,
+     "key": "w|applicable",
+     "ko": "형용사",
+     "en": "adjective"
+    },
+    {
+     "o": 3,
+     "key": "w|application",
+     "ko": "신청서(물건)",
+     "en": "the form, not the person"
+    }
+   ]
   },
   {
    "id": "toeic-form-12",
@@ -471,10 +1994,38 @@
    ],
    "answer": 2,
    "ko": "많은 독자가 그 소설의 마지막 장이 뜻밖이라고 느꼈습니다.",
-   "why": {
-    "ko": "find 다음에 목적어와 형용사가 와요. 장은 놀라움을 주는 쪽이라 -ing 꼴이에요.",
-    "en": "The chapter causes the feeling, so the -ing adjective describes it."
-   }
+   "notes": [
+    {
+     "at": "found the last chapter of the novel",
+     "key": "g|3:8",
+     "ko": "find + 목적어 + 형용사",
+     "en": "find + object + adjective"
+    },
+    {
+     "at": "surprising",
+     "key": "w|surprise",
+     "ko": "놀라움을 주는 쪽",
+     "en": "causes the feeling"
+    },
+    {
+     "o": 0,
+     "key": "w|surprise",
+     "ko": "명사, 동사",
+     "en": "noun, verb"
+    },
+    {
+     "o": 1,
+     "key": "w|surprise",
+     "ko": "놀란 쪽(사람)",
+     "en": "feels it (a person)"
+    },
+    {
+     "o": 3,
+     "key": "w|surprisingly",
+     "ko": "부사",
+     "en": "adverb"
+    }
+   ]
   },
   {
    "id": "toeic-form-13",
@@ -488,10 +2039,32 @@
    ],
    "answer": 0,
    "ko": "새 기계는 손님이 주문하는 일을 간단하게 해 줄 것입니다.",
-   "why": {
-    "ko": "will 뒤이고 ordering을 목적어로 받으므로 동사예요.",
-    "en": "A verb is needed after “will,” with “ordering” as its object."
-   }
+   "notes": [
+    {
+     "at": "will simplify ordering",
+     "key": "g|2:2",
+     "ko": "조동사 + 동사 + 목적어",
+     "en": "will + base verb + object"
+    },
+    {
+     "o": 1,
+     "key": "w|simplicity",
+     "ko": "명사",
+     "en": "noun"
+    },
+    {
+     "o": 2,
+     "key": "w|simply",
+     "ko": "부사",
+     "en": "adverb"
+    },
+    {
+     "o": 3,
+     "key": "w|simple",
+     "ko": "형용사",
+     "en": "adjective"
+    }
+   ]
   },
   {
    "id": "toeic-form-14",
@@ -505,10 +2078,31 @@
    ],
    "answer": 0,
    "ko": "감독은 긴 경주 동안 류 씨가 보인 끈기를 칭찬했습니다.",
-   "why": {
-    "ko": "소유격 Ms. Ryu's 뒤이고 praised의 목적어이므로 명사예요.",
-    "en": "A noun is needed after the possessive “Ms. Ryu's” as the object of “praised.”"
-   }
+   "notes": [
+    {
+     "at": "Ms. Ryu's persistence",
+     "key": "g|2:5",
+     "ko": "소유격 + 명사",
+     "en": "possessive + noun"
+    },
+    {
+     "o": 1,
+     "key": "w|persistent",
+     "ko": "형용사",
+     "en": "adjective"
+    },
+    {
+     "o": 2,
+     "ko": "부사",
+     "en": "adverb"
+    },
+    {
+     "o": 3,
+     "key": "w|persist",
+     "ko": "동사",
+     "en": "verb"
+    }
+   ]
   },
   {
    "id": "toeic-form-15",
@@ -522,10 +2116,32 @@
    ],
    "answer": 1,
    "ko": "허가 없이 이 복도에 둔 자전거는 치워집니다.",
-   "why": {
-    "ko": "전치사 without 뒤에는 명사가 와요.",
-    "en": "A noun is needed after the preposition “without.”"
-   }
+   "notes": [
+    {
+     "at": "without authorization",
+     "key": "g|3:8",
+     "ko": "전치사 + 명사",
+     "en": "preposition + noun"
+    },
+    {
+     "o": 0,
+     "key": "w|authorize",
+     "ko": "동사",
+     "en": "verb"
+    },
+    {
+     "o": 2,
+     "key": "w|authorize",
+     "ko": "과거분사",
+     "en": "past participle"
+    },
+    {
+     "o": 3,
+     "key": "w|authorize",
+     "ko": "동사",
+     "en": "verb"
+    }
+   ]
   },
   {
    "id": "toeic-form-16",
@@ -539,10 +2155,31 @@
    ],
    "answer": 1,
    "ko": "먼 길을 떠나기 전에는 타이어 공기를 확인하는 것이 좋습니다.",
-   "why": {
-    "ko": "It is 뒤에서 to check 이하를 설명하는 형용사 자리예요.",
-    "en": "“It is … to” needs an adjective."
-   }
+   "notes": [
+    {
+     "at": "It is advisable to",
+     "key": "g|3:4",
+     "ko": "형용사 + to부정사",
+     "en": "It is + adjective + to do"
+    },
+    {
+     "o": 0,
+     "key": "w|advisor",
+     "ko": "명사(사람)",
+     "en": "noun (a person)"
+    },
+    {
+     "o": 2,
+     "ko": "부사",
+     "en": "adverb"
+    },
+    {
+     "o": 3,
+     "key": "w|advise",
+     "ko": "동사",
+     "en": "verb"
+    }
+   ]
   },
   {
    "id": "toeic-verb-1",
@@ -556,10 +2193,36 @@
    ],
    "answer": 2,
    "ko": "수정된 계약서는 어제 모든 부서장에게 보내졌습니다.",
-   "why": {
-    "ko": "계약서는 보내지는 쪽이라 수동태이고, yesterday가 있어 과거형이에요.",
-    "en": "The contract receives the action, so the passive is needed, and “yesterday” calls for the past."
-   }
+   "notes": [
+    {
+     "at": "contract was sent",
+     "key": "g|3:6",
+     "ko": "보내지는 쪽 · 수동태",
+     "en": "the contract is sent (passive)"
+    },
+    {
+     "at": "yesterday",
+     "key": "g|2:0",
+     "ko": "과거 시점",
+     "en": "past time"
+    },
+    {
+     "o": 0,
+     "key": "w|send",
+     "ko": "능동태 현재",
+     "en": "active, present"
+    },
+    {
+     "o": 1,
+     "ko": "능동태 과거",
+     "en": "active, past"
+    },
+    {
+     "o": 3,
+     "ko": "능동태 현재완료",
+     "en": "active, perfect"
+    }
+   ]
   },
   {
    "id": "toeic-verb-2",
@@ -573,10 +2236,36 @@
    ],
    "answer": 1,
    "ko": "박 씨는 이 지점이 2015년에 문을 연 뒤로 계속 여기서 일해 왔습니다.",
-   "why": {
-    "ko": "since가 이끄는 시작 시점부터 지금까지 이어지므로 현재완료예요.",
-    "en": "“Since” marks a period that continues until now, so the present perfect is used."
-   }
+   "notes": [
+    {
+     "at": "has worked",
+     "key": "g|3:0",
+     "ko": "그때부터 지금까지",
+     "en": "from then until now"
+    },
+    {
+     "at": "since it opened in 2015",
+     "key": "g|3:0",
+     "ko": "시작 시점",
+     "en": "the starting point"
+    },
+    {
+     "o": 0,
+     "key": "w|work",
+     "ko": "현재",
+     "en": "present"
+    },
+    {
+     "o": 2,
+     "ko": "현재진행",
+     "en": "happening now"
+    },
+    {
+     "o": 3,
+     "ko": "미래",
+     "en": "future"
+    }
+   ]
   },
   {
    "id": "toeic-verb-3",
@@ -590,10 +2279,32 @@
    ],
    "answer": 3,
    "ko": "주문을 취소하고 싶은 고객은 고객 창구에 전화해야 합니다.",
-   "why": {
-    "ko": "wish 뒤에는 to부정사가 와요.",
-    "en": "“Wish” is followed by a to-infinitive."
-   }
+   "notes": [
+    {
+     "at": "wish to cancel",
+     "key": "g|3:4",
+     "ko": "wish + to부정사",
+     "en": "wish + to do"
+    },
+    {
+     "o": 0,
+     "key": "w|cancel",
+     "ko": "동사원형",
+     "en": "base verb"
+    },
+    {
+     "o": 1,
+     "key": "w|cancel",
+     "ko": "동명사",
+     "en": "-ing form"
+    },
+    {
+     "o": 2,
+     "key": "w|cancel",
+     "ko": "과거형",
+     "en": "past form"
+    }
+   ]
   },
   {
    "id": "toeic-verb-4",
@@ -607,10 +2318,37 @@
    ],
    "answer": 0,
    "ko": "배송이 늦게 도착하면 바로 매장 관리자에게 알리겠습니다.",
-   "why": {
-    "ko": "if절이 현재형으로 앞으로의 일을 말하므로 주절은 will을 써요.",
-    "en": "With a present-tense “if” clause about the future, the main clause uses “will.”"
-   }
+   "notes": [
+    {
+     "at": "If the shipment arrives",
+     "key": "g|3:2",
+     "ko": "if + 현재(앞으로의 일)",
+     "en": "if + present"
+    },
+    {
+     "at": "will notify",
+     "key": "g|3:2",
+     "ko": "주절은 will",
+     "en": "main clause: will"
+    },
+    {
+     "o": 1,
+     "key": "w|notify",
+     "ko": "과거",
+     "en": "past"
+    },
+    {
+     "o": 2,
+     "ko": "현재완료",
+     "en": "present perfect"
+    },
+    {
+     "o": 3,
+     "key": "w|notify",
+     "ko": "문장의 동사가 못 됨",
+     "en": "not a full verb"
+    }
+   ]
   },
   {
    "id": "toeic-verb-5",
@@ -624,10 +2362,31 @@
    ],
    "answer": 2,
    "ko": "이 씨는 회의를 더 큰 방으로 옮기자고 제안했습니다.",
-   "why": {
-    "ko": "suggest는 뒤에 동명사를 목적어로 받아요.",
-    "en": "“Suggest” takes a gerund as its object."
-   }
+   "notes": [
+    {
+     "at": "suggested moving",
+     "key": "g|3:4",
+     "ko": "suggest + 동명사",
+     "en": "suggest + -ing"
+    },
+    {
+     "o": 0,
+     "key": "w|move",
+     "ko": "동사원형",
+     "en": "base verb"
+    },
+    {
+     "o": 1,
+     "ko": "to부정사",
+     "en": "to do"
+    },
+    {
+     "o": 3,
+     "key": "w|move",
+     "ko": "과거형",
+     "en": "past form"
+    }
+   ]
   },
   {
    "id": "toeic-verb-6",
@@ -641,10 +2400,37 @@
    ],
    "answer": 1,
    "ko": "승인된 공급업체 목록은 여섯 달마다 갱신됩니다.",
-   "why": {
-    "ko": "주어는 단수인 The list이고, 목록은 갱신되는 쪽이라 is updated예요.",
-    "en": "The subject is the singular “list,” and it is acted upon, so “is updated” is correct."
-   }
+   "notes": [
+    {
+     "at": "The list",
+     "key": "g|1:1",
+     "ko": "단수 주어",
+     "en": "singular subject"
+    },
+    {
+     "at": "is updated",
+     "key": "g|3:6",
+     "ko": "갱신되는 쪽 · 수동태",
+     "en": "the list is updated (passive)"
+    },
+    {
+     "o": 0,
+     "key": "w|update",
+     "ko": "복수 주어, 능동태",
+     "en": "plural, active"
+    },
+    {
+     "o": 2,
+     "ko": "복수 주어",
+     "en": "plural subject"
+    },
+    {
+     "o": 3,
+     "key": "w|update",
+     "ko": "문장의 동사가 못 됨",
+     "en": "not a full verb"
+    }
+   ]
   },
   {
    "id": "toeic-verb-7",
@@ -658,10 +2444,37 @@
    ],
    "answer": 1,
    "ko": "로비에 걸린 사진들은 예전 직원이 찍은 것입니다.",
-   "why": {
-    "ko": "문장의 동사는 were taken이에요. 사진은 걸리는 쪽이라 명사 뒤에서 과거분사로 꾸며요.",
-    "en": "The main verb is “were taken,” and photographs are put on display, so a past participle modifies them."
-   }
+   "notes": [
+    {
+     "at": "photographs displayed",
+     "key": "g|5:2",
+     "ko": "걸린 사진 · 과거분사",
+     "en": "photos that are displayed"
+    },
+    {
+     "at": "were taken",
+     "ko": "문장의 동사",
+     "en": "the main verb"
+    },
+    {
+     "o": 0,
+     "key": "w|display",
+     "ko": "동사가 둘이 됨",
+     "en": "a second main verb"
+    },
+    {
+     "o": 2,
+     "key": "w|display",
+     "ko": "동사가 둘이 됨",
+     "en": "a second main verb"
+    },
+    {
+     "o": 3,
+     "key": "w|display",
+     "ko": "전시하는 쪽",
+     "en": "the one who displays"
+    }
+   ]
   },
   {
    "id": "toeic-verb-8",
@@ -675,10 +2488,39 @@
    ],
    "answer": 3,
    "ko": "다음 3월이면 도일 씨가 여기서 일한 지 10년이 됩니다.",
-   "why": {
-    "ko": "앞으로의 한 시점까지 이어진 기간을 말하므로 will have worked예요.",
-    "en": "The ten years will be complete at a future time, so the future perfect is needed."
-   }
+   "notes": [
+    {
+     "at": "Next March",
+     "ko": "미래의 한 시점",
+     "en": "a point in the future"
+    },
+    {
+     "at": "will have worked",
+     "ko": "미래완료",
+     "en": "future perfect"
+    },
+    {
+     "at": "for ten years",
+     "ko": "그때까지의 기간",
+     "en": "length of time"
+    },
+    {
+     "o": 0,
+     "ko": "과거진행",
+     "en": "past continuous"
+    },
+    {
+     "o": 1,
+     "key": "w|work",
+     "ko": "과거",
+     "en": "past"
+    },
+    {
+     "o": 2,
+     "ko": "지금까지",
+     "en": "up to now only"
+    }
+   ]
   },
   {
    "id": "toeic-verb-9",
@@ -692,10 +2534,36 @@
    ],
    "answer": 0,
    "ko": "요리사가 후식을 준비하던 중에 불이 나갔습니다.",
-   "why": {
-    "ko": "과거의 한 순간에 진행 중이던 일이라 과거진행이에요.",
-    "en": "An action in progress at a past moment takes the past progressive."
-   }
+   "notes": [
+    {
+     "at": "went out while",
+     "key": "g|3:1",
+     "ko": "과거의 한 순간",
+     "en": "a moment in the past"
+    },
+    {
+     "at": "was preparing",
+     "key": "g|3:1",
+     "ko": "그때 하던 일",
+     "en": "in progress then"
+    },
+    {
+     "o": 1,
+     "ko": "현재완료",
+     "en": "present perfect"
+    },
+    {
+     "o": 2,
+     "key": "w|prepare",
+     "ko": "현재",
+     "en": "present"
+    },
+    {
+     "o": 3,
+     "ko": "미래",
+     "en": "future"
+    }
+   ]
   },
   {
    "id": "toeic-verb-10",
@@ -709,10 +2577,35 @@
    ],
    "answer": 2,
    "ko": "의사는 실바 씨에게 날마다 물을 더 마시라고 권했습니다.",
-   "why": {
-    "ko": "recommend that 뒤에서는 주어와 상관없이 동사원형을 써요.",
-    "en": "After “recommend that,” the base form is used with any subject."
-   }
+   "notes": [
+    {
+     "at": "recommended that",
+     "ko": "that절에 동사원형",
+     "en": "base verb after \"that\""
+    },
+    {
+     "at": "Mr. Silva drink",
+     "ko": "-s 없이 동사원형",
+     "en": "no -s"
+    },
+    {
+     "o": 0,
+     "key": "w|drink",
+     "ko": "-s가 붙은 현재형",
+     "en": "present with -s"
+    },
+    {
+     "o": 1,
+     "key": "w|drink",
+     "ko": "문장의 동사가 못 됨",
+     "en": "not a full verb"
+    },
+    {
+     "o": 3,
+     "ko": "to부정사",
+     "en": "to do"
+    }
+   ]
   },
   {
    "id": "toeic-verb-11",
@@ -726,10 +2619,31 @@
    ],
    "answer": 1,
    "ko": "관리자는 집 공개 행사 전에 카펫을 갈게 했습니다.",
-   "why": {
-    "ko": "have 다음에 물건이 오면, 그 물건은 일을 당하는 쪽이라 과거분사예요.",
-    "en": "In “have something done,” the thing is acted on, so a past participle follows."
-   }
+   "notes": [
+    {
+     "at": "had the carpet replaced",
+     "key": "g|3:6",
+     "ko": "have + 물건 + 과거분사",
+     "en": "have + thing + participle"
+    },
+    {
+     "o": 0,
+     "key": "w|replace",
+     "ko": "교체하는 쪽",
+     "en": "the one who replaces"
+    },
+    {
+     "o": 2,
+     "key": "w|replace",
+     "ko": "사람이 올 때의 꼴",
+     "en": "used after a person"
+    },
+    {
+     "o": 3,
+     "ko": "to부정사",
+     "en": "to do"
+    }
+   ]
   },
   {
    "id": "toeic-verb-12",
@@ -743,10 +2657,37 @@
    ],
    "answer": 0,
    "ko": "이 양식을 미리 쓰면 창구에서 시간을 아낄 수 있습니다.",
-   "why": {
-    "ko": "will save의 주어이면서 these forms를 목적어로 받으므로 동명사예요.",
-    "en": "A gerund can be the subject and still take “these forms” as its object."
-   }
+   "notes": [
+    {
+     "at": "Completing these forms",
+     "key": "g|3:4",
+     "ko": "동명사 주어 + 목적어",
+     "en": "-ing subject + object"
+    },
+    {
+     "at": "will save",
+     "ko": "문장의 동사",
+     "en": "the main verb"
+    },
+    {
+     "o": 1,
+     "key": "w|complete",
+     "ko": "동사원형",
+     "en": "base verb"
+    },
+    {
+     "o": 2,
+     "key": "w|completion",
+     "ko": "명사 · 목적어 못 받음",
+     "en": "noun, takes no object"
+    },
+    {
+     "o": 3,
+     "key": "w|complete",
+     "ko": "과거분사",
+     "en": "past participle"
+    }
+   ]
   },
   {
    "id": "toeic-verb-13",
@@ -760,10 +2701,36 @@
    ],
    "answer": 2,
    "ko": "북쪽에서 보면 그 성은 물 위에 떠 있는 것 같습니다.",
-   "why": {
-    "ko": "쉼표 뒤의 주어 the castle은 보이는 쪽이라 과거분사로 시작해요.",
-    "en": "The castle is what is seen, so the clause begins with a past participle."
-   }
+   "notes": [
+    {
+     "at": "Seen from the north",
+     "key": "g|5:2",
+     "ko": "과거분사로 시작",
+     "en": "starts with a participle"
+    },
+    {
+     "at": "the castle",
+     "ko": "보이는 쪽",
+     "en": "the thing that is seen"
+    },
+    {
+     "o": 0,
+     "key": "w|see",
+     "ko": "동사원형",
+     "en": "base verb"
+    },
+    {
+     "o": 1,
+     "ko": "과거형",
+     "en": "past form"
+    },
+    {
+     "o": 3,
+     "key": "w|see",
+     "ko": "보는 쪽",
+     "en": "the one who sees"
+    }
+   ]
   },
   {
    "id": "toeic-verb-14",
@@ -777,10 +2744,35 @@
    ],
    "answer": 0,
    "ko": "십 분만 일찍 나섰다면 마지막 배를 탔을 것입니다.",
-   "why": {
-    "ko": "if절이 had left이면 지난 일을 거꾸로 가정한 것이라 would have caught예요.",
-    "en": "“If we had left” imagines a different past, so “would have caught” follows."
-   }
+   "notes": [
+    {
+     "at": "If we had left",
+     "key": "g|4:1",
+     "ko": "지난 일의 반대",
+     "en": "unreal past"
+    },
+    {
+     "at": "would have caught",
+     "key": "g|4:1",
+     "ko": "지난 일의 반대 결과",
+     "en": "would have + participle"
+    },
+    {
+     "o": 1,
+     "ko": "앞으로의 일",
+     "en": "future"
+    },
+    {
+     "o": 2,
+     "ko": "지금 하는 일",
+     "en": "now"
+    },
+    {
+     "o": 3,
+     "ko": "if절의 꼴",
+     "en": "form for the if-clause"
+    }
+   ]
   },
   {
    "id": "toeic-verb-15",
@@ -794,10 +2786,36 @@
    ],
    "answer": 1,
    "ko": "그 체육관은 저녁 수업을 맡길 강사를 두 명 더 뽑았습니다.",
-   "why": {
-    "ko": "뽑은 목적을 말하므로 to부정사예요. 한 문장에 동사 has hired가 이미 있어요.",
-    "en": "An infinitive shows the purpose, since the sentence already has the verb “has hired.”"
-   }
+   "notes": [
+    {
+     "at": "has hired",
+     "ko": "문장의 동사",
+     "en": "the main verb"
+    },
+    {
+     "at": "to lead",
+     "key": "g|3:4",
+     "ko": "목적(~하려고)",
+     "en": "purpose"
+    },
+    {
+     "o": 0,
+     "ko": "동사가 둘이 됨",
+     "en": "a second main verb"
+    },
+    {
+     "o": 2,
+     "key": "w|lead",
+     "ko": "동사가 둘이 됨",
+     "en": "a second main verb"
+    },
+    {
+     "o": 3,
+     "key": "w|lead",
+     "ko": "동사가 둘이 됨",
+     "en": "a second main verb"
+    }
+   ]
   },
   {
    "id": "toeic-verb-16",
@@ -811,10 +2829,34 @@
    ],
    "answer": 3,
    "ko": "이 호텔 로비는 1970년대까지 기차역이었습니다.",
-   "why": {
-    "ko": "지금은 아니지만 예전에 그랬다는 뜻은 used to be예요. is used to는 '~에 익숙하다'예요.",
-    "en": "“Used to be” describes something that was true in the past but is not now."
-   }
+   "notes": [
+    {
+     "at": "used to be",
+     "key": "g|4:5",
+     "ko": "예전에는 ~였다",
+     "en": "was, but not now"
+    },
+    {
+     "at": "until the 1970s",
+     "ko": "지금은 아님",
+     "en": "not true now"
+    },
+    {
+     "o": 0,
+     "ko": "없는 꼴",
+     "en": "no such form"
+    },
+    {
+     "o": 1,
+     "ko": "~에 익숙하다",
+     "en": "is familiar with"
+    },
+    {
+     "o": 2,
+     "ko": "be 없이 못 씀",
+     "en": "needs \"be\" before it"
+    }
+   ]
   },
   {
    "id": "toeic-link-1",
@@ -828,10 +2870,32 @@
    ],
    "answer": 3,
    "ko": "공휴일이라 사무실은 금요일에 문을 닫습니다.",
-   "why": {
-    "ko": "요일 앞에는 on을 써요.",
-    "en": "“On” is used with days of the week."
-   }
+   "notes": [
+    {
+     "at": "on Friday",
+     "key": "g|1:5",
+     "ko": "on + 요일",
+     "en": "on + day"
+    },
+    {
+     "o": 0,
+     "key": "w|in",
+     "ko": "월, 해, 계절",
+     "en": "months, years"
+    },
+    {
+     "o": 1,
+     "key": "w|at",
+     "ko": "시각",
+     "en": "clock times"
+    },
+    {
+     "o": 2,
+     "key": "w|of",
+     "ko": "~의",
+     "en": "belonging to"
+    }
+   ]
   },
   {
    "id": "toeic-link-2",
@@ -845,10 +2909,36 @@
    ],
    "answer": 0,
    "ko": "길이 많이 막혔지만 배송은 제시간에 도착했습니다.",
-   "why": {
-    "ko": "뒤에 주어와 동사가 있어 접속사가 필요하고, 두 내용이 반대라 Although예요. Despite, During, Because of 뒤에는 명사가 와요.",
-    "en": "A clause follows, so a conjunction is needed, and the ideas contrast. The other choices take a noun."
-   }
+   "notes": [
+    {
+     "at": "Although the traffic was",
+     "key": "g|5:4",
+     "ko": "접속사 + 주어 + 동사",
+     "en": "conjunction + subject + verb"
+    },
+    {
+     "at": "on time",
+     "ko": "막힌 길과 반대 결과",
+     "en": "an unexpected result"
+    },
+    {
+     "o": 1,
+     "key": "w|despite",
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    },
+    {
+     "o": 2,
+     "key": "w|during",
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    },
+    {
+     "o": 3,
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    }
+   ]
   },
   {
    "id": "toeic-link-3",
@@ -862,10 +2952,32 @@
    ],
    "answer": 1,
    "ko": "이달 말까지 경비 보고서를 제출해 주세요.",
-   "why": {
-    "ko": "정해진 때까지 끝내라는 마감은 by예요. until은 그때까지 계속될 때 써요.",
-    "en": "“By” marks a deadline. “Until” is for something that continues up to a time."
-   }
+   "notes": [
+    {
+     "at": "by the end of the month",
+     "key": "g|1:5",
+     "ko": "by + 마감",
+     "en": "by + deadline"
+    },
+    {
+     "o": 0,
+     "key": "w|until",
+     "ko": "그때까지 계속",
+     "en": "continues up to then"
+    },
+    {
+     "o": 2,
+     "key": "w|since",
+     "ko": "~부터 지금까지",
+     "en": "from then until now"
+    },
+    {
+     "o": 3,
+     "key": "w|among",
+     "ko": "셋 이상 가운데",
+     "en": "in a group"
+    }
+   ]
   },
   {
    "id": "toeic-link-4",
@@ -879,10 +2991,31 @@
    ],
    "answer": 2,
    "ko": "그 매장은 새 고객과 다시 찾은 고객 모두에게 할인을 제공합니다.",
-   "why": {
-    "ko": "both는 and와 짝을 이뤄요.",
-    "en": "“Both” pairs with “and.”"
-   }
+   "notes": [
+    {
+     "at": "both new and returning",
+     "ko": "both A and B",
+     "en": "both A and B"
+    },
+    {
+     "o": 0,
+     "key": "w|or",
+     "ko": "either와 짝",
+     "en": "goes with \"either\""
+    },
+    {
+     "o": 1,
+     "key": "w|but",
+     "ko": "not only와 짝",
+     "en": "goes with \"not only\""
+    },
+    {
+     "o": 3,
+     "key": "w|nor",
+     "ko": "neither와 짝",
+     "en": "goes with \"neither\""
+    }
+   ]
   },
   {
    "id": "toeic-link-5",
@@ -896,10 +3029,31 @@
    ],
    "answer": 0,
    "ko": "그 카페는 은행과 우체국 사이에 있습니다.",
-   "why": {
-    "ko": "A and B 두 곳의 사이는 between이에요.",
-    "en": "“Between” is used with two places joined by “and.”"
-   }
+   "notes": [
+    {
+     "at": "between the bank and the post office",
+     "ko": "between A and B",
+     "en": "between A and B"
+    },
+    {
+     "o": 1,
+     "key": "w|into",
+     "ko": "~ 안으로",
+     "en": "to the inside"
+    },
+    {
+     "o": 2,
+     "key": "w|along",
+     "ko": "~을 따라",
+     "en": "following a line"
+    },
+    {
+     "o": 3,
+     "key": "w|through",
+     "ko": "~을 지나",
+     "en": "from end to end"
+    }
+   ]
   },
   {
    "id": "toeic-link-6",
@@ -913,10 +3067,36 @@
    ],
    "answer": 1,
    "ko": "원본 영수증을 내지 않으면 환불받을 수 없습니다.",
-   "why": {
-    "ko": "'~하지 않으면'이라는 조건이라 unless가 맞아요.",
-    "en": "“Unless” means “if you do not,” which fits the condition."
-   }
+   "notes": [
+    {
+     "at": "unless you present",
+     "ko": "~하지 않으면",
+     "en": "if you do not"
+    },
+    {
+     "at": "not receive",
+     "ko": "영수증이 없을 때의 결과",
+     "en": "what happens without it"
+    },
+    {
+     "o": 0,
+     "key": "w|if",
+     "ko": "~하면 · 뜻이 반대",
+     "en": "the opposite meaning"
+    },
+    {
+     "o": 2,
+     "key": "w|so",
+     "ko": "그래서",
+     "en": "as a result"
+    },
+    {
+     "o": 3,
+     "key": "w|while",
+     "ko": "~하는 동안",
+     "en": "at the same time"
+    }
+   ]
   },
   {
    "id": "toeic-link-7",
@@ -930,10 +3110,31 @@
    ],
    "answer": 2,
    "ko": "지금 있는 건물이 팔리고 있어서 그 가게는 그랜트가로 옮깁니다.",
-   "why": {
-    "ko": "뒤에 주어와 동사가 있으므로 접속사 because예요. due to와 during 뒤에는 명사가 오고, therefore는 두 문장을 잇지 못해요.",
-    "en": "A clause follows, so the conjunction “because” is needed. “Due to” and “during” take a noun, and “therefore” cannot join two clauses."
-   }
+   "notes": [
+    {
+     "at": "because its current building is",
+     "key": "g|2:6",
+     "ko": "접속사 + 주어 + 동사",
+     "en": "conjunction + subject + verb"
+    },
+    {
+     "o": 0,
+     "key": "w|during",
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    },
+    {
+     "o": 1,
+     "key": "w|therefore",
+     "ko": "두 문장을 못 이음",
+     "en": "cannot join clauses"
+    },
+    {
+     "o": 3,
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    }
+   ]
   },
   {
    "id": "toeic-link-8",
@@ -947,10 +3148,31 @@
    ],
    "answer": 3,
    "ko": "승객은 작은 가방 하나를 요금 없이 들고 탈 수 있습니다.",
-   "why": {
-    "ko": "without charge는 '무료로'라는 뜻이에요.",
-    "en": "“Without charge” means free."
-   }
+   "notes": [
+    {
+     "at": "without charge",
+     "ko": "무료로",
+     "en": "for free"
+    },
+    {
+     "o": 0,
+     "key": "w|except",
+     "ko": "~만 빼고",
+     "en": "all but"
+    },
+    {
+     "o": 1,
+     "key": "w|against",
+     "ko": "~에 맞서",
+     "en": "opposed to"
+    },
+    {
+     "o": 2,
+     "key": "w|beyond",
+     "ko": "~ 너머",
+     "en": "past"
+    }
+   ]
   },
   {
    "id": "toeic-link-9",
@@ -964,10 +3186,32 @@
    ],
    "answer": 0,
    "ko": "도서관은 누구나 들어갈 수 있지만 영화는 회원만 빌릴 수 있습니다.",
-   "why": {
-    "ko": "누구나 들어오지만 빌리는 것은 회원만이라는 반대 내용이라 but이에요.",
-    "en": "The second part limits the first, so “but” shows the contrast."
-   }
+   "notes": [
+    {
+     "at": "open to everyone, but only",
+     "key": "g|2:6",
+     "ko": "두 내용이 반대",
+     "en": "two opposite facts"
+    },
+    {
+     "o": 1,
+     "key": "w|for",
+     "ko": "왜냐하면",
+     "en": "because"
+    },
+    {
+     "o": 2,
+     "key": "w|or",
+     "ko": "또는",
+     "en": "a choice"
+    },
+    {
+     "o": 3,
+     "key": "w|so",
+     "ko": "그래서",
+     "en": "as a result"
+    }
+   ]
   },
   {
    "id": "toeic-link-10",
@@ -981,10 +3225,30 @@
    ],
    "answer": 1,
    "ko": "방값은 철에 따라 달라집니다.",
-   "why": {
-    "ko": "'~에 따라'는 depending on이에요. according은 on이 아니라 to와 써요.",
-    "en": "“Depending on” is the fixed phrase. “According” goes with “to.”"
-   }
+   "notes": [
+    {
+     "at": "depending on",
+     "ko": "~에 따라",
+     "en": "changing with"
+    },
+    {
+     "o": 0,
+     "key": "w|include",
+     "ko": "on 없이 씀",
+     "en": "no \"on\" after it"
+    },
+    {
+     "o": 2,
+     "key": "w|according",
+     "ko": "to와 씀",
+     "en": "used with \"to\""
+    },
+    {
+     "o": 3,
+     "ko": "on 없이 씀",
+     "en": "no \"on\" after it"
+    }
+   ]
   },
   {
    "id": "toeic-link-11",
@@ -998,10 +3262,31 @@
    ],
    "answer": 3,
    "ko": "컴퓨터를 끄기 전에 작업을 저장해 주세요.",
-   "why": {
-    "ko": "뒤에 주어와 동사가 오는 접속사는 before뿐이에요. during 뒤에는 명사가 와요.",
-    "en": "Only “before” can introduce the clause “you turn off the computer.”"
-   }
+   "notes": [
+    {
+     "at": "before you turn off",
+     "ko": "접속사 + 주어 + 동사",
+     "en": "conjunction + subject + verb"
+    },
+    {
+     "o": 0,
+     "key": "w|ahead",
+     "ko": "부사 · of와 씀",
+     "en": "adverb, used with \"of\""
+    },
+    {
+     "o": 1,
+     "key": "w|prior",
+     "ko": "형용사 · to와 씀",
+     "en": "adjective, used with \"to\""
+    },
+    {
+     "o": 2,
+     "key": "w|during",
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    }
+   ]
   },
   {
    "id": "toeic-link-12",
@@ -1015,10 +3300,31 @@
    ],
    "answer": 1,
    "ko": "비밀번호를 한번 정하면 30일 동안 바꿀 수 없습니다.",
-   "why": {
-    "ko": "'일단 ~하면'이라는 뜻의 접속사는 Once예요.",
-    "en": "“Once” means as soon as something has happened."
-   }
+   "notes": [
+    {
+     "at": "Once a password has been chosen",
+     "ko": "일단 ~하면",
+     "en": "as soon as"
+    },
+    {
+     "o": 0,
+     "key": "w|whether",
+     "ko": "~인지 아닌지",
+     "en": "if or not"
+    },
+    {
+     "o": 2,
+     "key": "w|so",
+     "ko": "그래서",
+     "en": "as a result"
+    },
+    {
+     "o": 3,
+     "key": "w|unlike",
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    }
+   ]
   },
   {
    "id": "toeic-link-13",
@@ -1032,10 +3338,31 @@
    ],
    "answer": 1,
    "ko": "박물관 표는 산 날부터 사흘 동안 쓸 수 있습니다.",
-   "why": {
-    "ko": "three days처럼 숫자로 말한 기간 앞에는 for를 써요.",
-    "en": "“For” is used before a length of time given in numbers."
-   }
+   "notes": [
+    {
+     "at": "for three days",
+     "ko": "for + 숫자로 센 기간",
+     "en": "for + number of days"
+    },
+    {
+     "o": 0,
+     "key": "w|during",
+     "ko": "숫자 기간 앞에 안 씀",
+     "en": "not before a number"
+    },
+    {
+     "o": 2,
+     "key": "w|at",
+     "ko": "시각",
+     "en": "clock times"
+    },
+    {
+     "o": 3,
+     "key": "w|since",
+     "ko": "시작 시점",
+     "en": "a starting point"
+    }
+   ]
   },
   {
    "id": "toeic-link-14",
@@ -1049,10 +3376,36 @@
    ],
    "answer": 0,
    "ko": "가장 큰 그림만 빼고 모든 그림이 첫날 팔렸습니다.",
-   "why": {
-    "ko": "모두 팔렸는데 하나만 빠졌으므로 except예요.",
-    "en": "“Except” leaves one thing out of “all.”"
-   }
+   "notes": [
+    {
+     "at": "All of the paintings",
+     "ko": "하나를 뺄 전체",
+     "en": "the whole group"
+    },
+    {
+     "at": "except the largest one",
+     "ko": "~만 빼고",
+     "en": "all but"
+    },
+    {
+     "o": 1,
+     "key": "w|instead",
+     "ko": "of와 씀",
+     "en": "used with \"of\""
+    },
+    {
+     "o": 2,
+     "key": "w|among",
+     "ko": "셋 이상 가운데",
+     "en": "in a group"
+    },
+    {
+     "o": 3,
+     "key": "w|onto",
+     "ko": "~ 위로",
+     "en": "to the top of"
+    }
+   ]
   },
   {
    "id": "toeic-link-15",
@@ -1066,10 +3419,32 @@
    ],
    "answer": 2,
    "ko": "강당이 너무 붐벼서 몇몇 손님은 밖에 서 있어야 했습니다.",
-   "why": {
-    "ko": "뒤의 that과 짝을 이뤄 '너무 ~해서'가 되는 말은 so예요. such 뒤에는 명사가 와요.",
-    "en": "“So … that” links a cause and its result. “Such” would need a noun."
-   }
+   "notes": [
+    {
+     "at": "so crowded that",
+     "key": "g|3:7",
+     "ko": "so + 형용사 + that",
+     "en": "so + adjective + that"
+    },
+    {
+     "o": 0,
+     "key": "w|such",
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    },
+    {
+     "o": 1,
+     "key": "w|too",
+     "ko": "to부정사와 짝",
+     "en": "goes with \"to do\""
+    },
+    {
+     "o": 3,
+     "key": "w|very",
+     "ko": "that과 짝이 아님",
+     "en": "does not go with \"that\""
+    }
+   ]
   },
   {
    "id": "toeic-link-16",
@@ -1083,10 +3458,28 @@
    ],
    "answer": 0,
    "ko": "설명서에 따르면 그 선반은 40킬로그램까지 버팁니다.",
-   "why": {
-    "ko": "설명서가 알려 준 내용이므로 According to예요. As long as 뒤에는 주어와 동사가 와요.",
-    "en": "The instructions are the source of the information, so “according to” fits."
-   }
+   "notes": [
+    {
+     "at": "According to the instructions",
+     "ko": "~에 따르면",
+     "en": "as they say"
+    },
+    {
+     "o": 1,
+     "ko": "~에 더해",
+     "en": "as well as"
+    },
+    {
+     "o": 2,
+     "ko": "~ 대신",
+     "en": "in place of"
+    },
+    {
+     "o": 3,
+     "ko": "뒤에 주어 + 동사",
+     "en": "takes subject + verb"
+    }
+   ]
   },
   {
    "id": "toeic-other-1",
@@ -1100,10 +3493,32 @@
    ],
    "answer": 2,
    "ko": "고메즈 씨는 예산 보고서를 혼자 힘으로 끝냈습니다.",
-   "why": {
-    "ko": "by oneself는 '혼자서'라는 뜻이에요.",
-    "en": "“By herself” means alone, without help."
-   }
+   "notes": [
+    {
+     "at": "by herself",
+     "key": "g|2:5",
+     "ko": "혼자서",
+     "en": "alone, without help"
+    },
+    {
+     "o": 0,
+     "key": "w|she",
+     "ko": "주격",
+     "en": "subject form"
+    },
+    {
+     "o": 1,
+     "key": "w|her",
+     "ko": "목적격, 소유격",
+     "en": "object, possessive"
+    },
+    {
+     "o": 3,
+     "key": "w|hers",
+     "ko": "그녀의 것",
+     "en": "the one she has"
+    }
+   ]
   },
   {
    "id": "toeic-other-2",
@@ -1117,10 +3532,32 @@
    ],
    "answer": 3,
    "ko": "올해 학회는 작년보다 더 컸습니다.",
-   "why": {
-    "ko": "than이 있으면 비교급을 써요.",
-    "en": "“Than” calls for the comparative form."
-   }
+   "notes": [
+    {
+     "at": "larger than",
+     "key": "g|2:3",
+     "ko": "비교급 + than",
+     "en": "comparative + than"
+    },
+    {
+     "o": 0,
+     "key": "w|large",
+     "ko": "원급",
+     "en": "base form"
+    },
+    {
+     "o": 1,
+     "key": "w|large",
+     "ko": "최상급",
+     "en": "superlative"
+    },
+    {
+     "o": 2,
+     "key": "w|largely",
+     "ko": "부사 · 주로",
+     "en": "adverb, \"mainly\""
+    }
+   ]
   },
   {
    "id": "toeic-other-3",
@@ -1134,10 +3571,32 @@
    ],
    "answer": 0,
    "ko": "우리 서버를 고친 기술자는 컴퓨터 수업도 합니다.",
-   "why": {
-    "ko": "앞의 사람 technician을 받고 repaired의 주어가 되므로 who예요.",
-    "en": "It refers to a person and is the subject of “repaired,” so “who” is correct."
-   }
+   "notes": [
+    {
+     "at": "technician who repaired",
+     "key": "g|3:5",
+     "ko": "사람 + who + 동사",
+     "en": "person + who + verb"
+    },
+    {
+     "o": 1,
+     "key": "w|which",
+     "ko": "사물",
+     "en": "things"
+    },
+    {
+     "o": 2,
+     "key": "w|whose",
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    },
+    {
+     "o": 3,
+     "key": "w|whom",
+     "ko": "목적어 자리",
+     "en": "object position"
+    }
+   ]
   },
   {
    "id": "toeic-other-4",
@@ -1151,10 +3610,32 @@
    ],
    "answer": 1,
    "ko": "모든 직원은 목요일까지 온라인 설문을 마쳐야 합니다.",
-   "why": {
-    "ko": "단수 명사 employee 앞에는 every가 와요. 나머지는 복수 명사와 써요.",
-    "en": "“Every” goes with a singular noun. The others need a plural noun."
-   }
+   "notes": [
+    {
+     "at": "Every employee",
+     "key": "g|2:4",
+     "ko": "every + 단수 명사",
+     "en": "every + singular noun"
+    },
+    {
+     "o": 0,
+     "key": "w|all",
+     "ko": "복수 명사와",
+     "en": "with plural nouns"
+    },
+    {
+     "o": 2,
+     "key": "w|many",
+     "ko": "복수 명사와",
+     "en": "with plural nouns"
+    },
+    {
+     "o": 3,
+     "key": "w|most",
+     "ko": "복수 명사와",
+     "en": "with plural nouns"
+    }
+   ]
   },
   {
    "id": "toeic-other-5",
@@ -1168,10 +3649,32 @@
    ],
    "answer": 2,
    "ko": "그 회사는 오래된 컴퓨터를 새 모델로 바꾸었습니다.",
-   "why": {
-    "ko": "명사 앞에서 '회사의'라는 소유를 나타내야 하므로 its예요.",
-    "en": "A possessive form is needed before the noun."
-   }
+   "notes": [
+    {
+     "at": "its old computers",
+     "key": "g|2:5",
+     "ko": "소유격 + 명사",
+     "en": "possessive + noun"
+    },
+    {
+     "o": 0,
+     "key": "w|it",
+     "ko": "주격, 목적격",
+     "en": "subject, object"
+    },
+    {
+     "o": 1,
+     "key": "w|itself",
+     "ko": "그것 자신",
+     "en": "reflexive"
+    },
+    {
+     "o": 3,
+     "key": "w|they",
+     "ko": "주격",
+     "en": "subject form"
+    }
+   ]
   },
   {
    "id": "toeic-other-6",
@@ -1185,10 +3688,35 @@
    ],
    "answer": 3,
    "ko": "세 제안 가운데 디아스 씨의 제안이 가장 실용적이었습니다.",
-   "why": {
-    "ko": "셋 가운데 하나를 고르고 the가 있으니 최상급이에요.",
-    "en": "Three things are compared and “the” is present, so the superlative is used."
-   }
+   "notes": [
+    {
+     "at": "Of the three proposals",
+     "ko": "셋 가운데",
+     "en": "one of three"
+    },
+    {
+     "at": "the most practical",
+     "key": "g|2:3",
+     "ko": "the + 최상급",
+     "en": "the + superlative"
+    },
+    {
+     "o": 0,
+     "ko": "비교급 · 둘 비교",
+     "en": "for two things"
+    },
+    {
+     "o": 1,
+     "key": "w|practically",
+     "ko": "부사",
+     "en": "adverb"
+    },
+    {
+     "o": 2,
+     "ko": "명사",
+     "en": "noun"
+    }
+   ]
   },
   {
    "id": "toeic-other-7",
@@ -1202,10 +3730,30 @@
    ],
    "answer": 2,
    "ko": "주차증을 잃어버리면 안내 데스크에서 하나 더 뽑아 드립니다.",
-   "why": {
-    "ko": "'하나 더'를 혼자서 나타내는 말은 another예요. other는 뒤에 명사가 있어야 해요.",
-    "en": "“Another” can stand alone to mean one more. “Other” needs a noun."
-   }
+   "notes": [
+    {
+     "at": "print another",
+     "ko": "하나 더 · 혼자 씀",
+     "en": "one more, used alone"
+    },
+    {
+     "o": 0,
+     "ko": "서로",
+     "en": "one to the other"
+    },
+    {
+     "o": 1,
+     "key": "w|other",
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    },
+    {
+     "o": 3,
+     "key": "w|every",
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    }
+   ]
   },
   {
    "id": "toeic-other-8",
@@ -1219,10 +3767,37 @@
    ],
    "answer": 3,
    "ko": "로비의 의자는 식당의 의자보다 훨씬 오래되었습니다.",
-   "why": {
-    "ko": "복수인 chairs를 다시 말하고 뒤에서 꾸밈을 받으므로 those예요.",
-    "en": "“Those” replaces the plural “chairs” and can be followed by a phrase."
-   }
+   "notes": [
+    {
+     "at": "chairs",
+     "key": "g|1:3",
+     "ko": "복수 명사",
+     "en": "plural noun"
+    },
+    {
+     "at": "those in the dining room",
+     "key": "g|2:5",
+     "ko": "chairs를 다시 말함",
+     "en": "stands for \"chairs\""
+    },
+    {
+     "o": 0,
+     "ko": "뒤에 꾸미는 말 못 옴",
+     "en": "no phrase after it"
+    },
+    {
+     "o": 1,
+     "key": "w|that",
+     "ko": "단수",
+     "en": "singular"
+    },
+    {
+     "o": 2,
+     "key": "w|they",
+     "ko": "뒤에 꾸미는 말 못 옴",
+     "en": "no phrase after it"
+    }
+   ]
   },
   {
    "id": "toeic-other-9",
@@ -1236,10 +3811,31 @@
    ],
    "answer": 0,
    "ko": "새 비누는 더 비싼 상표만큼 잘 닦입니다.",
-   "why": {
-    "ko": "as와 as 사이지만 동사 cleans를 꾸미므로 부사의 원래 꼴이에요.",
-    "en": "Between “as” and “as,” the plain adverb modifies the verb “cleans.”"
-   }
+   "notes": [
+    {
+     "at": "cleans just as effectively as",
+     "key": "g|2:3",
+     "ko": "동사 꾸밈 · 부사",
+     "en": "verb + as + adverb + as"
+    },
+    {
+     "o": 1,
+     "key": "w|effect",
+     "ko": "명사",
+     "en": "noun"
+    },
+    {
+     "o": 2,
+     "key": "w|effective",
+     "ko": "형용사",
+     "en": "adjective"
+    },
+    {
+     "o": 3,
+     "ko": "비교급 · than과 짝",
+     "en": "goes with \"than\""
+    }
+   ]
   },
   {
    "id": "toeic-other-10",
@@ -1253,10 +3849,37 @@
    ],
    "answer": 1,
    "ko": "이곳은 그 영화의 마지막 장면을 찍은 마을입니다.",
-   "why": {
-    "ko": "장소를 받고, 뒤 문장에 빠진 것이 없으므로 where예요.",
-    "en": "It refers to a place and the clause after it is complete, so “where” is used."
-   }
+   "notes": [
+    {
+     "at": "village where",
+     "key": "g|3:5",
+     "ko": "장소 + where",
+     "en": "place + where"
+    },
+    {
+     "at": "the final scene of the film was shot",
+     "ko": "빠진 것 없는 문장",
+     "en": "a complete clause"
+    },
+    {
+     "o": 0,
+     "key": "w|whom",
+     "ko": "사람",
+     "en": "people"
+    },
+    {
+     "o": 2,
+     "key": "w|which",
+     "ko": "주어나 목적어가 빠질 때",
+     "en": "needs a missing noun"
+    },
+    {
+     "o": 3,
+     "key": "w|what",
+     "ko": "앞에 명사가 없을 때",
+     "en": "no noun before it"
+    }
+   ]
   },
   {
    "id": "toeic-other-11",
@@ -1270,10 +3893,32 @@
    ],
    "answer": 2,
    "ko": "옷장에는 이만한 여행 가방이 들어갈 자리가 별로 없습니다.",
-   "why": {
-    "ko": "space는 셀 수 없는 말로 쓰였으므로 much예요.",
-    "en": "“Space” is uncountable here, so “much” is used."
-   }
+   "notes": [
+    {
+     "at": "much space",
+     "key": "g|2:4",
+     "ko": "much + 셀 수 없는 명사",
+     "en": "much + uncountable noun"
+    },
+    {
+     "o": 0,
+     "key": "w|several",
+     "ko": "복수 명사와",
+     "en": "with plural nouns"
+    },
+    {
+     "o": 1,
+     "key": "w|many",
+     "ko": "복수 명사와",
+     "en": "with plural nouns"
+    },
+    {
+     "o": 3,
+     "key": "w|few",
+     "ko": "복수 명사와",
+     "en": "with plural nouns"
+    }
+   ]
   },
   {
    "id": "toeic-other-12",
@@ -1287,10 +3932,32 @@
    ],
    "answer": 1,
    "ko": "1890년에 지어진 그 시계탑은 이제 방문객에게 열려 있습니다.",
-   "why": {
-    "ko": "사물을 받고 앞뒤가 쉼표이므로 which예요. that은 쉼표 뒤에 쓰지 않아요.",
-    "en": "It refers to a thing and follows a comma, where “that” is not used."
-   }
+   "notes": [
+    {
+     "at": "tower, which",
+     "key": "g|3:5",
+     "ko": "사물 + 쉼표 + which",
+     "en": "thing + comma + which"
+    },
+    {
+     "o": 0,
+     "key": "w|that",
+     "ko": "쉼표 뒤에 안 씀",
+     "en": "not after a comma"
+    },
+    {
+     "o": 2,
+     "key": "w|what",
+     "ko": "앞에 명사가 없을 때",
+     "en": "no noun before it"
+    },
+    {
+     "o": 3,
+     "key": "w|who",
+     "ko": "사람",
+     "en": "people"
+    }
+   ]
   },
   {
    "id": "toeic-other-13",
@@ -1304,10 +3971,32 @@
    ],
    "answer": 0,
    "ko": "옆문이 훨씬 좁지만 엘리베이터와는 더 가깝습니다.",
-   "why": {
-    "ko": "비교급 narrower를 '훨씬'으로 강조하는 말은 far예요. very는 비교급 앞에 못 와요.",
-    "en": "“Far” can strengthen a comparative. “Very” cannot."
-   }
+   "notes": [
+    {
+     "at": "far narrower",
+     "key": "g|2:3",
+     "ko": "far + 비교급",
+     "en": "far + comparative"
+    },
+    {
+     "o": 1,
+     "key": "w|very",
+     "ko": "원급 앞",
+     "en": "before the base form"
+    },
+    {
+     "o": 2,
+     "key": "w|so",
+     "ko": "원급 앞",
+     "en": "before the base form"
+    },
+    {
+     "o": 3,
+     "key": "w|too",
+     "ko": "원급 앞",
+     "en": "before the base form"
+    }
+   ]
   },
   {
    "id": "toeic-other-14",
@@ -1321,10 +4010,32 @@
    ],
    "answer": 3,
    "ko": "임 박사는 파라 씨와 저를 미술관 개관식에 초대했습니다.",
-   "why": {
-    "ko": "invited의 목적어라서 and 뒤에 있어도 목적격 me예요.",
-    "en": "It is an object of “invited,” so the object form is needed even after “and.”"
-   }
+   "notes": [
+    {
+     "at": "invited Ms. Farah and me",
+     "key": "g|2:5",
+     "ko": "동사 + 목적격",
+     "en": "verb + object form"
+    },
+    {
+     "o": 0,
+     "key": "w|my",
+     "ko": "뒤에 명사",
+     "en": "takes a noun"
+    },
+    {
+     "o": 1,
+     "key": "w|i",
+     "ko": "주격",
+     "en": "subject form"
+    },
+    {
+     "o": 2,
+     "key": "w|mine",
+     "ko": "나의 것",
+     "en": "the one I have"
+    }
+   ]
   },
   {
    "id": "toeic-other-15",
@@ -1338,10 +4049,32 @@
    ],
    "answer": 0,
    "ko": "차는 오래 둘수록 맛이 진해집니다.",
-   "why": {
-    "ko": "'~할수록 더 ~하다'는 the 비교급, the 비교급이에요.",
-    "en": "“The longer …, the stronger …” uses two comparatives."
-   }
+   "notes": [
+    {
+     "at": "The longer the tea sits, the stronger",
+     "key": "g|2:3",
+     "ko": "the 비교급, the 비교급",
+     "en": "the more ..., the more ..."
+    },
+    {
+     "o": 1,
+     "key": "w|strong",
+     "ko": "최상급",
+     "en": "superlative"
+    },
+    {
+     "o": 2,
+     "key": "w|strongly",
+     "ko": "부사",
+     "en": "adverb"
+    },
+    {
+     "o": 3,
+     "key": "w|strong",
+     "ko": "원급",
+     "en": "base form"
+    }
+   ]
   },
   {
    "id": "toeic-other-16",
@@ -1355,10 +4088,2522 @@
    ],
    "answer": 1,
    "ko": "여벌 열쇠 둘을 다 넣어 보았지만 어느 것도 맞지 않았습니다.",
-   "why": {
-    "ko": "둘 다 아니라는 뜻이고 of them을 받을 수 있는 말은 neither예요.",
-    "en": "“Neither of them” means not one of the two."
-   }
+   "notes": [
+    {
+     "at": "Both spare keys were tried, but",
+     "ko": "but 뒤는 반대 결과",
+     "en": "an opposite result"
+    },
+    {
+     "at": "neither of them",
+     "ko": "둘 다 아님",
+     "en": "not one, not the other"
+    },
+    {
+     "o": 0,
+     "key": "w|nothing",
+     "ko": "of them과 못 씀",
+     "en": "not used with \"of them\""
+    },
+    {
+     "o": 2,
+     "key": "w|other",
+     "ko": "of them과 못 씀",
+     "en": "not used with \"of them\""
+    },
+    {
+     "o": 3,
+     "key": "w|everyone",
+     "ko": "of them과 못 씀",
+     "en": "not used with \"of them\""
+    }
+   ]
+  },
+  {
+   "id": "toeic-photo-1-1",
+   "type": "photo",
+   "set": "toeic-photo-1",
+   "text": "",
+   "options": [
+    "She's watering some plants.",
+    "She's picking some flowers.",
+    "She's washing a window.",
+    "She's planting a tree."
+   ],
+   "answer": 0,
+   "hidden": true,
+   "notes": [
+    {
+     "o": 0,
+     "ko": "물뿌리개를 기울임",
+     "en": "tipping a watering can"
+    },
+    {
+     "o": 1,
+     "ko": "꽃을 따지는 않음",
+     "en": "not picking any"
+    },
+    {
+     "o": 2,
+     "ko": "창문은 뒤에 있을 뿐",
+     "en": "window is only behind her"
+    },
+    {
+     "o": 3,
+     "ko": "나무가 없음",
+     "en": "no tree in the picture"
+    }
+   ]
+  },
+  {
+   "id": "toeic-photo-2-1",
+   "type": "photo",
+   "set": "toeic-photo-2",
+   "text": "",
+   "options": [
+    "He's taking off his helmet.",
+    "He's riding a bicycle along a river.",
+    "He's repairing a wheel.",
+    "He's crossing a bridge."
+   ],
+   "answer": 1,
+   "hidden": true,
+   "notes": [
+    {
+     "o": 0,
+     "ko": "헬멧은 쓰고 있음",
+     "en": "helmet is still on"
+    },
+    {
+     "o": 1,
+     "ko": "강가 길을 달림",
+     "en": "riding beside the water"
+    },
+    {
+     "o": 2,
+     "ko": "고치는 동작 아님",
+     "en": "not fixing anything"
+    },
+    {
+     "o": 3,
+     "ko": "다리는 멀리 있음",
+     "en": "bridge is far away"
+    }
+   ]
+  },
+  {
+   "id": "toeic-photo-3-1",
+   "type": "photo",
+   "set": "toeic-photo-3",
+   "text": "",
+   "options": [
+    "They're entering an elevator.",
+    "One of them is putting on a jacket.",
+    "They're exchanging business cards.",
+    "They're shaking hands."
+   ],
+   "answer": 3,
+   "hidden": true,
+   "notes": [
+    {
+     "o": 0,
+     "ko": "승강기에 타지 않음",
+     "en": "not getting into the elevator"
+    },
+    {
+     "o": 1,
+     "ko": "재킷은 이미 입음",
+     "en": "jacket is already on"
+    },
+    {
+     "o": 2,
+     "ko": "명함이 없음",
+     "en": "no cards in their hands"
+    },
+    {
+     "o": 3,
+     "ko": "서로 손을 맞잡음",
+     "en": "holding each other's hand"
+    }
+   ]
+  },
+  {
+   "id": "toeic-photo-4-1",
+   "type": "photo",
+   "set": "toeic-photo-4",
+   "text": "",
+   "options": [
+    "She's walking a dog.",
+    "She's reading on a bench.",
+    "She's paying for a book.",
+    "She's climbing a tree."
+   ],
+   "answer": 1,
+   "hidden": true,
+   "notes": [
+    {
+     "o": 0,
+     "ko": "개가 없음",
+     "en": "no dog here"
+    },
+    {
+     "o": 1,
+     "ko": "앉아서 책을 폄",
+     "en": "seated with an open book"
+    },
+    {
+     "o": 2,
+     "ko": "돈 내는 동작 아님",
+     "en": "not paying"
+    },
+    {
+     "o": 3,
+     "ko": "나무는 옆에 있을 뿐",
+     "en": "tree is only beside the bench"
+    }
+   ]
+  },
+  {
+   "id": "toeic-photo-5-1",
+   "type": "photo",
+   "set": "toeic-photo-5",
+   "text": "",
+   "options": [
+    "He's opening a closet door.",
+    "He's stacking some chairs.",
+    "He's sweeping the floor.",
+    "He's hanging a picture."
+   ],
+   "answer": 2,
+   "hidden": true,
+   "notes": [
+    {
+     "o": 0,
+     "ko": "문을 여는 동작 아님",
+     "en": "not opening anything"
+    },
+    {
+     "o": 1,
+     "ko": "의자는 이미 쌓임",
+     "en": "chairs are already stacked"
+    },
+    {
+     "o": 2,
+     "ko": "빗자루로 쓺",
+     "en": "using a broom"
+    },
+    {
+     "o": 3,
+     "ko": "그림은 이미 걸림",
+     "en": "picture is already up"
+    }
+   ]
+  },
+  {
+   "id": "toeic-photo-6-1",
+   "type": "photo",
+   "set": "toeic-photo-6",
+   "text": "",
+   "options": [
+    "Some chairs are being carried indoors.",
+    "Customers are being seated.",
+    "The tables have been set with plates.",
+    "The umbrellas have been closed."
+   ],
+   "answer": 3,
+   "hidden": true,
+   "notes": [
+    {
+     "o": 0,
+     "ko": "사람 없음 · 동작 안 됨",
+     "en": "no one there to carry them"
+    },
+    {
+     "o": 1,
+     "ko": "손님이 없음",
+     "en": "no customers"
+    },
+    {
+     "o": 2,
+     "ko": "식탁이 비어 있음",
+     "en": "tables are empty"
+    },
+    {
+     "o": 3,
+     "ko": "모두 접혀 있음",
+     "en": "all of them are folded"
+    }
+   ]
+  },
+  {
+   "id": "toeic-photo-7-1",
+   "type": "photo",
+   "set": "toeic-photo-7",
+   "text": "",
+   "options": [
+    "He's carrying a suitcase up some stairs.",
+    "He's waiting on a train platform.",
+    "He's holding on to a railing.",
+    "He's packing a suitcase."
+   ],
+   "answer": 0,
+   "hidden": true,
+   "notes": [
+    {
+     "o": 0,
+     "ko": "가방을 들고 올라감",
+     "en": "going up with a bag"
+    },
+    {
+     "o": 1,
+     "ko": "계단이지 승강장 아님",
+     "en": "on stairs, not a platform"
+    },
+    {
+     "o": 2,
+     "ko": "난간은 안 잡음",
+     "en": "not touching the railing"
+    },
+    {
+     "o": 3,
+     "ko": "짐을 싸는 동작 아님",
+     "en": "not packing"
+    }
+   ]
+  },
+  {
+   "id": "toeic-photo-8-1",
+   "type": "photo",
+   "set": "toeic-photo-8",
+   "text": "",
+   "options": [
+    "She's looking in a mirror.",
+    "She's putting a hat on a shelf.",
+    "She's paying at a counter.",
+    "She's folding a scarf."
+   ],
+   "answer": 0,
+   "hidden": true,
+   "notes": [
+    {
+     "o": 0,
+     "ko": "거울을 보고 있음",
+     "en": "facing a mirror"
+    },
+    {
+     "o": 1,
+     "ko": "모자는 이미 선반에",
+     "en": "hats are already on the shelf"
+    },
+    {
+     "o": 2,
+     "ko": "돈 내는 동작 아님",
+     "en": "not paying"
+    },
+    {
+     "o": 3,
+     "ko": "스카프를 안 갬",
+     "en": "not folding anything"
+    }
+   ]
+  },
+  {
+   "id": "toeic-photo-9-1",
+   "type": "photo",
+   "set": "toeic-photo-9",
+   "text": "",
+   "options": [
+    "Some dough is being mixed.",
+    "The shelves are being cleaned.",
+    "Some bread has been put on display.",
+    "A basket has been left on the floor."
+   ],
+   "answer": 2,
+   "hidden": true,
+   "notes": [
+    {
+     "o": 0,
+     "ko": "사람 없음 · 동작 안 됨",
+     "en": "no one there to mix it"
+    },
+    {
+     "o": 1,
+     "ko": "사람 없음 · 동작 안 됨",
+     "en": "no one there to clean them"
+    },
+    {
+     "o": 2,
+     "ko": "선반에 빵이 놓임",
+     "en": "bread is on the shelves"
+    },
+    {
+     "o": 3,
+     "ko": "바닥 아닌 계산대 위",
+     "en": "on the counter, not the floor"
+    }
+   ]
+  },
+  {
+   "id": "toeic-photo-10-1",
+   "type": "photo",
+   "set": "toeic-photo-10",
+   "text": "",
+   "options": [
+    "Some people are leaving a room.",
+    "A man is pointing at a chart.",
+    "A man is handing out some papers.",
+    "The listeners are raising their hands."
+   ],
+   "answer": 1,
+   "hidden": true,
+   "notes": [
+    {
+     "o": 0,
+     "ko": "나가는 사람 없음",
+     "en": "nobody is leaving"
+    },
+    {
+     "o": 1,
+     "ko": "손으로 도표를 가리킴",
+     "en": "finger toward the chart"
+    },
+    {
+     "o": 2,
+     "ko": "종이를 나눠 주지 않음",
+     "en": "no papers being passed"
+    },
+    {
+     "o": 3,
+     "ko": "앉아서 보기만 함",
+     "en": "just sitting and watching"
+    }
+   ]
+  },
+  {
+   "id": "toeic-response-1-1",
+   "type": "response",
+   "set": "toeic-response-1",
+   "text": "Where do these folding chairs go?",
+   "options": [
+    "She went by bus.",
+    "Please take a seat.",
+    "Behind the stage."
+   ],
+   "answer": 2,
+   "hidden": true,
+   "notes": [
+    {
+     "at": "Where",
+     "key": "w|where",
+     "ko": "장소를 물음",
+     "en": "asks for a place"
+    },
+    {
+     "o": 0,
+     "ko": "go: 타고 가다",
+     "en": "other meaning of \"go\""
+    },
+    {
+     "o": 1,
+     "ko": "chairs에서 떠올린 말",
+     "en": "only linked to \"chairs\""
+    },
+    {
+     "o": 2,
+     "ko": "장소를 답함",
+     "en": "gives a place"
+    }
+   ]
+  },
+  {
+   "id": "toeic-response-2-1",
+   "type": "response",
+   "set": "toeic-response-2",
+   "text": "Who designed the cover of this cookbook?",
+   "options": [
+    "One of my students, actually.",
+    "By early next spring.",
+    "Chicken with rice, please."
+   ],
+   "answer": 0,
+   "hidden": true,
+   "notes": [
+    {
+     "at": "Who",
+     "key": "w|who",
+     "ko": "사람을 물음",
+     "en": "asks for a person"
+    },
+    {
+     "o": 0,
+     "ko": "사람을 답함",
+     "en": "names a person"
+    },
+    {
+     "o": 1,
+     "ko": "때를 답함",
+     "en": "gives a time"
+    },
+    {
+     "o": 2,
+     "ko": "cookbook에서 떠올린 말",
+     "en": "only linked to \"cookbook\""
+    }
+   ]
+  },
+  {
+   "id": "toeic-response-3-1",
+   "type": "response",
+   "set": "toeic-response-3",
+   "text": "When does your flight leave?",
+   "options": [
+    "Seat twenty-two A.",
+    "Not until after lunch.",
+    "Leave it on the counter."
+   ],
+   "answer": 1,
+   "hidden": true,
+   "notes": [
+    {
+     "at": "When",
+     "key": "w|when",
+     "ko": "때를 물음",
+     "en": "asks for a time"
+    },
+    {
+     "o": 0,
+     "ko": "flight에서 떠올린 자리",
+     "en": "only linked to \"flight\""
+    },
+    {
+     "o": 1,
+     "ko": "점심 뒤 · 때",
+     "en": "a time: after lunch"
+    },
+    {
+     "o": 2,
+     "ko": "leave: 두다",
+     "en": "other meaning of \"leave\""
+    }
+   ]
+  },
+  {
+   "id": "toeic-response-4-1",
+   "type": "response",
+   "set": "toeic-response-4",
+   "text": "How often do you get your hair cut?",
+   "options": [
+    "Be careful, it's sharp.",
+    "It was fifteen dollars.",
+    "Not as often as I should."
+   ],
+   "answer": 2,
+   "hidden": true,
+   "notes": [
+    {
+     "at": "How often",
+     "ko": "얼마나 자주",
+     "en": "asks how many times"
+    },
+    {
+     "o": 0,
+     "ko": "cut에서 떠올린 말",
+     "en": "only linked to \"cut\""
+    },
+    {
+     "o": 1,
+     "ko": "값을 답함",
+     "en": "gives a price"
+    },
+    {
+     "o": 2,
+     "ko": "자주 못 자른다는 답",
+     "en": "means \"not very often\""
+    }
+   ]
+  },
+  {
+   "id": "toeic-response-5-1",
+   "type": "response",
+   "set": "toeic-response-5",
+   "text": "Why has the fountain been turned off?",
+   "options": [
+    "Yes, just off the main road.",
+    "They're painting the bottom of it.",
+    "Turn right at the corner."
+   ],
+   "answer": 1,
+   "hidden": true,
+   "notes": [
+    {
+     "at": "Why",
+     "key": "w|why",
+     "ko": "까닭을 물음",
+     "en": "asks for a reason"
+    },
+    {
+     "o": 0,
+     "ko": "off만 되풀이",
+     "en": "only repeats \"off\""
+    },
+    {
+     "o": 1,
+     "ko": "칠하느라 끔",
+     "en": "gives the reason"
+    },
+    {
+     "o": 2,
+     "ko": "turn: 돌다",
+     "en": "other meaning of \"turn\""
+    }
+   ]
+  },
+  {
+   "id": "toeic-response-6-1",
+   "type": "response",
+   "set": "toeic-response-6",
+   "text": "Do you want your soup now or with your sandwich?",
+   "options": [
+    "You can bring them together.",
+    "Yes, it was delicious.",
+    "There's some soap by the sink."
+   ],
+   "answer": 0,
+   "hidden": true,
+   "notes": [
+    {
+     "at": "now or with your sandwich",
+     "ko": "둘 중 고르기",
+     "en": "a choice of two"
+    },
+    {
+     "o": 0,
+     "ko": "함께 받는 쪽",
+     "en": "chooses \"with the sandwich\""
+    },
+    {
+     "o": 1,
+     "ko": "먹은 뒤에 할 말",
+     "en": "for after the meal"
+    },
+    {
+     "o": 2,
+     "ko": "soup과 비슷한 소리",
+     "en": "sounds like \"soup\""
+    }
+   ]
+  },
+  {
+   "id": "toeic-response-7-1",
+   "type": "response",
+   "set": "toeic-response-7",
+   "text": "Would you mind turning the music down?",
+   "options": [
+    "It's down the hall.",
+    "I play the violin.",
+    "Sorry, I didn't know you were on the phone."
+   ],
+   "answer": 2,
+   "hidden": true,
+   "notes": [
+    {
+     "at": "Would you mind",
+     "ko": "부탁",
+     "en": "a polite request"
+    },
+    {
+     "o": 0,
+     "ko": "down만 되풀이",
+     "en": "only repeats \"down\""
+    },
+    {
+     "o": 1,
+     "ko": "music에서 떠올린 말",
+     "en": "only linked to \"music\""
+    },
+    {
+     "o": 2,
+     "ko": "사과 · 줄이겠다는 뜻",
+     "en": "an apology: he or she agrees"
+    }
+   ]
+  },
+  {
+   "id": "toeic-response-8-1",
+   "type": "response",
+   "set": "toeic-response-8",
+   "text": "You're allergic to cats, aren't you?",
+   "options": [
+    "At the art gallery.",
+    "I take medicine for it.",
+    "He's feeding them now."
+   ],
+   "answer": 1,
+   "hidden": true,
+   "notes": [
+    {
+     "at": "aren't you?",
+     "ko": "맞는지 확인",
+     "en": "checks if it is true"
+    },
+    {
+     "o": 0,
+     "ko": "allergic과 비슷한 소리",
+     "en": "sounds like \"allergic\""
+    },
+    {
+     "o": 1,
+     "ko": "약을 먹음 · 맞다는 뜻",
+     "en": "takes medicine, so yes"
+    },
+    {
+     "o": 2,
+     "ko": "cats에서 떠올린 말",
+     "en": "only linked to \"cats\""
+    }
+   ]
+  },
+  {
+   "id": "toeic-response-9-1",
+   "type": "response",
+   "set": "toeic-response-9",
+   "text": "My new neighbor plays the drums.",
+   "options": [
+    "Not at night, I hope.",
+    "Right next to the bank.",
+    "We've been there twice."
+   ],
+   "answer": 0,
+   "hidden": true,
+   "notes": [
+    {
+     "at": "plays the drums",
+     "ko": "시끄러울 일",
+     "en": "something noisy"
+    },
+    {
+     "o": 0,
+     "ko": "밤에는 안 치길 바람",
+     "en": "worries about the noise"
+    },
+    {
+     "o": 1,
+     "ko": "neighbor에서 떠올린 말",
+     "en": "only linked to \"neighbor\""
+    },
+    {
+     "o": 2,
+     "ko": "가 본 횟수를 답함",
+     "en": "tells how many visits"
+    }
+   ]
+  },
+  {
+   "id": "toeic-response-10-1",
+   "type": "response",
+   "set": "toeic-response-10",
+   "text": "Haven't you finished that crossword yet?",
+   "options": [
+    "I'm stuck on one word.",
+    "Just across the river.",
+    "He came in second."
+   ],
+   "answer": 0,
+   "hidden": true,
+   "notes": [
+    {
+     "at": "Haven't you finished",
+     "ko": "끝냈는지",
+     "en": "asks if it is done"
+    },
+    {
+     "o": 0,
+     "ko": "막힘 · 아직 못 끝냄",
+     "en": "stuck, so not finished"
+    },
+    {
+     "o": 1,
+     "ko": "crossword와 비슷한 말",
+     "en": "sounds like \"crossword\""
+    },
+    {
+     "o": 2,
+     "ko": "finish에서 떠올린 말",
+     "en": "only linked to \"finish\""
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-1-1",
+   "type": "talk",
+   "set": "toeic-talk-1",
+   "text": "Where does the conversation most likely take place?",
+   "options": [
+    "At an animal shelter",
+    "At an animal hospital",
+    "At a pet grooming shop",
+    "At a pet supply store"
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "A wash and a trim today?"
+    }
+   ],
+   "notes": [
+    {
+     "at": "A wash and a trim",
+     "ko": "씻기고 털 깎기",
+     "en": "cleaning and cutting its hair"
+    },
+    {
+     "o": 1,
+     "ko": "의사 이야기 없음",
+     "en": "no vet is mentioned"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-1-2",
+   "type": "talk",
+   "set": "toeic-talk-1",
+   "text": "What does the woman say about Pepper?",
+   "options": [
+    "He needs a new collar.",
+    "He has a cold.",
+    "He is still a puppy.",
+    "He dislikes a machine."
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "He's terrified of the dryer."
+    }
+   ],
+   "notes": [
+    {
+     "at": "the dryer",
+     "ko": "machine과 같은 것",
+     "en": "the \"machine\" in the answer"
+    },
+    {
+     "o": 2,
+     "ko": "어리다는 말 없음",
+     "en": "age is not mentioned"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-1-3",
+   "type": "talk",
+   "set": "toeic-talk-1",
+   "text": "What will the woman probably do next?",
+   "options": [
+    "Walk home with Pepper",
+    "Visit a café",
+    "Buy some towels",
+    "Call a doctor"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "I'll have a coffee across the street, then."
+    }
+   ],
+   "notes": [
+    {
+     "at": "have a coffee",
+     "ko": "카페에 감",
+     "en": "so she goes to a café"
+    },
+    {
+     "o": 0,
+     "ko": "개는 두고 감",
+     "en": "the dog stays here"
+    },
+    {
+     "o": 2,
+     "ko": "수건은 가게 것",
+     "en": "the shop has the towels"
+    },
+    {
+     "o": 3,
+     "ko": "전화는 가게에서 함",
+     "en": "the shop will call her"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-2-1",
+   "type": "talk",
+   "set": "toeic-talk-2",
+   "text": "Why do the speakers want to learn sign language?",
+   "options": [
+    "They are going abroad.",
+    "It is required by law.",
+    "A client has asked for it.",
+    "A new colleague uses it."
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "Ben, the new illustrator, starts in April, and he uses sign language."
+    }
+   ],
+   "notes": [
+    {
+     "at": "the new illustrator",
+     "ko": "새로 오는 동료",
+     "en": "the new colleague"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-2-2",
+   "type": "talk",
+   "set": "toeic-talk-2",
+   "text": "What does the man suggest?",
+   "options": [
+    "Leaving work early",
+    "Practicing at lunchtime",
+    "Sharing a book",
+    "Hiring an interpreter"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "What if we practiced together for twenty minutes at lunch?"
+    }
+   ],
+   "notes": [
+    {
+     "at": "at lunch",
+     "ko": "점심때",
+     "en": "during the lunch break"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-2-3",
+   "type": "talk",
+   "set": "toeic-talk-2",
+   "text": "What does Carla say she will do tomorrow?",
+   "options": [
+    "Reserve a room",
+    "Bring some cards",
+    "Pay for a class",
+    "Write to Ben"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "I still have the picture cards at home."
+    },
+    {
+     "at": "I'll bring them in tomorrow."
+    }
+   ],
+   "notes": [
+    {
+     "at": "them",
+     "ko": "그림 카드",
+     "en": "the picture cards"
+    },
+    {
+     "o": 2,
+     "ko": "수업은 대학 때 일",
+     "en": "the class was in college"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-3-1",
+   "type": "talk",
+   "set": "toeic-talk-3",
+   "text": "What is the man doing?",
+   "options": [
+    "Buying a used car",
+    "Returning a rental car",
+    "Having a car repaired",
+    "Picking up a rental car"
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "I'm here for the car I reserved."
+    }
+   ],
+   "notes": [
+    {
+     "at": "the car I reserved",
+     "ko": "빌리려고 예약한 차",
+     "en": "a car he booked to rent"
+    },
+    {
+     "o": 1,
+     "ko": "돌아올 것은 승합차",
+     "en": "the van is what comes back"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-3-2",
+   "type": "talk",
+   "set": "toeic-talk-3",
+   "text": "What does the man imply when he says, \"There are five of us, and we've all brought skis\"?",
+   "options": [
+    "He needs driving directions.",
+    "He wants a discount.",
+    "The car is too small.",
+    "The price is too high."
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "A compact? Oh."
+    },
+    {
+     "at": "let me see if it's in the back lot"
+    }
+   ],
+   "notes": [
+    {
+     "at": "A compact",
+     "ko": "작은 차",
+     "en": "a small car"
+    },
+    {
+     "at": "the back lot",
+     "ko": "더 큰 차를 찾아봄",
+     "en": "she looks for a bigger one"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-3-3",
+   "type": "talk",
+   "set": "toeic-talk-3",
+   "text": "What does the woman offer to do?",
+   "options": [
+    "Look in another parking area",
+    "Store some luggage",
+    "Cancel a reservation",
+    "Call a taxi"
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "A van was due back this morning, so let me see if it's in the back lot."
+    }
+   ],
+   "notes": [
+    {
+     "at": "the back lot",
+     "ko": "뒤쪽 주차장",
+     "en": "the parking area behind"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-4-1",
+   "type": "talk",
+   "set": "toeic-talk-4",
+   "text": "What does the man say about his balcony?",
+   "options": [
+    "It has a shelf in the way.",
+    "It is used by his neighbors.",
+    "It gets very windy.",
+    "It was painted recently."
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "there's a shelf right above my pot"
+    }
+   ],
+   "notes": [
+    {
+     "at": "a shelf",
+     "ko": "위를 막는 것",
+     "en": "what blocks the plant"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-4-2",
+   "type": "talk",
+   "set": "toeic-talk-4",
+   "text": "Look at the graphic. What will the man most likely buy?",
+   "options": [
+    "Radishes",
+    "Peppers",
+    "Basil",
+    "Tomatoes"
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "I only have forty centimeters"
+    },
+    {
+     "at": "It's already May"
+    }
+   ],
+   "notes": [
+    {
+     "at": "forty centimeters",
+     "ko": "이보다 작아야 함",
+     "en": "must be shorter than this"
+    },
+    {
+     "at": "May",
+     "key": "w|may",
+     "ko": "5월에 심는 것",
+     "en": "planted this month"
+    },
+    {
+     "o": 0,
+     "ko": "20cm · 3월에 심음",
+     "en": "20 cm, but for March"
+    },
+    {
+     "o": 1,
+     "key": "w|pepper",
+     "ko": "70cm · 너무 큼",
+     "en": "70 cm, too tall"
+    },
+    {
+     "o": 2,
+     "ko": "35cm · 5월에 심음",
+     "en": "35 cm and for May"
+    },
+    {
+     "o": 3,
+     "key": "w|tomato",
+     "ko": "150cm · 4월에 심음",
+     "en": "150 cm and for April"
+    }
+   ]
+  },
+  {
+   "id": "toeic-talk-4-3",
+   "type": "talk",
+   "set": "toeic-talk-4",
+   "text": "What does the woman say she will give the man?",
+   "options": [
+    "A sheet of instructions",
+    "A discount coupon",
+    "A bag of soil",
+    "A larger pot"
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "I'll put in a page about watering."
+    }
+   ],
+   "notes": [
+    {
+     "at": "a page about watering",
+     "ko": "물 주는 법 한 장",
+     "en": "how to water it"
+    },
+    {
+     "o": 3,
+     "ko": "화분은 이미 있음",
+     "en": "he already has a pot"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-1-1",
+   "type": "speech",
+   "set": "toeic-speech-1",
+   "text": "Why is the speaker calling?",
+   "options": [
+    "To change an arrival time",
+    "To ask for a payment",
+    "To sell an instrument",
+    "To apologize for a mistake"
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "I could be there at one instead, if that suits you."
+    }
+   ],
+   "notes": [
+    {
+     "at": "at one instead",
+     "ko": "세 시 대신 한 시",
+     "en": "one, not three"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-1-2",
+   "type": "speech",
+   "set": "toeic-speech-1",
+   "text": "What is the listener asked to do before the visit?",
+   "options": [
+    "Find a receipt",
+    "Play a few songs",
+    "Open the windows",
+    "Clear a space"
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "please take any photos or plants off the top of the piano, and leave me some room in front of it"
+    }
+   ],
+   "notes": [
+    {
+     "at": "leave me some room",
+     "ko": "자리를 비워 두다",
+     "en": "keep the area free"
+    },
+    {
+     "o": 1,
+     "ko": "피아노는 조율사가 침",
+     "en": "the tuner will play it"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-1-3",
+   "type": "speech",
+   "set": "toeic-speech-1",
+   "text": "According to the speaker, what must the listener avoid during the work?",
+   "options": [
+    "Turning on lights",
+    "Making noise",
+    "Using the front door",
+    "Touching the keys"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "I'll need the house to be quiet for about an hour"
+    }
+   ],
+   "notes": [
+    {
+     "at": "quiet",
+     "key": "w|quiet",
+     "ko": "소리 내지 않기",
+     "en": "no noise"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-2-1",
+   "type": "speech",
+   "set": "toeic-speech-2",
+   "text": "Where do the listeners most likely work?",
+   "options": [
+    "At a cooking school",
+    "In a supermarket",
+    "In a cafeteria",
+    "In a food factory"
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "we weighed all the food that people left on their plates"
+    },
+    {
+     "at": "whatever plate we hand them"
+    }
+   ],
+   "notes": [
+    {
+     "at": "we hand them",
+     "ko": "배식하는 사람들",
+     "en": "they serve the food"
+    },
+    {
+     "o": 3,
+     "ko": "음식을 만들어 파는 말 없음",
+     "en": "nothing is manufactured"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-2-2",
+   "type": "speech",
+   "set": "toeic-speech-2",
+   "text": "What does the speaker imply when she says, \"That's a small car\"?",
+   "options": [
+    "Parking is limited.",
+    "A vehicle should be replaced.",
+    "The amount is surprisingly large.",
+    "The figure is probably wrong."
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "It came to nine hundred kilograms."
+    }
+   ],
+   "notes": [
+    {
+     "at": "nine hundred kilograms",
+     "ko": "차 한 대만큼",
+     "en": "as heavy as a car"
+    },
+    {
+     "o": 1,
+     "ko": "차는 견준 말",
+     "en": "the car is a comparison"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-2-3",
+   "type": "speech",
+   "set": "toeic-speech-2",
+   "text": "What will change next week?",
+   "options": [
+    "The price of lunch",
+    "The opening hours",
+    "The type of soup",
+    "The size of the plates"
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "So starting Monday, we'll hand them smaller ones."
+    }
+   ],
+   "notes": [
+    {
+     "at": "smaller ones",
+     "ko": "더 작은 접시",
+     "en": "smaller plates"
+    },
+    {
+     "o": 2,
+     "ko": "수프 그릇은 그대로",
+     "en": "soup bowls stay the same"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-3-1",
+   "type": "speech",
+   "set": "toeic-speech-3",
+   "text": "What is being advertised?",
+   "options": [
+    "A travel magazine",
+    "An overnight bus",
+    "A chain of hotels",
+    "A brand of mattress"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "Each of our buses has just eighteen beds"
+    },
+    {
+     "at": "We leave at eleven at night"
+    }
+   ],
+   "notes": [
+    {
+     "at": "eighteen beds",
+     "ko": "자면서 가는 버스",
+     "en": "you sleep on the way"
+    },
+    {
+     "o": 3,
+     "ko": "침대는 버스 안에",
+     "en": "the beds are on the bus"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-3-2",
+   "type": "speech",
+   "set": "toeic-speech-3",
+   "text": "What is included in the price?",
+   "options": [
+    "Breakfast",
+    "A window seat",
+    "A city map",
+    "Airport transfers"
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "we'll wake you with coffee and a warm roll. It's all part of your ticket."
+    }
+   ],
+   "notes": [
+    {
+     "at": "coffee and a warm roll",
+     "ko": "아침으로 주는 것",
+     "en": "the morning meal"
+    },
+    {
+     "at": "part of your ticket",
+     "ko": "표 값에 들어 있음",
+     "en": "no extra cost"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-3-3",
+   "type": "speech",
+   "set": "toeic-speech-3",
+   "text": "How can listeners pay less?",
+   "options": [
+    "By bringing their own blanket",
+    "By booking for a group",
+    "By joining a club",
+    "By avoiding Friday and Saturday"
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "Travel on any night from Sunday to Thursday, and you'll save twenty percent."
+    }
+   ],
+   "notes": [
+    {
+     "at": "from Sunday to Thursday",
+     "ko": "금 · 토는 빠짐",
+     "en": "so not Friday or Saturday"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-4-1",
+   "type": "speech",
+   "set": "toeic-speech-4",
+   "text": "Who most likely are the listeners?",
+   "options": [
+    "Art students",
+    "New museum guards",
+    "Tour guides",
+    "Museum visitors"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "By next week you'll be keeping watch over these rooms on your own"
+    }
+   ],
+   "notes": [
+    {
+     "at": "keeping watch over",
+     "ko": "지키다",
+     "en": "guarding"
+    },
+    {
+     "o": 3,
+     "ko": "손님은 온도를 안 봄",
+     "en": "visitors do not check screens"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-4-2",
+   "type": "speech",
+   "set": "toeic-speech-4",
+   "text": "Look at the graphic. Which room will the listeners visit first?",
+   "options": [
+    "Room 3",
+    "Room 4",
+    "Room 1",
+    "Room 2"
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "We'll begin in the coldest room"
+    }
+   ],
+   "notes": [
+    {
+     "at": "the coldest room",
+     "ko": "표에서 5°C",
+     "en": "5°C in the table"
+    },
+    {
+     "o": 1,
+     "ko": "16°C · 지도",
+     "en": "16°C, maps"
+    },
+    {
+     "o": 2,
+     "ko": "20°C · 그림",
+     "en": "20°C, paintings"
+    },
+    {
+     "o": 3,
+     "ko": "18°C · 옷",
+     "en": "18°C, clothing"
+    }
+   ]
+  },
+  {
+   "id": "toeic-speech-4-3",
+   "type": "speech",
+   "set": "toeic-speech-4",
+   "text": "What should the listeners do if a temperature changes by more than two degrees?",
+   "options": [
+    "Close the room",
+    "Adjust the controls",
+    "Make a phone call",
+    "Fill out a form"
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "don't touch the controls. Just call the office, day or night"
+    }
+   ],
+   "notes": [
+    {
+     "at": "call the office",
+     "ko": "사무실에 전화",
+     "en": "phone the office"
+    },
+    {
+     "o": 1,
+     "ko": "만지지 말라고 함",
+     "en": "told not to touch them"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-1-1",
+   "type": "text",
+   "set": "toeic-text-1",
+   "text": "",
+   "options": [
+    "were planted",
+    "have planted",
+    "will be planted",
+    "are planting"
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "Twenty young maple trees will be planted along your street next month.",
+     "ko": "다음 달에 이 길을 따라 어린 단풍나무 스무 그루를 심습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "will be planted",
+     "ko": "앞일 · 심기는 쪽",
+     "en": "future and passive"
+    },
+    {
+     "o": 0,
+     "ko": "지난 일",
+     "en": "past"
+    },
+    {
+     "o": 1,
+     "ko": "심는 쪽 · 뜻이 안 맞음",
+     "en": "active: trees do not plant"
+    },
+    {
+     "o": 3,
+     "ko": "심는 쪽 · 뜻이 안 맞음",
+     "en": "active: trees do not plant"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-1-2",
+   "type": "text",
+   "set": "toeic-text-1",
+   "text": "",
+   "options": [
+    "shade",
+    "permit",
+    "view",
+    "fence"
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "they will give the sidewalk some welcome shade in the summer",
+     "ko": "여름에 길에 반가운 그늘을 만들어 줄 것입니다"
+    }
+   ],
+   "notes": [
+    {
+     "at": "shade",
+     "key": "w|shade",
+     "ko": "그늘",
+     "en": "cover from the sun"
+    },
+    {
+     "o": 1,
+     "key": "w|permit",
+     "ko": "허가증",
+     "en": "official permission"
+    },
+    {
+     "o": 2,
+     "key": "w|view",
+     "ko": "경치",
+     "en": "what you can see"
+    },
+    {
+     "o": 3,
+     "key": "w|fence",
+     "ko": "울타리",
+     "en": "a barrier"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-1-3",
+   "type": "text",
+   "set": "toeic-text-1",
+   "text": "",
+   "options": [
+    "The oldest tree in the city is a pine.",
+    "Your application has been received.",
+    "Please move your car by 8:00 A.M. on that day.",
+    "The street was named after a gardener."
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "Our crew will need room along the curb for a truck and a small digger.",
+     "ko": "작업자들이 길가에 트럭과 작은 굴착기를 둘 자리가 필요합니다."
+    },
+    {
+     "at": "Please move your car by 8:00 A.M. on that day.",
+     "ko": "그날 오전 8시까지 차를 옮겨 주세요."
+    }
+   ],
+   "notes": [
+    {
+     "at": "need room along the curb",
+     "ko": "그래서 차를 옮겨야 함",
+     "en": "so cars must go"
+    },
+    {
+     "at": "on that day",
+     "ko": "작업하는 3월 10일",
+     "en": "March 10, the work day"
+    },
+    {
+     "o": 0,
+     "ko": "시의 옛 나무는 관계없음",
+     "en": "an old tree is off topic"
+    },
+    {
+     "o": 1,
+     "ko": "신청한 것이 없음",
+     "en": "nobody applied"
+    },
+    {
+     "o": 3,
+     "ko": "길 이름은 관계없음",
+     "en": "the name is off topic"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-1-4",
+   "type": "text",
+   "set": "toeic-text-1",
+   "text": "",
+   "options": [
+    "As a result",
+    "In short",
+    "For example",
+    "However"
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "The city will water the trees every week for the first two years. However, if we have a very hot week, a bucket of water from a neighbor would be a great help.",
+     "ko": "처음 두 해는 시에서 매주 물을 줍니다. 하지만 아주 더운 주에는 이웃분들이 물 한 양동이를 주시면 큰 도움이 됩니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "However",
+     "key": "w|however",
+     "ko": "하지만 · 앞과 반대",
+     "en": "a contrast"
+    },
+    {
+     "o": 0,
+     "ko": "그 결과",
+     "en": "shows a result"
+    },
+    {
+     "o": 1,
+     "ko": "한마디로",
+     "en": "sums up"
+    },
+    {
+     "o": 2,
+     "ko": "예를 들면",
+     "en": "gives an example"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-2-1",
+   "type": "text",
+   "set": "toeic-text-2",
+   "text": "",
+   "options": [
+    "different",
+    "difference",
+    "differ",
+    "differently"
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "the two balls you received are slightly different in color",
+     "ko": "받으신 두 뭉치는 색이 조금 다릅니다"
+    }
+   ],
+   "notes": [
+    {
+     "at": "are slightly different",
+     "key": "g|2:3",
+     "ko": "are + 형용사",
+     "en": "\"are\" + adjective"
+    },
+    {
+     "o": 1,
+     "key": "w|difference",
+     "ko": "명사",
+     "en": "noun"
+    },
+    {
+     "o": 2,
+     "key": "w|differ",
+     "ko": "동사",
+     "en": "verb"
+    },
+    {
+     "o": 3,
+     "key": "w|differently",
+     "ko": "부사",
+     "en": "adverb"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-2-2",
+   "type": "text",
+   "set": "toeic-text-2",
+   "text": "",
+   "options": [
+    "Our store will move this summer.",
+    "In fact, no two batches ever match exactly.",
+    "We are open until six o'clock.",
+    "The sweater comes in three sizes."
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "the color changes a little each time",
+     "ko": "색이 매번 조금씩 달라집니다"
+    },
+    {
+     "at": "In fact, no two batches ever match exactly.",
+     "ko": "사실 똑같은 색으로 나오는 적은 한 번도 없습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "changes a little each time",
+     "ko": "매번 다름",
+     "en": "never the same"
+    },
+    {
+     "at": "In fact",
+     "ko": "앞말을 힘주어 말함",
+     "en": "makes the point stronger"
+    },
+    {
+     "o": 0,
+     "ko": "가게 이사는 관계없음",
+     "en": "a move is off topic"
+    },
+    {
+     "o": 2,
+     "ko": "여는 시각은 관계없음",
+     "en": "hours are off topic"
+    },
+    {
+     "o": 3,
+     "ko": "스웨터 치수는 관계없음",
+     "en": "sizes are off topic"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-2-3",
+   "type": "text",
+   "set": "toeic-text-2",
+   "text": "",
+   "options": [
+    "to be checked",
+    "checked",
+    "checking",
+    "check"
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "please check that the numbers are the same",
+     "ko": "번호가 같은지 확인해 주세요"
+    }
+   ],
+   "notes": [
+    {
+     "at": "please check",
+     "ko": "please + 동사원형",
+     "en": "\"please\" + base verb"
+    },
+    {
+     "o": 0,
+     "ko": "to부정사",
+     "en": "infinitive"
+    },
+    {
+     "o": 1,
+     "key": "w|check",
+     "ko": "과거형",
+     "en": "past form"
+    },
+    {
+     "o": 2,
+     "key": "w|check",
+     "ko": "-ing",
+     "en": "-ing form"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-2-4",
+   "type": "text",
+   "set": "toeic-text-2",
+   "text": "",
+   "options": [
+    "translate",
+    "exchange",
+    "borrow",
+    "describe"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "we will exchange it for one that matches",
+     "ko": "맞는 것으로 바꿔 드리겠습니다"
+    }
+   ],
+   "notes": [
+    {
+     "at": "exchange it for",
+     "ko": "~로 바꾸다",
+     "en": "give one, get another"
+    },
+    {
+     "o": 0,
+     "key": "w|translate",
+     "ko": "번역하다",
+     "en": "change the language"
+    },
+    {
+     "o": 2,
+     "key": "w|borrow",
+     "ko": "빌리다",
+     "en": "take for a while"
+    },
+    {
+     "o": 3,
+     "key": "w|describe",
+     "ko": "설명하다",
+     "en": "say what it is like"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-3-1",
+   "type": "text",
+   "set": "toeic-text-3",
+   "text": "",
+   "options": [
+    "beside",
+    "against",
+    "into",
+    "onto"
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "he turned his garage into a cockpit",
+     "ko": "그는 차고를 조종실로 바꿨다"
+    }
+   ],
+   "notes": [
+    {
+     "at": "into",
+     "key": "w|into",
+     "ko": "turn A into B 꼴로",
+     "en": "goes with \"turn\""
+    },
+    {
+     "o": 0,
+     "key": "w|beside",
+     "ko": "~ 옆에",
+     "en": "next to"
+    },
+    {
+     "o": 1,
+     "key": "w|against",
+     "ko": "~에 맞서",
+     "en": "touching or opposing"
+    },
+    {
+     "o": 3,
+     "key": "w|onto",
+     "ko": "~ 위로",
+     "en": "to a surface"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-3-2",
+   "type": "text",
+   "set": "toeic-text-3",
+   "text": "",
+   "options": [
+    "In contrast",
+    "Similarly",
+    "Otherwise",
+    "At first"
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "At first, only his grandchildren used it.",
+     "ko": "처음에는 손주들만 썼다."
+    },
+    {
+     "at": "Then the neighbors' children began to ask for a turn.",
+     "ko": "그러다 이웃 아이들도 해 보고 싶다고 하기 시작했다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "At first",
+     "ko": "처음에는",
+     "en": "in the beginning"
+    },
+    {
+     "at": "Then",
+     "key": "w|then",
+     "ko": "그다음 일이 이어짐",
+     "en": "shows what came next"
+    },
+    {
+     "o": 0,
+     "ko": "그와 달리",
+     "en": "shows a difference"
+    },
+    {
+     "o": 1,
+     "key": "w|similarly",
+     "ko": "마찬가지로",
+     "en": "shows likeness"
+    },
+    {
+     "o": 2,
+     "key": "w|otherwise",
+     "ko": "그러지 않으면",
+     "en": "if not"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-3-3",
+   "type": "text",
+   "set": "toeic-text-3",
+   "text": "",
+   "options": [
+    "Pilots must wear a uniform.",
+    "He now flies with about forty children a week.",
+    "Airplane tickets have become expensive.",
+    "The garage was sold last year."
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "He now flies with about forty children a week. They learn to read the instruments, talk to a control tower, and land in the rain.",
+     "ko": "이제 그는 일주일에 아이들 마흔 명쯤과 비행한다. 아이들은 계기를 읽고 관제탑과 이야기하고 빗속에 착륙하는 법을 배운다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "forty children a week",
+     "ko": "They가 가리킴",
+     "en": "who \"They\" are"
+    },
+    {
+     "o": 0,
+     "ko": "제복은 관계없음",
+     "en": "uniforms are off topic"
+    },
+    {
+     "o": 2,
+     "ko": "표 값은 관계없음",
+     "en": "prices are off topic"
+    },
+    {
+     "o": 3,
+     "ko": "차고는 지금도 씀",
+     "en": "the garage is still in use"
+    }
+   ]
+  },
+  {
+   "id": "toeic-text-3-4",
+   "type": "text",
+   "set": "toeic-text-3",
+   "text": "",
+   "options": [
+    "patience",
+    "patient",
+    "patiently",
+    "patients"
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "\"Landing takes patience,\"",
+     "ko": "\"착륙에는 참을성이 필요하죠.\""
+    }
+   ],
+   "notes": [
+    {
+     "at": "takes patience",
+     "ko": "takes + 명사",
+     "en": "verb + noun"
+    },
+    {
+     "o": 1,
+     "key": "w|patient",
+     "ko": "형용사",
+     "en": "adjective"
+    },
+    {
+     "o": 2,
+     "ko": "부사",
+     "en": "adverb"
+    },
+    {
+     "o": 3,
+     "key": "w|patient",
+     "ko": "환자들",
+     "en": "people in a hospital"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-1-1",
+   "type": "passage",
+   "set": "toeic-passage-1",
+   "text": "Where do the writers most likely work?",
+   "options": [
+    "At a chicken farm",
+    "At a pet store",
+    "At an aquarium",
+    "At a school"
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "Are you still at the feeding station?",
+     "ko": "아직 먹이 주는 곳에 있어요?"
+    },
+    {
+     "at": "There's a school group at the glass",
+     "ko": "유리 앞에 학생들이 와 있어요"
+    },
+    {
+     "at": "The penguin parents, I mean.",
+     "ko": "펭귄 부모 말이에요."
+    }
+   ],
+   "notes": [
+    {
+     "at": "at the glass",
+     "ko": "유리 너머로 구경함",
+     "en": "visitors look through it"
+    },
+    {
+     "at": "penguin",
+     "key": "w|penguin",
+     "ko": "닭이 아니라 펭귄",
+     "en": "the birds are penguins"
+    },
+    {
+     "o": 3,
+     "ko": "학생들은 구경 온 손님",
+     "en": "the pupils are visitors"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-1-2",
+   "type": "passage",
+   "set": "toeic-passage-1",
+   "text": "At 9:40 A.M., what does Ms. Dahl most likely mean when she writes, \"I can't leave the nest\"?",
+   "options": [
+    "She wants Mr. Asante to do the filming.",
+    "She needs a longer break.",
+    "The visitors must wait outside.",
+    "The egg has been damaged."
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "Someone really should film this. I can't leave the nest.",
+     "ko": "이건 누가 꼭 찍어야 해요. 저는 둥지를 떠날 수 없어요."
+    },
+    {
+     "at": "On my way. Is the camera still in your office?",
+     "ko": "지금 가요. 카메라는 아직 사무실에 있어요?"
+    }
+   ],
+   "notes": [
+    {
+     "at": "Someone really should film this",
+     "ko": "찍어 달라는 말",
+     "en": "a request to film"
+    },
+    {
+     "at": "On my way",
+     "ko": "부탁으로 알아들음",
+     "en": "he understood the request"
+    },
+    {
+     "o": 3,
+     "ko": "금은 새끼가 나오는 것",
+     "en": "the chick is hatching"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-2-1",
+   "type": "passage",
+   "set": "toeic-passage-2",
+   "text": "Why did Ms. Sorensen write to Mr. Bianchi?",
+   "options": [
+    "To order a cookbook",
+    "To review his restaurant",
+    "To ask him to try a recipe",
+    "To invite him to a dinner"
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "I would like you to make the lentil pie on the attached page before the end of the month.",
+     "ko": "이달 말까지 붙임 쪽의 렌틸콩 파이를 만들어 주세요."
+    }
+   ],
+   "notes": [
+    {
+     "at": "make the lentil pie",
+     "ko": "요리법을 해 보기",
+     "en": "test the recipe"
+    },
+    {
+     "o": 0,
+     "ko": "책은 지금 쓰는 중",
+     "en": "she is writing the book"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-2-2",
+   "type": "passage",
+   "set": "toeic-passage-2",
+   "text": "What is Mr. Bianchi told NOT to do?",
+   "options": [
+    "Take photographs",
+    "Write about problems",
+    "Work with a friend",
+    "Change the ingredients"
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "Please use exactly what is listed",
+     "ko": "적힌 것을 그대로 써 주세요"
+    }
+   ],
+   "notes": [
+    {
+     "at": "exactly what is listed",
+     "ko": "재료를 바꾸지 말 것",
+     "en": "no other ingredients"
+    },
+    {
+     "o": 0,
+     "ko": "사진은 환영함",
+     "en": "photos are welcome"
+    },
+    {
+     "o": 1,
+     "ko": "적어 달라고 함",
+     "en": "she asks for notes"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-2-3",
+   "type": "passage",
+   "set": "toeic-passage-2",
+   "text": "What will Mr. Bianchi receive for his help?",
+   "options": [
+    "His name in a book",
+    "A professional fee",
+    "A cooking class",
+    "A set of pans"
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "all of my testers will be thanked by name on the last page",
+     "ko": "도와주신 분은 모두 마지막 쪽에 이름을 적어 감사드립니다"
+    }
+   ],
+   "notes": [
+    {
+     "at": "thanked by name",
+     "ko": "책에 이름이 실림",
+     "en": "his name is printed"
+    },
+    {
+     "o": 1,
+     "ko": "보수는 못 준다고 함",
+     "en": "she cannot offer a fee"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-3-1",
+   "type": "passage",
+   "set": "toeic-passage-3",
+   "text": "What is the article mainly about?",
+   "options": [
+    "A shortage of drivers",
+    "A different way to treat icy roads",
+    "A plan to widen a highway",
+    "A new type of vegetable"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "The city has begun to mix beet juice with the salt that it spreads on frozen roads.",
+     "ko": "시는 언 길에 뿌리는 소금에 비트 즙을 섞기 시작했다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "mix beet juice with the salt",
+     "ko": "새로운 제설 방법",
+     "en": "the new method"
+    },
+    {
+     "o": 3,
+     "ko": "비트는 즙만 씀",
+     "en": "only beet juice is used"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-3-2",
+   "type": "passage",
+   "set": "toeic-passage-3",
+   "text": "What is mentioned as an advantage of the juice?",
+   "options": [
+    "It is easy to see at night.",
+    "It melts snow immediately.",
+    "It keeps salt from bouncing away.",
+    "It has no smell."
+   ],
+   "answer": 2,
+   "proof": [
+    {
+     "at": "With the juice, nearly all of the salt sticks to the road",
+     "ko": "즙을 섞으면 소금이 거의 다 길에 붙어 있다"
+    }
+   ],
+   "notes": [
+    {
+     "at": "sticks to",
+     "ko": "~에 붙어 있다",
+     "en": "stays on"
+    },
+    {
+     "o": 1,
+     "ko": "바로 녹인다는 말 없음",
+     "en": "speed is not mentioned"
+    },
+    {
+     "o": 3,
+     "ko": "냄새가 조금 남",
+     "en": "there is a faint smell"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-3-3",
+   "type": "passage",
+   "set": "toeic-passage-3",
+   "text": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"The rest used to end up in gardens and streams.\"",
+   "options": [
+    "[1]",
+    "[2]",
+    "[3]",
+    "[4]"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "\"Only about two-thirds of it stayed where we put it.\"",
+     "ko": "\"뿌린 자리에 남은 것은 3분의 2쯤뿐이었어요.\""
+    }
+   ],
+   "notes": [
+    {
+     "at": "Only about two-thirds",
+     "ko": "나머지 = 3분의 1",
+     "en": "\"the rest\" is one-third"
+    },
+    {
+     "o": 0,
+     "ko": "소금 양 이야기 전",
+     "en": "before the amounts"
+    },
+    {
+     "o": 2,
+     "ko": "거의 다 붙는다는 말 뒤",
+     "en": "after \"nearly all\""
+    },
+    {
+     "o": 3,
+     "ko": "차 얼룩 이야기 뒤",
+     "en": "after the part about cars"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-4-1",
+   "type": "passage",
+   "set": "toeic-passage-4",
+   "text": "What is indicated about Curtain Call Costumes?",
+   "options": [
+    "It sells used costumes.",
+    "It makes costumes to order.",
+    "It is closed on Mondays.",
+    "It repairs its costumes itself."
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "Leave them alone, and our own sewing team will mend them.",
+     "ko": "그대로 두시면 저희 바느질 팀이 고칩니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "our own sewing team",
+     "ko": "가게에서 직접",
+     "en": "done by the shop itself"
+    },
+    {
+     "o": 1,
+     "ko": "만들어 준다는 말 없음",
+     "en": "only rentals are listed"
+    },
+    {
+     "o": 2,
+     "ko": "일요일에 닫음",
+     "en": "closed on Sunday"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-4-2",
+   "type": "passage",
+   "set": "toeic-passage-4",
+   "text": "What is covered by the rental price?",
+   "options": [
+    "Cleaning",
+    "Insurance",
+    "Shoes",
+    "Delivery"
+   ],
+   "answer": 0,
+   "proof": [
+    {
+     "at": "Prices are for three days and include cleaning.",
+     "ko": "값은 사흘 기준이고 세탁이 들어 있습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "include cleaning",
+     "ko": "세탁까지",
+     "en": "washing is in the price"
+    },
+    {
+     "o": 2,
+     "key": "w|shoe",
+     "ko": "신발은 안 빌려줌",
+     "en": "shoes are not rented"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-4-3",
+   "type": "passage",
+   "set": "toeic-passage-4",
+   "text": "How much will the school most likely pay for each animal costume?",
+   "options": [
+    "$18",
+    "$25",
+    "$20",
+    "$14"
+   ],
+   "answer": 3,
+   "proof": [
+    {
+     "at": "Order ten or more costumes and take 30 percent off the total.",
+     "ko": "열 벌 이상 빌리시면 전체 값에서 30퍼센트를 빼 드립니다."
+    },
+    {
+     "at": "I would like to rent eleven animal costumes, all in children's sizes, and one long cape",
+     "ko": "어린이 치수로 동물 옷 열한 벌과 긴 망토 하나를 빌리고 싶습니다"
+    }
+   ],
+   "notes": [
+    {
+     "at": "30 percent off",
+     "ko": "20달러에서 6달러 뺌",
+     "en": "$20 minus $6"
+    },
+    {
+     "at": "eleven animal costumes",
+     "ko": "망토까지 열두 벌",
+     "en": "twelve with the cape"
+    },
+    {
+     "o": 0,
+     "ko": "망토와 날개 값",
+     "en": "price of capes and wings"
+    },
+    {
+     "o": 1,
+     "ko": "역사 옷 값",
+     "en": "price of historical dress"
+    },
+    {
+     "o": 2,
+     "ko": "깎기 전 값",
+     "en": "price before the discount"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-4-4",
+   "type": "passage",
+   "set": "toeic-passage-4",
+   "text": "What does Ms. Quist ask about?",
+   "options": [
+    "Paying at a later date",
+    "Borrowing costumes for longer",
+    "Trying costumes on at the shop",
+    "Returning costumes by mail"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "Would it be possible to bring the costumes back on Monday, April 27, without paying for extra days?",
+     "ko": "추가 날짜 값을 내지 않고 4월 27일 월요일에 돌려드려도 될까요?"
+    }
+   ],
+   "notes": [
+    {
+     "at": "on Monday",
+     "ko": "일요일보다 하루 늦게",
+     "en": "a day later than Sunday"
+    }
+   ]
+  },
+  {
+   "id": "toeic-passage-4-5",
+   "type": "passage",
+   "set": "toeic-passage-4",
+   "text": "What item will Ms. Quist need to get somewhere else?",
+   "options": [
+    "A long cape",
+    "A crown",
+    "A pair of wings",
+    "A bear costume"
+   ],
+   "answer": 1,
+   "proof": [
+    {
+     "at": "We do not rent hats, crowns, or shoes",
+     "ko": "모자와 왕관과 신발은 빌려드리지 않습니다"
+    },
+    {
+     "at": "We also need a crown for the final scene.",
+     "ko": "마지막 장면에 왕관도 필요합니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "crowns",
+     "key": "w|crown",
+     "ko": "이 가게에는 없음",
+     "en": "not available here"
+    },
+    {
+     "at": "a crown",
+     "ko": "학교에 필요한 것",
+     "en": "what the school needs"
+    },
+    {
+     "o": 0,
+     "ko": "망토는 빌릴 수 있음",
+     "en": "capes can be rented"
+    },
+    {
+     "o": 2,
+     "ko": "날개는 빌릴 수 있음",
+     "en": "wings can be rented"
+    },
+    {
+     "o": 3,
+     "ko": "곰 옷은 동물 옷",
+     "en": "bears are animal costumes"
+    }
+   ]
   }
  ]
 }

@@ -617,7 +617,14 @@
     "closes"
    ],
    "text": "Do you know when the library closes?",
-   "ko": "도서관이 언제 닫는지 아세요?"
+   "ko": "도서관이 언제 닫는지 아세요?",
+   "notes": [
+    {
+     "at": "when the library closes",
+     "ko": "의문사 + 주어 + 동사",
+     "en": "question word + subject + verb"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-2",
@@ -632,7 +639,20 @@
     "was changed"
    ],
    "text": "Did she explain why the topic was changed?",
-   "ko": "주제가 왜 바뀌었는지 설명하셨어요?"
+   "ko": "주제가 왜 바뀌었는지 설명하셨어요?",
+   "notes": [
+    {
+     "at": "why the topic was changed",
+     "ko": "의문사 + 주어 + 동사",
+     "en": "question word + subject + verb"
+    },
+    {
+     "at": "was changed",
+     "key": "g|3:6",
+     "ko": "수동태",
+     "en": "passive"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-3",
@@ -647,7 +667,20 @@
     "very friendly"
    ],
    "text": "The guide who showed us around was very friendly.",
-   "ko": "우리를 안내해 준 가이드가 아주 친절했어요."
+   "ko": "우리를 안내해 준 가이드가 아주 친절했어요.",
+   "notes": [
+    {
+     "at": "who showed us around",
+     "key": "g|3:5",
+     "ko": "guide를 꾸미는 말",
+     "en": "describes “the guide”"
+    },
+    {
+     "at": "was",
+     "ko": "주어는 The guide",
+     "en": "goes with “The guide”"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-4",
@@ -661,7 +694,20 @@
     "after class"
    ],
    "text": "It meets in the cafeteria every Tuesday after class.",
-   "ko": "매주 화요일 수업 뒤에 식당에서 모여요."
+   "ko": "매주 화요일 수업 뒤에 식당에서 모여요.",
+   "notes": [
+    {
+     "at": "meets",
+     "key": "g|1:1",
+     "ko": "3인칭 -s",
+     "en": "he, she, it + -s"
+    },
+    {
+     "at": "in the cafeteria every Tuesday",
+     "ko": "장소 + 시간",
+     "en": "place, then time"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-5",
@@ -675,7 +721,20 @@
     "first"
    ],
    "text": "I have to finish my lab report first.",
-   "ko": "먼저 실험 보고서를 끝내야 해요."
+   "ko": "먼저 실험 보고서를 끝내야 해요.",
+   "notes": [
+    {
+     "at": "have to finish",
+     "key": "g|3:3",
+     "ko": "have to + 동사",
+     "en": "have to + verb"
+    },
+    {
+     "at": "first",
+     "ko": "맨 끝에",
+     "en": "goes at the end"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-6",
@@ -690,7 +749,21 @@
     "it"
    ],
    "text": "Have you asked the help desk to look at it?",
-   "ko": "지원 창구에 봐 달라고 했어요?"
+   "ko": "지원 창구에 봐 달라고 했어요?",
+   "notes": [
+    {
+     "at": "Have you asked",
+     "key": "g|3:0",
+     "ko": "Have + 주어 + 과거분사",
+     "en": "Have + subject + past participle"
+    },
+    {
+     "at": "to look at it",
+     "key": "g|3:4",
+     "ko": "ask + 사람 + to",
+     "en": "ask + person + to"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-7",
@@ -705,7 +778,20 @@
     "at a conference"
    ],
    "text": "She told us that she would be at a conference.",
-   "ko": "학회에 가 계실 거라고 하셨어요."
+   "ko": "학회에 가 계실 거라고 하셨어요.",
+   "notes": [
+    {
+     "at": "told us that",
+     "ko": "tell + 사람 + that",
+     "en": "tell + person + that"
+    },
+    {
+     "at": "would be",
+     "key": "g|3:10",
+     "ko": "will이 would로",
+     "en": "“will” becomes “would”"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-8",
@@ -721,7 +807,21 @@
     "this year"
    ],
    "text": "It was the most interesting one I have seen this year.",
-   "ko": "올해 본 것 중에 가장 흥미로웠어요."
+   "ko": "올해 본 것 중에 가장 흥미로웠어요.",
+   "notes": [
+    {
+     "at": "the most interesting one",
+     "key": "g|2:3",
+     "ko": "최상급",
+     "en": "superlative"
+    },
+    {
+     "at": "I have seen",
+     "key": "g|3:5",
+     "ko": "that이 빠진 관계사절",
+     "en": "“that” is left out"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-9",
@@ -736,7 +836,14 @@
     "want to pay"
    ],
    "text": "Could you tell me how much you want to pay?",
-   "ko": "얼마까지 낼 생각인지 말해 줄래요?"
+   "ko": "얼마까지 낼 생각인지 말해 줄래요?",
+   "notes": [
+    {
+     "at": "how much you want to pay",
+     "ko": "의문사 + 주어 + 동사",
+     "en": "question word + subject + verb"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-10",
@@ -752,7 +859,21 @@
     "the subway"
    ],
    "text": "If I were you, I would take the subway.",
-   "ko": "저라면 지하철을 탈 거예요."
+   "ko": "저라면 지하철을 탈 거예요.",
+   "notes": [
+    {
+     "at": "If I were you",
+     "key": "g|4:0",
+     "ko": "지금과 다른 가정",
+     "en": "not true now"
+    },
+    {
+     "at": "would take",
+     "key": "g|4:0",
+     "ko": "would + 동사",
+     "en": "would + verb"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-11",
@@ -765,7 +886,20 @@
     "broken since Monday"
    ],
    "text": "The heater has been broken since Monday.",
-   "ko": "난방기가 월요일부터 고장 나 있어요."
+   "ko": "난방기가 월요일부터 고장 나 있어요.",
+   "notes": [
+    {
+     "at": "has been broken",
+     "key": "g|3:0",
+     "ko": "지금까지 이어짐",
+     "en": "still true now"
+    },
+    {
+     "at": "since Monday",
+     "ko": "시작한 때",
+     "en": "when it started"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-12",
@@ -779,7 +913,15 @@
     "my essay"
    ],
    "text": "I stayed up late trying to finish my essay.",
-   "ko": "에세이를 끝내려고 늦게까지 안 잤어요."
+   "ko": "에세이를 끝내려고 늦게까지 안 잤어요.",
+   "notes": [
+    {
+     "at": "trying to finish",
+     "key": "g|5:2",
+     "ko": "~하느라",
+     "en": "while I was trying"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-13",
@@ -793,7 +935,20 @@
     "next month"
    ],
    "text": "She won't find out until next month.",
-   "ko": "다음 달이 되어야 알 수 있대요."
+   "ko": "다음 달이 되어야 알 수 있대요.",
+   "notes": [
+    {
+     "at": "find out",
+     "key": "g|3:9",
+     "ko": "알게 되다",
+     "en": "learn"
+    },
+    {
+     "at": "until next month",
+     "ko": "다음 달에야",
+     "en": "not before next month"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-14",
@@ -807,7 +962,19 @@
     "a discount there"
    ],
    "text": "That's because students get a discount there.",
-   "ko": "거기서 학생 할인을 해 주기 때문이에요."
+   "ko": "거기서 학생 할인을 해 주기 때문이에요.",
+   "notes": [
+    {
+     "at": "That's because",
+     "ko": "그건 ~ 때문",
+     "en": "gives the reason"
+    },
+    {
+     "at": "get a discount",
+     "ko": "할인을 받다",
+     "en": "pay less"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-15",
@@ -821,7 +988,20 @@
     "hot water"
    ],
    "text": "Try soaking the lid in hot water.",
-   "ko": "뚜껑을 뜨거운 물에 담가 보세요."
+   "ko": "뚜껑을 뜨거운 물에 담가 보세요.",
+   "notes": [
+    {
+     "at": "Try soaking",
+     "key": "g|3:4",
+     "ko": "try + -ing: 해 보다",
+     "en": "try + -ing: test an idea"
+    },
+    {
+     "at": "in hot water",
+     "ko": "맨 끝에",
+     "en": "goes at the end"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-16",
@@ -835,7 +1015,20 @@
     "was six"
    ],
    "text": "My older sister taught me when I was six.",
-   "ko": "여섯 살 때 언니가 가르쳐 줬어요."
+   "ko": "여섯 살 때 언니가 가르쳐 줬어요.",
+   "notes": [
+    {
+     "at": "taught",
+     "key": "g|2:0",
+     "ko": "teach의 과거형",
+     "en": "past of “teach”"
+    },
+    {
+     "at": "when I was six",
+     "ko": "때는 뒤에",
+     "en": "the time comes last"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-17",
@@ -850,7 +1043,20 @@
     "add the last slide"
    ],
    "text": "All we need to do is add the last slide.",
-   "ko": "마지막 슬라이드만 넣으면 돼요."
+   "ko": "마지막 슬라이드만 넣으면 돼요.",
+   "notes": [
+    {
+     "at": "All we need to do",
+     "key": "g|3:5",
+     "ko": "우리가 할 일은",
+     "en": "the only thing left"
+    },
+    {
+     "at": "is add",
+     "ko": "is + to 없는 동사",
+     "en": "is + verb without “to”"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-18",
@@ -864,7 +1070,21 @@
     "had them"
    ],
    "text": "I thought you were the one who had them.",
-   "ko": "당신이 갖고 있는 줄 알았어요."
+   "ko": "당신이 갖고 있는 줄 알았어요.",
+   "notes": [
+    {
+     "at": "the one who had them",
+     "key": "g|3:5",
+     "ko": "그걸 가진 사람",
+     "en": "the person with them"
+    },
+    {
+     "at": "were",
+     "key": "g|3:10",
+     "ko": "thought에 맞춘 과거",
+     "en": "past, to match “thought”"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-19",
@@ -878,7 +1098,20 @@
     "more examples"
    ],
    "text": "It would have been easier with more examples.",
-   "ko": "예가 더 많았다면 더 쉬웠을 거예요."
+   "ko": "예가 더 많았다면 더 쉬웠을 거예요.",
+   "notes": [
+    {
+     "at": "would have been",
+     "key": "g|4:1",
+     "ko": "지난 일의 가정",
+     "en": "not what happened"
+    },
+    {
+     "at": "with more examples",
+     "ko": "if 대신 with",
+     "en": "“with” in place of “if”"
+    }
+   ]
   },
   {
    "id": "toefl-sentence-20",
@@ -892,7 +1125,19 @@
     "the weekend"
    ],
    "text": "You had better call him before the weekend.",
-   "ko": "주말 전에 전화하는 게 좋겠어요."
+   "ko": "주말 전에 전화하는 게 좋겠어요.",
+   "notes": [
+    {
+     "at": "had better call",
+     "ko": "had better + 동사",
+     "en": "had better + verb"
+    },
+    {
+     "at": "before the weekend",
+     "ko": "때는 뒤에",
+     "en": "the time comes last"
+    }
+   ]
   },
   {
    "id": "toefl-words-1",
@@ -951,7 +1196,26 @@
     ],
     " them can exceed one hundred kilometers. Sailors above rarely notice anything unusual. Near the coast, however, the water becomes shallow and the waves slow down. As they lose speed, they grow taller, and a small rise at sea turns into a dangerous flood on land."
    ],
-   "ko": "바다 한가운데에서는 지진 해일을 놓치기 쉽다. 물결은 제트기만큼 빠르지만 높이는 1미터가 안 될 수 있고, 물결 사이 거리는 100킬로미터가 넘기도 한다. 그 위의 선원은 이상한 것을 거의 알아채지 못한다. 그러나 해안 가까이에서는 물이 얕아지고 물결이 느려진다. 속도를 잃으면서 물결은 높아지고, 바다에서 작게 솟은 물이 육지에서는 위험한 홍수가 된다."
+   "ko": "바다 한가운데에서는 지진 해일을 놓치기 쉽다. 물결은 제트기만큼 빠르지만 높이는 1미터가 안 될 수 있고, 물결 사이 거리는 100킬로미터가 넘기도 한다. 그 위의 선원은 이상한 것을 거의 알아채지 못한다. 그러나 해안 가까이에서는 물이 얕아지고 물결이 느려진다. 속도를 잃으면서 물결은 높아지고, 바다에서 작게 솟은 물이 육지에서는 위험한 홍수가 된다.",
+   "notes": [
+    {
+     "at": "as fast as",
+     "key": "g|2:3",
+     "ko": "~만큼 빠르게",
+     "en": "equally fast"
+    },
+    {
+     "at": "less than",
+     "key": "g|2:3",
+     "ko": "~보다 적은",
+     "en": "under"
+    },
+    {
+     "at": "between them",
+     "ko": "them = 물결",
+     "en": "them = the waves"
+    }
+   ]
   },
   {
    "id": "toefl-words-2",
@@ -1010,7 +1274,26 @@
     ],
     " is slower, sand and mud settle. Over many years the bend becomes so curved that only a narrow strip of land separates its two ends. During a flood, the river may cut through this strip and leave the old bend behind as a lake."
    ],
-   "ko": "평평한 땅을 지나는 강은 곧게 흐르는 일이 드물다. 물은 굽이의 바깥쪽에서 더 빨리 움직이며 강둑을 깎는다. 흐름이 느린 안쪽에는 모래와 진흙이 가라앉는다. 여러 해가 지나면 굽이가 심하게 휘어 두 끝 사이에 좁은 땅만 남는다. 홍수 때 강이 이 땅을 뚫고 지나가면 옛 굽이는 호수로 남는다."
+   "ko": "평평한 땅을 지나는 강은 곧게 흐르는 일이 드물다. 물은 굽이의 바깥쪽에서 더 빨리 움직이며 강둑을 깎는다. 흐름이 느린 안쪽에는 모래와 진흙이 가라앉는다. 여러 해가 지나면 굽이가 심하게 휘어 두 끝 사이에 좁은 땅만 남는다. 홍수 때 강이 이 땅을 뚫고 지나가면 옛 굽이는 호수로 남는다.",
+   "notes": [
+    {
+     "at": "wears away",
+     "key": "g|3:9",
+     "ko": "깎아 없애다",
+     "en": "slowly removes"
+    },
+    {
+     "at": "the bank",
+     "key": "w|bank",
+     "ko": "강둑",
+     "en": "the side of a river"
+    },
+    {
+     "at": "the inside",
+     "ko": "outside와 짝",
+     "en": "the opposite of “outside”"
+    }
+   ]
   },
   {
    "id": "toefl-words-3",
@@ -1069,7 +1352,20 @@
     ],
     " meat, the farmer has to make another exchange first. Large animals create a further problem because they cannot be divided to pay for small items. Money removes these difficulties. Everyone accepts it, so people can sell to one person and buy from another."
    ],
-   "ko": "돈이 없어도 거래할 수 있지만 편한 일은 드물다. 신발을 원하는 농부는 마침 같은 때에 밀이 필요한 신발 만드는 사람을 찾아야 한다. 그 사람이 고기를 원하면 농부는 먼저 다른 거래를 해야 한다. 큰 동물은 작은 물건 값으로 나눌 수 없어 또 다른 문제를 일으킨다. 돈은 이런 어려움을 없앤다. 누구나 돈을 받으므로 한 사람에게 팔고 다른 사람에게서 살 수 있다."
+   "ko": "돈이 없어도 거래할 수 있지만 편한 일은 드물다. 신발을 원하는 농부는 마침 같은 때에 밀이 필요한 신발 만드는 사람을 찾아야 한다. 그 사람이 고기를 원하면 농부는 먼저 다른 거래를 해야 한다. 큰 동물은 작은 물건 값으로 나눌 수 없어 또 다른 문제를 일으킨다. 돈은 이런 어려움을 없앤다. 누구나 돈을 받으므로 한 사람에게 팔고 다른 사람에게서 살 수 있다.",
+   "notes": [
+    {
+     "at": "A farmer who wants",
+     "key": "g|3:5",
+     "ko": "사람을 꾸미는 who",
+     "en": "“who” describes a person"
+    },
+    {
+     "at": "at the same time",
+     "ko": "같은 때에",
+     "en": "together in time"
+    }
+   ]
   },
   {
    "id": "toefl-words-4",
@@ -1128,7 +1424,20 @@
     ],
     " of day. The openings stay closed while the sun is strong and open only at night, when the air is cooler. The plant stores the gas until morning and then uses sunlight to turn it into food."
    ],
-   "ko": "식물은 표면의 아주 작은 구멍으로 이산화탄소를 받아들인다. 사막에서는 같은 구멍으로 물이 빠져나가므로 큰 문제가 된다. 선인장은 시간대를 바꾸어 이 문제를 푼다. 구멍은 해가 강한 동안 닫혀 있다가 공기가 서늘한 밤에만 열린다. 선인장은 그 기체를 아침까지 담아 두었다가 햇빛으로 먹이를 만든다."
+   "ko": "식물은 표면의 아주 작은 구멍으로 이산화탄소를 받아들인다. 사막에서는 같은 구멍으로 물이 빠져나가므로 큰 문제가 된다. 선인장은 시간대를 바꾸어 이 문제를 푼다. 구멍은 해가 강한 동안 닫혀 있다가 공기가 서늘한 밤에만 열린다. 선인장은 그 기체를 아침까지 담아 두었다가 햇빛으로 먹이를 만든다.",
+   "notes": [
+    {
+     "at": "through the same openings",
+     "ko": "앞의 tiny openings",
+     "en": "the “tiny openings” before"
+    },
+    {
+     "at": "by changing",
+     "key": "g|3:4",
+     "ko": "by + -ing: ~해서",
+     "en": "by + -ing: the method"
+    }
+   ]
   },
   {
    "id": "toefl-words-5",
@@ -1187,7 +1496,26 @@
     ],
     " black because the area around it is much hotter. The cause is a strong magnetic field, which prevents hot gas from rising to the surface. Without this fresh supply of heat, the region cools until the field weakens again."
    ],
-   "ko": "이따금 태양 표면에 어두운 점이 나타난다. 실제로 어두운 것은 아니며, 점 하나만 따로 볼 수 있다면 밝게 빛날 것이다. 둘레가 훨씬 뜨겁기 때문에 검게 보일 뿐이다. 원인은 강한 자기장으로, 뜨거운 기체가 표면으로 올라오는 것을 막는다. 새로운 열이 오지 않으면 그 자리는 자기장이 다시 약해질 때까지 식는다."
+   "ko": "이따금 태양 표면에 어두운 점이 나타난다. 실제로 어두운 것은 아니며, 점 하나만 따로 볼 수 있다면 밝게 빛날 것이다. 둘레가 훨씬 뜨겁기 때문에 검게 보일 뿐이다. 원인은 강한 자기장으로, 뜨거운 기체가 표면으로 올라오는 것을 막는다. 새로운 열이 오지 않으면 그 자리는 자기장이 다시 약해질 때까지 식는다.",
+   "notes": [
+    {
+     "at": "would shine",
+     "key": "g|4:0",
+     "ko": "would + 동사",
+     "en": "would + verb"
+    },
+    {
+     "at": "if it could be seen",
+     "key": "g|4:0",
+     "ko": "사실과 다른 가정",
+     "en": "not really possible"
+    },
+    {
+     "at": "looks black",
+     "ko": "look + 형용사",
+     "en": "look + adjective"
+    }
+   ]
   },
   {
    "id": "toefl-words-6",
@@ -1246,7 +1574,20 @@
     ],
     " some nitrogen to the soil. The wide leaves of the squash covered the ground, so fewer weeds grew and less water was lost. Together the three crops also provided a balanced diet."
    ],
-   "ko": "현대 비료가 나오기 훨씬 전에 북아메리카의 농부는 옥수수와 콩, 호박을 함께 심었다. 식물마다 다른 방식으로 서로를 도왔다. 키 큰 옥수수는 콩이 타고 오를 것이 되어 주었다. 콩은 흙에 질소를 조금 보태 주었다. 호박의 넓은 잎은 땅을 덮어 잡초가 덜 자라고 물이 덜 사라지게 했다. 세 작물은 함께 균형 잡힌 식사도 되어 주었다."
+   "ko": "현대 비료가 나오기 훨씬 전에 북아메리카의 농부는 옥수수와 콩, 호박을 함께 심었다. 식물마다 다른 방식으로 서로를 도왔다. 키 큰 옥수수는 콩이 타고 오를 것이 되어 주었다. 콩은 흙에 질소를 조금 보태 주었다. 호박의 넓은 잎은 땅을 덮어 잡초가 덜 자라고 물이 덜 사라지게 했다. 세 작물은 함께 균형 잡힌 식사도 되어 주었다.",
+   "notes": [
+    {
+     "at": "helped the others",
+     "ko": "나머지 작물",
+     "en": "the other two crops"
+    },
+    {
+     "at": "something to climb",
+     "key": "g|3:4",
+     "ko": "타고 오를 것",
+     "en": "a thing it can climb"
+    }
+   ]
   },
   {
    "id": "toefl-words-7",
@@ -1305,7 +1646,19 @@
     ],
     " receive signals about light directly from the eyes. When evening comes and the light fades, the brain releases a chemical that prepares the body for sleep. Bright light at night may delay this process, which could be one reason why some people struggle to fall asleep."
    ],
-   "ko": "사람의 몸은 시계가 없어도 시간을 잰다. 뇌 깊은 곳의 작은 세포 무리가 언제 깨어 있고 언제 피곤할지를 조절한다. 이 세포들은 빛에 대한 신호를 눈에서 바로 받는다. 저녁이 되어 빛이 약해지면 뇌는 몸을 잠잘 준비를 시키는 물질을 내보낸다. 밤의 밝은 빛은 이 과정을 늦출 수 있고, 이것이 잠들기 힘들어하는 사람이 있는 까닭 가운데 하나일 수 있다."
+   "ko": "사람의 몸은 시계가 없어도 시간을 잰다. 뇌 깊은 곳의 작은 세포 무리가 언제 깨어 있고 언제 피곤할지를 조절한다. 이 세포들은 빛에 대한 신호를 눈에서 바로 받는다. 저녁이 되어 빛이 약해지면 뇌는 몸을 잠잘 준비를 시키는 물질을 내보낸다. 밤의 밝은 빛은 이 과정을 늦출 수 있고, 이것이 잠들기 힘들어하는 사람이 있는 까닭 가운데 하나일 수 있다.",
+   "notes": [
+    {
+     "at": "when we feel awake",
+     "ko": "feel + 형용사",
+     "en": "feel + adjective"
+    },
+    {
+     "at": "These cells",
+     "ko": "앞의 cells",
+     "en": "the cells mentioned before"
+    }
+   ]
   },
   {
    "id": "toefl-words-8",
@@ -1364,7 +1717,20 @@
     ],
     " the wax, and then more clay was placed around it. When the whole object was heated, the wax melted and ran out. Liquid metal was poured into the empty space. After it cooled, the outer clay was broken away."
    ],
-   "ko": "고대 청동상 가운데 다수는 속이 비어 있는데, 밀랍 덕분에 그렇게 만들 수 있었다. 작가는 흙으로 대강의 모양을 만들고 얇은 밀랍 층을 입혔다. 밀랍에 세부를 새긴 다음 그 둘레에 흙을 더 발랐다. 전체를 가열하면 밀랍이 녹아 흘러나왔다. 빈 공간에 쇳물을 부었다. 식은 뒤에는 바깥 흙을 깨뜨려 냈다."
+   "ko": "고대 청동상 가운데 다수는 속이 비어 있는데, 밀랍 덕분에 그렇게 만들 수 있었다. 작가는 흙으로 대강의 모양을 만들고 얇은 밀랍 층을 입혔다. 밀랍에 세부를 새긴 다음 그 둘레에 흙을 더 발랐다. 전체를 가열하면 밀랍이 녹아 흘러나왔다. 빈 공간에 쇳물을 부었다. 식은 뒤에는 바깥 흙을 깨뜨려 냈다.",
+   "notes": [
+    {
+     "at": "covered it with",
+     "ko": "~로 덮다",
+     "en": "put over it"
+    },
+    {
+     "at": "were carved into",
+     "key": "g|3:6",
+     "ko": "수동태",
+     "en": "passive"
+    }
+   ]
   },
   {
    "id": "toefl-words-9",
@@ -1423,7 +1789,20 @@
     ],
     " eighteen separate steps. One worker pulled the wire, another cut it, and others shaped the point. Because nobody wasted time moving between tasks, ten people could produce thousands of pins daily. Smith believed that this idea could increase the wealth of an entire nation."
    ],
-   "ko": "1776년 애덤 스미스는 핀을 만드는 작은 작업장을 묘사했다. 혼자 일하는 사람은 하루에 스무 개도 만들기 어려웠다. 작업장에서는 일을 열여덟 단계쯤으로 나눴다. 한 사람은 철사를 뽑고, 다른 사람은 자르고, 다른 이들은 끝을 다듬었다. 일을 옮겨 다니며 버리는 시간이 없어서 열 사람이 하루에 수천 개를 만들 수 있었다. 스미스는 이 생각이 온 나라의 부를 늘릴 수 있다고 믿었다."
+   "ko": "1776년 애덤 스미스는 핀을 만드는 작은 작업장을 묘사했다. 혼자 일하는 사람은 하루에 스무 개도 만들기 어려웠다. 작업장에서는 일을 열여덟 단계쯤으로 나눴다. 한 사람은 철사를 뽑고, 다른 사람은 자르고, 다른 이들은 끝을 다듬었다. 일을 옮겨 다니며 버리는 시간이 없어서 열 사람이 하루에 수천 개를 만들 수 있었다. 스미스는 이 생각이 온 나라의 부를 늘릴 수 있다고 믿었다.",
+   "notes": [
+    {
+     "at": "could hardly make",
+     "ko": "거의 못 만듦",
+     "en": "almost could not make"
+    },
+    {
+     "at": "was divided into",
+     "key": "g|3:6",
+     "ko": "~로 나뉘었다",
+     "en": "was split into"
+    }
+   ]
   },
   {
    "id": "toefl-words-10",
@@ -1482,7 +1861,19 @@
     ],
     " are nearly equal, so the shape of the skeleton does not change. Exercise shifts the balance. When muscles pull on a bone regularly, the body responds by making it stronger. Long periods without activity have the opposite effect."
    ],
-   "ko": "뼈는 돌처럼 단단하고 변하지 않는 듯 보이지만 살아 있는 조직이다. 특별한 세포가 낡은 뼈를 끊임없이 없애고, 다른 세포가 그 자리에 새 뼈를 짓는다. 건강한 어른은 두 활동이 거의 같아서 뼈대 모양이 바뀌지 않는다. 운동은 이 균형을 바꾼다. 근육이 뼈를 꾸준히 당기면 몸은 뼈를 더 튼튼하게 만들어 반응한다. 오래 움직이지 않으면 반대 효과가 난다."
+   "ko": "뼈는 돌처럼 단단하고 변하지 않는 듯 보이지만 살아 있는 조직이다. 특별한 세포가 낡은 뼈를 끊임없이 없애고, 다른 세포가 그 자리에 새 뼈를 짓는다. 건강한 어른은 두 활동이 거의 같아서 뼈대 모양이 바뀌지 않는다. 운동은 이 균형을 바꾼다. 근육이 뼈를 꾸준히 당기면 몸은 뼈를 더 튼튼하게 만들어 반응한다. 오래 움직이지 않으면 반대 효과가 난다.",
+   "notes": [
+    {
+     "at": "while others build",
+     "ko": "한편 다른 것은",
+     "en": "at the same time, others"
+    },
+    {
+     "at": "in its place",
+     "ko": "그 자리에",
+     "en": "where the old bone was"
+    }
+   ]
   },
   {
    "id": "toefl-daily-1-1",
@@ -1495,11 +1886,25 @@
     "It is offered to someone else"
    ],
    "answer": 3,
-   "why": {
-    "ko": "2월 20일이 지나면 대기자 명단의 다음 사람에게 넘어갑니다.",
-    "en": "After February 20, an unclaimed plot goes to the next person on the waiting list."
-   },
-   "set": "toefl-daily-1"
+   "set": "toefl-daily-1",
+   "proof": [
+    {
+     "at": "After that date, any unclaimed plot goes to the next person on the waiting list.",
+     "ko": "그날이 지나면 남은 자리는 대기자 명단의 다음 사람에게 갑니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "unclaimed plot",
+     "ko": "주인 없는 자리",
+     "en": "plot nobody has paid for"
+    },
+    {
+     "at": "waiting list",
+     "ko": "대기자 명단",
+     "en": "people waiting for a plot"
+    }
+   ]
   },
   {
    "id": "toefl-daily-1-2",
@@ -1512,11 +1917,26 @@
     "Leave them beside their plot"
    ],
    "answer": 1,
-   "why": {
-    "ko": "창고에 돌려놓기 전에 헹궈 달라고 했습니다.",
-    "en": "The sign asks people to rinse the tools before returning them to the shed."
-   },
-   "set": "toefl-daily-1"
+   "set": "toefl-daily-1",
+   "proof": [
+    {
+     "at": "Tools are free to use, but please rinse them before putting them back in the shed.",
+     "ko": "도구는 무료지만 창고에 돌려놓기 전에 헹궈 주세요."
+    }
+   ],
+   "notes": [
+    {
+     "at": "rinse",
+     "key": "w|rinse",
+     "ko": "물로 헹구다",
+     "en": "wash with water"
+    },
+    {
+     "o": 1,
+     "ko": "rinse를 바꾼 말",
+     "en": "another way to say “rinse”"
+    }
+   ]
   },
   {
    "id": "toefl-daily-2-1",
@@ -1529,11 +1949,26 @@
     "To the shelf where new books are kept"
    ],
    "answer": 0,
-   "why": {
-    "ko": "일반 대출 창구가 아니라 2층 안내 데스크라고 했습니다.",
-    "en": "The email says the second-floor service desk, not the main entrance."
-   },
-   "set": "toefl-daily-2"
+   "set": "toefl-daily-2",
+   "proof": [
+    {
+     "at": "You may pick it up at the second-floor service desk, not at the main entrance where regular loans are handled.",
+     "ko": "일반 대출을 맡는 정문이 아니라 2층 안내 데스크에서 찾아갈 수 있습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "pick it up",
+     "key": "g|3:9",
+     "ko": "찾아가다",
+     "en": "collect it"
+    },
+    {
+     "o": 2,
+     "ko": "일반 대출 창구",
+     "en": "for regular loans"
+    }
+   ]
   },
   {
    "id": "toefl-daily-2-2",
@@ -1546,11 +1981,26 @@
     "She can take it home until January 28"
    ],
    "answer": 2,
-   "why": {
-    "ko": "건물 밖으로 가져갈 수 없으므로 도서관 안에서 읽어야 합니다.",
-    "en": "The book may not leave the building, so she has to read it there."
-   },
-   "set": "toefl-daily-2"
+   "set": "toefl-daily-2",
+   "proof": [
+    {
+     "at": "It cannot be renewed, and it may not leave the building.",
+     "ko": "대출을 연장할 수 없고, 건물 밖으로 가져갈 수 없습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "may not",
+     "key": "g|3:3",
+     "ko": "금지",
+     "en": "not allowed"
+    },
+    {
+     "at": "January 28",
+     "ko": "돌려보내는 날",
+     "en": "when it must be sent back"
+    }
+   ]
   },
   {
    "id": "toefl-daily-2-3",
@@ -1563,11 +2013,25 @@
     "Order a second copy of the book"
    ],
    "answer": 1,
-   "why": {
-    "ko": "서른 쪽까지 무료로 스캔해 준다고 했습니다. 30은 날짜가 아니라 쪽수입니다.",
-    "en": "Staff will scan up to thirty pages at no charge. The number refers to pages, not days."
-   },
-   "set": "toefl-daily-2"
+   "set": "toefl-daily-2",
+   "proof": [
+    {
+     "at": "If you need only one chapter, our staff can scan up to thirty pages at no charge.",
+     "ko": "한 장만 필요하면 직원이 서른 쪽까지 무료로 스캔해 드립니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "at no charge",
+     "ko": "무료로",
+     "en": "for free"
+    },
+    {
+     "o": 0,
+     "ko": "30은 날짜가 아닌 쪽수",
+     "en": "30 is pages, not days"
+    }
+   ]
   },
   {
    "id": "toefl-daily-3-1",
@@ -1580,11 +2044,24 @@
     "Their presentation has been moved to an earlier day"
    ],
    "answer": 2,
-   "why": {
-    "ko": "발표는 11시인데 포스터는 정오에 나옵니다.",
-    "en": "They present at 11, but the poster would be ready at noon."
-   },
-   "set": "toefl-daily-3"
+   "set": "toefl-daily-3",
+   "proof": [
+    {
+     "at": "Ines (2:10): The print shop says our poster won't be ready until Thursday at noon.",
+     "ko": "인쇄소에서 포스터가 목요일 정오에야 된대."
+    },
+    {
+     "at": "Tariq (2:12): But we present on Thursday at 11!",
+     "ko": "그런데 우리 발표는 목요일 11시잖아!"
+    }
+   ],
+   "notes": [
+    {
+     "at": "won't be ready until",
+     "ko": "그때가 되어야 됨",
+     "en": "ready only then"
+    }
+   ]
   },
   {
    "id": "toefl-daily-3-2",
@@ -1597,11 +2074,29 @@
     "Pay extra for faster service"
    ],
    "answer": 0,
-   "why": {
-    "ko": "인쇄소 주문을 취소하고 디자인실 프린터를 예약하기로 했습니다.",
-    "en": "Ines will cancel the order, and Bo will find out how to reserve the design lab printer."
-   },
-   "set": "toefl-daily-3"
+   "set": "toefl-daily-3",
+   "proof": [
+    {
+     "at": "Bo, can you ask your roommate how to reserve it?",
+     "ko": "보, 어떻게 예약하는지 룸메이트한테 물어봐 줄래?"
+    },
+    {
+     "at": "I'll cancel the order.",
+     "ko": "내가 주문을 취소할게."
+    }
+   ],
+   "notes": [
+    {
+     "at": "cancel the order",
+     "ko": "인쇄소 주문 취소",
+     "en": "no print shop"
+    },
+    {
+     "o": 3,
+     "ko": "15달러 더 내는 방법",
+     "en": "the $15 option they rejected"
+    }
+   ]
   },
   {
    "id": "toefl-daily-4-1",
@@ -1614,11 +2109,21 @@
     "At 11:00 p.m."
    ],
    "answer": 3,
-   "why": {
-    "ko": "겨울 마지막 배 9시가 여름보다 두 시간 이르므로 여름에는 11시입니다.",
-    "en": "The winter time, 9:00 p.m., is two hours earlier than in summer, so the summer time is 11:00 p.m."
-   },
-   "set": "toefl-daily-4"
+   "set": "toefl-daily-4",
+   "proof": [
+    {
+     "at": "The first boat still departs at 6:20 a.m., but the last one now leaves the island at 9:00 p.m., two hours earlier than in summer.",
+     "ko": "첫 배는 그대로 오전 6시 20분에 떠나지만, 섬에서 나오는 마지막 배는 여름보다 두 시간 이른 오후 9시에 떠납니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "two hours earlier than in summer",
+     "key": "g|2:3",
+     "ko": "9시 + 2시간 = 11시",
+     "en": "9:00 + 2 hours = 11:00"
+    }
+   ]
   },
   {
    "id": "toefl-daily-4-2",
@@ -1631,11 +2136,25 @@
     "The ferries leave less often than on weekdays"
    ],
    "answer": 0,
-   "why": {
-    "ko": "주말에는 한 번에 여덟 대까지만 실을 수 있습니다.",
-    "en": "On weekends, each trip has room for only eight bicycles."
-   },
-   "set": "toefl-daily-4"
+   "set": "toefl-daily-4",
+   "proof": [
+    {
+     "at": "On weekends, space is limited to eight bicycles per trip, so cyclists should arrive early.",
+     "ko": "주말에는 한 번에 자전거 여덟 대만 실을 수 있으니 일찍 오는 것이 좋습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "limited to",
+     "ko": "~까지만",
+     "en": "no more than"
+    },
+    {
+     "at": "per trip",
+     "ko": "배 한 번에",
+     "en": "on each trip"
+    }
+   ]
   },
   {
    "id": "toefl-daily-4-3",
@@ -1648,11 +2167,25 @@
     "Return after the wind has dropped"
    ],
    "answer": 2,
-   "why": {
-    "ko": "빨간불이면 무료 버스가 다리를 건너 데려다줍니다.",
-    "en": "When the light is red, a free bus takes ticket holders across the bridge."
-   },
-   "set": "toefl-daily-4"
+   "set": "toefl-daily-4",
+   "proof": [
+    {
+     "at": "If it is red, a free bus will take ticket holders across the bridge.",
+     "ko": "빨간불이면 무료 버스가 표를 가진 사람을 다리 건너로 데려다줍니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "ticket holders",
+     "ko": "표를 가진 사람",
+     "en": "people with tickets"
+    },
+    {
+     "o": 1,
+     "ko": "노란불일 때",
+     "en": "when the light is yellow"
+    }
+   ]
   },
   {
    "id": "toefl-academic-1-1",
@@ -1665,11 +2198,25 @@
     "To work out how far east or west they had traveled"
    ],
    "answer": 3,
-   "why": {
-    "ko": "정해진 곳의 시각과 그곳 시각의 차이로 동서 위치를 계산합니다.",
-    "en": "The difference between local time and the time at a fixed place shows the east-west position."
-   },
-   "set": "toefl-academic-1"
+   "set": "toefl-academic-1",
+   "proof": [
+    {
+     "at": "Because the earth turns fifteen degrees every hour, a navigator who knew both the local time and the time at a fixed place, such as London, could calculate the difference in position.",
+     "ko": "지구는 한 시간에 15도 돌기 때문에, 그곳 시각과 런던 같은 정해진 곳의 시각을 둘 다 아는 항해사는 위치 차이를 계산할 수 있었습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "difference in position",
+     "ko": "동서로 떨어진 거리",
+     "en": "how far east or west"
+    },
+    {
+     "o": 1,
+     "ko": "남북 위치를 찾는 법",
+     "en": "used for north or south"
+    }
+   ]
   },
   {
    "id": "toefl-academic-1-2",
@@ -1682,11 +2229,21 @@
     "familiar"
    ],
    "answer": 1,
-   "why": {
-    "ko": "흔들리는 배에서도 시각이 일정하다는 뜻입니다.",
-    "en": "The smaller device kept time more steadily on a moving ship."
-   },
-   "set": "toefl-academic-1"
+   "set": "toefl-academic-1",
+   "proof": [
+    {
+     "at": "After years of work on a third one, he became convinced that a smaller device would be more stable, and in 1759 he completed a timekeeper that resembled a large pocket watch.",
+     "ko": "세 번째 기계에 여러 해를 들인 끝에 그는 더 작은 장치가 더 안정적이라고 확신했고, 1759년에 큰 회중시계를 닮은 시계를 완성했습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "stable",
+     "key": "w|stable",
+     "ko": "흔들리지 않는",
+     "en": "steady, not changing"
+    }
+   ]
   },
   {
    "id": "toefl-academic-1-3",
@@ -1699,11 +2256,28 @@
     "They were working for Harrison"
    ],
    "answer": 1,
+   "set": "toefl-academic-1",
+   "proof": [
+    {
+     "at": "Many experts expected the answer to come from astronomy, and some worked for decades on tables that predicted the movement of the moon.",
+     "ko": "많은 전문가는 답이 천문학에서 나올 것으로 기대했고, 어떤 이는 달의 움직임을 예측하는 표에 수십 년을 들였습니다."
+    },
+    {
+     "at": "John Harrison, a carpenter who had taught himself to build clocks, took a different path.",
+     "ko": "시계 만드는 법을 스스로 익힌 목수 존 해리슨은 다른 길을 갔습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "a different path",
+     "ko": "시계로 푸는 길",
+     "en": "using a clock instead"
+    }
+   ],
    "why": {
-    "ko": "답이 천문학에서 나올 것으로 보고 표를 만들었으니 시계에는 기대가 적었습니다.",
-    "en": "They expected astronomy to provide the answer, which suggests they had little faith in clocks."
-   },
-   "set": "toefl-academic-1"
+    "ko": "달에 수십 년을 들였다면 시계로 풀릴 것으로는 보지 않은 것입니다.",
+    "en": "People who spent decades on the moon were not expecting a clock to be the answer."
+   }
   },
   {
    "id": "toefl-academic-1-4",
@@ -1716,11 +2290,30 @@
     "They paid Harrison the full prize immediately"
    ],
    "answer": 2,
-   "why": {
-    "ko": "운이었다고 의심하며 시험을 더 요구했습니다.",
-    "en": "They suspected luck and demanded further trials."
-   },
-   "set": "toefl-academic-1"
+   "set": "toefl-academic-1",
+   "proof": [
+    {
+     "at": "They suspected that the result was luck, demanded further trials, and required Harrison to reveal how the watch was made.",
+     "ko": "그들은 운이 좋았던 결과라고 의심해 시험을 더 요구했고, 해리슨에게 시계 만든 법을 밝히라고 했습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "luck",
+     "ko": "다시는 안 될 결과",
+     "en": "might not happen again"
+    },
+    {
+     "at": "further trials",
+     "ko": "추가 시험",
+     "en": "more tests"
+    },
+    {
+     "o": 3,
+     "ko": "1765년에 절반만",
+     "en": "only half, and in 1765"
+    }
+   ]
   },
   {
    "id": "toefl-academic-1-5",
@@ -1733,11 +2326,25 @@
     "To show that Harrison became wealthy from selling them"
    ],
    "answer": 0,
+   "set": "toefl-academic-1",
+   "proof": [
+    {
+     "at": "Copies remained expensive for years, and many captains continued to rely on the moon.",
+     "ko": "복제품은 여러 해 동안 비쌌고, 많은 선장은 계속 달에 의지했습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "continued to rely on",
+     "key": "w|rely",
+     "ko": "계속 의지했다",
+     "en": "kept depending on"
+    }
+   ],
    "why": {
-    "ko": "비싸서 많은 선장이 한동안 달을 이용한 방법을 계속 썼습니다.",
-    "en": "Because copies were expensive, many captains kept using the older method."
-   },
-   "set": "toefl-academic-1"
+    "ko": "비싸다는 말 바로 뒤에, 그래서 예전 방법이 계속 쓰였다는 결과가 이어집니다.",
+    "en": "The high price is followed by its result: captains kept using the old method."
+   }
   },
   {
    "id": "toefl-academic-2-1",
@@ -1750,11 +2357,26 @@
     "What allows many species to share a small area"
    ],
    "answer": 3,
-   "why": {
-    "ko": "여러 종이 어떻게 나란히 살 수 있는지가 궁금했습니다.",
-    "en": "He wondered what allowed so many species to live side by side."
-   },
-   "set": "toefl-academic-2"
+   "set": "toefl-academic-2",
+   "proof": [
+    {
+     "at": "In the 1960s, the ecologist Robert Paine wondered what allowed so many of them to live side by side.",
+     "ko": "1960년대에 생태학자 로버트 페인은 무엇 덕분에 그렇게 많은 종이 나란히 살 수 있는지 궁금했습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "wondered",
+     "key": "w|wonder",
+     "ko": "알고 싶었다",
+     "en": "wanted to find out"
+    },
+    {
+     "at": "side by side",
+     "ko": "나란히",
+     "en": "close together"
+    }
+   ]
   },
   {
    "id": "toefl-academic-2-2",
@@ -1767,11 +2389,25 @@
     "unprotected"
    ],
    "answer": 0,
-   "why": {
-    "ko": "견주려고 손대지 않고 둔 구역입니다.",
-    "en": "The second section was left as it was for comparison."
-   },
-   "set": "toefl-academic-2"
+   "set": "toefl-academic-2",
+   "proof": [
+    {
+     "at": "A nearby section was left undisturbed for comparison.",
+     "ko": "가까운 다른 구역은 비교하려고 손대지 않고 두었습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "undisturbed",
+     "ko": "un- + 건드린",
+     "en": "un- + touched"
+    },
+    {
+     "at": "for comparison",
+     "ko": "비교하려고",
+     "en": "to compare the two areas"
+    }
+   ]
   },
   {
    "id": "toefl-academic-2-3",
@@ -1784,11 +2420,21 @@
     "To replace the species that had already disappeared"
    ],
    "answer": 2,
-   "why": {
-    "ko": "그 자리에 불가사리가 없도록 비워 두려고 갔습니다.",
-    "en": "He went back to keep the area clear of sea stars."
-   },
-   "set": "toefl-academic-2"
+   "set": "toefl-academic-2",
+   "proof": [
+    {
+     "at": "From one section of shore he removed the sea stars by hand, throwing them back into deeper water, and he returned regularly to keep the area clear.",
+     "ko": "그는 해안 한 구역에서 불가사리를 손으로 떼어 더 깊은 물에 던졌고, 그 자리를 비워 두려고 자주 다시 갔습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "to keep the area clear",
+     "key": "g|3:4",
+     "ko": "불가사리가 없게",
+     "en": "free of sea stars"
+    }
+   ]
   },
   {
    "id": "toefl-academic-2-4",
@@ -1801,11 +2447,25 @@
     "One species took over space used by others"
    ],
    "answer": 3,
-   "why": {
-    "ko": "홍합이 퍼지며 이웃 종을 밀어냈습니다.",
-    "en": "Mussels spread and crowded out their neighbors."
-   },
-   "set": "toefl-academic-2"
+   "set": "toefl-academic-2",
+   "proof": [
+    {
+     "at": "Without their main enemy, mussels spread down the rock and crowded out their neighbors.",
+     "ko": "가장 큰 적이 없어지자 홍합은 바위 아래쪽으로 퍼지며 이웃을 밀어냈습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "crowded out",
+     "ko": "자리를 빼앗아 밀어냄",
+     "en": "took the space of"
+    },
+    {
+     "o": 1,
+     "ko": "퍼진 것은 홍합",
+     "en": "it was mussels that spread"
+    }
+   ]
   },
   {
    "id": "toefl-academic-2-5",
@@ -1818,11 +2478,24 @@
     "Paine counted the species incorrectly"
    ],
    "answer": 1,
-   "why": {
-    "ko": "같은 불가사리도 잔잔한 해안에서는 영향이 작습니다.",
-    "en": "The same sea star has less effect on sheltered shores."
-   },
-   "set": "toefl-academic-2"
+   "set": "toefl-academic-2",
+   "proof": [
+    {
+     "at": "Critics have noted that it is sometimes applied to any important animal, and that the same sea star has less effect on sheltered shores than on those struck by heavy waves.",
+     "ko": "비평가들은 이 말이 중요한 동물이면 아무 데나 쓰이기도 하고, 같은 불가사리도 거센 파도가 치는 해안보다 잔잔한 해안에서는 영향이 작다고 지적했습니다."
+    },
+    {
+     "at": "Whether a species deserves the name, in other words, may depend on where it lives.",
+     "ko": "다시 말해 어떤 종이 그 이름에 맞는지는 사는 곳에 달렸을 수 있습니다."
+    }
+   ],
+   "notes": [
+    {
+     "at": "where it lives",
+     "ko": "location과 같은 말",
+     "en": "the same as “location”"
+    }
+   ]
   },
   {
    "id": "toefl-reply-1-q",
@@ -1835,11 +2508,25 @@
     "Not since I got this laptop."
    ],
    "answer": 3,
-   "why": {
-    "ko": "'언제'에 '이 노트북을 산 뒤로 한 번도 안 했다'고 답합니다. back은 소리만 같은 함정입니다.",
-    "en": "“Not since” answers “when.” “Be back” only repeats the sound of “back up.”"
-   },
-   "set": "toefl-reply-1"
+   "set": "toefl-reply-1",
+   "notes": [
+    {
+     "at": "last",
+     "ko": "마지막으로 언제",
+     "en": "the most recent time"
+    },
+    {
+     "o": 3,
+     "key": "g|3:0",
+     "ko": "노트북을 산 뒤로 안 함",
+     "en": "not once in that time"
+    },
+    {
+     "o": 1,
+     "ko": "back 소리만 같음",
+     "en": "only repeats “back”"
+    }
+   ]
   },
   {
    "id": "toefl-reply-2-q",
@@ -1852,11 +2539,25 @@
     "I'll take the blue one, please."
    ],
    "answer": 0,
-   "why": {
-    "ko": "친구가 잠깐 나갔다는 말은 자리가 있다는 뜻입니다.",
-    "en": "Saying a friend just stepped out means the seat is being used."
-   },
-   "set": "toefl-reply-2"
+   "set": "toefl-reply-2",
+   "notes": [
+    {
+     "at": "taken",
+     "key": "g|3:6",
+     "ko": "자리 주인이 있는",
+     "en": "already someone's"
+    },
+    {
+     "o": 0,
+     "ko": "친구 자리라는 뜻",
+     "en": "so the seat is taken"
+    },
+    {
+     "o": 3,
+     "ko": "take 소리만 같음",
+     "en": "only repeats “take”"
+    }
+   ]
   },
   {
    "id": "toefl-reply-3-q",
@@ -1869,11 +2570,24 @@
     "I booked it last week."
    ],
    "answer": 1,
-   "why": {
-    "ko": "벌써 닫은 까닭을 알려 줍니다. booked와 close는 소리가 비슷한 함정입니다.",
-    "en": "This explains why it is closed. “Booked” and “close” only sound similar."
-   },
-   "set": "toefl-reply-3"
+   "set": "toefl-reply-3",
+   "notes": [
+    {
+     "at": "closed already",
+     "ko": "벌써 닫음",
+     "en": "earlier than expected"
+    },
+    {
+     "o": 1,
+     "ko": "일찍 닫는 까닭",
+     "en": "explains the early closing"
+    },
+    {
+     "o": 0,
+     "ko": "close의 다른 뜻",
+     "en": "“close” as in “near”"
+    }
+   ]
   },
   {
    "id": "toefl-reply-4-q",
@@ -1886,11 +2600,25 @@
     "The numbers went up again this month."
    ],
    "answer": 2,
-   "why": {
-    "ko": "수업을 그만두려는 사람에게 할 만한 조언을 묻는 말로 답합니다. drop을 '떨어뜨리다'로 들으면 함정에 걸립니다.",
-    "en": "“Dropping” a course is a decision to discuss with an advisor. The other choices treat it as letting something fall."
-   },
-   "set": "toefl-reply-4"
+   "set": "toefl-reply-4",
+   "notes": [
+    {
+     "at": "dropping",
+     "key": "w|drop",
+     "ko": "수강을 그만두기",
+     "en": "leaving a course"
+    },
+    {
+     "o": 2,
+     "ko": "그 전에 상담하라는 말",
+     "en": "get advice first"
+    },
+    {
+     "o": 1,
+     "ko": "drop의 다른 뜻",
+     "en": "“drop” as in “let fall”"
+    }
+   ]
   },
   {
    "id": "toefl-reply-5-q",
@@ -1903,11 +2631,25 @@
     "Well, I did it on Sunday."
    ],
    "answer": 3,
-   "why": {
-    "ko": "내가 일요일에 했으니 다른 사람 차례라는 뜻입니다.",
-    "en": "“I did it on Sunday” suggests that it is someone else's turn."
-   },
-   "set": "toefl-reply-5"
+   "set": "toefl-reply-5",
+   "notes": [
+    {
+     "at": "turn",
+     "key": "w|turn",
+     "ko": "차례",
+     "en": "time to do a job"
+    },
+    {
+     "o": 3,
+     "ko": "내 차례가 아니라는 뜻",
+     "en": "so it isn't my turn"
+    },
+    {
+     "o": 1,
+     "ko": "turn의 다른 뜻",
+     "en": "“turn” as in “go left”"
+    }
+   ]
   },
   {
    "id": "toefl-reply-6-q",
@@ -1920,11 +2662,24 @@
     "It isn't very heavy, really."
    ],
    "answer": 2,
-   "why": {
-    "ko": "How come은 '왜'입니다. 사진을 현상하는 중이라 어둡게 해 둔 것입니다.",
-    "en": "“How come” means “why.” Developing photographs requires a dark room."
-   },
-   "set": "toefl-reply-6"
+   "set": "toefl-reply-6",
+   "notes": [
+    {
+     "at": "How come",
+     "ko": "왜",
+     "en": "why"
+    },
+    {
+     "o": 2,
+     "ko": "빛이 들면 안 됨",
+     "en": "light would ruin them"
+    },
+    {
+     "o": 0,
+     "ko": "lights와 비슷한 소리",
+     "en": "sounds like “lights”"
+    }
+   ]
   },
   {
    "id": "toefl-reply-7-q",
@@ -1937,11 +2692,24 @@
     "It was a long walk."
    ],
    "answer": 1,
-   "why": {
-    "ko": "발이 너무 아프다는 말은 전차를 타자는 뜻입니다.",
-    "en": "Sore feet are a reason to take the tram."
-   },
-   "set": "toefl-reply-7"
+   "set": "toefl-reply-7",
+   "notes": [
+    {
+     "at": "walk or take the tram",
+     "ko": "둘 중 고르기",
+     "en": "a choice of two"
+    },
+    {
+     "o": 1,
+     "ko": "발이 아파 전차를 타자",
+     "en": "so let's take the tram"
+    },
+    {
+     "o": 2,
+     "ko": "둘 중 고르는 데 Yes",
+     "en": "“Yes” doesn't choose one"
+    }
+   ]
   },
   {
    "id": "toefl-reply-8-q",
@@ -1954,11 +2722,25 @@
     "I waited for an hour."
    ],
    "answer": 0,
-   "why": {
-    "ko": "오늘 밤 떠난다는 말은 내일이면 늦는다는 뜻입니다.",
-    "en": "If Dr. Lim is leaving tonight, tomorrow will be too late."
-   },
-   "set": "toefl-reply-8"
+   "set": "toefl-reply-8",
+   "notes": [
+    {
+     "at": "wait until tomorrow",
+     "ko": "내일 해도 되나",
+     "en": "be done tomorrow instead"
+    },
+    {
+     "o": 0,
+     "key": "g|2:2",
+     "ko": "내일이면 늦음",
+     "en": "so tomorrow is too late"
+    },
+    {
+     "o": 3,
+     "ko": "wait 소리만 같음",
+     "en": "only repeats “wait”"
+    }
+   ]
   },
   {
    "id": "toefl-reply-9-q",
@@ -1971,11 +2753,25 @@
     "It's much colder in the north."
    ],
    "answer": 0,
-   "why": {
-    "ko": "식은 커피를 새로 가져다주겠다는 답입니다. 날씨나 감기 이야기가 아닙니다.",
-    "en": "The speaker offers a new cup. The other choices are about weather or illness."
-   },
-   "set": "toefl-reply-9"
+   "set": "toefl-reply-9",
+   "notes": [
+    {
+     "at": "cold",
+     "key": "w|cold",
+     "ko": "식은",
+     "en": "no longer hot"
+    },
+    {
+     "o": 0,
+     "ko": "새로 가져다줌",
+     "en": "offers a hot one"
+    },
+    {
+     "o": 1,
+     "ko": "감기 이야기",
+     "en": "about having a cold"
+    }
+   ]
   },
   {
    "id": "toefl-reply-10-q",
@@ -1988,11 +2784,25 @@
     "It's on the shelf over there."
    ],
    "answer": 2,
-   "why": {
-    "ko": "더 설득력 있는 강연도 들어 봤다는 말은 별로였다는 뜻입니다.",
-    "en": "“I've heard more convincing talks” is a polite way of saying it was not very good."
-   },
-   "set": "toefl-reply-10"
+   "set": "toefl-reply-10",
+   "notes": [
+    {
+     "at": "What did you think of",
+     "ko": "감상을 묻는 말",
+     "en": "asks for an opinion"
+    },
+    {
+     "o": 2,
+     "key": "g|2:3",
+     "ko": "별로였다는 뜻",
+     "en": "so it wasn't very good"
+    },
+    {
+     "o": 0,
+     "ko": "think 소리만 같음",
+     "en": "only repeats “think”"
+    }
+   ]
   },
   {
    "id": "toefl-talk-1-1",
@@ -2005,11 +2815,24 @@
     "It needs to be repaired"
    ],
    "answer": 3,
-   "why": {
-    "ko": "빨간 표는 바퀴 고장이 신고됐다는 뜻입니다.",
-    "en": "The red tag means someone reported a flat tire."
-   },
-   "set": "toefl-talk-1"
+   "set": "toefl-talk-1",
+   "proof": [
+    {
+     "at": "It means someone reported a flat tire."
+    }
+   ],
+   "notes": [
+    {
+     "at": "flat tire",
+     "ko": "바람 빠진 바퀴",
+     "en": "a tire with no air"
+    },
+    {
+     "o": 0,
+     "ko": "코드는 두 번 찍음",
+     "en": "he scanned it twice"
+    }
+   ]
   },
   {
    "id": "toefl-talk-1-2",
@@ -2022,11 +2845,33 @@
     "Waiting for another bicycle"
    ],
    "answer": 1,
-   "why": {
-    "ko": "42번을 타라고 했습니다. 극장 뒤 대여소는 비어 있을 것이라고 했습니다.",
-    "en": "She says she would catch the 42, which stops nearby."
-   },
-   "set": "toefl-talk-1"
+   "set": "toefl-talk-1",
+   "proof": [
+    {
+     "at": "If I were you, I'd just catch the 42."
+    },
+    {
+     "at": "It stops right here in three minutes."
+    }
+   ],
+   "notes": [
+    {
+     "at": "the 42",
+     "ko": "42번 버스",
+     "en": "a bus route"
+    },
+    {
+     "at": "If I were you",
+     "key": "g|4:0",
+     "ko": "권할 때",
+     "en": "giving advice"
+    },
+    {
+     "o": 2,
+     "ko": "비었을 대여소",
+     "en": "that station is usually empty"
+    }
+   ]
   },
   {
    "id": "toefl-talk-2-1",
@@ -2039,11 +2884,24 @@
     "It is based on too few interviews"
    ],
    "answer": 1,
-   "why": {
-    "ko": "여덟 쪽에 세 도시를 다루니 범위가 너무 넓다는 말입니다.",
-    "en": "Three cities in eight pages is too broad."
-   },
-   "set": "toefl-talk-2"
+   "set": "toefl-talk-2",
+   "proof": [
+    {
+     "at": "It's well organized, but it covers three cities in eight pages."
+    }
+   ],
+   "notes": [
+    {
+     "at": "three cities in eight pages",
+     "ko": "쪽수에 비해 많음",
+     "en": "a lot for eight pages"
+    },
+    {
+     "o": 0,
+     "ko": "정리는 잘됐다고 함",
+     "en": "she says it's well organized"
+    }
+   ]
   },
   {
    "id": "toefl-talk-2-2",
@@ -2056,11 +2914,27 @@
     "It should be given to another student"
    ],
    "answer": 0,
-   "why": {
-    "ko": "버리지 말라며 기말 과제가 될 수 있다고 했습니다.",
-    "en": "She tells him to keep it because it could become his final project."
-   },
-   "set": "toefl-talk-2"
+   "set": "toefl-talk-2",
+   "proof": [
+    {
+     "at": "Send me a new outline by Monday, and don't throw the rest away."
+    },
+    {
+     "at": "It could be your final project."
+    }
+   ],
+   "notes": [
+    {
+     "at": "the rest",
+     "ko": "나머지 두 도시",
+     "en": "the other two cities"
+    },
+    {
+     "at": "final project",
+     "ko": "기말 과제",
+     "en": "a later assignment"
+    }
+   ]
   },
   {
    "id": "toefl-talk-3-1",
@@ -2073,11 +2947,24 @@
     "The van must be returned in the afternoon"
    ],
    "answer": 3,
-   "why": {
-    "ko": "사촌에게 2시까지 밴을 돌려줘야 합니다.",
-    "en": "His cousin needs the van back by two."
-   },
-   "set": "toefl-talk-3"
+   "set": "toefl-talk-3",
+   "proof": [
+    {
+     "at": "But my cousin needs his van back by two, so could we start at nine rather than eleven?"
+    }
+   ],
+   "notes": [
+    {
+     "at": "by two",
+     "ko": "2시까지",
+     "en": "no later than 2:00"
+    },
+    {
+     "at": "rather than",
+     "ko": "~ 말고",
+     "en": "instead of"
+    }
+   ]
   },
   {
    "id": "toefl-talk-3-2",
@@ -2090,11 +2977,25 @@
     "It will be thrown away"
    ],
    "answer": 2,
-   "why": {
-    "ko": "이웃이 갖기로 했으니 같은 건물에 남습니다.",
-    "en": "The woman's neighbor is keeping it."
-   },
-   "set": "toefl-talk-3"
+   "set": "toefl-talk-3",
+   "proof": [
+    {
+     "at": "My neighbor's keeping it."
+    }
+   ],
+   "notes": [
+    {
+     "at": "My neighbor",
+     "ko": "같은 건물 사람",
+     "en": "lives in the same building"
+    },
+    {
+     "at": "keeping it",
+     "key": "g|2:2",
+     "ko": "이웃이 갖기로 함",
+     "en": "it isn't being moved"
+    }
+   ]
   },
   {
    "id": "toefl-talk-4-1",
@@ -2107,11 +3008,27 @@
     "They have run out for the day"
    ],
    "answer": 1,
-   "why": {
-    "ko": "예약 없이 1시부터 4시 사이에 오면 됩니다.",
-    "en": "The clinic is walk-in from one to four."
-   },
-   "set": "toefl-talk-4"
+   "set": "toefl-talk-4",
+   "proof": [
+    {
+     "at": "For flu shots you don't need an appointment."
+    },
+    {
+     "at": "We have a walk-in clinic from one to four."
+    }
+   ],
+   "notes": [
+    {
+     "at": "walk-in clinic",
+     "ko": "예약 없이 가는 진료",
+     "en": "no appointment needed"
+    },
+    {
+     "o": 0,
+     "ko": "오후 1시부터 4시",
+     "en": "it's from one to four"
+    }
+   ]
   },
   {
    "id": "toefl-talk-4-2",
@@ -2124,11 +3041,24 @@
     "A note from her doctor"
    ],
    "answer": 2,
-   "why": {
-    "ko": "새 카드가 없으니 편지 사진이면 된다고 했습니다.",
-    "en": "The man says a photo of the letter will be accepted."
-   },
-   "set": "toefl-talk-4"
+   "set": "toefl-talk-4",
+   "proof": [
+    {
+     "at": "Then a photo of the letter they sent you is fine."
+    }
+   ],
+   "notes": [
+    {
+     "at": "they",
+     "ko": "보험 회사",
+     "en": "the insurance company"
+    },
+    {
+     "at": "is fine",
+     "ko": "대신 보여도 됨",
+     "en": "is good enough"
+    }
+   ]
   },
   {
    "id": "toefl-talk-5-1",
@@ -2141,11 +3071,24 @@
     "Order food for the actors"
    ],
    "answer": 0,
-   "why": {
-    "ko": "무대에 서는 것이 아니라 음향을 맡아 달라고 했습니다.",
-    "en": "She needs someone to run the sound, not to act."
-   },
-   "set": "toefl-talk-5"
+   "set": "toefl-talk-5",
+   "proof": [
+    {
+     "at": "We need someone to run the sound."
+    }
+   ],
+   "notes": [
+    {
+     "at": "run the sound",
+     "ko": "음향을 맡다",
+     "en": "operate the sound system"
+    },
+    {
+     "o": 1,
+     "ko": "무대는 아님",
+     "en": "she says “Not on stage”"
+    }
+   ]
   },
   {
    "id": "toefl-talk-5-2",
@@ -2158,11 +3101,27 @@
     "He may have a schedule conflict"
    ],
    "answer": 3,
-   "why": {
-    "ko": "마지막 주가 시험과 겹칠 수 있어 날짜를 먼저 보겠다고 했습니다.",
-    "en": "The final week may clash with his chemistry exam."
-   },
-   "set": "toefl-talk-5"
+   "set": "toefl-talk-5",
+   "proof": [
+    {
+     "at": "The last week is when my chemistry exam is."
+    },
+    {
+     "at": "Let me look at the exact dates before I say yes."
+    }
+   ],
+   "notes": [
+    {
+     "at": "exact dates",
+     "ko": "겹치는지 볼 날짜",
+     "en": "to check for a conflict"
+    },
+    {
+     "o": 0,
+     "ko": "방송국에서 1년",
+     "en": "he did it for a year"
+    }
+   ]
   },
   {
    "id": "toefl-notice-1-1",
@@ -2175,11 +3134,27 @@
     "Go to the parking lot"
    ],
    "answer": 0,
-   "why": {
-    "ko": "짧은 벨 세 번은 점검이니 나갈 필요가 없습니다.",
-    "en": "Three short rings are only the test, so nobody has to leave."
-   },
-   "set": "toefl-notice-1"
+   "set": "toefl-notice-1",
+   "proof": [
+    {
+     "at": "You'll hear three short rings on each floor."
+    },
+    {
+     "at": "When you do, there's no need to leave the building."
+    }
+   ],
+   "notes": [
+    {
+     "at": "there's no need to",
+     "ko": "~할 필요 없음",
+     "en": "you don't have to"
+    },
+    {
+     "o": 3,
+     "ko": "벨이 계속 울릴 때",
+     "en": "if it rings continuously"
+    }
+   ]
   },
   {
    "id": "toefl-notice-1-2",
@@ -2192,11 +3167,25 @@
     "Move items from below the detector"
    ],
    "answer": 3,
-   "why": {
-    "ko": "천장 감지기 바로 아래 물건을 치워 달라고 했습니다.",
-    "en": "They should clear anything stored under the detector."
-   },
-   "set": "toefl-notice-1"
+   "set": "toefl-notice-1",
+   "proof": [
+    {
+     "at": "Staff will also need to enter each room to check the detector on the ceiling, so please clear anything stored directly under it."
+    }
+   ],
+   "notes": [
+    {
+     "at": "clear",
+     "key": "w|clear",
+     "ko": "치우다",
+     "en": "move away"
+    },
+    {
+     "at": "directly under it",
+     "ko": "감지기 바로 아래",
+     "en": "just below the detector"
+    }
+   ]
   },
   {
    "id": "toefl-notice-2-1",
@@ -2209,11 +3198,25 @@
     "The students need desks for an exam"
    ],
    "answer": 2,
-   "why": {
-    "ko": "프로젝터를 바꾸는 공사 때문입니다.",
-    "en": "The projector in the regular room is being replaced."
-   },
-   "set": "toefl-notice-2"
+   "set": "toefl-notice-2",
+   "proof": [
+    {
+     "at": "The university is replacing the projector in this room, so on Tuesday we'll meet in Weller Hall, room two-fourteen."
+    }
+   ],
+   "notes": [
+    {
+     "at": "replacing",
+     "key": "g|2:2",
+     "ko": "새것으로 바꾸는 중",
+     "en": "putting in a new one"
+    },
+    {
+     "o": 3,
+     "ko": "책상이 없는 방",
+     "en": "that room has no desks"
+    }
+   ]
   },
   {
    "id": "toefl-notice-2-2",
@@ -2226,11 +3229,25 @@
     "Write an essay in class"
    ],
    "answer": 1,
-   "why": {
-    "ko": "화요일이 토론하는 날이라고 했습니다.",
-    "en": "The speaker says Tuesday is the day of the debate."
-   },
-   "set": "toefl-notice-2"
+   "set": "toefl-notice-2",
+   "proof": [
+    {
+     "at": "We won't be writing much anyway, because Tuesday is the day of the debate."
+    }
+   ],
+   "notes": [
+    {
+     "at": "debate",
+     "key": "w|debate",
+     "ko": "토론",
+     "en": "a formal discussion"
+    },
+    {
+     "o": 3,
+     "ko": "쓸 일은 거의 없음",
+     "en": "they won't be writing much"
+    }
+   ]
   },
   {
    "id": "toefl-notice-3-1",
@@ -2243,11 +3260,25 @@
     "Enter the special exhibition"
    ],
    "answer": 1,
-   "why": {
-    "ko": "3층 특별전은 입장이 끝났고 1, 2층은 6시까지 엽니다.",
-    "en": "The first two floors stay open until six."
-   },
-   "set": "toefl-notice-3"
+   "set": "toefl-notice-3",
+   "proof": [
+    {
+     "at": "The special exhibition on the third floor is no longer admitting guests, but the galleries on the first two floors remain open until six."
+    }
+   ],
+   "notes": [
+    {
+     "at": "remain open",
+     "key": "w|remain",
+     "ko": "계속 열려 있음",
+     "en": "are still open"
+    },
+    {
+     "o": 3,
+     "ko": "더는 입장 안 됨",
+     "en": "no longer admitting guests"
+    }
+   ]
   },
   {
    "id": "toefl-notice-3-2",
@@ -2260,11 +3291,23 @@
     "They can be used for another visit"
    ],
    "answer": 3,
-   "why": {
-    "ko": "일주일 안에 다시 오면 무료로 들어올 수 있습니다.",
-    "en": "A ticket can be used again for free within a week."
-   },
-   "set": "toefl-notice-3"
+   "set": "toefl-notice-3",
+   "proof": [
+    {
+     "at": "And if you didn't have time to see everything, bring today's ticket back within a week."
+    },
+    {
+     "at": "You'll be admitted again for free."
+    }
+   ],
+   "notes": [
+    {
+     "at": "admitted",
+     "key": "g|3:6",
+     "ko": "입장하게 되다",
+     "en": "allowed to come in"
+    }
+   ]
   },
   {
    "id": "toefl-notice-4-1",
@@ -2277,11 +3320,25 @@
     "Cover it with a white bag"
    ],
    "answer": 2,
-   "why": {
-    "ko": "줍지 말고 옆에 깃발을 꽂으라고 했습니다.",
-    "en": "They should place a flag beside it and leave it."
-   },
-   "set": "toefl-notice-4"
+   "set": "toefl-notice-4",
+   "proof": [
+    {
+     "at": "Put a flag next to it, and one of us will deal with it."
+    }
+   ],
+   "notes": [
+    {
+     "at": "flag",
+     "key": "w|flag",
+     "ko": "표시하는 깃발",
+     "en": "used to mark the spot"
+    },
+    {
+     "o": 0,
+     "ko": "집지 말라고 함",
+     "en": "she says don't pick it up"
+    }
+   ]
   },
   {
    "id": "toefl-notice-4-2",
@@ -2294,11 +3351,26 @@
     "The work has been finished quickly"
    ],
    "answer": 0,
-   "why": {
-    "ko": "오기로 한 시장이 못 오게 되었습니다.",
-    "en": "The mayor had planned to join them but was called away."
-   },
-   "set": "toefl-notice-4"
+   "set": "toefl-notice-4",
+   "proof": [
+    {
+     "at": "The mayor was going to join us, but she's been called away, so we'll eat a little sooner than planned."
+    }
+   ],
+   "notes": [
+    {
+     "at": "been called away",
+     "key": "g|3:6",
+     "ko": "급한 일로 못 옴",
+     "en": "had to go somewhere else"
+    },
+    {
+     "at": "so we'll eat",
+     "key": "g|2:6",
+     "ko": "그 결과",
+     "en": "as a result"
+    }
+   ]
   },
   {
    "id": "toefl-notice-5-1",
@@ -2311,11 +3383,24 @@
     "Belongings cannot be left on seats for long"
    ],
    "answer": 3,
-   "why": {
-    "ko": "45분 넘게 짐을 두면 직원이 옮길 수 있습니다.",
-    "en": "Items left for more than forty-five minutes may be moved."
-   },
-   "set": "toefl-notice-5"
+   "set": "toefl-notice-5",
+   "proof": [
+    {
+     "at": "So this year, if you leave your things for more than forty-five minutes, staff may move them to the front desk."
+    }
+   ],
+   "notes": [
+    {
+     "at": "your things",
+     "ko": "belongings와 같은 말",
+     "en": "the same as “belongings”"
+    },
+    {
+     "at": "more than forty-five minutes",
+     "ko": "오래",
+     "en": "a long time"
+    }
+   ]
   },
   {
    "id": "toefl-notice-5-2",
@@ -2328,11 +3413,24 @@
     "Show their exam schedule"
    ],
    "answer": 1,
-   "why": {
-    "ko": "자기 컵을 가져오면 11시에 차를 줍니다.",
-    "en": "Tea is free as long as students bring a cup."
-   },
-   "set": "toefl-notice-5"
+   "set": "toefl-notice-5",
+   "proof": [
+    {
+     "at": "The café downstairs will offer free tea every night at eleven, as long as you bring your own cup."
+    }
+   ],
+   "notes": [
+    {
+     "at": "as long as",
+     "ko": "~하기만 하면",
+     "en": "only if"
+    },
+    {
+     "at": "bring your own cup",
+     "ko": "provide와 같은 뜻",
+     "en": "the same as “provide”"
+    }
+   ]
   },
   {
    "id": "toefl-lecture-1-1",
@@ -2345,11 +3443,27 @@
     "How tall buildings are repaired after an earthquake"
    ],
    "answer": 2,
-   "why": {
-    "ko": "멀리서 난 지진이 왜 그 도시를 무너뜨렸는지 두 까닭으로 설명합니다.",
-    "en": "The professor gives two reasons why a city far from the earthquake was badly damaged."
-   },
-   "set": "toefl-lecture-1"
+   "set": "toefl-lecture-1",
+   "proof": [
+    {
+     "at": "But the worst destruction was in Mexico City, about three hundred and fifty kilometers away."
+    },
+    {
+     "at": "Part of the answer is what the city stands on."
+    }
+   ],
+   "notes": [
+    {
+     "at": "the worst destruction",
+     "ko": "가장 심한 피해",
+     "en": "so destructive"
+    },
+    {
+     "at": "Part of the answer",
+     "ko": "까닭 하나",
+     "en": "the first reason"
+    }
+   ]
   },
   {
    "id": "toefl-lecture-1-2",
@@ -2362,11 +3476,22 @@
     "To show that small objects fall first"
    ],
    "answer": 0,
-   "why": {
-    "ko": "진흙이 오래, 세게 흔들린 모습을 빗댄 것입니다.",
-    "en": "The jelly illustrates how soft clay keeps shaking."
-   },
-   "set": "toefl-lecture-1"
+   "set": "toefl-lecture-1",
+   "proof": [
+    {
+     "at": "Tap the bowl, and the jelly keeps wobbling long after the bowl is still."
+    },
+    {
+     "at": "The clay did something similar."
+    }
+   ],
+   "notes": [
+    {
+     "at": "something similar",
+     "ko": "젤리처럼 흔들림",
+     "en": "it moved like the jelly"
+    }
+   ]
   },
   {
    "id": "toefl-lecture-1-3",
@@ -2379,11 +3504,25 @@
     "One of them remained standing"
    ],
    "answer": 3,
-   "why": {
-    "ko": "유명한 탑은 살아남았고, 중간 높이 건물이 가장 많이 무너졌습니다.",
-    "en": "A famous tower of over forty floors survived. Mid-height buildings collapsed most often."
-   },
-   "set": "toefl-lecture-1"
+   "set": "toefl-lecture-1",
+   "proof": [
+    {
+     "at": "Many short buildings survived, and so did a famous tower of more than forty floors."
+    }
+   ],
+   "notes": [
+    {
+     "at": "so did",
+     "key": "g|5:1",
+     "ko": "탑도 살아남음",
+     "en": "the tower survived too"
+    },
+    {
+     "o": 2,
+     "ko": "중간 높이 건물",
+     "en": "that was the middle ones"
+    }
+   ]
   },
   {
    "id": "toefl-lecture-1-4",
@@ -2396,11 +3535,24 @@
     "The distance to the nearest coast"
    ],
    "answer": 2,
-   "why": {
-    "ko": "건물 아래에 무엇이 있는지를 물어야 한다고 했습니다.",
-    "en": "The professor says engineers must ask what is under the building."
-   },
-   "set": "toefl-lecture-1"
+   "set": "toefl-lecture-1",
+   "proof": [
+    {
+     "at": "You have to ask what's under the building, and how the two will move together."
+    }
+   ],
+   "notes": [
+    {
+     "at": "what's under the building",
+     "ko": "땅의 종류",
+     "en": "the soil"
+    },
+    {
+     "o": 3,
+     "ko": "거리로는 부족",
+     "en": "distance isn't enough"
+    }
+   ]
   },
   {
    "id": "toefl-lecture-2-1",
@@ -2413,11 +3565,24 @@
     "Which children had the greatest artistic ability"
    ],
    "answer": 0,
-   "why": {
-    "ko": "상 없이 색펜만 놓고 얼마나 그리는지 지켜보았습니다.",
-    "en": "They put out markers with no reward and watched how much the children drew."
-   },
-   "set": "toefl-lecture-2"
+   "set": "toefl-lecture-2",
+   "proof": [
+    {
+     "at": "A week or two later, they put the markers back in the classroom, with no reward at all, and simply watched."
+    }
+   ],
+   "notes": [
+    {
+     "at": "with no reward at all",
+     "ko": "상 없이",
+     "en": "no prize this time"
+    },
+    {
+     "at": "simply watched",
+     "ko": "지켜보기만",
+     "en": "they only observed"
+    }
+   ]
   },
   {
    "id": "toefl-lecture-2-2",
@@ -2430,11 +3595,22 @@
     "It proves that children generally dislike being given surprises"
    ],
    "answer": 1,
-   "why": {
-    "ko": "상장을 받았는데도 흥미가 줄지 않았으니 상 자체가 원인이 아닙니다.",
-    "en": "They also got a certificate but kept their interest, so the prize itself was not the cause."
-   },
-   "set": "toefl-lecture-2"
+   "set": "toefl-lecture-2",
+   "proof": [
+    {
+     "at": "Notice that the surprise group didn't lose interest."
+    },
+    {
+     "at": "So the prize itself wasn't the problem."
+    }
+   ],
+   "notes": [
+    {
+     "at": "the prize itself",
+     "ko": "상장 그 자체",
+     "en": "the certificate alone"
+    }
+   ]
   },
   {
    "id": "toefl-lecture-2-3",
@@ -2447,11 +3623,24 @@
     "When a child does not already enjoy the activity"
    ],
    "answer": 3,
-   "why": {
-    "ko": "처음부터 흥미가 없으면 잃을 것이 없다고 했습니다.",
-    "en": "If there is no interest at first, a reward can help a child begin."
-   },
-   "set": "toefl-lecture-2"
+   "set": "toefl-lecture-2",
+   "proof": [
+    {
+     "at": "No. If a child has no interest in a task to begin with, there's nothing to lose, and a reward can get them started."
+    }
+   ],
+   "notes": [
+    {
+     "at": "to begin with",
+     "ko": "처음부터",
+     "en": "from the start"
+    },
+    {
+     "at": "no interest",
+     "ko": "좋아하지 않음",
+     "en": "does not enjoy it"
+    }
+   ]
   },
   {
    "id": "toefl-lecture-3-1",
@@ -2464,11 +3653,24 @@
     "A poll needs at least two million replies"
    ],
    "answer": 2,
-   "why": {
-    "ko": "많이 묻는 것보다 고르게 뽑는 것이 중요하다는 내용입니다.",
-    "en": "The lecture argues that how people are chosen matters more than how many are asked."
-   },
-   "set": "toefl-lecture-3"
+   "set": "toefl-lecture-3",
+   "proof": [
+    {
+     "at": "A young man named George Gallup asked far fewer people, but chose them more carefully, and he got the winner right."
+    }
+   ],
+   "notes": [
+    {
+     "at": "far fewer people",
+     "ko": "훨씬 적은 사람",
+     "en": "not many people"
+    },
+    {
+     "at": "chose them more carefully",
+     "ko": "고르는 법이 중요",
+     "en": "choosing matters more"
+    }
+   ]
   },
   {
    "id": "toefl-lecture-3-2",
@@ -2481,11 +3683,27 @@
     "It was several years out of date"
    ],
    "answer": 0,
-   "why": {
-    "ko": "대공황 때 전화나 차가 없는 유권자가 빠졌습니다.",
-    "en": "Many voters had no telephone or car during the Depression, so they were not on the lists."
-   },
-   "set": "toefl-lecture-3"
+   "set": "toefl-lecture-3",
+   "proof": [
+    {
+     "at": "The magazine had found names in places like telephone books and car registration lists."
+    },
+    {
+     "at": "During the Depression, a lot of voters had neither."
+    }
+   ],
+   "notes": [
+    {
+     "at": "had neither",
+     "ko": "전화도 차도 없음",
+     "en": "no phone and no car"
+    },
+    {
+     "at": "the Depression",
+     "ko": "가난한 때",
+     "en": "a time of poverty"
+    }
+   ]
   },
   {
    "id": "toefl-lecture-3-3",
@@ -2498,11 +3716,31 @@
     "People give better answers to short questions"
    ],
    "answer": 1,
+   "set": "toefl-lecture-3",
+   "proof": [
+    {
+     "at": "If the pot is well stirred, one spoonful tells you how it tastes."
+    },
+    {
+     "at": "If it isn't, a bigger spoon won't help."
+    }
+   ],
+   "notes": [
+    {
+     "at": "well stirred",
+     "ko": "고르게 섞인",
+     "en": "everyone has a chance"
+    },
+    {
+     "at": "a bigger spoon",
+     "ko": "더 많은 사람",
+     "en": "a larger sample"
+    }
+   ],
    "why": {
-    "ko": "젓지 않은 냄비는 고르게 뽑지 못한 조사를 뜻합니다.",
-    "en": "An unstirred pot stands for a sample that does not represent everyone."
-   },
-   "set": "toefl-lecture-3"
+    "ko": "냄비는 국민 전체, 숟가락은 물어본 사람들을 빗댄 말입니다.",
+    "en": "The pot stands for the population and the spoon for the people asked."
+   }
   }
  ]
 }
