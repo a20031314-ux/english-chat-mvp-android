@@ -359,7 +359,7 @@ function ReplayPlayer({
               >
                 {listening ? ui.roleplayPracticeListening : ui.quizKindSay}
               </button>
-              <IconButton data-replay-type name="edit" label={ui.replayType} onClick={() => setTyping(true)} />
+              <IconButton data-replay-type name="keyboard" label={ui.replayType} onClick={() => setTyping(true)} />
             </div>
           )
         ) : answer ? (

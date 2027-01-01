@@ -174,7 +174,7 @@
  },
  {
   "kind": "add",
-  "what": "(넣지 않음 — 기록) 읽기: 글을 읽는 중의 문단 사이·작은 사전 WordCard·'다음 글'을 누를 때 전면·읽기 탭을 열 때·고르기 시트·여러 편 작품의 차례 · 영상 회화 '다음 영상'을 누를 때 전면·영상 위·대사 줄 사이·탭을 열 때 · MY 탭(MenuCards)·저장한 단어 목록 · 사전 화면(DictionaryScreen — 찾기·주제 목록·문법 한 장) · 목표 범위 점수 고르기·단어 연습 도중 · 시험 탭 첫 화면·시험 문제 화면·실전 모의고사(회차 목록·설문·기기 점검·문항·결과)·오픽 난이도 창·유료 분석 결과 · 튜터 만들기·튜터 화면·상황별 통화 목록·통화 일시정지 · 공지·제보 게시판 · 결제 화면·요금제 창 · 계정 창 로그인",
+  "what": "(넣지 않음 — 기록) 읽기: 글을 읽는 중의 문단 사이·작은 사전 WordCard·'다음 글'을 누를 때 전면·읽기 탭을 열 때·고르기 시트·여러 편 작품의 차례 · 영상 회화 '다음 영상'을 누를 때 전면·영상 위·대사 줄 사이·탭을 열 때 · MY 탭(MenuCards)·저장한 단어 목록 · 사전 화면(DictionaryBoard — 찾기·주제 목록·문법 한 장) · 목표 범위 점수 고르기·단어 연습 도중 · 시험 탭 첫 화면·시험 문제 화면·실전 모의고사(회차 목록·설문·기기 점검·문항·결과)·오픽 난이도 창·유료 분석 결과 · 튜터 만들기·튜터 화면·상황별 통화 목록·통화 일시정지 · 공지·제보 게시판 · 결제 화면·요금제 창 · 계정 창 로그인",
   "where": "읽기 탭 `reading` · Reader.tsx·WordCard.tsx·ReadingTab.tsx PeekLayer·차례 ／ 영상 회화 탭 `scenes` · ScenePlayer.tsx ／ MY 탭 `keep` · MyTab.tsx·studyMap/DictionaryScreen.tsx ／ 시험 탭 `exam` · GoalScreen.tsx picking·WordPractice · ExamTab · ItemPractice · opic/QuestionScreen·Mock·Setup LevelButton·Result ／ 회화 탭 `talk` · tutor/* ／ NoticeBoard · BillingScreen · PlanSheet · account/AccountCard",
   "why": "넘어가는 시점 전부(보는 것 0-1)를 AdMob 규칙으로 가른 기록. 읽는 중 문단 사이·WordCard는 과제 도중(낱말을 누르는 자리 곁) · '다음 글'/'다음 영상' 전면은 다음 학습으로 바로 이어 가는 흐름 한가운데 · 탭 열기는 행동마다 · 고르기 시트·차례는 버튼 줄 사이 · MY 탭은 MenuCards가 남는 높이를 채워 카드 사이·아래가 곧 버튼 옆, 저장한 단어는 줄마다 휴지통 · 사전은 ADS.md '읽는 시트와 창'(넣지 않는 곳) · 점수 고르기·단어 연습 도중은 고르는 중·푸는 중 · 시험 문제·모의고사는 사용자 결정으로 넣지 않는 곳(이번 범위의 회차 목록·난이도 창도 모의고사 안) · 튜터 만들기는 쓰는 중, 상황 목록은 누르면 바로 통화(마이크) · 게시판은 쓰는 중 · 결제 화면·요금제 창은 '광고 없이 쓰기'가 구독 이유 · 로그인은 누르기 직전 버튼 옆.",
   "appBuild": true,

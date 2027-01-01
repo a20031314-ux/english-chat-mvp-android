@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { GoRow, IconButton, MenuCard } from "@/components/Controls";
+import { GoRow, IconButton } from "@/components/Controls";
 import { KITS } from "@/components/exam/ExamTab";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { attemptName } from "@/components/exam/opic/OpicExam";
@@ -14,7 +14,7 @@ import { ReportsButton } from "@/components/NoticeBoard";
 import { Records, RecordSearch, type MyRecord, type Open, type View } from "@/components/my/Records";
 import { Reader } from "@/components/reading/Reader";
 import { ScenePlayer } from "@/components/scenes/ScenePlayer";
-import { DictionaryScreen } from "@/components/studyMap/DictionaryScreen";
+import { DictionaryBoard } from "@/components/studyMap/DictionaryScreen";
 import { TTSButton } from "@/components/TTSButton";
 import { VocabSenseList } from "@/components/VocabSenseList";
 import { openReading, openScene, sendAppIntent } from "@/lib/appIntents";
@@ -143,13 +143,10 @@ export function MyTab({ ui, locale, targetLanguage, onLocale }: { ui: UICopy; lo
         {records?.length ? (
           <Records ui={ui} locale={locale} language={targetLanguage} records={records} calls={calls} exams={exams} wrong={wrong} view={view} onView={setView} onOpen={show} />
         ) : records ? (
-          <>
-            <MenuCard data-my-row="dictionary" icon="book" tone="orange" size="small" label={ui.dictionaryTitle} onClick={() => setOpen({ at: "dictionary" })} />
-            <p data-my-empty className="my-auto py-8 text-center text-chat text-slate-400">{ui.myEmpty}</p>
-          </>
+          <DictionaryBoard ui={ui} language={targetLanguage} locale={locale} />
         ) : null}
-        {/* MY 기록 목록 맨 아래 네이티브 하나. 기록이 없을 때는 없음. */}
-        {records?.length ? <NativeAdSlot feedId="my" slotKey="my-end" spaced /> : null}
+        {/* MY 기록 목록이나 사전 맨 아래 네이티브 하나. */}
+        {records ? <NativeAdSlot feedId="my" slotKey="my-end" spaced /> : null}
       </div>
       {searching && records ? <RecordSearch ui={ui} language={targetLanguage} records={records} onOpen={show} onClose={() => setSearching(false)} /> : null}
       {settings ? <MySettings ui={ui} locale={locale} onLocale={onLocale} onClose={() => setSettings(false)} /> : null}
@@ -158,7 +155,6 @@ export function MyTab({ ui, locale, targetLanguage, onLocale }: { ui: UICopy; lo
       {open?.at === "clip" ? <ScenePlayer start={open.id} ui={ui} locale={locale} onClose={close} /> : null}
       {open?.at === "read" ? <Reader key={open.id} id={open.id} ui={ui} locale={locale} onNext={(id) => setOpen({ at: "read", id })} onClose={close} /> : null}
       {open?.at === "word" ? <SavedWord id={open.id} ui={ui} locale={locale} language={targetLanguage} onClose={close} /> : null}
-      {open?.at === "dictionary" ? <DictionaryScreen ui={ui} language={targetLanguage} locale={locale} onClose={close} /> : null}
     </div>
   );
 }
