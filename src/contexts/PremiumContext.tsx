@@ -27,6 +27,7 @@ import {
   type RestoreFlowResult,
 } from "@/lib/billing/billingService";
 import { bestTier, type PlanTier } from "@/lib/billing/plans";
+import { purchasesAvailable } from "@/lib/platform";
 import { readInvitePass, subscribeInvitePass } from "@/lib/invite/client";
 
 type PremiumContextValue = {
@@ -60,7 +61,8 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
   );
   // 친구 초대 단계 보상으로 열린 요금(lib/invite/rewards.ts) — 산 요금과 높은 쪽. 서버도 같은 규칙으로 따로 확인한다.
   const invitePass = useSyncExternalStore(subscribeInvitePass, readInvitePass, () => null);
-  const tier = invitePass ? bestTier([paidTier, invitePass.tier]) : paidTier;
+  // 요금제를 팔지 않는 앱(platform.ts)에서는 초대 보상 요금도 열지 않는다.
+  const tier = invitePass && purchasesAvailable() ? bestTier([paidTier, invitePass.tier]) : paidTier;
   const [isBillingNative, setIsBillingNative] = useState(false);
   const [isBillingReady, setIsBillingReady] = useState(false);
 

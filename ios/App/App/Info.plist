@@ -48,7 +48,7 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>The microphone lets the app transcribe and correct what you say in practice calls and speaking tests.</string>
+	<string>The microphone lets you record your answers to speaking test questions and play them back.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera lets you take a photo for your profile or for feedback you send.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

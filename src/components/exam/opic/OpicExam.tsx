@@ -4,13 +4,14 @@ import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "rea
 import { useBillingUi } from "@/components/BillingScreen";
 import { DrillSetup } from "@/components/exam/opic/Drill";
 import { ExamFrame, NextButton, Plain, PlainButton } from "@/components/exam/opic/ExamParts";
-import { Announce, BeginScreen, RelevelScreen, SetsScreen, SurveyScreen } from "@/components/exam/opic/Mock";
+import { FREE_SETS, Announce, BeginScreen, RelevelScreen, SetsScreen, SurveyScreen } from "@/components/exam/opic/Mock";
 import { QuestionScreen } from "@/components/exam/opic/QuestionScreen";
 import { ResultScreen, ScriptAdvice, baseKindName, kindName } from "@/components/exam/opic/Result";
 import { DeviceScreen, LevelButton, LevelScreen } from "@/components/exam/opic/Setup";
 import { Study, type OneModel } from "@/components/exam/opic/Study";
 import { GoRow, IconButton } from "@/components/Controls";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
+import { purchasesAvailable } from "@/lib/platform";
 import { usePremium } from "@/contexts/PremiumContext";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
@@ -386,7 +387,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     };
     body = (
       <Plain title={ui.examTypes} back={ui.guideClose} onBack={goHome} actions={<LevelButton ui={ui} level={level} levels={LEVELS} onPick={setLevel} />}>
-        <DrillSetup ui={ui} locked={!paid} onOne={(kind) => beginDrill(level, oneOf(kind), [pickOne(attempts ?? [], table, kind)])} start={start} level={level} weights={table} onNext={(pick) => startDrill(level, pick, table)} />
+        <DrillSetup ui={ui} locked={!paid} single={!paid && !purchasesAvailable()} onOne={(kind) => beginDrill(level, oneOf(kind), [pickOne(attempts ?? [], table, kind)])} start={start} level={level} weights={table} onNext={(pick) => startDrill(level, pick, table)} />
       </Plain>
     );
   } else if (screen.at === "sets") {
@@ -488,10 +489,10 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
           onMove={(next) => setScreen({ at: "result", index: next })}
           onRetry={() => void (comparing && againDone(comparing.index, comparing.recording))}
           onStuck={(stuck) => change(index, { stuck }, true)}
-          onAgain={() => (paid ? setScreen({ at: "again", index }) : needsPlan(ui.opicAgain))}
+          onAgain={!paid && !purchasesAvailable() ? undefined : () => (paid ? setScreen({ at: "again", index }) : needsPlan(ui.opicAgain))}
           onScript={() => setScreen({ at: "advice", index, line: null })}
           onModel={setStudying}
-          onAnalyze={attempt.mock ? undefined : () => {
+          onAnalyze={attempt.mock || (!paid && !purchasesAvailable()) ? undefined : () => {
             if (!paid) return needsPlan(ui.opicAnalyze);
             setScreen({ at: "end" });
             void analyze();
@@ -580,7 +581,7 @@ const why = (error: unknown): "failed" | "limit" | "paid" => (error instanceof O
 
 /** 시험 탭에 내주는 오픽 하나. */
 export const opicKit: ExamKit = {
-  amounts: { scripts: async () => (await loadStudy())?.models.length ?? 0, mocks: MOCK_SETS.length },
+  amounts: { scripts: async () => (await loadStudy())?.models.length ?? 0, get mocks() { return purchasesAvailable() ? MOCK_SETS.length : FREE_SETS; } },
   groups: OPIC_GROUPS,
   next: opicNext,
   Practice: function Practice({ itemId, typeId, ...props }) {

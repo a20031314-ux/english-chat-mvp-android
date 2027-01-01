@@ -50,7 +50,7 @@ import { useInbox } from "@/components/rooms/RoomDm";
 import { useGroups } from "@/components/rooms/RoomGroups";
 import { readCachedAccount, subscribeSession } from "@/lib/account/session";
 import { readMiniRoom, subscribeMiniRoom } from "@/lib/rooms/miniRoom";
-import { isIosApp, socialFeaturesEnabled } from "@/lib/platform";
+import { isIosApp, purchasesAvailable, socialFeaturesEnabled, voiceCallAvailable } from "@/lib/platform";
 import { bottomTabs } from "@/lib/features";
 import { guideOpen } from "@/lib/guideOpen";
 import { useVideoOpen, videoOpen } from "@/lib/videoOpen";
@@ -139,7 +139,11 @@ function AppHomeInner({
   const examOn = hasExams(targetLanguage);
   const chatOpen = useAiChatOpen();
   const videoTab = useVideoOpen();
+  // iOS 첫 출시에는 통화가 없다 — 채팅도 사람도 없으면 회화 탭에 열 것이 없어 탭째 없앤다(lib/platform.ts).
+  const callsOn = useSyncExternalStore(noSubscribe, voiceCallAvailable, () => true);
+  const talkOn = callsOn || socialOn || chatOpen;
   const tabHidden = (value: AppTab): boolean => {
+    if (value === "talk" && !talkOn) return true;
     if (value === "roleplay" && !roleplayAvailable) return true;
     if (PEOPLE_TABS.includes(value) && !socialFeaturesEnabled()) return true;
     if ((value === "exam" || value === "scenes" || value === "reading" || value === "my") && !examOn) return true;
@@ -149,7 +153,7 @@ function AppHomeInner({
     if (value === "log" && examOn) return true;
     return false;
   };
-  const shownTab: AppTab = tabHidden(tab) ? (tab === "exam" ? "map" : tab === "log" ? "my" : tab === "video" ? "scenes" : "talk") : tab === "messages" ? "talk" : tab;
+  const shownTab: AppTab = tabHidden(tab) ? (tab === "exam" ? "map" : tab === "log" ? "my" : tab === "video" ? "scenes" : talkOn ? "talk" : "map") : tab === "messages" ? "talk" : tab;
 
   const miniRoom = useSyncExternalStore(subscribeMiniRoom, readMiniRoom, () => null);
   const signedIn = useSyncExternalStore(subscribeSession, () => readCachedAccount() !== null, () => false);
@@ -161,7 +165,9 @@ function AppHomeInner({
   // 하단에서 켜져 보일 칸: 채팅·통화는 대화 안의 화면, 옛 영상 학습은 영상 학습 안의 화면.
   const bottomTab: AppTab = TALK_SCREENS.includes(shownTab) ? "talk" : shownTab === "video" && examOn ? "scenes" : shownTab;
   // 영어는 위쪽 줄이 홈에만 — 나머지 탭은 화면 전체를 쓴다. 옛 영상 학습은 포인트를 쓰는 화면이라 그대로.
-  const topBar = Boolean(door) || !examOn || shownTab === "map" || shownTab === "video";
+  // 요금제를 팔지 않는 앱(iOS 첫 출시)은 홈 위에 둘 것이 없다.
+  const sellsPlans = useSyncExternalStore(noSubscribe, purchasesAvailable, () => true);
+  const topBar = Boolean(door) || !examOn || (shownTab === "map" && sellsPlans) || shownTab === "video";
   // 첫 체크(영어의 홈에서 한 번, lib/home/goals.ts) — undefined는 이 폰을 아직 안 읽은 첫 그림.
   const goals = useSyncExternalStore(subscribeGoals, readGoals, () => undefined);
 
@@ -298,7 +304,7 @@ function AppHomeInner({
     random: ui.homeTabRandom,
   };
   // 창구 모드(lib/doors.ts, 웹의 창구 주소): 하단은 그 창구의 탭만, 그 순서로. 아니면 lib/features.ts bottomTabs.
-  const tabIds: AppTab[] = door ? door.tabs : bottomTabs({ social: socialOn, exam: examOn, video: videoTab });
+  const tabIds: AppTab[] = door ? door.tabs : bottomTabs({ social: socialOn, talk: talkOn, exam: examOn, video: videoTab });
   const shownItems = tabIds.filter((id) => !tabHidden(id)).map((id) => ({ id, label: labelOf[id] ?? "" }));
   // 창구 모드면 브라우저 탭·홈 화면 이름도 그 창구. Next가 머리말 제목을 다시 쓰면 다시 맞춘다.
   useEffect(() => {

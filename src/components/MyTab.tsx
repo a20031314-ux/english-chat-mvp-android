@@ -26,6 +26,7 @@ import { gradeRange } from "@/lib/exam/opic/analysis";
 import { loadScripts } from "@/lib/exam/opic/scripts";
 import { loadAttempts, type Attempt } from "@/lib/exam/opic/store";
 import { EXAMS, type ExamId } from "@/lib/exams";
+import { voiceCallAvailable } from "@/lib/platform";
 import { partOf, readPlace } from "@/lib/reading/reading";
 import { readCalls, readCallsOnServer, subscribeCalls } from "@/lib/roleplay/callStore";
 import type { SavedConversation } from "@/lib/roleplay/saved";
@@ -107,7 +108,8 @@ export function MyTab({ ui, locale, targetLanguage, onLocale }: { ui: UICopy; lo
     };
   }, [version]);
   const allCalls = useSyncExternalStore(subscribeCalls, readCalls, readCallsOnServer);
-  const calls = useMemo(() => allCalls.filter((call) => call.language === targetLanguage), [allCalls, targetLanguage]);
+  // 통화가 없는 앱(iOS 첫 출시)에는 통화 기록도 없다.
+  const calls = useMemo(() => allCalls.filter((call) => voiceCallAvailable() && call.language === targetLanguage), [allCalls, targetLanguage]);
   // 오픽 결과를 다 읽은 뒤에 — 목록이 떴다가 바뀌지 않게.
   const records = useMemo(
     () => (attempts ? gather(ui, locale, targetLanguage, attempts, calls) : null),

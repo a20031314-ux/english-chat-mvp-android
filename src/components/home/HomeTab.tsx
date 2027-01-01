@@ -26,6 +26,7 @@ import { goalOf, readLevel, scriptGrade, type LearnGoals } from "@/lib/home/goal
 import { callTimes, clipsFor, readsFor, readyScenesNow } from "@/lib/home/plan";
 import { freshFirst, shelfOrder, usedDays, type Shelf } from "@/lib/home/shelves";
 import type { Plan, Task } from "@/lib/home/today";
+import { voiceCallAvailable } from "@/lib/platform";
 import { partOf } from "@/lib/reading/reading";
 import { readCalls, readCallsOnServer, subscribeCalls } from "@/lib/roleplay/callStore";
 import { clipOf, openClip, stillOf } from "@/lib/scenes/scenes";
@@ -107,7 +108,8 @@ export function HomeTab({ ui, locale, goals }: { ui: UICopy; locale: Locale; goa
       <div className="mx-auto flex max-w-3xl flex-col gap-8 pb-8 pt-2">
         <TodayStudy key={goals.exams.map((one) => one.id).join()} ui={ui} locale={locale} goals={goals} tick={tick} onPlan={setPlan} onOpen={openTask} />
         <Recent ui={ui} locale={locale} tick={tick} onOpen={setOpen} onClip={openVideo} />
-        {order.map((id) => shelf[id])}
+        {/* 통화가 없는 앱(iOS 첫 출시)에는 회화 줄도 없다. */}
+        {order.filter((id) => id !== "talk" || voiceCallAvailable()).map((id) => shelf[id])}
         <div className="px-4">
           {/* 홈 맨 아래 네이티브 하나. */}
           <NativeAdSlot feedId="home" slotKey="home-end" />
@@ -164,7 +166,7 @@ function Recent({ ui, locale, tick, onOpen, onClip }: { ui: UICopy; locale: Loca
     return { script: [...loadScripts()].sort((a, b) => b.at - a.at)[0], word: loadVocabulary().filter((one) => one.languageCode === "en").sort((a, b) => b.createdAt - a.createdAt)[0], clip: studiedItems().find((one) => one.kind === "clip" && clipOf(one.id)) };
   }, [tick, studied]);
   const mock = attempts.find((one) => one.mock);
-  const last = calls.find((one) => one.language === "en");
+  const last = voiceCallAvailable() ? calls.find((one) => one.language === "en") : undefined;
   const rows: { at: number; icon: LineIconName; name: string; sub: string; lang?: string; open: () => void }[] = [
     ...(mock ? [{ at: mock.at, icon: "mock" as const, name: attemptName(ui, mock), sub: studiedDay(mock.at, locale), open: () => onOpen({ at: "past", id: mock.id }) }] : []),
     ...(kept.script ? [{ at: kept.script.at, icon: "script" as const, name: ui.opicMyScript, sub: baseKindName(ui, kept.script.kind), open: () => onOpen({ at: "study", start: { script: kept.script!.id } }) }] : []),

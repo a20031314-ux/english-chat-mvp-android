@@ -4,7 +4,15 @@ import {
   learningLanguageUiLabel,
   type LearningLanguageCode,
 } from "@/lib/learningLanguages";
-import { iosStoreWording, isIosApp, STORE_WORDING_KEYS } from "@/lib/platform";
+import {
+  iosStoreWording,
+  isIosApp,
+  NO_CALL_WORDING,
+  purchasesAvailable,
+  STORE_WORDING_KEYS,
+  UNSOLD_WORDING,
+  voiceCallAvailable,
+} from "@/lib/platform";
 
 const SKIP_TARGET_LANGUAGE_KEYS = new Set([
   // UI locale option label for English — not the learning target.
@@ -45,12 +53,20 @@ export function applyStoreWording(ui: UICopy, ios: boolean): UICopy {
   return out as UICopy;
 }
 
+/** 이 앱에 없는 것(구독·통화)을 말하는 문구를 그것 없이 쓴 문구로. */
+function swapWording(ui: UICopy, wording: Partial<Record<keyof UICopy, keyof UICopy>>): UICopy {
+  const out = { ...ui } as Record<string, unknown>;
+  for (const [key, plain] of Object.entries(wording)) out[key] = ui[plain];
+  return out as UICopy;
+}
+
 export function resolveUiCopy(
   locale: Locale,
   targetLanguage: LearningLanguageCode = DEFAULT_LEARNING_LANGUAGE_CODE,
 ): UICopy {
-  return applyStoreWording(
-    applyTargetLanguageCopy(copy[locale], targetLanguage, locale),
-    isIosApp(),
-  );
+  let ui = applyTargetLanguageCopy(copy[locale], targetLanguage, locale);
+  if (!purchasesAvailable()) ui = swapWording(ui, UNSOLD_WORDING);
+  // 구독 다음에: 로그아웃 글은 둘 다 빠진 것이 남는다.
+  if (!voiceCallAvailable()) ui = swapWording(ui, NO_CALL_WORDING);
+  return applyStoreWording(ui, isIosApp());
 }

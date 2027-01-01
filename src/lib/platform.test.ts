@@ -12,8 +12,12 @@ import {
   socialLoginOffer,
   STORE_WORDING_KEYS,
   subscriptionTermsUrl,
+  NO_CALL_WORDING,
   noAdsIsPerk,
+  purchasesAvailable,
+  UNSOLD_WORDING,
   videoImportAvailable,
+  voiceCallAvailable,
 } from "./platform.ts";
 
 const overlays = JSON.parse(readFileSync(new URL("./locales/overlays.json", import.meta.url), "utf8"));
@@ -99,9 +103,9 @@ test("App Store 조회 답에서 버전만 읽고, 출시 전(빈 답)·깨진 �
 });
 
 test("AI 동의 글: 보내는 AI 회사 넷이 모든 언어에 이름으로 있음(애플 5.1.2)", () => {
-  const texts = Object.values(overlays as Record<string, Record<string, string>>).map((table) => table.aiConsentBody);
-  for (const match of copySource.matchAll(/aiConsentBody:\s*\n?\s*"([^"]+)"/g)) texts.push(match[1]!);
-  assert.ok(texts.length >= 14, `${texts.length}개`);
+  const texts = Object.values(overlays as Record<string, Record<string, string>>).flatMap((table) => [table.aiConsentBody, table.aiConsentBodyNoCalls]);
+  for (const match of copySource.matchAll(/aiConsentBody(?:NoCalls)?:\s*\n?\s*"([^"]+)"/g)) texts.push(match[1]!);
+  assert.ok(texts.length >= 28, `${texts.length}개`);
   for (const text of texts) for (const name of ["OpenAI", "Anthropic", "ElevenLabs", "Mistral"]) assert.ok(text?.includes(name), `${name}: ${text}`);
 });
 
@@ -133,7 +137,41 @@ test("광고: 안드로이드는 늘, iOS는 광고를 넣어 만든 빌드만, 
   delete process.env.NEXT_PUBLIC_IOS_ADS;
   assert.deepEqual([adsAvailable("android"), adsAvailable("ios"), adsAvailable("web"), noAdsIsPerk("ios")], [true, false, false, false]);
   process.env.NEXT_PUBLIC_IOS_ADS = "1";
-  assert.deepEqual([adsAvailable("ios"), adsAvailable("web"), noAdsIsPerk("ios")], [true, false, true]);
+  // 요금제를 팔지 않으면 광고가 있어도 "광고 없음"을 이점으로 적지 않는다.
+  assert.deepEqual([adsAvailable("ios"), adsAvailable("web"), noAdsIsPerk("ios")], [true, false, false]);
   if (before === undefined) delete process.env.NEXT_PUBLIC_IOS_ADS;
   else process.env.NEXT_PUBLIC_IOS_ADS = before;
+});
+
+test("iOS sells nothing at first, and says nothing about plans there", () => {
+  assert.equal(purchasesAvailable("ios"), false);
+  assert.equal(purchasesAvailable("android"), true);
+  assert.equal(purchasesAvailable("web"), true);
+  const plans = /Play|App Store|구독|subscri|suscrip|サブスク|订阅|đăng ký|abonn|abbon|assinatura|подписк|langganan|اشتراك|สมัครสมาชิก|सदस्यता/i;
+  for (const plain of Object.values(UNSOLD_WORDING)) {
+    // ko · en · es and the English fallback, then the eleven overlays.
+    const written = [...copySource.matchAll(new RegExp(`^ +${plain}: "(.+)",$`, "gm"))].map((m) => m[1]!);
+    assert.equal(written.length, 4, plain);
+    for (const text of [...written, ...Object.values(overlays as Record<string, Record<string, string>>).map((ui) => ui[plain])]) {
+      assert.ok(text, plain);
+      assert.doesNotMatch(text, plans);
+    }
+  }
+});
+
+test("iOS 첫 출시에는 AI 통화가 없고, 남은 문구도 통화와 튜터를 말하지 않는다", () => {
+  assert.equal(voiceCallAvailable("ios"), false);
+  assert.equal(voiceCallAvailable("android"), true);
+  assert.equal(voiceCallAvailable("web"), true);
+  const calls = /통화|튜터|\bcalls?\b|tutor|llamada|通話|チューター|通话|导师|cuộc gọi|gia sư|appel|chiamat|chamada|звонк|репетитор|panggilan|مكالم|مدرّس|معلم|การโทร|ติวเตอร์|कॉल|ट्यूटर|구독|subscri/i;
+  for (const plain of Object.values(NO_CALL_WORDING)) {
+    const written = [...copySource.matchAll(new RegExp(`^ +${plain}: "(.+)",$`, "gm"))].map((m) => m[1]!);
+    assert.equal(written.length, 4, plain);
+    for (const text of [...written, ...Object.values(overlays as Record<string, Record<string, string>>).map((ui) => ui[plain])]) {
+      assert.ok(text, plain);
+      assert.doesNotMatch(text, calls);
+    }
+  }
+  const strings = JSON.parse(readFileSync(new URL("../../scripts/ios-permission-strings.json", import.meta.url), "utf8"));
+  for (const lang of Object.keys(strings)) if (!lang.startsWith("_")) assert.doesNotMatch(strings[lang].NSMicrophoneUsageDescription, calls, lang);
 });

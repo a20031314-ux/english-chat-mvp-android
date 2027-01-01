@@ -1,4 +1,4 @@
 /* scripts/ios-project.mjs가 만듦 — 직접 고치지 말 것 */
-"NSMicrophoneUsageDescription" = "El micrófono permite transcribir y corregir lo que dices en las llamadas de práctica y los exámenes orales.";
+"NSMicrophoneUsageDescription" = "El micrófono permite grabar tus respuestas a las preguntas de exámenes orales y volver a escucharlas.";
 "NSCameraUsageDescription" = "La cámara te permite hacer una foto para tu perfil o para los comentarios que envíes.";
 "NSPhotoLibraryUsageDescription" = "El acceso a tus fotos te permite elegir una imagen para tu perfil o para los comentarios que envíes.";
