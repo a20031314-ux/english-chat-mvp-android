@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test, { beforeEach } from "node:test";
 import { forgetExamRecords, syncRecords } from "../server/examRecordStore.ts";
-import { dropSolved, noteSolved, readSolved } from "./items.ts";
+import { dropSolved, itemsOf, noteSolved, readSolved } from "./items.ts";
 import { compareRecords, RECORD_LIMITS, type RecordsRequest } from "./records.ts";
 import { loadScripts, saveScripts, withScript } from "./opic/scripts.ts";
 import { forAccount, KEEP, loadAttempts, removeAttempt, saveAttempt, withAudioOf, type Attempt } from "./opic/store.ts";
@@ -9,6 +9,7 @@ import type { MyScript } from "./opic/study.ts";
 import { CLIPS, finishClip, openClip, readPlace } from "../scenes/scenes.ts";
 import { keepVocabulary, loadVocabulary, saveVocabularyWords } from "../vocabulary.ts";
 import { loadTutors, removeTutor, saveTutor, tutorVoices } from "../tutors/myTutors.ts";
+import { noteProgress, readProgress } from "./mastery.ts";
 import { clearExamRecords, flushExamRecords } from "./sync.ts";
 
 /** 폰 하나 = localStorage 하나. 서버는 메모리 저장소(kv.ts). */
@@ -301,4 +302,22 @@ test("푼 문제를 지우면 다른 기기에서도 없어지고, 다시 풀면
   use(tablet, "solvedgone");
   await sync();
   assert.deepEqual(readSolved("toeic").find((one) => one.id === "p5-1")?.right, true);
+});
+
+test("목표 범위에서 익힌 정도는 나중에 답한 쪽이 남고, 로그아웃하면 이 폰에서 지운다", async () => {
+  const [one, two] = [new Phone(), new Phone()];
+  const [first, second] = itemsOf("toeic").filter((item) => item.point === "prep-gerund");
+  use(one, "A");
+  noteProgress("toeic", first!, true, 1_000);
+  assert.equal(await sync(), "done");
+  use(two, "A");
+  assert.equal(await sync(), "done");
+  assert.equal(readProgress("toeic").get("prep-gerund")?.steps.length, 1);
+  noteProgress("toeic", second!, false, 2_000);
+  assert.equal(await sync(), "done");
+  use(one, "A");
+  assert.equal(await sync(), "done");
+  assert.deepEqual(readProgress("toeic").get("prep-gerund"), { id: "prep-gerund", steps: [], miss: 2_000, at: 2_000, right: false });
+  await clearExamRecords();
+  assert.equal(readProgress("toeic").size, 0);
 });

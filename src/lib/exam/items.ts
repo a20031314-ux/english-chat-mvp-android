@@ -11,10 +11,12 @@ import toefl from "./toefl.json" with { type: "json" };
  * 지문이나 소리 하나에 문제가 여럿이면 sets에 지문을 두고 문제가 set으로 가리킨다. 푼 기록은 이 폰에, 로그인했으면 계정에도(sync.ts).
  */
 export type ItemExam = "toeic" | "toefl";
-export type Choice = { id: string; type: string; /** 지문·소리(ExamSet id) — 없으면 text의 ____ 자리가 빈칸. */ set?: string; /** 물음과 보기 글을 답한 뒤에만 보임(소리로만 나오는 문제). */ hidden?: true; text: string; options: string[]; answer: number; ko?: string } & Explain;
-type Order = { id: string; type: string; lead: string; words: string[]; text: string; ko: string } & Explain;
+/** 목표 범위의 항목(points.ts) — 범위 안의 문제에만. */
+type InGoal = { point?: string };
+export type Choice = InGoal & { id: string; type: string; /** 지문·소리(ExamSet id) — 없으면 text의 ____ 자리가 빈칸. */ set?: string; /** 물음과 보기 글을 답한 뒤에만 보임(소리로만 나오는 문제). */ hidden?: true; text: string; options: string[]; answer: number; ko?: string } & Explain;
+type Order = InGoal & { id: string; type: string; lead: string; words: string[]; text: string; ko: string } & Explain;
 /** 단어 완성 — parts는 글과 [보이는 앞 글자, 칠 글자]가 번갈아. 문단 하나가 한 문제. */
-export type Words = { id: string; type: string; text: string; parts: (string | [string, string])[]; ko: string } & Explain;
+export type Words = InGoal & { id: string; type: string; text: string; parts: (string | [string, string])[]; ko: string } & Explain;
 export type ExamItem = Choice | Order | Words;
 /** 여러 문제가 같이 쓰는 지문이나 소리. body가 여럿이면 이중·삼중 지문. 글에는 **굵게**, *기울임*, `- ` 목록, `| a | b |` 표를 쓸 수 있다. */
 export type ExamSet = { id: string; type: string; title?: string; kind?: string; body?: string | string[]; /** public/exam/<시험>/ 아래 파일 이름. */ audio?: string; image?: string; /** 소리의 대본 [말한 사람, 문장, 한국어]. */ lines?: [string, string, string][]; /** 지문의 한국어. */ ko?: string };
@@ -143,16 +145,19 @@ export function lastSolved(solved: readonly Solved[]): Solved[] {
   return solved.filter((one) => !seen.has(one.id) && Boolean(seen.add(one.id)));
 }
 
-/** 다음 문제 — 안 푼 것(유형을 돌아가며, 지문은 안 푼 첫 문제부터) → 마지막에 틀린 것 → 푼 지 오래된 것. */
-export function pickItem(items: readonly ExamItem[], solved: readonly Solved[], typeId?: string): ExamItem | null {
+/** 다음 문제 — 같은 항목(point)은 하루에 하나, 오늘 안 물은 항목이 남아 있는 동안은 그것부터. 안 푼 것(유형을 돌아가며, 지문은 안 푼 첫 문제부터) → 마지막에 틀린 것 → 푼 지 오래된 것. */
+export function pickItem(items: readonly ExamItem[], solved: readonly Solved[], typeId?: string, now = Date.now()): ExamItem | null {
   const mine = items.filter((item) => !typeId || item.type === typeId);
   const last = new Map(lastSolved(solved).map((one) => [one.id, one]));
   const fresh = mine.filter((item) => !last.has(item.id));
+  const today = new Date(now).toDateString();
+  const asked = new Set(items.filter((item) => item.point && last.has(item.id) && new Date(last.get(item.id)!.at).toDateString() === today).map((item) => item.point));
+  const again = (item: ExamItem) => Number(Boolean(item.point) && asked.has(item.point));
   if (fresh.length) {
     const done = (type: string) => mine.filter((item) => item.type === type && last.has(item.id)).length;
     const group = (item: ExamItem) => (isChoice(item) && item.set) || item.id;
     // 정렬이 순서를 지켜서, 같은 지문에서는 앞 문제가 먼저 나온다.
-    return [...fresh].sort((a, b) => done(a.type) - done(b.type) || hash(group(a)) - hash(group(b)))[0]!;
+    return [...fresh].sort((a, b) => again(a) - again(b) || done(a.type) - done(b.type) || hash(group(a)) - hash(group(b)))[0]!;
   }
-  return [...mine].sort((a, b) => Number(last.get(a.id)!.right) - Number(last.get(b.id)!.right) || last.get(a.id)!.at - last.get(b.id)!.at)[0] ?? null;
+  return [...mine].sort((a, b) => again(a) - again(b) || Number(last.get(a.id)!.right) - Number(last.get(b.id)!.right) || last.get(a.id)!.at - last.get(b.id)!.at)[0] ?? null;
 }

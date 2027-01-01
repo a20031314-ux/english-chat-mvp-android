@@ -9,7 +9,7 @@
 
 없음
 
-## 탭이 확인할 것 (354)
+## 탭이 확인할 것 (356)
 
 ### 탭 1 메인
 
@@ -811,6 +811,10 @@
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261127-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261126-watch-1** 🔧 고칠 것 (2026-11-26 05:27, 변경 감시) src/components/roleplay/CallReplay.tsx:620 — 대화 시뮬레이션 틀린 줄 판단(fetchPractice)을 받는 중에도 '다음'이 눌려 onDone이 옛 ok로 한 번만 보고 → 화면은 ✓인데 저장 점수·숙제 결과(noteReplayResult)는 틀림 (받는 중엔 다음을 막거나 모든 판단 뒤에 끝 보고)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261126-watch-1 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-1-4** (2027-01-01 14:44, 탭 1 · 6936c846) 시험 탭에 목표 범위(TOEIC 700)를 더하고 계정 저장에 p: 줄을 더함 — 로그인·로그아웃 때 같이 맞추고 지우는 것만 닿음
+  - 기능: 공지·제보 게시판 · AI 채팅 · 통화 설명 · 통화 끝 화면 · 1:1 메시지 · 단체방 · 사람 · Room · 시험 · 목표 범위 · 오픽 실전 모의고사 · 스크립트 · MY · 시험 기록 계정 저장 · 계정 카드·로그인 · 랜덤 연결
+  - 볼 곳: `components/ChatWindow.tsx` · `components/roleplay/CallParts.tsx` · `lib/pack/pack.ts` · `lib/roleplay/linePlayer.ts`
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-2** (2027-01-01 12:35, 탭 1 · 49cd2c36) 퀴즈 고르기 문제에서 시험만 쓰던 표시(meaningLater)를 지움 — 퀴즈·수업·통화 쪽 동작은 그대로. 사전 주석 📕 표시를 NoteMark 하나로
   - 기능: 튜터 화면 · AI 채팅 · 통화 · 이렇게도 말할 수 있었어요 · 시험 · 스크립트 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명 · 사전 검색
   - 볼 곳: `components/conversation/LineTools.tsx` · `components/videoLearning/CurrentSubtitleCard.tsx` · `components/roleplay/CallReplay.tsx` · `components/TutorSettings.tsx` · `components/RoleplayPast.tsx` · `components/roleplay/callHooks.ts` · `components/ChatWindow.tsx` · `components/CallHost.tsx` · `components/RoleplayScreen.tsx` · `lib/pack/pack.ts` … 2개 더
@@ -964,6 +968,10 @@
 
 - **a261125-watch-97** 🔧 고칠 것 (2026-11-02 00:00, 변경 감시) src/components/AiTutorProfile.tsx:22 — 앱 언어 값이 localStorage에 없으면 튜터 프로필이 en으로 — readAppLocale() 쓰거나 locale prop
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261125-watch-97 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-1-5** (2027-01-01 14:44, 탭 1 · 6936c846) 시험 탭에 목표 범위(TOEIC 700)를 더하고 계정 저장에 p: 줄을 더함 — 로그인·로그아웃 때 같이 맞추고 지우는 것만 닿음
+  - 기능: 공지·제보 게시판 · AI 채팅 · 통화 설명 · 통화 끝 화면 · 1:1 메시지 · 단체방 · 사람 · Room · 시험 · 목표 범위 · 오픽 실전 모의고사 · 스크립트 · MY · 시험 기록 계정 저장 · 계정 카드·로그인 · 랜덤 연결
+  - 볼 곳: `components/invite/InviteWelcome.tsx` · `components/rooms/MessagesTab.tsx` · `components/rooms/PeopleTab.tsx` · `components/rooms/RandomScreen.tsx` · `components/rooms/RoomCall.tsx` · `components/rooms/RoomDm.tsx` · `components/rooms/RoomGroups.tsx` · `components/rooms/RoomsScreen.tsx` · `app/invite/page.tsx`
+  - 볼 것: 이 화면들에서도 새 동작이 나오나 · 옛 동작(같은 일을 따로 하는 코드)이 남았나 · 문구 14개 언어
 - **a270101-1-3** (2027-01-01 12:35, 탭 1 · 49cd2c36) 퀴즈 고르기 문제에서 시험만 쓰던 표시(meaningLater)를 지움 — 퀴즈·수업·통화 쪽 동작은 그대로. 사전 주석 📕 표시를 NoteMark 하나로
   - 기능: 튜터 화면 · AI 채팅 · 통화 · 이렇게도 말할 수 있었어요 · 시험 · 스크립트 · MY · 첫 측정 · 배운 것 · 오늘의 학습 · 이어 보기 · 퀴즈 · 퀴즈 끝 화면 · 단어 사전 · 넘겨 보기 · 소재 수업 · 사전 주석 · 칸 설명 · 사전 검색
   - 볼 곳: `components/tutor/TutorPage.tsx`

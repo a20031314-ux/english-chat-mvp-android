@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ACT_BUTTON, CALL_BUTTON, LineIcon, MenuCard, MenuCards, type LineIconName } from "@/components/Controls";
+import { GoalScreen } from "@/components/exam/GoalScreen";
 import { ItemPast, ItemPractice, itemNext } from "@/components/exam/ItemPractice";
 import { opicKit } from "@/components/exam/opic/OpicExam";
 import { TypeMap } from "@/components/exam/TypeMap";
@@ -10,15 +11,22 @@ import type { Locale, UICopy } from "@/lib/copy";
 import { ITEM_GROUPS, type ItemExam } from "@/lib/exam/items";
 import { readyGroups, typeName, type ExamKit, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 import { onExamRecords } from "@/lib/exam/marks";
+import { GOALS } from "@/lib/exam/points";
 import { EXAMS, type ExamId } from "@/lib/exams";
 
 /**
- * 시험 탭 — 첫 화면의 카드로 시험을 고르면, 그 시험의 화면에 지금 풀 문제 · 유형별 학습 · 스크립트(오픽) · 실전 모의고사 · 기록.
+ * 시험 탭 — 첫 화면의 카드로 시험을 고르면, 그 시험의 화면에 지금 풀 문제 · 목표 범위(TOEIC) · 유형별 학습 · 스크립트(오픽) · 실전 모의고사 · 기록.
  * 시험마다 다른 것은 lib/exam/kit.ts ExamKit 하나로 받는다. 이 첫 화면과 모의고사에는 광고가 없다.
  */
 
 const itemKit = (exam: ItemExam): ExamKit => ({
   groups: ITEM_GROUPS[exam],
+  goal: GOALS[exam] && {
+    score: GOALS[exam].score,
+    Screen: function Screen(props) {
+      return <GoalScreen exam={exam} {...props} />;
+    },
+  },
   next: async () => itemNext(exam),
   Practice: function Practice(props) {
     return <ItemPractice exam={exam} {...props} />;
@@ -36,7 +44,7 @@ export const KITS: Partial<Record<ExamId, ExamKit>> = {
 };
 const isOpen = (id: ExamId) => Boolean(KITS[id] && EXAMS.find((exam) => exam.id === id)?.ready);
 
-type Screen = { at: "practice"; itemId?: string; typeId?: string } | { at: "types" } | { at: "study" } | { at: "mock" } | { at: "past" };
+type Screen = { at: "practice"; itemId?: string; typeId?: string } | { at: "goal" } | { at: "types" } | { at: "study" } | { at: "mock" } | { at: "past" };
 
 const CARD: Record<ExamId, { icon: LineIconName; tone: "sky" | "violet" | "orange" }> = {
   opic: { icon: "mic", tone: "sky" },
@@ -97,7 +105,7 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
   }, [kit, home, arrived]);
 
   const props: ExamScreen = { ui, locale, onClose: () => setScreen(null) };
-  const { Practice, Pick, Mock, Study, Past } = kit;
+  const { goal, Practice, Pick, Mock, Study, Past } = kit;
   const { isPremium } = usePremium();
   const locked = Boolean(kit.locks) && !isPremium;
   const back = screen?.at === "practice" && screen.typeId ? () => setScreen({ at: "types" }) : props.onClose;
@@ -113,15 +121,17 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
           >
             <span className={next.text ? "max-w-full truncate text-note text-slate-400" : "text-heading font-semibold text-ink"}>{ui.examItemOf.replace("{type}", typeName(kit.groups, next.typeId, locale))}</span>
             {next.text ? <span lang="en" dir="ltr" className="line-clamp-4 whitespace-pre-line text-title font-semibold leading-relaxed text-ink">{next.text}</span> : null}
-            <span className={`mt-auto ${next.text ? ACT_BUTTON : CALL_BUTTON}`}>{next.text ? ui.lessonToQuiz : ui.examListen}</span>
+            <span className={`mt-auto ${next.text === undefined ? CALL_BUTTON : ACT_BUTTON}`}>{next.text === undefined ? ui.examListen : ui.lessonToQuiz}</span>
           </button>
         ) : null}
+        {goal ? <MenuCard data-exam-row="goal" icon="flag" tone="orange" label={ui.examGoal.replace("{n}", String(goal.score))} onClick={() => setScreen({ at: "goal" })} /> : null}
         <MenuCard data-exam-row="types" icon="types" tone="sky" label={ui.examTypes} onClick={() => setScreen({ at: "types" })} />
         {Study ? <MenuCard data-exam-row="study" icon="script" tone="violet" label={ui.examStudy} onClick={() => setScreen({ at: "study" })} /> : null}
         {/* 모의고사 화면이 있는 시험에만 생긴다. */}
         {Mock ? <MenuCard data-exam-row="mock" icon="mock" tone="orange" label={ui.examMock} locked={locked} onClick={() => setScreen({ at: "mock" })} /> : null}
         <MenuCard data-exam-row="past" icon="record" tone="gray" size="small" label={ui.examPast} onClick={() => setScreen({ at: "past" })} />
       </MenuCards>
+      {screen?.at === "goal" && goal ? <goal.Screen {...props} /> : null}
       {screen?.at === "types" && Pick ? <Pick {...props} /> : null}
       {screen?.at === "types" && !Pick ? <TypeMap {...props} groups={readyGroups(kit.groups)} onPick={(typeId) => setScreen({ at: "practice", typeId })} /> : null}
       {screen?.at === "practice" ? <Practice {...props} itemId={screen.itemId} typeId={screen.typeId} onClose={back} /> : null}

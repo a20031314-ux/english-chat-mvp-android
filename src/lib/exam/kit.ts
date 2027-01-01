@@ -14,7 +14,7 @@ export type ExamType = { id: string; name: ExamText; /** 낼 문제가 있는 �
 /** 유형 구조도의 한 묶음 — where는 시험에서의 자리(예: 11~13번 문제). */
 export type ExamGroup = { id: string; name: ExamText; where?: ExamText; types: readonly ExamType[] };
 
-export type ExamNext = { itemId: string; typeId: string; /** 카드에 보일 문제 — 소리로만 나오는 시험이면 없음. */ text?: string };
+export type ExamNext = { itemId: string; typeId: string; /** 카드에 보일 문제 — 소리로만 나오는 문제면 빈 글, 말로 답하는 시험(오픽)이면 없음. */ text?: string };
 export type ExamScreen = { ui: UICopy; locale: Locale; onClose: () => void };
 
 export type ExamKit = {
@@ -23,6 +23,8 @@ export type ExamKit = {
   next: () => Promise<ExamNext | null>;
   /** 전체 화면 풀기 — itemId면 그 문제부터, typeId면 그 유형만. */
   Practice: (props: ExamScreen & { itemId?: string; typeId?: string }) => ReactNode;
+  /** 목표 범위 — 그 점수를 목표로 확실히 익힐 것만(points.ts). 정해 둔 시험만. */
+  goal?: { score: number; Screen: (props: ExamScreen) => ReactNode };
   /** 유형 구조도 대신 쓰는 유형별 학습 화면 — 유형과 주제를 하나든 여럿이든 골라 푼다. */
   Pick?: (props: ExamScreen) => ReactNode;
   /** 실전 모의고사. 없으면 줄도 없음. */
