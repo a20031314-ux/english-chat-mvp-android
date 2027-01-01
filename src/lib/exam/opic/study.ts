@@ -114,12 +114,6 @@ export function placesOf(lines: readonly ScriptLine[]): number[] {
   return lines.map((_, index) => (index < start ? 0 : index < end ? 1 : 2));
 }
 
-/** 뼈대에 보일 실마리 — 첫 세 낱말. */
-export const cueOf = (en: string): string => {
-  const words = en.trim().split(/\s+/);
-  return words.length > 3 ? `${words.slice(0, 3).join(" ")} …` : en.trim();
-};
-
 /** 내 스크립트 한 줄 — ko는 모범답안 그대로인 줄의 해석, 고치면 뺀다. */
 export type ScriptLine = { en: string; step?: number; ko?: string };
 export type MyScript = { id: string; at: number; kind: DrillKind; topic?: string; question?: string; lines: ScriptLine[] };

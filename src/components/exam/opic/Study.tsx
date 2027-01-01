@@ -16,7 +16,7 @@ import { examText, type ExamScreen } from "@/lib/exam/kit";
 import { DRILL_KINDS, type DrillKind } from "@/lib/exam/opic/drill";
 import { onExamRecords } from "@/lib/exam/marks";
 import { loadScripts, saveScripts, withScript } from "@/lib/exam/opic/scripts";
-import { ASKS_TITLE, PARTS, STEPS, STUCK_STEPS, attached, cueOf, fill, filled, framesFor, pieces, placesOf, wordsIn, type Frame, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type Swap } from "@/lib/exam/opic/study";
+import { ASKS_TITLE, PARTS, STEPS, STUCK_STEPS, attached, fill, filled, framesFor, pieces, placesOf, wordsIn, type Frame, type Model, type MyScript, type Pair, type ScriptLine, type Study as StudyData, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
 import { compareToTarget } from "@/lib/roleplay/practice";
 import { sayLine } from "@/lib/speech/sayLine";
@@ -45,7 +45,7 @@ const act = "min-h-11 rounded-lg px-1 text-note font-semibold text-info hover:bg
 const heading = "text-title font-semibold text-ink";
 const More = () => <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>;
 
-export function Study({ ui, locale, onClose, onPractice, start }: ExamScreen & { onPractice?: (kind: DrillKind) => void; start?: DrillKind }) {
+export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: DrillKind }) {
   const first: At = start ? { at: "kind", kind: start } : { at: "home" };
   const [at, setAt] = useState<At>(first);
   const [data, setData] = useState(bundled);
@@ -112,7 +112,6 @@ export function Study({ ui, locale, onClose, onPractice, start }: ExamScreen & {
         data={data}
         kind={at.kind}
         onModel={(model) => setAt({ at: "model", model, grade: 0 })}
-        onPractice={onPractice}
       />
     ) : null;
   } else if (at.at === "model" && data) {
@@ -199,7 +198,7 @@ export function Study({ ui, locale, onClose, onPractice, start }: ExamScreen & {
         />
       );
     } else if (script) {
-      body = <ScriptScreen key={script.id} ui={ui} script={script} ko={ko} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onLine={(index) => setAt({ ...at, line: index })} onDelete={() => { keep(scripts.filter((old) => old.id !== script.id)); setAt({ at: "home" }); }} onPractice={onPractice} />;
+      body = <ScriptScreen key={script.id} ui={ui} script={script} ko={ko} part={(index) => (PARTS[index] ? examText(PARTS[index]!, locale) : "")} onLine={(index) => setAt({ ...at, line: index })} onDelete={() => { keep(scripts.filter((old) => old.id !== script.id)); setAt({ at: "home" }); }} />;
     }
   }
   return (
@@ -224,7 +223,7 @@ function Tabs<T extends string | number>({ name, value, options, onPick }: { nam
   );
 }
 
-function KindScreen({ ui, data, kind, onModel, onPractice }: { ui: UICopy; data: StudyData; kind: DrillKind; onModel: (model: Model) => void; onPractice?: (kind: DrillKind) => void }) {
+function KindScreen({ ui, data, kind, onModel }: { ui: UICopy; data: StudyData; kind: DrillKind; onModel: (model: Model) => void }) {
   return (
     <>
       <div className={rows}>
@@ -238,13 +237,6 @@ function KindScreen({ ui, data, kind, onModel, onPractice }: { ui: UICopy; data:
           </button>
         ))}
       </div>
-      {onPractice ? (
-        <Bottom>
-          <button type="button" data-study-practice onClick={() => onPractice(kind)} className={`flex-1 ${main}`}>
-            {ui.opicTryType}
-          </button>
-        </Bottom>
-      ) : null}
     </>
   );
 }
@@ -531,11 +523,8 @@ function SwapLine({ ui, en, swaps, onSwap }: { ui: UICopy; en: string; swaps: Sw
   );
 }
 
-/** 내 스크립트 — 전체를 이어 읽고, 문장을 누르면 그 문장만. 뼈대만 보면 첫 낱말로 떠올린다. */
-function ScriptScreen({ ui, script, ko, part, onLine, onDelete, onPractice }: { ui: UICopy; script: MyScript; ko: boolean; part: (index: number) => string; onLine: (index: number) => void; onDelete: () => void; onPractice?: (kind: DrillKind) => void }) {
-  const [outline, setOutline] = useState(false);
-  /** 뼈대만 볼 때 눌러서 펴 본 줄. */
-  const [shown, setShown] = useState<readonly number[]>([]);
+/** 내 스크립트 — 전체를 이어 읽고, 문장을 누르면 그 문장만. */
+function ScriptScreen({ ui, script, ko, part, onLine, onDelete }: { ui: UICopy; script: MyScript; ko: boolean; part: (index: number) => string; onLine: (index: number) => void; onDelete: () => void }) {
   const { lines } = script;
   /** 앞줄과 자리(시작·이어 가기…)가 달라지는 줄 앞에만 제목. */
   const places = placesOf(lines);
@@ -543,24 +532,16 @@ function ScriptScreen({ ui, script, ko, part, onLine, onDelete, onPractice }: { 
   return (
     <>
       {script.question ? <Asked ui={ui} text={script.question} /> : null}
-      <Tabs name={ui.opicMyScript} value={outline ? 1 : 0} onPick={(id) => { setOutline(id === 1); setShown([]); }} options={[{ id: 0, name: ui.opicWhole }, { id: 1, name: ui.opicOutline }]} />
-      {outline ? null : <TTSButton text={lines.map((line) => line.en).join(" ")} lang={EXAM_SPEECH} ariaLabel={ui.listen} className="self-start" />}
+      <TTSButton text={lines.map((line) => line.en).join(" ")} lang={EXAM_SPEECH} ariaLabel={ui.listen} className="self-start" />
       <ol className={rows}>
         {lines.map((line, index) => (
           <li key={index} className="flex flex-col">
             {placeName(index) ? <h2 className="px-1 pt-3 text-note font-semibold text-slate-300">{placeName(index)}</h2> : null}
-            {outline ? (
-              <button type="button" data-study-cue={index} aria-expanded={shown.includes(index)} onClick={() => setShown(shown.includes(index) ? shown.filter((one) => one !== index) : [...shown, index])} className="flex min-h-11 items-center px-1 py-2 text-start text-chat text-ink">
-                <span lang="en" dir="ltr" className="leading-relaxed">{shown.includes(index) ? line.en : cueOf(line.en)}</span>
-              </button>
-            ) : (
-              <Row en={line.en} ko={ko ? line.ko : undefined} index={index} onOpen={() => onLine(index)} />
-            )}
+            <Row en={line.en} ko={ko ? line.ko : undefined} index={index} onOpen={() => onLine(index)} />
           </li>
         ))}
       </ol>
       <button type="button" data-study-delete onClick={onDelete} className="min-h-11 self-start px-1 text-note font-semibold text-bad">{ui.delete}</button>
-      {onPractice ? <Bottom><button type="button" data-study-practice onClick={() => onPractice(script.kind)} className={`flex-1 ${main}`}>{ui.opicTryType}</button></Bottom> : null}
     </>
   );
 }

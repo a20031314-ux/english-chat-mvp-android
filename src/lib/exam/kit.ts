@@ -29,8 +29,8 @@ export type ExamKit = {
   Mock?: (props: ExamScreen) => ReactNode;
   /** 모의고사와 여럿 고르기가 유료인가 — 무료에게는 자물쇠를 보이고, 누르면 요금제 화면. */
   locks?: true;
-  /** 스크립트 공부. onPractice = 그 유형 풀기로. */
-  Study?: (props: ExamScreen & { onPractice: (typeId: string) => void }) => ReactNode;
+  /** 스크립트 공부. */
+  Study?: (props: ExamScreen) => ReactNode;
   /** 지난 결과. */
   Past: (props: ExamScreen) => ReactNode;
 };

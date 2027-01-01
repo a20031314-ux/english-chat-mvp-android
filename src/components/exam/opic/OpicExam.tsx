@@ -573,8 +573,8 @@ export const opicKit: ExamKit = {
   Mock: function Mock(props) {
     return <OpicExam {...props} entry={{ at: "mock" }} />;
   },
-  Study: function StudyScreen({ onPractice, ...props }) {
-    return <Study {...props} onPractice={onPractice} />;
+  Study: function StudyScreen(props) {
+    return <Study {...props} />;
   },
   Past: function Past(props) {
     return <OpicExam {...props} entry={{ at: "past" }} />;

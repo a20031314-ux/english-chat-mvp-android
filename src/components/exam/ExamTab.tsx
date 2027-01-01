@@ -136,7 +136,7 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
       {screen?.at === "types" ? <TypeMap {...props} groups={upcoming ? kit.groups : readyGroups(kit.groups)} onPick={(typeId) => setScreen({ at: "practice", typeId })} onMany={Pick ? () => setScreen({ at: "many" }) : undefined} locked={locked} /> : null}
       {screen?.at === "many" && Pick ? <Pick {...props} onClose={() => setScreen({ at: "types" })} /> : null}
       {screen?.at === "practice" ? <Practice {...props} itemId={screen.itemId} typeId={screen.typeId} onClose={back} /> : null}
-      {screen?.at === "study" && Study ? <Study {...props} onPractice={(typeId) => setScreen({ at: "practice", typeId })} /> : null}
+      {screen?.at === "study" && Study ? <Study {...props} /> : null}
       {screen?.at === "mock" && Mock ? <Mock {...props} /> : null}
       {screen?.at === "past" ? <Past {...props} /> : null}
     </>
