@@ -36,8 +36,8 @@
 │
 ├ 시험 exam(영어만) ─ exam/ExamTab — 첫 화면은 시험마다 정사각형 카드 한 줄(lib/exams.ts 목록·이름·열림) → 고른 시험의 ExamKit(lib/exam/kit.ts, ExamTab KITS에 등록 — 토익·토플은 lib/exam/items.ts 문제 — 자료 toeic.json·toefl.json, 소리·사진 public/exam/<시험>/, 오픽은 opic/OpicExam)
 │          ├ 지금 풀 문제 카드(kit.next) → Practice 전체 화면(exam/ItemPractice — 한 문장 문제는 QuestionView, 지문·소리·단어 완성은 exam/SetQuestion, 지문 하나는 끝까지 이어 풀고 다섯 문제가 넘으면 끝 화면 ✓·✗)
-│          │    답한 뒤: 근거 칠하기와 주석(lib/exam/notes.ts pieces — proof·notes, exam/NoteTag → 사전 시트·소재 수업) · 칠한 문장 → exam/SentenceLayer(exam/SentenceScreen SentenceBody — 뜻·듣기·따라 말하기·분석)
-│          ├ 목표 범위(kit.goal이 있는 시험만 — 지금 TOEIC, 연필로 700·900·990점 고르기 points.ts goalScore examGoal.v1.<시험> 이 폰) → exam/GoalScreen [문제 유형 | 단어](확실히 익힌 수 · 항목 목록은 lib/exam/points.ts · 단어는 lib/exam/words.ts → exam/WordPractice, examWords.v1.<시험>, 계정 열쇠 k:) → 지금 물을 것만 Practice(lib/exam/mastery.ts goalUnit, examPoints.v1.<시험>, 계정 열쇠 p:)
+│          │    답한 뒤: 근거 칠하기와 주석, 틀리면 그 항목의 문법 카드 📕(lib/exam/notes.ts pieces — proof·notes, exam/NoteTag → 사전 시트·소재 수업) · 칠한 문장 → exam/SentenceLayer(exam/SentenceScreen SentenceBody — 뜻·듣기·따라 말하기·분석)
+│          ├ 목표 범위(kit.goal이 있는 시험만 — 지금 TOEIC, 연필로 700·900·990점 고르기 points.ts goalScore examGoal.v1.<시험> 이 폰) → exam/GoalScreen [문제 유형 | 단어](확실히 익힌 수 · 항목 목록은 lib/exam/points.ts, 누르면 문법 카드 grammarBook/en.ts grammarOfPoint → openLesson · 단어는 lib/exam/words.ts → exam/WordPractice, examWords.v1.<시험>, 계정 열쇠 k:) → 지금 물을 것만 Practice(lib/exam/mastery.ts goalUnit, examPoints.v1.<시험>, 계정 열쇠 p:)
 │          ├ 유형별 학습 → exam/TypeMap 유형 구조도(kit.groups) → 그 유형만 Practice
 │          ├ 스크립트(kit.Study — 오픽만)
 │          ├ 실전 모의고사(kit.Mock이 있는 시험만 · kit.locks면 무료에는 🔒 → 요금제 창)
