@@ -60,8 +60,8 @@
 │          한 번 학습한 것과 때: lib/studied.ts(studied.v1, 계정 열쇠 d:) — 푼 문제·모의고사·스크립트·영상·글·통화 상황·퀴즈 장부가 남기고, 화면은 useStudied로 읽고 날짜는 studiedDay. 전 기록에서 가져오기는 exam/studiedBefore.ts
 │          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(목표 범위 화면과 분석한 모의고사만)
 │
-├ 영상 학습 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 영상(scenePlace.v1 이 폰) · [장면 | 표현] 묶음 카드(scenes.ts GROUPS·clips.json, 배치·제목은 scripts/scenes/list.json) → 묶음의 영상 목록(Plain + ClipRow, 본 영상 ✓ = scenePlace.v1 seen)
-│          └ ScenePlayer 전체 화면(public/scenes/<편>-<번호>.json, 영상은 VOA 서버, yt-는 YouTube 플레이어 scenes/YouTubeVideo) — 영상 + 대사 한 화면: 줄 누르기 = 그 줄만(spanOf) + 표현 설명·반복·책갈피(저장한 단어 vocabulary.ts SavedLine at "scene" → MY에서 openScene으로 그 줄에), 영상 누르기 = 이어 보기(restFrom), [번역](sceneKorean.v1)
+├ 영상 학습 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 영상(scenePlace.v1 이 폰) · 분야마다 묶음 카드 한 줄(관용 표현이 맨 끝, scenes.ts PURPOSES·GROUPS·clips.json, 배치·제목은 scripts/scenes/list.json) → 묶음의 영상 목록(Plain + ClipRow, 본 영상 ✓ = scenePlace.v1 seen)
+│          └ ScenePlayer 전체 화면(public/scenes/<편>-<번호>.json, 영상은 VOA 서버, yt-는 YouTube 플레이어 scenes/YouTubeVideo) — 영상 + 대사 한 화면: 줄 누르기 = 그 줄만(spanOf) + 접혀 있던 해석·표현 설명·반복·책갈피(저장한 단어 vocabulary.ts SavedLine at "scene" → MY에서 openScene으로 그 줄에), 영상 누르기 = 이어 보기(restFrom)
 │               끝: 그 상황의 통화(json의 c = scripts/scenes/talk.txt → talk.py, callScene → startCall scene) · 다음 영상
 │          자료는 scripts/scenes/build.py(1분 안팎으로 자르기, 해석·표현 설명은 scripts/scenes/ko/)·minute.py(관용 표현 em-, 원본 minute.txt)·yt.py(YouTube CC BY yt-, 원본 yt.txt·yt-sources.json)·stills.py(그림)로 만든다.
 │

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { CAST_LIMITS } from "../roleplay/cast.ts";
-import { callScene, cleanPlace, CLIPS, GROUPS, lineAt, nextClip, piecesOf, PURPOSES, readKorean, restFrom, spanOf, stillOf, together, writeKorean, type ClipData } from "./scenes.ts";
+import { callScene, cleanPlace, CLIPS, GROUPS, lineAt, nextClip, piecesOf, PURPOSES, restFrom, spanOf, stillOf, together, type ClipData } from "./scenes.ts";
 
 const root = new URL("../../../public", import.meta.url).pathname;
 const all = new Map(CLIPS.map((clip) => [clip.id, JSON.parse(readFileSync(`${root}/scenes/${clip.id}.json`, "utf8")) as ClipData]));
@@ -96,26 +96,6 @@ test("다음 영상은 같은 묶음 → 같은 분야 → 전체의 안 본 것
   assert.deepEqual(cleanPlace({ id: "9-99-1", seen: ["9-99-1", "1-17-1", "1-17-1", 3] }), { id: "1-01-1", seen: ["1-17-1"] });
   // 첫 판(2026-12-31)이 남긴 모양 — 처음부터.
   assert.deepEqual(cleanPlace({ ep: "1-17", scene: 2, seen: { "1-17": [0] } }), { id: "1-01-1", seen: [] });
-});
-
-test("해석 켜짐이 기본 — 끄면 저장되고, 저장소가 막혀도 켜짐으로 이어 감", () => {
-  const before = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
-  const kept = new Map<string, string>();
-  const storage = (get: () => unknown) => Object.defineProperty(globalThis, "localStorage", { configurable: true, get });
-  try {
-    storage(() => ({ getItem: (key: string) => kept.get(key) ?? null, setItem: (key: string, value: string) => void kept.set(key, value) }));
-    assert.equal(readKorean(), true);
-    writeKorean(false);
-    assert.equal(readKorean(), false);
-    storage(() => {
-      throw new Error("SecurityError");
-    });
-    writeKorean(false);
-    assert.equal(readKorean(), true);
-  } finally {
-    if (before) Object.defineProperty(globalThis, "localStorage", before);
-    else delete (globalThis as { localStorage?: unknown }).localStorage;
-  }
 });
 
 test("대화 영상마다 통화 상황이 있고, 그 안에 영상의 말을 쓰는 목표가 들어감", () => {
