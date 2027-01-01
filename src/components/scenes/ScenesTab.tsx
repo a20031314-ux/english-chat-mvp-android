@@ -15,7 +15,7 @@ import { CLIPS, clipOf, GROUPS, openClip, PURPOSES, readPlace, stillOf, type Gro
 export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
   const [place, setPlace] = useState(readPlace);
   const [open, setOpen] = useState<string | null>(null);
-  const names: Record<Purpose, string> = { daily: ui.purposeDaily, solve: ui.purposeSolve, work: ui.purposeWork, travel: ui.selfUseTravel, interview: ui.purposeInterview };
+  const names: Record<Purpose, string> = { daily: ui.purposeDaily, solve: ui.purposeSolve, work: ui.purposeWork, travel: ui.selfUseTravel, interview: ui.purposeInterview, idiom: ui.notebookIdioms };
   const groupNames: Record<Group, string> = {
     home: ui.sceneGroupHome,
     clothes: ui.sceneGroupClothes,
@@ -41,6 +41,22 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
     sights: ui.sceneGroupSights,
     local: ui.sceneGroupLocal,
     interview: ui.purposeInterview,
+    nerves: ui.sceneIdiomNerves,
+    joy: ui.sceneIdiomJoy,
+    upset: ui.sceneIdiomUpset,
+    person: ui.sceneIdiomPerson,
+    relation: ui.sceneIdiomRelation,
+    talk: ui.sceneIdiomTalk,
+    trust: ui.sceneIdiomTrust,
+    know: ui.sceneIdiomKnow,
+    decide: ui.sceneIdiomDecide,
+    timing: ui.sceneIdiomTiming,
+    try: ui.sceneIdiomTry,
+    effort: ui.sceneIdiomEffort,
+    success: ui.sceneIdiomSuccess,
+    fail: ui.sceneIdiomFail,
+    trouble: ui.sceneIdiomTrouble,
+    money: ui.sceneIdiomMoney,
   };
   const close = () => {
     setOpen(null);
@@ -50,6 +66,13 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
   useEffect(() => onExamRecords((event) => (event === "synced" ? setPlace(readPlace()) : undefined)), []);
   const now = clipOf(place.id)!;
   const scroller = useRef<HTMLDivElement>(null);
+  const purposes = useRef<HTMLElement>(null);
+  // 보던 분야가 줄 끝에 있으면 처음부터 보이게 옆으로 민다.
+  useEffect(() => {
+    const nav = purposes.current!.getBoundingClientRect();
+    const on = purposes.current!.querySelector("[aria-pressed=true]")!.getBoundingClientRect();
+    purposes.current!.scrollBy({ left: on.left + on.width / 2 - nav.left - nav.width / 2 });
+  }, []);
   const [purpose, setPurpose] = useState<Purpose>(now.purpose);
   // 연 영상이 다음에 이어 볼 영상.
   const start = (id: string) => {
@@ -76,7 +99,7 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
           </button>
 
           <div className="flex flex-col gap-6">
-            <nav className="sticky top-0 z-10 flex gap-6 overflow-x-auto border-b border-line bg-canvas px-4">
+            <nav ref={purposes} className="sticky top-0 z-10 flex gap-6 overflow-x-auto border-b border-line bg-canvas px-4">
               {PURPOSES.map((id) => (
                 <button
                   key={id}

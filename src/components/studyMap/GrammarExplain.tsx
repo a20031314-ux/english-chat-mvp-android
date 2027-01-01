@@ -18,16 +18,16 @@ export function GrammarExplain({ page, ui, language }: { page: GrammarLesson; ui
   return (
     <>
       <section data-grammar-rule>
-        <h3 className="text-meta font-semibold text-slate-400">{ui.aboutMeaning}</h3>
-        <p dir="auto" className="mt-0.5 text-note text-ink">
+        <h3 className="text-note font-semibold text-slate-400">{ui.aboutMeaning}</h3>
+        <p dir="auto" className="mt-1 text-chat text-ink">
           {page.rule}
         </p>
       </section>
       <section data-grammar-forms>
-        <h3 className="text-meta font-semibold text-slate-400">{ui.insightPattern}</h3>
-        <ul className="mt-1 flex flex-col gap-1">
+        <h3 className="text-note font-semibold text-slate-400">{ui.insightPattern}</h3>
+        <ul className="flex flex-col">
           {page.forms.map((row, at) => (
-            <li key={at} className="flex flex-wrap items-baseline gap-x-2 rounded-xl bg-white/[0.04] px-3 py-1.5">
+            <li key={at} className="flex flex-wrap items-baseline gap-x-2 border-b border-line py-2 last:border-b-0">
               <span dir="auto" className="text-chat text-slate-300">
                 {row.from}
               </span>
@@ -35,36 +35,36 @@ export function GrammarExplain({ page, ui, language }: { page: GrammarLesson; ui
               <span dir="auto" className="text-chat font-semibold text-status-learned">
                 {row.to}
               </span>
-              <span dir="auto" className="min-w-0 basis-full text-meta text-slate-400 sm:basis-auto">
+              <span dir="auto" className="basis-full text-note text-slate-400">
                 {row.note}
               </span>
             </li>
           ))}
         </ul>
         {page.exceptions?.trim() ? (
-          <p dir="auto" className="mt-1 text-note text-slate-300">
-            ⚠ {page.exceptions}
+          <p dir="auto" className="mt-2 text-chat text-slate-300">
+            {page.exceptions}
           </p>
         ) : null}
       </section>
       <section data-grammar-usage>
-        <h3 className="text-meta font-semibold text-slate-400">{ui.aboutUsage}</h3>
-        <p dir="auto" className="mt-0.5 text-note text-slate-200">
+        <h3 className="text-note font-semibold text-slate-400">{ui.aboutUsage}</h3>
+        <p dir="auto" className="mt-1 text-chat text-slate-200">
           {page.usage}
         </p>
       </section>
       {page.mistakes.length ? (
         <section data-grammar-mistakes>
-          <h3 className="text-meta font-semibold text-slate-400">{ui.lessonMistakes}</h3>
-          <ul className="mt-1 flex flex-col gap-1.5">
+          <h3 className="text-note font-semibold text-slate-400">{ui.lessonMistakes}</h3>
+          <ul className="flex flex-col">
             {page.mistakes.map((one, at) => (
-              <li key={at} className="rounded-xl bg-white/[0.06] px-3 py-2">
+              <li key={at} className="border-b border-line py-2 last:border-b-0">
                 <span dir="auto" className="block text-chat">
                   <SaidWithMistakes said={one.wrong} right={one.right} />
                   <span className="mx-1.5 text-slate-500">→</span>
                   <span className="text-status-learned">{one.right}</span>
                 </span>
-                <span dir="auto" className="mt-0.5 block text-meta text-slate-400">
+                <span dir="auto" className="mt-0.5 block text-note text-slate-400">
                   {one.why}
                 </span>
               </li>
@@ -74,7 +74,7 @@ export function GrammarExplain({ page, ui, language }: { page: GrammarLesson; ui
       ) : null}
       {frames.length ? (
         <section data-grammar-frames>
-          <h3 className="flex items-center gap-1.5 text-meta font-semibold text-slate-400"><PartMark part="frame" />{ui.framesTitle}</h3>
+          <h3 className="flex items-center gap-1.5 text-note font-semibold text-slate-400"><PartMark part="frame" />{ui.framesTitle}</h3>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {frames.map((frame) => (
               <button

@@ -8,7 +8,7 @@ import { ExamFrame, NextButton, Plain, PlainButton } from "@/components/exam/opi
 import { Announce, BeginScreen, RelevelScreen, SetsScreen, SurveyScreen } from "@/components/exam/opic/Mock";
 import { QuestionScreen } from "@/components/exam/opic/QuestionScreen";
 import { ResultScreen, ScriptAdvice, baseKindName, kindName } from "@/components/exam/opic/Result";
-import { DeviceScreen, LevelScreen } from "@/components/exam/opic/Setup";
+import { DeviceScreen, LevelButton, LevelScreen } from "@/components/exam/opic/Setup";
 import { Study } from "@/components/exam/opic/Study";
 import { GoRow, IconButton } from "@/components/Controls";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
@@ -17,8 +17,9 @@ import type { UICopy } from "@/lib/copy";
 import type { OpicAccess } from "@/lib/exam/opic/access";
 import { gradeRange } from "@/lib/exam/opic/analysis";
 import { OpicLimit, OpicPaid, analyzeAttempt, compareAgain, hear, loadAccess, loadWeights, weightsNow } from "@/lib/exam/opic/client";
-import { isDrillKind, levelOf, OPIC_GROUPS, oneOf, pickMany, pickOne } from "@/lib/exam/opic/kit";
-import type { Level, Question } from "@/lib/exam/opic/question";
+import { fitLevel, isDrillKind, levelOf, levelsFor, OPIC_GROUPS, oneOf, pickMany, pickOne } from "@/lib/exam/opic/kit";
+import { chooseLevel, chosenLevel, levelName } from "@/lib/exam/opic/levels";
+import { LEVELS, type Level, type Question } from "@/lib/exam/opic/question";
 import { byDay } from "@/lib/exam/days";
 import type { ExamKit, ExamNext, ExamScreen } from "@/lib/exam/kit";
 import { drillKindOf, type DrillKind, type DrillPick } from "@/lib/exam/opic/drill";
@@ -52,9 +53,7 @@ type Screen =
   | { at: "sets" }
   | { at: "survey" }
   | { at: "drill"; start: DrillPick; weights: Weights }
-  /** by가 있으면 모의고사, drill이 있으면 연습. */
   | { at: "level"; by: MockBy }
-  | { at: "level"; drill: { pick: DrillPick; weights: Weights } }
   | { at: "device"; level: Level; by: MockBy }
   | { at: "sample"; level: Level; by: MockBy }
   | { at: "begin"; level: Level; by: MockBy }
@@ -69,12 +68,15 @@ type Screen =
 
 type Work = null | "busy" | "failed" | "limit" | "paid";
 
-/** 카드에 보인 문항 — 풀기 전까지 바뀌지 않고, 누르면 이 문항이 나온다. */
+/** 카드에 보인 문항 — 풀거나 난이도를 바꾸기 전까지 바뀌지 않고, 누르면 이 문항이 나온다. */
 let held: Question | null = null;
+let heldLevel: Level | null = null;
 
 async function opicNext(): Promise<ExamNext> {
   const attempts = await loadAttempts();
-  if (!held || attempts.some((one) => one.answers.some((answer) => answer.question.id === held!.id))) held = pickOne(attempts, weightsNow());
+  const level = levelOf(attempts);
+  if (!held || heldLevel !== level || attempts.some((one) => one.answers.some((answer) => answer.question.id === held!.id))) held = pickOne(attempts, weightsNow());
+  heldLevel = level;
   return { itemId: held.id, typeId: drillKindOf(held.id)! };
 }
 
@@ -193,15 +195,21 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   /** 한 문제 — given이 없으면 그 유형에서 고른다. */
   const beginOne = (list: readonly Attempt[], given: Question | null = null) => {
     const kind = entry.at === "one" ? entry.kind : undefined;
-    beginDrill(levelOf(list), oneOf(kind), [given ?? pickOne(list, weightsNow(), kind)]);
+    beginDrill(fitLevel(oneOf(kind), levelOf(list), weightsNow()), oneOf(kind), [given ?? pickOne(list, weightsNow(), kind)]);
   };
   /** 한 문제를 마친 뒤의 다음 문제 — 유형별 학습에서 골랐으면 그 고른 것 안에서. */
   const nextOne = entry.at === "one" || entry.at === "many" ? () => {
     const drill = entry.at === "many" ? latest.current?.drill : undefined;
     if (!drill) return beginOne(attempts ?? []);
-    const level = levelOf(attempts ?? []);
+    const level = fitLevel(drill, levelOf(attempts ?? []), weightsNow());
     beginDrill(level, drill, pickMany(drill, level, attempts ?? [], weightsNow()));
   } : undefined;
+
+  /** 한 문제의 난이도를 바꾸면 그 난이도의 다른 문제로. */
+  const relevelOne = (level: Level) => {
+    chooseLevel(level);
+    nextOne?.();
+  };
 
   const openMock = (level: Level, plan: MockPlan, mock: Omit<NonNullable<Attempt["mock"]>, "relevel">) => {
     const at = Date.now();
@@ -358,9 +366,10 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     goHome();
   };
 
-  const pickLevel = (level: Level, drill: { pick: DrillPick; weights: Weights }) => {
-    if (access?.paid && access.left < drill.pick.count) return fewLeft(access.left);
-    beginDrill(level, drill.pick, pickMany(drill.pick, level, attempts ?? [], drill.weights));
+  const startDrill = (level: Level, pick: DrillPick, table: Weights) => {
+    if (!paid) return needsPlan(ui.examTypes);
+    if (access?.paid && access.left < pick.count) return fewLeft(access.left);
+    beginDrill(level, pick, pickMany(pick, level, attempts ?? [], table));
   };
 
   const total = attempt?.answers.length ?? 0;
@@ -368,9 +377,14 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   let body: ReactNode;
   if (screen.at === "drill") {
     const { weights: table, start } = screen;
+    const level = levelOf(attempts ?? []);
+    const setLevel = (next: Level) => {
+      chooseLevel(next);
+      setScreen({ ...screen });
+    };
     body = (
-      <Plain title={ui.examTypes} back={ui.guideClose} onBack={goHome}>
-        <DrillSetup ui={ui} locked={!paid} onOne={(kind) => beginDrill(levelOf(attempts ?? []), oneOf(kind), [pickOne(attempts ?? [], table, kind)])} start={start} level={levelOf(attempts ?? [])} weights={table} onNext={(pick) => (paid ? setScreen({ at: "level", drill: { pick, weights: table } }) : needsPlan(ui.examTypes))} />
+      <Plain title={ui.examTypes} back={ui.guideClose} onBack={goHome} actions={<LevelButton ui={ui} level={level} levels={LEVELS} onPick={setLevel} />}>
+        <DrillSetup ui={ui} locked={!paid} onOne={(kind) => beginDrill(level, oneOf(kind), [pickOne(attempts ?? [], table, kind)])} start={start} level={level} weights={table} onNext={(pick) => startDrill(level, pick, table)} />
       </Plain>
     );
   } else if (screen.at === "sets") {
@@ -382,7 +396,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   } else if (screen.at === "survey") {
     body = <SurveyScreen ui={ui} start={attempts?.find((one) => one.mock && !one.mock.set)?.mock?.survey ?? []} onDone={(survey) => setScreen({ at: "level", by: { survey } })} onClose={goHome} />;
   } else if (screen.at === "level") {
-    body = <LevelScreen ui={ui} least={"by" in screen && "set" in screen.by ? 3 : 1} start={attempts?.[0]?.level ?? null} onPick={(level) => ("drill" in screen ? pickLevel(level, screen.drill) : setScreen({ at: "device", level, by: screen.by }))} onClose={goHome} />;
+    body = <LevelScreen ui={ui} least={"set" in screen.by ? 3 : 1} start={chosenLevel() ?? attempts?.[0]?.level ?? null} onPick={(level) => { chooseLevel(level); setScreen({ at: "device", level, by: screen.by }); }} onClose={goHome} />;
   } else if (screen.at === "device") {
     const { level, by } = screen;
     body = <DeviceScreen ui={ui} onReady={() => setScreen({ at: "sample", level, by })} onClose={goHome} />;
@@ -414,6 +428,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
         total={one ? undefined : total}
         title={one ? kindName(ui, attempt, 0) : `Question ${screen.index + 1} of ${total}`}
         endAt={endAt ?? undefined}
+        level={attempt.mock ? undefined : one ? <LevelButton light ui={ui} level={attempt.level} levels={levelsFor(attempt.drill ?? oneOf(), weightsNow())} onPick={relevelOne} /> : <span dir="ltr" className="px-2 text-chat font-semibold">{levelName(attempt.level)}</span>}
         onNext={(recording, timeUp) => answered(screen.index, recording, timeUp)}
         onClose={() => (one ? goHome() : setAsking(true))}
       />

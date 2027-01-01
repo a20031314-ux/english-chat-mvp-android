@@ -115,7 +115,7 @@ function Page({ ui, locale, language, tutor, canCall, onClose }: { ui: UICopy; l
         ) : null}
       </Plain>
       {edit ? <TutorMaker locale={locale} lang={language} tutor={tutor} only={edit} onClose={() => setEdit(null)} onSaved={() => setEdit(null)} /> : null}
-      {scenes ? <TutorScenes locale={locale} tutor={tutor} onClose={() => setScenes(false)} onCall={(scene, twist) => call({ scene, twist })} /> : null}
+      {scenes ? <TutorScenes ui={ui} locale={locale} tutor={tutor} onClose={() => setScenes(false)} onCall={(scene, twist) => call({ scene, twist })} /> : null}
     </FullScreenLayer>
   );
 }

@@ -50,6 +50,8 @@ export const OPENAI_TEXT_DEFAULTS = {
   newsPick: "gpt-6-luna",
   newsWrite: "gpt-5.6-terra",
   newsJudge: "gpt-5.6-terra",
+  wordGrow: "gpt-6-luna",
+  wordGrowJudge: "gpt-5.6-terra",
 } as const;
 
 export type TextTask = keyof typeof OPENAI_TEXT_DEFAULTS;
@@ -111,6 +113,9 @@ export const DEFAULT_ROUTES: Partial<Record<TextTask, string>> = {
   newsPick: HAIKU,
   newsWrite: SONNET,
   newsJudge: SONNET,
+  // 새 글의 단어를 사전에 저절로(2027-01-01 사용자, server/wordGrow.ts): 카드 쓰기 Haiku, 모두가 오래 보는 카드의 검사는 Sonnet.
+  wordGrow: HAIKU,
+  wordGrowJudge: SONNET,
   learnerRead: HAIKU,
   ask: HAIKU,
   roleplayReview: SONNET,

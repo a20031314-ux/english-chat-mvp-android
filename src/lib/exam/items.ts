@@ -2,6 +2,7 @@ import type { QuizQuestion } from "../curriculum/quiz.ts";
 import { hash, rng, shuffled } from "../curriculum/quiz.ts";
 import type { ExamGroup } from "./kit.ts";
 import { markRecords, tellExamRecords } from "./marks.ts";
+import { noteAllStudied } from "../studied.ts";
 import type { Explain } from "./notes.ts";
 import toeic from "./toeic.json" with { type: "json" };
 import toefl from "./toefl.json" with { type: "json" };
@@ -114,6 +115,7 @@ function writeSolved(exam: ItemExam, solved: readonly Solved[]): void {
 
 export function noteSolved(exam: ItemExam, id: string, right: boolean, at = Date.now()): void {
   writeSolved(exam, [{ id, right, at }, ...readSolved(exam)]);
+  noteAllStudied([{ kind: "item", id: `${exam}:${id}`, at }]);
   tellExamRecords("local");
 }
 

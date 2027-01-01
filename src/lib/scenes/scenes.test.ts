@@ -8,7 +8,8 @@ const all = new Map(CLIPS.map((clip) => [clip.id, JSON.parse(readFileSync(`${roo
 const hangul = /\p{Script=Hangul}/u;
 
 test("영상 자료 — 1분 안팎, 그림이 있고 시간·표현 자리가 맞고 모든 줄에 해석이 있음", () => {
-  assert.equal(CLIPS.length, 245);
+  assert.equal(CLIPS.filter((clip) => clip.purpose !== "idiom").length, 245);
+  assert.equal(CLIPS.filter((clip) => clip.id.startsWith("em-") && clip.purpose === "idiom").length, 208);
   assert.equal(readdirSync(`${root}/scenes/s`).length, CLIPS.length);
   for (const clip of CLIPS) {
     const data = all.get(clip.id)!;
@@ -16,7 +17,8 @@ test("영상 자료 — 1분 안팎, 그림이 있고 시간·표현 자리가 �
     assert.match(data.video, /^https:\/\/voa-video\.voanews\.eu\/.+\.mp4$/);
     assert.ok(existsSync(root + stillOf(clip.id)), clip.id);
     const long = data.p.reduce((sum, [a, b]) => sum + b - a, 0);
-    assert.ok(long >= 24 && long < 100, `${clip.id} ${long}`);
+    // 관용 표현은 원본이 1분이고 앞 인사를 뺀다.
+    assert.ok(long >= (clip.purpose === "idiom" ? 20 : 24) && long < 100, `${clip.id} ${long}`);
     let last = 0;
     for (const line of data.lines) {
       assert.ok(line.k && line.k !== "-", `${clip.id} ${line.t}`);
@@ -36,6 +38,7 @@ test("묶음은 열넷까지, 같은 원본은 이어지고, 제목은 그 영�
   const plain = (text: string) => ` ${text.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean).join(" ")} `;
   CLIPS.forEach((clip, index) => {
     assert.ok(plain(all.get(clip.id)!.lines.map((line) => line.t).join(" ")).includes(plain(clip.say)), `${clip.id} ${clip.say}`);
+    if (clip.purpose === "idiom") return;
     const [film, part] = [clip.id.slice(0, 4), Number(clip.id.slice(5))];
     if (part > 1) assert.equal(CLIPS[index - 1]!.id, `${film}-${part - 1}`);
   });

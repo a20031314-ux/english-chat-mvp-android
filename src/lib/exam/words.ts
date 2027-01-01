@@ -1,6 +1,7 @@
 import { hash, pieceAt, pieceTwice, rng, shuffled } from "../curriculum/quiz.ts";
 import { loadBank, posGroup, type BankWord } from "../curriculum/vocabBank.ts";
 import { dictLinesOf, loadWordSentences, type SentenceBook } from "../curriculum/wordSentencesLoad.ts";
+import { noteAllStudied } from "../studied.ts";
 import type { Choice, ItemExam } from "./items.ts";
 import { markRecords } from "./marks.ts";
 import { dayAfter, type Level } from "./mastery.ts";
@@ -130,6 +131,7 @@ export function noteWord(exam: ItemExam, word: string, right: boolean, at = Date
   states[word] = advanceWord(states[word], right, at);
   writeWordStates(exam, states);
   markRecords([rowOf(exam, word)]);
+  noteAllStudied([{ kind: "word", id: word, at }]);
   return states;
 }
 

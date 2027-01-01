@@ -73,6 +73,8 @@ export const TASKS = {
   newsPick: { tier: "basic", openai: () => D.newsPick, about: "읽기 뉴스 자동 업데이트 — 기사가 맞는지, 주제·수준·문법" },
   newsWrite: { tier: "high", openai: () => D.newsWrite, about: "읽기 뉴스 자동 업데이트 — 문장마다 해석·낱말 뜻·주석(걸린 문장 다시 쓰기)" },
   newsJudge: { tier: "high", openai: () => D.newsJudge, about: "읽기 뉴스 자동 업데이트 — 해석 검사(원문과 해석만 보고)" },
+  wordGrow: { tier: "basic", openai: () => D.wordGrow, about: "새 글의 단어를 사전에 — 없는 낱말·표현의 뜻과 예문 쓰기" },
+  wordGrowJudge: { tier: "high", openai: () => D.wordGrowJudge, about: "새 글의 단어를 사전에 — 카드 검사(카드와 나온 문장만 보고)" },
 } satisfies Record<TextTask, { tier: Tier; openai: () => string; about: string }>;
 
 export type Task = keyof typeof TASKS;

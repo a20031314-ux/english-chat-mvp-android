@@ -8,6 +8,7 @@ import { expressionCards } from "@/lib/server/expressionCards";
 import { BANK_CHUNK, hasBank } from "@/lib/curriculum/vocabBank";
 import { cardsInUi, extraChunk, extraCount, searchWord } from "@/lib/server/wordExtras";
 import { requestUserId } from "@/lib/server/premiumRequest";
+import { grownCards } from "@/lib/server/wordGrowStore";
 import { wordSenses } from "@/lib/server/wordSenses";
 import { preparedCopy } from "@/lib/server/preparedCopy";
 
@@ -40,6 +41,11 @@ export async function GET(request: NextRequest) {
     if (!Number.isInteger(chunk) || chunk < 0 || chunk * BANK_CHUNK >= total) return jsonWithCors(request, { cards: [], total, size: BANK_CHUNK });
     const cards = await cardsInUi(language, await extraChunk(language, chunk), ui, () => void meterRequest(request, "wordCards"));
     return jsonWithCors(request, { cards, total, size: BANK_CHUNK });
+  }
+  // ?grown=1&from=n: 새 글에서 저절로 더해진 영어 카드(server/wordGrow.ts) — 앱이 가진 수 다음부터.
+  if (params.get("grown") === "1") {
+    const from = Number(params.get("from") ?? 0);
+    return jsonWithCors(request, await grownCards(Number.isInteger(from) && from > 0 ? from : 0));
   }
   // ?senses=<낱말>: 단어 사전 낱말의 여러 뜻(server/wordSenses.ts, 2026-11-06) — 처음 한 번만 모델(wordSenses op), 그 뒤엔 저장된 것.
   // ?prepared=1: 넣어 둔 문법·표현 문제의 뜻·까닭을 앱 언어로(server/preparedCopy.ts, 2026-11-06) — 학습 언어 × 앱 언어마다 처음 한 번만 모델.
