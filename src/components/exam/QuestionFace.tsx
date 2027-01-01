@@ -57,4 +57,4 @@ function Play({ call = false }: { call?: boolean }) {
 }
 
 /** 카드 머리의 아이콘 — 듣는 문제 · 지문을 읽는 문제 · 한 문장 문제. */
-export const faceIcon = (exam: ItemExam, item: ExamItem): LineIconName => (setOf(exam, item)?.audio ? "ear" : setOf(exam, item) ? "book" : "types");
+export const faceIcon = (exam: ItemExam, item: ExamItem): LineIconName => (setOf(exam, item)?.audio ? "ear" : setOf(exam, item) ? "passage" : "blank");

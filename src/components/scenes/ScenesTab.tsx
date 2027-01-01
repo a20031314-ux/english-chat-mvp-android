@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GoRow, LEARNED_TEXT, LearnedMark, ViewTabs } from "@/components/Controls";
+import { GoRow, LEARNED_TEXT, LearnedMark } from "@/components/Controls";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
@@ -10,13 +10,12 @@ import { ScenePlayer } from "@/components/scenes/ScenePlayer";
 import { onAppIntent, takeAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
 import { onExamRecords } from "@/lib/exam/marks";
-import { clipOf, clipsOf, GROUPS, openClip, readPlace, SCENE_PURPOSES, stillOf, type Clip, type Group, type Purpose } from "@/lib/scenes/scenes";
+import { clipOf, clipsOf, GROUPS, openClip, readPlace, PURPOSES, stillOf, type Clip, type Group, type Purpose } from "@/lib/scenes/scenes";
 import { studiedDay } from "@/lib/studied";
 import { useStudied } from "@/lib/useStudied";
 
 /**
- * 영상 학습 탭(영어만) — 맨 위 큰 그림 하나가 지금 볼 영상(보던 것, 없으면 첫 영상), 아래는 [장면 | 표현] 두 갈래(처음엔 보던 영상의 쪽).
- * 장면은 분야마다 묶음 카드 한 줄, 표현은 관용 표현 묶음 카드. 묶음을 누르면 그 안의 영상 목록.
+ * 영상 학습 탭(영어만) — 맨 위 큰 그림 하나가 지금 볼 영상(보던 것, 없으면 첫 영상), 아래는 분야마다 묶음 카드 한 줄(관용 표현도 분야 하나, 맨 끝). 묶음을 누르면 그 안의 영상 목록.
  * 제목은 그 영상에 나오는 말을 영어 그대로, 본 영상은 학습함 표시. 점수·개수·진척 표시는 두지 않는다.
  * onOld가 있으면(숨기기 전부터 구독 중인 사람) 맨 위 줄로 옛 영상 학습을 연다.
  */
@@ -70,7 +69,6 @@ export function ScenesTab({ ui, locale, onOld }: { ui: UICopy; locale: Locale; o
     money: ui.sceneIdiomMoney,
   };
   const now = clipOf(place.id)!;
-  const [side, setSide] = useState<"scenes" | "idiom">(now.purpose === "idiom" ? "idiom" : "scenes");
   // 계정에서 받은 것이 들어오면 다시 읽는다.
   useEffect(() => onExamRecords((event) => (event === "synced" ? setPlace(readPlace()) : undefined)), []);
   useEffect(
@@ -110,23 +108,16 @@ export function ScenesTab({ ui, locale, onOld }: { ui: UICopy; locale: Locale; o
             <span aria-hidden className="grid size-13 shrink-0 place-items-center rounded-full bg-act ps-1 text-heading text-white">▶</span>
           </span>
         </button>
-        <div className="sticky top-0 z-10 bg-canvas">
-          <ViewTabs big wide mark="scene-side" label={ui.homeTabVideo} value={side} onPick={setSide} tabs={[{ id: "scenes", name: ui.sceneSideScenes }, { id: "idiom", name: ui.partExpression }]} />
+        <div className="flex flex-col gap-8 pt-6">
+          {PURPOSES.map((purpose) => (
+            <section key={purpose} data-purpose={purpose} className="flex flex-col gap-3">
+              <h2 className="px-4 text-title font-bold text-ink">{names[purpose]}</h2>
+              <div className="flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 *:w-39 *:shrink-0 *:snap-start">
+                {GROUPS[purpose].map(groupCard)}
+              </div>
+            </section>
+          ))}
         </div>
-        {side === "idiom" ? (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-6 px-4 pt-5 sm:grid-cols-3">{GROUPS.idiom.map(groupCard)}</div>
-        ) : (
-          <div className="flex flex-col gap-8 pt-5">
-            {SCENE_PURPOSES.map((purpose) => (
-              <section key={purpose} data-purpose={purpose} className="flex flex-col gap-3">
-                <h2 className="px-4 text-title font-bold text-ink">{names[purpose]}</h2>
-                <div className="flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 *:w-39 *:shrink-0 *:snap-start">
-                  {GROUPS[purpose].map(groupCard)}
-                </div>
-              </section>
-            ))}
-          </div>
-        )}
         <div className="px-4">
           {/* 영상 학습 목록 맨 아래 네이티브 하나 — 영상을 보는 화면에는 없음. */}
           <NativeAdSlot feedId="scenes" slotKey="scenes-end" spaced />

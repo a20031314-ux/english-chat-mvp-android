@@ -173,7 +173,7 @@
       "format": "native",
       "perActiveDay": 0.8,
       "when": "any",
-      "what": "목록과 글의 끝(exam-past · read-end · dictionary) — 어림"
+      "what": "목록과 글의 끝(exam-past · read-end) — 어림"
     },
     {
       "format": "banner",

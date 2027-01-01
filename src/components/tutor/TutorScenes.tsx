@@ -72,7 +72,7 @@ export function TutorScenes({ ui, locale, tutor, onClose, onCall }: { ui: UICopy
         {typeof list === "string" ? (
           <div className="flex items-center gap-3">
             <p role="alert" className="min-w-0 flex-1 text-chat text-bad">{t[list]}</p>
-            {list === "offline" ? <IconButton name="again" label={t.scenes} onClick={() => { setList(null); setTries(tries + 1); }} /> : null}
+            {list === "offline" ? <IconButton name="refresh" label={t.scenes} onClick={() => { setList(null); setTries(tries + 1); }} /> : null}
           </div>
         ) : null}
         {Array.isArray(list) ? <div data-tutor-scenes={list.length}>{list.map((one) => <GoRow key={one.id} data-tutor-scene={one.id} learned={studied("scene", sceneStudyId(one), tutor.lang) ? ui.learnedMark : undefined} label={one.title} day={dayOf(one)} onClick={() => setPicked(one)} />)}</div> : null}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { IconButton } from "@/components/Controls";
+import { EXPRESSION_MARK, IconButton } from "@/components/Controls";
 import type { Pick } from "@/components/reading/Reader";
 import { Meaning } from "@/components/scenes/SceneParts";
 import { DictNotes } from "@/components/studyMap/DictNotes";
@@ -72,6 +72,7 @@ export function WordCard({ pick, line, part, ui, locale, onReady, onClose }: { p
   const note = pick.note === null ? null : line.n![pick.note]!;
   const word = found?.word ?? note?.[0] ?? pick.form;
   const senses = found?.senses ?? [];
+  const [start, end] = savedLine(line, pick, part).mark!;
   const key = vocabularyKey({ word, languageCode: "en" });
   const saved = entries.some((one) => vocabularyKey(one) === key && one.lines?.some((row) => row.text === line.t));
   const toggle = () => {
@@ -103,8 +104,13 @@ export function WordCard({ pick, line, part, ui, locale, onReady, onClose }: { p
       )}
       {note && locale === "ko" ? <p className="mt-1 text-note text-slate-300">{note[2]}</p> : null}
       <div className="mt-3 flex items-start gap-1 border-t border-line pt-2">
-        <div className="min-w-0 flex-1 py-2">
-          <Meaning text={line.t} ko={line.k} locale={locale} className="text-note text-slate-300" />
+        <div className="flex min-w-0 flex-1 flex-col gap-1 py-2">
+          <p dir="ltr" lang="en" data-word-line className="text-chat text-ink rtl:text-end">
+            {line.t.slice(0, start)}
+            <span className={EXPRESSION_MARK}>{line.t.slice(start, end)}</span>
+            {line.t.slice(end)}
+          </p>
+          <Meaning text={line.t} ko={line.k} locale={locale} className="text-note text-slate-400" />
         </div>
         <TTSButton text={line.t} lang="en-US" ariaLabel={ui.listen} />
       </div>

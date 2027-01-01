@@ -81,9 +81,13 @@ export const SURVEY: readonly (readonly SurveyGroup[])[] = [
         { id: "tv", name: "opicPickTv" },
         { id: "games", name: "opicPickGames" },
         { id: "sportsgames", name: "opicPickSportsgames" },
+        { id: "museum", name: "opicPickMuseum" },
+        { id: "bars", name: "opicPickBars" },
+        { id: "camping", name: "opicPickCamping" },
+        { id: "volunteer", name: "opicPickVolunteer" },
       ],
     },
-    { id: "hobby", title: "opicHobby", least: 1, options: [{ id: "music", name: "opicPickMusic" }, { id: "instrument", name: "opicPickInstrument" }, { id: "cooking", name: "opicPickCooking" }, { id: "reading", name: "opicPickReading" }] },
+    { id: "hobby", title: "opicHobby", least: 1, options: [{ id: "music", name: "opicPickMusic" }, { id: "instrument", name: "opicPickInstrument" }, { id: "cooking", name: "opicPickCooking" }, { id: "reading", name: "opicPickReading" }, { id: "pets", name: "opicPickPets" }] },
     {
       id: "exercise", title: "opicExercise",
       least: 1,
@@ -93,10 +97,11 @@ export const SURVEY: readonly (readonly SurveyGroup[])[] = [
         { id: "hiking", name: "opicPickHiking" },
         { id: "fitness", name: "opicPickFitness" },
         { id: "cycling", name: "opicPickCycling" },
+        { id: "sportplay", name: "opicPickSportplay" },
         { id: "no-exercise", name: "opicPickNone" },
       ],
     },
-    { id: "trips", title: "opicTrips", least: 1, options: [{ id: "domestic", name: "opicPickDomestic" }, { id: "abroad", name: "opicPickAbroad" }, { id: "staycation", name: "opicPickStaycation" }] },
+    { id: "trips", title: "opicTrips", least: 1, options: [{ id: "domestic", name: "opicPickDomestic" }, { id: "abroad", name: "opicPickAbroad" }, { id: "staycation", name: "opicPickStaycation" }, { id: "biztrip", name: "opicPickBiztrip" }] },
   ],
 ];
 
@@ -133,10 +138,10 @@ export function toggled(group: SurveyGroup, id: string, picks: readonly string[]
   return [...picks.filter((pick) => !clash.includes(pick)), id];
 }
 
-/** 설문에서 묶음 질문이 나올 수 있는 주제 — 사는 집은 늘, 직장은 일할 때만. */
+/** 설문에서 묶음 질문이 나올 수 있는 주제 — 사는 집은 늘, 직장은 일할 때만, 학교는 학생일 때만. */
 export function surveyTopics(picks: readonly string[]): string[] {
   const works = picks.some((pick) => ["job-company", "job-home", "job-teach"].includes(pick)) && !picks.includes("work-no");
-  return ["home", ...(works ? [WORK_TOPIC] : []), ...picks];
+  return ["home", ...(works ? [WORK_TOPIC] : []), ...(picks.includes("student-yes") ? ["school"] : []), ...picks];
 }
 
 /** 주제의 화면 이름 — 설문에서 고르는 것은 설문의 이름 그대로. */
@@ -144,6 +149,7 @@ export const TOPIC_NAME: Readonly<Record<string, keyof UICopy>> = {
   ...Object.fromEntries(SURVEY[3]!.flatMap((group) => group.options.map((option) => [option.id, option.name]))),
   home: "opicTopicHome",
   workplace: "opicTopicWorkplace",
+  school: "opicTopicSchool",
   family: "opicTopicFamily",
   food: "opicTopicFood",
   recycling: "opicTopicRecycling",
@@ -171,4 +177,9 @@ export const TOPIC_NAME: Readonly<Record<string, keyof UICopy>> = {
   calls: "opicTopicCalls",
   citycountry: "opicTopicCitycountry",
   environment: "opicTopicEnvironment",
+  hospital: "opicTopicHospital",
+  driving: "opicTopicDriving",
+  learning: "opicTopicLearning",
+  sns: "opicTopicSns",
+  neighborcountry: "opicTopicNeighborcountry",
 };

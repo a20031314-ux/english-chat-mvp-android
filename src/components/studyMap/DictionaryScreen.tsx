@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { GoRow, ViewTabs } from "@/components/Controls";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { DictionaryHits, DictionaryRow, DictionarySheet, useDictionary, useShortMeanings } from "@/components/studyMap/Dictionary";
 import { SearchFieldIcon } from "@/components/TabIcons";
 import { openLesson } from "@/lib/appIntents";
@@ -17,14 +16,14 @@ import { topicNames } from "@/lib/curriculum/topicNames";
 import { TOPICS, wordKey } from "@/lib/curriculum/vocabBank";
 
 /**
- * 사전 — 둘러보고 찾는 곳(사용자 2027-01-01 "표현, 문법도 사전에 추가해줘"). 단어 · 표현 · 문법 세 칸, 찾기 하나로 셋 다.
+ * 사전 — MY의 저장한 단어 칸에 펼쳐 둔, 둘러보고 찾는 자리(사용자 2027-01-01 "표현, 문법도 사전에 추가해줘"). 단어 · 표현 · 문법 세 칸, 찾기 하나로 셋 다.
  * 찾지 않아도 볼 수 있게 단어와 표현은 주제별, 문법은 종류별. 고른 줄은 목록 위에 겹쳐 열려, 닫으면 보던 자리 그대로다.
  * 한 번 학습한 줄에는 표시(curriculum/learned.ts). 개수·단계는 두지 않는다.
  */
 type Part = "word" | "phrase" | "grammar";
 type Group = { part: Part; id: string };
 
-export function DictionaryScreen({ ui, language, locale, onClose }: { ui: UICopy; language: string; locale: string; onClose: () => void }) {
+export function DictionaryBoard({ ui, language, locale }: { ui: UICopy; language: string; locale: string }) {
   const entries = useDictionary(language);
   const [part, setPart] = useState<Part>("word");
   const [group, setGroup] = useState<Group | null>(null);
@@ -48,47 +47,45 @@ export function DictionaryScreen({ ui, language, locale, onClose }: { ui: UICopy
   const openWord = (entry: DictEntry) => setWord(entry.word);
 
   return (
-    <FullScreenLayer>
-      {group ? (
-        <Plain title={group.part === "grammar" ? kinds[group.id as GrammarGroup] : topics[group.id as keyof typeof topics]} back={ui.guideClose} inner onBack={() => setGroup(null)}>
-          {group.part === "grammar" ? (
-            <GrammarRows ui={ui} language={language} locale={locale} group={group.id} />
-          ) : (
-            <WordRows ui={ui} language={language} locale={locale} entries={entries} phrases={group.part === "phrase"} topic={group.id} onWord={openWord} />
-          )}
-        </Plain>
+    <section data-dictionary className="flex flex-col gap-4">
+      <h3 className="text-title font-bold text-ink">{ui.dictionaryTitle}</h3>
+      <form role="search" className="relative" onSubmit={(event) => event.preventDefault()}>
+        <input
+          dir="auto"
+          data-dictionary-search
+          value={query}
+          aria-label={ui.dictionarySearch}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          onChange={(event) => setQuery(event.target.value)}
+          className="h-12 w-full rounded-xl bg-surface-raised pe-3 ps-10 text-chat text-ink outline-none"
+        />
+        <SearchFieldIcon />
+      </form>
+      {query.trim() ? (
+        <DictionaryHits ui={ui} language={language} locale={locale} entries={entries} query={query} onWord={openWord} />
       ) : (
-        <Plain title={ui.dictionaryTitle} back={ui.guideClose} onBack={onClose}>
-          <form role="search" className="relative" onSubmit={(event) => event.preventDefault()}>
-            <input
-              dir="auto"
-              data-dictionary-search
-              value={query}
-              aria-label={ui.dictionarySearch}
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              onChange={(event) => setQuery(event.target.value)}
-              className="h-12 w-full rounded-xl bg-surface-raised pe-3 ps-10 text-chat text-ink outline-none"
-            />
-            <SearchFieldIcon />
-          </form>
-          {query.trim() ? (
-            <DictionaryHits ui={ui} language={language} locale={locale} entries={entries} query={query} onWord={openWord} />
-          ) : (
-            <>
-              {tabs.length > 1 ? <ViewTabs label={ui.dictionaryTitle} value={part} tabs={tabs} onPick={setPart} mark="dictionary-tab" /> : null}
-              <div className="flex flex-col">
-                {rows.map((row) => <GoRow key={row.id} data-dictionary-group={row.id} label={row.name} onClick={() => setGroup({ part, id: row.id })} />)}
-              </div>
-              {/* 사전 첫 화면의 주제 목록 맨 아래 네이티브 하나. */}
-              <NativeAdSlot feedId="dictionary" slotKey="dictionary-end" spaced />
-            </>
-          )}
-        </Plain>
+        <>
+          {tabs.length > 1 ? <ViewTabs label={ui.dictionaryTitle} value={part} tabs={tabs} onPick={setPart} mark="dictionary-tab" /> : null}
+          <div className="flex flex-col">
+            {rows.map((row) => <GoRow key={row.id} data-dictionary-group={row.id} label={row.name} onClick={() => setGroup({ part, id: row.id })} />)}
+          </div>
+        </>
       )}
+      {group ? (
+        <FullScreenLayer>
+          <Plain title={group.part === "grammar" ? kinds[group.id as GrammarGroup] : topics[group.id as keyof typeof topics]} back={ui.guideClose} onBack={() => setGroup(null)}>
+            {group.part === "grammar" ? (
+              <GrammarRows ui={ui} language={language} locale={locale} group={group.id} />
+            ) : (
+              <WordRows ui={ui} language={language} locale={locale} entries={entries} phrases={group.part === "phrase"} topic={group.id} onWord={openWord} />
+            )}
+          </Plain>
+        </FullScreenLayer>
+      ) : null}
       {word ? <DictionarySheet ui={ui} language={language} locale={locale} word={word} back={false} onClose={() => setWord(null)} /> : null}
-    </FullScreenLayer>
+    </section>
   );
 }
 

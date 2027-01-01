@@ -5,19 +5,16 @@
  * 조각마다 헷갈리는 오답. 앱이 보낸 풀이 결과(문장·맞음·보기·고른 보기 — 학습자가 친 글 없음)로 셈을 올리고, 너무 쉬운 예문·아무도 안 고르는 오답은 빼며,
  * needGrow면 한 번 더 만든다. 하루 전체 성장은 DAILY_BUDGET번까지(넘으면 있는 것만 돌려줌). 앱 언어 뜻은 stageCopy.translated로 옮겨 둔다.
  *
- * 출시 초반 미리 채우기·고정(2026-11-01 사용자 "출시 초반에만 문장 생성을 하고 문장은행에 추가, 시스템이 잘 돌아갈 시 고정"):
- * - seedBanks: 예약 작업(/api/curriculum/qbank/seed, vercel.json)이 문장구조·단계 핵심 표현 열쇠를 14개 언어 1단계부터 차례로 비어 있는 것만 채운다
- *   — 사용자가 처음 풀 때 이미 문제은행 예문이 있게. 하루 성장 예산과 따로(SEED_PER_RUN), 다 돌면 멈춤.
- * - Vercel `QBANK_FROZEN=1`: 성장·미리 채우기 멈춤, 너무 쉬운 예문·안 골리는 오답도 안 뺌(지금 있는 것으로 고정). `QBANK_SEED=off`: 미리 채우기만 멈춤.
+ * 고정: Vercel `QBANK_FROZEN=1`이면 성장이 멈추고, 너무 쉬운 예문·안 골리는 오답도 안 뺌(지금 있는 것으로).
  */
 import { kvGetJson, kvIncrBy, kvSetJson } from "./kv.ts";
 import { completeChat } from "./llm.ts";
 import { getOpenAIClient } from "./openai.ts";
 import { textsFingerprint, translated } from "./stageCopy.ts";
-import { INTERFACE_LANGUAGE_LABELS, SUPPORTED_LEARNING_LANGUAGES } from "../learningLanguages.ts";
+import { INTERFACE_LANGUAGE_LABELS } from "../learningLanguages.ts";
 import { allFramesFor } from "../curriculum/frames.ts";
 import { ladderFor } from "../curriculum/stages/index.ts";
-import { acceptDecoy, acceptForms, acceptItem, applyResults, CAP, emptyEntry, needGrow, publicView, type BankDecoy, type BankEntry, type BankResult } from "../curriculum/qbankRules.ts";
+import { acceptDecoy, acceptForms, acceptItem, applyResults, CAP, emptyEntry, needGrow, publicView, type BankEntry, type BankResult } from "../curriculum/qbankRules.ts";
 import { allScriptsFor } from "../curriculum/stageScripts.ts";
 import { dictCount } from "./wordDict.ts";
 
@@ -339,90 +336,6 @@ export async function bankView(language: string, key: string, entry: BankEntry, 
   const whyMoved = whys.length ? await translated(whys, ui, uiName, `qbank:v1:why:${language}:${textsFingerprint(whys)}:${ui}`, onMake).catch(() => null) : null;
   const whyOf = new Map(whys.map((why, i) => [why, whyMoved?.[i] ?? ""]));
   return { ...view, items: view.items.map((item, i) => ({ ...item, ...(moved?.[i] ? { uiGloss: moved[i] } : {}), ...(item.why && whyOf.get(item.why) ? { uiWhy: whyOf.get(item.why) } : {}) })) };
-}
-
-/** 미리 채울 열쇠 — 단계 1부터, 단계마다 14개 언어의 문장구조 틀(f|) 다음 단계 핵심 표현(e|). 늘 같은 순서(커서로 이어 감). */
-export function seedKeys(): { language: string; key: string; stage: number }[] {
-  const out: { language: string; key: string; stage: number }[] = [];
-  const languages = SUPPORTED_LEARNING_LANGUAGES.map((one) => one.code);
-  for (let stage = 1; stage <= 5; stage += 1) {
-    for (const language of languages) {
-      for (const frame of allFramesFor(language)) if (frame.stage === stage) out.push({ language, key: `f|${frame.id}`, stage });
-      const step = (ladderFor(language)?.stages ?? []).find((one) => one.order === stage);
-      for (const expression of step?.expressions ?? []) out.push({ language, key: `e|${expression}`, stage });
-    }
-  }
-  // 문법 칸(g|)은 뒤에 붙인다 — 커서가 이어 가니 앞 순서를 바꾸지 않는다(사용자 2026-11-27 "문법 칸도 미리 채우기에" —
-  // 처음 푸는 사람·점검 사용자에게도 다음 회차 문장이 준비돼 같은 문장이 되풀이되지 않게).
-  for (let stage = 1; stage <= 5; stage += 1) {
-    for (const language of languages) {
-      const step = (ladderFor(language)?.stages ?? []).find((one) => one.order === stage);
-      (step?.grammar ?? []).forEach((_, index) => out.push({ language, key: `g|${stage}:${index}`, stage }));
-    }
-  }
-  return out;
-}
-
-/** 한 번 돌 때 문법 칸은 이만큼까지 — 만들기(Haiku) + 판정(Sonnet)이라 한 칸이 오래 걸린다(Vercel 300초). */
-export const SEED_GRAMMAR_PER_RUN = 6;
-
-export const SEED_PER_RUN = 30;
-const SEED_CURSOR = "qbank:v1:seed:cursor";
-
-/**
- * 한 번 돌 때 SEED_PER_RUN개까지 비어 있는(예문 없음) 열쇠를 채운다. 이미 예문이 있는 열쇠는 건너뛴다(모델 안 부름).
- * onMake는 모델을 부를 때마다(계량). 끝까지 돌면 done.
- */
-export async function seedBanks(onMake?: () => void, limit = SEED_PER_RUN, onJudge?: () => void): Promise<{ made: number; skipped: number; at: number; total: number; done: boolean; off?: string }> {
-  const keys = seedKeys();
-  if (bankFrozen()) return { made: 0, skipped: 0, at: 0, total: keys.length, done: false, off: "frozen" };
-  if (process.env.QBANK_SEED?.trim() === "off") return { made: 0, skipped: 0, at: 0, total: keys.length, done: false, off: "seed off" };
-  let at = (await kvGetJson<{ at: number }>(SEED_CURSOR).catch(() => null))?.at ?? 0;
-  let made = 0;
-  let skipped = 0;
-  let grammarMade = 0;
-  const day = today();
-  // 한 번에 너무 오래 걸리지 않게(Vercel 한도) — 모델 호출 limit번 또는 살펴본 열쇠 limit×20개까지.
-  while (at < keys.length && made < limit && made + skipped < limit * 20) {
-    const one = keys[at]!;
-    at += 1;
-    const storeKey = bankKey(one.language, one.key);
-    const entry = (await kvGetJson<BankEntry>(storeKey).catch(() => null)) ?? emptyEntry();
-    if (entry.items.some((item) => !item.off) || !targetOf(one.language, one.key)) {
-      skipped += 1;
-      continue;
-    }
-    if (one.key.startsWith("g|")) {
-      // 문법 칸: 앱이 키울 때와 같은 makeGrammar(판정 통과만), 한 번에 SEED_GRAMMAR_PER_RUN개 — 넘으면 커서를 되돌려 다음 번에.
-      if (grammarMade >= SEED_GRAMMAR_PER_RUN) {
-        at -= 1;
-        break;
-      }
-      onMake?.();
-      grammarMade += 1;
-      made += 1;
-      const grown = await makeGrammar(one.language, one.key, entry, onJudge).catch(() => null);
-      if (!grown?.items.length) continue;
-      const stage = grammarSlot(one.language, one.key)?.stage ?? one.stage;
-      await kvSetJson(storeKey, { ...entry, items: grown.items.map((item) => ({ ...item, s: stage, n: 0, r: 0 })), day, dayGrows: 1, grownAt: entry.served }, TTL_SECONDS).catch(() => undefined);
-      continue;
-    }
-    onMake?.();
-    const more = await makeMore(one.language, one.key, one.stage, entry).catch(() => null);
-    made += 1;
-    if (!more?.items.length) continue;
-    const slot = targetOf(one.language, one.key)!.piece;
-    const next: BankEntry = { ...entry, items: more.items.map((item) => ({ ...item, s: one.stage, n: 0, r: 0 })), decoys: { ...entry.decoys } };
-    const list: BankDecoy[] = [];
-    for (const decoy of more.decoys) if (acceptDecoy(slot, decoy, list) && !next.items.some((item) => item.t.toLocaleLowerCase().includes(decoy.toLocaleLowerCase()))) list.push({ d: decoy, n: 0, k: 0 });
-    next.decoys[slot] = list;
-    next.day = day;
-    next.dayGrows = 1;
-    next.grownAt = next.served;
-    await kvSetJson(storeKey, next, TTL_SECONDS).catch(() => undefined);
-  }
-  await kvSetJson(SEED_CURSOR, { at }, TTL_SECONDS).catch(() => undefined);
-  return { made, skipped, at, total: keys.length, done: at >= keys.length };
 }
 
 /**

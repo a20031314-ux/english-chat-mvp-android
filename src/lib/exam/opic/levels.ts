@@ -28,28 +28,28 @@ export function inExam(id: string, level: Level): boolean {
 }
 
 const SOFT: Partial<Record<Angle, string>> = {
-  D1: "home shows parks shopping cafes walking domestic beach fitness workplace hiking swimming cycling banks hotels restaurants library hair neighborhood",
+  D1: "home shows parks shopping cafes walking domestic beach fitness workplace hiking swimming cycling banks hotels restaurants library hair neighborhood school pets museum bars camping sportplay hospital",
   D2: "parks cafes staycation beach fitness gatherings library freetime family",
-  D3: "movies music cooking tv furniture phones chores food",
-  D4: "home shopping cafes music cooking domestic staycation beach hiking swimming tv games cycling weather internet restaurants clothes furniture phones freetime family food",
-  R1: "home movies parks cafes walking staycation beach fitness workplace hiking swimming tv games cycling instrument transport library phones freetime family",
-  R2: "movies parks shopping cafes music reading cooking walking domestic beach fitness hiking swimming tv games cycling instrument sportsgames transport health restaurants clothes chores library neighborhood freetime calls family food",
+  D3: "movies music cooking tv furniture phones chores food camping",
+  D4: "home shopping cafes music cooking domestic staycation beach hiking swimming tv games cycling weather internet restaurants clothes furniture phones freetime family food school bars sportplay",
+  R1: "home movies parks cafes walking staycation beach fitness workplace hiking swimming tv games cycling instrument transport library phones freetime family school pets museum bars camping",
+  R2: "movies parks shopping cafes music reading cooking walking domestic beach fitness hiking swimming tv games cycling instrument sportsgames transport health restaurants clothes chores library neighborhood freetime calls family food pets museum bars camping sportplay driving sns",
   P1: "movies parks cafes beach tv games cycling phones food",
-  P2: "movies parks shopping cafes walking beach fitness hiking swimming tv games cycling restaurants holidays library hair festivals freetime family food",
+  P2: "movies parks shopping cafes walking beach fitness hiking swimming tv games cycling restaurants holidays library hair festivals freetime family food pets museum bars camping sportplay",
   P5: "parks beach swimming food",
 };
 const HARD: Partial<Record<Angle, string>> = {
-  D1: "nature",
+  D1: "nature neighborcountry",
   D2: "citycountry",
-  D3: "nature jobs environment",
+  D3: "nature jobs environment volunteer",
   D4: "jobs",
   R1: "internet environment",
   R3: "recycling internet banks hotels health clothes jobs chores citycountry environment",
-  C1: "workplace recycling weather internet transport banks plans gatherings clothes jobs chores neighborhood calls citycountry environment food",
-  C2: "abroad nature jobs neighborhood calls citycountry",
+  C1: "workplace recycling weather internet transport banks plans gatherings clothes jobs chores neighborhood calls citycountry environment food school biztrip driving learning sns neighborcountry",
+  C2: "abroad nature jobs neighborhood calls citycountry neighborcountry",
   P1: "environment",
-  P3: "reading recycling internet jobs phones environment",
-  P4: "domestic abroad workplace recycling banks hotels plans gatherings neighborhood calls",
+  P3: "reading recycling internet jobs phones environment sns",
+  P4: "domestic abroad workplace recycling banks hotels plans gatherings neighborhood calls driving",
 };
 
 /** 우리가 판단한 어려움 — -1 쉬움 · 0 보통 · 1 어려움. 표에 없으면 보통. */

@@ -2,9 +2,10 @@
 
 import { useState, type ReactNode } from "react";
 import { CallRow } from "@/components/CallList";
-import { GoRow, INLINE_BUTTON, LineIcon, MenuCard, ViewTabs, type LineIconName } from "@/components/Controls";
+import { GoRow, INLINE_BUTTON, LineIcon, ViewTabs, type LineIconName } from "@/components/Controls";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
+import { DictionaryBoard } from "@/components/studyMap/DictionaryScreen";
 import { SearchFieldIcon } from "@/components/TabIcons";
 import type { Locale, UICopy } from "@/lib/copy";
 import type { ExamId } from "@/lib/exams";
@@ -21,17 +22,18 @@ export type Open =
   | { at: "clip"; id: string }
   | { at: "read"; id: string }
   | { at: "word"; id: string }
-  | { at: "words" }
-  | { at: "dictionary" };
+  | { at: "words" };
 export type MyRecord = RecordEntry<Open>;
 
-export const KIND_ICON: Record<RecordKind, LineIconName> = { exam: "exam", script: "script", call: "phone", clip: "video", read: "book", word: "bookmark" };
+export const KIND_ICON: Record<RecordKind, LineIconName> = { exam: "cap", script: "script", call: "phone", clip: "film", read: "book", word: "bookmark" };
 export type View = "all" | RecordKind;
 
 /** 처음에 보이는 수 — 더 있으면 [더 보기]. */
 const SHOWN = 40;
 /** 시험마다 먼저 보이는 기록 수. */
 const LATEST = 3;
+/** 사전 위에 먼저 보이는 저장한 단어 수. */
+const WORDS = 5;
 
 /**
  * MY의 목록 — 종류 아이콘 한 줄(있는 것만, 단어 칸은 사전이 들어 있어 늘) 아래에 기록. 전체는 날짜순, 나머지는 그 종류에 맞는 모양.
@@ -43,10 +45,10 @@ export function Records({ ui, locale, language, records, calls, exams, wrong, vi
   // 보던 종류의 마지막 기록을 지웠으면 전체로.
   const now = view === "all" || kinds.includes(view) ? view : "all";
   const list = newest(records.filter((one) => one.kind === now));
-  const shown = more ? list : list.slice(0, SHOWN);
+  const until = more ? Infinity : now === "word" ? WORDS : SHOWN;
+  const shown = list.slice(0, until);
   const days = now === "all" ? daysOf(records) : [];
   const cards = days.flatMap((day) => day.list);
-  const until = more ? Infinity : SHOWN;
 
   return (
     <>
@@ -91,13 +93,14 @@ export function Records({ ui, locale, language, records, calls, exams, wrong, vi
             ))}
           </ul>
         ) : null}
-        {now === "word" ? <MenuCard data-my-row="dictionary" icon="book" tone="orange" size="small" label={ui.dictionaryTitle} onClick={() => onOpen({ at: "dictionary" })} /> : null}
         {(now === "word" || now === "read") && shown.length ? (
           <div>
             {shown.map((one) => <GoRow key={one.key} data-my-record={one.key} label={<Two title={one.title} foreign sub={one.sub} language={language} />} onClick={() => onOpen(one.open)} />)}
           </div>
         ) : null}
         {(now === "all" ? cards : now === "clip" || now === "word" || now === "read" ? list : []).length > until ? <button type="button" data-my-more onClick={() => setMore(true)} className={`${INLINE_BUTTON} self-center`}>{ui.discoverMore}</button> : null}
+        {/* 저장한 단어가 먼저, 그 아래 사전. */}
+        {now === "word" ? <div className={list.length ? "mt-4" : ""}><DictionaryBoard ui={ui} language={language} locale={locale} /></div> : null}
       </div>
     </>
   );

@@ -8,7 +8,7 @@ const activities = SURVEY[3]!;
 
 test("설문 활동은 모두 질문이 있는 주제이고, 설문 주제는 빠짐없이 고를 수 있다", () => {
   const offered = activities.flatMap((group) => group.options.map((option) => option.id)).filter((id) => id !== "no-exercise");
-  assert.deepEqual([...offered, "home", WORK_TOPIC].sort(), TOPICS.filter((topic) => topic.kind === "survey").map((topic) => topic.id).sort());
+  assert.deepEqual([...offered, "home", "school", WORK_TOPIC].sort(), TOPICS.filter((topic) => topic.kind === "survey").map((topic) => topic.id).sort());
 });
 
 test("하나만 고르는 칸은 바뀌고, 마지막 쪽은 칸마다 최소와 합계 12개를 채워야 넘어간다", () => {
@@ -30,12 +30,14 @@ test("운동을 하지 않음은 다른 운동과 같이 고르지 않는다", (
   assert.deepEqual(toggled(group, "swimming", none), ["movies", "swimming"]);
 });
 
-test("직장 주제는 일할 때만, 사는 집은 늘", () => {
+test("직장 주제는 일할 때만, 학교는 학생일 때만, 사는 집은 늘", () => {
   assert.ok(surveyTopics(["job-company"]).includes(WORK_TOPIC));
   assert.ok(!surveyTopics(["job-none"]).includes(WORK_TOPIC));
   assert.ok(!surveyTopics(["job-company", "work-no"]).includes(WORK_TOPIC));
   assert.ok(!surveyTopics(["job-military"]).includes(WORK_TOPIC));
   assert.ok(surveyTopics([]).includes("home"));
+  assert.ok(surveyTopics(["student-yes"]).includes("school"));
+  assert.ok(!surveyTopics(["student-no"]).includes("school"));
 });
 
 test("이어지는 질문은 앞의 답을 골랐을 때만 나오고, 앞의 답을 바꾸면 그 답도 빠진다", () => {

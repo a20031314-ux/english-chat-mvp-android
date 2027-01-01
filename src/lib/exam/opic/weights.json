@@ -753,7 +753,18 @@
   "haircut": 0.0384,
   "trainticket": 0.059,
   "meetup": 0.1051,
-  "gym": 0.026
+  "gym": 0.026,
+  "idcard": 0.0087,
+  "dayoff": 0.0087,
+  "jobinterview": 0.0087,
+  "interviewee": 0.0087,
+  "recyclingrules": 0.0087,
+  "flight": 0.0087,
+  "classsignup": 0.0087,
+  "petsit": 0.0087,
+  "rideshare": 0.0087,
+  "househunt": 0.0087,
+  "officemachine": 0.0087
  },
  "problem": {
   "cannot": 0.1589,
