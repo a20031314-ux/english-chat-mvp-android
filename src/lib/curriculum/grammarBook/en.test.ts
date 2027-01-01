@@ -55,3 +55,11 @@ test("찾기 — 학교에서 부르는 이름과 영어 낱말로, 짧은 영�
   assert.deepEqual(first("  "), []);
   assert.deepEqual(searchGrammar("th", "a"), []);
 });
+
+test("문법 카드마다 1~5단계가 있고, 단계 문법은 열쇠의 단계 그대로다", () => {
+  for (const one of book) {
+    assert.ok(one.stage >= 1 && one.stage <= 5, one.key);
+    const own = /^g\|(\d):/.exec(one.key)?.[1];
+    if (own) assert.equal(one.stage, Number(own), one.key);
+  }
+});

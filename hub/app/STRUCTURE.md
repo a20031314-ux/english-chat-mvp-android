@@ -76,7 +76,7 @@
 │          여는 곳: kit.Past(openId · start 틀린 문제나 그날) · kit.Study(start script) · openCall · scenes/ScenePlayer · reading/Reader · SavedWord(저장할 때 읽던 문장 → openReading). 닫으면 목록. 오른쪽 위: 찾기 · 제보 ReportsButton · 설정 MySettings(계정 AccountCard row · 앱 언어 AppLanguageRow · 학습 목표 GoalCheck · 공지 NoticePages)
 │          저장: 이 폰 + 로그인했으면 계정, 시험 기록과 같은 길(lib/exam/sync.ts) — 줄 열쇠 q: p: k: s: a: v: r: w: t: c: d:(lib/exam/records.ts)
 │
-│          ├ 사전 studyMap/DictionaryScreen — 단어 칸에 펼쳐 둠(기록이 하나도 없으면 MY 첫 화면) — 찾기(DictionaryHits, 셋을 한 번에) · [단어 | 표현 | 문법] → 주제나 종류(lib/curriculum/grammarBook/en.ts GRAMMAR_GROUPS) → 목록 → 단어·표현은 DictionarySheet, 문법은 openLesson
+│          ├ 사전 studyMap/DictionaryScreen — 단어 칸에 펼쳐 둠(기록이 하나도 없으면 MY 첫 화면) — 찾기(DictionaryHits, 셋을 한 번에) · 단어 · 표현 · 문법 카드(개수, 단계 막대) → 전체 화면 표(주제 | 품사, 문법은 종류 grammarBook/en.ts GRAMMAR_GROUPS × 단계 — 표현 단계 lib/curriculum/phraseStages.ts) → 고른 칸의 칩 → 단어·표현은 DictionarySheet, 문법은 openLesson
 │          │    한 번 학습한 표시와 날짜 lib/curriculum/learned.ts(카드를 열면 noteOpened → lib/studied.ts, 푼 시험 문제는 그 주석과 항목의 카드로). 시험 항목 → 문법 카드는 grammarOfPoint
 ├ 회화 talk(iOS 첫 출시에는 탭째 없음 — platform.ts voiceCallAvailable, 홈의 통화 카드·회화 줄·영상 끝의 통화·통화 기록도) ─ SoloTalkTab: 마지막에 통화한 튜터 카드와 바로 통화(tutor/TutorList — 상황별 통화 · 다른 튜터 · +) · 통화 기록 줄(시험이 없는 언어는 지난 통화 다섯 CallRow도) → 통화 기록
 │           │   ├ (숨김 lib/sentenceFixOpen.ts) 문장 고치기 SentenceFix(lib/sentenceFix.ts) — 학습 언어 줄 → /api/chat fixOnly(교정만, 채팅 한 통으로 셈) → 위험한 교정은 /api/chat/verify · 편한 말 줄 → 표현 보기(how_to_say) → 카드 LineTools(듣기·📕), 마지막 세 줄 + [고친 문장 ›] 전체(쉰 줄) fixedLines.v1 이 폰

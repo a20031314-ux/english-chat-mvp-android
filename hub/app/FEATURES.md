@@ -117,7 +117,7 @@
 |---|---|---|---|---|
 | MY `homeTabMy` | 영어를 배울 때만 맨 끝 탭 — 내가 남긴 것을 다시 여는 곳. 시험 결과 · 푼 문제 · 내 스크립트 · 통화 · 본 영상 · 읽은 글 · 저장한 단어를 날짜순 한 목록으로(같은 날 푼 문제와 단어는 한 카드), 위의 아이콘으로 종류마다(있는 것만, 단어 칸은 저장한 단어 아래 사전), 돋보기로 모든 기록의 글까지 찾기. 누르면 그 기록이 바로 열리고 닫으면 목록. 개수·점수 없음. 오른쪽 위에 제보와 설정 | 1 메인 · 2 My · 3 AI | `components/MyTab.tsx` · `components/my/Records.tsx` · `lib/myRecords.ts` · `lib/vocabulary.ts` |  |
 | 설정 `settingsTitle` | MY 오른쪽 위 톱니 — 계정(로그인·프로필) · 앱 언어 · 학습 목표(첫 체크 다시) · 지난 공지 | 1 메인 | `components/MySettings.tsx` | 영어의 상단바 계정 버튼 |
-| 사전 `dictionaryTitle` | 영어를 배울 때 MY의 저장한 단어 칸에 펼쳐 둠(저장한 단어 아래, 기록이 하나도 없으면 MY 첫 화면) — 찾기 하나로 단어·표현·문법을 모두 찾고, 찾지 않으면 [단어 \| 표현 \| 문법] 세 칸에서 둘러봄(단어와 표현은 주제별, 문법은 종류별). 단어와 표현은 사전 카드, 문법은 문법 한 장(93장, 한국어 설명은 앱에 들어 있음). 단어 카드의 책갈피로 저장한 단어에. 문제로 풀었거나 카드를 연 것에는 한 번 학습한 표시와 날짜. 개수·단계 없음 | 1 메인 · 2 My · 3 AI | `components/studyMap/DictionaryScreen.tsx` · `components/studyMap/Dictionary.tsx` · `lib/curriculum/grammarBook/en.ts` · `lib/curriculum/learned.ts` |  |
+| 사전 `dictionaryTitle` | 영어를 배울 때 MY의 저장한 단어 칸에 펼쳐 둠(저장한 단어 아래, 기록이 하나도 없으면 MY 첫 화면) — 찾기 하나로 단어·표현·문법을 모두 찾고, 찾지 않으면 단어 · 표현 · 문법 카드(개수와 단계 막대) → 주제(품사 · 문법 종류) × 단계 표 → 낱말 칩으로 둘러봄. 단어와 표현은 사전 카드, 문법은 문법 한 장(93장, 한국어 설명은 앱에 들어 있음). 단어 카드의 책갈피로 저장한 단어에. 문제로 풀었거나 카드를 연 것에는 한 번 학습한 표시(찾기에서는 날짜도) | 1 메인 · 2 My · 3 AI | `components/studyMap/DictionaryScreen.tsx` · `components/studyMap/Dictionary.tsx` · `lib/curriculum/phraseStages.ts` · `lib/curriculum/grammarBook/en.ts` · `lib/curriculum/learned.ts` | [단어 \| 표현 \| 문법] 탭과 주제 목록 |
 
 ### 홈·기록 탭 — 계정 카드·퀴즈·오늘의 학습·배운 것·단어 사전·첫 측정·소재 수업
 

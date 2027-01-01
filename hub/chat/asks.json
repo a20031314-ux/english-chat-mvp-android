@@ -23363,27 +23363,97 @@
       "base": "967f64490",
       "head": "ed99edc9d",
       "status": "open"
+    },
+    {
+      "id": "a270101-2-12",
+      "at": "2027-01-01 18:39",
+      "kind": "apply",
+      "from": "2",
+      "to": "1",
+      "what": "사전이 단어 · 표현 · 문법 카드 → 주제와 단계 표 → 낱말 칩으로 바뀌고, 표현과 문법에도 단계가 생김(DictEntry.stage)",
+      "files": [
+        "src/components/studyMap/DictionaryScreen.tsx",
+        "src/components/MyTab.tsx",
+        "src/components/my/Records.tsx",
+        "src/components/reading/WordCard.tsx",
+        "src/components/exam/GoalScreen.tsx",
+        "src/components/exam/ItemPractice.tsx",
+        "src/components/home/HomeTab.tsx",
+        "src/components/reading/Reader.tsx",
+        "src/components/exam/NoteTag.tsx",
+        "src/components/exam/WordPractice.tsx",
+        "src/components/exam/ExamTab.tsx",
+        "src/components/reading/ReadingTab.tsx",
+        "src/components/SharedText.tsx",
+        "src/components/exam/SentenceScreen.tsx",
+        "src/components/exam/opic/Result.tsx",
+        "src/components/exam/opic/Study.tsx"
+      ],
+      "features": [
+        "통화 끝 화면",
+        "읽기",
+        "홈 추천 줄",
+        "시험",
+        "목표 범위",
+        "스크립트",
+        "MY",
+        "배운 것",
+        "오늘의 학습",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "사전",
+        "단어 사전",
+        "넘겨 보기",
+        "소재 수업",
+        "사전 주석",
+        "칸 설명",
+        "다른 앱에서 보낸 글"
+      ],
+      "base": "a9c4486af",
+      "head": "a9c4486af",
+      "status": "open"
+    },
+    {
+      "id": "a270101-2-13",
+      "at": "2027-01-01 18:39",
+      "kind": "apply",
+      "from": "2",
+      "to": "3",
+      "what": "사전이 단어 · 표현 · 문법 카드 → 주제와 단계 표 → 낱말 칩으로 바뀌고, 표현과 문법에도 단계가 생김(DictEntry.stage)",
+      "files": [
+        "src/components/RoleplayReview.tsx",
+        "src/components/conversation/LineTools.tsx",
+        "src/components/roleplay/CallEnd.tsx",
+        "src/components/videoLearning/CurrentSubtitleCard.tsx"
+      ],
+      "features": [
+        "통화 끝 화면",
+        "읽기",
+        "홈 추천 줄",
+        "시험",
+        "목표 범위",
+        "스크립트",
+        "MY",
+        "배운 것",
+        "오늘의 학습",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "사전",
+        "단어 사전",
+        "넘겨 보기",
+        "소재 수업",
+        "사전 주석",
+        "칸 설명",
+        "다른 앱에서 보낸 글"
+      ],
+      "base": "a9c4486af",
+      "head": "a9c4486af",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-11-23 21:00",
-      "from": "2",
-      "base": "16b5da0cf417c762a583df784948a38a3e8251bc",
-      "head": "16b5da0",
-      "what": "통화 내 말 기다리기(0.9~2초) — 채팅 ⋮ 말 빠르기 아래·통화 ⓘ 창에 같은 칸(TurnWaitPicker), 새 문구 turnWait",
-      "tabs": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "asks": [
-        "a261123-2-2",
-        "a261123-2-3",
-        "a261123-2-4"
-      ]
-    },
     {
       "at": "2026-11-25 00:28",
       "from": "3",
@@ -24012,13 +24082,29 @@
         "a270101-1-15",
         "a270101-1-16"
       ]
+    },
+    {
+      "at": "2027-01-01 18:39",
+      "from": "2",
+      "base": "a9c4486af",
+      "head": "a9c4486af",
+      "what": "사전이 단어 · 표현 · 문법 카드 → 주제와 단계 표 → 낱말 칩으로 바뀌고, 표현과 문법에도 단계가 생김(DictEntry.stage)",
+      "tabs": [
+        "1",
+        "2",
+        "3"
+      ],
+      "asks": [
+        "a270101-2-12",
+        "a270101-2-13"
+      ]
     }
   ],
   "seq": {
     "270101-watch": 5,
     "270101-3": 3,
     "270101-1": 16,
-    "270101-2": 11,
+    "270101-2": 13,
     "270101-6": 8
   }
 }
