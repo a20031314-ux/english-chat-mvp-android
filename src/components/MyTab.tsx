@@ -14,6 +14,7 @@ import { VocabSenseList } from "@/components/VocabSenseList";
 import { openReading, sendAppIntent } from "@/lib/appIntents";
 import { partOf } from "@/lib/reading/reading";
 import type { Locale, UICopy } from "@/lib/copy";
+import { voiceCallAvailable } from "@/lib/platform";
 import { readSolved } from "@/lib/exam/items";
 import { onExamRecords } from "@/lib/exam/marks";
 import { loadScripts } from "@/lib/exam/opic/scripts";
@@ -60,7 +61,8 @@ export function MyTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: Loca
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [version, targetLanguage],
   );
-  const calls = useSyncExternalStore(subscribeCalls, readCalls, readCallsOnServer).filter((call) => call.language === targetLanguage);
+  // 통화가 없는 앱(iOS 첫 출시)에는 통화 기록도 없다.
+  const calls = useSyncExternalStore(subscribeCalls, readCalls, readCallsOnServer).filter((call) => voiceCallAvailable() && call.language === targetLanguage);
   const close = () => setOpen(null);
 
   const script = kept.scripts.reduce<(typeof kept.scripts)[number] | null>((last, one) => (last && last.at >= one.at ? last : one), null);

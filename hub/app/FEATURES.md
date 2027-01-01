@@ -28,7 +28,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 튜터 목록 | 회화 탭 맨 위 — Emma, 내가 만든 튜터, 끝에 + 카드(튜터 만들기). 모두 같은 크기의 카드, 누르면 그 튜터의 화면 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/tutor/TutorList.tsx` · `lib/tutors/myTutors.ts` · `lib/tutors/useTutors.ts` | 언어마다 튜터 둘·팔로우 |
+| 튜터 목록 | 회화 탭 맨 위 — Emma, 내가 만든 튜터, 끝에 + 카드(튜터 만들기). 모두 같은 크기의 카드, 누르면 그 튜터의 화면. iOS 첫 출시에는 통화와 함께 회화 탭째 없음(lib/platform.ts voiceCallAvailable) | 1 메인 · 2 My · 3 AI · 4 사람 | `components/tutor/TutorList.tsx` · `lib/tutors/myTutors.ts` · `lib/tutors/useTutors.ts` | 언어마다 튜터 둘·팔로우 |
 | 튜터 화면 | 튜터 하나의 설정 — 이름·관계·직업·성격·말투·목소리·상황 등을 항목마다 하나씩 바꿈, 통화 · 상황별 통화 · 지난 통화 메모 · 말 빠르기·내 말 기다리기. Emma도 바꿀 수 있고 처음 상태로 되돌림, 만든 튜터는 삭제 | 2 My · 3 AI · 4 사람 | `components/tutor/TutorPage.tsx` · `components/tutor/TutorPickers.tsx` · `lib/roleplay/tutorDesk.ts` | 튜터 프로필 · 튜터 목소리 고르기(언어마다 여자·남자) |
 | 튜터 만들기 | 한 화면에 하나씩 골라 통화 상대를 만듦(직업은 묶음에서 고르거나 직접 입력, 목소리 13가지, 성격·말투, 랜덤) — 직접 쓴 글만 서버가 한 번 확인. 이 폰에 저장, 로그인하면 계정에도 | 1 메인 · 2 My · 3 AI · 4 사람 | `components/tutor/TutorMaker.tsx` · `lib/tutors/copy.ts` · `lib/tutors/scenes.ts` · `lib/server/castCheck.ts` |  |
 | 상황별 통화 | 그 튜터에게 어울리는 상황 목록 → 그 상황으로 통화. 고르지 않으면 설정 안에서 자유 대화 | 2 My · 3 AI · 4 사람 | `components/tutor/TutorScenes.tsx` · `lib/tutors/client.ts` · `lib/tutors/ready.ts` |  |

@@ -836,7 +836,11 @@
     "examGoalPoints": "問題タイプ",
     "roleplayTrialDone": "無料の通話時間を使い切りました。",
     "accountDeleteConfirmFree": "アカウントを削除しますか？プロフィールとこのアカウントの学習記録がすべて削除され、元に戻せません。",
-    "accountLogoutConfirmFree": "ログアウトしますか？MYの記録と作ったチューターはこの端末から消えますが、もう一度ログインすれば戻ります。OPIcの録音は消えると元に戻せません。通話履歴はこの端末に残ります。"
+    "accountLogoutConfirmFree": "ログアウトしますか？MYの記録と作ったチューターはこの端末から消えますが、もう一度ログインすれば戻ります。OPIcの録音は消えると元に戻せません。通話履歴はこの端末に残ります。",
+    "aiConsentTitleNoCalls": "AIとあなたのデータ",
+    "aiConsentBodyNoCalls": "翻訳・文の説明・添削と、スピーキングの練習や試験の分析をつくるため、あなたが書いた文章と送った写真、練習や試験での音声をOpenAI・Anthropic・ElevenLabs（米国）とMistral AI（フランス）に送って処理します。OpenAIとAnthropicはこのデータをモデルの学習に使いません。アプリを使うには同意が必要です。",
+    "accountLoginHintNoCalls": "MYの記録はアカウントに保存され、ほかの端末でも続けられます。録音はこの端末にだけ残ります。",
+    "accountLogoutConfirmNoCalls": "ログアウトしますか？MYの記録はこの端末から消えますが、もう一度ログインすれば戻ります。OPIcの録音は消えると元に戻せません。"
   },
   "zh": {
     "paywallNativeOnly": "请在应用内订阅。用同一账号登录，网页版也能照常使用。",
@@ -1675,7 +1679,11 @@
     "examGoalPoints": "题型",
     "roleplayTrialDone": "免费通话时间已用完。",
     "accountDeleteConfirmFree": "要删除账号吗？个人资料和该账号的学习记录将全部删除，且无法恢复。",
-    "accountLogoutConfirmFree": "要退出登录吗？MY 里的记录和你创建的导师会从这台设备上删除，再次登录后会恢复。OPIc 录音删除后无法恢复。通话记录会留在这台设备上。"
+    "accountLogoutConfirmFree": "要退出登录吗？MY 里的记录和你创建的导师会从这台设备上删除，再次登录后会恢复。OPIc 录音删除后无法恢复。通话记录会留在这台设备上。",
+    "aiConsentTitleNoCalls": "AI 与你的数据",
+    "aiConsentBodyNoCalls": "为了生成翻译、句子讲解、纠错以及口语练习和考试分析，你写的文字、发送的照片以及练习和考试中的语音会发送给 OpenAI、Anthropic、ElevenLabs（美国）和 Mistral AI（法国）处理。OpenAI 和 Anthropic 不会用这些数据训练模型。同意后才能使用本应用。",
+    "accountLoginHintNoCalls": "MY 里的记录会保存到账号，在其他设备上也能继续。录音只保存在这台设备上。",
+    "accountLogoutConfirmNoCalls": "要退出登录吗？MY 里的记录会从这台设备上删除，再次登录后会恢复。OPIc 录音删除后无法恢复。"
   },
   "vi": {
     "paywallNativeOnly": "Đăng ký trong ứng dụng. Đăng nhập cùng tài khoản là gói của bạn dùng được cả trên web.",
@@ -2517,7 +2525,11 @@
     "examGoalPoints": "Dạng câu hỏi",
     "roleplayTrialDone": "Bạn đã dùng hết thời gian gọi miễn phí.",
     "accountDeleteConfirmFree": "Xóa tài khoản? Hồ sơ và dữ liệu học của tài khoản này sẽ bị xóa và không thể khôi phục.",
-    "accountLogoutConfirmFree": "Đăng xuất? Các mục trong MY và gia sư bạn tạo sẽ bị xóa khỏi điện thoại này và quay lại khi bạn đăng nhập lại. Bản ghi âm OPIc sẽ bị xóa vĩnh viễn. Lịch sử cuộc gọi vẫn ở trên điện thoại này."
+    "accountLogoutConfirmFree": "Đăng xuất? Các mục trong MY và gia sư bạn tạo sẽ bị xóa khỏi điện thoại này và quay lại khi bạn đăng nhập lại. Bản ghi âm OPIc sẽ bị xóa vĩnh viễn. Lịch sử cuộc gọi vẫn ở trên điện thoại này.",
+    "aiConsentTitleNoCalls": "AI và dữ liệu của bạn",
+    "aiConsentBodyNoCalls": "Để tạo bản dịch, giải thích câu, sửa lỗi và phân tích phần luyện nói, bài thi nói, văn bản bạn viết, ảnh bạn gửi cùng giọng nói khi luyện tập và thi sẽ được gửi đến OpenAI, Anthropic, ElevenLabs (Hoa Kỳ) và Mistral AI (Pháp) để xử lý. OpenAI và Anthropic không dùng dữ liệu này để huấn luyện mô hình. Bạn cần đồng ý để dùng ứng dụng.",
+    "accountLoginHintNoCalls": "Các mục trong MY được lưu vào tài khoản và dùng tiếp được trên thiết bị khác. Bản ghi âm chỉ ở trên điện thoại này.",
+    "accountLogoutConfirmNoCalls": "Đăng xuất? Các mục trong MY sẽ bị xóa khỏi điện thoại này và quay lại khi bạn đăng nhập lại. Bản ghi âm OPIc sẽ bị xóa vĩnh viễn."
   },
   "fr": {
     "paywallNativeOnly": "Abonnez-vous dans l’app. Connectez-vous avec le même compte et votre formule marche aussi ici, sur le web.",
@@ -3361,7 +3373,11 @@
     "examGoalPoints": "Types de questions",
     "roleplayTrialDone": "Vous avez utilisé tout votre temps d’appel gratuit.",
     "accountDeleteConfirmFree": "Supprimer votre compte ? Votre profil et les données d’apprentissage de ce compte seront supprimés définitivement.",
-    "accountLogoutConfirmFree": "Se déconnecter ? Vos données dans MY et vos tuteurs sont effacés de ce téléphone et reviennent à la prochaine connexion. Les enregistrements OPIc sont supprimés définitivement. L’historique des appels reste sur ce téléphone."
+    "accountLogoutConfirmFree": "Se déconnecter ? Vos données dans MY et vos tuteurs sont effacés de ce téléphone et reviennent à la prochaine connexion. Les enregistrements OPIc sont supprimés définitivement. L’historique des appels reste sur ce téléphone.",
+    "aiConsentTitleNoCalls": "L’IA et vos données",
+    "aiConsentBodyNoCalls": "Pour créer les traductions, les explications de phrases, les corrections et l’analyse de vos exercices et tests oraux, le texte que vous écrivez, les photos que vous envoyez et votre voix pendant les exercices et les tests sont envoyés à OpenAI, Anthropic et ElevenLabs (États-Unis) et à Mistral AI (France) pour être traités. OpenAI et Anthropic n’utilisent pas ces données pour entraîner leurs modèles. Vous devez accepter pour utiliser l’application.",
+    "accountLoginHintNoCalls": "Vos données dans MY sont enregistrées dans votre compte et vous suivent sur vos autres appareils. Les enregistrements audio restent sur ce téléphone.",
+    "accountLogoutConfirmNoCalls": "Se déconnecter ? Vos données dans MY sont effacées de ce téléphone et reviennent à la prochaine connexion. Les enregistrements OPIc sont supprimés définitivement."
   },
   "it": {
     "billingClose": "Chiudi",
@@ -4339,7 +4355,11 @@
     "examGoalPoints": "Tipi di domanda",
     "roleplayTrialDone": "Hai usato tutto il tempo di chiamata gratuito.",
     "accountDeleteConfirmFree": "Eliminare l’account? Il profilo e i dati di studio di questo account verranno cancellati e non potranno essere recuperati.",
-    "accountLogoutConfirmFree": "Vuoi uscire? I tuoi dati in MY e i tutor che hai creato vengono rimossi da questo telefono e tornano quando accedi di nuovo. Le registrazioni OPIc vengono eliminate per sempre. La cronologia chiamate resta su questo telefono."
+    "accountLogoutConfirmFree": "Vuoi uscire? I tuoi dati in MY e i tutor che hai creato vengono rimossi da questo telefono e tornano quando accedi di nuovo. Le registrazioni OPIc vengono eliminate per sempre. La cronologia chiamate resta su questo telefono.",
+    "aiConsentTitleNoCalls": "L’IA e i tuoi dati",
+    "aiConsentBodyNoCalls": "Per creare traduzioni, spiegazioni delle frasi, correzioni e analisi degli esercizi e delle prove orali, il testo che scrivi, le foto che invii e la tua voce negli esercizi e nelle prove vengono inviati a OpenAI, Anthropic ed ElevenLabs (Stati Uniti) e a Mistral AI (Francia) per l’elaborazione. OpenAI e Anthropic non usano questi dati per addestrare i loro modelli. Per usare l’app devi accettare.",
+    "accountLoginHintNoCalls": "I tuoi dati in MY vengono salvati nel tuo account e ti seguono sugli altri dispositivi. Le registrazioni restano su questo telefono.",
+    "accountLogoutConfirmNoCalls": "Vuoi uscire? I tuoi dati in MY vengono rimossi da questo telefono e tornano quando accedi di nuovo. Le registrazioni OPIc vengono eliminate per sempre."
   },
   "pt": {
     "paywallNativeOnly": "Subscreva na app. Inicie sessão com a mesma conta e o seu plano funciona também aqui na web.",
@@ -5182,7 +5202,11 @@
     "examGoalPoints": "Tipos de questão",
     "roleplayTrialDone": "Você usou todo o tempo de chamada gratuito.",
     "accountDeleteConfirmFree": "Excluir sua conta? Seu perfil e os registros de estudo desta conta serão apagados e não poderão ser recuperados.",
-    "accountLogoutConfirmFree": "Sair da conta? Seus registros em MY e os tutores que você criou são apagados deste celular e voltam quando você entrar de novo. As gravações do OPIc são apagadas para sempre. O histórico de chamadas fica neste celular."
+    "accountLogoutConfirmFree": "Sair da conta? Seus registros em MY e os tutores que você criou são apagados deste celular e voltam quando você entrar de novo. As gravações do OPIc são apagadas para sempre. O histórico de chamadas fica neste celular.",
+    "aiConsentTitleNoCalls": "A IA e seus dados",
+    "aiConsentBodyNoCalls": "Para criar traduções, explicações de frases, correções e análises dos treinos e provas orais, o texto que você escreve, as fotos que você envia e sua voz nos treinos e provas são enviados à OpenAI, à Anthropic e à ElevenLabs (Estados Unidos) e à Mistral AI (França) para processamento. A OpenAI e a Anthropic não usam esses dados para treinar seus modelos. Você precisa concordar para usar o app.",
+    "accountLoginHintNoCalls": "Seus registros em MY são salvos na sua conta e acompanham você em outros aparelhos. As gravações ficam só neste celular.",
+    "accountLogoutConfirmNoCalls": "Sair da conta? Seus registros em MY são apagados deste celular e voltam quando você entrar de novo. As gravações do OPIc são apagadas para sempre."
   },
   "ru": {
     "billingClose": "Закрыть",
@@ -6158,7 +6182,11 @@
     "examGoalPoints": "Типы заданий",
     "roleplayTrialDone": "Бесплатное время звонков закончилось.",
     "accountDeleteConfirmFree": "Удалить аккаунт? Профиль и учебные записи этого аккаунта будут удалены без возможности восстановления.",
-    "accountLogoutConfirmFree": "Выйти из аккаунта? Ваши записи в MY и созданные вами репетиторы удалятся с этого телефона и вернутся, когда вы войдёте снова. Записи голоса OPIc удалятся навсегда. История звонков останется на этом телефоне."
+    "accountLogoutConfirmFree": "Выйти из аккаунта? Ваши записи в MY и созданные вами репетиторы удалятся с этого телефона и вернутся, когда вы войдёте снова. Записи голоса OPIc удалятся навсегда. История звонков останется на этом телефоне.",
+    "aiConsentTitleNoCalls": "ИИ и ваши данные",
+    "aiConsentBodyNoCalls": "Чтобы создавать переводы, объяснения предложений, исправления и разбор устной практики и экзаменов, текст, который вы пишете, фото, которые вы отправляете, и ваш голос во время практики и экзаменов передаются в OpenAI, Anthropic и ElevenLabs (США) и Mistral AI (Франция) для обработки. OpenAI и Anthropic не используют эти данные для обучения своих моделей. Чтобы пользоваться приложением, нужно согласие.",
+    "accountLoginHintNoCalls": "Ваши записи в MY сохраняются в аккаунте и доступны на других устройствах. Записи голоса остаются только на этом телефоне.",
+    "accountLogoutConfirmNoCalls": "Выйти из аккаунта? Ваши записи в MY удалятся с этого телефона и вернутся, когда вы войдёте снова. Записи голоса OPIc удалятся навсегда."
   },
   "id": {
     "paywallNativeOnly": "Berlangganan di aplikasi. Masuk dengan akun yang sama, paketmu juga berlaku di web.",
@@ -7002,7 +7030,11 @@
     "examGoalPoints": "Jenis soal",
     "roleplayTrialDone": "Waktu panggilan gratismu sudah habis.",
     "accountDeleteConfirmFree": "Hapus akunmu? Profil dan catatan belajar akun ini akan dihapus dan tidak bisa dipulihkan.",
-    "accountLogoutConfirmFree": "Keluar dari akun? Catatanmu di MY dan tutor buatanmu dihapus dari ponsel ini dan kembali saat kamu masuk lagi. Rekaman OPIc dihapus permanen. Riwayat panggilan tetap ada di ponsel ini."
+    "accountLogoutConfirmFree": "Keluar dari akun? Catatanmu di MY dan tutor buatanmu dihapus dari ponsel ini dan kembali saat kamu masuk lagi. Rekaman OPIc dihapus permanen. Riwayat panggilan tetap ada di ponsel ini.",
+    "aiConsentTitleNoCalls": "AI dan datamu",
+    "aiConsentBodyNoCalls": "Untuk membuat terjemahan, penjelasan kalimat, koreksi, serta analisis latihan dan tes berbicara, teks yang kamu tulis, foto yang kamu kirim, serta suaramu saat latihan dan tes dikirim ke OpenAI, Anthropic, dan ElevenLabs (Amerika Serikat) serta Mistral AI (Prancis) untuk diproses. OpenAI dan Anthropic tidak memakai data ini untuk melatih modelnya. Kamu perlu setuju untuk memakai aplikasi ini.",
+    "accountLoginHintNoCalls": "Catatanmu di MY disimpan ke akun dan bisa dilanjutkan di perangkat lain. Rekaman hanya ada di ponsel ini.",
+    "accountLogoutConfirmNoCalls": "Keluar dari akun? Catatanmu di MY dihapus dari ponsel ini dan kembali saat kamu masuk lagi. Rekaman OPIc dihapus permanen."
   },
   "ar": {
     "paywallNativeOnly": "اشترك من التطبيق. سجّل الدخول بالحساب نفسه وستعمل خطتك هنا على الويب أيضًا.",
@@ -7841,7 +7873,11 @@
     "examGoalPoints": "أنواع الأسئلة",
     "roleplayTrialDone": "لقد استخدمت كل وقت المكالمات المجاني.",
     "accountDeleteConfirmFree": "حذف حسابك؟ سيُحذف ملفك الشخصي وسجلات التعلّم في هذا الحساب نهائيًا ولا يمكن استعادتها.",
-    "accountLogoutConfirmFree": "تسجيل الخروج؟ ستُحذف سجلاتك في MY والمعلمون الذين أنشأتهم من هذا الهاتف، وتعود عند تسجيل الدخول مجددًا. تُحذف تسجيلات OPIc الصوتية نهائيًا. ويبقى سجل المكالمات على هذا الهاتف."
+    "accountLogoutConfirmFree": "تسجيل الخروج؟ ستُحذف سجلاتك في MY والمعلمون الذين أنشأتهم من هذا الهاتف، وتعود عند تسجيل الدخول مجددًا. تُحذف تسجيلات OPIc الصوتية نهائيًا. ويبقى سجل المكالمات على هذا الهاتف.",
+    "aiConsentTitleNoCalls": "الذكاء الاصطناعي وبياناتك",
+    "aiConsentBodyNoCalls": "لإنشاء الترجمات وشرح الجمل والتصحيحات وتحليل تدريبات المحادثة واختباراتها، يُرسَل النص الذي تكتبه والصور التي ترسلها وصوتك في التدريبات والاختبارات إلى OpenAI وAnthropic وElevenLabs (الولايات المتحدة) وMistral AI (فرنسا) لمعالجتها. لا تستخدم OpenAI وAnthropic هذه البيانات لتدريب نماذجهما. يجب أن توافق لاستخدام التطبيق.",
+    "accountLoginHintNoCalls": "تُحفظ سجلاتك في MY في حسابك وتنتقل معك إلى أجهزتك الأخرى. أما التسجيلات الصوتية فتبقى على هذا الهاتف فقط.",
+    "accountLogoutConfirmNoCalls": "تسجيل الخروج؟ ستُحذف سجلاتك في MY من هذا الهاتف، وتعود عند تسجيل الدخول مجددًا. تُحذف تسجيلات OPIc الصوتية نهائيًا."
   },
   "th": {
     "paywallNativeOnly": "สมัครสมาชิกในแอป เข้าสู่ระบบด้วยบัญชีเดียวกันแล้วใช้แพ็กเกจบนเว็บได้เลย",
@@ -8680,7 +8716,11 @@
     "examGoalPoints": "ประเภทข้อสอบ",
     "roleplayTrialDone": "ใช้เวลาโทรฟรีหมดแล้ว",
     "accountDeleteConfirmFree": "ลบบัญชีไหม โปรไฟล์และบันทึกการเรียนของบัญชีนี้จะถูกลบทั้งหมดและกู้คืนไม่ได้",
-    "accountLogoutConfirmFree": "ออกจากระบบไหม ข้อมูลใน MY และติวเตอร์ที่คุณสร้างจะถูกลบออกจากโทรศัพท์เครื่องนี้ และจะกลับมาเมื่อเข้าสู่ระบบอีกครั้ง เสียงที่อัดใน OPIc จะถูกลบถาวร ส่วนประวัติการโทรจะยังอยู่ในโทรศัพท์เครื่องนี้"
+    "accountLogoutConfirmFree": "ออกจากระบบไหม ข้อมูลใน MY และติวเตอร์ที่คุณสร้างจะถูกลบออกจากโทรศัพท์เครื่องนี้ และจะกลับมาเมื่อเข้าสู่ระบบอีกครั้ง เสียงที่อัดใน OPIc จะถูกลบถาวร ส่วนประวัติการโทรจะยังอยู่ในโทรศัพท์เครื่องนี้",
+    "aiConsentTitleNoCalls": "AI และข้อมูลของคุณ",
+    "aiConsentBodyNoCalls": "เพื่อสร้างคำแปล คำอธิบายประโยค การแก้ไข และการวิเคราะห์การฝึกพูดกับข้อสอบพูด ข้อความที่คุณเขียน รูปภาพที่คุณส่ง และเสียงของคุณในการฝึกและข้อสอบ จะถูกส่งไปประมวลผลที่ OpenAI, Anthropic, ElevenLabs (สหรัฐอเมริกา) และ Mistral AI (ฝรั่งเศส) OpenAI และ Anthropic ไม่นำข้อมูลนี้ไปฝึกโมเดล ต้องยินยอมก่อนจึงจะใช้แอปได้",
+    "accountLoginHintNoCalls": "ข้อมูลใน MY จะถูกบันทึกลงบัญชีและใช้ต่อบนอุปกรณ์อื่นได้ ส่วนเสียงที่อัดไว้จะอยู่ในโทรศัพท์เครื่องนี้เท่านั้น",
+    "accountLogoutConfirmNoCalls": "ออกจากระบบไหม ข้อมูลใน MY จะถูกลบออกจากโทรศัพท์เครื่องนี้ และจะกลับมาเมื่อเข้าสู่ระบบอีกครั้ง เสียงที่อัดใน OPIc จะถูกลบถาวร"
   },
   "hi": {
     "paywallNativeOnly": "सदस्यता ऐप में लें। उसी खाते से साइन इन करें, तो आपका प्लान यहाँ वेब पर भी चलेगा।",
@@ -9519,6 +9559,10 @@
     "examGoalPoints": "प्रश्नों के प्रकार",
     "roleplayTrialDone": "आपका मुफ़्त कॉल समय खत्म हो गया है।",
     "accountDeleteConfirmFree": "अपना खाता हटाएँ? आपकी प्रोफ़ाइल और इस खाते के सीखने के रिकॉर्ड हमेशा के लिए हट जाएँगे।",
-    "accountLogoutConfirmFree": "साइन आउट करें? MY में आपके रिकॉर्ड और आपके बनाए ट्यूटर इस फ़ोन से हट जाएँगे और दोबारा साइन इन करने पर वापस आ जाएँगे। OPIc की रिकॉर्डिंग हमेशा के लिए हट जाएगी। कॉल इतिहास इसी फ़ोन में रहेगा।"
+    "accountLogoutConfirmFree": "साइन आउट करें? MY में आपके रिकॉर्ड और आपके बनाए ट्यूटर इस फ़ोन से हट जाएँगे और दोबारा साइन इन करने पर वापस आ जाएँगे। OPIc की रिकॉर्डिंग हमेशा के लिए हट जाएगी। कॉल इतिहास इसी फ़ोन में रहेगा।",
+    "aiConsentTitleNoCalls": "AI और आपका डेटा",
+    "aiConsentBodyNoCalls": "अनुवाद, वाक्य की व्याख्या, सुधार और बोलने के अभ्यास व परीक्षा का विश्लेषण बनाने के लिए, आपका लिखा टेक्स्ट, भेजी गई फ़ोटो, और अभ्यास व परीक्षा में आपकी आवाज़ प्रोसेसिंग के लिए OpenAI, Anthropic और ElevenLabs (अमेरिका) तथा Mistral AI (फ़्रांस) को भेजी जाती है। OpenAI और Anthropic इस डेटा से अपने मॉडल को ट्रेन नहीं करते। ऐप इस्तेमाल करने के लिए सहमति ज़रूरी है।",
+    "accountLoginHintNoCalls": "MY में आपके रिकॉर्ड खाते में सेव होते हैं और दूसरे डिवाइस पर भी मिलते हैं। रिकॉर्डिंग सिर्फ़ इसी फ़ोन में रहती हैं।",
+    "accountLogoutConfirmNoCalls": "साइन आउट करें? MY में आपके रिकॉर्ड इस फ़ोन से हट जाएँगे और दोबारा साइन इन करने पर वापस आ जाएँगे। OPIc की रिकॉर्डिंग हमेशा के लिए हट जाएगी।"
   }
 }

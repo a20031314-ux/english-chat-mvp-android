@@ -2,7 +2,8 @@
 
 > 지금 무엇을 어떤 순서로 하면 App Store에 나가는지, 그리고 App Store Connect에 붙여 넣을 글. 지난 경위는 `drafts/ios-launch.md`.
 > **첫 판은 무료만**(사용자 2027-01-01 "IOS는 일단 무료로 출시하면아뇌나"): 결제 화면 · 요금 글 · 🔒 · 요금제 창이 없고, 안드로이드 구독자도 아이폰에서는 무료로 쓴다(애플 지침 3.1.3(b) — 밖에서 산 것은 앱 안에서도 팔 때만 쓸 수 있음). 스위치 `src/lib/platform.ts` `purchasesAvailable`, 팔기 시작할 때 `NEXT_PUBLIC_IOS_BILLING=1`.
-> 범위: 배우는 언어는 영어만(앱 언어는 14개), 하단 탭은 시험 · 회화 · 영상 회화 · 읽기 · MY. 구독에만 있는 것(오픽 답변 분석 · 모의고사 · 여러 유형 고르기)은 줄이 없다. 사람 기능 · AI 채팅 · 옛 영상 학습 · Google 로그인도 없다. 앱 ID 6824542951.
+> **AI 통화도 숨긴다**(사용자 2027-01-01 "아이폰은 무료통화는 일단 숨겨줘"): 회화 탭과 통화 기록이 없고, 동의 글 · 마이크 권한 글도 통화를 말하지 않는다. 스위치 `platform.ts` `voiceCallAvailable`, 다시 켤 때 `NEXT_PUBLIC_IOS_CALLS=1`과 마이크 권한 글.
+> 범위: 배우는 언어는 영어만(앱 언어는 14개), 하단 탭은 시험 · 영상 회화 · 읽기 · MY. 구독에만 있는 것(오픽 답변 분석 · 모의고사 · 여러 유형 고르기)은 줄이 없다. 사람 기능 · AI 채팅 · 옛 영상 학습 · Google 로그인도 없다. 앱 ID 6824542951.
 > 아래 글의 이름은 `〔이름〕`.
 
 ## 순서
@@ -25,9 +26,9 @@
 0. 카카오·Apple 로그인(서버에 키를 넣은 뒤, 앱을 다시 빌드하지 않아도 버튼이 생김): 계정 창 → Apple로 계속하기 → 돌아와 로그인됨, 카카오도 같게. 로그아웃 → 같은 계정으로 다시. 계정 삭제 → 아이폰 설정의 Apple로 로그인 목록에서 빠짐. **Apple 키 없이 카카오만 켜면 iOS에는 둘 다 안 보인다**(심사 4.8).
 
 1. 첫 실행: 검은 화면 없이 뜨나, AI 동의 창, [시작] 하나인 시작 화면(언어를 묻지 않음), 노치와 홈 표시줄 여백.
-2. 통화: 마이크 허용 **직후 바로** 듣고 말하나. 앱을 껐다 켠 뒤도 한 번. 틀리게 말하면 코치 카드가 뜨나.
+2. 시험 → OPIc → 스크립트 → 문장 하나 → 따라 말하기: 마이크 허용 **직후 바로** 녹음되고 내 말이 글로 나오나. 앱을 껐다 켠 뒤도 한 번.
 3. 오픽 문제 카드(기기 점검 없이 바로 문항): 재생을 눌러 질문 음성 → **질문이 끝난 뒤 뜨는 마이크 허용 창** → 허용하면 녹음이 시작되나 → 내 녹음 듣기, 스크립트, 다음 문제. 마이크를 처음 묻는 상태(새로 설치)에서 한 번. 아이폰에서 아직 한 번도 안 해 봄.
-4. 통화 10분을 다 쓴 뒤: 한 줄 안내만 뜨고, 결제나 요금 이야기가 없나.
+4. 하단 탭이 시험 · 영상 회화 · 읽기 · MY 넷이고, 어디에도 통화나 튜터가 없나. 안드로이드에서 통화한 계정으로 로그인해도 같나.
 5. 토익·토플 문제 다섯 개 한 판. 계정 창에서 앱 언어 바꾸기.
 6. 상단 💬 게시판: 제보 작성(사진 고르기·찍기), 게시판에 올리기, 신고, 차단, 내 글 삭제.
 7. 영상 회화(재생 · 줄만 재생), 읽기(낱말 누르기 · 듣기).
@@ -51,31 +52,31 @@
 
 부제(30자):
 ```
-AI 통화로 배우는 영어 회화
+시험 문제와 영상으로 배우는 영어
 ```
 
 프로모션 텍스트(170자):
 ```
-AI 튜터와 통화하고, 틀린 문장은 바로 고쳐 보세요. OPIc 말하기는 스크립트로 준비하고, 질문을 듣고 답해 볼 수 있어요. TOEIC과 TOEFL 문제도 풀 수 있어요.
+OPIc 말하기는 스크립트로 준비하고, 질문을 듣고 답해 볼 수 있어요. TOEIC과 TOEFL 문제를 풀고, 짧은 대화 영상과 글로 영어를 익혀 보세요.
 ```
 
 키워드(100자, 쉼표로):
 ```
-영어회화,영어공부,말하기시험,전화영어,영어말하기,영어듣기,스피킹,문장교정,발화,영어독해,영어시험,AI튜터
+영어회화,영어공부,말하기시험,영어말하기,영어듣기,스피킹,영어독해,영어시험,영어단어,영어표현,영어문장,영어사전,쉐도잉
 ```
 
 설명:
 ```
-읽기는 되는데 말이 막힌다면, 먼저 말해 보고 고쳐 보세요.
-
-■ AI 튜터와 통화
-튜터가 먼저 말을 겁니다. 틀린 문장은 통화가 끊기지 않게 화면에 조용히 고쳐 보여 줍니다. 끝나면 대본에서 고친 문장을 다시 볼 수 있습니다. 친구, 면접관, 손님처럼 원하는 상대를 직접 만들어 통화할 수도 있습니다. 통화는 처음 10분까지 할 수 있습니다.
+시험 문제로 배우고, 짧은 영상과 글로 익혀 보세요.
 
 ■ 영어 시험 연습
 OPIc은 등급별 스크립트를 듣고 따라 말하며 내 스크립트로 바꾸고, 질문을 듣고 한 문제씩 답해 녹음을 들어 봅니다. TOEIC은 듣기와 읽기, TOEFL은 읽기 · 듣기 · 쓰기 문제를 풀고 정답의 근거를 글에서 확인합니다. 문제는 모두 직접 만든 것입니다.
 
-■ 영상 회화와 읽기
-짧은 대화 영상을 한 줄씩 다시 듣고, 문학과 기사, 논문을 짧게 나눠 읽습니다. 모르는 낱말은 누르면 뜻이 나오고, 저장해 둘 수 있습니다.
+■ 영상 회화
+일상, 여행, 비즈니스 같은 상황의 짧은 대화 영상을 한 줄씩 다시 듣습니다. 자주 쓰는 표현에는 뜻과 언제 쓰는 말인지가 붙어 있습니다.
+
+■ 읽기와 사전
+문학과 기사, 논문을 짧게 나눠 읽습니다. 모르는 낱말은 누르면 뜻이 나오고, 저장해 둘 수 있습니다. 단어와 표현, 문법은 사전에서 찾아봅니다.
 
 앱 화면과 설명은 한국어를 포함한 14개 언어로 볼 수 있습니다.
 
@@ -86,30 +87,30 @@ OPIc은 등급별 스크립트를 듣고 따라 말하며 내 스크립트로 �
 
 ### 영어(미국)
 
-부제: `Speak English with an AI tutor`
+부제: `Tests, videos and reading`
 
 프로모션 텍스트:
 ```
-Call an AI tutor and fix your sentences as you go. Prepare OPIc answers with sample scripts, then hear the question and record your own.
+Prepare OPIc answers with sample scripts, then hear the question and record your own. Solve TOEIC and TOEFL questions, and learn from short videos and texts.
 ```
 
 키워드:
 ```
-conversation,learn,practice,esl,speaking,fluency,listening,grammar,reading,test,exam,phone,call,prep
+conversation,learn,practice,esl,speaking,listening,grammar,vocabulary,phrases,dictionary,exam,prep
 ```
 
 설명:
 ```
-If you can read English but freeze when you speak it, speak first and fix it after.
-
-CALL AN AI TUTOR
-The tutor starts the conversation. When a sentence is wrong, the corrected version appears quietly on screen without stopping the call, and you can read it again in the transcript. You can also create the person you want to talk to, such as a friend, an interviewer or a customer. Calls are available for your first 10 minutes.
+Learn with test-style questions, short videos and short texts.
 
 ENGLISH TEST PRACTICE
 OPIc: listen to sample scripts by level, say them aloud, make them your own, then answer one question at a time and play back your recording. TOEIC: listening and reading. TOEFL: reading, listening and writing. After you answer, the app shows the evidence in the text. All questions are our own.
 
-SHORT VIDEOS AND READING
-Replay short conversation videos line by line, and read literature, articles and papers in small parts. Tap a word to see its meaning and save it.
+SHORT VIDEOS
+Replay short conversation videos line by line, from everyday life to travel and business. Common expressions come with their meaning and when to use them.
+
+READING AND DICTIONARY
+Read literature, articles and papers in small parts. Tap a word to see its meaning and save it, or look up words, expressions and grammar in the dictionary.
 
 The app itself is available in 14 languages.
 
@@ -127,9 +128,9 @@ No login is required. The app opens right after the AI data consent screen is ac
 
 How to review
 1. Launch: accept the consent screen (it names the AI providers that receive text and voice: OpenAI, Anthropic, ElevenLabs, Mistral AI), then tap Start.
-2. AI call: second tab (speech bubble) > Emma > Call. Allow the microphone and speak. Corrections appear on screen during the call. Each user can call for 10 minutes in total in this version.
-3. Tests: first tab. For OPIc, tap the question card, press play, then answer; microphone access is requested after the first question plays. The answer is recorded on the device and can be played back. TOEIC and TOEFL are multiple-choice, listening and word-order questions.
-4. Videos: third tab. Reading: fourth tab. Saved items: fifth tab.
+2. Tests: first tab. For OPIc, tap the question card, press play, then answer; microphone access is requested after the first question plays. The answer is recorded on the device and can be played back. TOEIC and TOEFL are multiple-choice, listening and word-order questions.
+3. Speaking practice: first tab > OPIc > Scripts > any script > tap a sentence > tap the microphone and read it aloud. The recording is transcribed and compared with the sentence.
+4. Videos: second tab. Reading: third tab. Saved items and dictionary: fourth tab.
 5. Account deletion: profile icon in the top bar > Edit > Delete account.
 
 User-generated content is limited to one notices and reports board (speech bubble in the top bar). Members can post text reports about the app; names, profiles, images and direct messages are not shown or available there. Posts are checked by automated moderation before they appear, every post can be reported, its author can be blocked, a post reported by three people is hidden until we review it, and the operator can remove any post. Reading needs no account; posting needs one.
@@ -149,15 +150,15 @@ Recordings are discarded by our server after transcription. The app does not tra
 | 이메일 주소 · 이름 | 예 | 로그인한 경우만(카카오·Apple에서 받는 것 포함) |
 | 사용자 ID | 예 | 앱 식별자, 계정 |
 | 구입 내역 | 예 | 첫 판은 팔지 않지만 RevenueCat 코드가 앱에 들어 있어 그대로 체크 |
-| 오디오 데이터 | 아니요 | 통화·시험 답 받아쓰기(우리 서버에 안 남김, 제공사가 잠시 보관할 수 있음) |
+| 오디오 데이터 | 아니요 | 따라 말하기 받아쓰기(우리 서버에 안 남김, 제공사가 잠시 보관할 수 있음) |
 | 사진 | 예 | 프로필 사진, 제보에 붙인 사진 |
-| 기타 사용자 콘텐츠 | 예 | 통화에서 고친 문장, 게시판에 올린 제보, 로그인한 경우 시험 답의 글 · 내 스크립트 · 저장한 단어 · 만든 튜터 |
+| 기타 사용자 콘텐츠 | 예 | 게시판에 올린 제보, 로그인한 경우 내 스크립트 · 저장한 단어 |
 | 고객 지원 | 예 | 운영자에게 보낸 제보 |
 | 제품 상호 작용 | 예 | 사용 횟수, 학습 기록 |
 
 ### 연령 등급
 
-설문을 새로 답한다(2026-01-31부터 새 질문). 사용자 간 메시지 · 광고: 아니요. **사용자 제작 콘텐츠: 예**(공지·제보 게시판 — 신고·차단·자동 검사 있음). AI 대화가 있다고 답한다. 폭력·선정·도박: 없음. 처리방침이 14세 미만을 대상으로 하지 않는다고 적으므로 결과가 그보다 낮으면 더 높은 등급을 고른다.
+설문을 새로 답한다(2026-01-31부터 새 질문). 사용자 간 메시지 · 광고: 아니요. **사용자 제작 콘텐츠: 예**(공지·제보 게시판 — 신고·차단·자동 검사 있음). AI와 대화하는 화면은 없지만 문장에 대해 물으면 AI가 글로 답하므로, AI 기능을 묻는 항목에는 있다고 답한다. 폭력·선정·도박: 없음. 처리방침이 14세 미만을 대상으로 하지 않는다고 적으므로 결과가 그보다 낮으면 더 높은 등급을 고른다.
 
 ### 팔기 시작할 때
 

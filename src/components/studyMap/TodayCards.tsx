@@ -6,6 +6,7 @@ import { usePremium } from "@/contexts/PremiumContext";
 import { TutorPage } from "@/components/tutor/TutorPage";
 import { getLearningLanguage } from "@/lib/learningLanguages";
 import { useTutors } from "@/lib/tutors/useTutors";
+import { voiceCallAvailable } from "@/lib/platform";
 import { scenariosForLanguage } from "@/lib/roleplay/catalog";
 import { readCalls, subscribeCalls } from "@/lib/roleplay/callStore";
 import { todayLines } from "@/lib/curriculum/todayCards";
@@ -43,9 +44,9 @@ export function TodayCards({
   const [lettersDone, setLettersDone] = useState(false);
   const lines = todayLines({
     letters: letters && !lettersDone,
-    call: !called,
+    call: !called && voiceCallAvailable(),
   });
-  const sheet = profile ? <TutorPage ui={ui} locale={locale} language={getLearningLanguage(language).code} tutorId={tutor.id} canCall={scenariosForLanguage(language).length > 0} onClose={() => setProfile(false)} /> : null;
+  const sheet = profile ? <TutorPage ui={ui} locale={locale} language={getLearningLanguage(language).code} tutorId={tutor.id} canCall={voiceCallAvailable() && scenariosForLanguage(language).length > 0} onClose={() => setProfile(false)} /> : null;
   return (
     <>
       {lines.length || onFlip ? (

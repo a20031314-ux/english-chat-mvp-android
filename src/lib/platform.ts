@@ -118,6 +118,23 @@ export const UNSOLD_WORDING = {
   accountLogoutConfirm: "accountLogoutConfirmFree",
 } as const;
 
+/**
+ * AI 통화가 있는지. iOS 첫 출시에는 숨긴다(사용자 2027-01-01 "아이폰은 무료통화는 일단 숨겨줘") — 회화 탭·통화 기록·
+ * 통화를 말하는 글이 모두 이 값을 본다. 코드와 이 폰의 통화 기록은 그대로다. 다시 켤 때 NEXT_PUBLIC_IOS_CALLS=1로 빌드하고
+ * 마이크 권한 글(scripts/ios-permission-strings.json)에 통화를 더한다.
+ */
+export function voiceCallAvailable(platform: AppPlatform = appPlatform()): boolean {
+  return platform !== "ios" || process.env.NEXT_PUBLIC_IOS_CALLS?.trim() === "1";
+}
+
+/** 통화가 없는 앱에서 통화와 튜터를 말하는 문구 → 빼고 쓴 문구(lib/resolveUiCopy.ts). */
+export const NO_CALL_WORDING = {
+  aiConsentTitle: "aiConsentTitleNoCalls",
+  aiConsentBody: "aiConsentBodyNoCalls",
+  accountLoginHint: "accountLoginHintNoCalls",
+  accountLogoutConfirm: "accountLogoutConfirmNoCalls",
+} as const;
+
 /** 결제 화면의 "광고 없음" 줄. iOS는 무료에도 광고가 없어 구독의 이점으로 적지 않는다(웹은 AdSense가 있음). */
 export function noAdsIsPerk(platform: AppPlatform = appPlatform()): boolean {
   return platform !== "ios";

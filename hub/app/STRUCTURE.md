@@ -69,7 +69,7 @@
 │
 │          ├ 사전 studyMap/DictionaryScreen 전체 화면 — 찾기(DictionaryHits, 셋을 한 번에) · [단어 | 표현 | 문법] → 주제나 종류(lib/curriculum/grammarBook/en.ts GRAMMAR_GROUPS) → 목록 → 단어·표현은 DictionarySheet, 문법은 openLesson
 │          │    한 번 학습한 표시와 날짜 lib/curriculum/learned.ts(카드를 열면 noteOpened → lib/studied.ts, 푼 시험 문제는 그 주석과 항목의 카드로). 시험 항목 → 문법 카드는 grammarOfPoint
-├ 회화 talk ─ SoloTalkTab: 튜터 목록(tutor/TutorList — 기본 튜터 하나 · 만든 튜터들 · 끝에 + 카드) · 통화 기록 줄(시험이 없는 언어는 지난 통화 다섯 CallRow도) → 통화 기록
+├ 회화 talk(iOS 첫 출시에는 탭째 없음 — platform.ts voiceCallAvailable, 통화 기록도) ─ SoloTalkTab: 튜터 목록(tutor/TutorList — 기본 튜터 하나 · 만든 튜터들 · 끝에 + 카드) · 통화 기록 줄(시험이 없는 언어는 지난 통화 다섯 CallRow도) → 통화 기록
 │           │   ├ (숨김 lib/sentenceFixOpen.ts) 문장 고치기 SentenceFix(lib/sentenceFix.ts) — 학습 언어 줄 → /api/chat fixOnly(교정만, 채팅 한 통으로 셈) → 위험한 교정은 /api/chat/verify · 편한 말 줄 → 표현 보기(how_to_say) → 카드 LineTools(듣기·분석·📕), 마지막 세 줄 + [고친 문장 ›] 전체(쉰 줄) fixedLines.v1 이 폰
 │           │   ├ + → tutor/TutorMaker(누구 → 내 직업 → 어떤 사람 → 성격 → 말투 → 목소리 → 이름, 직접 쓴 글만 /api/roleplay/cast가 확인, lib/tutors/) → 저장 myTutors.v1(로그인하면 계정, exam/sync.ts 열쇠 t:)
 │           │   ├ 카드 → tutor/TutorPage: 항목마다 연필 → TutorMaker 그 한 장 · 상황별 통화 TutorScenes(한국어 앱은 public/tutors/ko.json, 그 밖은 /api/roleplay/cast) · 말 빠르기·내 말 기다리기 · 삭제(기본 튜터는 처음 상태로) · 맨 아래 통화
@@ -105,7 +105,7 @@
 ```
 
 - **사람 기능이 꺼지면**(지금 전체 — 커뮤니티 숨김, 열어도 iOS 1차는 꺼짐, `src/lib/platform.ts` `socialFeaturesEnabled`): 회화 탭은 AI 튜터와 지난 통화만, 사람·Room 탭·메시지·단체방 없음.
-  플랫폼마다 다른 것은 `platform.ts`에만 둔다(결제 `purchasesAvailable` — iOS는 모두 무료, 서버에는 `x-free-only`로 알림 · 광고 `adsAvailable`, Google 로그인, 영상 받기 등).
+  플랫폼마다 다른 것은 `platform.ts`에만 둔다(결제 `purchasesAvailable` — iOS는 모두 무료, 서버에는 `x-free-only`로 알림 · AI 통화 `voiceCallAvailable` — iOS 첫 출시에는 회화 탭·MY 통화 기록 없음 · 광고 `adsAvailable`, Google 로그인, 영상 받기 등).
 - **영어에서 옛 학습 기능을 가리는 곳은 `src/lib/exams.ts` `wordQuizOpen(언어)` 하나**: 퀴즈·첫 측정·기록·같이 배우기·수업의 문제 풀이·사전의 ✗/n번 씀/단계·통화의 배운 말 화제와 요약 숫자·퀴즈 예문 나누기. 새 화면에 퀴즈나 학습 수를 붙일 때 이것을 묻는다.
 - **버튼은 `components/Controls.tsx` 한 벌**(할 일 `ACT_BUTTON` · 마이크·전화 `CALL_BUTTON` · 그 자리의 동작 `INLINE_BUTTON`·`ICON_BUTTON` · 첫 화면 메뉴 `MenuCard` · 들어가는 줄 `GoRow` · 보기 전환 `ViewTabs` · 맨 아래 자리 `BottomBar` · 아이콘 `LineIcon`), 규칙은 `hub/app/DESIGN.md`.
 - **대화 화면 하나의 문법:** AI 대화·AI 통화·1:1·단체방·Room 줄은 **누르면** 할 일 한 줄(`conversation/LineTools` — 듣기·번역·분석·📕 + 화면마다 `extra`). 내 줄 교정은 어디서나 `CorrectionChip`/`CorrectionCard`. 줄에 버튼을 늘 달지 않는다.
