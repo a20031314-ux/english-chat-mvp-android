@@ -9,7 +9,7 @@ import { translateUtterance } from "@/lib/translateUtterance";
 export type SceneVideoHandle = { play: (spans: Span[], onEnd?: () => void, again?: () => boolean) => void; pause: () => void; time: () => number };
 
 /**
- * 영상 — 주어진 구간들만 차례로 튼다. again이 참이면 끝에서 처음으로 돌아가 되풀이한다. 원본은 아래쪽 1/4에 영어 자막이 박혀 있어 그만큼 잘라 넓은 화면으로 보인다.
+ * 영상 — 주어진 구간들만 차례로 튼다. again이 참이면 끝에서 처음으로 돌아가 되풀이한다. 화면은 자르지 않고 전체를 보인다(원본 아래쪽에 박힌 영어 자막도 그대로).
  * 누르면 멈춤·다시, 구간이 끝난 뒤에 누르면 onMore(이어 볼 곳은 부르는 쪽이 정함).
  */
 export function SceneVideo({ src, poster, ui, ref, onTime, onMore, onFail }: { src: string; poster: string; ui: UICopy; ref: Ref<SceneVideoHandle>; onTime: (seconds: number) => void; onMore: () => void; onFail: () => void }) {
@@ -84,22 +84,22 @@ export function SceneVideo({ src, poster, ui, ref, onTime, onMore, onFail }: { s
   };
 
   return (
-    <button type="button" onClick={toggle} aria-label={ui.sceneWatch} data-scene-video={state} className="relative block aspect-[64/27] w-full overflow-hidden bg-black">
+    <button type="button" onClick={toggle} aria-label={ui.sceneWatch} data-scene-video={state} className="relative block aspect-video max-h-[50dvh] w-full overflow-hidden bg-black">
       <video
         ref={video}
         src={src}
         playsInline
         preload="metadata"
-        className="absolute inset-x-0 top-0 w-full"
+        className="absolute inset-0 h-full w-full object-contain"
         onPlaying={() => setState("on")}
         onWaiting={() => setState("loading")}
         onPause={() => setState(run.current ? "paused" : "ended")}
         onError={onFail}
       />
-      {/* 첫 그림이 오기 전에는 그 영상의 사진. */}
+      {/* 첫 그림이 오기 전에는 그 영상의 사진 — 아래쪽 1/4이 잘린 그림이라 영상의 그 자리에 맞춰 위에 붙인다. */}
       {state === "still" || state === "loading" ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={poster} alt="" className={`absolute inset-0 h-full w-full object-cover ${state === "loading" ? "animate-pulse" : ""}`} />
+        <img src={poster} alt="" className={`absolute inset-0 h-full w-full object-contain object-top ${state === "loading" ? "animate-pulse" : ""}`} />
       ) : null}
       {state === "paused" || state === "ended" ? (
         <span aria-hidden className="absolute inset-0 grid place-items-center">

@@ -100,7 +100,7 @@
 | Anthropic (Claude) | 채팅·표현 카드·방 교정 Haiku 5.5, 교정 확인 Sonnet 5.5(코드 기본값 `DEFAULT_ROUTES`, 2026-10-22), 나머지는 `MODEL_ROUTES`로 | `ANTHROPIC_API_KEY` (2026-10-21 넣음, 10-22 운영 호출 확인) | `lib/server/llm.ts` |
 | ElevenLabs Scribe v2 | 받아쓰기 시험 후보(점검 사용자만) | `ELEVENLABS_API_KEY` (10-22 운영 호출 확인) | `lib/server/sttProviders.ts` |
 | AssemblyAI | 받아쓰기 시험 후보(점검 사용자만) | `ASSEMBLYAI_API_KEY` (10-22 운영 호출 확인) | `lib/server/sttProviders.ts` |
-| Vercel | 서버·웹 배포, 예약 작업(계정 정리·사진 정리) | 프로젝트 설정 | `vercel.json` |
+| Vercel | 서버·웹 배포, 예약 작업(계정 정리·사진 정리·읽기 뉴스) | 프로젝트 설정 | `vercel.json` |
 | Vercel Blob | 사진(대화·게시판) 저장 | `BLOB_READ_WRITE_TOKEN` | `@vercel/blob` |
 | Upstash Redis (Vercel KV) | 모든 서버 데이터(계정·기록·방·메시지·한도) | `KV_REST_API_*` / `UPSTASH_REDIS_REST_*` | `lib/server/kv.ts`. 2026-10-21에 사용량 따라 내는 요금으로 바꿈 |
 | RevenueCat | 구독·포인트 결제(Play·App Store) | `NEXT_PUBLIC_REVENUECAT_*`, `REVENUECAT_SECRET_KEY` | `@revenuecat/purchases-capacitor` |

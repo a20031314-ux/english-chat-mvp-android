@@ -1,9 +1,10 @@
 /**
  * 오픽 모의고사 출제 비중 — 최근 공개된 모의고사 구성을 달마다 세어 낸 비중표(주제·유형 이름이 한국어)를 앱이 쓰는 이름으로 바꿔 넣는다.
- *   node scripts/opic-weights.mjs <opic-weights.json>
+ *   node --experimental-strip-types scripts/opic-weights.mjs <opic-weights.json>
  * 결과 src/lib/exam/opic/weights.json은 서버(api/exam/opic/weights)가 내주므로, 비중만 바뀌면 이 파일만 새로 올리면 된다.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { ROLEPLAYS } from "../src/lib/exam/opic/bank.ts";
 
 const TOPIC = {
   "집": "home", "영화 보기": "movies", "공연 보기": "shows", "공원 가기": "parks", "쇼핑": "shopping", "카페 가기": "cafes", "음악 듣기": "music", "독서": "reading",
@@ -23,7 +24,7 @@ const PROBLEM = { "못 감": "cannot", "물건 이상": "broken", "분실": "los
 
 const source = process.argv[2];
 if (!source) {
-  console.error("쓰는 법: node scripts/opic-weights.mjs <opic-weights.json>");
+  console.error("쓰는 법: node --experimental-strip-types scripts/opic-weights.mjs <opic-weights.json>");
   process.exit(1);
 }
 const from = JSON.parse(readFileSync(source, "utf8"));
@@ -50,5 +51,8 @@ const out = {
   finalTopic: bands(from.final_topic, TOPIC),
   finalAngle: bands(from.final_angle),
 };
+// 공개된 구성에서 아직 못 본 롤플레이도 가끔 나온다 — 가장 드문 것의 3분의 1로.
+const least = Math.min(...Object.values(out.play));
+for (const { id } of ROLEPLAYS) out.play[id] ??= round(least / 3);
 writeFileSync(new URL("../src/lib/exam/opic/weights.json", import.meta.url), `${JSON.stringify(out, null, 1)}\n`);
 console.log(`기준 ${out.month} · 주제 ${Object.keys(out.topic).length} · 롤플레이 ${Object.keys(out.play).length}${skipped.size ? ` · 앱에 없는 이름: ${[...skipped].join(", ")}` : ""}`);
