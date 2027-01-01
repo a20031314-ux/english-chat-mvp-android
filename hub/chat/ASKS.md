@@ -9,10 +9,16 @@
 
 없음
 
-## 탭이 확인할 것 (375)
+## 탭이 확인할 것 (378)
 
 ### 탭 1 메인
 
+- **a270101-watch-3** 🔧 고칠 것 (2027-01-01 17:26, 변경 감시) src/lib/server/newsMake.ts:243 — growNews가 NEWS_OPEN을 안 봐서 아직 사용자가 읽지 않은 시험 기사의 낱말 카드가 모두의 사전(wordsgrow:v1)에 바로 들어감 (NEWS_OPEN이 false면 멈추거나 켤 때까지 따로 두기)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-3 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-watch-4** 🔧 고칠 것 (2027-01-01 17:26, 변경 감시) src/lib/server/newsMake.ts:217 — 하루 시도 수(tries) 검사가 newsPick 모델 호출 뒤라 몫을 다 쓴 날에도 한 시간마다 같은 기사에 Haiku 호출이 나감 (모델 부르기 전에 tries 먼저 보기)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-watch-5** 🔧 고칠 것 (2027-01-01 17:26, 변경 감시) src/app/api/reading/news/route.ts:22 — ?trial=1이 키 없이 열려 켜기 전 시험 기사·버린 까닭·토큰 수를 누구나 받음 (ops 키 확인 붙이거나 /api/ops/news로 옮기기)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-5 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-4** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/account/client.ts:287 — 로그아웃 때 동기화가 401(signedOut)이면 clearExamRecords를 건너뛰어 시험 기록·오픽 답의 글·스크립트가 폰에 남음(refreshAccount SIGNED_OUT 243~247줄도 같음, 처리방침과 어긋남) (failed가 아니면 지우고 SIGNED_OUT 갈래에도 clearExamRecords)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-5** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/exam/records.ts:15 — 계정 하나가 줄 5000개×400KB까지 Upstash에 쌓을 수 있고 계정 전체 상한이 없음(종량제 저장 비용이 샐 길) (examRecordStore.syncRecords에 계정 전체 크기 상한)
