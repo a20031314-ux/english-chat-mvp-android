@@ -6,6 +6,7 @@ import { GoalScreen } from "@/components/exam/GoalScreen";
 import { ItemPast, ItemPractice, itemNext } from "@/components/exam/ItemPractice";
 import { opicKit } from "@/components/exam/opic/OpicExam";
 import { TypeMap } from "@/components/exam/TypeMap";
+import { purchasesAvailable } from "@/lib/platform";
 import { usePremium } from "@/contexts/PremiumContext";
 import type { Locale, UICopy } from "@/lib/copy";
 import { ITEM_GROUPS, type ItemExam } from "@/lib/exam/items";
@@ -127,8 +128,8 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
         {goal ? <MenuCard data-exam-row="goal" icon="flag" tone="orange" label={ui.examGoal.replace("{n}", String(goal.score()))} onClick={() => setScreen({ at: "goal" })} /> : null}
         <MenuCard data-exam-row="types" icon="types" tone="sky" label={ui.examTypes} onClick={() => setScreen({ at: "types" })} />
         {Study ? <MenuCard data-exam-row="study" icon="script" tone="violet" label={ui.examStudy} onClick={() => setScreen({ at: "study" })} /> : null}
-        {/* 모의고사 화면이 있는 시험에만 생긴다. */}
-        {Mock ? <MenuCard data-exam-row="mock" icon="mock" tone="orange" label={ui.examMock} locked={locked} onClick={() => setScreen({ at: "mock" })} /> : null}
+        {/* 모의고사 화면이 있는 시험에만. 요금제를 팔지 않는 앱(platform.ts)에서는 구독해야 열리는 것을 보이지 않는다. */}
+        {Mock && !(locked && !purchasesAvailable()) ? <MenuCard data-exam-row="mock" icon="mock" tone="orange" label={ui.examMock} locked={locked} onClick={() => setScreen({ at: "mock" })} /> : null}
         <MenuCard data-exam-row="past" icon="record" tone="gray" size="small" label={ui.examPast} onClick={() => setScreen({ at: "past" })} />
       </MenuCards>
       {screen?.at === "goal" && goal ? <goal.Screen {...props} /> : null}

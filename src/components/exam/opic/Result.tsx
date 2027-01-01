@@ -189,7 +189,7 @@ function Speech({ text, fixes, locale }: { text: string; fixes: readonly Fix[]; 
 }
 
 /** 결과 — (모의고사만) 등급 → 문항 이동 → 내가 말한 글과 고친 곳 → 추천 스크립트. 읽는 화면이라 맨 아래 버튼이 없다. */
-export function ResultScreen({ ui, locale, attempt, index, comparing, locked, onMove, onRetry, onStuck, onAgain, onScript, onNext }: { ui: UICopy; locale: Locale; attempt: Attempt; index: number; /** 다시 말한 답을 견주는 중. */ comparing: "busy" | "failed" | "limit" | "paid" | null; /** 다시 말하기는 유료. */ locked: boolean; onMove: (index: number) => void; onRetry: () => void; onStuck: (stuck: Stuck) => void; onAgain: () => void; onScript: () => void; onNext?: () => void }) {
+export function ResultScreen({ ui, locale, attempt, index, comparing, locked, onMove, onRetry, onStuck, onAgain, onScript, onNext }: { ui: UICopy; locale: Locale; attempt: Attempt; index: number; /** 다시 말한 답을 견주는 중. */ comparing: "busy" | "failed" | "limit" | "paid" | null; /** 다시 말하기는 유료. */ locked: boolean; onMove: (index: number) => void; onRetry: () => void; onStuck: (stuck: Stuck) => void; /** 없으면 다시 말하기 줄이 없다(요금제를 팔지 않는 앱의 무료). */ onAgain: (() => void) | null; onScript: () => void; onNext?: () => void }) {
   const answer: Answer = attempt.answers[index]!;
   const { heard, notes, again, stuck: why } = answer;
   const { report } = attempt;
@@ -253,7 +253,7 @@ export function ResultScreen({ ui, locale, attempt, index, comparing, locked, on
 
       {notes?.script.length ? <EnterCard title={ui.opicPolished} line={shown(notes.script[0]!.en)} data-opic-script onClick={onScript} /> : null}
       <div>
-        <GoRow label={ui.opicAgain} locked={locked} data-opic-again onClick={onAgain} />
+        {onAgain ? <GoRow label={ui.opicAgain} locked={locked} data-opic-again onClick={onAgain} /> : null}
         {onNext ? <GoRow label={ui.quizNext} data-opic-continue onClick={onNext} /> : null}
       </div>
     </div>

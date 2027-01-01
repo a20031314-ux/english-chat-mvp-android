@@ -833,7 +833,10 @@
     "readVerbal": "不定詞・動名詞",
     "readClause": "名詞節",
     "examGoalScore": "目標スコア",
-    "examGoalPoints": "問題タイプ"
+    "examGoalPoints": "問題タイプ",
+    "roleplayTrialDone": "無料の通話時間を使い切りました。",
+    "accountDeleteConfirmFree": "アカウントを削除しますか？プロフィールとこのアカウントの学習記録がすべて削除され、元に戻せません。",
+    "accountLogoutConfirmFree": "ログアウトしますか？MYの記録と作ったチューターはこの端末から消えますが、もう一度ログインすれば戻ります。OPIcの録音は消えると元に戻せません。通話履歴はこの端末に残ります。"
   },
   "zh": {
     "paywallNativeOnly": "请在应用内订阅。用同一账号登录，网页版也能照常使用。",
@@ -1669,7 +1672,10 @@
     "readVerbal": "不定式和动名词",
     "readClause": "名词性从句",
     "examGoalScore": "目标分数",
-    "examGoalPoints": "题型"
+    "examGoalPoints": "题型",
+    "roleplayTrialDone": "免费通话时间已用完。",
+    "accountDeleteConfirmFree": "要删除账号吗？个人资料和该账号的学习记录将全部删除，且无法恢复。",
+    "accountLogoutConfirmFree": "要退出登录吗？MY 里的记录和你创建的导师会从这台设备上删除，再次登录后会恢复。OPIc 录音删除后无法恢复。通话记录会留在这台设备上。"
   },
   "vi": {
     "paywallNativeOnly": "Đăng ký trong ứng dụng. Đăng nhập cùng tài khoản là gói của bạn dùng được cả trên web.",
@@ -2508,7 +2514,10 @@
     "readVerbal": "Động từ nguyên mẫu và danh động từ",
     "readClause": "Mệnh đề danh từ",
     "examGoalScore": "Điểm mục tiêu",
-    "examGoalPoints": "Dạng câu hỏi"
+    "examGoalPoints": "Dạng câu hỏi",
+    "roleplayTrialDone": "Bạn đã dùng hết thời gian gọi miễn phí.",
+    "accountDeleteConfirmFree": "Xóa tài khoản? Hồ sơ và dữ liệu học của tài khoản này sẽ bị xóa và không thể khôi phục.",
+    "accountLogoutConfirmFree": "Đăng xuất? Các mục trong MY và gia sư bạn tạo sẽ bị xóa khỏi điện thoại này và quay lại khi bạn đăng nhập lại. Bản ghi âm OPIc sẽ bị xóa vĩnh viễn. Lịch sử cuộc gọi vẫn ở trên điện thoại này."
   },
   "fr": {
     "paywallNativeOnly": "Abonnez-vous dans l’app. Connectez-vous avec le même compte et votre formule marche aussi ici, sur le web.",
@@ -3349,7 +3358,10 @@
     "readVerbal": "Infinitifs et gérondifs",
     "readClause": "Propositions nominales",
     "examGoalScore": "Score visé",
-    "examGoalPoints": "Types de questions"
+    "examGoalPoints": "Types de questions",
+    "roleplayTrialDone": "Vous avez utilisé tout votre temps d’appel gratuit.",
+    "accountDeleteConfirmFree": "Supprimer votre compte ? Votre profil et les données d’apprentissage de ce compte seront supprimés définitivement.",
+    "accountLogoutConfirmFree": "Se déconnecter ? Vos données dans MY et vos tuteurs sont effacés de ce téléphone et reviennent à la prochaine connexion. Les enregistrements OPIc sont supprimés définitivement. L’historique des appels reste sur ce téléphone."
   },
   "it": {
     "billingClose": "Chiudi",
@@ -4324,7 +4336,10 @@
     "readClause": "Proposizioni sostantive",
     "discoverTopicSports": "Sport",
     "examGoalScore": "Punteggio obiettivo",
-    "examGoalPoints": "Tipi di domanda"
+    "examGoalPoints": "Tipi di domanda",
+    "roleplayTrialDone": "Hai usato tutto il tempo di chiamata gratuito.",
+    "accountDeleteConfirmFree": "Eliminare l’account? Il profilo e i dati di studio di questo account verranno cancellati e non potranno essere recuperati.",
+    "accountLogoutConfirmFree": "Vuoi uscire? I tuoi dati in MY e i tutor che hai creato vengono rimossi da questo telefono e tornano quando accedi di nuovo. Le registrazioni OPIc vengono eliminate per sempre. La cronologia chiamate resta su questo telefono."
   },
   "pt": {
     "paywallNativeOnly": "Subscreva na app. Inicie sessão com a mesma conta e o seu plano funciona também aqui na web.",
@@ -5164,7 +5179,10 @@
     "readVerbal": "Infinitivos e gerúndios",
     "readClause": "Orações substantivas",
     "examGoalScore": "Pontuação-alvo",
-    "examGoalPoints": "Tipos de questão"
+    "examGoalPoints": "Tipos de questão",
+    "roleplayTrialDone": "Você usou todo o tempo de chamada gratuito.",
+    "accountDeleteConfirmFree": "Excluir sua conta? Seu perfil e os registros de estudo desta conta serão apagados e não poderão ser recuperados.",
+    "accountLogoutConfirmFree": "Sair da conta? Seus registros em MY e os tutores que você criou são apagados deste celular e voltam quando você entrar de novo. As gravações do OPIc são apagadas para sempre. O histórico de chamadas fica neste celular."
   },
   "ru": {
     "billingClose": "Закрыть",
@@ -6137,7 +6155,10 @@
     "readClause": "Придаточные изъяснительные",
     "discoverTopicSports": "Спорт",
     "examGoalScore": "Целевой балл",
-    "examGoalPoints": "Типы заданий"
+    "examGoalPoints": "Типы заданий",
+    "roleplayTrialDone": "Бесплатное время звонков закончилось.",
+    "accountDeleteConfirmFree": "Удалить аккаунт? Профиль и учебные записи этого аккаунта будут удалены без возможности восстановления.",
+    "accountLogoutConfirmFree": "Выйти из аккаунта? Ваши записи в MY и созданные вами репетиторы удалятся с этого телефона и вернутся, когда вы войдёте снова. Записи голоса OPIc удалятся навсегда. История звонков останется на этом телефоне."
   },
   "id": {
     "paywallNativeOnly": "Berlangganan di aplikasi. Masuk dengan akun yang sama, paketmu juga berlaku di web.",
@@ -6978,7 +6999,10 @@
     "readVerbal": "Infinitif dan gerund",
     "readClause": "Klausa nomina",
     "examGoalScore": "Skor target",
-    "examGoalPoints": "Jenis soal"
+    "examGoalPoints": "Jenis soal",
+    "roleplayTrialDone": "Waktu panggilan gratismu sudah habis.",
+    "accountDeleteConfirmFree": "Hapus akunmu? Profil dan catatan belajar akun ini akan dihapus dan tidak bisa dipulihkan.",
+    "accountLogoutConfirmFree": "Keluar dari akun? Catatanmu di MY dan tutor buatanmu dihapus dari ponsel ini dan kembali saat kamu masuk lagi. Rekaman OPIc dihapus permanen. Riwayat panggilan tetap ada di ponsel ini."
   },
   "ar": {
     "paywallNativeOnly": "اشترك من التطبيق. سجّل الدخول بالحساب نفسه وستعمل خطتك هنا على الويب أيضًا.",
@@ -7814,7 +7838,10 @@
     "readVerbal": "المصدر واسم الفعل",
     "readClause": "الجمل الاسمية",
     "examGoalScore": "الدرجة المستهدفة",
-    "examGoalPoints": "أنواع الأسئلة"
+    "examGoalPoints": "أنواع الأسئلة",
+    "roleplayTrialDone": "لقد استخدمت كل وقت المكالمات المجاني.",
+    "accountDeleteConfirmFree": "حذف حسابك؟ سيُحذف ملفك الشخصي وسجلات التعلّم في هذا الحساب نهائيًا ولا يمكن استعادتها.",
+    "accountLogoutConfirmFree": "تسجيل الخروج؟ ستُحذف سجلاتك في MY والمعلمون الذين أنشأتهم من هذا الهاتف، وتعود عند تسجيل الدخول مجددًا. تُحذف تسجيلات OPIc الصوتية نهائيًا. ويبقى سجل المكالمات على هذا الهاتف."
   },
   "th": {
     "paywallNativeOnly": "สมัครสมาชิกในแอป เข้าสู่ระบบด้วยบัญชีเดียวกันแล้วใช้แพ็กเกจบนเว็บได้เลย",
@@ -8650,7 +8677,10 @@
     "readVerbal": "Infinitive และ gerund",
     "readClause": "อนุประโยคนาม",
     "examGoalScore": "คะแนนเป้าหมาย",
-    "examGoalPoints": "ประเภทข้อสอบ"
+    "examGoalPoints": "ประเภทข้อสอบ",
+    "roleplayTrialDone": "ใช้เวลาโทรฟรีหมดแล้ว",
+    "accountDeleteConfirmFree": "ลบบัญชีไหม โปรไฟล์และบันทึกการเรียนของบัญชีนี้จะถูกลบทั้งหมดและกู้คืนไม่ได้",
+    "accountLogoutConfirmFree": "ออกจากระบบไหม ข้อมูลใน MY และติวเตอร์ที่คุณสร้างจะถูกลบออกจากโทรศัพท์เครื่องนี้ และจะกลับมาเมื่อเข้าสู่ระบบอีกครั้ง เสียงที่อัดใน OPIc จะถูกลบถาวร ส่วนประวัติการโทรจะยังอยู่ในโทรศัพท์เครื่องนี้"
   },
   "hi": {
     "paywallNativeOnly": "सदस्यता ऐप में लें। उसी खाते से साइन इन करें, तो आपका प्लान यहाँ वेब पर भी चलेगा।",
@@ -9486,6 +9516,9 @@
     "readVerbal": "Infinitive और gerund",
     "readClause": "संज्ञा उपवाक्य",
     "examGoalScore": "लक्ष्य स्कोर",
-    "examGoalPoints": "प्रश्नों के प्रकार"
+    "examGoalPoints": "प्रश्नों के प्रकार",
+    "roleplayTrialDone": "आपका मुफ़्त कॉल समय खत्म हो गया है।",
+    "accountDeleteConfirmFree": "अपना खाता हटाएँ? आपकी प्रोफ़ाइल और इस खाते के सीखने के रिकॉर्ड हमेशा के लिए हट जाएँगे।",
+    "accountLogoutConfirmFree": "साइन आउट करें? MY में आपके रिकॉर्ड और आपके बनाए ट्यूटर इस फ़ोन से हट जाएँगे और दोबारा साइन इन करने पर वापस आ जाएँगे। OPIc की रिकॉर्डिंग हमेशा के लिए हट जाएगी। कॉल इतिहास इसी फ़ोन में रहेगा।"
   }
 }

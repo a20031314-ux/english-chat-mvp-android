@@ -12,6 +12,8 @@ import {
   STORE_WORDING_KEYS,
   subscriptionTermsUrl,
   noAdsIsPerk,
+  purchasesAvailable,
+  UNSOLD_WORDING,
   videoImportAvailable,
 } from "./platform.ts";
 
@@ -125,4 +127,20 @@ test("카카오·Apple 로그인: 돌아오는 문이 없는 옛 APK엔 없고, 
 test("화면 문구의 시험 이름은 출제사 철자(OPIc·TOEIC·TOEFL)", () => {
   const lines = readFileSync(new URL("./copy.ts", import.meta.url), "utf8").split("\n");
   assert.deepEqual(lines.filter((line) => /오픽|토익|토플/.test(line)), []);
+});
+
+test("iOS sells nothing at first, and says nothing about plans there", () => {
+  assert.equal(purchasesAvailable("ios"), false);
+  assert.equal(purchasesAvailable("android"), true);
+  assert.equal(purchasesAvailable("web"), true);
+  const plans = /Play|App Store|구독|subscri|suscrip|サブスク|订阅|đăng ký|abonn|abbon|assinatura|подписк|langganan|اشتراك|สมัครสมาชิก|सदस्यता/i;
+  for (const plain of Object.values(UNSOLD_WORDING)) {
+    // ko · en · es and the English fallback, then the eleven overlays.
+    const written = [...copySource.matchAll(new RegExp(`^ +${plain}: "(.+)",$`, "gm"))].map((m) => m[1]!);
+    assert.equal(written.length, 4, plain);
+    for (const text of [...written, ...Object.values(overlays as Record<string, Record<string, string>>).map((ui) => ui[plain])]) {
+      assert.ok(text, plain);
+      assert.doesNotMatch(text, plans);
+    }
+  }
 });

@@ -3,7 +3,7 @@
 import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { sentenceFixOpen } from "@/lib/sentenceFixOpen";
 import { useVideoOpen } from "@/lib/videoOpen";
-import { noAdsIsPerk, PRIVACY_POLICY_URL, subscriptionStoreName, subscriptionTermsUrl, turnDiagnosticsEnabled } from "@/lib/platform";
+import { noAdsIsPerk, PRIVACY_POLICY_URL, purchasesAvailable, subscriptionStoreName, subscriptionTermsUrl, turnDiagnosticsEnabled } from "@/lib/platform";
 import {
   createContext,
   useCallback,
@@ -11,6 +11,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -116,9 +117,14 @@ export function useBillingUi() {
   return value;
 }
 
+const neverChanges = () => () => {};
+
 export function BillingOpenButton({ ui }: { ui: UICopy }) {
   const { openBilling } = useBillingUi();
   const { isPremium, tier } = usePremium();
+  // 미리 만든 HTML에는 플랫폼이 없다 — iOS에서 잠깐 보였다 사라지지 않게, 켜진 뒤에 그린다.
+  const sells = useSyncExternalStore(neverChanges, purchasesAvailable, () => false);
+  if (!sells) return null;
   return (
     <div className="flex items-center gap-2">
       <HeaderImportPoints ui={ui} onOpen={openBilling} />
@@ -190,9 +196,10 @@ export function BillingUiProvider({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [asked, setAsked] = useState<string | null>(null);
+  const sells = purchasesAvailable();
   const openBilling = useCallback(() => {
     setAsked(null);
-    setIsOpen(true);
+    setIsOpen(purchasesAvailable());
   }, []);
   const closeBilling = useCallback(() => setIsOpen(false), []);
   const value = useMemo(
@@ -209,7 +216,7 @@ export function BillingUiProvider({
         ui={ui}
         onClose={closeBilling}
       />
-      {asked ? <PlanSheet ui={ui} line={asked} onPlans={openBilling} onClose={() => setAsked(null)} /> : null}
+      {asked ? <PlanSheet ui={ui} line={asked} onPlans={sells ? openBilling : null} onClose={() => setAsked(null)} /> : null}
     </BillingUiContext.Provider>
   );
 }

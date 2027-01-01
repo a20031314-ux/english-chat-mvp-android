@@ -101,6 +101,23 @@ export function adsAvailable(): boolean {
   return appPlatform() === "android";
 }
 
+/**
+ * 앱에서 요금제·포인트를 파는지. iOS 첫 출시는 무료만(사용자 2027-01-01 "IOS는 일단 무료로 출시") —
+ * 상단바 요금제 버튼·결제 화면·🔒·구독을 말하는 글이 모두 이 값을 본다. 팔지 않는 앱에서는 다른 곳(Play)에서 산
+ * 요금제와 포인트도 적용하지 않는다: 애플은 같은 것을 앱 안에서도 팔 때만 허용한다(심사 지침 3.1.3(b)).
+ * 상품을 갖춰 팔기 시작할 때 NEXT_PUBLIC_IOS_BILLING=1로 빌드한다.
+ */
+export function purchasesAvailable(platform: AppPlatform = appPlatform()): boolean {
+  return platform !== "ios" || process.env.NEXT_PUBLIC_IOS_BILLING?.trim() === "1";
+}
+
+/** 팔지 않는 앱에서 구독을 말하는 문구 → 구독 없이 쓴 문구(lib/resolveUiCopy.ts). */
+export const UNSOLD_WORDING = {
+  roleplayOutOfPoints: "roleplayTrialDone",
+  accountDeleteConfirm: "accountDeleteConfirmFree",
+  accountLogoutConfirm: "accountLogoutConfirmFree",
+} as const;
+
 /** 결제 화면의 "광고 없음" 줄. iOS는 무료에도 광고가 없어 구독의 이점으로 적지 않는다(웹은 AdSense가 있음). */
 export function noAdsIsPerk(platform: AppPlatform = appPlatform()): boolean {
   return platform !== "ios";

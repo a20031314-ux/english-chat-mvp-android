@@ -12,6 +12,7 @@ import { DeviceScreen, LevelButton, LevelScreen } from "@/components/exam/opic/S
 import { Study } from "@/components/exam/opic/Study";
 import { GoRow, IconButton } from "@/components/Controls";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
+import { purchasesAvailable } from "@/lib/platform";
 import { usePremium } from "@/contexts/PremiumContext";
 import type { UICopy } from "@/lib/copy";
 import type { OpicAccess } from "@/lib/exam/opic/access";
@@ -384,7 +385,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     };
     body = (
       <Plain title={ui.examTypes} back={ui.guideClose} onBack={goHome} actions={<LevelButton ui={ui} level={level} levels={LEVELS} onPick={setLevel} />}>
-        <DrillSetup ui={ui} locked={!paid} onOne={(kind) => beginDrill(level, oneOf(kind), [pickOne(attempts ?? [], table, kind)])} start={start} level={level} weights={table} onNext={(pick) => startDrill(level, pick, table)} />
+        <DrillSetup ui={ui} locked={!paid} single={!paid && !purchasesAvailable()} onOne={(kind) => beginDrill(level, oneOf(kind), [pickOne(attempts ?? [], table, kind)])} start={start} level={level} weights={table} onNext={(pick) => startDrill(level, pick, table)} />
       </Plain>
     );
   } else if (screen.at === "sets") {
@@ -452,7 +453,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
           ui={ui}
           attempt={attempt}
           onStudy={() => setStudying(drillKindOf(attempt.answers[0]!.question.id))}
-          onPlans={() => needsPlan(ui.opicAnalyze)}
+          onPlans={purchasesAvailable() ? () => needsPlan(ui.opicAnalyze) : null}
           onNext={nextOne}
         />
       </Plain>
@@ -496,7 +497,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
           onMove={(next) => setScreen({ at: "result", index: next })}
           onRetry={() => void (comparing && againDone(comparing.index, comparing.recording))}
           onStuck={(stuck) => change(index, { stuck }, true)}
-          onAgain={() => (paid ? setScreen({ at: "again", index }) : needsPlan(ui.opicAgain))}
+          onAgain={!paid && !purchasesAvailable() ? null : () => (paid ? setScreen({ at: "again", index }) : needsPlan(ui.opicAgain))}
           onScript={() => setScreen({ at: "advice", index, line: null })}
           onNext={one ? nextOne : undefined}
         />

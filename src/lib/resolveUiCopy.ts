@@ -4,7 +4,7 @@ import {
   learningLanguageUiLabel,
   type LearningLanguageCode,
 } from "@/lib/learningLanguages";
-import { iosStoreWording, isIosApp, STORE_WORDING_KEYS } from "@/lib/platform";
+import { iosStoreWording, isIosApp, purchasesAvailable, STORE_WORDING_KEYS, UNSOLD_WORDING } from "@/lib/platform";
 
 const SKIP_TARGET_LANGUAGE_KEYS = new Set([
   // UI locale option label for English — not the learning target.
@@ -45,12 +45,20 @@ export function applyStoreWording(ui: UICopy, ios: boolean): UICopy {
   return out as UICopy;
 }
 
+/** 요금제를 팔지 않는 앱에서는 구독을 말하지 않는 문구로. */
+export function applyUnsoldWording(ui: UICopy, sells: boolean): UICopy {
+  if (sells) return ui;
+  const out = { ...ui } as Record<string, unknown>;
+  for (const [key, plain] of Object.entries(UNSOLD_WORDING)) out[key] = ui[plain];
+  return out as UICopy;
+}
+
 export function resolveUiCopy(
   locale: Locale,
   targetLanguage: LearningLanguageCode = DEFAULT_LEARNING_LANGUAGE_CODE,
 ): UICopy {
   return applyStoreWording(
-    applyTargetLanguageCopy(copy[locale], targetLanguage, locale),
+    applyUnsoldWording(applyTargetLanguageCopy(copy[locale], targetLanguage, locale), purchasesAvailable()),
     isIosApp(),
   );
 }
