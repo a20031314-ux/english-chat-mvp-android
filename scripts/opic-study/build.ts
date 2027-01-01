@@ -5,6 +5,7 @@
  *   node --experimental-strip-types scripts/opic-study/build.ts <해석.json> <문장 모음.json> <모범답안.json> [<문장 모음.json> <모범답안.json> …]
  *
  * 원본은 프로젝트 파일 opic-sentence-bank · opic-model-answers · opic-book-data(책에서 뽑은 소재·구성으로 새로 쓴 것) · opic-script-lines(이슈 답과 모든 줄의 해석 ko.json — "<문항id> <등급>" → 줄 순서대로)에 있다(저장소에는 결과만). 바꿔 끼울 자리는 {가/나/다}, 모범답안은 {원래 말}.
+ * 파일을 통째로 새로 쓴다. 돌린 뒤에는 add.ts로 원고(answers/)를 다시 넣는다.
  */
 import fs from "node:fs";
 import { TOPICS, type Angle } from "../../src/lib/exam/opic/bank.ts";
