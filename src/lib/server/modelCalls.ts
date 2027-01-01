@@ -78,6 +78,10 @@ export const MODEL_CALLS_PER_REQUEST = {
   qbankJudge: 1,
   // 틀린 곳 고르기 미리 만들기(server/spotMake.ts) — 사전 예문 × 종류마다 처음 한 번 바꾸기 1 + 판정 1(셈은 부를 때마다 op 하나씩), 하루 전체 300번까지.
   spotMake: 1,
+  // 읽기 뉴스 자동 업데이트(server/newsMake.ts) — 부를 때마다 하나씩. 하루 한 편: 고르기 1~6, 해석 4~8(여덟 문장씩), 검사 2~5, 걸린 문장 다시 쓰기·검사 0~2.
+  newsPick: 1,
+  newsWrite: 1,
+  newsJudge: 1,
   // 출시 초반 문제은행 미리 채우기(예약 작업 /api/curriculum/qbank/seed) — 예문 없는 열쇠마다 만들기 1, 한 번에 30개·2시간마다, 다 돌면 0.
   qbankSeed: 1,
   // 대화에서 온 튜터 줄 판정(앱이 거른 줄만, Quizbank를 열 때 다섯씩 네 번까지·전체 하루 1000까지, 사용자가 끄면 0).

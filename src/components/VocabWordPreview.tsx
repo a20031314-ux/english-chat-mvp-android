@@ -1,5 +1,6 @@
 "use client";
 
+import { GoRow, IconButton } from "@/components/Controls";
 import { TTSButton } from "@/components/TTSButton";
 import { VocabSenseList } from "@/components/VocabSenseList";
 import type { UICopy } from "@/lib/copy";
@@ -44,77 +45,45 @@ export function VocabWordPanel({
     !loadFailed;
 
   return (
-    <div>
-      <div className="flex flex-wrap items-center gap-2">
-        <p className="text-xl font-semibold text-slate-100">{word}</p>
-        <TTSButton text={word} ariaLabel={ui.listen} />
+    <div className="flex flex-col gap-2">
+      <div className="flex items-start">
+        <p dir="auto" data-vocab-word className="min-w-0 flex-1 py-1.5 text-focus font-bold leading-snug text-ink">{word}</p>
+        <TTSButton text={word} ariaLabel={ui.listen} className="my-0" />
+        {allowSave ? (
+          <IconButton data-vocab-save name="bookmark" filled={alreadySaved} label={alreadySaved ? ui.vocabSaved : isSaving ? ui.vocabPickSaving : ui.vocabPreviewSave} disabled={!canSave && !alreadySaved} onClick={() => { if (canSave) onSave(); }} className="-me-2.5" />
+        ) : null}
       </div>
-      {detail?.reading ? (
-        <p className="mt-1 text-sm text-slate-300">{detail.reading}</p>
-      ) : null}
-
+      {detail?.reading ? <p className="text-note text-slate-400">{detail.reading}</p> : null}
       {isLoading ? (
-        <p className="mt-3 text-sm text-slate-300">{ui.vocabPreviewLoading}</p>
+        <p className="text-chat text-slate-400">{ui.vocabPreviewLoading}</p>
       ) : loadFailed ? (
-        <p className="mt-3 text-sm text-rose-300">{ui.vocabPickFailed}</p>
+        <p className="text-chat text-bad">{ui.exploreFailed}</p>
       ) : (
-        <div className="mt-3">
-          <VocabSenseList
-            senses={vocabSensesOf({
-              gloss: detail?.gloss || "",
-              partOfSpeech: detail?.partOfSpeech,
-              senses: detail?.senses,
-            })}
-            otherLabel={ui.vocabOtherSenses}
-            listenLabel={ui.listen}
-          />
-        </div>
+        <VocabSenseList
+          senses={vocabSensesOf({
+            gloss: detail?.gloss || "",
+            partOfSpeech: detail?.partOfSpeech,
+            senses: detail?.senses,
+          })}
+          otherLabel={ui.vocabOtherSenses}
+          listenLabel={ui.listen}
+        />
       )}
-      {innerUnits && innerUnits.length > 0 ? (
-        <ul className="mt-3 space-y-1.5">
+      {innerUnits?.length ? (
+        <div className="pt-4">
           {innerUnits.map((unit) => (
-            <li key={`${unit.kind ?? "part"}-${unit.text}`}>
-              <button
-                type="button"
-                onClick={() => onInnerClick?.(unit.text)}
-                className="w-full rounded-lg bg-white/5 px-3 py-2 text-left hover:bg-white/10"
-              >
-                <p className="text-sm font-medium text-slate-100">
+            <GoRow
+              key={`${unit.kind ?? "part"}-${unit.text}`}
+              label={
+                <span className="flex flex-wrap items-baseline gap-x-3">
                   {unit.text}
-                  {unit.reading ? (
-                    <span className="ml-2 text-xs font-normal text-slate-500">
-                      {unit.reading}
-                    </span>
-                  ) : null}
-                </p>
-                {unit.meaning ? (
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
-                    {unit.meaning}
-                  </p>
-                ) : null}
-              </button>
-            </li>
+                  <span className="text-note font-normal text-slate-400">{[unit.reading, unit.meaning].filter(Boolean).join(" · ")}</span>
+                </span>
+              }
+              onClick={() => onInnerClick?.(unit.text)}
+            />
           ))}
-        </ul>
-      ) : null}
-
-      {allowSave ? (
-        <button
-          type="button"
-          onClick={onSave}
-          disabled={!canSave}
-          className={`mt-4 w-full rounded-xl px-3 py-2.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 ${
-            alreadySaved
-              ? "bg-white/10 text-[#d4d4d0]"
-              : "bg-act text-white hover:bg-act-hover"
-          }`}
-        >
-          {alreadySaved
-            ? ui.vocabSaved
-            : isSaving
-              ? ui.vocabPickSaving
-              : ui.vocabPreviewSave}
-        </button>
+        </div>
       ) : null}
     </div>
   );

@@ -3,7 +3,7 @@ import test from "node:test";
 import { ROLEPLAYS, TOPICS } from "./bank.ts";
 import { mockQuestions } from "./mock.ts";
 import type { Level } from "./question.ts";
-import { MOCK_SETS, SET_SURVEY, setPlan } from "./sets.ts";
+import { comboKey, MOCK_SETS, near, problemKey, SET_SURVEY, setPlan, setQuestionIds } from "./sets.ts";
 
 const questionsOf = (at: number, level: Level) => mockQuestions(setPlan(MOCK_SETS[at]!, level)).slice(1);
 
@@ -15,12 +15,19 @@ test("회차마다 15문항이고, 빠진 질문이 없다", () => {
   }
 });
 
-test("회차끼리도, 한 회차 안에서도 같은 질문이 없다", () => {
-  const seen = new Map<string, number>();
-  for (const at of MOCK_SETS.keys()) for (const id of new Set([...questionsOf(at, 3), ...questionsOf(at, 5)].map((one) => one.id))) {
-    assert.ok(!seen.has(id), `${id}: ${seen.get(id)}회와 ${at + 1}회`);
-    seen.set(id, at + 1);
-  }
+test("가까운 회차끼리는 같은 질문·롤플레이가 없고, 똑같은 묶음은 어디에도 없다", () => {
+  const combos = new Set<string>();
+  MOCK_SETS.forEach((set, at) => {
+    const before = near(MOCK_SETS.slice(0, at));
+    const ids = setQuestionIds(set);
+    assert.equal(ids.length, 16, `${at + 1}회 안에서`);
+    assert.deepEqual(ids.filter((id) => before.questions.includes(id)), [], `${at + 1}회`);
+    assert.ok(!before.plays.includes(set.play.id) && !before.problems.includes(problemKey(set)), `${at + 1}회 롤플레이`);
+    for (const key of set.combos.map(comboKey)) {
+      assert.ok(!combos.has(key), `${at + 1}회 ${key}`);
+      combos.add(key);
+    }
+  });
 });
 
 test("한 회차의 주제는 모두 다르고 롤플레이와도 겹치지 않는다. 앞뒤 회차와는 묶음 주제가 다르다", () => {

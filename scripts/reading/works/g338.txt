@@ -1,0 +1,281 @@
+kind: literature
+title: Iktomi and the Turtle
+author: Zitkala-Sa
+year: 1901
+source: Old Indian Legends
+url: https://www.gutenberg.org/ebooks/338
+license: public domain
+level: 2
+topic: story
+words: basic
+grammar: past participle
+
+#
+The huntsman Patkasa (turtle) stood bent over a newly slain deer.
+= 사냥꾼 팟카사(거북)는 갓 잡힌 사슴 위로 몸을 굽히고 서 있었다.
+~ huntsman=사냥꾼; slain=죽임을 당한; deer=사슴; newly=갓
+
+The red-tipped arrow he drew from the wounded deer was unlike the arrows in his own quiver.
+= 다친 사슴에게서 뽑은 끝이 붉은 화살은 팟카사의 화살통에 든 화살과 달랐다.
+~ red-tipped=끝이 붉은; arrow=화살; quiver=화살통; unlike=~와 다른
+Another's stray shot had killed the deer.
+= 다른 이의 빗나간 화살이 사슴을 죽인 것이었다.
+* stray shot=빗나간 한 발:stray는 가야 할 길에서 벗어났다는 말이에요.
+Patkasa had hunted all the morning without so much as spying an ordinary blackbird.
+= 팟카사는 아침 내내 사냥했지만, 흔한 검은새 한 마리조차 보지 못했다.
+~ spying=발견하는 것; ordinary=흔한
+* without so much as=~조차 없이:아주 작은 것마저 없었다는 말이에요.
+
+At last returning homeward, tired and heavy-hearted that he had no meat for the hungry mouths in his wigwam, he walked slowly with downcast eyes.
+= 마침내 집으로 돌아가는 길, 지친 데다 집에서 기다리는 배고픈 식구에게 줄 고기가 없어 마음이 무거워, 그는 눈을 내리깔고 천천히 걸었다.
+~ homeward=집을 향해; heavy-hearted=마음이 무거운; wigwam=(북미 원주민의) 오두막; downcast=아래로 향한
+* hungry mouths=먹여야 할 식구:mouth는 먹여 살려야 하는 사람을 뜻하기도 해요.
+Kind ghosts pitied the unhappy hunter and led him to the newly slain deer, that his children should not cry for food.
+= 친절한 혼령들이 이 불행한 사냥꾼을 가엾게 여겨, 아이들이 배고파 울지 않도록 갓 죽은 사슴에게로 이끌었다.
+~ ghosts=혼령; pitied=가엾게 여겼다
+
+When Patkasa stumbled upon the deer in his path, he exclaimed: “Good spirits have pushed me hither!”
+= 길에서 우연히 사슴을 만나자 팟카사는 외쳤다. “착한 혼령들이 나를 이리로 밀어 주었구나!”
+~ exclaimed=외쳤다; hither=이리로
+* stumbled upon=우연히 찾았다:찾으려던 것이 아닌데 뜻밖에 마주친다는 말이에요.
+
+Thus he leaned long over the gift of the friendly ghosts.
+= 그래서 그는 다정한 혼령들이 준 선물 위로 오래 몸을 굽히고 있었다.
+~ leaned=몸을 굽혔다
+
+“How, my friend!” said a voice behind his ear, and a hand fell on his shoulder.
+= “이보게, 친구!” 귀 뒤에서 목소리가 들리더니 어깨에 손이 얹혔다.
+* How=이보게:이야기 속 원주민의 인사말이에요. ‘어떻게’가 아니에요.
+It was not a spirit this time.
+= 이번에는 혼령이 아니었다.
+~ spirit=혼령
+It was old Iktomi.
+= 늙은 익토미였다.
+
+“How, Iktomi!” answered Patkasa, still stooping over the deer.
+= “안녕한가, 익토미!” 팟카사는 여전히 사슴 위로 몸을 구부린 채 대답했다.
+~ stooping=몸을 구부린
+
+“My friend, you are a skilled hunter,” began Iktomi, smiling a thin smile which spread from one ear to the other.
+= 익토미가 한쪽 귀에서 다른 쪽 귀까지 번지는 엷은 미소를 지으며 말을 꺼냈다. “친구, 자네는 솜씨 좋은 사냥꾼이야.”
+~ skilled=솜씨 좋은; spread=퍼졌다
+
+Suddenly raising up his head Patkasa's black eyes twinkled as he asked: “Oh, you really say so?”
+= 팟카사는 갑자기 고개를 들고 검은 눈을 반짝이며 물었다. “아, 정말 그렇게 생각하나?”
+~ twinkled=반짝였다
+
+“Yes, my friend, you are a skillful fellow.
+= “그럼, 친구. 자네는 재주가 좋은 친구지.
+~ skillful=재주 좋은; fellow=친구, 녀석
+Now let us have a little contest.
+= 자, 가볍게 겨뤄 보세.
+~ contest=겨루기
+Let us see who can jump over the deer without touching a hair on his hide,” suggested Iktomi.
+= 가죽의 털 하나 건드리지 않고 누가 사슴을 뛰어넘을 수 있는지 보자고.” 익토미가 제안했다.
+~ hide=(동물의) 가죽; suggested=제안했다
+
+“Oh, I fear I cannot do it!” cried Patkasa, rubbing his funny, thick palms together.
+= “아, 나는 못 할 것 같은데!” 팟카사가 우습게 생긴 두툼한 손바닥을 비비며 외쳤다.
+~ palms=손바닥; rubbing=비비는
+* I fear I cannot=못 할 것 같다:fear는 여기서 안타깝지만 그럴 것 같다는 뜻이에요.
+
+“Have no coward's doubt, Patkasa.
+= “겁쟁이처럼 의심하지 말게, 팟카사.
+~ coward's=겁쟁이의; doubt=의심
+I say you are a skillful fellow who finds nothing hard to do.”
+= 자네는 못 하는 것이 없는 재주꾼이라니까.”
+With these words Iktomi led Patkasa a short distance away.
+= 이렇게 말하며 익토미는 팟카사를 조금 떨어진 곳으로 데려갔다.
+~ distance=거리
+In little puffs Patkasa laughed uneasily.
+= 팟카사는 숨을 짧게 내뱉으며 불안하게 웃었다.
+~ puffs=짧게 내뱉는 숨; uneasily=불안하게
+
+“Now, you may jump first,” said Iktomi.
+= 익토미가 말했다. “자, 자네가 먼저 뛰게.”
+
+Patkasa, with doubled fists, swung his fat arms to and fro, all the while biting hard his under lip.
+= 팟카사는 주먹을 쥐고 통통한 팔을 앞뒤로 흔들며, 내내 아랫입술을 꽉 깨물었다.
+~ swung=흔들었다
+* doubled fists=꽉 쥔 주먹:손가락을 접어 겹친다는 뜻에서 doubled를 썼어요.
+* to and fro=앞뒤로:왔다 갔다 하는 움직임을 말해요.
+
+Just before the run and leap Iktomi put in: “Let the winner have the deer to eat!”
+= 달려가 뛰기 바로 전에 익토미가 끼어들었다. “이긴 쪽이 사슴을 먹기로 하세!”
+~ winner=이긴 사람; leap=뛰기
+* put in=말을 끼워 넣었다:남이 말하거나 하려는 사이에 한마디 한다는 뜻이에요.
+
+It was too late now to say no.
+= 이제 와서 싫다고 하기에는 너무 늦었다.
+* too late now to say no=싫다고 하기에는 이미 늦은:too ~ to …는 너무 ~해서 …할 수 없다는 말이에요.
+Patkasa was more afraid of being called a coward than of losing the deer.
+= 팟카사는 사슴을 잃는 것보다 겁쟁이라고 불리는 것이 더 두려웠다.
+~ coward=겁쟁이
+“Ho-wo,” he replied, still working his short arms.
+= “그러지.” 그는 여전히 짧은 팔을 흔들며 대답했다.
+~ working=움직이는
+At length he started off on the run.
+= 마침내 그가 달리기 시작했다.
+* At length=마침내:오래 걸린 끝에라는 뜻이에요.
+So quick and small were his steps that he seemed to be kicking the ground only.
+= 걸음이 어찌나 빠르고 짧은지 그저 땅만 차는 것 같았다.
+* So quick and small were his steps that=걸음이 어찌나 빠르고 짧은지:so ~ that을 강조하려고 앞에 꺼내 동사가 주어보다 먼저 왔어요.
+Then the leap!
+= 그리고 껑충!
+But Patkasa tripped upon a stick and fell hard against the side of the deer.
+= 하지만 팟카사는 막대기에 걸려 사슴 옆구리에 쾅 부딪혔다.
+~ tripped=걸려 넘어졌다
+
+#
+“He-he-he!” exclaimed Iktomi, pretending disappointment that his friend had fallen.
+= “히히히!” 익토미는 친구가 넘어져 아쉬운 척하며 소리쳤다.
+~ pretending=~인 척하는; disappointment=실망
+
+Lifting him to his feet, he said: “Now it is my turn to try the high jump!”
+= 익토미가 그를 일으켜 세우며 말했다. “이제 내가 높이뛰기를 해 볼 차례군!”
+~ lifting=들어 올리는; turn=차례
+Hardly was the last word spoken than Iktomi gave a leap high above the deer.
+= 마지막 말이 떨어지기가 무섭게 익토미는 사슴 위로 높이 뛰어올랐다.
+~ leap=뛰기
+* Hardly was the last word spoken than=마지막 말이 끝나자마자:hardly가 앞에 나와 was가 주어보다 먼저 왔어요.
+
+“The game is mine!” laughed he, patting the sullen Patkasa on the back.
+= “내가 이겼네!” 그는 시무룩한 팟카사의 등을 토닥이며 웃었다.
+~ patting=토닥이는; sullen=시무룩한
+“My friend, watch the deer while I go to bring my children,” said Iktomi, darting lightly through the tall grass.
+= “친구, 내가 아이들을 데려올 동안 사슴을 지켜 주게.” 익토미는 이렇게 말하고 높은 풀숲 사이로 가볍게 달려갔다.
+~ darting=휙 달려가는; lightly=가볍게
+
+Patkasa was always ready to believe the words of scheming people and to do the little favors any one asked of him.
+= 팟카사는 늘 꾀부리는 이들의 말을 곧이듣고, 누가 작은 부탁을 해도 다 들어주었다.
+~ scheming=꾀를 부리는; favors=부탁, 호의
+However, on this occasion, he did not answer “Yes, my friend.”
+= 하지만 이번에는 “그러지, 친구.”라고 대답하지 않았다.
+~ occasion=때, 경우
+He realized that Iktomi's flattering tongue had made him foolish.
+= 익토미의 달콤한 말에 넘어가 바보가 되었음을 깨달은 것이다.
+~ realized=깨달았다
+* flattering tongue=달콤한 말솜씨:flatter는 듣기 좋게 치켜세운다는 뜻이에요.
+
+He turned up his nose at Iktomi, now almost out of sight, as much as to say: “Oh, no, Ikto; I do not hear your words!”
+= 그는 이제 거의 보이지 않는 익토미에게 콧방귀를 뀌었다. “아니, 익토, 자네 말은 안 들리네!” 하고 말하는 듯했다.
+* turned up his nose at=~을 깔보며 콧방귀를 뀌었다:코를 치켜들고 무시하는 몸짓에서 나온 말이에요.
+
+Soon there came a murmur of voices.
+= 얼마 뒤 웅성거리는 목소리가 들려왔다.
+~ murmur=웅성거림
+The sound of laughter grew louder and louder.
+= 웃음소리가 점점 커졌다.
+~ laughter=웃음
+All of a sudden it became hushed.
+= 그러다 갑자기 조용해졌다.
+~ hushed=조용해진
+* All of a sudden=갑자기:suddenly와 같은 뜻의 입말이에요.
+Old Iktomi led his young Iktomi brood to the place where he had left the turtle, but it was vacant.
+= 늙은 익토미는 거북을 두고 온 자리로 어린 익토미들을 데려왔지만, 그곳은 비어 있었다.
+~ brood=(한배의) 새끼들; vacant=비어 있는
+Nowhere was there any sign of Patkasa or the deer.
+= 팟카사도 사슴도 흔적조차 없었다.
+~ nowhere=아무 데도 ~없다; sign=흔적
+Then the babes did howl!
+= 그러자 아이들이 얼마나 울부짖었는지!
+~ howl=울부짖다
+* did howl=정말 울부짖었다:did를 넣어 힘주어 말한 것이에요.
+
+“Be still!” said father Iktomi to his children.
+= 아버지 익토미가 아이들에게 말했다. “조용히 해라!
+~ still=조용한
+“I know where Patkasa lives.
+= 팟카사가 어디 사는지 내가 안다.
+Follow me.
+= 따라오너라.
+I shall take you to the turtle's dwelling.”
+= 거북이네 집으로 데려다주마.”
+~ turtle's=거북의; dwelling=사는 집
+He ran along a narrow footpath toward the creek near by.
+= 그는 가까운 개울 쪽으로 난 좁은 오솔길을 따라 달렸다.
+~ narrow=좁은; footpath=오솔길; creek=개울
+Close upon his heels came his children with tear-streaked faces.
+= 눈물 자국이 난 얼굴로 아이들이 바짝 뒤를 따랐다.
+~ tear-streaked=눈물 자국이 난
+* Close upon his heels=그의 뒤를 바짝 따라:heel은 발뒤꿈치예요.
+
+#
+“There!” said Iktomi in a loud whisper as he gathered his little ones on the bank.
+= 익토미가 둑에 어린것들을 모으며 크게 속삭였다. “저기다!
+~ whisper=속삭임; gathered=모았다; bank=둑
+“There is Patkasa broiling venison!
+= 저기 팟카사가 사슴 고기를 굽고 있구나!
+~ broiling=굽는; venison=사슴 고기
+There is his teepee, and the savory fire is in his front yard!”
+= 저기 팟카사의 천막이 있고, 앞뜰에서 맛있는 냄새가 나는 불이 타고 있다!”
+~ teepee=(북미 원주민의) 원뿔 천막; savory=맛있는 냄새가 나는
+
+The young Iktomis stretched their necks and rolled their round black eyes like newly hatched birds.
+= 어린 익토미들은 갓 깬 새처럼 목을 쭉 빼고 동그란 검은 눈을 굴렸다.
+~ stretched=쭉 뻗었다; rolled=굴렸다; hatched=알에서 깬
+They peered into the water.
+= 아이들은 물속을 들여다보았다.
+~ peered=자세히 들여다보았다
+
+“Now, I will cool Patkasa's fire.
+= “자, 내가 팟카사의 불을 끄고 오마.
+I shall bring you the broiled venison.
+= 구운 사슴 고기를 가져다주지.
+~ broiled=구운; venison=사슴 고기
+Watch closely.
+= 잘 보아라.
+~ closely=주의 깊게
+When you see the black coals rise to the surface of the water, clap your hands and shout aloud, for soon after that sign I shall return to you with some tender meat.”
+= 검은 숯이 물 위로 떠오르는 것이 보이면 손뼉을 치며 크게 소리쳐라. 그 신호가 나고 얼마 안 있어 내가 부드러운 고기를 들고 돌아올 테니.”
+~ coals=숯; surface=표면; clap=손뼉을 치다; tender=부드러운
+
+Thus saying Iktomi plunged into the creek.
+= 이렇게 말하고 익토미는 개울로 뛰어들었다.
+~ thus=이렇게; plunged=뛰어들었다
+Splash! splash! the water leaped upward into spray.
+= 첨벙! 첨벙! 물이 솟구쳐 물보라가 되었다.
+~ leaped=솟구쳤다; spray=물보라
+Scarcely had it become leveled and smooth than there bubbled up many black spots.
+= 물이 잔잔하고 매끈해지기가 무섭게 검은 점이 여럿 보글보글 떠올랐다.
+~ leveled=고르게 된; smooth=매끈한; bubbled=보글보글 솟았다
+The creek was seething with the dancing of round black things.
+= 개울은 춤추는 둥글고 검은 것들로 들끓었다.
+~ seething=들끓는
+
+“The cooled fire!
+= “꺼진 불이다!
+The coals!” laughed the brood of Iktomis.
+= 숯이다!” 어린 익토미들이 웃었다.
+~ coals=숯
+Clapping together their little hands, they chased one another along the edge of the creek.
+= 아이들은 작은 손으로 손뼉을 치며 개울가를 따라 서로 쫓아다녔다.
+~ clapping=손뼉 치는; chased=쫓았다
+They shouted and hooted with great glee.
+= 신이 나서 소리치고 환호했다.
+~ hooted=큰 소리를 냈다; glee=신남
+
+“Ahas!” said a gruff voice across the water.
+= “이런, 이런!” 물 건너에서 걸걸한 목소리가 들렸다.
+~ gruff=걸걸한
+It was Patkasa.
+= 팟카사였다.
+In a large willow tree leaning far over the water he sat upon a large limb.
+= 그는 물 위로 멀리 기울어진 커다란 버드나무의 굵은 가지에 앉아 있었다.
+~ willow=버드나무; leaning=기울어진; limb=굵은 가지
+On the very same branch was a bright burning fire over which Patkasa broiled the venison.
+= 바로 그 가지 위에 불이 환하게 타고 있었고, 팟카사는 그 불에 사슴 고기를 굽고 있었다.
+~ branch=가지; venison=사슴 고기
+By this time the water was calm again.
+= 이때쯤 물은 다시 잔잔해져 있었다.
+~ calm=잔잔한
+No more danced those black spots on its surface, for they were the toes of old Iktomi.
+= 물 위에서 춤추던 검은 점들은 더 보이지 않았다. 그것은 늙은 익토미의 발가락이었으니까.
+~ surface=표면; toes=발가락
+He was drowned.
+= 그는 물에 빠져 죽은 것이다.
+~ drowned=물에 빠져 죽은
+
+The Iktomi children hurried away from the creek, crying and calling for their water-dead father.
+= 익토미의 아이들은 물에 빠져 죽은 아버지를 울며 부르며 서둘러 개울을 떠났다.
+~ hurried=서둘러 갔다; water-dead=물에 빠져 죽은

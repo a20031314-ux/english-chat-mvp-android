@@ -1,0 +1,243 @@
+kind: general
+title: Eye Movements During Reading
+author: Wegener S, Yu L, Reichle ED, Beyersmann E, Parrila R and Castles A
+year: 2023
+source: Frontiers for Young Minds
+url: https://doi.org/10.3389/frym.2023.769381
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 1
+topic: mind
+words: basic
+grammar: compare clause
+
+# Why Do We Need to Move Our Eyes as We Read?
+When you look at a word, it falls on a small area in the center of your vision.
+= 낱말을 볼 때 그 낱말은 시야 한가운데의 작은 부분에 놓인다.
+~ area=부분; vision=시야
+This middle part of your vision is called the fovea.
+= 시야의 이 한가운데를 중심와라고 한다.
+~ fovea=중심와
+You depend on this part of your vision when you read because this is the only area where you see things really clearly.
+= 읽을 때는 이 부분에 기댄다. 사물이 아주 또렷하게 보이는 곳이 여기뿐이기 때문이다.
+~ clearly=또렷하게
+* depend on=~에 기대다:없으면 안 될 만큼 필요하다는 말이에요.
+The area to the left and right of the point you are looking at is called the parafovea.
+= 보고 있는 점의 왼쪽과 오른쪽 부분은 중심와 주변이라고 한다.
+~ area=부분; parafovea=중심와 주변
+Things in the parafovea are a bit blurry but can still be useful as you read.
+= 중심와 주변에 있는 것은 조금 흐릿하지만, 읽을 때 쓸모가 있다.
+~ parafovea=중심와 주변; blurry=흐릿한
+Further away from the point you are looking at is called the periphery.
+= 보고 있는 점에서 더 먼 곳은 주변부라고 한다.
+~ periphery=주변부
+Information in this area is very blurry and not really useful during reading.
+= 이 부분의 정보는 아주 흐릿해서 읽는 동안에는 별로 쓸모가 없다.
+~ blurry=흐릿한
+Because the clear (foveal) part of your vision is so small, you must move your eyes to read long words and sentences.
+= 시야에서 또렷한 부분(중심와)은 아주 작아서, 긴 낱말과 문장을 읽으려면 눈을 움직여야 한다.
+~ foveal=중심와의; vision=시야
+
+Eye movements are called saccades and they happen so quickly that people usually do not notice them.
+= 눈의 움직임은 도약 안구 운동이라고 하며, 아주 빨리 일어나서 사람들은 대개 알아채지 못한다.
+~ movements=움직임; saccades=도약 안구 운동(눈이 휙 옮겨 가는 것); notice=알아채다
+Saccades let you move your eyes from one point to the next.
+= 이 움직임 덕분에 눈을 한 점에서 다음 점으로 옮길 수 있다.
+~ saccades=도약 안구 운동
+Each saccade is followed by a period of time in which the eyes are fairly still.
+= 한 번 움직일 때마다 눈이 거의 가만히 있는 시간이 뒤따른다.
+~ saccade=도약 안구 운동; period=기간; fairly=꽤
+* is followed by=~이 뒤따르다:앞의 것 다음에 by 뒤의 것이 온다는 차례를 말해요.
+As you read this sentence, pay attention to how it feels to move your eyes.
+= 이 문장을 읽으면서 눈을 움직이는 느낌이 어떤지 주의해 보라.
+* pay attention to=~에 주의를 기울이다:attention은 pay와 함께 써요.
+Now go back and look for the word “attention.”
+= 이제 앞으로 돌아가 ‘주의(attention)’라는 낱말을 찾아보라.
+~ attention=주의
+How did your eyes feel as you searched?
+= 찾는 동안 눈의 느낌이 어땠는가?
+~ searched=찾았다
+Did your eyes feel like they were moving smoothly, or did you feel your eyes making stop-start movements as you tried to find the word you were looking for?
+= 눈이 부드럽게 움직이는 것 같았는가, 아니면 찾는 낱말을 찾으려고 멈췄다 움직였다 하는 것이 느껴졌는가?
+~ smoothly=부드럽게; stop-start=멈췄다 움직였다 하는; movements=움직임
+If you felt your eyes making stop-start movements, then you were feeling the saccades your eyes make as you read.
+= 멈췄다 움직였다 하는 것을 느꼈다면, 그것이 바로 읽을 때 눈이 하는 도약 안구 운동이다.
+~ stop-start=멈췄다 움직였다 하는; movements=움직임; saccades=도약 안구 운동
+When you look at something, we say you are fixating it.
+= 무언가를 볼 때, 우리는 그것을 응시한다고 말한다.
+~ fixating=눈을 두고 보는, 응시하는
+You can only read words when you are fixating them.
+= 낱말은 응시하고 있을 때만 읽을 수 있다.
+~ fixating=응시하는
+
+# How Are Eye Movements Measured?
+Eye movements are measured with eye trackers, which are special video cameras.
+= 눈의 움직임은 시선 추적기라는 특별한 비디오카메라로 잰다.
+~ movements=움직임; measured=재는; trackers=추적기
+The eye-tracking camera is placed on the table in front of the reader, just below a computer screen.
+= 시선 추적 카메라는 읽는 사람 앞 책상에, 컴퓨터 화면 바로 아래에 둔다.
+~ eye-tracking=시선을 추적하는; screen=화면
+Chin and forehead rests are often used to keep the reader’s head as still as possible.
+= 읽는 사람의 머리가 되도록 움직이지 않게, 턱과 이마를 대는 받침을 자주 쓴다.
+~ chin=턱; forehead=이마; rests=받침
+* as still as possible=되도록 가만히:as ~ as possible은 할 수 있는 한 ~하게라는 말이에요.
+The eye tracking video camera takes 1,000–2,000 pictures of the eye each second.
+= 시선 추적 카메라는 눈의 사진을 1초에 1,000~2,000장 찍는다.
+The computer quickly finds reflections of light in the reader’s eye to work out where the person is looking and for how long.
+= 컴퓨터는 읽는 사람의 눈에 비친 빛을 재빨리 찾아, 어디를 얼마나 오래 보는지 알아낸다.
+~ reflections=비친 것
+* work out=알아내다:계산하거나 따져서 답을 얻는다는 말이에요.
+Eye trackers are very accurate.
+= 시선 추적기는 아주 정확하다.
+~ trackers=추적기; accurate=정확한
+They know where the reader is looking to within a letter or two.
+= 읽는 사람이 어디를 보는지, 글자 한두 개 안쪽의 오차로 안다.
+* to within a letter or two=글자 한두 개 안쪽의 오차로:틀려 봤자 그 정도라는 말이에요.
+They can also measure how long a reader looks at a word, to within a few thousandths of a second.
+= 읽는 사람이 낱말을 얼마나 오래 보는지도 천분의 몇 초 안쪽의 오차로 잴 수 있다.
+~ measure=재다
+
+Looking at a word allows a reader to take in new information, so how long a person looks at words during reading is important—it can show how easy or difficult it is for the person to read that word.
+= 낱말을 보면 새로운 정보를 받아들이게 되므로, 읽는 동안 낱말을 얼마나 오래 보는지가 중요하다. 그 사람에게 그 낱말이 얼마나 쉽거나 어려운지 보여 주기 때문이다.
+~ allows=할 수 있게 하다
+* take in=받아들이다:정보를 이해해 머리에 담는다는 뜻이에요.
+When a word is difficult to read, the reader will look at it longer than they will look at a word that is easy to read.
+= 읽기 어려운 낱말은 쉬운 낱말보다 더 오래 보게 된다.
+Difficult words (and long words) are looked at more often than easy words.
+= 어려운 낱말(그리고 긴 낱말)은 쉬운 낱말보다 더 자주 보게 된다.
+You might look at a difficult word two or three times before you move on to looking at the next word, or you might come back to have another look at the difficult word after you finish reading the sentence.
+= 어려운 낱말은 두세 번 본 다음 다음 낱말로 넘어가기도 하고, 문장을 다 읽은 뒤 돌아와 한 번 더 보기도 한다.
+* move on to=~로 넘어가다:하나를 마치고 다음 것으로 간다는 말이에요.
+
+Because eye movements are so good at telling scientists when reading gets difficult, we can change parts of a written text to explore the reasons why reading words and sentences can be easy or difficult.
+= 눈의 움직임은 읽기가 언제 어려워지는지 과학자에게 아주 잘 알려 준다. 그래서 글의 일부를 바꾸어 가며, 낱말과 문장 읽기가 왜 쉽거나 어려운지 살펴볼 수 있다.
+~ movements=움직임; explore=살펴보다
+
+A fixation is the time a reader spends looking at a word.
+= 응시란 읽는 사람이 한 낱말을 보는 시간이다.
+~ fixation=응시
+About 75–85% of the words in a sentence are fixated at least once during reading.
+= 읽는 동안 문장 속 낱말의 75~85%쯤은 적어도 한 번 응시한다.
+~ fixated=응시된
+* at least=적어도:그보다 적지는 않다는 말이에요.
+Looking times are measured in milliseconds because fixations during reading are quite short.
+= 읽을 때의 응시는 꽤 짧아서, 보는 시간은 밀리초로 잰다.
+~ milliseconds=밀리초; fixations=응시
+One millisecond is equal to 1/1,000 of a second.
+= 1밀리초는 1,000분의 1초다.
+~ millisecond=밀리초; equal=같은
+For adults, fixations can be as short as 60 ms or as long as 800 ms.
+= 어른의 응시는 짧으면 60밀리초, 길면 800밀리초다.
+~ fixations=응시
+Most fixations are around 225–250 ms.
+= 응시는 대부분 225~250밀리초쯤이다.
+~ fixations=응시
+That is about a quarter of a second!
+= 4분의 1초쯤이라는 말이다!
+~ quarter=4분의 1
+
+Not all words are fixated.
+= 모든 낱말을 응시하지는 않는다.
+~ fixated=응시된
+* Not all=모두 ~인 것은 아니다:하나도 없다는 말이 아니라 일부는 아니라는 뜻이에요.
+About 15–25% are never looked at during reading.
+= 15~25%쯤은 읽는 동안 한 번도 보지 않는다.
+When this happens, it is called word skipping.
+= 이런 일이 일어나면 낱말 건너뛰기라고 한다.
+~ skipping=건너뛰기
+Skipping happens most often when words are short or very common.
+= 건너뛰기는 낱말이 짧거나 아주 흔할 때 가장 자주 일어난다.
+~ skipping=건너뛰기; common=흔한
+It also happens when a reader expects to see the word.
+= 읽는 사람이 그 낱말이 나올 거라고 예상할 때도 일어난다.
+~ expects=예상하다
+Words like “the” and “a” are often skipped.
+= the나 a 같은 낱말은 자주 건너뛴다.
+~ skipped=건너뛴
+
+# Direction of Reading
+A reader’s eye usually moves forward through a sentence.
+= 읽는 사람의 눈은 대개 문장을 따라 앞으로 나아간다.
+In English, that means the eyes move from left to right.
+= 영어에서는 눈이 왼쪽에서 오른쪽으로 움직인다는 뜻이다.
+In Arabic, which is written with the words going from right to left, the eyes move from right to left.
+= 낱말을 오른쪽에서 왼쪽으로 쓰는 아랍어에서는 눈이 오른쪽에서 왼쪽으로 움직인다.
+Sometimes the eyes move backwards through a sentence.
+= 때로는 눈이 문장을 거슬러 뒤로 가기도 한다.
+~ backwards=뒤로
+Moving backwards through a sentence allows the reader to have another look at words they have already gone past.
+= 문장을 거슬러 가면 이미 지나온 낱말을 한 번 더 볼 수 있다.
+~ allows=할 수 있게 하다
+These backwards eye movements are called regressions.
+= 이렇게 뒤로 가는 눈의 움직임을 회귀라고 한다.
+~ backwards=뒤로 가는; regressions=회귀, 되돌아감
+To “regress” means to go back.
+= ‘회귀하다’는 되돌아간다는 뜻이다.
+~ regress=되돌아가다
+Backwards eye movements happen about 10–15% of the time.
+= 뒤로 가는 움직임은 전체의 10~15%쯤 일어난다.
+~ backwards=뒤로 가는
+Scientists think they happen when the reader does not understand a word or sentence the first time, so they look back to reread the difficult bit.
+= 과학자들은 읽는 사람이 낱말이나 문장을 처음에 이해하지 못했을 때, 어려운 부분을 다시 읽으려고 되돌아보면서 이런 일이 일어난다고 생각한다.
+~ reread=다시 읽다; bit=부분
+Rereading tells scientists where the tricky words are.
+= 다시 읽은 자리를 보면 까다로운 낱말이 어디 있는지 알 수 있다.
+~ rereading=다시 읽기; tricky=까다로운
+
+Children and adults move their eyes differently during reading.
+= 아이와 어른은 읽을 때 눈을 다르게 움직인다.
+~ differently=다르게
+Children read more slowly than adults.
+= 아이는 어른보다 느리게 읽는다.
+For instance, 7–8-year-old children read about 95 words per minute.
+= 예를 들어 7~8세 아이는 1분에 낱말 95개쯤을 읽는다.
+~ instance=예
+Eleven- to twelve-year-old children read about 210 words per minute.
+= 11~12세 아이는 1분에 210개쯤을 읽는다.
+Adults read about 290 words per minute.
+= 어른은 1분에 290개쯤을 읽는다.
+Children look at words more often and for longer than adults do.
+= 아이는 어른보다 낱말을 더 자주, 더 오래 본다.
+They are also more likely to reread words than adults are.
+= 또한 어른보다 낱말을 다시 읽는 일이 더 많다.
+~ reread=다시 읽다
+These differences become smaller as children grow older, suggesting that children get better at reading as they grow, which seems obvious—but what exactly are they getting better at?
+= 이런 차이는 아이가 클수록 작아진다. 자라면서 읽기를 더 잘하게 된다는 뜻인데, 당연해 보인다. 그렇다면 정확히 무엇을 더 잘하게 되는 것일까?
+~ suggesting=내비치는; obvious=당연한; exactly=정확히
+
+One possibility is that children get better at recognizing written words and understanding what they read.
+= 한 가지 가능성은, 글로 쓴 낱말을 알아보고 읽은 것을 이해하는 일을 더 잘하게 된다는 것이다.
+~ possibility=가능성; recognizing=알아보는
+In other words, children’s language skills get better.
+= 다시 말해 아이의 언어 능력이 좋아진다는 것이다.
+* In other words=다시 말해:같은 뜻을 더 쉽게 풀어 말할 때 써요.
+Another possibility is that children get better at moving their eyes quickly and accurately.
+= 또 다른 가능성은, 눈을 빠르고 정확하게 움직이는 일을 더 잘하게 된다는 것이다.
+~ possibility=가능성; accurately=정확하게
+In other words, children get better at controlling their eye movements.
+= 다시 말해 눈의 움직임을 조절하는 일을 더 잘하게 된다는 것이다.
+~ controlling=조절하는
+
+Some computer programs can help scientists decide which explanation is correct.
+= 어느 설명이 맞는지 과학자가 가리는 데 도움이 되는 컴퓨터 프로그램이 있다.
+~ explanation=설명; correct=맞는
+These computer programs are like a robot that reads.
+= 이런 프로그램은 글을 읽는 로봇과 같다.
+The robot knows all the things that make reading easier or harder to do.
+= 이 로봇은 무엇이 읽기를 쉽게 하거나 어렵게 하는지 모두 안다.
+If scientists tell the computer program that something (like language) is more important than something else (like eye-movement control), they can see what that does to the robot’s eye movements.
+= 과학자가 프로그램에 (언어 같은) 어떤 것이 (눈 움직임 조절 같은) 다른 것보다 더 중요하다고 알려 주면, 로봇의 눈 움직임이 어떻게 달라지는지 볼 수 있다.
+~ eye-movement=눈의 움직임
+Then they can compare the robot’s eye movements with the eye movements of real people.
+= 그런 다음 로봇의 눈 움직임을 실제 사람의 눈 움직임과 견주어 볼 수 있다.
+~ compare=견주다
+This type of study suggests that children’s eye movements are different from adults’ mostly because children have had less opportunity to develop their language skills.
+= 이런 연구는, 아이의 눈 움직임이 어른과 다른 까닭이 주로 언어 능력을 키울 기회가 적었기 때문임을 내비친다.
+~ suggests=내비치다; opportunity=기회; develop=키우다
+So, what does this mean for you?
+= 그러면 이것이 여러분에게는 무슨 뜻일까?
+The more words you learn, the better (and faster) your reading will be.
+= 낱말을 많이 배울수록 읽기도 더 잘하고 더 빨라진다.
+* The more words you learn, the better=낱말을 많이 배울수록 더 잘:the + 비교급, the + 비교급은 ~할수록 더 …하다는 뜻이에요.
+One of the best ways to read faster and better is to read more!
+= 더 빨리, 더 잘 읽는 가장 좋은 방법 하나는 더 많이 읽는 것이다!

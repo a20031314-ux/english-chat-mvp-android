@@ -125,8 +125,9 @@ function Stage({ data, korean, ui, locale, onNext, onFail }: { data: ClipData; k
                     onClick={() => {
                       setOpen(index);
                       const span = spanOf(data, index);
-                      if (!span) return;
-                      video.current?.play([span]);
+                      // 소리를 찾을 수 없는 줄이면 돌던 것을 멈춘다 — 그대로 두면 다음 말이 이어진다.
+                      if (span) video.current?.play([span]);
+                      else video.current?.pause();
                     }}
                     className="block w-full text-start"
                   >

@@ -1,0 +1,313 @@
+kind: general
+title: Is Earth in a New Time Period: The Plasticene?
+author: Rangel-Buitrago N, Neal W and Nicoll K
+year: 2023
+source: Frontiers for Young Minds
+url: https://doi.org/10.3389/frym.2023.1210561
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 1
+topic: environment
+words: basic
+grammar: compare passive
+
+# The Earth’s History and the Age of Plastics
+Did you know that the Earth has a calendar that helps us understand its long history?
+= 지구에 그 긴 역사를 이해하게 도와주는 달력이 있다는 것을 알고 있었는가?
+~ calendar=달력
+This calendar is called the geologic time scale.
+= 이 달력을 지질 연대표라고 한다.
+~ calendar=달력; geologic=지질의; scale=눈금, 척도
+It is like a big timeline divided into smaller parts called eons, eras, periods, epochs, and ages.
+= 이것은 누대, 대, 기, 세, 절이라는 더 작은 부분으로 나뉜 커다란 연표와 같다.
+~ timeline=연표; divided=나뉜; eons=누대; eras=대; periods=기; epochs=세; ages=절
+Right now, we are in the Holocene Epoch, which started about 11,700 years ago when the last ice age ended.
+= 지금 우리는 홀로세에 살고 있다. 마지막 빙하기가 끝난 1만 1,700년 전쯤 시작된 때다.
+~ holocene=홀로세; epoch=세(지질 시대의 단위)
+* ice age=빙하기:지구가 추워 얼음이 넓게 덮였던 때예요.
+
+During the Holocene, humans began to do more activities, and these actions changed our planet in many ways.
+= 홀로세 동안 사람은 더 많은 활동을 하기 시작했고, 이런 행동은 여러모로 지구를 바꾸었다.
+~ holocene=홀로세; activities=활동; actions=행동; planet=행성, 지구
+Some scientists say we have entered a new time, called the Anthropocene, which is a word used to describe a period in Earth’s history when humans had a big impact on the planet.
+= 어떤 과학자는 우리가 인류세라는 새로운 시대에 들어섰다고 말한다. 지구의 역사에서 사람이 지구에 큰 영향을 준 시기를 이르는 말이다.
+~ entered=들어선; anthropocene=인류세; describe=나타내다; period=시기; impact=영향; planet=행성, 지구
+It is like saying we are in the “Age of Humans” because our actions are changing the environment, including the climate, the plants and animals that live here.
+= 우리의 행동이 기후와 여기 사는 동식물까지 환경을 바꾸고 있으니, ‘인간의 시대’에 산다고 말하는 것과 같다.
+~ actions=행동; environment=환경; including=~을 포함해; climate=기후
+People started talking about the Anthropocene because they want everyone to understand how important it is for us to take care of our planet and make it a better place for future generations.
+= 사람들이 인류세를 이야기하기 시작한 것은, 지구를 돌보고 다음 세대를 위해 더 살기 좋은 곳으로 만드는 일이 얼마나 중요한지 모두가 알기를 바라기 때문이다.
+~ anthropocene=인류세; planet=행성, 지구; generations=세대
+
+One of the biggest changes humans have made is inventing and using plastic.
+= 사람이 일으킨 가장 큰 변화 하나는 플라스틱을 발명해 쓴 것이다.
+~ inventing=발명한 것; plastic=플라스틱
+Plastic is a material that can be shaped into many kinds of objects.
+= 플라스틱은 여러 물건 모양으로 빚을 수 있는 재료다.
+~ material=재료; shaped=모양을 만든; objects=물건
+It is lightweight, strong, flexible, and cheap to make.
+= 가볍고 튼튼하고 잘 휘며, 만드는 값이 싸다.
+~ lightweight=가벼운; flexible=잘 휘는
+Unfortunately, plastic has become one of the biggest pollutants in the world.
+= 안타깝게도 플라스틱은 세계에서 가장 큰 오염 물질의 하나가 되었다.
+~ unfortunately=안타깝게도; pollutants=오염 물질
+It is everywhere, from the mountains to the oceans.
+= 산에서 바다까지 어디에나 있다.
+The problem is that plastic is hard to get rid of.
+= 문제는 플라스틱을 없애기가 어렵다는 것이다.
+* get rid of=없애다:필요 없는 것을 치운다는 말이에요.
+Most of the plastic that has ever been made still exists somewhere on the planet.
+= 지금까지 만든 플라스틱은 대부분 아직 지구 어딘가에 남아 있다.
+~ exists=존재하다; planet=행성, 지구
+Only a small amount of plastic is recycled or properly disposed of, and the rest ends up in the environment.
+= 적은 양만 재활용하거나 제대로 버리고, 나머지는 결국 환경에 흘러든다.
+~ amount=양; recycled=재활용된; properly=제대로; disposed=처리된; environment=환경
+* ends up in=결국 ~에 이르다:뜻하지 않게 마지막에 그곳에 가게 된다는 말이에요.
+
+Because plastic is now found everywhere, some scientists, like us, believe that we have entered a new phase within the Anthropocene epoch, termed the “Plasticene” or “Plastic Age”.
+= 이제 플라스틱이 어디에나 있기 때문에, 우리를 비롯한 몇몇 과학자는 인류세 안에서도 ‘플라스틱세’ 또는 ‘플라스틱 시대’라는 새 단계에 들어섰다고 본다.
+~ entered=들어선; phase=단계; anthropocene=인류세; termed=~라고 부르는; plasticene=플라스틱세
+This is a time when plastic is found in the ground, inside living things and even in rocks.
+= 플라스틱이 땅속에도, 생물의 몸속에도, 심지어 암석 속에도 있는 때다.
+~ rocks=암석
+
+# The Story of Plastic
+Do you know the story of how plastic is created and how it leaves a mark on our planet?
+= 플라스틱이 어떻게 만들어져 지구에 자국을 남기는지, 그 이야기를 아는가?
+~ created=만들어진; planet=행성, 지구
+* leaves a mark on=~에 자국을 남기다:오래가는 영향을 준다는 뜻으로도 써요.
+
+The story begins when we take fossil fuels like oil or gas out of the ground.
+= 이야기는 석유나 가스 같은 화석 연료를 땅에서 꺼낼 때 시작된다.
+~ fossil=화석; fuels=연료
+* fossil fuels=화석 연료:아주 오래전 생물이 땅속에서 바뀌어 생긴 연료예요.
+Fossil fuels are the raw materials for most plastics.
+= 화석 연료는 플라스틱 대부분의 원료다.
+~ fossil=화석; fuels=연료; raw=가공하지 않은; materials=재료
+After we get the fossil fuels, we use big trucks, ships, and trains to transport them to the factories where oil is separated into several parts.
+= 화석 연료를 얻으면 커다란 트럭과 배와 기차로 공장에 옮기고, 공장에서는 석유를 여러 부분으로 나눈다.
+~ fossil=화석; fuels=연료; transport=옮기다; factories=공장; separated=나뉜
+Some of those parts are used to create plastic pellets, which are then used to make all sorts of plastic items we use every day.
+= 그 가운데 일부로 플라스틱 알갱이를 만들고, 그 알갱이로 우리가 날마다 쓰는 온갖 플라스틱 물건을 만든다.
+~ create=만들다; pellets=알갱이; items=물건
+
+We use plastic for many things.
+= 우리는 플라스틱을 많은 데에 쓴다.
+In fact, more than half of all the plastic ever made has been made in the last 20 years!
+= 사실 지금까지 만든 플라스틱의 절반 넘게가 지난 20년 사이에 만든 것이다!
+But did you know that half of the plastic we make is only used once and then thrown away?
+= 그런데 우리가 만드는 플라스틱의 절반은 한 번만 쓰고 버린다는 것을 알고 있었는가?
+~ thrown=버려진
+That is a lot of waste.
+= 쓰레기가 정말 많은 것이다.
+~ waste=쓰레기
+After we use plastic, only a small part of it gets recycled and turned into new things.
+= 플라스틱은 쓰고 나면 적은 부분만 재활용되어 새 물건이 된다.
+~ recycled=재활용된
+The rest of it ends up in landfills, in the environment, or even in the ocean.
+= 나머지는 매립지나 자연환경, 심지어 바다로 간다.
+~ landfills=매립지; environment=환경
+This is bad because plastic takes a very long time to break down, and it can hurt all living beings.
+= 플라스틱은 분해되는 데 아주 오래 걸리고 모든 생물을 해칠 수 있으니 나쁜 일이다.
+~ beings=생물
+* break down=분해되다:작은 부분으로 부서져 없어진다는 말이에요.
+
+When plastic does break down, the process usually starts with sunlight.
+= 플라스틱이 분해될 때, 그 과정은 대개 햇빛에서 시작된다.
+~ process=과정; sunlight=햇빛
+The sun’s rays can make plastic weaker and more brittle.
+= 햇살은 플라스틱을 더 약하고 잘 부러지게 만들 수 있다.
+~ rays=광선; weaker=더 약한; brittle=잘 부러지는
+Over time, the plastic breaks into smaller and smaller pieces.
+= 시간이 지나면서 플라스틱은 점점 더 작은 조각으로 부서진다.
+* Over time=시간이 지나면서:오랜 시간에 걸쳐 천천히라는 말이에요.
+Some of these pieces might stay where they are, while others might get buried or moved to new places.
+= 어떤 조각은 그 자리에 남고, 어떤 조각은 묻히거나 새로운 곳으로 옮겨진다.
+~ buried=묻힌
+Tiny living things called microorganisms can sometimes help break down plastic even more, but this process takes a very long time.
+= 미생물이라는 아주 작은 생물이 플라스틱을 더 잘게 분해하도록 돕기도 하지만, 이 과정은 아주 오래 걸린다.
+~ tiny=아주 작은; microorganisms=미생물; process=과정
+Overall, it can take at least 50 years for plastic to completely break down!
+= 모두 합쳐 플라스틱이 완전히 분해되려면 적어도 50년은 걸릴 수 있다!
+~ overall=모두 합쳐; completely=완전히
+In some places, plastic can get trapped and will not break down quickly because there is not enough sunlight or air.
+= 어떤 곳에서는 플라스틱이 갇혀서, 햇빛이나 공기가 모자라 빨리 분해되지 않는다.
+~ trapped=갇힌; sunlight=햇빛
+This means that, in some cases, plastic can stay in the environment virtually forever.
+= 그러니 경우에 따라 플라스틱은 환경에 거의 영원히 남을 수 있다.
+~ cases=경우; environment=환경; virtually=거의
+Plastic is now found in many places on Earth, even in rocks!
+= 이제 플라스틱은 지구의 많은 곳에, 심지어 암석 속에도 있다!
+~ rocks=암석
+
+# Rocks Made With Plastics?
+Plastics are used to make many things, like toys, bags, water bottles, and containers.
+= 플라스틱으로는 장난감, 봉지, 물병, 용기처럼 많은 것을 만든다.
+~ containers=용기
+But did you know that plastic can also be found forming rocks, due to plastic pollution?
+= 그런데 플라스틱 오염 때문에, 플라스틱이 암석을 이루기도 한다는 것을 알고 있었는가?
+~ forming=이루는; rocks=암석; pollution=오염
+How does plastic end up in rocks in the first place?
+= 애초에 플라스틱이 어떻게 암석 속으로 들어갈까?
+~ rocks=암석
+
+There are three basic types of rocks: igneous, sedimentary, and metamorphic.
+= 암석에는 기본이 되는 세 종류가 있다. 화성암, 퇴적암, 변성암이다.
+~ basic=기본의; igneous=화성의(마그마가 식어 생긴); sedimentary=퇴적의(쌓여 생긴); metamorphic=변성의(열과 압력으로 바뀐)
+But with plastic pollution, things get a little more complicated.
+= 그런데 플라스틱 오염이 끼면 일이 조금 더 복잡해진다.
+~ pollution=오염; complicated=복잡한
+Plastic-containing rocks are a new type of rock that is made up of both minerals and plastic.
+= 플라스틱이 든 암석은 광물과 플라스틱이 함께 이룬 새로운 종류의 암석이다.
+~ plastic-containing=플라스틱이 든; minerals=광물
+Imagine you have some old rocks and some plastic litter, like bottle caps or wrappers.
+= 오래된 돌 몇 개와 병뚜껑이나 포장지 같은 플라스틱 쓰레기가 있다고 해 보자.
+~ litter=쓰레기; caps=뚜껑; wrappers=포장지
+Over time, the sun’s rays and other things in nature break down this plastic into tiny pieces.
+= 시간이 지나면 햇살과 자연의 다른 힘이 이 플라스틱을 아주 작은 조각으로 부순다.
+~ rays=광선; nature=자연; tiny=아주 작은
+These tiny plastic pieces mix with the small bits of rocks, sand, and dirt.
+= 이 작은 플라스틱 조각은 돌 부스러기, 모래, 흙과 섞인다.
+~ tiny=아주 작은; bits=조각; dirt=흙
+When it rains or the wind blows, these mixed-up bits get moved around.
+= 비가 오거나 바람이 불면 이렇게 섞인 조각들이 이리저리 옮겨진다.
+~ mixed-up=뒤섞인; bits=조각
+After a while, they all get squished together and form these new types of rocks.
+= 얼마 뒤 모두 함께 꾹 눌려 이런 새로운 종류의 암석이 된다.
+~ squished=꾹 눌린; rocks=암석
+It is like nature’s way of making a rock sandwich with plastic inside.
+= 자연이 플라스틱을 속에 넣어 돌 샌드위치를 만드는 것과 같다.
+~ nature’s=자연의
+
+Such rocks are called Plastiglomerates.
+= 이런 암석을 플라스틱 돌덩이(플라스티글로머레이트)라고 한다.
+~ plastiglomerates=플라스티글로머레이트(플라스틱이 섞여 굳은 돌)
+Other types of plastic rocks are formed when plastics are combined with marine organisms like mollusks that pile up and then stick together after dying.
+= 또 다른 플라스틱 암석은, 플라스틱이 조개 같은 바다 생물과 섞여 생긴다. 이런 생물은 죽은 뒤 쌓여서 서로 달라붙는다.
+~ combined=섞인; marine=바다의; organisms=생물; mollusks=연체동물(조개, 달팽이 등); pile=쌓이다; stick=달라붙다
+Imagine you have a rock that has some plastic bits inside it.
+= 속에 플라스틱 조각이 든 돌이 있다고 해 보자.
+~ bits=조각
+When water flows over this rock, it picks up tiny pieces from the rock and the plastic.
+= 물이 이 돌 위로 흐르면 돌과 플라스틱에서 아주 작은 조각을 쓸어 간다.
+~ flows=흐르다; tiny=아주 작은
+This water then moves to other places.
+= 그 물은 다른 곳으로 옮겨 간다.
+As the water dries up, these tiny pieces come together and form a new kind of rock.
+= 물이 마르면서 이 작은 조각들이 모여 새로운 종류의 암석이 된다.
+~ tiny=아주 작은; form=이루다
+Think of it like making a new toy from old toy parts!
+= 낡은 장난감 부품으로 새 장난감을 만드는 것과 비슷하다고 생각하면 된다!
+And guess what?
+= 그런데 말이다.
+* guess what=있잖아:놀라운 이야기를 꺼내기 전에 주의를 끄는 말이에요.
+People have found these rocks in places like Spain, Brazil, Colombia, Taiwan, and Sri Lanka.
+= 사람들은 이런 암석을 스페인, 브라질, 콜롬비아, 대만, 스리랑카 같은 곳에서 발견했다.
+~ rocks=암석
+Finally, plastics can sometimes get mixed with igneous rocks when they are buried by volcanic ash.
+= 마지막으로 플라스틱이 화산재에 묻혀 화성암과 섞이기도 한다.
+~ igneous=화성의; buried=묻힌; volcanic=화산의; ash=재
+
+# Other Plastic Debris
+Besides the special plastic rocks, we talked about, there are other ways we find plastic in nature.
+= 앞에서 말한 특별한 플라스틱 암석 말고도 자연에서 플라스틱을 보게 되는 모습은 더 있다.
+~ nature=자연
+Sometimes, you might see burnt bits of plastic that come in all sorts of shapes and sizes.
+= 때로는 모양과 크기가 제각각인 불탄 플라스틱 조각을 볼 수도 있다.
+~ burnt=불탄; bits=조각
+Have you ever seen plastic pieces stuck to rocks, especially at the beach?
+= 플라스틱 조각이 돌에 달라붙어 있는 것을, 특히 바닷가에서 본 적이 있는가?
+~ stuck=달라붙은
+It is like when you get a sticker stuck on something and cannot peel it off.
+= 어딘가에 붙은 스티커가 떨어지지 않는 것과 같다.
+~ sticker=스티커
+* peel it off=그것을 벗겨 내다:겉에 붙은 얇은 것을 떼어 낸다는 말이에요.
+Now, about the “tar”—tar is a thick, black, sticky stuff that sometimes comes from deep under the ground or from factories.
+= 이제 ‘타르’ 이야기다. 타르는 걸쭉하고 검고 끈적한 것으로, 땅속 깊은 곳이나 공장에서 나온다.
+~ tar=타르; thick=걸쭉한; sticky=끈적한; factories=공장
+When tar and plastic come together, they stick to rocks, just like glue.
+= 타르와 플라스틱이 만나면 풀처럼 돌에 들러붙는다.
+~ tar=타르; glue=풀
+Also, tiny bits of plastic can get mixed in with dirt and sand.
+= 아주 작은 플라스틱 조각이 흙과 모래에 섞이기도 한다.
+~ tiny=아주 작은; bits=조각; dirt=흙
+Plastic fragments can also be found in soils.
+= 토양에서도 플라스틱 조각이 발견된다.
+~ fragments=조각; soils=토양
+
+Now, imagine finding old toys or tools stuck inside rocks.
+= 이번에는 낡은 장난감이나 연장이 암석 속에 박혀 있는 것을 발견했다고 해 보자.
+~ tools=연장; stuck=박힌
+These are called “Technofossils,” and they are like time capsules showing things people made a long time ago or even just recently.
+= 이런 것을 ‘기술 화석’이라고 한다. 오래전이나 아주 최근에 사람이 만든 것을 보여 주는 타임캡슐과 같다.
+~ technofossils=기술 화석(사람이 만든 물건의 화석); capsules=캡슐; recently=최근에
+It could be an old can, a bottle, or even a toy.
+= 낡은 깡통이나 병, 심지어 장난감일 수도 있다.
+There is also something called “Urban fossils.”
+= ‘도시 화석’이라는 것도 있다.
+~ urban=도시의; fossils=화석
+It is like when you see plastic bits stuck in the roads or sidewalks in the city.
+= 도시의 찻길이나 인도에 플라스틱 조각이 박혀 있는 것과 같다.
+~ bits=조각; stuck=박힌; sidewalks=인도
+Scientists look at these to learn about how people used plastic and to connect stories from different places.
+= 과학자들은 이런 것을 보며 사람들이 플라스틱을 어떻게 썼는지 알아내고, 여러 곳의 이야기를 이어 붙인다.
+~ connect=잇다
+It is like being a detective, but for rocks and plastics!
+= 암석과 플라스틱을 쫓는 탐정이 되는 것과 같다!
+~ detective=탐정
+
+# Summary: Plastic Waste is Leaving a Mark on Our Planet’s History
+When special types of rocks and fossils are found around the world, they can mark a new part of our planet’s history.
+= 세계 곳곳에서 특별한 암석과 화석이 발견되면, 그것은 지구 역사의 새로운 부분을 나타내는 표시가 될 수 있다.
+~ fossils=화석; mark=표시하다; planet’s=행성의, 지구의
+Since the early 20th century, humans have been creating tons of plastic waste, most of which ends up in the environment.
+= 20세기 초부터 사람은 엄청난 플라스틱 쓰레기를 만들어 왔고, 그 대부분은 환경에 흘러든다.
+~ creating=만드는; waste=쓰레기; environment=환경
+* tons of=엄청나게 많은:톤은 무게 단위지만, 입말에서 아주 많다는 뜻으로 써요.
+Scientists think that the worldwide presence of plastic waste marks a new period in Earth’s history called the Plasticene or Age of Plastics.
+= 과학자들은 전 세계에 플라스틱 쓰레기가 있다는 것이 플라스틱세 또는 플라스틱 시대라는 지구 역사의 새 시기를 나타낸다고 본다.
+~ worldwide=전 세계의; presence=있음; waste=쓰레기; marks=나타내다; period=시기; plasticene=플라스틱세
+Rocks and fossils that have plastic in them are important clues to the start of this new age.
+= 플라스틱이 든 암석과 화석은 이 새 시대의 시작을 알려 주는 중요한 단서다.
+~ fossils=화석; clues=단서
+Scientists can also date these plastic artifacts and describe what they are made of.
+= 과학자들은 이런 플라스틱 유물의 연대를 재고 무엇으로 만들었는지 밝힐 수도 있다.
+~ date=연대를 재다; artifacts=유물; describe=설명하다
+
+The Plasticene is a time we are living in right now, where there is a lot of plastic everywhere.
+= 플라스틱세는 바로 지금 우리가 사는, 어디에나 플라스틱이 많은 때다.
+~ plasticene=플라스틱세
+You might wonder, “Why is that bad?”
+= “그것이 왜 나쁜가?” 하고 궁금할지도 모른다.
+Well, too much plastic can hurt animals, plants, and even us.
+= 플라스틱이 너무 많으면 동물과 식물, 우리까지 해칠 수 있다.
+Animals can mistake it for food and get sick.
+= 동물은 플라스틱을 먹이로 잘못 알고 먹어 병이 들 수 있다.
+* mistake it for food=그것을 먹이로 잘못 알다:mistake A for B는 A를 B로 착각한다는 말이에요.
+Plus, plastics do not go away for a very, very long time.
+= 게다가 플라스틱은 아주아주 오랫동안 사라지지 않는다.
+~ plus=게다가
+In the past, no one knew about plastics, so they did not worry.
+= 예전에는 아무도 플라스틱을 잘 몰라서 걱정하지 않았다.
+But now we know, and we can do something about it.
+= 그러나 이제는 알게 되었으니 무언가 할 수 있다.
+
+We need to use less plastic and recycle more.
+= 플라스틱을 덜 쓰고 더 많이 재활용해야 한다.
+~ recycle=재활용하다
+Instead of using plastic things like forks and straws, let us use stuff we can use again, like metal or bamboo.
+= 플라스틱 포크나 빨대 대신 금속이나 대나무처럼 다시 쓸 수 있는 것을 쓰자.
+~ forks=포크; straws=빨대; metal=금속; bamboo=대나무
+We can ask stores to use less plastic, join clean-up days at the park or beach, and tell our friends why too much plastic is not good.
+= 가게에 플라스틱을 덜 써 달라고 부탁하고, 공원이나 바닷가를 청소하는 날에 함께하고, 플라스틱이 너무 많으면 왜 좋지 않은지 친구에게 말해 줄 수 있다.
+~ clean-up=청소
+When we shop, let us buy big packs instead of small ones to use less plastic and choose things in cardboard or paper boxes.
+= 물건을 살 때는 플라스틱이 덜 들도록 작은 것 여럿 대신 큰 묶음을 사고, 판지나 종이 상자에 든 것을 고르자.
+~ packs=묶음; cardboard=판지
+Every little bit helps!
+= 작은 것 하나하나가 도움이 된다!
+* Every little bit helps=작은 것 하나하나가 도움이 된다:적은 힘도 모이면 쓸모 있다는 말이에요.
+If we all do our part, we can make our planet a cleaner and happier place for everyone.
+= 모두가 제 몫을 하면, 지구를 누구에게나 더 깨끗하고 행복한 곳으로 만들 수 있다.
+~ planet=행성, 지구
+* do our part=우리 몫을 하다:맡은 만큼 힘을 보탠다는 말이에요.

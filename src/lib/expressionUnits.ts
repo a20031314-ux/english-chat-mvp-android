@@ -153,31 +153,3 @@ function coversWholeSentence(sentence: string, text: string) {
   const b = lettersOnly(text);
   return Boolean(a && b && a === b);
 }
-
-/**
- * Smallest multi-word idiom/chunk that fully covers this tap.
- * Used when a learner taps one word and should get the whole expression.
- */
-export function idiomUnitContaining(
-  sentence: string,
-  start: number,
-  end: number,
-  unitTexts: string[],
-): ExpressionUnitSpan | null {
-  const covering = locateUnits(sentence, unitTexts)
-    .filter((unit) => unit.start <= start && unit.end >= end)
-    .filter((unit) => {
-      if (countWords(unit.text) >= 2) return true;
-      if (isCjkRun(unit.text) && unit.end - unit.start > end - start) return true;
-      return false;
-    })
-    .filter(
-      (unit) =>
-        !coversWholeSentence(sentence, unit.text) || isShortSaying(sentence),
-    );
-  if (covering.length === 0) return null;
-  covering.sort(
-    (a, b) => a.end - a.start - (b.end - b.start) || a.start - b.start,
-  );
-  return covering[0];
-}

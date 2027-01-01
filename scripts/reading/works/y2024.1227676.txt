@@ -1,0 +1,311 @@
+kind: general
+title: Shhh! What Are Secrets and How Do They Affect Us?
+author: Blomqvist LP, Csizmazia IÉ, Schnitzler KP, Weiss CE, Franzen M and Van der Hallen R
+year: 2024
+source: Frontiers for Young Minds
+url: https://doi.org/10.3389/frym.2024.1227676
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 1
+topic: mind
+words: basic
+grammar: modal if clause
+
+# What are Secrets?
+We all interact with many people every day, whether it is at home, at school, or even online.
+= 우리는 모두 집에서, 학교에서, 심지어 인터넷에서도 날마다 많은 사람과 어울린다.
+~ interact=어울리다; online=인터넷에서
+Sometimes there are things we prefer not to share with our friends or others.
+= 때로는 친구나 다른 사람에게 말하고 싶지 않은 것이 있다.
+~ prefer=더 좋아하다; share=나누다
+This is called secrecy, and the hidden bits of information we prefer not to share are our secrets.
+= 이것을 비밀 유지라고 하고, 말하고 싶지 않아 숨긴 정보가 우리의 비밀이다.
+~ secrecy=비밀 유지; hidden=숨긴; bits=조각; prefer=더 좋아하다
+Secrets are quite common.
+= 비밀은 꽤 흔하다.
+~ common=흔한
+I bet you have one or two secrets of your own right now!
+= 지금 여러분에게도 틀림없이 비밀이 한두 개 있을 것이다!
+* I bet=틀림없이:내기를 걸 만큼 확신한다는 입말이에요.
+
+People keep secrets for different reasons.
+= 사람들은 저마다 다른 까닭으로 비밀을 지킨다.
+Sometimes we keep secrets because we do not want others to know personal things about us.
+= 때로는 자기 개인적인 일을 남이 아는 것이 싫어서 비밀로 한다.
+~ personal=개인적인
+For example, you might not want your friend to know you have a crush on someone in your class.
+= 예를 들어 같은 반의 누군가를 좋아한다는 것을 친구가 모르기를 바랄 수 있다.
+* have a crush on=~을 짝사랑하다:설레는 마음으로 누군가를 좋아한다는 말이에요.
+You might feel embarrassed about it, or maybe you just do not feel like sharing it with anybody else.
+= 부끄러울 수도 있고, 그저 아무에게도 말하고 싶지 않을 수도 있다.
+~ embarrassed=부끄러운
+* feel like sharing=나누고 싶은 기분이 들다:feel like ~ing는 ~하고 싶다는 말이에요.
+Other times, we keep secrets that friends or loved ones have shared with us.
+= 친구나 사랑하는 사람이 우리에게 털어놓은 비밀을 지킬 때도 있다.
+~ loved=사랑하는; shared=나눈
+We keep these secrets to earn the trust of our friends or loved ones, and because we want to protect their personal information.
+= 친구나 사랑하는 사람의 믿음을 얻고 그들의 개인 정보를 지켜 주고 싶어서 이런 비밀을 지킨다.
+~ earn=얻다; trust=믿음; protect=지키다; personal=개인의
+Not everything we keep to ourselves is a secret.
+= 혼자만 알고 있는 것이 모두 비밀은 아니다.
+* keep to ourselves=우리만 알고 있다:남에게 말하지 않는다는 뜻이에요.
+For instance, you would (hopefully) not tell a stranger where you live, right?
+= 이를테면 낯선 사람에게 어디 사는지 말하지는 않을 것이다(그러기를 바란다), 그렇지?
+~ instance=예; hopefully=바라건대; stranger=낯선 사람
+Not sharing this type of information with others is called privacy, and it is different from secret keeping.
+= 이런 정보를 남에게 알리지 않는 것은 사생활 보호라고 하며, 비밀을 지키는 것과는 다르다.
+~ privacy=사생활 보호; secret=비밀
+We all have the right to keep some things private, just for ourselves.
+= 우리는 모두 어떤 것을 자기만의 것으로 간직할 권리가 있다.
+~ private=개인만의
+* have the right to=~할 권리가 있다:right는 여기서 권리예요.
+
+Secrets come in all shapes and sizes, and they can be about good things or not-so-good things.
+= 비밀은 모양도 크기도 가지가지이고, 좋은 일일 수도 그다지 좋지 않은 일일 수도 있다.
+~ not-so-good=그다지 좋지 않은
+* come in all shapes and sizes=가지가지다:종류가 아주 다양하다는 말이에요.
+Imagine you have a special gift for your friend’s birthday, and you keep it a secret until the party to surprise them.
+= 친구 생일에 줄 특별한 선물이 있는데, 깜짝 놀라게 하려고 파티 때까지 비밀로 한다고 해 보자.
+~ gift=선물
+That is a positive secret.
+= 그것은 좋은 비밀이다.
+~ positive=좋은, 긍정적인
+On the other hand, a negative secret could be knowing that someone is being bullied but choosing not to tell anyone.
+= 반면 나쁜 비밀은, 누군가 괴롭힘을 당하는 것을 알면서도 아무에게도 말하지 않기로 하는 것일 수 있다.
+~ negative=나쁜, 부정적인; bullied=괴롭힘을 당하는
+Secrets are a part of our everyday lives, but it is important to think about the secrets we keep and who we share them with.
+= 비밀은 일상의 한 부분이지만, 어떤 비밀을 지키고 누구와 나눌지 생각해 보는 것이 중요하다.
+~ everyday=일상의; share=나누다
+
+# How Do We Learn to Keep Secrets?
+How do we learn to keep secrets from others?
+= 우리는 남에게 비밀을 지키는 법을 어떻게 배울까?
+We all learn how to keep things hidden through our experiences.
+= 우리는 모두 경험을 통해 무언가를 숨기는 법을 배운다.
+~ hidden=숨긴; experiences=경험
+One way is by playing the popular game Hide and Seek.
+= 한 가지 길은 인기 있는 놀이인 숨바꼭질을 하는 것이다.
+~ popular=인기 있는
+* Hide and Seek=숨바꼭질:hide는 숨다, seek은 찾다예요.
+While the rules of the game are easy to understand, playing Hide and Seek is not so simple for young kids.
+= 놀이 규칙은 이해하기 쉽지만, 어린아이에게 숨바꼭질은 그리 간단하지 않다.
+~ seek=찾다
+The hider needs to think like the seeker, by using their Theory of Mind to take the perspective of the seeker, so they can imagine what the seeker can and cannot see.
+= 숨는 사람은 마음 이론을 써서 찾는 사람의 눈으로 보고 찾는 사람처럼 생각해야, 그 사람에게 무엇이 보이고 안 보이는지 떠올릴 수 있다.
+~ hider=숨는 사람; seeker=찾는 사람; perspective=관점
+* Theory of Mind=마음 이론:남의 마음은 내 마음과 다르다는 것을 아는 능력이에요.
+Theory of mind refers to the ability to understand that other people can have different thoughts, feelings, memories, experiences, knowledge, and goals than we do.
+= 마음 이론이란, 다른 사람의 생각과 느낌, 기억, 경험, 지식, 목표가 우리와 다를 수 있음을 이해하는 능력을 말한다.
+~ theory=이론; refers=가리키다; ability=능력; memories=기억; knowledge=지식; goals=목표
+Most children develop this skill by around 5 years old, although some may develop it earlier or later.
+= 아이들은 대부분 다섯 살 무렵에 이 능력을 갖추지만, 더 이르거나 늦은 아이도 있다.
+~ develop=갖추다, 키우다; skill=능력; although=비록 ~지만
+Younger kids sometimes struggle with Hide and Seek because they have not yet fully developed theory of mind.
+= 더 어린 아이는 아직 마음 이론이 다 자라지 않아서 숨바꼭질을 어려워하기도 한다.
+~ struggle=애를 먹다; seek=찾다; developed=키운; theory=이론
+For example, a 2-year-old might hide under a blanket and believe they are invisible because they think that if they cannot see you, you cannot see them.
+= 예를 들어 두 살짜리는 이불을 덮고 숨어서 자기가 보이지 않는다고 믿을 수 있다. 내가 너를 못 보면 너도 나를 못 본다고 생각하기 때문이다.
+~ blanket=이불; invisible=보이지 않는
+By playing Hide and Seek more and more, kids gain experience about what others might think, feel, and know, and they get better at hiding.
+= 숨바꼭질을 자꾸 하면서 아이는 남이 무엇을 생각하고 느끼고 아는지 경험을 쌓고, 점점 더 잘 숨게 된다.
+~ seek=찾다; gain=얻다
+
+Learning to keep secrets works similarly.
+= 비밀을 지키는 법을 배우는 것도 비슷하다.
+~ similarly=비슷하게
+Children must be able to understand that others may not know what they know, and learn how to keep a secret hidden.
+= 아이는 자기가 아는 것을 남은 모를 수 있음을 이해하고, 비밀을 숨겨 두는 법을 배워야 한다.
+~ hidden=숨긴
+Just like playing Hide and Seek, the ability to keep secrets develops over time.
+= 숨바꼭질처럼, 비밀을 지키는 능력도 시간이 지나며 자란다.
+~ seek=찾다; ability=능력; develops=자라다
+Everyone can learn to keep some information hidden, but some people will be better at keeping secrets than others.
+= 누구나 정보를 숨겨 두는 법을 배울 수 있지만, 남보다 비밀을 더 잘 지키는 사람도 있다.
+~ hidden=숨긴
+Individual differences can affect how and when people develop the ability to keep secrets.
+= 비밀을 지키는 능력이 어떻게, 언제 자라는지는 사람마다 다를 수 있다.
+~ individual=개인의; affect=영향을 주다; develop=키우다; ability=능력
+For example, children with autism tend to develop theory of mind at a different pace, which can influence their ability to keep secrets.
+= 예를 들어 자폐가 있는 아이는 마음 이론이 다른 속도로 자라는 편이고, 이것이 비밀을 지키는 능력에 영향을 줄 수 있다.
+~ autism=자폐; tend=~하는 편이다; theory=이론; pace=속도; influence=영향을 주다; ability=능력
+While it is important to understand individual differences in how people experience secret keeping, there is still limited research on this topic.
+= 비밀을 지키는 경험이 사람마다 어떻게 다른지 이해하는 것이 중요하지만, 이 주제의 연구는 아직 많지 않다.
+~ individual=개인의; experience=겪다; secret=비밀; limited=많지 않은; research=연구; topic=주제
+
+# What Happens in Our Minds When We Keep Secrets?
+Keeping secrets can affect us in different ways.
+= 비밀을 지키는 일은 여러 가지로 우리에게 영향을 줄 수 있다.
+~ affect=영향을 주다
+Some secrets may not bother us much, like eating cookies before dinner when you were not supposed to and not telling your parents.
+= 어떤 비밀은 별로 신경 쓰이지 않는다. 저녁 먹기 전에 과자를 먹으면 안 되는데 먹고서 부모님께 말하지 않은 것 같은 일이다.
+~ bother=신경 쓰이게 하다
+* not supposed to=~하면 안 되는:규칙이나 약속으로 하지 않기로 되어 있다는 말이에요.
+Other secrets, however, can weigh heavily on our minds, like cheating on a big test.
+= 그러나 중요한 시험에서 부정행위를 한 것처럼 마음을 무겁게 짓누르는 비밀도 있다.
+~ heavily=무겁게; cheating=부정행위
+* weigh heavily on our minds=마음을 무겁게 짓누르다:걱정이 머리를 떠나지 않는다는 말이에요.
+This led psychologists to study the “science of secrets” to understand how secrets actually affect us.
+= 그래서 심리학자들은 비밀이 실제로 우리에게 어떤 영향을 주는지 알려고 ‘비밀의 과학’을 연구하게 되었다.
+~ psychologists=심리학자; affect=영향을 주다
+
+Secrets can affect us in two ways.
+= 비밀은 두 가지로 우리에게 영향을 줄 수 있다.
+~ affect=영향을 주다
+The first way happens when we actively try to hide a secret while talking to others.
+= 첫 번째는 다른 사람과 이야기하면서 비밀을 애써 숨기려 할 때 일어난다.
+~ actively=애써, 적극적으로; hide=숨기다
+Imagine you accidentally broke your parents’ special table lamp, but they think the cat broke it.
+= 부모님이 아끼는 탁자 등을 실수로 깨뜨렸는데, 부모님은 고양이가 깬 줄 안다고 해 보자.
+~ accidentally=실수로; lamp=등
+Inside, you feel guilty and worried.
+= 속으로는 미안하고 걱정스럽다.
+~ guilty=죄책감이 드는
+To keep the secret, you must constantly watch what you say in conversations, which can be very tiring!
+= 비밀을 지키려면 대화할 때 늘 말을 조심해야 하는데, 이것은 아주 지치는 일이다!
+~ constantly=늘; conversations=대화; tiring=지치게 하는
+* watch what you say=말을 조심하다:watch는 여기서 조심해 살핀다는 뜻이에요.
+You might even focus more on hiding the secret than on what your parents are actually saying to you.
+= 부모님이 실제로 하는 말보다 비밀을 숨기는 데 더 신경을 쓸 수도 있다.
+~ focus=집중하다; hiding=숨기는
+Sometimes, however, simply “not saying” is not enough; you might feel the need to tell a lie to cover up your secret when your parents ask you about the lamp.
+= 그런데 때로는 그저 ‘말하지 않는 것’만으로는 모자란다. 부모님이 등에 대해 물으면 비밀을 덮으려고 거짓말을 해야 할 것 같은 기분이 들 수 있다.
+~ simply=그저; lie=거짓말; lamp=등
+* cover up=덮어 감추다:잘못이나 비밀을 드러나지 않게 한다는 말이에요.
+Once a lie is involved, keeping the secret can feel even more complicated and tiring.
+= 거짓말까지 끼어들면 비밀을 지키기가 더 복잡하고 지치게 느껴진다.
+~ involved=끼어든; complicated=복잡한; tiring=지치게 하는
+
+The second way secrets can affect us is that they can fill up our minds so that we think of them even when we are not around the people or things involved.
+= 비밀이 영향을 주는 두 번째 방식은, 마음을 가득 채워서 관련된 사람이나 물건이 곁에 없을 때도 비밀을 떠올리게 하는 것이다.
+~ affect=영향을 주다; involved=관련된
+For example, when you pass a restaurant with colorful lights, it can remind you of the special table lamp, making you feel guilty and ashamed again.
+= 예를 들어 알록달록한 불빛이 켜진 식당을 지나다 그 특별한 탁자 등이 떠올라, 다시 미안하고 부끄러워질 수 있다.
+~ colorful=알록달록한; lamp=등; guilty=죄책감이 드는; ashamed=부끄러운
+* remind you of=~을 떠오르게 하다:무엇을 보고 다른 것이 생각난다는 말이에요.
+In these cases, everything seems to bring back the secret, and our minds keep thinking about it over and over again.
+= 이럴 때는 모든 것이 비밀을 되살리는 것 같고, 마음은 그 생각을 하고 또 한다.
+~ cases=경우
+* over and over again=하고 또 하고:같은 일을 자꾸 되풀이한다는 말이에요.
+These two ways that secrets can affect us can create a loop of negative thoughts and feelings.
+= 비밀이 영향을 주는 이 두 방식은 나쁜 생각과 느낌이 맴도는 고리를 만들 수 있다.
+~ affect=영향을 주다; create=만들다; loop=고리; negative=나쁜, 부정적인
+This is what psychologists call rumination.
+= 심리학자들은 이것을 반추라고 부른다.
+~ psychologists=심리학자; rumination=반추(같은 생각을 곱씹음)
+You can think of rumination like having a song stuck in your head, but instead of the song giving you a good feeling, this “song” is full of thoughts and feelings about your secret, making you feel uncomfortable.
+= 반추는 머릿속에서 노래가 떠나지 않는 것과 비슷하다. 다만 노래가 좋은 기분을 주는 대신, 이 ‘노래’는 비밀에 대한 생각과 느낌으로 가득해 마음을 불편하게 한다.
+~ rumination=반추; stuck=박혀 떠나지 않는; uncomfortable=불편한
+
+# How Does Secret Keeping Affect Us?
+Keeping a secret from others and worrying about accidentally revealing the secret can be really stressful.
+= 남에게 비밀을 지키고, 실수로 드러낼까 봐 걱정하는 일은 정말 큰 스트레스가 될 수 있다.
+~ accidentally=실수로; revealing=드러내는; stressful=스트레스를 주는
+It might make us feel like we cannot be our true selves around other people anymore, which can make us feel lonely, isolated, or sad.
+= 다른 사람 곁에서 더는 진짜 내 모습으로 있을 수 없다고 느끼게 되어, 외롭거나 동떨어지거나 슬픈 기분이 들 수 있다.
+~ anymore=더는; lonely=외로운; isolated=동떨어진
+Just like worrying about a test or presentation can make us feel tired, moody, or give us an upset stomach, keeping a secret can make us feel nervous, anxious, and even give us physical and psychological problems.
+= 시험이나 발표를 걱정하면 피곤하고 시무룩해지고 배가 아프기도 하듯, 비밀을 지키면 초조하고 불안해지며 몸과 마음에 문제가 생기기도 한다.
+~ presentation=발표; moody=시무룩한; nervous=초조한; anxious=불안한; physical=몸의; psychological=마음의
+* upset stomach=배탈:upset은 여기서 속이 불편하다는 뜻이에요.
+
+However, there is another side to secrets.
+= 그러나 비밀에는 다른 면도 있다.
+Keeping a shared secret with someone else can actually strengthen the bond with that person and make us feel more connected to them.
+= 누군가와 함께 비밀을 지키면 오히려 그 사람과 사이가 더 단단해지고 더 이어진 느낌이 들 수 있다.
+~ shared=함께 나눈; strengthen=단단하게 하다; bond=유대; connected=이어진
+If we have been keeping a difficult secret, sharing it with someone we trust can bring relief.
+= 힘든 비밀을 지켜 왔다면, 믿는 사람에게 털어놓아 마음이 가벼워질 수 있다.
+~ trust=믿다; relief=마음이 놓임
+Afterward, we might even feel closer to the person we opened up to.
+= 그러고 나면 마음을 연 그 사람이 더 가깝게 느껴지기도 한다.
+~ afterward=그 뒤에
+* opened up to=~에게 마음을 열었다:속마음을 털어놓는다는 말이에요.
+For example, imagine you decide to tell someone you trust that you—not the cat—broke your parents’ lamp.
+= 예를 들어 부모님의 등을 고양이가 아니라 내가 깼다고 믿는 사람에게 말하기로 했다고 해 보자.
+~ trust=믿다; lamp=등
+That person will likely be happy that you told them the truth.
+= 그 사람은 아마 진실을 말해 주어 기뻐할 것이다.
+~ likely=아마; truth=진실
+They might offer their help and support, and in the end, you might feel better!
+= 도와주고 힘이 되어 주겠다고 할 수도 있고, 결국 마음이 나아질 것이다!
+~ support=힘이 되어 줌
+* in the end=결국:여러 일을 거친 끝에라는 말이에요.
+Keeping a secret can make both adults and kids feel the same emotions, but kids handle these feelings differently because they are still learning to manage their emotions.
+= 비밀을 지킬 때 어른과 아이가 느끼는 감정은 같을 수 있지만, 아이는 감정을 다스리는 법을 아직 배우는 중이라 다르게 다룬다.
+~ emotions=감정; handle=다루다; differently=다르게; manage=다스리다
+For instance, a young child might cry when feeling guilty, while an adult might just become quiet and withdrawn.
+= 이를테면 어린아이는 미안한 마음이 들면 울 수 있지만, 어른은 그저 말이 없어지고 움츠러들 수 있다.
+~ instance=예; guilty=죄책감이 드는; withdrawn=움츠러든
+Can you relate to any of them?
+= 여러분에게도 이런 적이 있는가?
+* relate to=~에 공감하다:나도 그런 적이 있어 잘 안다는 말이에요.
+
+# Should I Share or Keep My Secret?
+Deciding whether to share a secret or keep it hidden can be tough.
+= 비밀을 털어놓을지 숨겨 둘지 정하기는 어려울 수 있다.
+~ deciding=정하는 것; hidden=숨긴; tough=어려운
+Imagine having feelings for someone.
+= 누군가를 좋아하게 되었다고 해 보자.
+* having feelings for=~에게 마음이 있는:누군가를 좋아한다는 말이에요.
+You might want to tell your friends and ask them for advice, but you are worried they might tease you or spread the news.
+= 친구에게 말하고 조언을 구하고 싶지만, 놀리거나 소문을 낼까 봐 걱정된다.
+~ advice=조언; tease=놀리다; spread=퍼뜨리다
+So, how do you decide?
+= 그러면 어떻게 정할까?
+
+If a secret is making you feel bad and you cannot stop thinking about it, it is usually good to do something about it.
+= 비밀 때문에 마음이 좋지 않고 자꾸 생각난다면, 대개는 무언가 하는 것이 좋다.
+Sharing the secret with someone you trust and getting their thoughts and ideas can make you feel better.
+= 믿는 사람에게 비밀을 털어놓고 그 사람의 생각을 들으면 기분이 나아질 수 있다.
+~ trust=믿다
+Sometimes keeping a secret can be harmful—not just for you but for others, too.
+= 때로는 비밀을 지키는 것이 나뿐 아니라 남에게도 해로울 수 있다.
+~ harmful=해로운
+For instance, if you know a friend is being bullied and neither of you has told anyone, it is important to tell a trusted adult who can help.
+= 이를테면 친구가 괴롭힘을 당하는 것을 아는데 둘 다 아무에게도 말하지 않았다면, 도와줄 수 있는 믿을 만한 어른에게 말하는 것이 중요하다.
+~ instance=예; bullied=괴롭힘을 당하는; neither=둘 다 ~않다; trusted=믿을 만한
+
+However, having a secret is not always bad, and not all secrets are burdensome!
+= 그러나 비밀이 있다고 늘 나쁜 것은 아니고, 모든 비밀이 짐이 되는 것도 아니다!
+~ burdensome=짐이 되는
+If a secret does not make you or anybody else feel bad, it is probably okay to keep it.
+= 비밀이 나도 남도 힘들게 하지 않는다면, 아마 지켜도 괜찮을 것이다.
+~ probably=아마
+Sometimes knowing that a secret is safe with us can make us feel better.
+= 때로는 비밀이 우리에게 안전하게 있다는 것만으로 기분이 좋아지기도 한다.
+~ secret=비밀
+There is no rule on when to keep or share a secret.
+= 비밀을 언제 지키고 언제 털어놓을지 정해진 규칙은 없다.
+~ share=나누다
+It is your choice.
+= 그것은 여러분의 선택이다.
+~ choice=선택
+
+# Secrets Unveiled
+In conclusion, secrets can be part of our lives, and it is generally okay to have a secret or two.
+= 정리하면, 비밀은 삶의 한 부분일 수 있고, 한두 가지 비밀이 있는 것은 대체로 괜찮다.
+~ conclusion=결론; generally=대체로
+Secret keeping is something we learn as we grow and learn to understand how others think and feel.
+= 비밀 지키기는 우리가 자라며, 남이 어떻게 생각하고 느끼는지 이해하게 되면서 배우는 것이다.
+~ secret=비밀
+Secrets can be good or bad, big or small, and they can affect how we feel.
+= 비밀은 좋을 수도 나쁠 수도, 클 수도 작을 수도 있으며, 우리의 기분에 영향을 줄 수 있다.
+~ affect=영향을 주다
+While small and harmless secrets may not be a problem, bigger ones can make us feel bad and even cause problems for us.
+= 작고 해롭지 않은 비밀은 문제가 아닐 수 있지만, 더 큰 비밀은 마음을 힘들게 하고 문제를 일으키기도 한다.
+~ harmless=해롭지 않은; cause=일으키다
+When we feel this way, it is important to talk to someone we trust.
+= 그런 기분이 들 때는 믿는 사람에게 이야기하는 것이 중요하다.
+~ trust=믿다
+But not all secrets are bad.
+= 그러나 모든 비밀이 나쁜 것은 아니다.
+Some secrets can make us feel happy and excited, and it is okay to keep those to ourselves.
+= 어떤 비밀은 우리를 행복하고 설레게 하며, 그런 비밀은 혼자 간직해도 괜찮다.
+~ excited=설레는
+Just like Spider-Man, we have the power to choose when to share or keep a secret.
+= 스파이더맨처럼, 우리에게는 비밀을 언제 털어놓고 언제 지킬지 고를 힘이 있다.
+~ share=나누다
+So, remember, it is okay to have secrets, but make sure to share your secrets with the people you trust when you feel you need to.
+= 그러니 비밀이 있어도 괜찮다는 것을 기억하되, 필요하다고 느낄 때는 믿는 사람에게 꼭 털어놓으라.
+~ trust=믿다
+* make sure to=꼭 ~하다:잊지 말고 확실히 하라는 말이에요.

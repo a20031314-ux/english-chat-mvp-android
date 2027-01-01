@@ -3,13 +3,15 @@
  *
  * - 원본·해석·주석은 scripts/reading/works/, 만들기는 scripts/reading/build.mjs. 목록은 works.json(앱에 듦), 글 하나는 public/reading/<id>.json(열 때 받음).
  * - 읽던 자리와 다 읽은 글은 이 폰에(로그인했으면 계정에도). 점수·개수는 화면에 내지 않는다.
+ * - 뉴스는 서버가 하루 한 편씩 더한다(server/newsMake.ts, /api/reading/news). 받은 목록은 이 폰에 두어 오프라인에서도 보이고, 앱에 든 작품과 한 목록으로 쓴다.
  */
+import { apiUrl } from "../apiBase.ts";
 import { markRecords } from "../exam/marks.ts";
 import { listWordSpans } from "../textTokens.ts";
 import works from "./works.json" with { type: "json" };
 
-/** 자료 종류(사용자 2027-01-01 "문학, 독서, 논문 등") — 문학 = 소설·우화·수필, 독서 = 교양서·교과서, 논문. */
-export const KINDS = ["literature", "general", "paper"] as const;
+/** 자료 종류(사용자 2027-01-01 "문학, 독서, 논문 등") — 문학 = 소설·우화·수필, 독서 = 교양서·교과서, 뉴스 = Global Voices 기사, 논문. */
+export const KINDS = ["literature", "general", "news", "paper"] as const;
 export type Kind = (typeof KINDS)[number];
 /** 작품 하나. level 1 쉬움 · 2 중간 · 3 어려움, grammar = 그 글에 자주 나오는 문법, words = 어떤 단어가 많은지. */
 export type Work = {
@@ -17,7 +19,14 @@ export type Work = {
   kind: Kind;
   title: string;
   author: string;
+  /** 번역된 기사의 옮긴이. */
+  translator?: string;
   year: number;
+  /** 뉴스만 — 기사가 나온 날(YYYY-MM-DD)과 매체. 글 맨 위에 글쓴이와 함께 밝힌다. */
+  date?: string;
+  publisher?: string;
+  /** 서버가 더한 뉴스만 — 더한 날. */
+  added?: string;
   url: string;
   license: string;
   /** CC BY면 이용 조건 주소 — 글 끝에 밝힌다. 저작권이 끝난 책은 없음. */
@@ -37,9 +46,47 @@ export const WORKS = works as Work[];
 export const FIRST = `${WORKS[0]!.id}-1`;
 
 export type Part = { id: string; work: Work; index: number; title?: string; first: string };
+const NEWS_KEY = "readNews.v1";
+/** 서버가 더한 뉴스의 글 이름. 목록을 아직 못 받았어도 읽은 기록은 지우지 않는다. */
+const NEWS_PART = /^gv\d+-\d+$/;
+let news: { raw: string | null; works: Work[] } = { raw: null, works: [] };
+const isWork = (one: unknown): one is Work => {
+  const work = one as Partial<Work> | null;
+  return Boolean(work && typeof work.id === "string" && /^gv\d+$/.test(work.id) && work.kind === "news" && typeof work.title === "string" && typeof work.author === "string" && Array.isArray(work.grammar) && Array.isArray(work.parts) && work.parts.length && work.parts.every((part) => typeof part?.first === "string"));
+};
+/** 서버가 더한 뉴스 — 새것부터. 앱에 이미 든 기사는 뺀다. */
+function serverNews(): Work[] {
+  let raw: string | null = null;
+  try {
+    raw = globalThis.localStorage?.getItem(NEWS_KEY) ?? null;
+    if (raw !== news.raw) {
+      const rows: unknown = JSON.parse(raw ?? "[]");
+      news = { raw, works: Array.isArray(rows) ? rows.filter(isWork).filter((work) => !WORKS.some((one) => one.id === work.id)) : [] };
+    }
+  } catch {
+    news = { raw, works: [] };
+  }
+  return news.works;
+}
+export const allWorks = (): Work[] => [...serverNews(), ...WORKS];
+/** 서버 목록을 받아 이 폰에 둔다. 바뀌었으면 true, 못 받으면 있던 것 그대로. */
+export async function refreshNews(): Promise<boolean> {
+  try {
+    const response = await fetch(apiUrl("/api/reading/news"));
+    const got = response.ok ? ((await response.json()) as { works?: unknown }).works : null;
+    if (!Array.isArray(got)) return false;
+    const raw = JSON.stringify(got.filter(isWork));
+    if (raw === (globalThis.localStorage?.getItem(NEWS_KEY) ?? "[]")) return false;
+    globalThis.localStorage?.setItem(NEWS_KEY, raw);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function partOf(id: string): Part | null {
   const cut = id.lastIndexOf("-");
-  const work = WORKS.find((one) => one.id === id.slice(0, cut));
+  const work = allWorks().find((one) => one.id === id.slice(0, cut));
   const index = Number(id.slice(cut + 1)) - 1;
   const part = work?.parts[index];
   return work && part ? { id, work, index, ...part } : null;
@@ -50,7 +97,7 @@ const loaded = new Map<string, Promise<Piece>>();
 export function loadPiece(id: string): Promise<Piece> {
   const kept = loaded.get(id);
   if (kept) return kept;
-  const next = fetch(`/reading/${id}.json`).then((response) => {
+  const next = fetch(partOf(id)?.work.added ? apiUrl(`/api/reading/news?id=${id}`) : `/reading/${id}.json`).then((response) => {
     if (!response.ok) throw new Error(`reading ${response.status}`);
     return response.json() as Promise<Piece>;
   });
@@ -68,7 +115,7 @@ export type Filter = Partial<Record<Group, string>>;
 
 const valuesOf = (work: Work, group: Group): string[] => (group === "grammar" ? work.grammar : [String(work[group])]);
 export function findWorks(kind: Kind, filter: Filter): Work[] {
-  return WORKS.filter((work) => work.kind === kind && GROUPS.every((group) => !filter[group] || valuesOf(work, group).includes(filter[group]!)));
+  return allWorks().filter((work) => work.kind === kind && GROUPS.every((group) => !filter[group] || valuesOf(work, group).includes(filter[group]!)));
 }
 /** 그 갈래에서 고를 수 있는 값 — 다른 갈래에서 고른 것과 같이 걸었을 때 글이 있는 것만. */
 export function choicesOf(kind: Kind, filter: Filter, group: Group, order: readonly string[]): string[] {
@@ -145,10 +192,10 @@ export function cleanPlace(raw: unknown): Place {
   const now = row.now;
   return {
     now:
-      now && typeof now.id === "string" && partOf(now.id)
-        ? { id: now.id, s: Number.isInteger(now.s) && now.s! >= 0 ? now.s! : 0, line: typeof now.line === "string" && now.line ? now.line : partOf(now.id)!.first, at: typeof now.at === "number" ? now.at : 1 }
+      now && typeof now.id === "string" && (partOf(now.id) || NEWS_PART.test(now.id))
+        ? { id: now.id, s: Number.isInteger(now.s) && now.s! >= 0 ? now.s! : 0, line: typeof now.line === "string" && now.line ? now.line : (partOf(now.id)?.first ?? ""), at: typeof now.at === "number" ? now.at : 1 }
         : null,
-    done: Array.isArray(row.done) ? [...new Set(row.done)].filter((id): id is string => typeof id === "string" && Boolean(partOf(id))) : [],
+    done: Array.isArray(row.done) ? [...new Set(row.done)].filter((id): id is string => typeof id === "string" && (NEWS_PART.test(id) || Boolean(partOf(id)))) : [],
   };
 }
 export function readPlace(): Place {
@@ -168,7 +215,9 @@ function write(place: Place): void {
 
 /** 읽던 글(없으면 첫 글) — 탭의 큰 카드와 홈이 같이 쓴다. at 0 = 아직 읽은 적 없음. */
 export function readingNow(): { id: string; title: string; author: string; line: string; at: number } {
-  const { now } = readPlace();
+  const { now: kept } = readPlace();
+  // 읽던 기사가 내려갔거나 아직 목록을 못 받았으면 첫 글.
+  const now = kept && partOf(kept.id) ? kept : null;
   const part = partOf(now?.id ?? FIRST)!;
   return { id: part.id, title: part.work.title, author: part.work.author, line: now?.line ?? part.first, at: now?.at ?? 0 };
 }
@@ -191,8 +240,8 @@ export function nextPart(id: string, done: readonly string[]): string | null {
   const { work, index } = partOf(id)!;
   const ids = partIds(work);
   if (ids[index + 1]) return ids[index + 1]!;
-  const same = WORKS.filter((one) => one.kind === work.kind);
-  const at = same.indexOf(work);
+  const same = allWorks().filter((one) => one.kind === work.kind);
+  const at = same.findIndex((one) => one.id === work.id);
   for (const one of [...same.slice(at + 1), ...same.slice(0, at)]) {
     const fresh = partIds(one).find((part) => !done.includes(part));
     if (fresh) return fresh;

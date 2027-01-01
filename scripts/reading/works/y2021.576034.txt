@@ -1,0 +1,247 @@
+kind: general
+title: How Do Scientists Know Dark Matter Exists?
+author: Bhathe VP, Brennan C, Ellis S, Moynes E, Graham K and Landsman SJ
+year: 2021
+source: Frontiers for Young Minds
+url: https://doi.org/10.3389/frym.2021.576034
+license: CC BY 4.0
+licenseUrl: https://creativecommons.org/licenses/by/4.0/
+level: 2
+topic: science
+words: basic
+grammar: if clause
+
+# What is Dark Matter? is It Even Real?
+When we look up into the night sky, we notice that it is filled with thousands of stars.
+= 밤하늘을 올려다보면 수천 개의 별로 가득하다.
+~ notice=알아차리다
+These bright celestial bodies include planets in our solar system, stars in our galaxy, and entire galaxies that are far, far away.
+= 이 밝은 천체에는 우리 태양계의 행성, 우리 은하의 별, 그리고 아주아주 먼 곳의 은하 전체가 들어 있다.
+~ celestial=하늘의; include=포함하다; planets=행성; galaxy=은하; entire=전체의; galaxies=은하들
+* celestial bodies=천체:body는 여기서 우주에 떠 있는 물체를 뜻해요.
+* solar system=태양계:태양과 그 둘레를 도는 행성을 모두 이르는 말이에요.
+These objects make up all the light-emitting matter in the universe.
+= 이 천체들이 우주에서 빛을 내는 모든 물질을 이룬다.
+~ objects=물체; light-emitting=빛을 내는; matter=물질; universe=우주
+With the help of different kinds of telescopes, we can observe these celestial bodies through the light they radiate.
+= 여러 망원경의 도움으로 우리는 이 천체들이 내뿜는 빛을 통해 그것들을 관측할 수 있다.
+~ telescopes=망원경; observe=관측하다; celestial=하늘의; radiate=내뿜다
+Some telescopes can detect light from millions of light years away.
+= 어떤 망원경은 수백만 광년 떨어진 곳의 빛도 알아챈다.
+~ telescopes=망원경; detect=알아채다
+* light years=광년:빛이 한 해 동안 가는 거리예요. 시간이 아니라 거리의 단위예요.
+In fact, one super telescope you may have heard of, the Hubble telescope, can see more than 13.4 billion light years away!
+= 사실 들어 본 적이 있을 허블 망원경이라는 초대형 망원경은 134억 광년이 넘는 곳까지 볼 수 있다!
+~ telescope=망원경; billion=10억
+All telescopes work by detecting light in the electro-magnetic spectrum, from visible light to X-rays, emitted by these celestial bodies.
+= 모든 망원경은 이 천체들이 내는, 가시광선에서 엑스선에 이르는 전자기 스펙트럼의 빛을 알아채는 방식으로 작동한다.
+~ telescopes=망원경; detecting=알아채는 것; electro-magnetic=전자기의; spectrum=스펙트럼; visible=눈에 보이는; emitted=내보낸; celestial=하늘의
+Scientists use the various wavelengths of detected light to determine key information about our universe’s celestial bodies, such as distance away, age, size, and shape.
+= 과학자들은 알아챈 빛의 여러 파장으로 천체의 거리, 나이, 크기, 모양 같은 핵심 정보를 알아낸다.
+~ various=여러; wavelengths=파장; detected=알아챈; determine=알아내다; universe’s=우주의; celestial=하늘의; distance=거리
+They can even use some of this information to understand the laws of the universe.
+= 이 정보 가운데 일부로 우주의 법칙을 이해하기도 한다.
+~ laws=법칙; universe=우주
+Yet, there is matter in the universe that does not emit light in any part of the electro-magnetic spectrum, which means that we cannot observe it with our telescopes.
+= 그러나 우주에는 전자기 스펙트럼 어디에서도 빛을 내지 않는 물질이 있어서, 망원경으로 관측할 수 없다.
+~ matter=물질; emit=내보내다; spectrum=스펙트럼; observe=관측하다; telescopes=망원경
+This unique property makes it impossible to observe these types of matter, so scientists call it dark matter.
+= 이 독특한 성질 때문에 이런 물질은 관측할 수 없어서, 과학자들은 이것을 암흑 물질이라고 부른다.
+~ unique=독특한; property=성질; observe=관측하다; matter=물질
+* dark matter=암흑 물질:빛을 내지 않아 보이지 않는 물질이에요.
+
+Some scientists, specifically astrophysicists, spend a great deal of time generating theories about what dark matter could be.
+= 어떤 과학자, 특히 천체물리학자는 암흑 물질이 무엇일지 이론을 세우는 데 아주 많은 시간을 쓴다.
+~ specifically=특히; astrophysicists=천체물리학자; generating=만들어 내는 데; theories=이론
+* a great deal of=아주 많은:셀 수 없는 것 앞에 써요.
+Scientists know that dark matter does not emit light from any part of the electro-magnetic spectrum, but dark matter has been observed to be influenced by gravity.
+= 과학자들은 암흑 물질이 전자기 스펙트럼 어디에서도 빛을 내지 않는다는 것을 알지만, 중력의 영향을 받는 것은 관측되었다.
+~ emit=내보내다; spectrum=스펙트럼; observed=관측된; influenced=영향받는; gravity=중력
+Astrophysicists are still unsure what dark matter is, exactly.
+= 천체물리학자들도 암흑 물질이 정확히 무엇인지는 아직 확신하지 못한다.
+~ astrophysicists=천체물리학자; unsure=확신하지 못하는; exactly=정확히
+However, they know what dark matter is not, by observing the way it behaves compared to other materials.
+= 그러나 다른 물질과 견주어 어떻게 움직이는지 관측해서, 무엇이 암흑 물질이 아닌지는 안다.
+~ observing=관측하는 것; behaves=움직이다; compared=견주어; materials=물질
+We know that dark matter makes up ~80% of the total mass of galaxies.
+= 암흑 물질이 은하 전체 질량의 약 80%를 차지한다는 것도 안다.
+~ total=전체의; mass=질량; galaxies=은하
+This means that there is four times more dark matter than regular matter!
+= 암흑 물질이 보통 물질보다 네 배 많다는 뜻이다!
+~ matter=물질; regular=보통의
+If dark matter is so difficult to observe, why do scientists believe it actually exists?
+= 암흑 물질을 관측하기가 그토록 어렵다면, 과학자들은 왜 그것이 정말 있다고 믿을까?
+~ matter=물질; observe=관측하다; exists=존재하다
+The evidence to support the existence of dark matter is extensive, and we will explore three main examples in the following sections.
+= 암흑 물질이 있음을 뒷받침하는 증거는 아주 많으며, 다음 절에서 주된 예 세 가지를 살펴본다.
+~ evidence=증거; support=뒷받침하다; existence=존재; extensive=아주 많은; explore=살펴보다; sections=절
+
+# Dark Matter Affects the Movement of Stars Within Galaxies
+The first type of evidence supporting the existence of dark matter has to do with the way dark matter affects the movement of celestial bodies.
+= 암흑 물질의 존재를 뒷받침하는 첫 번째 증거는, 암흑 물질이 천체의 움직임에 영향을 주는 방식과 관련 있다.
+~ evidence=증거; supporting=뒷받침하는; existence=존재; affects=영향을 주다; movement=움직임; celestial=하늘의
+In our solar system, almost all of the mass is in the sun.
+= 우리 태양계에서는 질량이 거의 모두 태양에 있다.
+~ solar=태양의; mass=질량
+The innermost planets like Mercury and Venus orbit the sun the fastest.
+= 수성과 금성처럼 가장 안쪽에 있는 행성이 태양 둘레를 가장 빨리 돈다.
+~ innermost=가장 안쪽의; planets=행성; mercury=수성; venus=금성; orbit=둘레를 돌다
+As the distance from the sun increases, the speed at which planets move decreases.
+= 태양에서 멀어질수록 행성이 움직이는 속도는 느려진다.
+~ distance=거리; increases=늘어나다; planets=행성; decreases=줄어들다
+This is because there is less gravitational pull from the sun on planets farther out and, to keep from spiraling into or away from the sun, they must move slower.
+= 멀리 있는 행성일수록 태양이 당기는 중력이 약해서, 태양 쪽으로 빨려 들거나 멀리 날아가지 않으려면 더 천천히 움직여야 하기 때문이다.
+~ gravitational=중력의; pull=당기는 힘; farther=더 멀리; spiraling=나선을 그리며 움직이는
+We can apply a similar analogy to galaxies.
+= 은하에도 비슷한 생각을 적용할 수 있다.
+~ apply=적용하다; similar=비슷한; analogy=비유; galaxies=은하
+If we assume that the bright part of a galaxy shows where most of the mass is, then most of the mass is near the center, and at the dim edge of a galaxy there should not be much mass.
+= 은하의 밝은 부분이 질량이 가장 많은 곳이라고 본다면, 질량은 대부분 중심 가까이에 있고 은하의 어둑한 가장자리에는 별로 없어야 한다.
+~ assume=(그렇다고) 보다; galaxy=은하; mass=질량; dim=어둑한; edge=가장자리
+Therefore, objects orbiting far from the center of the galaxy should move slower than objects closer to the center, just like the planets in our solar system.
+= 따라서 은하 중심에서 먼 곳을 도는 천체는, 태양계의 행성처럼 중심에 가까운 천체보다 느리게 움직여야 한다.
+~ objects=물체; orbiting=둘레를 도는; galaxy=은하; planets=행성; solar=태양의
+
+To test this hypothesis, scientists recorded the incoming light from a distant spiral galaxy (our home galaxy, the Milky Way, is also considered a spiral galaxy) and plotted the velocities of the stars vs. their distances from the center of the galaxy.
+= 이 가설을 시험하려고 과학자들은 먼 나선 은하(우리가 사는 은하인 은하수도 나선 은하로 본다)에서 오는 빛을 기록하고, 별의 속도를 은하 중심에서의 거리에 견주어 그래프로 그렸다.
+~ hypothesis=가설; recorded=기록했다; distant=먼; spiral=나선; galaxy=은하; considered=여겨지는; plotted=그래프로 그렸다; velocities=속도; distances=거리
+* Milky Way=은하수:우리 태양계가 들어 있는 은하의 이름이에요.
+Scientists discovered that the stars were not behaving in the way anticipated.
+= 과학자들은 별이 예상한 대로 움직이지 않는다는 것을 발견했다.
+~ behaving=움직이는; anticipated=예상된
+They found that the stars farther away from the center were moving much faster than predicted.
+= 중심에서 먼 별이 예측보다 훨씬 빨리 움직이고 있었던 것이다.
+~ farther=더 먼; predicted=예측된
+The only way this is possible is if there is more mass in the outer parts of galaxies than we can observe.
+= 이것이 가능하려면, 은하 바깥쪽에 우리가 관측할 수 있는 것보다 많은 질량이 있어야만 한다.
+~ mass=질량; outer=바깥쪽의; galaxies=은하; observe=관측하다
+The fact that we are unable to see this mass, because it is not emitting light, suggests the presence of dark matter.
+= 이 질량이 빛을 내지 않아 보이지 않는다는 사실은 암흑 물질이 있음을 내비친다.
+~ unable=~할 수 없는; mass=질량; emitting=내보내는; suggests=내비치다; presence=있음
+
+# Dark Matter Messes With Calculations of Galaxy Mass
+Evidence for dark matter is not all new.
+= 암흑 물질의 증거가 모두 새로운 것은 아니다.
+~ evidence=증거; matter=물질
+Back in 1933, Fritz Zwicky, a Swiss astronomer, was one of the first to detect the presence of dark matter.
+= 1933년에 스위스의 천문학자 프리츠 츠비키는 암흑 물질이 있음을 처음으로 알아챈 사람 가운데 하나였다.
+~ swiss=스위스의; astronomer=천문학자; detect=알아채다; presence=있음
+Zwicky studied the light emitted by the more than 1,000 galaxies that are part of the Coma Cluster of galaxies.
+= 츠비키는 머리털자리 은하단을 이루는 1,000개가 넘는 은하가 내는 빛을 연구했다.
+~ emitted=내보낸; galaxies=은하; cluster=무리, 은하단
+* Coma Cluster=머리털자리 은하단:은하단은 은하 수백에서 수천 개가 모인 무리예요.
+Zwicky determined the mass of the Coma Cluster using two methods.
+= 츠비키는 두 가지 방법으로 이 은하단의 질량을 구했다.
+~ determined=알아냈다; mass=질량; methods=방법
+One method used the velocities of the galaxies, which he determined by measuring shifts in the light they emitted.
+= 한 방법은 은하의 속도를 썼는데, 속도는 은하가 내는 빛의 치우침을 재서 알아냈다.
+~ method=방법; velocities=속도; galaxies=은하; determined=알아냈다; measuring=재는 것; shifts=(빛의 파장이) 옮겨 간 정도; emitted=내보냈다
+The second calculation method determined mass using the total brightness of the cluster.
+= 두 번째 방법은 은하단 전체의 밝기로 질량을 계산했다.
+~ calculation=계산; mass=질량; total=전체의; brightness=밝기; cluster=은하단
+In comparing the two resulting mass estimates, he found that the galaxy velocity measurement estimated that there is hundreds of times more mass in the Coma Cluster than the brightness estimate predicted.
+= 두 결과를 견주어 보니, 은하의 속도로 잰 질량이 밝기로 어림한 질량보다 수백 배나 많았다.
+~ comparing=견주어 보는; resulting=결과로 나온; estimates=어림값; velocity=속도; measurement=측정; estimated=어림했다; brightness=밝기; predicted=예측했다
+
+Since the extra matter was not emitting light he said, “If this would be confirmed, we would get the surprising result that dark matter is present in much greater amount than luminous matter”.
+= 남는 물질은 빛을 내지 않았으므로 그는 이렇게 말했다. “이것이 확인된다면, 암흑 물질이 빛나는 물질보다 훨씬 많이 있다는 놀라운 결과를 얻게 될 것이다.”
+~ extra=남는; confirmed=확인된; amount=양; luminous=빛나는; present=있는
+Very soon after, a similar result was obtained from the Virgo cluster of galaxies.
+= 얼마 뒤 처녀자리 은하단에서도 비슷한 결과가 나왔다.
+~ similar=비슷한; obtained=얻은; cluster=은하단; galaxies=은하
+However, measuring techniques at the time were not as precise as modern methods and the controversial nature of the result—that the universe is dominated by some kind of unknown dark matter—caused scientists to reject this hypothesis until almost 50 years later.
+= 그러나 당시의 측정 기술은 지금 방법만큼 정밀하지 않았다. 게다가 정체 모를 암흑 물질이 우주를 지배한다는 결과는 논란을 불러, 과학자들은 거의 50년이 지날 때까지 이 가설을 받아들이지 않았다.
+~ measuring=재는; techniques=기술; precise=정밀한; methods=방법; controversial=논란이 많은; nature=성질; dominated=지배된; reject=물리치다; hypothesis=가설
+
+# Dark Matter Bends Light
+The third area of evidence supporting the existence of dark matter comes from a study of the Bullet Cluster, which is the name given to two galaxies that recently collided.
+= 암흑 물질의 존재를 뒷받침하는 세 번째 증거는 총알 은하단을 연구한 데서 나온다. 최근에 충돌한 두 은하단에 붙인 이름이다.
+~ evidence=증거; existence=존재; cluster=은하단; galaxies=은하; recently=최근에; collided=충돌한
+Astronomers have found a way to discover the mass of a celestial object, like a galaxy, using a technique known as gravitational lensing.
+= 천문학자들은 중력 렌즈라는 기술로 은하 같은 천체의 질량을 알아내는 방법을 찾았다.
+~ astronomers=천문학자; mass=질량; celestial=하늘의; galaxy=은하; technique=기술
+* gravitational lensing=중력 렌즈:무거운 천체가 렌즈처럼 빛을 휘게 하는 현상이에요.
+Gravitational lensing is based on the fact that the mass of an object influences the density of space around it.
+= 중력 렌즈는 물체의 질량이 그 둘레 공간의 밀도에 영향을 준다는 사실에 바탕을 둔다.
+~ gravitational=중력의; mass=질량; influences=영향을 주다; density=밀도; space=공간
+When light travels through this dense space, it bends.
+= 빛은 이 빽빽한 공간을 지날 때 휜다.
+~ dense=빽빽한; bends=휘다
+To make this clear, let us imagine a flat stretched sheet.
+= 쉽게 이해하도록 팽팽하게 펼친 평평한 천을 떠올려 보자.
+~ stretched=팽팽하게 펼친; sheet=천, 얇은 판
+The sheet represents space when no masses are near it.
+= 이 천은 가까이에 질량이 없을 때의 공간을 나타낸다.
+~ sheet=천; represents=나타내다; masses=질량
+Now, imagine placing a bowling ball on the sheet.
+= 이제 그 천 위에 볼링공을 올려놓는다고 해 보자.
+~ sheet=천; bowling=볼링
+We know that the sheet will get pulled down by the bowling ball.
+= 볼링공 때문에 천이 아래로 처진다는 것은 우리도 안다.
+~ sheet=천; bowling=볼링
+The ball would curve the sheet in a similar manner to how masses curve spacetime.
+= 질량이 시공간을 휘게 하는 것과 비슷하게, 공은 천을 휘게 한다.
+~ curve=휘게 하다; manner=방식; masses=질량; spacetime=시공간
+When light passes near an object in space, it travels on the curved surface, which bends the light waves.
+= 빛이 우주에서 물체 가까이를 지나면 휜 면을 따라가게 되고, 그래서 빛의 파동이 휜다.
+~ curved=휜; surface=면; bends=휘게 하다; waves=파동
+The larger the mass of the object, the more the light bends.
+= 물체의 질량이 클수록 빛은 더 많이 휜다.
+~ mass=질량; bends=휘다
+* The larger the mass of the object, the more=물체의 질량이 클수록 더:the + 비교급을 두 번 쓰면 ~할수록 더 …하다는 뜻이에요.
+With the help of this theory, we can determine the mass of a celestial object by watching how much the light from a star right behind it bends.
+= 이 이론의 도움으로, 천체 바로 뒤에 있는 별의 빛이 얼마나 휘는지 보아 그 천체의 질량을 알아낼 수 있다.
+~ theory=이론; determine=알아내다; mass=질량; celestial=하늘의; bends=휘다
+
+Using gravitational lensing, scientists determined the total mass of the Bullet Cluster, including the dark matter.
+= 과학자들은 중력 렌즈를 써서, 암흑 물질까지 포함한 총알 은하단의 전체 질량을 알아냈다.
+~ gravitational=중력의; determined=알아냈다; total=전체의; cluster=은하단; including=~을 포함해
+Hence, these galaxies are composed of much more dark matter than regular matter.
+= 그러므로 이 은하들은 보통 물질보다 훨씬 많은 암흑 물질로 이루어져 있다.
+~ hence=그러므로; galaxies=은하; regular=보통의
+* composed of=~로 이루어진:made up of와 같은 뜻이에요.
+
+# What Could Dark Matter Be?
+Scientists have proposed many different theories to attempt to solve the dark matter puzzle.
+= 과학자들은 암흑 물질의 수수께끼를 풀려고 여러 이론을 내놓았다.
+~ proposed=내놓은; theories=이론; attempt=시도하다; solve=풀다; puzzle=수수께끼
+Some scientists believe that dark matter is just regular matter that is concentrated in difficult-to-detect objects, such as large planets or black holes.
+= 어떤 과학자는 암흑 물질이 커다란 행성이나 블랙홀처럼 알아채기 어려운 천체에 모여 있는 보통 물질일 뿐이라고 믿는다.
+~ regular=보통의; concentrated=모여 있는; difficult-to-detect=알아채기 어려운; planets=행성
+However, scientific observations make this theory unlikely.
+= 그러나 과학적 관측에 따르면 이 이론은 맞을 것 같지 않다.
+~ observations=관측; theory=이론; unlikely=그럴 것 같지 않은
+
+So, what is dark matter made of, then?
+= 그러면 암흑 물질은 무엇으로 이루어져 있을까?
+~ matter=물질
+Scientists have already discovered one type of particle that makes up dark matter, called neutrinos.
+= 과학자들은 암흑 물질을 이루는 입자 한 종류를 이미 발견했다. 중성미자라는 입자다.
+~ particle=입자; neutrinos=중성미자
+Neutrinos are particles that do not emit light, just like dark matter.
+= 중성미자는 암흑 물질처럼 빛을 내지 않는 입자다.
+~ neutrinos=중성미자; particles=입자; emit=내보내다
+However, neutrinos can make up only a fraction of the total amount of dark matter, because they are too light and, when they were created in the early universe, they were moving too fast.
+= 그러나 중성미자는 암흑 물질 전체의 작은 부분밖에 이루지 못한다. 너무 가볍고, 초기 우주에서 생겨났을 때 너무 빨리 움직였기 때문이다.
+~ neutrinos=중성미자; fraction=작은 부분; total=전체의; amount=양; created=생겨난; universe=우주
+So, other yet-to-be-discovered particles must be involved.
+= 그러니 아직 발견되지 않은 다른 입자가 분명 더 있을 것이다.
+~ yet-to-be-discovered=아직 발견되지 않은; particles=입자; involved=관련된
+Two of the most promising candidates are proposed particles called WIMPS and axions.
+= 가장 유력한 후보 둘은 윔프와 액시온이라는, 이론으로 내놓은 입자다.
+~ promising=유력한; candidates=후보; proposed=내놓은; particles=입자; wimps=윔프; axions=액시온
+Neither type has been observed yet, and many experiments around the world are currently searching for them.
+= 둘 다 아직 관측되지 않았으며, 지금 세계 곳곳에서 여러 실험이 이들을 찾고 있다.
+~ neither=둘 다 ~않다; observed=관측된; experiments=실험; currently=지금
+
+Indeed, our ability to understand dark matter will help us learn more about the universe, including details of the universe’s origin and formation.
+= 실제로 암흑 물질을 이해하는 능력은 우주의 기원과 형성을 비롯해 우주를 더 많이 아는 데 도움이 될 것이다.
+~ indeed=실제로; ability=능력; details=자세한 내용; origin=기원; formation=형성
+Many experiments are being carried out around the world, including experiments at the Large Hadron Collider in Switzerland, to determine the nature of the tiny particles that can tell us about the conditions in which dark matter is formed.
+= 암흑 물질이 만들어지는 조건을 알려 줄 아주 작은 입자의 성질을 밝히려고, 스위스의 대형 강입자 충돌기를 비롯해 세계 곳곳에서 많은 실험이 이루어지고 있다.
+~ experiments=실험; collider=충돌기; determine=밝히다; nature=성질; tiny=아주 작은; particles=입자; conditions=조건; formed=만들어진
+* carried out=실행된:실험이나 계획을 실제로 한다는 말이에요.
+Far more work needs to be done, but one thing is for certain—there is a lot to look forward to in the fields of astrophysics and particle physics!
+= 해야 할 일은 아직 훨씬 많지만 한 가지는 확실하다. 천체물리학과 입자물리학에는 기대할 것이 아주 많다!
+~ certain=확실한; fields=분야; astrophysics=천체물리학; particle=입자; physics=물리학
+* look forward to=기대하다:즐거운 마음으로 기다린다는 말이에요.

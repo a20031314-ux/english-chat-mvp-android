@@ -47,6 +47,9 @@ export const OPENAI_TEXT_DEFAULTS = {
   spotJudge: "gpt-6-luna",
   opicAnswer: "gpt-6-luna",
   opicReport: "gpt-5.6-terra",
+  newsPick: "gpt-6-luna",
+  newsWrite: "gpt-5.6-terra",
+  newsJudge: "gpt-5.6-terra",
 } as const;
 
 export type TextTask = keyof typeof OPENAI_TEXT_DEFAULTS;
@@ -104,6 +107,10 @@ export const DEFAULT_ROUTES: Partial<Record<TextTask, string>> = {
   // 오픽 분석(2026-12-29): 답마다 한 번은 Haiku, 등급 범위를 정하는 시험마다 한 번은 Sonnet.
   opicAnswer: HAIKU,
   opicReport: SONNET,
+  // 읽기 뉴스 자동 업데이트(2027-01-01 사용자 "뉴스 자동 업데이트 만들어줘", server/newsMake.ts): 고르기·분류 Haiku, 모두가 오래 읽는 해석과 그 검사는 Sonnet.
+  newsPick: HAIKU,
+  newsWrite: SONNET,
+  newsJudge: SONNET,
   learnerRead: HAIKU,
   ask: HAIKU,
   roleplayReview: SONNET,

@@ -5,12 +5,12 @@ import type { RecordIndex } from "./records.ts";
  * 기록을 쓰는 곳(items·scripts·opic/store·scenes·reading·vocabulary)이 바꿀 때마다 남기고, 계정과 맞추는 것은 sync.ts.
  */
 const KEY = "examMarks.v1";
-export type Marks = { owner: string | null; rows: RecordIndex };
+export type Marks = { owner: string | null; rows: RecordIndex; /** 여러 단어가 든 줄(k:) — 서버 것을 마지막으로 합쳤거나 보낸 때. */ seen?: RecordIndex };
 
 export function readMarks(): Marks {
   try {
     const raw = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? "{}") as Partial<Marks> | null;
-    return { owner: typeof raw?.owner === "string" ? raw.owner : null, rows: raw?.rows && typeof raw.rows === "object" ? raw.rows : {} };
+    return { owner: typeof raw?.owner === "string" ? raw.owner : null, rows: raw?.rows && typeof raw.rows === "object" ? raw.rows : {}, seen: raw?.seen && typeof raw.seen === "object" ? raw.seen : {} };
   } catch {
     return { owner: null, rows: {} };
   }
