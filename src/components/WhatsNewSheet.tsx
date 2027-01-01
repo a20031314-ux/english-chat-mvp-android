@@ -9,6 +9,7 @@ import { sendAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
 import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
 import { wordQuizOpen } from "@/lib/exams";
+import { voiceCallAvailable } from "@/lib/platform";
 import {
   USE_SIGNAL_KEYS,
   WHATS_NEW_SEEN_KEY,
@@ -82,8 +83,8 @@ export function WhatsNewSheet({
   const { targetLanguage } = useLearningLanguage();
   // 여러 버전을 건너뛰어도 카드는 최근 것부터 MAX_CARDS장(2026-10-29 사용자 "바뀐 점 첫 화면에 텍스트가 너무 많아").
   const [pending, setItems] = useState<WhatsNewItem[]>(readPending);
-  // 홈·기록 화면 카드(tab map)는 그 화면이 있는 학습 언어에만.
-  const items = pending.filter((item) => item.tab !== "map" || wordQuizOpen(targetLanguage)).slice(0, MAX_CARDS);
+  // 홈·기록 화면 카드(tab map)는 그 화면이 있는 학습 언어에만, 통화 카드(tab talk)는 통화가 있는 앱에만.
+  const items = pending.filter((item) => (item.tab !== "map" || wordQuizOpen(targetLanguage)) && (item.tab !== "talk" || voiceCallAvailable())).slice(0, MAX_CARDS);
 
   // Nothing to show still records the version, so a fresh install is not
   // mistaken for an update next time.

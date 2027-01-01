@@ -10,6 +10,7 @@ import { usePremium } from "@/contexts/PremiumContext";
 import { onAppIntent } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
 import type { LearningLanguageCode } from "@/lib/learningLanguages";
+import { voiceCallAvailable } from "@/lib/platform";
 import { scenariosForLanguage } from "@/lib/roleplay/catalog";
 import { keepCall, readCalls } from "@/lib/roleplay/callStore";
 import type { SavedConversation } from "@/lib/roleplay/saved";
@@ -23,7 +24,7 @@ import type { SavedConversation } from "@/lib/roleplay/saved";
  * - 마이크는 사람이 누른 뒤에만 연다(링크 `?screen=roleplay`는 통화를 열지 않고 AI 대화로).
  */
 export function hasRoleplay(targetLanguage: LearningLanguageCode): boolean {
-  return scenariosForLanguage(targetLanguage).length > 0;
+  return voiceCallAvailable() && scenariosForLanguage(targetLanguage).length > 0;
 }
 
 export function CallHost({
@@ -69,6 +70,7 @@ export function CallHost({
   useEffect(
     () =>
       onAppIntent("openCall", ({ id }) => {
+        if (!voiceCallAvailable()) return;
         if (!id) {
           setListing(true);
           return;

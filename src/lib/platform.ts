@@ -101,6 +101,43 @@ export function adsAvailable(): boolean {
   return appPlatform() === "android";
 }
 
+/**
+ * 앱에서 요금제·포인트를 파는지. iOS 첫 출시는 무료만(사용자 2027-01-01 "IOS는 일단 무료로 출시") —
+ * 상단바 요금제 버튼·결제 화면·🔒·구독을 말하는 글이 모두 이 값을 본다. 팔지 않는 앱에서는 다른 곳(Play)에서 산
+ * 요금제와 포인트도 적용하지 않는다: 애플은 같은 것을 앱 안에서도 팔 때만 허용한다(심사 지침 3.1.3(b)).
+ * 상품을 갖춰 팔기 시작할 때 NEXT_PUBLIC_IOS_BILLING=1로 빌드한다.
+ */
+export function purchasesAvailable(platform: AppPlatform = appPlatform()): boolean {
+  return platform !== "ios" || process.env.NEXT_PUBLIC_IOS_BILLING?.trim() === "1";
+}
+
+/** 팔지 않는 앱에서 구독을 말하는 문구 → 구독 없이 쓴 문구(lib/resolveUiCopy.ts). */
+export const UNSOLD_WORDING = {
+  roleplayOutOfPoints: "roleplayTrialDone",
+  accountDeleteConfirm: "accountDeleteConfirmFree",
+  accountLogoutConfirm: "accountLogoutConfirmFree",
+} as const;
+
+/**
+ * AI 통화가 있는지. iOS 첫 출시에는 숨긴다(사용자 2027-01-01 "아이폰은 무료통화는 일단 숨겨줘") — 회화 탭·통화 기록·
+ * 통화를 말하는 글이 모두 이 값을 본다. 코드와 이 폰의 통화 기록은 그대로다. 다시 켤 때 NEXT_PUBLIC_IOS_CALLS=1로 빌드하고
+ * 마이크 권한 글(scripts/ios-permission-strings.json)에 통화를 더한다.
+ */
+export function voiceCallAvailable(platform: AppPlatform = appPlatform()): boolean {
+  return platform !== "ios" || process.env.NEXT_PUBLIC_IOS_CALLS?.trim() === "1";
+}
+
+/**
+ * 통화가 없는 앱에서 통화와 튜터를 말하는 문구 → 빼고 쓴 문구(lib/resolveUiCopy.ts). 동의 글은 목소리를 보내지 않는다고 적는다:
+ * 통화도 답안 분석(구독)도 없는 동안만 맞다. 둘 중 하나라도 켜면 이 글을 바꾸고 동의를 다시 받는다.
+ */
+export const NO_CALL_WORDING = {
+  aiConsentTitle: "aiConsentTitleNoCalls",
+  aiConsentBody: "aiConsentBodyNoCalls",
+  accountLoginHint: "accountLoginHintNoCalls",
+  accountLogoutConfirm: "accountLogoutConfirmNoCalls",
+} as const;
+
 /** 결제 화면의 "광고 없음" 줄. iOS는 무료에도 광고가 없어 구독의 이점으로 적지 않는다(웹은 AdSense가 있음). */
 export function noAdsIsPerk(platform: AppPlatform = appPlatform()): boolean {
   return platform !== "ios";

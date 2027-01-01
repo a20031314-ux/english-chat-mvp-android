@@ -6,6 +6,7 @@ import { pickOne } from "@/lib/exam/opic/kit";
 import { loadAttempts } from "@/lib/exam/opic/store";
 import { fill } from "@/lib/exam/opic/study";
 import { loadStudy, modelFor } from "@/lib/exam/opic/models";
+import { voiceCallAvailable } from "@/lib/platform";
 import { allWorks, partIds, partOf, readPlace, type Work } from "@/lib/reading/reading";
 import { readCalls } from "@/lib/roleplay/callStore";
 import { CLIPS, clipOf, type Clip, type Purpose } from "@/lib/scenes/scenes";
@@ -24,8 +25,9 @@ import { doneAt, pickItems, planOver, readPlan, savePlan, type Done, type Plan, 
 export const callTimes = (): number[] => readCalls().filter((call) => call.language === "en" && call.said.some((line) => line.who === "learner")).map((call) => call.finishedAt ?? call.updatedAt);
 export const doneNow = (): Done => ({ studied: studiedOn, calls: callTimes() });
 
-/** 남은 통화 시간이 없나 — 서버가 답을 못 하면 있는 것으로 본다. */
+/** 남은 통화 시간이 없나 — 서버가 답을 못 하면 있는 것으로 본다. 통화가 없는 앱(iOS 첫 출시)은 늘 없다. */
 async function callsSpent(isPremium: boolean): Promise<boolean> {
+  if (!voiceCallAvailable()) return true;
   try {
     const response = await fetch(apiUrl("/api/entitlement"), { headers: entitlementHeaders(isPremium) });
     const got = (await response.json()) as { callTodayLeftSeconds?: number | null; callPointsLeft?: number | null; callPointSeconds?: number; callCarrySeconds?: number | null };

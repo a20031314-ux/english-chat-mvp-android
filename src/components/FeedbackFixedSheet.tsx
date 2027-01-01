@@ -9,6 +9,7 @@ import { ensureBillingReady, entitlementHeaders } from "@/lib/billing/billingSer
 import type { FeedbackNews } from "@/lib/feedbackFix";
 import { fixCopy } from "@/lib/feedbackFixCopy";
 import { PointsIcon } from "@/components/PointsIcon";
+import { purchasesAvailable } from "@/lib/platform";
 
 /**
  * 앱을 열 때 한 번: "보내주신 의견이 반영됐어요" + 고치기 전·후 그림(앱 언어).
@@ -92,7 +93,8 @@ export function FeedbackFixedSheet({ locale }: { locale: string }) {
               {item.text}
             </p>
           ) : null}
-          {item.points ? (
+          {/* 포인트를 쓸 곳이 없는 앱(platform.ts)에서는 적지 않는다. */}
+          {item.points && purchasesAvailable() ? (
             <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-status-learned/20 px-3 py-1 text-note font-semibold text-ink">
               <PointsIcon />
               {t.points.replace("{n}", String(item.points))}

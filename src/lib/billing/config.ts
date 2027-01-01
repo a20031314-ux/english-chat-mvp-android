@@ -11,6 +11,12 @@ export const PREMIUM_CACHE_STORAGE_KEY = "ec_premium_cached";
 export const PREMIUM_CLIENT_HEADER = "x-client-premium";
 
 /**
+ * 요금제를 팔지 않는 앱(platform.ts purchasesAvailable — 지금 iOS)이 보낸다. 서버는 다른 곳에서 산 요금제가 있어도
+ * 무료로 본다. 낮추기만 하는 값이라 누가 꾸며 보내도 얻는 것이 없다.
+ */
+export const FREE_ONLY_HEADER = "x-free-only";
+
+/**
  * The RevenueCat subscriber id, so the server can ask RevenueCat directly
  * instead of believing the header above. Also what usage is counted against.
  */
