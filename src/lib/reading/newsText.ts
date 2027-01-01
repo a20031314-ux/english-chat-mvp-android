@@ -34,7 +34,7 @@ export function sentencesOf(paragraph: string): string[] {
 }
 
 /** 뺀 사진·게시물·인용을 가리키는 문장. */
-const POINTS_AWAY = /:$|\b(photo|image|picture|video|tweet|post|clip|map|chart|screenshot)s? (below|above)\b|\b(below|above|following) (photo|image|picture|video|tweet|post|clip|map|chart|thread)|^(watch|listen to|read|read more|see also|photo|image|screenshot)\b:|^(here (is|are)|this video)\b|\bin this (video|post|clip)\b|https?:|www\./i;
+const POINTS_AWAY = /:$|\b(photo|image|picture|video|tweet|post|clip|map|chart|screenshot)s? (below|above)\b|\b(below|above|following) (photo|image|picture|video|tweet|post|clip|map|chart|thread)|^(watch|listen to|read|read more|see also|photo|image|screenshot)\b:|^here (is|are)\b|\bthis (video|clip|tweet|photo|image)\b|\bin this (video|post|clip)\b|https?:|www\./i;
 
 /** 기사 본문 → 문단마다 문장들. 사진·SNS 글·따로 뗀 인용·안내 상자는 뺀다. 옮겨 온 글이면 null. */
 export function paragraphsOf(html: string): string[][] | null {
