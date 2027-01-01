@@ -1,4 +1,4 @@
-kind: book
+kind: general
 title: Psychology
 author: OpenStax
 year: 2017

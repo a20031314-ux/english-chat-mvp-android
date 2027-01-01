@@ -8,7 +8,7 @@ import { Reader } from "@/components/reading/Reader";
 import { onAppIntent, takeAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
 import { onExamRecords } from "@/lib/exam/marks";
-import { choicesOf, findWorks, GROUPS, partIds, partOf, readingNow, readPlace, workDone, type Filter, type Group, type Kind, type Work } from "@/lib/reading/reading";
+import { choicesOf, findWorks, GROUPS, KINDS, partIds, partOf, readingNow, readPlace, workDone, type Filter, type Group, type Kind, type Work } from "@/lib/reading/reading";
 
 /** 표지 색 — 주제마다. */
 const COVER: Record<string, string> = {
@@ -29,7 +29,7 @@ export const valueNames = (ui: UICopy): Record<Group, Record<string, string>> =>
 type Open = { at: "work"; id: string } | { at: "part"; id: string; s?: number; /** 차례 화면에서 열었으면 닫을 때 그리로. */ from?: string };
 
 /**
- * 읽기 탭(영어만) — 맨 위 큰 카드 하나가 읽던 글(없으면 첫 글), 아래로 서적과 논문의 표지. 수준·주제·단어·문법으로 고른다.
+ * 읽기 탭(영어만) — 맨 위 큰 카드 하나가 읽던 글(없으면 첫 글), 아래로 자료 종류(문학·독서·논문)마다 표지. 수준·주제·단어·문법으로 고른다.
  * 점수·개수·진척 표시는 두지 않는다. 다 읽은 작품은 ✓.
  */
 export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
@@ -59,6 +59,7 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
 
   const names = valueNames(ui);
   const groupName: Record<Group, string> = { level: ui.readLevel, topic: ui.vocabByTopic, words: ui.partVocab, grammar: ui.partGrammar };
+  const kindName: Record<Kind, string> = { literature: ui.readLiterature, general: ui.readGeneral, paper: ui.readPapers };
   const choices = (group: Group) => choicesOf(kind, filter, group, Object.keys(names[group]));
   const openWork = (work: Work) => setOpen(work.parts.length > 1 ? { at: "work", id: work.id } : { at: "part", id: `${work.id}-1` });
   const inWork = open?.at === "work" ? partOf(`${open.id}-1`)!.work : null;
@@ -82,10 +83,7 @@ export function ReadingTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
             label={ui.discoverTypeReading}
             value={kind}
             mark="read-kind"
-            tabs={[
-              { id: "book", name: ui.readBooks },
-              { id: "paper", name: ui.readPapers },
-            ]}
+            tabs={KINDS.filter((id) => findWorks(id, {}).length).map((id) => ({ id, name: kindName[id] }))}
             onPick={(next) => {
               setKind(next);
               setFilter({});

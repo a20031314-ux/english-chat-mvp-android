@@ -20,6 +20,9 @@ const FIELDS = ["kind", "title", "author", "year", "url", "license", "level", "t
 /** 목록 차례 — 쉬운 것부터, 같은 수준은 이 차례. 여기 없는 작품은 뒤에. */
 const ORDER = ["aesop", "sleep", "light", "cost", "magi", "dogs", "facebook", "wild"];
 
+/** 자료 종류 — 문학(소설·우화·수필), 독서(교양서·교과서), 논문. `lib/reading/reading.ts` KINDS와 같음. */
+const KINDS = ["literature", "general", "paper"];
+
 const has = (text, piece) => new RegExp(`(?<![\\p{L}\\p{N}])${piece.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu").test(text);
 
 function parse(id, source) {
@@ -61,6 +64,7 @@ function parse(id, source) {
   }
   if (!line?.k) fail("해석이 없음");
   for (const field of FIELDS) if (!head[field]) fail(field);
+  if (!KINDS.includes(head.kind)) fail(`kind ${head.kind}`);
   return { head, parts };
 }
 

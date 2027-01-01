@@ -1,4 +1,4 @@
-kind: book
+kind: general
 title: Astronomy
 author: Andrew Fraknoi, David Morrison, Sidney Wolff · OpenStax
 year: 2018

@@ -1,4 +1,4 @@
-kind: book
+kind: literature
 title: The Gift of the Magi
 author: O. Henry
 year: 1905

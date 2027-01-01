@@ -1,7 +1,7 @@
 [
  {
   "id": "aesop",
-  "kind": "book",
+  "kind": "literature",
   "title": "Aesop’s Fables",
   "author": "Joseph Jacobs",
   "year": 1894,
@@ -42,7 +42,7 @@
  },
  {
   "id": "sleep",
-  "kind": "book",
+  "kind": "general",
   "title": "Psychology",
   "author": "OpenStax",
   "year": 2017,
@@ -69,7 +69,7 @@
  },
  {
   "id": "light",
-  "kind": "book",
+  "kind": "general",
   "title": "Astronomy",
   "author": "Andrew Fraknoi, David Morrison, Sidney Wolff · OpenStax",
   "year": 2018,
@@ -96,7 +96,7 @@
  },
  {
   "id": "cost",
-  "kind": "book",
+  "kind": "general",
   "title": "Principles of Economics",
   "author": "OpenStax",
   "year": 2018,
@@ -119,7 +119,7 @@
  },
  {
   "id": "magi",
-  "kind": "book",
+  "kind": "literature",
   "title": "The Gift of the Magi",
   "author": "O. Henry",
   "year": 1905,

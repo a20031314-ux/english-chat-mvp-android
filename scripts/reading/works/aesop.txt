@@ -1,4 +1,4 @@
-kind: book
+kind: literature
 title: Aesop’s Fables
 author: Joseph Jacobs
 year: 1894

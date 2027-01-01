@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import test, { beforeEach } from "node:test";
 import type { DictEntry } from "../curriculum/dictionary.ts";
 import { headOf } from "./lookup.ts";
-import { choicesOf, findWorks, finishPart, FIRST, glossIn, GROUPS, keepSpot, mergeReading, nextPart, partIds, partOf, readingNow, readingRows, readPlace, segmentsOf, workDone, WORKS, wordSpans, type Piece } from "./reading.ts";
+import { choicesOf, findWorks, finishPart, FIRST, glossIn, GROUPS, KINDS, keepSpot, mergeReading, nextPart, partIds, partOf, readingNow, readingRows, readPlace, segmentsOf, workDone, WORKS, wordSpans, type Piece } from "./reading.ts";
 
 const root = new URL("../../../", import.meta.url).pathname;
 const piece = (id: string) => JSON.parse(readFileSync(`${root}public/reading/${id}.json`, "utf8")) as Piece;
@@ -49,8 +49,9 @@ test("분류 값마다 화면 이름이 있음", () => {
 });
 
 test("고르기 — 갈래끼리 겹쳐 걸리고, 고르면 빈 화면이 되는 값은 나오지 않음", () => {
-  assert.deepEqual(findWorks("book", { level: "1" }).map((work) => work.id), ["aesop"]);
-  for (const kind of ["book", "paper"] as const) for (const level of ["1", "2", "3"]) {
+  assert.deepEqual(findWorks("literature", { level: "1" }).map((work) => work.id), ["aesop"]);
+  assert.ok(WORKS.every((work) => KINDS.includes(work.kind)));
+  for (const kind of KINDS) for (const level of ["1", "2", "3"]) {
     for (const topic of choicesOf(kind, { level }, "topic", ["story", "science", "mind", "society"])) assert.ok(findWorks(kind, { level, topic }).length, `${kind} ${level} ${topic}`);
   }
 });
@@ -86,7 +87,7 @@ test("읽던 자리 — 처음엔 첫 글, 읽으면 그 문장, 다 읽으면 �
   assert.ok(workDone(magi, readPlace().done));
   const next = nextPart("magi-7", readPlace().done)!;
   assert.notEqual(partOf(next)!.work, magi);
-  assert.equal(partOf(next)!.work.kind, "book");
+  assert.equal(partOf(next)!.work.kind, "literature");
   assert.equal(nextPart("magi-7", ids), null);
 });
 

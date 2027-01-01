@@ -8,7 +8,9 @@ import { markRecords } from "../exam/marks.ts";
 import { listWordSpans } from "../textTokens.ts";
 import works from "./works.json" with { type: "json" };
 
-export type Kind = "book" | "paper";
+/** 자료 종류(사용자 2027-01-01 "문학, 독서, 논문 등") — 문학 = 소설·우화·수필, 독서 = 교양서·교과서, 논문. */
+export const KINDS = ["literature", "general", "paper"] as const;
+export type Kind = (typeof KINDS)[number];
 /** 작품 하나. level 1 쉬움 · 2 중간 · 3 어려움, grammar = 그 글에 자주 나오는 문법, words = 어떤 단어가 많은지. */
 export type Work = {
   id: string;
