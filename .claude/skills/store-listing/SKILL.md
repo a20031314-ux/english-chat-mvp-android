@@ -27,7 +27,7 @@ by GitHub Actions after a person merges your PR (fastlane/STORE_AUTOMATION.md).
 
 ```
 fastlane/metadata/android/<locale>/
-  title.txt               ≤ 30 characters   app name as users see it ("languagebank")
+  title.txt               ≤ 30 characters   app name as users see it ("영어공부" in ko-KR)
   short_description.txt   ≤ 80
   full_description.txt    ≤ 4000
   changelogs/<versionCode>.txt   ≤ 500   "What's new" for that build

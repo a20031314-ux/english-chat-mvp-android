@@ -109,13 +109,13 @@ function problemsWith(english, translated) {
 }
 
 function translateSystem(name) {
-  return `You translate the interface of languagebank, a language-learning app (chat with a tutor that corrects you, practice calls with an AI character, learning from videos, a vocabulary book, a premium subscription with points), into ${name}.
+  return `You translate the interface of 영어공부, a language-learning app (chat with a tutor that corrects you, practice calls with an AI character, learning from videos, a vocabulary book, a premium subscription with points), into ${name}.
 
 For each key you get the English string and the Korean one. Write what a native ${name}-speaking product writer would put on that screen: natural, short, the register the app uses (friendly, plain, not formal-stiff). Not word for word.
 
 Rules:
 - Keep every {placeholder} exactly as written, and keep \\n line breaks in the same places.
-- Keep "languagebank" and "Premium" as brand words if they are used as names; translate "premium" when it is an ordinary word.
+- Keep "영어공부" and "Premium" as brand words if they are used as names; translate "premium" when it is an ordinary word.
 - Points are the app's currency: translate "points"/"pts" with the ordinary word for points.
 - Return a json object mapping each key to its ${name} string, and nothing else.`;
 }

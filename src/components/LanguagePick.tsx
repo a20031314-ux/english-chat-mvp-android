@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ACT_BUTTON, LineIcon } from "@/components/Controls";
+import { APP_NAME } from "@/lib/appName";
 import { BodyLayer } from "@/components/FullScreenLayer";
 import { LearningLanguageFlag } from "@/components/LearningLanguageFlag";
 import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
@@ -164,8 +165,8 @@ function StartScreen({ ui, locale, onStart }: { ui: UICopy; locale: Locale; onSt
   return (
     <BodyLayer>
       <div dir={learningLanguageTextDir(locale)} className="fixed inset-0 z-[85] flex flex-col bg-canvas px-4 pb-[max(1rem,env(safe-area-inset-bottom))]" role="dialog" aria-modal="true" aria-labelledby="start-title" data-start-screen>
-        <h1 id="start-title" lang="en" className="grid flex-1 place-items-center text-hero font-bold text-ink">
-          languagebank
+        <h1 id="start-title" lang="ko" className="grid flex-1 place-items-center text-hero font-bold text-ink">
+          {APP_NAME}
         </h1>
         <div className="mx-auto w-full max-w-md">
           <button type="button" data-start onClick={onStart} className={ACT_BUTTON}>

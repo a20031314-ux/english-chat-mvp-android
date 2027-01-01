@@ -36,14 +36,14 @@ const devServerUrl = process.env.CAPACITOR_DEV_SERVER_URL?.trim();
  * and 2.38 through 2.40 already went to the closed testing track under this one.
  * Changing it would mean a new Play listing, new testers, and a fresh RevenueCat
  * setup, while this name stays burned for the account either way. It is invisible
- * to users, so it stays. Everything a user reads says "languagebank".
+ * to users, so it stays. Everything a user reads says "영어공부".
  *
  * Keep in sync if it ever does change: android/app/build.gradle (namespace and
  * applicationId), the java/ package directories, and the RevenueCat Play app.
  */
 const config: CapacitorConfig = {
   appId: "com.yourname.englishchat",
-  appName: "languagebank",
+  appName: "영어공부",
   webDir: "www",
   android: {
     allowMixedContent: false,

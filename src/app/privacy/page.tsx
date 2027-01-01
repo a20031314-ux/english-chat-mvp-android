@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | languagebank",
-  description: "Privacy Policy for the languagebank language learning app.",
+  title: "Privacy Policy | 영어공부",
+  description: "Privacy Policy for the 영어공부 language learning app.",
 };
 
 /**
@@ -31,9 +31,9 @@ const en: Section[] = [
   {
     title: "Introduction",
     body: [
-      "languagebank (“we,” “us,” or “our”) helps people learn languages through chat practice with corrections, spoken practice calls with an AI character, and learning from videos.",
-      "This Privacy Policy explains what information we process when you use languagebank on Google Play, the App Store or the web, why, how long we keep it, and the choices you have.",
-      "languagebank does not ask you to create an account, and does not ask for your name, email address or phone number to use its features.",
+      "영어공부 (formerly languagebank; “we,” “us,” or “our”) helps people learn languages through chat practice with corrections, spoken practice calls with an AI character, and learning from videos.",
+      "This Privacy Policy explains what information we process when you use 영어공부 on Google Play, the App Store or the web, why, how long we keep it, and the choices you have.",
+      "영어공부 does not ask you to create an account, and does not ask for your name, email address or phone number to use its features.",
     ],
   },
   {
@@ -94,7 +94,7 @@ const en: Section[] = [
   {
     title: "AI and Other Service Providers",
     body: [
-      "We use the following providers to run languagebank. They process information only to provide their service to us:",
+      "We use the following providers to run 영어공부. They process information only to provide their service to us:",
       "• OpenAI (United States) — generating replies, corrections and explanations; transcribing speech; generating speech; translation.",
       "• Anthropic (United States) — generating replies, corrections, explanations, translations and learning materials from the text you send.",
       "• ElevenLabs (United States) — transcribing speech: your recorded turns in calls, your recorded test answers, voice-room captions, and the audio of videos without captions.",
@@ -156,7 +156,7 @@ const en: Section[] = [
   {
     title: "Children",
     body: [
-      "languagebank is not directed to children under 14. We do not knowingly collect personal information from children under 14. If you believe a child has used the app, contact us and we will delete their information.",
+      "영어공부 is not directed to children under 14. We do not knowingly collect personal information from children under 14. If you believe a child has used the app, contact us and we will delete their information.",
     ],
   },
   {
@@ -185,7 +185,7 @@ const ko: Section[] = [
   {
     title: "개요",
     body: [
-      "languagebank(이하 “서비스”)는 교정이 포함된 채팅 연습, AI 캐릭터와의 말하기 통화 연습, 영상 학습을 통해 언어 학습을 돕는 앱입니다.",
+      "영어공부(이전 이름 languagebank, 이하 “서비스”)는 교정이 포함된 채팅 연습, AI 캐릭터와의 말하기 통화 연습, 영상 학습을 통해 언어 학습을 돕는 앱입니다.",
       "이 개인정보처리방침은 Google Play, App Store 및 웹에서 서비스를 이용할 때 어떤 정보를 왜 처리하고, 얼마나 보관하며, 이용자가 어떤 선택을 할 수 있는지 설명합니다.",
       "서비스는 회원가입을 요구하지 않으며, 기능 이용을 위해 이름·이메일·전화번호를 받지 않습니다.",
     ],
@@ -343,7 +343,7 @@ function Policy({ id, lang, heading, updated, sections }: {
   return (
     <section id={id} lang={lang} className="scroll-mt-6">
       <header className="mb-8 border-b border-white/10 pb-6">
-        <p className="text-sm font-medium text-slate-500">languagebank</p>
+        <p className="text-sm font-medium text-slate-500">영어공부</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{heading}</h1>
         <p className="mt-3 text-sm text-slate-300">{updated}</p>
       </header>

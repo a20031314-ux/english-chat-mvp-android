@@ -3,7 +3,7 @@
  *
  * 필요한 환경 변수:
  *   RESEND_API_KEY     Resend에서 만든 키
- *   AUTH_EMAIL_FROM    보내는 주소, 예: "languagebank <login@보유도메인>" (Resend에서 도메인 인증 필요)
+ *   AUTH_EMAIL_FROM    보내는 주소, 예: "영어공부 <login@보유도메인>" (Resend에서 도메인 인증 필요)
  * 둘 중 하나라도 없으면 이메일 로그인은 꺼진다(/api/account/config가 email:false).
  *
  * 메일 글은 앱 화면 언어로. 14개 언어 — 글이 짧아 여기 둔다.
@@ -25,20 +25,20 @@ type Letter = { subject: string; body: string };
 
 /** `{code}`는 6자리 코드, `{minutes}`는 유효 시간. */
 const LETTERS: Record<string, Letter> = {
-  ko: { subject: "languagebank 로그인 코드 {code}", body: "로그인 코드: {code}\n\n{minutes}분 동안 쓸 수 있어요. 직접 요청하지 않았다면 이 메일은 무시하세요." },
-  en: { subject: "Your languagebank sign-in code: {code}", body: "Your sign-in code: {code}\n\nIt works for {minutes} minutes. If you didn't ask for it, you can ignore this email." },
-  es: { subject: "Tu código para entrar en languagebank: {code}", body: "Tu código: {code}\n\nSirve durante {minutes} minutos. Si no lo pediste, ignora este correo." },
-  ja: { subject: "languagebank ログインコード {code}", body: "ログインコード: {code}\n\n{minutes}分間有効です。心当たりがない場合は、このメールを無視してください。" },
-  zh: { subject: "languagebank 登录验证码 {code}", body: "登录验证码：{code}\n\n{minutes} 分钟内有效。如果不是你本人申请的，请忽略这封邮件。" },
-  vi: { subject: "Mã đăng nhập languagebank: {code}", body: "Mã đăng nhập: {code}\n\nMã có hiệu lực trong {minutes} phút. Nếu bạn không yêu cầu, hãy bỏ qua email này." },
-  fr: { subject: "Votre code de connexion languagebank : {code}", body: "Votre code : {code}\n\nIl est valable {minutes} minutes. Si vous ne l’avez pas demandé, ignorez cet e-mail." },
-  it: { subject: "Il tuo codice di accesso a languagebank: {code}", body: "Il tuo codice: {code}\n\nÈ valido per {minutes} minuti. Se non l’hai richiesto, ignora questa email." },
-  pt: { subject: "Seu código de acesso ao languagebank: {code}", body: "Seu código: {code}\n\nEle vale por {minutes} minutos. Se você não pediu, ignore este e-mail." },
-  ru: { subject: "Код для входа в languagebank: {code}", body: "Ваш код: {code}\n\nОн действует {minutes} минут. Если вы его не запрашивали, просто проигнорируйте это письмо." },
-  id: { subject: "Kode masuk languagebank: {code}", body: "Kode masuk: {code}\n\nBerlaku selama {minutes} menit. Jika kamu tidak memintanya, abaikan email ini." },
-  ar: { subject: "رمز الدخول إلى languagebank: {code}", body: "رمز الدخول: {code}\n\nصالح لمدة {minutes} دقائق. إذا لم تطلبه، فتجاهل هذه الرسالة." },
-  th: { subject: "รหัสเข้าสู่ระบบ languagebank: {code}", body: "รหัสเข้าสู่ระบบ: {code}\n\nใช้ได้ภายใน {minutes} นาที หากคุณไม่ได้ขอรหัสนี้ ไม่ต้องสนใจอีเมลนี้" },
-  hi: { subject: "languagebank साइन-इन कोड: {code}", body: "आपका साइन-इन कोड: {code}\n\nयह {minutes} मिनट तक मान्य है। अगर आपने यह नहीं माँगा था, तो इस ईमेल को अनदेखा करें।" },
+  ko: { subject: "영어공부 로그인 코드 {code}", body: "로그인 코드: {code}\n\n{minutes}분 동안 쓸 수 있어요. 직접 요청하지 않았다면 이 메일은 무시하세요." },
+  en: { subject: "Your 영어공부 sign-in code: {code}", body: "Your sign-in code: {code}\n\nIt works for {minutes} minutes. If you didn't ask for it, you can ignore this email." },
+  es: { subject: "Tu código para entrar en 영어공부: {code}", body: "Tu código: {code}\n\nSirve durante {minutes} minutos. Si no lo pediste, ignora este correo." },
+  ja: { subject: "영어공부 ログインコード {code}", body: "ログインコード: {code}\n\n{minutes}分間有効です。心当たりがない場合は、このメールを無視してください。" },
+  zh: { subject: "영어공부 登录验证码 {code}", body: "登录验证码：{code}\n\n{minutes} 分钟内有效。如果不是你本人申请的，请忽略这封邮件。" },
+  vi: { subject: "Mã đăng nhập 영어공부: {code}", body: "Mã đăng nhập: {code}\n\nMã có hiệu lực trong {minutes} phút. Nếu bạn không yêu cầu, hãy bỏ qua email này." },
+  fr: { subject: "Votre code de connexion 영어공부 : {code}", body: "Votre code : {code}\n\nIl est valable {minutes} minutes. Si vous ne l’avez pas demandé, ignorez cet e-mail." },
+  it: { subject: "Il tuo codice di accesso a 영어공부: {code}", body: "Il tuo codice: {code}\n\nÈ valido per {minutes} minuti. Se non l’hai richiesto, ignora questa email." },
+  pt: { subject: "Seu código de acesso ao 영어공부: {code}", body: "Seu código: {code}\n\nEle vale por {minutes} minutos. Se você não pediu, ignore este e-mail." },
+  ru: { subject: "Код для входа в 영어공부: {code}", body: "Ваш код: {code}\n\nОн действует {minutes} минут. Если вы его не запрашивали, просто проигнорируйте это письмо." },
+  id: { subject: "Kode masuk 영어공부: {code}", body: "Kode masuk: {code}\n\nBerlaku selama {minutes} menit. Jika kamu tidak memintanya, abaikan email ini." },
+  ar: { subject: "رمز الدخول إلى 영어공부: {code}", body: "رمز الدخول: {code}\n\nصالح لمدة {minutes} دقائق. إذا لم تطلبه، فتجاهل هذه الرسالة." },
+  th: { subject: "รหัสเข้าสู่ระบบ 영어공부: {code}", body: "รหัสเข้าสู่ระบบ: {code}\n\nใช้ได้ภายใน {minutes} นาที หากคุณไม่ได้ขอรหัสนี้ ไม่ต้องสนใจอีเมลนี้" },
+  hi: { subject: "영어공부 साइन-इन कोड: {code}", body: "आपका साइन-इन कोड: {code}\n\nयह {minutes} मिनट तक मान्य है। अगर आपने यह नहीं माँगा था, तो इस ईमेल को अनदेखा करें।" },
 };
 
 export function letterFor(locale: string | null | undefined, code: string, minutes: number): Letter {
