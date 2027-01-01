@@ -71,7 +71,7 @@
 
     { "id": "billing", "area": "billing", "name": "결제 화면", "copy": "billingScreenTitle", "does": "요금제(라이트·플러스·프리미엄)·포인트 상점", "code": ["src/components/BillingScreen.tsx", "src/components/PointStore.tsx"], "status": "live" },
     { "id": "plan-ask", "area": "billing", "name": "요금제 창", "copy": "planNeeded", "does": "결제가 필요한 순간에만(🔒을 누름·몫을 다 씀 — 오픽·통화·채팅·영상 학습) 뜨는 창 하나: 무엇이 유료인지 한 줄 + [요금제] → 결제 화면. 저절로 띄우지 않고, 화면에 요금제 버튼을 따로 두지 않는다(결제 화면을 바로 여는 곳은 상단바뿐). 여는 함수 useBillingUi().askPlan", "code": ["src/components/PlanSheet.tsx"], "status": "live", "replaces": ["화면마다 있던 [요금제 보기]·[프리미엄 업그레이드] 버튼", "오픽 몫을 다 쓴 화면"] },
-    { "id": "ads", "area": "billing", "name": "광고", "copy": null, "does": "무료·안드로이드만 — 자리 전체는 hub/app/ADS.md", "code": ["src/components/NativeAdSlot.tsx", "src/lib/ads.ts"], "status": "live" },
+    { "id": "ads", "area": "billing", "name": "광고", "copy": null, "does": "무료만(iOS는 광고를 넣어 만든 빌드) — 카드 · 문제 풀이의 빈 아래쪽 배너 · 하루 한 번 전면, 자리 전체는 hub/app/ADS.md", "code": ["src/components/NativeAdSlot.tsx", "src/components/PracticeBanner.tsx", "src/lib/bannerRoom.ts", "src/lib/ads.ts"], "status": "live" },
 
     { "id": "account", "area": "account", "name": "계정 카드·로그인", "copy": null, "does": "상단바·사람 기능 앞 — 로그인(카카오·Google·Apple·이메일 코드·아이디 — 서버에 설정된 것만)·사진·닉네임·나에 대해·앱 언어(상단바 카드). 자기소개와 프로필에 보일 칸은 커뮤니티와 같이 숨김", "code": ["src/components/account/AccountCard.tsx", "src/components/account/ProfileFacts.tsx", "src/components/LanguagePick.tsx", "src/lib/server/socialLogin.ts"], "status": "live" },
 

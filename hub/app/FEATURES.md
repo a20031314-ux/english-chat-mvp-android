@@ -152,7 +152,7 @@
 |---|---|---|---|---|
 | 결제 화면 `billingScreenTitle` (화면: 요금제 및 결제) | 요금제(라이트·플러스·프리미엄)·포인트 상점 | 1 메인 · 3 AI · 4 사람 | `components/BillingScreen.tsx` · `components/PointStore.tsx` |  |
 | 요금제 창 `planNeeded` (화면: {name}, 구독하면 쓸 수 있어요) | 결제가 필요한 순간에만(🔒을 누름·몫을 다 씀 — 오픽·통화·채팅·영상 학습) 뜨는 창 하나: 무엇이 유료인지 한 줄 + [요금제] → 결제 화면. 저절로 띄우지 않고, 화면에 요금제 버튼을 따로 두지 않는다(결제 화면을 바로 여는 곳은 상단바뿐). 여는 함수 useBillingUi().askPlan | 1 메인 · 3 AI · 4 사람 | `components/PlanSheet.tsx` | 화면마다 있던 [요금제 보기]·[프리미엄 업그레이드] 버튼 · 오픽 몫을 다 쓴 화면 |
-| 광고 | 무료·안드로이드만 — 자리 전체는 hub/app/ADS.md | 1 메인 · 2 My · 3 AI · 4 사람 | `components/NativeAdSlot.tsx` · `lib/ads.ts` |  |
+| 광고 | 무료만(iOS는 광고를 넣어 만든 빌드) — 카드 · 문제 풀이의 빈 아래쪽 배너 · 하루 한 번 전면, 자리 전체는 hub/app/ADS.md | 1 메인 · 2 My · 3 AI · 4 사람 | `components/NativeAdSlot.tsx` · `components/PracticeBanner.tsx` · `lib/bannerRoom.ts` · `lib/ads.ts` |  |
 
 ### 계정·로그인
 

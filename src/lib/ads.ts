@@ -1,14 +1,15 @@
 import { apiUrl } from "@/lib/apiBase";
 import { interstitialLeft, shownOn } from "@/lib/billing/ads";
 import { entitlementHeaders, readCachedTier } from "@/lib/billing/billingService";
-import { adsAvailable, isRemoteShell } from "@/lib/platform";
+import { adsAvailable, isIosApp, isRemoteShell } from "@/lib/platform";
 
 /**
- * 광고(AdMob) — 무료 사용자에게만, 안드로이드 앱에서만(자리 전체 hub/app/ADS.md, 서버 billing/ads.ts).
+ * 광고(AdMob) — 무료 사용자에게만, 안드로이드 앱과 광고를 넣어 만든 iOS 앱에서만(platform.ts adsAvailable, 자리 전체 hub/app/ADS.md, 서버 billing/ads.ts).
  *
- * - 네이티브: 홈 아래 · 퀴즈 문제 아래 · 끝 화면 · 기록 끝(아래 "네이티브 광고"). 한 화면에 하나, 맨 위 층 안의 자리만, 키보드가 올라오면 숨김.
+ * - 네이티브: 탭마다 맨 아래 · 목록 끝 · 퀴즈 문제 아래 · 끝 화면(아래 "네이티브 광고"). 한 화면에 하나, 맨 위 층 안의 자리만, 키보드가 올라오면 숨김.
  * - 전면: 끝 화면을 닫을 때만, 하루 한 번(서버 interstitialDailyMax). 학습 도중과 앱을 열자마자는 띄우지 않는다.
- * - 배너와 앱을 열 때 광고는 없다. 시험·통화 중·채팅에는 어떤 광고도 두지 않는다.
+ * - 배너: 문제 풀이 화면의 아래가 넉넉히 비었을 때만(PracticeBanner). 앱을 열 때 광고는 없다. 모의고사·통화 중·채팅에는 어떤 광고도 두지 않는다.
+ * - iOS는 추적 동의를 묻지 않고 개인 맞춤이 아닌 광고만 받는다(npa).
  * - 보상형: 채팅 한도 안내의 "광고 보고 채팅 더"(지금 꺼짐). 보상은 앱이 아니라 서버가 AdMob 콜백으로 확인해서 준다.
  *
  * 어떤 실패도 학습을 막지 않는다 — 광고가 없으면 그냥 지나간다. 구독자는 서버가 enabled=false로 답한다.
@@ -16,11 +17,12 @@ import { adsAvailable, isRemoteShell } from "@/lib/platform";
 
 type AdsConfig = {
   enabled: boolean;
-  units: { interstitial: string; rewarded: string; native?: string };
+  units: { interstitial: string; rewarded?: string; native?: string; banner?: string };
   interstitialMinGapSeconds: number;
   /** 하루(이 폰 날짜) 전면 횟수. */
   interstitialDailyMax?: number;
   native?: { enabled: boolean };
+  banner?: { enabled: boolean };
   leave?: { roomMinutes: number };
   rewarded: { enabled: boolean; chats: number; dailyMax: number; left: number; token: string | null };
 };
@@ -78,7 +80,7 @@ export async function loadAdsConfig(force = false): Promise<AdsConfig | null> {
   if (!adsAvailable()) return null;
   if (!force && config && Date.now() - configAt < CONFIG_TTL_MS) return config;
   try {
-    const response = await fetch(apiUrl("/api/ads/config"), {
+    const response = await fetch(apiUrl(`/api/ads/config${isIosApp() ? "?platform=ios" : ""}`), {
       headers: entitlementHeaders(readCachedTier() !== "free"),
     });
     if (!response.ok) return config;
@@ -120,7 +122,7 @@ async function preloadInterstitial(cfg: AdsConfig) {
   interstitialLoading = true;
   try {
     const { AdMob } = await import("@capacitor-community/admob");
-    await AdMob.prepareInterstitial({ adId: unitFor("interstitial", cfg), isTesting: testAds() });
+    await AdMob.prepareInterstitial({ adId: unitFor("interstitial", cfg), isTesting: testAds(), npa: isIosApp() });
     interstitialReady = true;
   } catch {
     interstitialReady = false;
@@ -254,6 +256,86 @@ export async function waitForChatBonus(previousLimit: number | null, attempts = 
   return null;
 }
 
+// ─── 문제 풀이 화면의 배너 ───────────────────────────────────────────────────
+//
+// 웹 화면 위에 뜨는 배너 하나(플러그인 한도). 자리가 있는지는 PracticeBanner가 재고, 여기서는 켜고 끄기만 한다.
+// 풀이를 나가면 지운다. 불러오는 동안 끄거나 나가면 늦게 온 광고가 글을 덮을 수 있어, 들어왔을 때 다시 본다.
+
+/** 배너 높이(320×50). */
+export const BANNER_HEIGHT = 50;
+/** 광고가 없었으면 이만큼 뒤에 다시 부른다. */
+const BANNER_RETRY_MS = 60_000;
+let bannerWanted = false;
+let bannerState: "none" | "loading" | "shown" | "hidden" = "none";
+let bannerListening = false;
+let bannerFailedAt = 0;
+let bannerWork: Promise<unknown> = Promise.resolve();
+
+const queueBanner = (work: () => Promise<void>) => {
+  bannerWork = bannerWork.then(work).catch(() => undefined);
+};
+
+async function syncBanner(): Promise<void> {
+  if (bannerState === "loading") return;
+  if (!bannerWanted) {
+    if (bannerState !== "shown") return;
+    bannerState = "hidden";
+    await (await import("@capacitor-community/admob")).AdMob.hideBanner();
+    return;
+  }
+  if (bannerState === "shown" || Date.now() - bannerFailedAt < BANNER_RETRY_MS) return;
+  const cfg = await loadAdsConfig();
+  if (!cfg?.enabled || !cfg.banner?.enabled || !cfg.units.banner || !(await startAds())) return;
+  const { AdMob, BannerAdPluginEvents, BannerAdPosition, BannerAdSize } = await import("@capacitor-community/admob");
+  if (!bannerListening) {
+    bannerListening = true;
+    await AdMob.addListener(BannerAdPluginEvents.Loaded, () =>
+      queueBanner(async () => {
+        if (bannerState === "none") return AdMob.removeBanner();
+        if (bannerState === "loading") bannerState = "shown";
+        await syncBanner();
+      }),
+    );
+    await AdMob.addListener(BannerAdPluginEvents.FailedToLoad, () =>
+      queueBanner(async () => {
+        if (bannerState !== "loading") return;
+        bannerState = "none";
+        bannerFailedAt = Date.now();
+      }),
+    );
+  }
+  // 기다리는 동안 문제가 바뀌었으면 그만둔다.
+  if (!bannerWanted) return;
+  if (bannerState === "hidden") {
+    await AdMob.resumeBanner();
+    bannerState = "shown";
+    return;
+  }
+  bannerState = "loading";
+  await AdMob.showBanner({ adId: cfg.units.banner, adSize: BannerAdSize.BANNER, position: BannerAdPosition.BOTTOM_CENTER, margin: 0, isTesting: testAds(), npa: isIosApp() }).catch(() => {
+    bannerState = "none";
+    bannerFailedAt = Date.now();
+  });
+}
+
+/** 지금 아래가 비어 배너를 둘 수 있는지. */
+export function wantPracticeBanner(on: boolean): void {
+  if (!adsAvailable() || bannerWanted === on) return;
+  bannerWanted = on;
+  queueBanner(syncBanner);
+}
+
+/** 풀이를 나갈 때 — 배너를 지운다. */
+export function dropPracticeBanner(): void {
+  bannerWanted = false;
+  if (!adsAvailable()) return;
+  queueBanner(async () => {
+    if (bannerState === "none") return;
+    bannerState = "none";
+    await (await import("@capacitor-community/admob")).AdMob.removeBanner();
+  });
+}
+
 // ─── 화면을 덮는 층(FullScreenLayer·BodyLayer) ───────────────────────────────
 
 /**
@@ -304,7 +386,8 @@ export function noteLayerOpened(id: number = nextAdLayerId()): () => void {
 // 웹 화면 위에 떠 있어서 그 자리 위에 다른 층이 덮이거나 탭이 숨으면 멈춰야 한다(맨 위 층·active).
 // 한 화면(feedId)에 광고 최대 3개, 동시에 화면 2개까지(플러그인 한도). 그래서 자리는 보이는 동안에만 붙이고(NativeAdSlot의 active·
 // 맨 위 층), 화면을 떠나면 그 화면의 광고를 치운다 — 새 화면의 광고는 앞 화면을 다 치운 뒤에 만든다.
-// 피드 이름은 화면 단위: home(홈 아래) · quiz-inline(퀴즈·수업 문제 아래) · results(끝 화면) · log(기록 끝),
+// 피드 이름은 화면 단위: 탭의 맨 아래(home · exam · talk · scenes · reading · my) · 목록 끝(exam-types · exam-past · read-end · dictionary)
+// · quiz-inline(퀴즈·수업 문제 아래) · results(끝 화면) · log(기록 끝),
 // 커뮤니티(숨김) talk-list · people-tab · room-lobby.
 
 /** 네이티브 광고 자리 높이(작은 틀, 플러그인 최소 120px). */
@@ -367,6 +450,7 @@ function createFeed(feedId: string): Promise<NativeFeedHandle | null> {
         feedId,
         template: NativeAdTemplate.Small,
         style: NATIVE_STYLE,
+        npa: isIosApp(),
         ...(testAds() ? { isTesting: true } : { adId: cfg.units.native }),
       });
       // 광고가 실제로 들어온 자리만 바깥 여백을 편다(자리 높이는 늘 120px — 플러그인이 그보다 작은 자리는 안 불러옴).

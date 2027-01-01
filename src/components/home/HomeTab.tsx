@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { LEARNED_TEXT, LearnedMark, LineIcon, type LineIconName } from "@/components/Controls";
+import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { KITS } from "@/components/exam/ExamTab";
 import { attemptName, holdOpic } from "@/components/exam/opic/OpicExam";
 import { baseKindName } from "@/components/exam/opic/Result";
@@ -107,6 +108,10 @@ export function HomeTab({ ui, locale, goals }: { ui: UICopy; locale: Locale; goa
         <TodayStudy key={goals.exams.map((one) => one.id).join()} ui={ui} locale={locale} goals={goals} tick={tick} onPlan={setPlan} onOpen={openTask} />
         <Recent ui={ui} locale={locale} tick={tick} onOpen={setOpen} onClip={openVideo} />
         {order.map((id) => shelf[id])}
+        <div className="px-4">
+          {/* 홈 맨 아래 네이티브 하나. */}
+          <NativeAdSlot feedId="home" slotKey="home-end" />
+        </div>
       </div>
       {open?.at === "practice" ? <kit.Practice ui={ui} locale={locale} itemId={open.itemId} only={open.only} onClose={close} /> : null}
       {open?.at === "study" && Study ? <Study ui={ui} locale={locale} start={open.start} onClose={close} /> : null}

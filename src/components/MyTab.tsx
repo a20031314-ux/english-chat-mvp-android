@@ -8,6 +8,7 @@ import { attemptName } from "@/components/exam/opic/OpicExam";
 import { baseKindName } from "@/components/exam/opic/Result";
 import { topicName } from "@/components/exam/opic/Study";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
+import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { MySettings } from "@/components/MySettings";
 import { ReportsButton } from "@/components/NoticeBoard";
 import { Records, RecordSearch, type MyRecord, type Open, type View } from "@/components/my/Records";
@@ -145,6 +146,8 @@ export function MyTab({ ui, locale, targetLanguage, onLocale }: { ui: UICopy; lo
             <p data-my-empty className="my-auto py-8 text-center text-chat text-slate-400">{ui.myEmpty}</p>
           </>
         ) : null}
+        {/* MY 기록 목록 맨 아래 네이티브 하나. 기록이 없을 때는 없음. */}
+        {records?.length ? <NativeAdSlot feedId="my" slotKey="my-end" spaced /> : null}
       </div>
       {searching && records ? <RecordSearch ui={ui} language={targetLanguage} records={records} onOpen={show} onClose={() => setSearching(false)} /> : null}
       {settings ? <MySettings ui={ui} locale={locale} onLocale={onLocale} onClose={() => setSettings(false)} /> : null}

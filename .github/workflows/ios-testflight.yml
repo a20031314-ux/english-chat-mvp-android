@@ -16,6 +16,10 @@ on:
         description: "진단 상자 켜기(TestFlight 점검용). App Store 심사에 낼 빌드는 끔"
         type: boolean
         default: false
+      ads:
+        description: "광고 넣기. App Store 신고(개인정보 라벨·연령 등급의 광고)를 '예'로 맞춘 뒤에만"
+        type: boolean
+        default: false
 
 concurrency: ios
 
@@ -61,6 +65,9 @@ jobs:
           IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
           # 통화·결제 진단(platform.ts turnDiagnosticsEnabled). Run workflow에서 "diag"를 체크할 때만 — 기본은 꺼짐(심사용).
           NEXT_PUBLIC_IOS_DIAG: ${{ inputs.diag && '1' || '0' }}
+          # 광고(platform.ts iosAdsBuilt) — 진단 빌드는 Google 시험 광고(실제 광고를 직접 누르면 계정 위험).
+          NEXT_PUBLIC_IOS_ADS: ${{ inputs.ads && '1' || '0' }}
+          NEXT_PUBLIC_ADS_TEST: ${{ inputs.diag && '1' || '' }}
           # 맥 러너(7GB)의 Node 기본 힙으로는 Next 빌드가 모자람(2026-11-21 heap out of memory).
           NODE_OPTIONS: --max-old-space-size=6144
         run: npm run build:ios

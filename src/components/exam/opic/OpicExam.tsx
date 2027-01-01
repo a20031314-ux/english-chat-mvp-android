@@ -12,6 +12,7 @@ import { Study, type OneModel } from "@/components/exam/opic/Study";
 import { GoRow, IconButton } from "@/components/Controls";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { usePremium } from "@/contexts/PremiumContext";
+import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
 import type { OpicAccess } from "@/lib/exam/opic/access";
 import { gradeRange } from "@/lib/exam/opic/analysis";
@@ -37,7 +38,7 @@ import { studiedDay, studiedOn } from "@/lib/studied";
  * 한 문제 연습(문제 카드·유형 하나): 바로 그 문항 → 분석 → 고친 문장 → 다음 문제. 여럿 고르기: 유형·주제 → 난이도 → 3·5·10문항 → 분석.
  * 분석은 유료다(server/opicAccess.ts). 무료는 한 문제를 말한 뒤 내 녹음과 모범답안까지, 4회부터의 모의고사·여럿 고르기·다시 말하기는 요금제 창으로.
  * 모의고사 분석을 빼기 전부터 구독 중인 사람(access.keepsMock)은 구독이 끝날 때까지 모의고사도 분석과 예상 등급을 받는다.
- * 녹음은 이 폰에만, 답·분석은 로그인했으면 계정에도(lib/exam/opic/store.ts). 저절로 뜨는 광고는 없다.
+ * 녹음은 이 폰에만, 답·분석은 로그인했으면 계정에도(lib/exam/opic/store.ts). 무료로 한 문제를 말한 뒤 그 끝 화면을 닫을 때만 전면 광고(하루 한 번).
  */
 
 /** 어디로 들어왔나 — 닫으면 past는 목록으로(결과 하나로 바로 왔으면 온 곳으로), 나머지는 시험 탭으로. */
@@ -473,8 +474,10 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
     body = <ScriptAdvice key={`${attempt.id}-${index}`} ui={ui} locale={locale} attempt={attempt} index={index} line={line} onLine={(next) => setScreen({ at: "advice", index, line: next })} onBack={() => setScreen({ at: "result", index })} />;
   } else if (screen.at === "result" && attempt) {
     const { index } = screen;
+    // 무료로 한 문제를 막 끝낸 화면 — 지난 기록을 다시 본 것과 모의고사는 아님.
+    const ended = nextOne && one && !attempt.mock && !paid;
     body = (
-      <Plain key={`${attempt.id}-${index}`} title={attemptName(ui, attempt)} back={ui.guideClose} onBack={goHome}>
+      <Plain key={`${attempt.id}-${index}`} title={attemptName(ui, attempt)} back={ui.guideClose} onBack={() => { if (ended) void maybeShowInterstitial("quizEnd"); goHome(); }}>
         <ResultScreen
           ui={ui}
           locale={locale}

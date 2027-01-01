@@ -41,7 +41,7 @@ const AI_HELP_OPS = ["translate", "howToSay", "howToSayCard", "analysisInput", "
  * 여기 없는 순간은 "손익에 안 들어간 광고"로 알린다 — 새 순간을 simulate에 넣으면 여기에도 더한다.
  * 전면은 끝 화면을 닫는 횟수를 모두 더한 뒤 하루 횟수(ads.ts interstitialDailyMax)로 자른다:
  * 퀴즈 끝(quizEnd)·넘겨 보기 끝(flipEnd)은 economics.json "my", 통화 끝(callEnd)은 extraAds. roomLeave는 커뮤니티가 열렸을 때만.
- * 앱을 열 때 광고와 배너는 새 앱에 없어 세지 않는다.
+ * 앱을 열 때 광고는 새 앱에 없어 세지 않고, 배너(문제 풀이 아래)는 extraAds.
  */
 export const MODELED_MOMENTS = ["roomLeave", "quizEnd", "flipEnd", "callEnd"];
 
@@ -235,7 +235,7 @@ export function render(o) {
     "> 모두 **추정**입니다. 행동 유형과 비율, 광고 단가, 채움률은 가정입니다. 실측이 생기면 `economics.json`과 `ads.ts`의 숫자를 고치고 다시 돌립니다.",
     "",
     `이번 계산: 광고 단가 **${label}** · 채움률 ${pct(o.fill)} · 결제 전환율 ${pct(o.conv)} · 채팅 1통 ${Math.round(o.chatWon * 100) / 100}원 · Play 수수료 ${pct(STORE_FEE_SHARE)} · 부가세 ${pct(o.vat)}` +
-      ` · 광고 설정: ${o.ads.rewardedDailyMax > 0 ? `보상형 1회 = 채팅 ${o.ads.rewardChats}번·하루 ${o.ads.rewardedDailyMax}번` : "보상형 끔"}, 무료 채팅 하루 ${PLANS[0].terms.dailyChat}번, 전면 하루 ${o.ads.interstitialDailyMax}번까지(끝 화면을 닫을 때), ${o.ads.nativeEnabled ? "네이티브 켬" : "네이티브 끔"}, 배너·앱을 열 때 광고 없음${communityOpen() ? "" : ", 커뮤니티 숨김"}.`,
+      ` · 광고 설정: ${o.ads.rewardedDailyMax > 0 ? `보상형 1회 = 채팅 ${o.ads.rewardChats}번·하루 ${o.ads.rewardedDailyMax}번` : "보상형 끔"}, 무료 채팅 하루 ${PLANS[0].terms.dailyChat}번, 전면 하루 ${o.ads.interstitialDailyMax}번까지(끝 화면을 닫을 때), ${o.ads.nativeEnabled ? "네이티브 켬" : "네이티브 끔"}, 배너는 문제 풀이 아래가 비었을 때만${communityOpen() ? "" : ", 커뮤니티 숨김"}.`,
     "",
   );
 
@@ -328,7 +328,7 @@ export function render(o) {
     "- 대본 플랜 2,900원은 1절·2절에만 — 결제한 사람 비율(`planShare`)에는 아직 없습니다(실측 전).",
     "- 끝 화면을 닫는 횟수(`economics.json` `my`: 퀴즈 10문제 끝 하루 0.8번, 넘겨 보기 끝 0.15번)와 네이티브 횟수(`native`·`extraAds`)는 어림입니다.",
     "- 무료 첫 달의 처음 20포인트(통화 100분)는 한 번뿐이라 뺐습니다. 구매 포인트 수입, 환불, 무료 체험도 넣지 않았습니다.",
-    "- 광고는 안드로이드만입니다. iOS 무료 사용자는 광고 수입 0으로 봐야 합니다(아직 iOS 사용자 없음).",
+    "- 광고는 안드로이드 기준입니다. iOS는 광고를 넣어 만든 빌드에서만 나오고 개인 맞춤이 아닌 광고라 단가가 더 낮을 수 있습니다(아직 iOS 사용자 없음).",
     "- 부가세 10%는 Play가 한국 부가세를 떼고 정산한다고 본 값으로, Play 정산 보고서로 확인이 필요합니다.",
     "",
   );

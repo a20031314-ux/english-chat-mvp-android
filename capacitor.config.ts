@@ -3,11 +3,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * iOS에 넣지 않을 플러그인. 광고(AdMob)는 안드로이드만 — iOS는 추적 동의(ATT)·App Store 신고가 따로라
- * 1차에서 뺐다(hub/work/drafts/ads-rewarded.md). 넣어 두면 Info.plist에 AdMob 앱 ID가 없어 SDK가 앱을 멈출 수 있다.
+ * iOS에 넣지 않을 플러그인. 광고(AdMob)는 NEXT_PUBLIC_IOS_ADS=1로 만들 때만 넣는다 — 그때 scripts/ios-project.mjs가
+ * Info.plist에 AdMob 앱 ID도 넣는다. ID 없이 플러그인만 들어가면 SDK가 앱을 멈출 수 있다.
  * includePlugins는 허용 목록이라, 의존성 전체에서 이것만 빼서 만든다(새 플러그인은 저절로 iOS에도 들어감).
  */
-const ANDROID_ONLY_PLUGINS = ["@capacitor-community/admob"];
+const ANDROID_ONLY_PLUGINS = process.env.NEXT_PUBLIC_IOS_ADS?.trim() === "1" ? [] : ["@capacitor-community/admob"];
 const iosPlugins = (() => {
   try {
     const pkg = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8")) as { dependencies?: Record<string, string> };

@@ -43,7 +43,7 @@ export function ExamLayer({ title, close, onClose, children }: { title: string; 
           <LineIcon name="close" />
         </button>
       </header>
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div data-exam-scroll className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex min-h-full max-w-2xl flex-col gap-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">{children}</div>
       </div>
     </FullScreenLayer>

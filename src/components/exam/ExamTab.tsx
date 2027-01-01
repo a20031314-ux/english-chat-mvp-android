@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { LEARNED_TEXT, LearnedMark, LineIcon, type LineIconName } from "@/components/Controls";
+import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { GoalScreen } from "@/components/exam/GoalScreen";
 import { ItemList } from "@/components/exam/ItemList";
 import { ItemPast, ItemPractice, itemNext } from "@/components/exam/ItemPractice";
@@ -60,6 +61,8 @@ export function ExamTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
       <h1 className="sr-only">{ui.examTitle}</h1>
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-8 pb-8 pt-2">
         {exams.map((one) => <ExamPart key={one.id} id={one.id} name={ui[one.name] as string} kit={KITS[one.id]!} ui={ui} locale={locale} />)}
+        {/* 시험 탭 맨 아래 네이티브 하나. */}
+        <NativeAdSlot feedId="exam" slotKey="exam-tab-end" spaced />
       </div>
     </div>
   );
