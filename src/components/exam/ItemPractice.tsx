@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ACT_BUTTON, GoRow, IconButton, LineIcon, ViewTabs } from "@/components/Controls";
+import { NoteTag } from "@/components/exam/NoteTag";
 import { ChoiceQuestion, NoteList, SetView, WordsQuestion } from "@/components/exam/SetQuestion";
 import { ExamLayer } from "@/components/exam/TypeMap";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { QuestionView, type Answer } from "@/components/studyMap/QuizPlayer";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
+import { grammarCard, grammarOfPoint } from "@/lib/curriculum/grammarBook/en";
 import { byDay } from "@/lib/exam/days";
 import { dropSolved, ITEM_GROUPS, isChoice, isOrder, isWords, itemsOf, lastSolved, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
 import { goalUnit, noteProgress } from "@/lib/exam/mastery";
@@ -114,6 +116,13 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, only, goal, onC
   );
 }
 
+/** 틀린 문제가 묻는 문법 한 장 — 그 문제의 해설 이름표가 이미 같은 장을 열면 없음. */
+function missedGrammar(item: ExamItem) {
+  const key = item.point && grammarOfPoint(item.point);
+  const card = key && !item.notes?.some((note) => note.key === key) ? grammarCard("en", key) : null;
+  return card ? { key: card.key, ko: card.name.ko ?? card.name.en, en: card.name.en } : null;
+}
+
 function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: ItemExam; item: ExamItem; last: boolean; ui: UICopy; locale: string; onResult: (right: boolean) => void; onNext: () => void }) {
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
@@ -123,6 +132,7 @@ function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: It
     onResult(value.correct);
   };
   const set = setOf(exam, item);
+  const grammar = answer && !answer.correct ? missedGrammar(item) : null;
   if (isOrder(item))
     return (
       <>
@@ -154,7 +164,10 @@ function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: It
       )}
       {answer ? (
         <div className="flex flex-col gap-3">
-          <span role="status" className={`text-note font-semibold ${answer.correct ? "text-good" : "text-bad"}`}>{answer.correct ? `✓ ${ui.quizRight}` : ui.quizWrong}</span>
+          <p className="text-note">
+            <span role="status" className={`font-semibold ${answer.correct ? "text-good" : "text-bad"}`}>{answer.correct ? `✓ ${ui.quizRight}` : ui.quizWrong}</span>
+            {grammar ? <NoteTag note={grammar} locale={locale} /> : null}
+          </p>
           <button type="button" data-exam-go onClick={onNext} className={ACT_BUTTON}>
             {ui.scriptNext}
           </button>
