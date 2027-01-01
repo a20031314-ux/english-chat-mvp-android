@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { AccountCard } from "@/components/account/AccountCard";
 import { GoRow, IconButton, MenuCard, MenuCards, type LineIconName } from "@/components/Controls";
 import { KITS } from "@/components/exam/ExamTab";
 import { Plain } from "@/components/exam/opic/ExamParts";
 import { attemptName } from "@/components/exam/opic/OpicExam";
 import { baseKindName } from "@/components/exam/opic/Result";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
+import { MySettings } from "@/components/MySettings";
+import { ReportsButton } from "@/components/NoticeBoard";
 import { DictionaryScreen } from "@/components/studyMap/DictionaryScreen";
 import { TTSButton } from "@/components/TTSButton";
 import { VocabSenseList } from "@/components/VocabSenseList";
@@ -26,20 +27,22 @@ import { keepVocabulary, loadVocabulary, vocabSensesOf, type SavedLine, type Voc
  * MY — 내가 남긴 것을 다시 여는 곳(영어). 맨 위 카드 하나가 마지막에 남긴 것, 아래는 종류마다 메뉴 카드 하나.
  * 남긴 것이 있는 카드만 보이되 내 스크립트 · 오픽 기록 · 단어 사전은 늘 있어 처음에도 화면이 비지 않는다(스크립트가 없으면 스크립트 화면을 연다), 점수·개수·막대는 두지 않는다. 여기서 새로 시작하는 버튼도 없다.
  * 화면은 저마다의 자리에 있는 것을 그대로 연다 — 시험은 KITS, 통화는 openCall.
+ * 오른쪽 위 아이콘 둘은 제보(말풍선)와 설정(톱니, MySettings).
  * 로그인했으면 계정과 맞춘다(lib/exam/sync.ts).
  */
 type Open =
   | { at: "scripts"; id?: string }
   | { at: "past"; exam: ExamId; id?: string }
   | { at: "words" }
-  | { at: "dictionary" };
+  | { at: "dictionary" }
+  | { at: "settings" };
 
 /** 큰 카드의 아이콘 색 — 놓인 차례대로라 서로 겹치지 않는다. */
 const BIG_TONES = ["violet", "sky", "orange"] as const;
 
 type Last = { at: number; name: string; text?: string; open: () => void };
 
-export function MyTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: Locale; targetLanguage: string }) {
+export function MyTab({ ui, locale, targetLanguage, onLocale }: { ui: UICopy; locale: Locale; targetLanguage: string; onLocale: (next: Locale) => void }) {
   const [open, setOpen] = useState<Open | null>(null);
   const [attempts, setAttempts] = useState<Attempt[] | null>(null);
   /** 계정에서 받거나 이 폰에서 바뀔 때마다 다시 읽는다. */
@@ -91,7 +94,11 @@ export function MyTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: Loca
   return (
     <div className="flex h-full min-h-0 flex-col overflow-y-auto px-2">
       <h1 className="sr-only">{ui.homeTabMy}</h1>
-      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-4 pt-2">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-4">
+        <div className="flex min-h-13 items-center justify-end">
+          <ReportsButton ui={ui} locale={locale} tab="my" />
+          <IconButton name="gear" label={ui.settingsTitle} data-my-settings-open onClick={() => setOpen({ at: "settings" })} className="-me-2.5" />
+        </div>
         <MenuCards>
           {last ? (
             <button type="button" data-my-last onClick={last.open} className="flex max-h-80 w-full shrink-0 grow flex-col gap-2 rounded-2xl bg-surface-raised p-5 text-start hover:bg-white/10">
@@ -102,19 +109,19 @@ export function MyTab({ ui, locale, targetLanguage }: { ui: UICopy; locale: Loca
           {menu.map(({ mark, ...card }, i) => (
             <MenuCard key={mark} data-my-row={mark} {...card} tone={BIG_TONES[i] ?? "gray"} size={BIG_TONES[i] ? "big" : "small"} />
           ))}
-          <AccountCard ui={ui} locale={locale} row />
         </MenuCards>
       </div>
       {open?.at === "scripts" && Study ? <Study ui={ui} locale={locale} start={open.id ? { script: open.id } : kept.scripts.length ? "mine" : undefined} onClose={close} /> : null}
       {open?.at === "past" && Past ? <Past ui={ui} locale={locale} openId={open.id} onClose={close} /> : null}
       {open?.at === "words" ? <SavedWords ui={ui} locale={locale} language={targetLanguage} onClose={close} /> : null}
+      {open?.at === "settings" ? <MySettings ui={ui} locale={locale} onLocale={onLocale} onClose={close} /> : null}
       {open?.at === "dictionary" ? <DictionaryScreen ui={ui} language={targetLanguage} locale={locale} onClose={close} /> : null}
     </div>
   );
 }
 
 /** 저장한 단어(문장분석 · 읽기에서) — 새것부터, 누르면 그 단어의 뜻과 저장할 때 읽던 문장. */
-function SavedWords({ ui, locale, language, onClose }: { ui: UICopy; locale: Locale; language: string; onClose: () => void }) {
+export function SavedWords({ ui, locale, language, onClose }: { ui: UICopy; locale: Locale; language: string; onClose: () => void }) {
   const [words, setWords] = useState(() => loadVocabulary().filter((one) => one.languageCode === language));
   const [picked, setPicked] = useState<VocabularyEntry | null>(null);
   const remove = (gone: VocabularyEntry) => {

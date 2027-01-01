@@ -258,7 +258,7 @@ test("오픽 결과가 다른 기기로 가고, 고친 것·지운 것이 따라
   assert.equal((await loadAttempts()).length, KEEP.drill.all);
 });
 
-test("영상 회화에서 본 영상은 두 기기 것을 더하고, 이어 볼 자리가 따라간다", async () => {
+test("영상 학습에서 본 영상은 두 기기 것을 더하고, 이어 볼 자리가 따라간다", async () => {
   const [one, two] = [new Phone(), new Phone()];
   const [a, b, c] = CLIPS.map((clip) => clip.id) as [string, string, string];
   use(one, "A");

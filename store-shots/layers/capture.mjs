@@ -28,7 +28,7 @@ async function context(learn, stage) {
     sessionStorage.setItem("store-init", "1");
     localStorage.setItem("appTargetLanguage", learn);
     localStorage.setItem("appUiLocale", ui);
-    localStorage.setItem("whatsNewSeenVersion", "9.99");
+    localStorage.setItem("whatsNewSeenVersion", "9.99"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
     localStorage.setItem("firstLanguagePicked.v1", "1");
     localStorage.setItem("appFeatures", JSON.stringify({ off: [], chosen: true }));
   }, [learn, ui]);

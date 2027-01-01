@@ -1,4 +1,4 @@
-"""영상 회화 자료 만들기 — VOA Let's Learn English 82편을 대화 장면으로 자른다.
+"""영상 학습 자료 만들기 — VOA Let's Learn English 82편을 대화 장면으로 자른다.
 
   python3 -I scripts/scenes/build.py <app-data-with-times.json>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { LineIcon } from "@/components/Controls";
 import { useAiChatOpen } from "@/lib/useAiChatOpen";
 import { sentenceFixOpen } from "@/lib/sentenceFixOpen";
 import { useVideoOpen } from "@/lib/videoOpen";
@@ -121,14 +122,17 @@ export function BillingOpenButton({ ui }: { ui: UICopy }) {
   const { isPremium, tier } = usePremium();
   return (
     <div className="flex items-center gap-2">
-      <HeaderImportPoints ui={ui} onOpen={openBilling} />
       <button
         type="button"
         onClick={openBilling}
-        className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-100 hover:bg-white/10"
+        data-billing-open
+        aria-label={isPremium ? planName(tier, ui) : ui.billingOpen}
+        title={isPremium ? planName(tier, ui) : ui.billingOpen}
+        className="grid size-11 place-items-center text-warn hover:text-white"
       >
-        {isPremium ? planName(tier, ui) : ui.billingOpen}
+        <LineIcon name="crown" />
       </button>
+      <HeaderImportPoints ui={ui} onOpen={openBilling} />
     </div>
   );
 }

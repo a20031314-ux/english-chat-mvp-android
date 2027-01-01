@@ -29,6 +29,8 @@ import { analyzed, loadAttempts, removeAttempt, saveAttempt, type Attempt } from
 import type { Recording } from "@/lib/exam/opic/recorder";
 import { MOCK_SETS, setPlan, type MockSet } from "@/lib/exam/opic/sets";
 import { surveyTopics } from "@/lib/exam/opic/survey";
+import { loadStudy } from "@/lib/exam/opic/studyData";
+import { studiedDay, studiedOn } from "@/lib/studied";
 import { OPIC_MOCK_ANSWERS } from "@/lib/billing/plans";
 
 /**
@@ -71,6 +73,9 @@ type Work = null | "busy" | "failed" | "limit" | "paid";
 /** 카드에 보인 문항 — 풀거나 난이도를 바꾸기 전까지 바뀌지 않고, 누르면 이 문항이 나온다. */
 let held: Question | null = null;
 let heldLevel: Level | null = null;
+
+/** 홈의 오늘의 학습이 정해 둔 질문 — 누르면 이 질문이 나온다. */
+export const holdOpic = (question: Question): void => void (held = question);
 
 async function opicNext(): Promise<ExamNext> {
   const attempts = await loadAttempts();
@@ -390,7 +395,7 @@ function OpicExam({ ui, locale, onClose, entry }: ExamScreen & { entry: Entry })
   } else if (screen.at === "sets") {
     body = (
       <Plain title={ui.examMock} back={ui.guideClose} onBack={goHome}>
-        <SetsScreen ui={ui} done={(attempts ?? []).flatMap((past) => past.mock?.set ?? [])} onSet={(set) => setScreen({ at: "level", by: { set } })} onSurvey={() => setScreen({ at: "survey" })} />
+        <SetsScreen ui={ui} dayOf={(set) => studiedDay(studiedOn("mock", `opic:${set}`)?.last ?? 0, locale)} done={(attempts ?? []).flatMap((past) => past.mock?.set ?? [])} onSet={(set) => setScreen({ at: "level", by: { set } })} onSurvey={() => setScreen({ at: "survey" })} />
       </Plain>
     );
   } else if (screen.at === "survey") {
@@ -583,6 +588,7 @@ const why = (error: unknown): "failed" | "limit" | "paid" => (error instanceof O
 /** 시험 탭에 내주는 오픽 하나. */
 export const opicKit: ExamKit = {
   locks: true,
+  amounts: { scripts: async () => (await loadStudy())?.models.length ?? 0, mocks: MOCK_SETS.length },
   groups: OPIC_GROUPS,
   next: opicNext,
   Practice: function Practice({ itemId, typeId, ...props }) {

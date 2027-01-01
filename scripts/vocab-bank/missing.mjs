@@ -6,7 +6,7 @@
  *   node --experimental-strip-types scripts/vocab-bank/missing.mjs --list <낱말.txt>    이 목록(한 줄에 하나)에서 없는 것도
  *   node --experimental-strip-types scripts/vocab-bank/missing.mjs --only reading --check   읽기 글만 보고, 없는 낱말이 있으면 실패(CI)
  *
- * 글: 시험 문제 · 오픽 질문과 스크립트 · 영상 회화 대사 · 읽기. 새 글을 넣는 커밋에서 돌려 보고, 없는 낱말은 뜻과 예문 둘을 쓴 카드로 만들어 more.mjs로 넣는다.
+ * 글: 시험 문제 · 오픽 질문과 스크립트 · 영상 학습 대사 · 읽기. 새 글을 넣는 커밋에서 돌려 보고, 없는 낱말은 뜻과 예문 둘을 쓴 카드로 만들어 more.mjs로 넣는다.
  * 넣기 전에 카드를 쓰지 않은 쪽(따로 띄운 세션)이 뜻·예문·해석을 한 번 검사하고, 통과한 카드만 넣는다.
  * 서버가 매일 올리는 뉴스는 이 스크립트가 아니라 src/lib/server/wordGrow.ts가 같은 일을 한다.
  * 이름·지명·소리 흉내·철자 조각은 en-skip.txt에 적어 다시 나오지 않게 한다.

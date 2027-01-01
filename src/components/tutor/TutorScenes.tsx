@@ -75,7 +75,7 @@ export function TutorScenes({ ui, locale, tutor, onClose, onCall }: { ui: UICopy
             {list === "offline" ? <IconButton name="again" label={t.scenes} onClick={() => { setList(null); setTries(tries + 1); }} /> : null}
           </div>
         ) : null}
-        {Array.isArray(list) ? <div data-tutor-scenes={list.length}>{list.map((one) => <GoRow key={one.id} data-tutor-scene={one.id} learned={studied("scene", sceneStudyId(one), tutor.lang) ? ui.learnedMark : undefined} label={dayOf(one) ? <>{one.title}<span className="block text-note font-normal text-slate-400">{dayOf(one)}</span></> : one.title} onClick={() => setPicked(one)} />)}</div> : null}
+        {Array.isArray(list) ? <div data-tutor-scenes={list.length}>{list.map((one) => <GoRow key={one.id} data-tutor-scene={one.id} learned={studied("scene", sceneStudyId(one), tutor.lang) ? ui.learnedMark : undefined} label={one.title} day={dayOf(one)} onClick={() => setPicked(one)} />)}</div> : null}
       </Plain>
     </FullScreenLayer>
   );

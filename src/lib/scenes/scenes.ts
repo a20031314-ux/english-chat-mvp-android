@@ -1,5 +1,5 @@
 /**
- * 영상 회화 — VOA Let's Learn English를 1분 안팎의 대화 영상으로 나눈 것(사용자 2026-12-31 "한편당 1분내외로")과 English in a Minute의 관용 표현 영상(em-, 한 편에 표현 하나).
+ * 영상 학습 — VOA Let's Learn English를 1분 안팎의 대화 영상으로 나눈 것(사용자 2026-12-31 "한편당 1분내외로")과 English in a Minute의 관용 표현 영상(em-, 한 편에 표현 하나).
  *
  * - 자르기·제목·해석은 scripts/scenes/build.py(대화)·minute.py(관용 표현). 인사말은 자를 때 뺐다.
  * - 목록은 clips.json(앱에 듦), 영상 하나의 대사·표현은 public/scenes/<id>.json(열 때 받음), 영상은 VOA 서버에서 바로.

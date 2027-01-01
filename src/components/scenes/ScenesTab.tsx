@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LEARNED_TEXT, LearnedMark } from "@/components/Controls";
+import { GoRow, LEARNED_TEXT, LearnedMark } from "@/components/Controls";
 import { ScenePlayer } from "@/components/scenes/ScenePlayer";
-import { TabTitle } from "@/components/TabIcons";
 import type { Locale, UICopy } from "@/lib/copy";
 import { onExamRecords } from "@/lib/exam/marks";
 import { CLIPS, clipOf, GROUPS, openClip, PURPOSES, readPlace, stillOf, type Group, type Purpose } from "@/lib/scenes/scenes";
 
 /**
- * 영상 회화 탭(영어만) — 맨 위 큰 그림 하나가 지금 볼 영상(보던 것, 없으면 첫 영상), 아래로 분야를 고르면(처음엔 보던 영상의 분야) 작은 묶음마다 그림 줄.
+ * 영상 학습 탭(영어만) — 맨 위 큰 그림 하나가 지금 볼 영상(보던 것, 없으면 첫 영상), 아래로 분야를 고르면(처음엔 보던 영상의 분야) 작은 묶음마다 그림 줄.
  * 제목은 그 영상에 나오는 말을 영어 그대로, 본 영상은 학습함 표시. 점수·개수·진척 표시는 두지 않는다.
+ * onOld가 있으면(숨기기 전부터 구독 중인 사람) 맨 위 줄로 옛 영상 학습을 연다.
  */
-export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
+export function ScenesTab({ ui, locale, onOld }: { ui: UICopy; locale: Locale; onOld?: () => void }) {
   const [place, setPlace] = useState(readPlace);
   const [open, setOpen] = useState<string | null>(null);
   const names: Record<Purpose, string> = { daily: ui.purposeDaily, solve: ui.purposeSolve, work: ui.purposeWork, travel: ui.selfUseTravel, interview: ui.purposeInterview, idiom: ui.notebookIdioms };
@@ -82,11 +82,10 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
 
   return (
     <div className="tb-panel flex h-full min-h-0 flex-col overflow-hidden rounded-2xl">
-      <header className="flex shrink-0 items-center border-b border-line px-4 py-3">
-        <TabTitle tab="scenes" label={ui.homeTabScenes} />
-      </header>
+      <h1 className="sr-only">{ui.homeTabVideo}</h1>
       <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto pb-6">
         <div className="mx-auto flex max-w-3xl flex-col gap-7">
+          {onOld ? <div className="-mb-7 px-4"><GoRow data-video-old label={ui.videoOldTitle} onClick={onOld} /></div> : null}
           <button type="button" data-scene-now={now.id} onClick={() => start(now.id)} className="relative block w-full text-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={stillOf(now.id)} alt="" className="aspect-[16/10] w-full object-cover sm:aspect-[64/27]" />
@@ -131,7 +130,7 @@ export function ScenesTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
                           <span className="relative block">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={stillOf(clip.id)} alt="" loading="lazy" className={`aspect-video w-full rounded-xl object-cover ${seen ? "opacity-50" : ""}`} />
-                            {seen ? <LearnedMark label={ui.learnedMark} className="absolute end-2 top-2" /> : null}
+                            {seen ? <LearnedMark label={ui.learnedMark} className="absolute start-2 top-2" /> : null}
                           </span>
                           <span dir="ltr" lang="en" className={`mt-2 block text-body rtl:text-end ${seen ? LEARNED_TEXT : "text-slate-200"}`}>
                             {clip.say}
