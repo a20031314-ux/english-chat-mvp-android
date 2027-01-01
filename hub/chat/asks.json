@@ -21875,7 +21875,6 @@
         "src/components/FeedbackFixedSheet.tsx",
         "src/components/PlanSheet.tsx",
         "src/components/exam/ExamTab.tsx",
-        "src/components/exam/opic/Doors.tsx",
         "src/components/exam/opic/Drill.tsx",
         "src/components/exam/opic/OpicExam.tsx",
         "src/components/exam/opic/Result.tsx",
@@ -22365,12 +22364,12 @@
       "status": "open"
     },
     {
-      "id": "a270101-6-1",
+      "id": "a270101-6-5",
       "at": "2027-01-01 17:39",
       "kind": "apply",
       "from": "6",
       "to": "1",
-      "what": "iOS 첫 판에서 AI 통화와 회화 탭 숨김(platform.ts voiceCallAvailable) — 안드로이드·웹은 그대로",
+      "what": "iOS 첫 판에서 AI 통화와 회화 탭 숨김, 홈의 통화 카드·회화 줄·요금제 아이콘도 없음(platform.ts voiceCallAvailable) — 안드로이드·웹은 그대로",
       "files": [
         "src/components/AppHome.tsx",
         "src/components/BillingScreen.tsx",
@@ -22378,7 +22377,6 @@
         "src/components/MyTab.tsx",
         "src/components/PlanSheet.tsx",
         "src/components/exam/ExamTab.tsx",
-        "src/components/exam/opic/Doors.tsx",
         "src/components/exam/opic/Drill.tsx",
         "src/components/exam/opic/OpicExam.tsx",
         "src/components/exam/opic/Result.tsx",
@@ -22482,7 +22480,8 @@
         "src/components/ExpressionInsightSheet.tsx",
         "src/components/VocabSenseList.tsx",
         "src/components/VocabWordPreview.tsx",
-        "src/components/ExpressionInsightProvider.tsx"
+        "src/components/ExpressionInsightProvider.tsx",
+        "src/components/home/HomeTab.tsx"
       ],
       "features": [
         "시작 화면",
@@ -22545,7 +22544,7 @@
       "status": "open"
     },
     {
-      "id": "a270101-6-2",
+      "id": "a270101-6-6",
       "at": "2027-01-01 17:39",
       "kind": "apply",
       "from": "6",
@@ -22649,7 +22648,7 @@
       "status": "open"
     },
     {
-      "id": "a270101-6-3",
+      "id": "a270101-6-7",
       "at": "2027-01-01 17:39",
       "kind": "apply",
       "from": "6",
@@ -22756,7 +22755,7 @@
       "status": "open"
     },
     {
-      "id": "a270101-6-4",
+      "id": "a270101-6-8",
       "at": "2027-01-01 17:39",
       "kind": "apply",
       "from": "6",
@@ -23500,10 +23499,10 @@
         "4"
       ],
       "asks": [
-        "a270101-6-1",
-        "a270101-6-2",
-        "a270101-6-3",
-        "a270101-6-4"
+        "a270101-6-5",
+        "a270101-6-6",
+        "a270101-6-7",
+        "a270101-6-8"
       ]
     }
   ],
@@ -23512,6 +23511,6 @@
     "270101-3": 3,
     "270101-1": 10,
     "270101-2": 11,
-    "270101-6": 4
+    "270101-6": 8
   }
 }
