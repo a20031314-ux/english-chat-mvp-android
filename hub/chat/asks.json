@@ -20081,27 +20081,93 @@
       "base": "origin/main",
       "head": "5fec3607",
       "status": "open"
+    },
+    {
+      "id": "a270101-1-9",
+      "at": "2027-01-01 16:14",
+      "kind": "apply",
+      "from": "1",
+      "to": "2",
+      "what": "영상 회화에 관용 표현 208편, 단어 사전에 영상 속 단어 49개",
+      "files": [
+        "src/app/api/curriculum/words/route.ts",
+        "src/components/studyMap/BankFlip.tsx",
+        "src/components/studyMap/DictNotes.tsx",
+        "src/components/studyMap/Dictionary.tsx",
+        "src/components/studyMap/FirstCheck.tsx",
+        "src/components/studyMap/LanguageBank.tsx",
+        "src/components/studyMap/Quizbank.tsx",
+        "src/components/studyMap/ExpressionCard.tsx",
+        "src/components/notes/NotebookSection.tsx",
+        "src/components/studyMap/FrameLesson.tsx",
+        "src/components/studyMap/QuizPlayer.tsx",
+        "src/components/studyMap/Logbank.tsx",
+        "src/components/studyMap/QuizEnd.tsx",
+        "src/components/studyMap/StudyMapTab.tsx",
+        "src/components/studyMap/LessonHost.tsx",
+        "src/components/studyMap/InlineQuiz.tsx",
+        "src/components/studyMap/TodayCards.tsx"
+      ],
+      "features": [
+        "통화",
+        "영상 회화",
+        "시험",
+        "목표 범위",
+        "MY",
+        "첫 측정",
+        "배운 것",
+        "오늘의 학습",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "단어 사전",
+        "넘겨 보기",
+        "소재 수업",
+        "사전 주석",
+        "칸 설명"
+      ],
+      "base": "origin/main",
+      "head": "4d442cfe",
+      "status": "open"
+    },
+    {
+      "id": "a270101-1-10",
+      "at": "2027-01-01 16:14",
+      "kind": "apply",
+      "from": "1",
+      "to": "3",
+      "what": "영상 회화에 관용 표현 208편, 단어 사전에 영상 속 단어 49개",
+      "files": [
+        "src/components/roleplay/callHooks.ts",
+        "src/components/RoleplayScreen.tsx",
+        "src/components/conversation/LineTools.tsx",
+        "src/components/videoLearning/CurrentSubtitleCard.tsx",
+        "src/components/CallHost.tsx"
+      ],
+      "features": [
+        "통화",
+        "영상 회화",
+        "시험",
+        "목표 범위",
+        "MY",
+        "첫 측정",
+        "배운 것",
+        "오늘의 학습",
+        "이어 보기",
+        "퀴즈",
+        "퀴즈 끝 화면",
+        "단어 사전",
+        "넘겨 보기",
+        "소재 수업",
+        "사전 주석",
+        "칸 설명"
+      ],
+      "base": "origin/main",
+      "head": "4d442cfe",
+      "status": "open"
     }
   ],
   "scopes": [
-    {
-      "at": "2026-11-28 09:00",
-      "from": "3",
-      "base": "f2349617adb4df5c774b2e295cc96a9271f4d5c2",
-      "head": "f234961",
-      "what": "통화 이어 묻기 지움 — 기억은 알고만 있고 대화가 닿을 때만",
-      "tabs": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "asks": [
-        "a261128-3-8",
-        "a261128-3-9",
-        "a261128-3-10"
-      ]
-    },
     {
       "at": "2026-11-28 09:17",
       "from": "2",
@@ -20706,12 +20772,28 @@
         "1"
       ],
       "asks": []
+    },
+    {
+      "at": "2027-01-01 16:14",
+      "from": "1",
+      "base": "origin/main",
+      "head": "4d442cfe",
+      "what": "영상 회화에 관용 표현 208편, 단어 사전에 영상 속 단어 49개",
+      "tabs": [
+        "1",
+        "2",
+        "3"
+      ],
+      "asks": [
+        "a270101-1-9",
+        "a270101-1-10"
+      ]
     }
   ],
   "seq": {
     "270101-watch": 2,
     "270101-3": 3,
-    "270101-1": 8,
+    "270101-1": 10,
     "270101-2": 8
   }
 }

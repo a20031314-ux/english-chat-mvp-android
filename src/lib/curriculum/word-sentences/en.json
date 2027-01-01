@@ -11538,6 +11538,20 @@
    "blank": "background"
   }
  ],
+ "w|backhanded": [
+  {
+   "text": "That was a backhanded compliment.",
+   "en": "That was a backhanded compliment.",
+   "ko": "그건 칭찬인 척 비꼬는 말이었어.",
+   "blank": "backhanded"
+  },
+  {
+   "text": "His backhanded remark hurt her.",
+   "en": "His backhanded remark hurt her.",
+   "ko": "그의 비꼬는 말에 그녀는 마음이 상했다.",
+   "blank": "backhanded"
+  }
+ ],
  "w|backpack": [
   {
    "text": "He was caught with dope in his backpack.",
@@ -12070,6 +12084,20 @@
    "en": "The bandit escaped into the forest.",
    "ko": "강도가 숲으로 도망쳤어.",
    "blank": "bandit"
+  }
+ ],
+ "w|bandwagon": [
+  {
+   "text": "Everyone is jumping on the bandwagon.",
+   "en": "Everyone is jumping on the bandwagon.",
+   "ko": "모두가 유행을 따라가고 있다.",
+   "blank": "bandwagon"
+  },
+  {
+   "text": "We joined the bandwagon a little late.",
+   "en": "We joined the bandwagon a little late.",
+   "ko": "우리는 조금 늦게 시류에 올라탔다.",
+   "blank": "bandwagon"
   }
  ],
  "w|bang": [
@@ -14902,6 +14930,20 @@
    "blank": "bird"
   }
  ],
+ "w|birdhouse": [
+  {
+   "text": "We built a birdhouse for the garden.",
+   "en": "We built a birdhouse for the garden.",
+   "ko": "우리는 정원에 둘 새집을 만들었다.",
+   "blank": "birdhouse"
+  },
+  {
+   "text": "A small bird moved into the birdhouse.",
+   "en": "A small bird moved into the birdhouse.",
+   "ko": "작은 새 한 마리가 새집에 들어왔다.",
+   "blank": "birdhouse"
+  }
+ ],
  "w|birth": [
   {
    "text": "The baby's birth was a happy day.",
@@ -15671,6 +15713,20 @@
    "ko": "그 사람 목소리에 완전히 감동했어요.",
    "blank": "blown away",
    "src": "made"
+  }
+ ],
+ "w|blowout": [
+  {
+   "text": "We had a blowout on the highway.",
+   "en": "We had a blowout on the highway.",
+   "ko": "고속도로에서 타이어가 터졌다.",
+   "blank": "blowout"
+  },
+  {
+   "text": "A blowout can be very dangerous.",
+   "en": "A blowout can be very dangerous.",
+   "ko": "타이어가 터지면 아주 위험할 수 있다.",
+   "blank": "blowout"
   }
  ],
  "w|blue": [
@@ -21631,6 +21687,20 @@
    "src": "made"
   }
  ],
+ "w|cartwheel": [
+  {
+   "text": "She did a cartwheel on the grass.",
+   "en": "She did a cartwheel on the grass.",
+   "ko": "그녀는 잔디 위에서 옆으로 재주를 넘었다.",
+   "blank": "cartwheel"
+  },
+  {
+   "text": "Can you still do a cartwheel?",
+   "en": "Can you still do a cartwheel?",
+   "ko": "아직도 옆으로 재주넘기를 할 수 있어?",
+   "blank": "cartwheel"
+  }
+ ],
  "w|carve": [
   {
    "text": "Let's carve a pumpkin for Halloween.",
@@ -24581,6 +24651,20 @@
    "blank": "church"
   }
  ],
+ "w|churn": [
+  {
+   "text": "They churn butter by hand here.",
+   "en": "They churn butter by hand here.",
+   "ko": "여기서는 손으로 저어 버터를 만든다.",
+   "blank": "churn"
+  },
+  {
+   "text": "Some writers churn out a book every month.",
+   "en": "Some writers churn out a book every month.",
+   "ko": "어떤 작가들은 매달 책을 한 권씩 써낸다.",
+   "blank": "churn"
+  }
+ ],
  "w|churro": [
   {
    "text": "You could get churros. You could not, I noticed, get the soup.",
@@ -24595,6 +24679,20 @@
    "ko": "우리는 설탕 묻힌 따뜻한 추로스를 나눠 먹었어요.",
    "blank": "churro",
    "src": "made"
+  }
+ ],
+ "w|cicada": [
+  {
+   "text": "A cicada was singing in the tree.",
+   "en": "A cicada was singing in the tree.",
+   "ko": "나무에서 매미가 울고 있었다.",
+   "blank": "cicada"
+  },
+  {
+   "text": "My son caught a cicada this summer.",
+   "en": "My son caught a cicada this summer.",
+   "ko": "아들이 올여름에 매미를 잡았다.",
+   "blank": "cicada"
   }
  ],
  "w|cider": [
@@ -34433,6 +34531,20 @@
    "blank": "crocodile"
   }
  ],
+ "w|crook": [
+  {
+   "text": "That salesman is a crook.",
+   "en": "That salesman is a crook.",
+   "ko": "그 판매원은 사기꾼이다.",
+   "blank": "crook"
+  },
+  {
+   "text": "The crook was finally caught.",
+   "en": "The crook was finally caught.",
+   "ko": "그 사기꾼이 마침내 잡혔다.",
+   "blank": "crook"
+  }
+ ],
  "w|crooked": [
   {
    "text": "The painting on the wall looks crooked.",
@@ -34941,6 +35053,20 @@
    "en": "She missed her cue in the play.",
    "ko": "그녀는 연극에서 신호를 놓쳤다.",
    "blank": "cue"
+  }
+ ],
+ "w|cuff": [
+  {
+   "text": "There is a stain on your cuff.",
+   "en": "There is a stain on your cuff.",
+   "ko": "소맷부리에 얼룩이 있어요.",
+   "blank": "cuff"
+  },
+  {
+   "text": "He rolled up one cuff of his shirt.",
+   "en": "He rolled up one cuff of his shirt.",
+   "ko": "그는 셔츠 한쪽 소맷부리를 걷었다.",
+   "blank": "cuff"
   }
  ],
  "w|cuisine": [
@@ -41915,6 +42041,20 @@
    "src": "made"
   }
  ],
+ "w|ditch": [
+  {
+   "text": "The car slid into a ditch.",
+   "en": "The car slid into a ditch.",
+   "ko": "차가 도랑으로 미끄러졌다.",
+   "blank": "ditch"
+  },
+  {
+   "text": "Water was running through the ditch.",
+   "en": "Water was running through the ditch.",
+   "ko": "도랑으로 물이 흐르고 있었다.",
+   "blank": "ditch"
+  }
+ ],
  "w|dither": [
   {
    "text": "Stop dithering and choose a shirt.",
@@ -42612,6 +42752,20 @@
    "en": "They fought to protect their dominion from invaders.",
    "ko": "그들은 침입자로부터 자신의 영토를 지키기 위해 싸웠다.",
    "blank": "dominion"
+  }
+ ],
+ "w|domino": [
+  {
+   "text": "He pushed the first domino.",
+   "en": "He pushed the first domino.",
+   "ko": "그는 첫 번째 도미노를 밀었다.",
+   "blank": "domino"
+  },
+  {
+   "text": "One domino fell and hit the next.",
+   "en": "One domino fell and hit the next.",
+   "ko": "도미노 하나가 쓰러지며 다음 것을 쳤다.",
+   "blank": "domino"
   }
  ],
  "w|donate": [
@@ -57594,6 +57748,20 @@
    "src": "made"
   }
  ],
+ "w|freebie": [
+  {
+   "text": "I got a freebie at the new store.",
+   "en": "I got a freebie at the new store.",
+   "ko": "새 가게에서 공짜 선물을 받았어.",
+   "blank": "freebie"
+  },
+  {
+   "text": "This pen was a freebie from the bank.",
+   "en": "This pen was a freebie from the bank.",
+   "ko": "이 펜은 은행에서 공짜로 받은 거예요.",
+   "blank": "freebie"
+  }
+ ],
  "w|freedom": [
   {
    "text": "Many people have fought for their freedom.",
@@ -70278,6 +70446,20 @@
    "src": "made"
   }
  ],
+ "w|idiom": [
+  {
+   "text": "This idiom is hard to translate.",
+   "en": "This idiom is hard to translate.",
+   "ko": "이 관용어는 번역하기 어렵다.",
+   "blank": "idiom"
+  },
+  {
+   "text": "She taught us a funny idiom today.",
+   "en": "She taught us a funny idiom today.",
+   "ko": "오늘 선생님이 재미있는 관용어를 가르쳐 주셨다.",
+   "blank": "idiom"
+  }
+ ],
  "w|idiot": [
   {
    "text": "Don’t call yourself an idiot.",
@@ -79251,6 +79433,20 @@
    "blank": "joker"
   }
  ],
+ "w|jokingly": [
+  {
+   "text": "He jokingly called me the boss.",
+   "en": "He jokingly called me the boss.",
+   "ko": "그는 농담으로 나를 사장님이라고 불렀다.",
+   "blank": "jokingly"
+  },
+  {
+   "text": "She jokingly asked for a million dollars.",
+   "en": "She jokingly asked for a million dollars.",
+   "ko": "그녀는 농담으로 백만 달러를 달라고 했다.",
+   "blank": "jokingly"
+  }
+ ],
  "w|jolly": [
   {
    "text": "He always has a jolly laugh during the holidays.",
@@ -82393,6 +82589,20 @@
    "ko": "우리는 점심으로 또 남은 음식을 먹었어요.",
    "blank": "leftovers",
    "src": "made"
+  }
+ ],
+ "w|lefty": [
+  {
+   "text": "My sister is a lefty.",
+   "en": "My sister is a lefty.",
+   "ko": "우리 언니는 왼손잡이다.",
+   "blank": "lefty"
+  },
+  {
+   "text": "These scissors are made for a lefty.",
+   "en": "These scissors are made for a lefty.",
+   "ko": "이 가위는 왼손잡이용이에요.",
+   "blank": "lefty"
   }
  ],
  "w|leg": [
@@ -88830,6 +89040,20 @@
    "src": "made"
   }
  ],
+ "w|meaning": [
+  {
+   "text": "What is the meaning of this sign?",
+   "en": "What is the meaning of this sign?",
+   "ko": "이 표지판은 무슨 뜻이에요?",
+   "blank": "meaning"
+  },
+  {
+   "text": "The song has a deeper meaning.",
+   "en": "The song has a deeper meaning.",
+   "ko": "그 노래에는 더 깊은 뜻이 있다.",
+   "blank": "meaning"
+  }
+ ],
  "w|meaningful": [
   {
    "text": "She wants to find meaningful work after graduation.",
@@ -90839,6 +91063,20 @@
    "blank": "mimic"
   }
  ],
+ "w|mince": [
+  {
+   "text": "Mince the garlic before you cook it.",
+   "en": "Mince the garlic before you cook it.",
+   "ko": "요리하기 전에 마늘을 다지세요.",
+   "blank": "Mince"
+  },
+  {
+   "text": "First, mince two small onions.",
+   "en": "First, mince two small onions.",
+   "ko": "먼저 작은 양파 두 개를 다지세요.",
+   "blank": "mince"
+  }
+ ],
  "w|mind": [
   {
    "text": "I changed my mind about the trip.",
@@ -91435,6 +91673,20 @@
    "en": "I made a mistake on my test.",
    "ko": "시험에서 실수를 했어.",
    "blank": "mistake"
+  }
+ ],
+ "w|mistakenly": [
+  {
+   "text": "I mistakenly took your umbrella.",
+   "en": "I mistakenly took your umbrella.",
+   "ko": "제가 실수로 당신 우산을 가져갔어요.",
+   "blank": "mistakenly"
+  },
+  {
+   "text": "She mistakenly believed the store was open.",
+   "en": "She mistakenly believed the store was open.",
+   "ko": "그녀는 가게가 열려 있다고 잘못 알고 있었다.",
+   "blank": "mistakenly"
   }
  ],
  "w|mister": [
@@ -93231,6 +93483,20 @@
    "blank": "movie"
   }
  ],
+ "w|mow": [
+  {
+   "text": "I mow the lawn every Saturday.",
+   "en": "I mow the lawn every Saturday.",
+   "ko": "나는 토요일마다 잔디를 깎는다.",
+   "blank": "mow"
+  },
+  {
+   "text": "Could you mow the grass for us?",
+   "en": "Could you mow the grass for us?",
+   "ko": "잔디 좀 깎아 주시겠어요?",
+   "blank": "mow"
+  }
+ ],
  "w|mower": [
   {
    "text": "I borrowed a mower from my neighbor.",
@@ -93423,6 +93689,20 @@
    "en": "She has multiple jobs to support her family.",
    "ko": "그녀는 가족을 부양하려고 여러 가지 일을 하고 있어.",
    "blank": "multiple"
+  }
+ ],
+ "w|multiplication": [
+  {
+   "text": "The children are learning multiplication.",
+   "en": "The children are learning multiplication.",
+   "ko": "아이들은 곱셈을 배우고 있다.",
+   "blank": "multiplication"
+  },
+  {
+   "text": "He is good at multiplication.",
+   "en": "He is good at multiplication.",
+   "ko": "그는 곱셈을 잘한다.",
+   "blank": "multiplication"
   }
  ],
  "w|multiplier": [
@@ -95397,6 +95677,20 @@
    "blank": "newspaper"
   }
  ],
+ "w|newsroom": [
+  {
+   "text": "The newsroom was busy all night.",
+   "en": "The newsroom was busy all night.",
+   "ko": "보도국은 밤새 바빴다.",
+   "blank": "newsroom"
+  },
+  {
+   "text": "She works in the newsroom of a local paper.",
+   "en": "She works in the newsroom of a local paper.",
+   "ko": "그녀는 지역 신문사 편집실에서 일한다.",
+   "blank": "newsroom"
+  }
+ ],
  "w|newsstand": [
   {
    "text": "I buy gum at the newsstand.",
@@ -95757,6 +96051,20 @@
    "ko": "제 사무실은 아홉째 층에 있어요.",
    "blank": "ninth",
    "src": "made"
+  }
+ ],
+ "w|nip": [
+  {
+   "text": "The puppy may nip your fingers.",
+   "en": "The puppy may nip your fingers.",
+   "ko": "강아지가 손가락을 살짝 물 수 있어요.",
+   "blank": "nip"
+  },
+  {
+   "text": "Crabs can nip your toes.",
+   "en": "Crabs can nip your toes.",
+   "ko": "게가 발가락을 집을 수 있다.",
+   "blank": "nip"
   }
  ],
  "w|nipple": [
@@ -102086,6 +102394,20 @@
    "src": "made"
   }
  ],
+ "w|overreact": [
+  {
+   "text": "Please don't overreact to one bad review.",
+   "en": "Please don't overreact to one bad review.",
+   "ko": "나쁜 후기 하나에 너무 민감하게 굴지 마세요.",
+   "blank": "overreact"
+  },
+  {
+   "text": "I tend to overreact when I am tired.",
+   "en": "I tend to overreact when I am tired.",
+   "ko": "나는 피곤하면 지나치게 반응하는 편이다.",
+   "blank": "overreact"
+  }
+ ],
  "w|override": [
   {
    "text": "You can override the automatic settings if you want.",
@@ -107363,6 +107685,20 @@
    "blank": "plank"
   }
  ],
+ "w|plankton": [
+  {
+   "text": "Many whales eat plankton.",
+   "en": "Many whales eat plankton.",
+   "ko": "많은 고래가 플랑크톤을 먹는다.",
+   "blank": "plankton"
+  },
+  {
+   "text": "The plankton in the sea glows at night.",
+   "en": "The plankton in the sea glows at night.",
+   "ko": "바다의 플랑크톤은 밤에 빛난다.",
+   "blank": "plankton"
+  }
+ ],
  "w|planner": [
   {
    "text": "I use a planner to keep track of my schedule.",
@@ -108573,6 +108909,20 @@
    "en": "Politics can be a tricky subject among friends.",
    "ko": "정치는 친구들 사이에서 까다로운 주제가 될 수 있어.",
    "blank": "Politics"
+  }
+ ],
+ "w|polka": [
+  {
+   "text": "My grandparents love to dance the polka.",
+   "en": "My grandparents love to dance the polka.",
+   "ko": "조부모님은 폴카 추는 것을 정말 좋아하신다.",
+   "blank": "polka"
+  },
+  {
+   "text": "The band played a fast polka.",
+   "en": "The band played a fast polka.",
+   "ko": "밴드가 빠른 폴카를 연주했다.",
+   "blank": "polka"
   }
  ],
  "w|poll": [
@@ -115399,6 +115749,20 @@
    "src": "made"
   }
  ],
+ "w|raindrop": [
+  {
+   "text": "A raindrop fell on my nose.",
+   "en": "A raindrop fell on my nose.",
+   "ko": "빗방울이 코에 떨어졌다.",
+   "blank": "raindrop"
+  },
+  {
+   "text": "She watched a raindrop slide down the window.",
+   "en": "She watched a raindrop slide down the window.",
+   "ko": "그녀는 빗방울이 창문을 타고 내려가는 것을 보았다.",
+   "blank": "raindrop"
+  }
+ ],
  "w|rainfall": [
   {
    "text": "Heavy rainfall caused flooding in the city.",
@@ -115425,6 +115789,20 @@
    "en": "Many scientists study the rainforest to discover new species.",
    "ko": "많은 과학자들이 새로운 종을 발견하기 위해 열대 우림을 연구해.",
    "blank": "rainforest"
+  }
+ ],
+ "w|rainstorm": [
+  {
+   "text": "We got caught in a rainstorm.",
+   "en": "We got caught in a rainstorm.",
+   "ko": "우리는 폭우를 만났다.",
+   "blank": "rainstorm"
+  },
+  {
+   "text": "The rainstorm flooded the streets.",
+   "en": "The rainstorm flooded the streets.",
+   "ko": "폭우로 거리가 물에 잠겼다.",
+   "blank": "rainstorm"
   }
  ],
  "w|rainy": [
@@ -117473,6 +117851,20 @@
    "ko": "그 사람은 부엌을 완전히 다시 디자인했어요.",
    "blank": "redesigned",
    "src": "made"
+  }
+ ],
+ "w|redo": [
+  {
+   "text": "I have to redo my homework.",
+   "en": "I have to redo my homework.",
+   "ko": "숙제를 다시 해야 해.",
+   "blank": "redo"
+  },
+  {
+   "text": "They want to redo the kitchen next year.",
+   "en": "They want to redo the kitchen next year.",
+   "ko": "그들은 내년에 부엌을 다시 꾸미고 싶어 한다.",
+   "blank": "redo"
   }
  ],
  "w|reduce": [
@@ -122096,6 +122488,20 @@
    "blank": "rightly"
   }
  ],
+ "w|righty": [
+  {
+   "text": "I am a righty, but I eat with my left hand.",
+   "en": "I am a righty, but I eat with my left hand.",
+   "ko": "나는 오른손잡이지만 밥은 왼손으로 먹는다.",
+   "blank": "righty"
+  },
+  {
+   "text": "The team needs a righty who can pitch.",
+   "en": "The team needs a righty who can pitch.",
+   "ko": "그 팀은 공을 던질 오른손잡이가 필요하다.",
+   "blank": "righty"
+  }
+ ],
  "w|rigid": [
   {
    "text": "The new rules are too rigid.",
@@ -122169,6 +122575,20 @@
    "ko": "시험 도중에 그 사람의 벨 소리가 울렸어요.",
    "blank": "ringtone",
    "src": "made"
+  }
+ ],
+ "w|rink": [
+  {
+   "text": "Let's meet at the rink after school.",
+   "en": "Let's meet at the rink after school.",
+   "ko": "학교 끝나고 스케이트장에서 만나자.",
+   "blank": "rink"
+  },
+  {
+   "text": "The ice rink opens in November.",
+   "en": "The ice rink opens in November.",
+   "ko": "아이스 스케이트장은 11월에 문을 연다.",
+   "blank": "rink"
   }
  ],
  "w|rinse": [
@@ -126065,6 +126485,20 @@
    "en": "They searched for hidden treasure on the island.",
    "ko": "그들은 섬에서 숨겨진 보물을 찾았어.",
    "blank": "searched for"
+  }
+ ],
+ "w|seasick": [
+  {
+   "text": "I always get seasick on boats.",
+   "en": "I always get seasick on boats.",
+   "ko": "나는 배를 타면 늘 뱃멀미를 한다.",
+   "blank": "seasick"
+  },
+  {
+   "text": "She felt seasick after an hour.",
+   "en": "She felt seasick after an hour.",
+   "ko": "그녀는 한 시간 뒤에 뱃멀미를 느꼈다.",
+   "blank": "seasick"
   }
  ],
  "w|seaside": [
@@ -135091,6 +135525,20 @@
    "src": "made"
   }
  ],
+ "w|spotlight": [
+  {
+   "text": "The singer stepped into the spotlight.",
+   "en": "The singer stepped into the spotlight.",
+   "ko": "가수가 조명 속으로 걸어 나왔다.",
+   "blank": "spotlight"
+  },
+  {
+   "text": "He does not like being in the spotlight.",
+   "en": "He does not like being in the spotlight.",
+   "ko": "그는 주목받는 것을 좋아하지 않는다.",
+   "blank": "spotlight"
+  }
+ ],
  "w|spouse": [
   {
    "text": "He introduced his spouse at the party.",
@@ -139289,6 +139737,20 @@
    "blank": "sugar"
   }
  ],
+ "w|sugarcoat": [
+  {
+   "text": "Don't sugarcoat the bad news.",
+   "en": "Don't sugarcoat the bad news.",
+   "ko": "나쁜 소식을 좋게 포장하지 마세요.",
+   "blank": "sugarcoat"
+  },
+  {
+   "text": "I won't sugarcoat it, the test was hard.",
+   "en": "I won't sugarcoat it, the test was hard.",
+   "ko": "솔직히 말할게, 시험은 어려웠어.",
+   "blank": "sugarcoat"
+  }
+ ],
  "w|sugary": [
   {
    "text": "Cut down on sugary drinks.",
@@ -141643,6 +142105,20 @@
    "en": "He tried to tackle his opponent during the game.",
    "ko": "그는 경기 중에 상대를 태클하려고 했다.",
    "blank": "tackle"
+  }
+ ],
+ "w|tacky": [
+  {
+   "text": "Is this shirt too tacky for dinner?",
+   "en": "Is this shirt too tacky for dinner?",
+   "ko": "이 셔츠는 저녁 자리에 너무 촌스러운가요?",
+   "blank": "tacky"
+  },
+  {
+   "text": "They sell tacky souvenirs by the beach.",
+   "en": "They sell tacky souvenirs by the beach.",
+   "ko": "해변 근처에서 촌스러운 기념품을 판다.",
+   "blank": "tacky"
   }
  ],
  "w|taco": [
@@ -146556,6 +147032,20 @@
    "blank": "tip"
   }
  ],
+ "w|tiptoe": [
+  {
+   "text": "We had to tiptoe past the baby's room.",
+   "en": "We had to tiptoe past the baby's room.",
+   "ko": "우리는 아기 방을 까치발로 지나가야 했다.",
+   "blank": "tiptoe"
+  },
+  {
+   "text": "Please tiptoe, everyone is asleep.",
+   "en": "Please tiptoe, everyone is asleep.",
+   "ko": "모두 자고 있으니 살금살금 걸어 주세요.",
+   "blank": "tiptoe"
+  }
+ ],
  "w|tire": [
   {
    "text": "My back tire is flat, so I need a ride home.",
@@ -147343,6 +147833,20 @@
    "ko": "공구함은 싱크대 아래에 있어요.",
    "blank": "toolbox",
    "src": "made"
+  }
+ ],
+ "w|toot": [
+  {
+   "text": "Toot the horn when you arrive.",
+   "en": "Toot the horn when you arrive.",
+   "ko": "도착하면 경적을 울려 주세요.",
+   "blank": "Toot"
+  },
+  {
+   "text": "The trains toot as they pass the village.",
+   "en": "The trains toot as they pass the village.",
+   "ko": "기차는 마을을 지날 때 기적을 울린다.",
+   "blank": "toot"
   }
  ],
  "w|tooth": [
@@ -149285,6 +149789,20 @@
    "blank": "trolley"
   }
  ],
+ "w|trombone": [
+  {
+   "text": "My brother plays the trombone.",
+   "en": "My brother plays the trombone.",
+   "ko": "우리 형은 트롬본을 연주한다.",
+   "blank": "trombone"
+  },
+  {
+   "text": "The trombone was louder than the piano.",
+   "en": "The trombone was louder than the piano.",
+   "ko": "트롬본이 피아노보다 소리가 컸다.",
+   "blank": "trombone"
+  }
+ ],
  "w|troop": [
   {
    "text": "A troop of scouts marched through the park.",
@@ -149368,6 +149886,20 @@
    "en": "If you need help, don’t be afraid to ask for trouble.",
    "ko": "도움이 필요하면 문제를 말하는 걸 두려워하지 마.",
    "blank": "trouble"
+  }
+ ],
+ "w|troublemaker": [
+  {
+   "text": "He was a troublemaker in school.",
+   "en": "He was a troublemaker in school.",
+   "ko": "그는 학교에서 말썽꾼이었다.",
+   "blank": "troublemaker"
+  },
+  {
+   "text": "Every class has one troublemaker.",
+   "en": "Every class has one troublemaker.",
+   "ko": "어느 반에나 말썽꾼이 하나씩 있다.",
+   "blank": "troublemaker"
   }
  ],
  "w|troublesome": [
@@ -151955,6 +152487,20 @@
    "blank": "Unfortunately"
   }
  ],
+ "w|unfriendly": [
+  {
+   "text": "The waiter was unfriendly to us.",
+   "en": "The waiter was unfriendly to us.",
+   "ko": "그 종업원은 우리에게 불친절했다.",
+   "blank": "unfriendly"
+  },
+  {
+   "text": "Why is she so unfriendly today?",
+   "en": "Why is she so unfriendly today?",
+   "ko": "그녀는 오늘 왜 이렇게 쌀쌀맞아?",
+   "blank": "unfriendly"
+  }
+ ],
  "w|ungrateful": [
   {
    "text": "He sounded ungrateful when he complained.",
@@ -152073,6 +152619,20 @@
    "src": "made"
   }
  ],
+ "w|unimportant": [
+  {
+   "text": "The color is unimportant to me.",
+   "en": "The color is unimportant to me.",
+   "ko": "나한테 색깔은 중요하지 않아.",
+   "blank": "unimportant"
+  },
+  {
+   "text": "We wasted an hour on unimportant details.",
+   "en": "We wasted an hour on unimportant details.",
+   "ko": "우리는 중요하지 않은 세부 사항에 한 시간을 낭비했다.",
+   "blank": "unimportant"
+  }
+ ],
  "w|unintelligible": [
   {
    "text": "His handwriting is unintelligible.",
@@ -152102,6 +152662,20 @@
    "ko": "본의 아니게 그 사람 마음을 상하게 했어요.",
    "blank": "unintentionally",
    "src": "made"
+  }
+ ],
+ "w|uninvited": [
+  {
+   "text": "An uninvited guest came to the party.",
+   "en": "An uninvited guest came to the party.",
+   "ko": "초대받지 않은 손님이 파티에 왔다.",
+   "blank": "uninvited"
+  },
+  {
+   "text": "He showed up uninvited and stayed for hours.",
+   "en": "He showed up uninvited and stayed for hours.",
+   "ko": "그는 부르지도 않았는데 나타나 몇 시간을 있었다.",
+   "blank": "uninvited"
   }
  ],
  "w|union": [
@@ -152655,6 +153229,34 @@
    "en": "His behavior can be unpredictable at times.",
    "ko": "그의 행동은 때때로 예측할 수 없다.",
    "blank": "unpredictable"
+  }
+ ],
+ "w|unproductive": [
+  {
+   "text": "The meeting was long and unproductive.",
+   "en": "The meeting was long and unproductive.",
+   "ko": "회의는 길고 성과가 없었다.",
+   "blank": "unproductive"
+  },
+  {
+   "text": "I feel unproductive when I work at home.",
+   "en": "I feel unproductive when I work at home.",
+   "ko": "집에서 일하면 능률이 안 오르는 느낌이다.",
+   "blank": "unproductive"
+  }
+ ],
+ "w|unprofessional": [
+  {
+   "text": "It is unprofessional to be late for meetings.",
+   "en": "It is unprofessional to be late for meetings.",
+   "ko": "회의에 늦는 것은 프로답지 않다.",
+   "blank": "unprofessional"
+  },
+  {
+   "text": "His email sounded unprofessional.",
+   "en": "His email sounded unprofessional.",
+   "ko": "그의 이메일은 프로답지 않게 들렸다.",
+   "blank": "unprofessional"
   }
  ],
  "w|unprompted": [
@@ -158493,6 +159095,34 @@
    "src": "made"
   }
  ],
+ "w|whiteness": [
+  {
+   "text": "The whiteness of the snow hurt my eyes.",
+   "en": "The whiteness of the snow hurt my eyes.",
+   "ko": "눈이 너무 하얘서 눈이 아팠다.",
+   "blank": "whiteness"
+  },
+  {
+   "text": "This soap keeps the whiteness of your shirts.",
+   "en": "This soap keeps the whiteness of your shirts.",
+   "ko": "이 비누는 셔츠의 흰색을 지켜 준다.",
+   "blank": "whiteness"
+  }
+ ],
+ "w|whitewash": [
+  {
+   "text": "The company tried to whitewash its mistakes.",
+   "en": "The company tried to whitewash its mistakes.",
+   "ko": "그 회사는 잘못을 덮으려고 했다.",
+   "blank": "whitewash"
+  },
+  {
+   "text": "We will whitewash the fence this weekend.",
+   "en": "We will whitewash the fence this weekend.",
+   "ko": "이번 주말에 울타리를 하얗게 칠할 거예요.",
+   "blank": "whitewash"
+  }
+ ],
  "w|who": [
   {
    "text": "Who are you talking to?",
@@ -158780,6 +159410,20 @@
    "en": "The actor changed his appearance with a wig.",
    "ko": "그 배우는 가발로 외모를 바꿨어.",
    "blank": "wig"
+  }
+ ],
+ "w|wiggle": [
+  {
+   "text": "Can you wiggle your toes?",
+   "en": "Can you wiggle your toes?",
+   "ko": "발가락을 꼼지락거릴 수 있어요?",
+   "blank": "wiggle"
+  },
+  {
+   "text": "The puppy likes to wiggle under the blanket.",
+   "en": "The puppy likes to wiggle under the blanket.",
+   "ko": "강아지는 이불 밑에서 꼼지락거리기를 좋아한다.",
+   "blank": "wiggle"
   }
  ],
  "w|wigwam": [
@@ -159271,6 +159915,20 @@
    "blank": "wish"
   }
  ],
+ "w|wishy-washy": [
+  {
+   "text": "Don't give me a wishy-washy answer.",
+   "en": "Don't give me a wishy-washy answer.",
+   "ko": "흐지부지하게 대답하지 마.",
+   "blank": "wishy-washy"
+  },
+  {
+   "text": "He is too wishy-washy to lead the team.",
+   "en": "He is too wishy-washy to lead the team.",
+   "ko": "그는 팀을 이끌기에는 너무 우유부단하다.",
+   "blank": "wishy-washy"
+  }
+ ],
  "w|wit": [
   {
    "text": "She is loved for her wit and her kindness.",
@@ -159760,6 +160418,20 @@
    "src": "made"
   }
  ],
+ "w|woodwork": [
+  {
+   "text": "The old house has beautiful woodwork.",
+   "en": "The old house has beautiful woodwork.",
+   "ko": "그 오래된 집은 나무 장식이 아름답다.",
+   "blank": "woodwork"
+  },
+  {
+   "text": "He teaches woodwork at the high school.",
+   "en": "He teaches woodwork at the high school.",
+   "ko": "그는 고등학교에서 목공을 가르친다.",
+   "blank": "woodwork"
+  }
+ ],
  "w|woody": [
   {
    "text": "The stem is hard and woody.",
@@ -160030,6 +160702,20 @@
    "en": "This workshop will teach you new skills.",
    "ko": "이 워크숍은 새로운 기술을 가르쳐 줄 것이다.",
    "blank": "workshop"
+  }
+ ],
+ "w|workspace": [
+  {
+   "text": "I keep my workspace clean.",
+   "en": "I keep my workspace clean.",
+   "ko": "나는 작업 공간을 깨끗하게 유지한다.",
+   "blank": "workspace"
+  },
+  {
+   "text": "They rented a shared workspace downtown.",
+   "en": "They rented a shared workspace downtown.",
+   "ko": "그들은 시내에 공유 작업 공간을 빌렸다.",
+   "blank": "workspace"
   }
  ],
  "w|world": [
