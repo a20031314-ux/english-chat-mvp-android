@@ -19,6 +19,7 @@ import { completeChat, extractJson } from "./llm.ts";
 import type { MeteredOp } from "./modelCalls.ts";
 import { drop, gone, LIST, list, NEWS_OPEN, OFF, pieceKey, PROBE, removeNews, SPENT, type Row } from "./newsStore.ts";
 import { getOpenAIClient } from "./openai.ts";
+import { growWords } from "./wordGrow.ts";
 
 /** 시험으로 만드는 수(newsStore.ts NEWS_OPEN). */
 const TRIAL = 10;
@@ -233,6 +234,23 @@ export async function makeNews(count: Meter): Promise<Made> {
     return { stopped: "no candidates" };
   } finally {
     if (!NEWS_OPEN) await kvSetJson(SPENT, spent);
+    await kvDelete(["news:v1:lock"]);
+  }
+}
+
+/** 기사 하나의 새 낱말을 사전에 더한다(wordGrow.ts) — 아직 안 본 기사 가운데 새것부터. 못 했으면 다음 번에 다시. */
+export async function growNews(meter: Meter): Promise<{ from: string; grown: string[] } | null> {
+  if (await kvGetJson(OFF)) return null;
+  const row = (await list()).find((one) => !one.grown);
+  if (!row || !(await kvSetJsonIfAbsent("news:v1:lock", 1, 330))) return null;
+  try {
+    const pieces = await Promise.all(row.work.parts.map((_, index) => kvGetJson<Piece>(pieceKey(`${row.work.id}-${index + 1}`))));
+    if (pieces.some((one) => !one)) return null;
+    const grown = await growWords(pieces.flatMap((one) => one!.ps.flat()), meter);
+    if (!grown) return null;
+    await kvSetJson(LIST, (await list()).map((one) => (one.gv === row.gv ? { ...one, grown } : one)));
+    return { from: row.work.id, grown };
+  } finally {
     await kvDelete(["news:v1:lock"]);
   }
 }

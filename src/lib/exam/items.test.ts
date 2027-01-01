@@ -5,7 +5,7 @@ import { readyGroups } from "./kit.ts";
 import { ITEM_GROUPS, isChoice, isOrder, isWords, itemsOf, lastSolved, lineOf, pickItem, questionOf, setOf, setsOf, unitOf, type ItemExam, filled, placeInSet, textsOf, type ExamItem } from "./items.ts";
 import { pieces, plain } from "./notes.ts";
 import { loadBank } from "../curriculum/vocabBank.ts";
-import { ladderFor } from "../curriculum/stages/index.ts";
+import { grammarBook } from "../curriculum/grammarBook/en.ts";
 
 const EXAMS: ItemExam[] = ["toeic", "toefl"];
 /** 이름표와 근거를 찾을 글 — 꾸밈 표시를 뺀 것. */
@@ -81,7 +81,7 @@ test("문장 만들기 — 앞사람 줄이 있음", () => {
 
 test("해설 — 이름표와 근거가 글에 딱 한 번 있고, 짧고, 서로 겹치지 않고, 열쇠가 사전에 있음", async () => {
   const words = new Set((await loadBank("en")).map((one) => `w|${one.w}`));
-  const grammar = new Set(ladderFor("en").stages.flatMap((stage) => stage.grammar.map((_, at) => `g|${stage.order}:${at}`)));
+  const grammar = new Set(grammarBook("en").map((one) => one.key));
   const bad: string[] = [];
   for (const exam of EXAMS)
     for (const item of itemsOf(exam)) {

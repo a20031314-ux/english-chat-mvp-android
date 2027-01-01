@@ -37,7 +37,7 @@ export type TraitBook = Record<string, WordTraits>;
 // JSON 모양 그대로 받으면 타입이 너무 커서 unknown으로 받고 TraitBook으로 본다.
 const BOOKS: Record<string, () => Promise<{ default: unknown }>> = {
   ar: () => import("./word-traits/ar.json"),
-  en: () => import("./word-traits/en.json"),
+  en: () => import("./word-traits/en.json", { with: { type: "json" } }),
   es: () => import("./word-traits/es.json"),
   fr: () => import("./word-traits/fr.json"),
   hi: () => import("./word-traits/hi.json"),

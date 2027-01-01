@@ -1,19 +1,21 @@
 import { apiUrl } from "../apiBase.ts";
 import { readAuthToken, readCachedAccount } from "../account/session.ts";
 import { clearSolved, lastSolved, mergeSolved, readSolved, type ItemExam } from "./items.ts";
-import { onExamRecords, readMarks, tellExamRecords, writeMarks } from "./marks.ts";
+import { markRecords, onExamRecords, readMarks, tellExamRecords, writeMarks } from "./marks.ts";
 import { clearScripts, loadScripts, mergeScripts } from "./opic/scripts.ts";
 import { clearAttempts, forAccount, loadAttempts, mergeAttempts } from "./opic/store.ts";
 import { clearScenes, mergePlace, placeRows } from "../scenes/scenes.ts";
 import { clearReading, mergeReading, readingRows } from "../reading/reading.ts";
+import { clearStudied, mergeStudied, studiedRows } from "../studied.ts";
 import { clearVocabulary, mergeVocabulary, vocabularyRows } from "../vocabulary.ts";
 import { clearTutors, loadTutors, mergeTutors } from "../tutors/myTutors.ts";
 import { clearProgress, mergeProgress, readProgress } from "./mastery.ts";
 import { clearWords, mergeWords, wordRows } from "./words.ts";
-import { RECORD_LIMITS, type RecordIndex, type RecordRow, type RecordsAnswer, type RecordsRequest } from "./records.ts";
+import { bringStudied } from "./studiedBefore.ts";
+import { isStudiedKey, RECORD_LIMITS, type RecordIndex, type RecordRow, type RecordsAnswer, type RecordsRequest } from "./records.ts";
 
 /**
- * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제와 목표 범위에서 익힌 정도와 단어, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 회화에서 본 영상, 읽기에서 읽던 자리와 읽은 글, 저장한 단어, 내 튜터.
+ * 로그인했으면 이 폰의 기록을 계정과 맞춘다 — 토익·토플에서 푼 문제와 목표 범위에서 익힌 정도와 단어, 오픽 결과(말한 답의 글과 분석), 내 스크립트, 영상 회화에서 본 영상, 읽기에서 읽던 자리와 읽은 글, 저장한 단어, 내 튜터, 한 번 학습한 것과 때.
  * 녹음은 보내지 않는다. 로그인하지 않으면 아무것도 보내지 않는다.
  */
 const EXAMS: readonly ItemExam[] = ["toeic", "toefl"];
@@ -39,6 +41,7 @@ async function localRows(): Promise<Map<string, RecordRow>> {
   for (const [key, value] of [...placeRows(), ...readingRows()]) add(key, markOf(key, 1), value);
   for (const [key, one] of vocabularyRows()) add(key, markOf(key, one.createdAt), one);
   for (const one of loadTutors()) add(`t:${one.id}`, markOf(`t:${one.id}`, one.at), one);
+  for (const [key, at, value] of studiedRows()) add(key, markOf(key, at), value);
   return rows;
 }
 
@@ -74,6 +77,10 @@ async function apply(all: readonly RecordRow[]): Promise<void> {
   mergeReading(alive.filter((row) => row.key.startsWith("r:")).map((row) => [row.key, row.value]));
   mergeTutors(values("t:"), ids("t:"));
   mergeVocabulary(values("w:"), gone.filter((key) => key.startsWith("w:")));
+  // 두 벌을 합친 뒤 이 폰에만 있던 것이 있으면 합친 것을 다시 보낸다.
+  markRecords(mergeStudied(alive.filter((row) => isStudiedKey(row.key)).map((row) => [row.key, row.value])));
+  // 학습한 때를 모르던 옛 앱이 보낸 기록에서도.
+  await bringStudied();
 }
 
 /** 계정과 맞추는 이 폰의 기록을 모두 지운다(녹음까지) — 로그아웃·계정 삭제·다른 계정으로 로그인. */
@@ -89,6 +96,7 @@ export async function clearExamRecords(): Promise<void> {
   clearReading();
   clearVocabulary();
   clearTutors();
+  clearStudied();
   writeMarks({ owner: null, rows: {} });
 }
 
@@ -202,7 +210,7 @@ export function watchExamRecords(headers: () => Record<string, string>): () => v
     if (document.visibilityState === "hidden" ? timer !== undefined : Date.now() - last > 60_000) now();
   };
   document.addEventListener("visibilitychange", onVisible);
-  now();
+  void bringStudied().then(now);
   return () => {
     off();
     clearTimeout(timer);

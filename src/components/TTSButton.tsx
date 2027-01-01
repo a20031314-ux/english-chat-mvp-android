@@ -18,10 +18,12 @@ type TTSButtonProps = {
   /** A scene voice (roleplay/voices.ts): lines the app wrote, cached once for everyone. Leave out for anything a learner wrote. */
   voice?: string;
   /** Plays something other than live TTS (e.g. a checked letter-sound file); no prefetch then. */
-  play?: () => Promise<void>;
+  play?: () => Promise<unknown>;
+  /** 끝까지 들었을 때(도중에 멈추면 안 부름). */
+  onHeard?: () => void;
 };
 
-export function TTSButton({ text, className, ariaLabel, lang, voice, play }: TTSButtonProps) {
+export function TTSButton({ text, className, ariaLabel, lang, voice, play, onHeard }: TTSButtonProps) {
   const [busy, setBusy] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const learningLanguage = useLearningLanguageOptional();
@@ -74,7 +76,8 @@ export function TTSButton({ text, className, ariaLabel, lang, voice, play }: TTS
 
     setBusy(true);
     try {
-      await (play ? play() : playTts(trimmed, speechLang, voice));
+      if (play) await play();
+      else if (await playTts(trimmed, speechLang, voice)) onHeard?.();
     } catch (error) {
       console.error("TTS failed:", error);
     } finally {

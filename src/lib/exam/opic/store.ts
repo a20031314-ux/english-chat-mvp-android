@@ -4,6 +4,7 @@ import type { DrillPick } from "./drill.ts";
 import type { Relevel } from "./mock.ts";
 import type { Recording } from "./recorder.ts";
 import { markRecords } from "../marks.ts";
+import { noteAllStudied } from "../../studied.ts";
 
 /**
  * 오픽 기록 — 이 폰에(IndexedDB), 로그인했으면 답의 글과 분석은 계정에도(../sync.ts). 녹음은 받아쓸 때만 서버로 가고 이 폰에만 남는다.
@@ -124,7 +125,14 @@ async function trim(): Promise<string[]> {
 
 const keyOf = (id: string) => `a:${id}`;
 
+/** 답한 문항과 끝낸 회차 — 지난 기록에서도 같은 꼴로 가져온다(../studiedBefore.ts). */
+export const studiedIn = (attempt: Attempt) => [
+  ...attempt.answers.filter((answer) => answer.heard || answer.recording).map((answer) => ({ kind: "item" as const, id: `opic:${answer.question.id}`, at: attempt.at })),
+  ...(attempt.mock?.set ? [{ kind: "mock" as const, id: `opic:${attempt.mock.set}`, at: attempt.at }] : []),
+];
+
 export async function saveAttempt(attempt: Attempt): Promise<void> {
+  noteAllStudied(studiedIn(attempt));
   await change([attempt], []);
   markRecords([keyOf(attempt.id)], (await trim()).map(keyOf));
 }

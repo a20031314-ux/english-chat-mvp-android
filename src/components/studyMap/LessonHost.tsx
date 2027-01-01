@@ -10,6 +10,8 @@ import { isFrameExpression } from "@/lib/curriculum/expressionDeck";
 import { onAppIntent, takeAppIntent, type AppIntents } from "@/lib/appIntents";
 import type { UICopy } from "@/lib/copy";
 import { wordQuizOpen } from "@/lib/exams";
+import { grammarCard } from "@/lib/curriculum/grammarBook/en";
+import { noteOpened } from "@/lib/curriculum/learned";
 import { frameById } from "@/lib/curriculum/frames";
 import { streakOf } from "@/lib/curriculum/nextStudy";
 import { readQuizLog } from "@/lib/curriculum/quizLogStore";
@@ -32,6 +34,10 @@ export function LessonHost({ ui, locale }: { ui: UICopy; locale: string }) {
   }, []);
   useEffect(() => {
     noteSpot({ lesson: open ? { language: open.language, key: open.key } : undefined });
+  }, [open]);
+  // 어디서 열었든 카드 하나를 연 것은 찾아본 것이자 한 번 학습한 것(curriculum/learned.ts).
+  useEffect(() => {
+    if (open) noteOpened(open.language, open.key);
   }, [open]);
   // 표현 카드가 아직 없으면 예전 수업으로(그 표현 열쇠만, 닫으면 다시 카드부터).
   const [noCard, setNoCard] = useState<string | null>(null);
@@ -69,7 +75,8 @@ export function LessonHost({ ui, locale }: { ui: UICopy; locale: string }) {
     if (!key.startsWith("e|") && !key.startsWith("g|")) return null;
     // 문법 칸 이름(앱 언어 — 수업이 오기 전 머리에).
     const grammar = key.startsWith("g|") ? ladderFor(language)?.stages.find((one) => one.order === stage)?.grammar[Number(key.split(":")[1])] : undefined;
-    const title = grammar ? glossFor(grammar.name, locale) : undefined;
+    const name = grammar?.name ?? grammarCard(language, key)?.name;
+    const title = name ? glossFor(name, locale) : undefined;
     return <FrameLesson key={key} ui={ui} locale={locale} language={language} subject={{ key, kind: key.startsWith("e|") ? "expression" : "grammar", stage, ...(title ? { title } : {}) }} scene={open.scene} passed={passed} peek={peek} onClose={close} />;
   })();
   return <LayerAboveContext.Provider value={Boolean(open.above)}>{shown}</LayerAboveContext.Provider>;

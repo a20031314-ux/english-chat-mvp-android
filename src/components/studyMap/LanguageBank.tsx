@@ -6,6 +6,7 @@ import type { UICopy } from "@/lib/copy";
 import { DictionaryBody } from "@/components/studyMap/Dictionary";
 import { loadBank, posGroup, stageOfRank, type BankWord } from "@/lib/curriculum/vocabBank";
 import { ladderFor } from "@/lib/curriculum/stages/index";
+import { topicNames } from "@/lib/curriculum/topicNames";
 import { glossFor } from "@/lib/curriculum/stageScripts";
 import { openLesson } from "@/lib/appIntents";
 import { LETTERS_OPEN_EVENT, takeLettersOpen } from "@/lib/curriculum/lettersOpen";
@@ -162,10 +163,7 @@ export function LanguageBank({
   const kindName: Record<Kind, string> = { word: ui.partVocab, expr: ui.partExpression, gram: ui.partGrammar };
   const levels = (kind: Kind) => (kind === "word" ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5]);
   const lvName = (lv: number) => (lv === 6 ? ui.lbExtended : String(lv));
-  const topicName: Record<string, string> = {
-    people: ui.topicPeople, food: ui.topicFood, home: ui.topicHome, work: ui.topicWork, health: ui.topicHealth, travel: ui.topicTravel, shopping: ui.topicShopping,
-    time: ui.topicTime, feelings: ui.topicFeelings, actions: ui.topicActions, describing: ui.topicDescribing, nature: ui.topicNature, society: ui.topicSociety, function: ui.topicFunction,
-  };
+  const topicName: Record<string, string> = topicNames(ui);
   const posName: Record<string, string> = { noun: ui.posNoun, verb: ui.posVerb, adj: ui.posAdj, adv: ui.posAdv, function: ui.posFunction };
   const rowOf = (kind: Kind, one: Item) => (kind === "word" ? (view.axis === "pos" ? items.posOf.get(one.word ?? "") ?? "function" : one.group) : String(one.lv));
   const openItem = (kind: Kind, one: Item) => {
