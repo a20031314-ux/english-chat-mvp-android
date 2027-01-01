@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
+import { LineIcon } from "@/components/Controls";
 import { CloseButton, ExamFrame, NextButton, PlainButton } from "@/components/exam/opic/ExamParts";
 import type { UICopy } from "@/lib/copy";
 import { MAX_ANSWER_S, recordAnswer, type AnswerRecorder, type Recording } from "@/lib/exam/opic/recorder";
@@ -23,7 +24,7 @@ export const EXAM_SPEECH = "en-US";
 
 type Phase = "ready" | "playing" | "recording" | "nomic";
 
-export function QuestionScreen({ ui, text, n, total, title, onNext, onClose, note, endAt }: { ui: UICopy; text: string; n?: number; total?: number; title: string; onNext: (recording: Recording | null, timeUp?: boolean) => void; onClose: () => void; note?: ReactNode; /** 시험이 끝나는 시각 — 되면 하던 답을 여기까지로 넘긴다. */ endAt?: number }) {
+export function QuestionScreen({ ui, text, n, total, title, onNext, onClose, note, endAt, level }: { /** 제목 옆의 난이도 — 연습만. */ level?: ReactNode; ui: UICopy; text: string; n?: number; total?: number; title: string; onNext: (recording: Recording | null, timeUp?: boolean) => void; onClose: () => void; note?: ReactNode; /** 시험이 끝나는 시각 — 되면 하던 답을 여기까지로 넘긴다. */ endAt?: number }) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [failed, setFailed] = useState(false);
   const [plays, setPlays] = useState(0);
@@ -98,7 +99,6 @@ export function QuestionScreen({ ui, text, n, total, title, onNext, onClose, not
   const over = recording && clock.answered >= MAX_ANSWER_S;
   // 길이를 미리 알 수 없어 글자 수로 어림한다 — 끝나기 전에 꽉 차지 않게.
   const playedPart = recording ? 1 : phase === "playing" ? Math.min(0.95, clock.played / Math.max(3, text.length / 15)) : 0;
-  const mouthOpen = phase === "playing" && plays > 0 && Math.round(clock.played * 4) % 2 === 1;
 
   const next = async (timeUp = false) => {
     if (leaving.current) return;
@@ -121,7 +121,7 @@ export function QuestionScreen({ ui, text, n, total, title, onNext, onClose, not
   return (
     <ExamFrame
       title={title}
-      right={<CloseButton label={ui.opicQuit} onClick={onClose} />}
+      right={<div className="flex items-center gap-1">{level}<CloseButton label={ui.opicQuit} onClick={onClose} /></div>}
       progress={n && total ? n / total : undefined}
       footer={<NextButton disabled={!canNext} onClick={() => void next()} />}
     >
@@ -137,10 +137,12 @@ export function QuestionScreen({ ui, text, n, total, title, onNext, onClose, not
           ))}
         </ol>
       ) : null}
-      <div className="flex h-72 gap-2.5">
-        <div className="min-w-0 flex-1 overflow-hidden rounded-lg border border-exam-line">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mouthOpen ? "/exam/interviewer-open.svg" : "/exam/interviewer.svg"} alt="" className="size-full object-cover" />
+      <div className="flex h-40 gap-2.5">
+        {/* 질문이 나오는 동안은 스피커, 그 밖은 마이크 — 녹음 중에만 빨강. */}
+        <div aria-hidden data-exam-icon={phase === "playing" ? "sound" : "mic"} className="flex min-w-0 flex-1 items-center justify-center">
+          <span className={`grid size-28 place-items-center rounded-full ${recording && !over ? "bg-bad text-exam-ink" : phase === "playing" ? "animate-pulse bg-exam-navy text-exam-paper motion-reduce:animate-none" : "text-exam-ink"}`}>
+            <LineIcon name={phase === "playing" ? "sound" : "mic"} className="size-14" />
+          </span>
         </div>
         <div aria-hidden className="flex w-3.5 shrink-0 flex-col justify-end overflow-hidden rounded-lg border border-exam-edge bg-exam-paper">
           <div data-exam-level className="bg-exam-level" style={{ height: `${Math.round(clock.level * 100)}%` }} />
