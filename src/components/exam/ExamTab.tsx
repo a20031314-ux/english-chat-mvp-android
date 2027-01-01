@@ -1,22 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ACT_BUTTON, CALL_BUTTON, LineIcon, MenuCard, MenuCards, type LineIconName } from "@/components/Controls";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { LEARNED_TEXT, LearnedMark, LineIcon, type LineIconName } from "@/components/Controls";
 import { GoalScreen } from "@/components/exam/GoalScreen";
+import { ItemList } from "@/components/exam/ItemList";
 import { ItemPast, ItemPractice, itemNext } from "@/components/exam/ItemPractice";
 import { opicKit } from "@/components/exam/opic/OpicExam";
+import { ItemFace, OpicFace } from "@/components/exam/QuestionFace";
 import { TypeMap } from "@/components/exam/TypeMap";
-import { usePremium } from "@/contexts/PremiumContext";
 import type { Locale, UICopy } from "@/lib/copy";
-import { ITEM_GROUPS, type ItemExam } from "@/lib/exam/items";
+import { ITEM_GROUPS, itemsOf, type ItemExam } from "@/lib/exam/items";
 import { readyGroups, typeName, type ExamKit, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 import { onExamRecords } from "@/lib/exam/marks";
 import { GOALS, goalScore } from "@/lib/exam/points";
 import { EXAMS, type ExamId } from "@/lib/exams";
+import { readGoals, subscribeGoals } from "@/lib/home/goals";
+import { useStudied } from "@/lib/useStudied";
 
 /**
- * 시험 탭 — 첫 화면의 카드로 시험을 고르면, 그 시험의 화면에 지금 풀 문제 · 목표 범위(TOEIC) · 유형별 학습 · 스크립트(오픽) · 실전 모의고사 · 기록.
- * 시험마다 다른 것은 lib/exam/kit.ts ExamKit 하나로 받는다. 이 첫 화면과 모의고사에는 광고가 없다.
+ * 시험 탭 — 시험을 골라 학습하는 곳. 한 화면에 시험마다 이름 · 다음 문제의 첫 화면 · 그 시험의 기능 칸(사용자 2027-01-01 "각 시험 제목- 해당시험의 기능구성이 보이게").
+ * 첫 체크에서 고른 시험이 먼저. 시험마다 다른 것은 lib/exam/kit.ts ExamKit 하나로 받는다. 기록은 MY에 있다.
  */
 
 const itemKit = (exam: ItemExam): ExamKit => ({
@@ -28,6 +31,9 @@ const itemKit = (exam: ItemExam): ExamKit => ({
     },
   },
   next: async () => itemNext(exam),
+  List: function List(props) {
+    return <ItemList exam={exam} {...props} />;
+  },
   Practice: function Practice(props) {
     return <ItemPractice exam={exam} {...props} />;
   },
@@ -42,102 +48,92 @@ export const KITS: Partial<Record<ExamId, ExamKit>> = {
   toeic: itemKit("toeic"),
   toefl: itemKit("toefl"),
 };
-const isOpen = (id: ExamId) => Boolean(KITS[id] && EXAMS.find((exam) => exam.id === id)?.ready);
 
-type Screen = { at: "practice"; itemId?: string; typeId?: string } | { at: "goal" } | { at: "types" } | { at: "study" } | { at: "mock" } | { at: "past" };
+type Screen = { at: "practice"; itemId?: string; typeId?: string; back?: Screen } | { at: "goal" } | { at: "types" } | { at: "list"; typeId: string } | { at: "study" } | { at: "mock" };
 
-const CARD: Record<ExamId, { icon: LineIconName; tone: "sky" | "violet" | "orange" }> = {
-  opic: { icon: "mic", tone: "sky" },
-  toeic: { icon: "work", tone: "violet" },
-  toefl: { icon: "book", tone: "orange" },
-};
-
-/** 첫 화면은 시험마다 큰 카드 하나(사용자 2026-12-31), 누르면 그 시험의 화면. */
 export function ExamTab({ ui, locale }: { ui: UICopy; locale: Locale }) {
-  const [exam, setExam] = useState<ExamId | null>(null);
-  const kit = exam && isOpen(exam) ? KITS[exam] : undefined;
-  const name = (id: ExamId) => ui[EXAMS.find((one) => one.id === id)!.name] as string;
+  const goals = useSyncExternalStore(subscribeGoals, readGoals, () => null);
+  const mine = goals?.exams.map((one) => one.id) ?? [];
+  const exams = EXAMS.filter((one) => one.ready && KITS[one.id]).sort((a, b) => Number(mine.includes(b.id)) - Number(mine.includes(a.id)));
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-y-auto px-2">
-      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-4 pt-2">
-        {exam && kit ? (
-          <>
-            <header className="flex min-h-13 items-center pb-1">
-              <button type="button" data-exam-back aria-label={ui.guideClose} title={ui.guideClose} onClick={() => setExam(null)} className="grid size-11 shrink-0 place-items-center text-ink">
-                <LineIcon name="back" />
-              </button>
-              <h1 className="text-heading font-bold text-ink">{name(exam)}</h1>
-            </header>
-            <ExamHome key={exam} kit={kit} ui={ui} locale={locale} />
-          </>
-        ) : (
-          <>
-            <h1 className="sr-only">{ui.examTitle}</h1>
-            <div className="grid grid-cols-3 gap-3">
-              {EXAMS.filter((one) => isOpen(one.id)).map((one) => (
-                <MenuCard key={one.id} data-exam={one.id} size="square" {...CARD[one.id]} label={name(one.id)} onClick={() => setExam(one.id)} />
-              ))}
-            </div>
-          </>
-        )}
+    <div className="h-full min-h-0 overflow-y-auto px-2">
+      <h1 className="sr-only">{ui.examTitle}</h1>
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-8 pb-8 pt-2">
+        {exams.map((one) => <ExamPart key={one.id} id={one.id} name={ui[one.name] as string} kit={KITS[one.id]!} ui={ui} locale={locale} />)}
       </div>
     </div>
   );
 }
 
-function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Locale }) {
+function ExamPart({ id, name, kit, ui, locale }: { id: ExamId; name: string; kit: ExamKit; ui: UICopy; locale: Locale }) {
   const [screen, setScreen] = useState<Screen | null>(null);
   const [next, setNext] = useState<ExamNext | null>(null);
+  const [scripts, setScripts] = useState(0);
   // 처음과 전체 화면을 닫을 때마다 다음 문제를 다시 고른다.
   const home = screen === null;
-  // 계정에서 기록이 들어오면 다음 문제와 기록를 다시 읽는다.
+  // 계정에서 기록이 들어오면 다음 문제를 다시 고른다.
   const [arrived, setArrived] = useState(0);
   useEffect(() => onExamRecords((event) => (event === "synced" ? setArrived((n) => n + 1) : undefined)), []);
   useEffect(() => {
     if (!home) return;
     let gone = false;
-    void kit.next().then((one) => {
-      if (!gone) setNext(one);
-    });
+    void kit.next().then((one) => gone || setNext(one));
     return () => {
       gone = true;
     };
   }, [kit, home, arrived]);
+  useEffect(() => {
+    let gone = false;
+    void kit.amounts?.scripts().then((n) => gone || setScripts(n));
+    return () => {
+      gone = true;
+    };
+  }, [kit]);
+  const studied = useStudied();
+  const seen = Boolean(next && studied("item", `${id}:${next.itemId}`));
 
   const props: ExamScreen = { ui, locale, onClose: () => setScreen(null) };
-  const { goal, Practice, Pick, Mock, Study, Past } = kit;
-  const { isPremium } = usePremium();
-  const locked = Boolean(kit.locks) && !isPremium;
-  const back = screen?.at === "practice" && screen.typeId ? () => setScreen({ at: "types" }) : props.onClose;
+  const { goal, List, Practice, Pick, Mock, Study, amounts } = kit;
+  const groups = readyGroups(kit.groups);
+  const item = id === "opic" ? undefined : itemsOf(id).find((one) => one.id === next?.itemId);
+  const count = (text: string, n: number) => (n ? text.replace("{n}", String(n)) : "");
+  const cells = [
+    ...(goal ? [<Cell key="goal" mark="goal" icon="flag" tone="text-menu-orange" label={ui.examGoal.replace("{n}", String(goal.score()))} onClick={() => setScreen({ at: "goal" })} />] : []),
+    <Cell key="types" mark="types" icon="types" tone="text-menu-violet" label={ui.examTypes} amount={count(ui.examTypesN, groups.flatMap((group) => group.types).length)} onClick={() => setScreen({ at: "types" })} />,
+    ...(Study ? [<Cell key="study" mark="study" icon="script" tone="text-menu-sky" label={ui.examStudy} amount={count(ui.examScriptsN, scripts)} onClick={() => setScreen({ at: "study" })} />] : []),
+    ...(Mock ? [<Cell key="mock" mark="mock" icon="mock" tone="text-menu-orange" label={ui.examMock} amount={count(ui.examMocksN, amounts?.mocks ?? 0)} onClick={() => setScreen({ at: "mock" })} />] : []),
+  ];
   return (
-    <>
-      <MenuCards>
-        {next ? (
-          <button
-            type="button"
-            data-exam-next={next.itemId}
-            onClick={() => setScreen({ at: "practice", itemId: next.itemId })}
-            className="flex max-h-80 w-full shrink-0 grow flex-col gap-3 rounded-2xl bg-surface-raised p-5 text-start"
-          >
-            <span className={next.text ? "max-w-full truncate text-note text-slate-400" : "text-heading font-semibold text-ink"}>{ui.examItemOf.replace("{type}", typeName(kit.groups, next.typeId, locale))}</span>
-            {next.text ? <span lang="en" dir="ltr" className="line-clamp-4 whitespace-pre-line text-title font-semibold leading-relaxed text-ink">{next.text}</span> : null}
-            <span className={`mt-auto ${next.text === undefined ? CALL_BUTTON : ACT_BUTTON}`}>{next.text === undefined ? ui.examListen : ui.lessonToQuiz}</span>
-          </button>
-        ) : null}
-        {goal ? <MenuCard data-exam-row="goal" icon="flag" tone="orange" label={ui.examGoal.replace("{n}", String(goal.score()))} onClick={() => setScreen({ at: "goal" })} /> : null}
-        <MenuCard data-exam-row="types" icon="types" tone="sky" label={ui.examTypes} onClick={() => setScreen({ at: "types" })} />
-        {Study ? <MenuCard data-exam-row="study" icon="script" tone="violet" label={ui.examStudy} onClick={() => setScreen({ at: "study" })} /> : null}
-        {/* 모의고사 화면이 있는 시험에만 생긴다. */}
-        {Mock ? <MenuCard data-exam-row="mock" icon="mock" tone="orange" label={ui.examMock} locked={locked} onClick={() => setScreen({ at: "mock" })} /> : null}
-        <MenuCard data-exam-row="past" icon="record" tone="gray" size="small" label={ui.examPast} onClick={() => setScreen({ at: "past" })} />
-      </MenuCards>
+    <section data-exam={id} className="flex flex-col gap-3">
+      <h2 className="px-2 text-focus font-bold text-ink">{name}</h2>
+      {next ? (
+        <button type="button" data-exam-next={next.itemId} onClick={() => setScreen({ at: "practice", itemId: next.itemId })} className="flex w-full flex-col gap-4 rounded-2xl bg-surface-raised p-5 text-start hover:bg-white/10">
+          <span className="flex items-center gap-2">
+            {seen ? <LearnedMark small label={ui.learnedMark} /> : null}
+            <span dir="auto" className={`text-chat font-bold ${seen ? LEARNED_TEXT : "text-info"}`}>{typeName(kit.groups, next.typeId, locale)}</span>
+          </span>
+          {id !== "opic" && item ? <ItemFace exam={id} item={item} /> : <OpicFace />}
+        </button>
+      ) : null}
+      <div className={`grid gap-3 ${cells.length === 3 ? "grid-cols-3" : cells.length === 2 ? "grid-cols-2" : ""}`}>{cells}</div>
       {screen?.at === "goal" && goal ? <goal.Screen {...props} /> : null}
       {screen?.at === "types" && Pick ? <Pick {...props} /> : null}
-      {screen?.at === "types" && !Pick ? <TypeMap {...props} groups={readyGroups(kit.groups)} onPick={(typeId) => setScreen({ at: "practice", typeId })} /> : null}
-      {screen?.at === "practice" ? <Practice {...props} itemId={screen.itemId} typeId={screen.typeId} onClose={back} /> : null}
+      {screen?.at === "types" && !Pick ? <TypeMap {...props} groups={groups} onPick={(typeId) => setScreen({ at: "list", typeId })} /> : null}
+      {screen?.at === "list" && List ? <List {...props} typeId={screen.typeId} onPick={(itemId) => setScreen({ at: "practice", itemId, typeId: screen.typeId, back: screen })} onClose={() => setScreen({ at: "types" })} /> : null}
+      {screen?.at === "practice" ? <Practice {...props} itemId={screen.itemId} typeId={screen.typeId} onClose={() => setScreen(screen.back ?? null)} /> : null}
       {screen?.at === "study" && Study ? <Study {...props} /> : null}
       {screen?.at === "mock" && Mock ? <Mock {...props} /> : null}
-      {screen?.at === "past" ? <Past {...props} /> : null}
-    </>
+    </section>
+  );
+}
+
+/** 시험 하나의 기능 칸 — 아이콘 · 이름 · 몇 개인지(사용자 2027-01-01 "문제몇개, 모의고사 등등이 보이게"). 유료면 모서리에 자물쇠. */
+function Cell({ mark, icon, tone, label, amount, onClick }: { mark: string; icon: LineIconName; tone: string; label: ReactNode; amount?: string; onClick: () => void }) {
+  return (
+    <button type="button" data-exam-row={mark} onClick={onClick} className="flex min-h-28 flex-col items-center justify-center gap-1 rounded-2xl bg-surface-raised px-2 py-3 text-center hover:bg-white/10">
+      <LineIcon name={icon} className={`mb-1 size-8 ${tone}`} />
+      <span dir="auto" className="text-chat font-bold text-ink">{label}</span>
+      {amount ? <span dir="auto" className="text-note text-slate-400">{amount}</span> : null}
+    </button>
   );
 }

@@ -21,7 +21,7 @@ export type VideoPlayerHandle = {
   playSegment: (start: number, end: number) => void;
 };
 
-type YtPlayer = {
+export type YtPlayer = {
   playVideo: () => void;
   pauseVideo: () => void;
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
@@ -57,7 +57,7 @@ declare global {
 
 let youtubeApiPromise: Promise<void> | null = null;
 
-function loadYouTubeApi(): Promise<void> {
+export function loadYouTubeApi(): Promise<void> {
   if (typeof window === "undefined") return Promise.reject();
   if (window.YT?.Player) return Promise.resolve();
   if (youtubeApiPromise) return youtubeApiPromise;

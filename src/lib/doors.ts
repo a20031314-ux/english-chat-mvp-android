@@ -80,7 +80,7 @@ const GROUP_CALL: Door = {
       live: "지금 열린 방 {rooms}개 · {people}명이 함께하는 중",
       liveEmpty: "지금은 열린 방이 없어요. 첫 방을 열어 보세요.",
       privacy: "개인정보 처리방침",
-      operator: "languagebank가 운영해요",
+      operator: "영어공부가 운영해요",
     },
     en: {
       title: "Moyeo — group voice calls with people worldwide, language exchange rooms",
@@ -97,7 +97,7 @@ const GROUP_CALL: Door = {
       live: "{rooms} rooms open now · {people} people talking",
       liveEmpty: "No rooms are open right now. Open the first one.",
       privacy: "Privacy policy",
-      operator: "Run by languagebank",
+      operator: "Run by 영어공부",
     },
     es: {
       title: "Moyeo — llamadas grupales con gente de todo el mundo, salas de intercambio",
@@ -114,7 +114,7 @@ const GROUP_CALL: Door = {
       live: "{rooms} salas abiertas · {people} personas hablando",
       liveEmpty: "Ahora no hay salas abiertas. Abre la primera.",
       privacy: "Política de privacidad",
-      operator: "Gestionado por languagebank",
+      operator: "Gestionado por 영어공부",
     },
     ja: {
       title: "Moyeo — 世界の人とグループ通話、言語交換の音声ルーム",
@@ -131,7 +131,7 @@ const GROUP_CALL: Door = {
       live: "いま開いているルーム {rooms} · {people}人が参加中",
       liveEmpty: "いまは開いているルームがありません。最初のルームを開いてみましょう。",
       privacy: "プライバシーポリシー",
-      operator: "運営: languagebank",
+      operator: "運営: 영어공부",
     },
     zh: {
       title: "Moyeo — 和世界各地的人群聊语音，语言交换语音房",
@@ -148,7 +148,7 @@ const GROUP_CALL: Door = {
       live: "当前开放 {rooms} 个房间 · {people} 人在聊",
       liveEmpty: "现在没有开放的房间。来开第一个吧。",
       privacy: "隐私政策",
-      operator: "由 languagebank 运营",
+      operator: "由 영어공부 运营",
     },
     vi: {
       title: "Moyeo — gọi nhóm với người khắp thế giới, phòng trao đổi ngôn ngữ",
@@ -165,7 +165,7 @@ const GROUP_CALL: Door = {
       live: "{rooms} phòng đang mở · {people} người đang trò chuyện",
       liveEmpty: "Hiện chưa có phòng nào mở. Hãy mở phòng đầu tiên.",
       privacy: "Chính sách quyền riêng tư",
-      operator: "Vận hành bởi languagebank",
+      operator: "Vận hành bởi 영어공부",
     },
     fr: {
       title: "Moyeo — appels de groupe avec des gens du monde entier, salons d’échange linguistique",
@@ -182,7 +182,7 @@ const GROUP_CALL: Door = {
       live: "{rooms} salons ouverts · {people} personnes en discussion",
       liveEmpty: "Aucun salon ouvert pour l’instant. Ouvrez le premier.",
       privacy: "Politique de confidentialité",
-      operator: "Géré par languagebank",
+      operator: "Géré par 영어공부",
     },
     it: {
       title: "Moyeo — chiamate di gruppo con persone da tutto il mondo, stanze di scambio linguistico",
@@ -199,7 +199,7 @@ const GROUP_CALL: Door = {
       live: "{rooms} stanze aperte · {people} persone in chiamata",
       liveEmpty: "Ora non ci sono stanze aperte. Apri la prima.",
       privacy: "Informativa sulla privacy",
-      operator: "Gestito da languagebank",
+      operator: "Gestito da 영어공부",
     },
     pt: {
       title: "Moyeo — chamadas em grupo com pessoas do mundo todo, salas de intercâmbio de idiomas",
@@ -216,7 +216,7 @@ const GROUP_CALL: Door = {
       live: "{rooms} salas abertas · {people} pessoas conversando",
       liveEmpty: "Nenhuma sala aberta agora. Abra a primeira.",
       privacy: "Política de privacidade",
-      operator: "Mantido por languagebank",
+      operator: "Mantido por 영어공부",
     },
     ru: {
       title: "Moyeo — групповые звонки с людьми со всего мира, комнаты языкового обмена",
@@ -233,7 +233,7 @@ const GROUP_CALL: Door = {
       live: "Открыто комнат: {rooms} · общаются {people}",
       liveEmpty: "Сейчас нет открытых комнат. Откройте первую.",
       privacy: "Политика конфиденциальности",
-      operator: "Работает на languagebank",
+      operator: "Работает на 영어공부",
     },
     id: {
       title: "Moyeo — telepon grup dengan orang dari seluruh dunia, ruang tukar bahasa",
@@ -250,7 +250,7 @@ const GROUP_CALL: Door = {
       live: "{rooms} ruang terbuka · {people} orang mengobrol",
       liveEmpty: "Belum ada ruang yang terbuka. Buka yang pertama.",
       privacy: "Kebijakan privasi",
-      operator: "Dikelola oleh languagebank",
+      operator: "Dikelola oleh 영어공부",
     },
     ar: {
       title: "Moyeo — مكالمات جماعية مع أشخاص من حول العالم، غرف تبادل لغوي",
@@ -267,7 +267,7 @@ const GROUP_CALL: Door = {
       live: "{rooms} غرف مفتوحة الآن · {people} يتحدثون",
       liveEmpty: "لا توجد غرف مفتوحة الآن. افتح أول غرفة.",
       privacy: "سياسة الخصوصية",
-      operator: "تديره languagebank",
+      operator: "تديره 영어공부",
     },
     th: {
       title: "Moyeo — โทรกลุ่มกับคนทั่วโลก ห้องแลกเปลี่ยนภาษา",
@@ -284,7 +284,7 @@ const GROUP_CALL: Door = {
       live: "เปิดอยู่ {rooms} ห้อง · {people} คนกำลังคุย",
       liveEmpty: "ตอนนี้ยังไม่มีห้องเปิด ลองเปิดห้องแรกดู",
       privacy: "นโยบายความเป็นส่วนตัว",
-      operator: "ดำเนินการโดย languagebank",
+      operator: "ดำเนินการโดย 영어공부",
     },
     hi: {
       title: "Moyeo — दुनिया भर के लोगों से ग्रुप कॉल, भाषा अदला-बदली के वॉइस रूम",
@@ -301,7 +301,7 @@ const GROUP_CALL: Door = {
       live: "अभी {rooms} रूम खुले · {people} लोग बात कर रहे",
       liveEmpty: "अभी कोई रूम खुला नहीं है। पहला रूम खोलें।",
       privacy: "गोपनीयता नीति",
-      operator: "languagebank द्वारा संचालित",
+      operator: "영어공부 द्वारा संचालित",
     },
   },
 };
@@ -337,7 +337,7 @@ const RANDOM_CHAT: Door = {
       live: "지금 {people}명이 접속 중",
       liveEmpty: "지금 접속한 사람이 적어요. 먼저 들어와 기다려 보세요.",
       privacy: "개인정보 처리방침",
-      operator: "languagebank가 운영해요",
+      operator: "영어공부가 운영해요",
     },
     en: {
       title: "Pingo — 1:1 chat with people abroad, matched by language, not at random",
@@ -354,7 +354,7 @@ const RANDOM_CHAT: Door = {
       live: "{people} people online now",
       liveEmpty: "Few people are online right now. Come in and wait a moment.",
       privacy: "Privacy policy",
-      operator: "Run by languagebank",
+      operator: "Run by 영어공부",
     },
     es: {
       title: "Pingo — chat 1:1 con gente de otros países, por idioma y no al azar",
@@ -371,7 +371,7 @@ const RANDOM_CHAT: Door = {
       live: "{people} personas conectadas ahora",
       liveEmpty: "Ahora hay poca gente conectada. Entra y espera un momento.",
       privacy: "Política de privacidad",
-      operator: "Gestionado por languagebank",
+      operator: "Gestionado por 영어공부",
     },
     ja: {
       title: "Pingo — 海外の人と1対1チャット、ランダムではなく言語で選ぶ",
@@ -388,7 +388,7 @@ const RANDOM_CHAT: Door = {
       live: "いま {people}人がオンライン",
       liveEmpty: "いまオンラインの人が少なめです。先に入って待ってみましょう。",
       privacy: "プライバシーポリシー",
-      operator: "運営: languagebank",
+      operator: "運営: 영어공부",
     },
     zh: {
       title: "Pingo — 和外国人一对一聊天，按语言匹配而不是随机",
@@ -405,7 +405,7 @@ const RANDOM_CHAT: Door = {
       live: "现在有 {people} 人在线",
       liveEmpty: "现在在线的人不多。先进来等一会儿吧。",
       privacy: "隐私政策",
-      operator: "由 languagebank 运营",
+      operator: "由 영어공부 运营",
     },
     vi: {
       title: "Pingo — chat 1:1 với người nước ngoài, ghép theo ngôn ngữ chứ không ngẫu nhiên",
@@ -422,7 +422,7 @@ const RANDOM_CHAT: Door = {
       live: "{people} người đang online",
       liveEmpty: "Hiện ít người online. Vào trước và chờ một chút nhé.",
       privacy: "Chính sách quyền riêng tư",
-      operator: "Vận hành bởi languagebank",
+      operator: "Vận hành bởi 영어공부",
     },
     fr: {
       title: "Pingo — chat 1:1 avec des gens d’autres pays, par langue et non au hasard",
@@ -439,7 +439,7 @@ const RANDOM_CHAT: Door = {
       live: "{people} personnes en ligne",
       liveEmpty: "Peu de monde en ligne pour l’instant. Entrez et patientez un peu.",
       privacy: "Politique de confidentialité",
-      operator: "Géré par languagebank",
+      operator: "Géré par 영어공부",
     },
     it: {
       title: "Pingo — chat 1:1 con persone di altri paesi, per lingua e non a caso",
@@ -456,7 +456,7 @@ const RANDOM_CHAT: Door = {
       live: "{people} persone online ora",
       liveEmpty: "Ora ci sono poche persone online. Entra e aspetta un attimo.",
       privacy: "Informativa sulla privacy",
-      operator: "Gestito da languagebank",
+      operator: "Gestito da 영어공부",
     },
     pt: {
       title: "Pingo — chat 1:1 com pessoas de outros países, por idioma e não aleatório",
@@ -473,7 +473,7 @@ const RANDOM_CHAT: Door = {
       live: "{people} pessoas online agora",
       liveEmpty: "Pouca gente online agora. Entre e espere um pouco.",
       privacy: "Política de privacidade",
-      operator: "Mantido por languagebank",
+      operator: "Mantido por 영어공부",
     },
     ru: {
       title: "Pingo — чат 1:1 с людьми из других стран, по языку, а не наугад",
@@ -490,7 +490,7 @@ const RANDOM_CHAT: Door = {
       live: "Сейчас онлайн: {people}",
       liveEmpty: "Сейчас онлайн мало людей. Заходите и немного подождите.",
       privacy: "Политика конфиденциальности",
-      operator: "Работает на languagebank",
+      operator: "Работает на 영어공부",
     },
     id: {
       title: "Pingo — chat 1:1 dengan orang luar negeri, dicocokkan lewat bahasa, bukan acak",
@@ -507,7 +507,7 @@ const RANDOM_CHAT: Door = {
       live: "{people} orang online sekarang",
       liveEmpty: "Sedang sedikit yang online. Masuk dulu dan tunggu sebentar.",
       privacy: "Kebijakan privasi",
-      operator: "Dikelola oleh languagebank",
+      operator: "Dikelola oleh 영어공부",
     },
     ar: {
       title: "Pingo — دردشة فردية مع أشخاص من بلدان أخرى، حسب اللغة لا عشوائيًا",
@@ -524,7 +524,7 @@ const RANDOM_CHAT: Door = {
       live: "{people} متصلون الآن",
       liveEmpty: "عدد المتصلين قليل الآن. ادخل وانتظر قليلًا.",
       privacy: "سياسة الخصوصية",
-      operator: "تديره languagebank",
+      operator: "تديره 영어공부",
     },
     th: {
       title: "Pingo — แชท 1:1 กับคนต่างชาติ จับคู่ตามภาษา ไม่ใช่สุ่ม",
@@ -541,7 +541,7 @@ const RANDOM_CHAT: Door = {
       live: "ออนไลน์อยู่ {people} คน",
       liveEmpty: "ตอนนี้คนออนไลน์น้อย เข้ามารอสักครู่ได้เลย",
       privacy: "นโยบายความเป็นส่วนตัว",
-      operator: "ดำเนินการโดย languagebank",
+      operator: "ดำเนินการโดย 영어공부",
     },
     hi: {
       title: "Pingo — दूसरे देशों के लोगों से 1:1 चैट, भाषा से मिलान, रैंडम नहीं",
@@ -558,7 +558,7 @@ const RANDOM_CHAT: Door = {
       live: "अभी {people} लोग ऑनलाइन",
       liveEmpty: "अभी कम लोग ऑनलाइन हैं। आइए और थोड़ा इंतज़ार करें।",
       privacy: "गोपनीयता नीति",
-      operator: "languagebank द्वारा संचालित",
+      operator: "영어공부 द्वारा संचालित",
     },
   },
 };
@@ -594,7 +594,7 @@ const SPIN: Door = {
       live: "지금 {people}명이 접속 중",
       liveEmpty: "지금은 접속한 사람이 적어요. 조금 뒤에 다시 와 보세요.",
       privacy: "개인정보 처리방침",
-      operator: "languagebank가 운영해요",
+      operator: "영어공부가 운영해요",
     },
     en: {
       title: "Spin — random chat and random video calls with verified adults abroad",
@@ -611,7 +611,7 @@ const SPIN: Door = {
       live: "{people} people online now",
       liveEmpty: "Few people are online right now. Come back a little later.",
       privacy: "Privacy policy",
-      operator: "Run by languagebank",
+      operator: "Run by 영어공부",
     },
     es: {
       title: "Spin — chat y videollamadas al azar con adultos verificados de otros países",
@@ -628,7 +628,7 @@ const SPIN: Door = {
       live: "{people} personas conectadas ahora",
       liveEmpty: "Ahora hay poca gente conectada. Vuelve un poco más tarde.",
       privacy: "Política de privacidad",
-      operator: "Operado por languagebank",
+      operator: "Operado por 영어공부",
     },
     ja: {
       title: "Spin — 本人確認した大人とランダムチャット・ランダムビデオ通話",
@@ -645,7 +645,7 @@ const SPIN: Door = {
       live: "いま{people}人がオンライン",
       liveEmpty: "いまオンラインの人が少ないです。少しあとでまた来てください。",
       privacy: "プライバシーポリシー",
-      operator: "languagebank が運営しています",
+      operator: "영어공부 が運営しています",
     },
     zh: {
       title: "Spin — 与已认证的外国成年人随机聊天、随机视频通话",
@@ -662,7 +662,7 @@ const SPIN: Door = {
       live: "现在有{people}人在线",
       liveEmpty: "现在在线的人较少，稍后再来看看。",
       privacy: "隐私政策",
-      operator: "由 languagebank 运营",
+      operator: "由 영어공부 运营",
     },
     vi: {
       title: "Spin — chat và gọi video ngẫu nhiên với người lớn nước ngoài đã xác minh",
@@ -679,7 +679,7 @@ const SPIN: Door = {
       live: "Đang có {people} người trực tuyến",
       liveEmpty: "Hiện ít người trực tuyến. Hãy quay lại sau một chút.",
       privacy: "Chính sách quyền riêng tư",
-      operator: "Do languagebank vận hành",
+      operator: "Do 영어공부 vận hành",
     },
     fr: {
       title: "Spin — discussion et appels vidéo au hasard avec des adultes vérifiés d’autres pays",
@@ -696,7 +696,7 @@ const SPIN: Door = {
       live: "{people} personnes en ligne",
       liveEmpty: "Peu de monde en ligne pour l’instant. Revenez un peu plus tard.",
       privacy: "Politique de confidentialité",
-      operator: "Géré par languagebank",
+      operator: "Géré par 영어공부",
     },
     it: {
       title: "Spin — chat e videochiamate a caso con adulti verificati di altri paesi",
@@ -713,7 +713,7 @@ const SPIN: Door = {
       live: "{people} persone online ora",
       liveEmpty: "Ora ci sono poche persone online. Torna tra poco.",
       privacy: "Informativa sulla privacy",
-      operator: "Gestito da languagebank",
+      operator: "Gestito da 영어공부",
     },
     pt: {
       title: "Spin — chat e videochamadas aleatórias com adultos verificados de outros países",
@@ -730,7 +730,7 @@ const SPIN: Door = {
       live: "{people} pessoas online agora",
       liveEmpty: "Há pouca gente online agora. Volte um pouco mais tarde.",
       privacy: "Política de privacidade",
-      operator: "Operado pela languagebank",
+      operator: "Operado pela 영어공부",
     },
     ru: {
       title: "Spin — случайный чат и видеозвонки с проверенными взрослыми из других стран",
@@ -747,7 +747,7 @@ const SPIN: Door = {
       live: "Сейчас онлайн: {people}",
       liveEmpty: "Сейчас онлайн мало людей. Загляните чуть позже.",
       privacy: "Политика конфиденциальности",
-      operator: "Работает на languagebank",
+      operator: "Работает на 영어공부",
     },
     id: {
       title: "Spin — obrolan dan panggilan video acak dengan orang dewasa terverifikasi dari luar negeri",
@@ -764,7 +764,7 @@ const SPIN: Door = {
       live: "{people} orang sedang online",
       liveEmpty: "Sekarang sedikit yang online. Coba lagi sebentar lagi.",
       privacy: "Kebijakan privasi",
-      operator: "Dikelola oleh languagebank",
+      operator: "Dikelola oleh 영어공부",
     },
     ar: {
       title: "Spin — دردشة ومكالمات فيديو عشوائية مع بالغين موثّقين من بلدان أخرى",
@@ -781,7 +781,7 @@ const SPIN: Door = {
       live: "{people} متصلون الآن",
       liveEmpty: "عدد المتصلين قليل الآن. عُد بعد قليل.",
       privacy: "سياسة الخصوصية",
-      operator: "تديره languagebank",
+      operator: "تديره 영어공부",
     },
     th: {
       title: "Spin — แชตสุ่มและวิดีโอคอลสุ่มกับผู้ใหญ่ต่างชาติที่ยืนยันตัวตนแล้ว",
@@ -798,7 +798,7 @@ const SPIN: Door = {
       live: "ออนไลน์อยู่ {people} คน",
       liveEmpty: "ตอนนี้คนออนไลน์น้อย ลองกลับมาใหม่อีกสักพัก",
       privacy: "นโยบายความเป็นส่วนตัว",
-      operator: "ดำเนินการโดย languagebank",
+      operator: "ดำเนินการโดย 영어공부",
     },
     hi: {
       title: "Spin — सत्यापित विदेशी वयस्कों से रैंडम चैट और रैंडम वीडियो कॉल",
@@ -815,7 +815,7 @@ const SPIN: Door = {
       live: "अभी {people} लोग ऑनलाइन",
       liveEmpty: "अभी कम लोग ऑनलाइन हैं। थोड़ी देर बाद आएँ।",
       privacy: "गोपनीयता नीति",
-      operator: "languagebank द्वारा संचालित",
+      operator: "영어공부 द्वारा संचालित",
     },
   },
 };

@@ -4,7 +4,6 @@ import {
   type LearningLanguageCode,
 } from "./learningLanguages.ts";
 import { markRecords } from "./exam/marks.ts";
-import { listWordSpans } from "./textTokens.ts";
 
 export const VOCABULARY_STORAGE_KEY = "vocabularyEntries";
 export type VocabSense = {
@@ -13,8 +12,8 @@ export type VocabSense = {
   example?: string;
 };
 
-/** 저장할 때 읽던 문장 — 그 단어 카드의 예문. mark = 그 문장에서 그 단어가 있는 자리, from = 어느 글의 몇 번째 문장인지(다시 열 때). */
-export type SavedLine = { text: string; mark?: [number, number]; ko?: string; at: number; from?: { at: "read"; id: string; s: number; title: string } };
+/** 저장할 때 읽던 문장 — 그 단어 카드의 예문. mark = 그 문장에서 그 단어가 있는 자리, from = 어느 글(read)·영상(scene)의 몇 번째 문장인지(다시 열 때). */
+export type SavedLine = { text: string; mark?: [number, number]; ko?: string; at: number; from?: { at: "read" | "scene"; id: string; s: number; title: string } };
 /** 한 단어에 남기는 문장 수 — 넘으면 오래된 것부터 지운다. */
 const LINES_MAX = 5;
 
@@ -142,7 +141,7 @@ function normalizeLines(raw: unknown): SavedLine[] {
         ...(Number.isInteger(start) && Number.isInteger(end) && start! >= 0 && end! > start! && end! <= text.length ? { mark: [start!, end!] as [number, number] } : {}),
         ...(ko ? { ko } : {}),
         at: typeof one?.at === "number" ? one.at : 0,
-        ...(from?.at === "read" && typeof from.id === "string" && Number.isInteger(from.s) && typeof from.title === "string" ? { from: { at: "read" as const, id: from.id, s: from.s, title: from.title } } : {}),
+        ...((from?.at === "read" || from?.at === "scene") && typeof from.id === "string" && Number.isInteger(from.s) && typeof from.title === "string" ? { from: { at: from.at, id: from.id, s: from.s, title: from.title } } : {}),
       },
     ];
   });
@@ -497,45 +496,6 @@ export function isLearnableEnglishWord(token: string): boolean {
     return false;
   }
   return true;
-}
-
-/** Any word or known multi-word phrase that can be tapped to look up. */
-export function isLookupableEnglishWord(token: string): boolean {
-  const cleaned = normalizeVocabHeadword(token);
-  if (cleaned.length < 1) return false;
-  if (/^[\p{L}\p{M}][\p{L}\p{M}'’]*(?:-[\p{L}\p{M}'’]*)*$/u.test(cleaned)) {
-    return true;
-  }
-  // Multi-word phrase (spaces between letter tokens)
-  return /^[\p{L}\p{M}][\p{L}\p{M}'’]*(?:-[\p{L}\p{M}'’]*)?(?:\s+[\p{L}\p{M}][\p{L}\p{M}'’]*(?:-[\p{L}\p{M}'’]*)?)+$/u.test(
-    cleaned,
-  );
-}
-
-function normalizeVocabSpan(value: string) {
-  return value
-    .replace(/\s+/g, " ")
-    .replace(/[。．.!?！？…]+$/u, "")
-    .trim()
-    .toLowerCase();
-}
-
-/** Whole sentences and long clauses are not vocab-book items. */
-export function isSentenceVocabUnit(text: string, contextSentence?: string) {
-  const cleaned = text.replace(/\s+/g, " ").trim();
-  if (!cleaned) return true;
-  const span = normalizeVocabSpan(cleaned);
-  if (
-    contextSentence &&
-    span &&
-    span === normalizeVocabSpan(contextSentence)
-  ) {
-    return true;
-  }
-  const words = listWordSpans(cleaned);
-  if (words.length >= 6) return true;
-  if (words.length >= 4 && /[.!?。．！？…]$/u.test(cleaned)) return true;
-  return false;
 }
 
 export function saveVocabularyWords(

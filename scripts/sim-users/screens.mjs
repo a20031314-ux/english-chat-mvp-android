@@ -413,12 +413,12 @@ const SCENES = [
   },
   {
     id: "feedback",
-    label: "공지·제보 게시판 → 제보하기",
+    label: "제보 → 제보 작성",
     async run({ page, ui, wait }) {
       await page.keyboard.press("Escape").catch(() => undefined);
-      await page.goto(`${BASE}/?screen=chat`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${BASE}/?screen=my`, { waitUntil: "domcontentloaded" });
       await wait(3000);
-      await page.getByRole("button", { name: exactly(ui.noticeBoardTitle) }).first().click();
+      await page.getByRole("button", { name: exactly(ui.noticeReports) }).first().click();
       await page.getByRole("button", { name: exactly(ui.feedbackOpen) }).first().click();
       await wait(2500);
     },
@@ -427,8 +427,10 @@ const SCENES = [
     id: "account",
     label: "프로필 — 내 계정 카드(닉네임·소개·사진)",
     async run({ page, wait, ui }) {
-      await page.goto(`${BASE}/?screen=map`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${BASE}/?screen=my`, { waitUntil: "domcontentloaded" });
       await wait(4000);
+      const gear = page.locator("[data-my-settings-open]");
+      if (await gear.count()) await gear.first().click();
       await page.getByText(ui.accountEdit, { exact: true }).first().scrollIntoViewIfNeeded().catch(() => undefined);
       await page.mouse.wheel(0, -200);
       await wait(800);
@@ -915,7 +917,7 @@ for (const combo of COMBOS) {
       localStorage.setItem("myViewMode.stageShown", "1"); // 장면이 고른 My 보기를 첫 열기 "단계"가 덮지 않게
       localStorage.setItem("appUiLocale", l);
       localStorage.setItem("chatOwnLanguageTipSeen", "1");
-      localStorage.setItem("whatsNewSeenVersion", "999");
+      localStorage.setItem("whatsNewSeenVersion", "999"); localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
       localStorage.setItem("ec_auth_token", token);
       localStorage.setItem("ec_account", JSON.stringify(acct));
       localStorage.setItem("roomsInviteCode", code);

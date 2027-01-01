@@ -1,0 +1,246 @@
+# 영상이 끝난 뒤의 통화 상황 — 영상 id | 상황 이름 | 어떤 자리인지(상대가 누구인지) | 상대의 첫마디
+1-01-1 | 첫인사와 이름 소개 | 모임에서 처음 만난 사람과 인사한다. 상대는 이름을 한 번에 못 알아듣는다. | Hi, I don't think we've met. What's your name?
+1-02-1 | 이웃과 첫인사 | 새로 이사 온 아파트 복도에서 이웃을 만났다. 상대는 같은 층에 산다. | Oh, hi! Did you just move in? Where are you from?
+1-15-1 | 벤치에서 말 걸기 | 점심시간 공원 벤치에서 친구가 같이 앉자고 부른다. | Hey, over here! Come and join us. The weather is so nice today.
+1-15-2 | 친구의 겉모습 설명 | 친구가 공항에서 내 동생을 마중하려고 생김새를 묻는다. | I'm at the airport, but there are so many people. What does your sister look like?
+1-15-3 | 서두르는 동료 안심시키기 | 동료가 점심시간이 끝난 줄 알고 급하게 일어선다. 사실 시간이 남았다. | Oh no, is it one o'clock already? We have to run!
+1-25-1 | 부딪힌 사람과 사과 | 길에서 휴대폰을 보던 사람이 나와 부딪혔다. | Oh! I'm so sorry, I didn't see you. Are you okay?
+1-25-2 | 게임 권유에 답하기 | 친구가 요즘 빠진 휴대폰 게임을 같이 하자고 한다. 나는 시간이 별로 없다. | You have to try this game. It's so much fun! Do you want to play with me?
+1-25-3 | 행운 빌어 주기 | 친구와 내가 같은 날 시험을 본다. 시험장 앞에서 만났다. | Well, this is it. I'm so nervous. Good luck today!
+1-26-1 | 물건 찾기 도움 | 박물관 안내 직원에게 찾는 전시를 묻는다. 직원이 무엇을 찾는지 되묻는다. | Welcome to the museum! Are you looking for something?
+1-26-2 | 이름을 못 물어본 사람 | 행사에서 두 번째로 마주친 사람과 이야기한다. 지난번에 이름을 못 물었다. | Hey, it's you again! Did you have fun last time?
+2-14-1 | 나와 닮은 친구 이야기 | 친구가 나와 가장 친한 사람에 대해 묻는다. | So how did you two become such good friends? What do you have in common?
+2-14-2 | 카페에서 합석 | 붐비는 카페에서 빈자리 하나를 찾았다. 상대가 옆자리에 앉아 있다. | It's so crowded in here today, isn't it?
+2-14-3 | 같은 취미 발견 | 처음 만난 사람과 취미를 이야기하다 서로 같은 것을 찾는다. | So what do you like to do on weekends? I'm really into hiking.
+2-14-4 | 이상하게 구는 친구 걱정 | 둘이 아는 친구가 요즘 이상하게 군다. 다른 친구가 걱정하며 말을 꺼낸다. | Have you noticed anything strange about Ben lately? He's talking to his plants.
+1-05-1 | 집 소개 | 친구가 우리 집에 처음 놀러 왔다. 방마다 무엇을 하는 곳인지 보여 준다. | Wow, so this is your place! Can you show me around?
+1-35-1 | 장보기 나누기 | 저녁 손님을 앞두고 같이 사는 친구와 누가 무엇을 할지 정한다. | Our guests are coming at seven. Who's cooking and who's doing the shopping?
+1-35-2 | 늦게 온 까닭 설명 | 장을 보러 갔다가 늦게 돌아왔다. 같이 사는 친구가 기다리고 있었다. | There you are! What took you so long?
+1-35-3 | 잘못 산 재료 수습 | 재료를 잘못 사 왔는데 손님이 곧 온다. 같이 사는 친구와 해결책을 찾는다. | These are all the wrong ingredients! What are we going to do?
+1-36-1 | 내 계획 설명 | 저녁 준비가 꼬여 친구가 걱정한다. 내게 좋은 생각이 있다. | The oven isn't working and everyone will be here in an hour. Any ideas?
+1-36-2 | 음식 맛 표현 | 친구가 새로 만든 요리를 맛보라고 한다. | Okay, it's my first time making this. Try it and be honest!
+1-44-1 | 나와의 싸움 털어놓기 | 친구가 요즘 건강하게 먹고 있는지 묻는다. 나는 자꾸 간식에 진다. | So, how's the healthy eating going?
+1-44-2 | 식습관 조언 | 친구가 늘 피곤하다며 먹는 것을 이야기한다. 조언해 준다. | I'm so tired these days. I've been living on pizza and coffee.
+1-44-3 | 다툼 말리기 | 두 친구가 여행지를 두고 다툰다. 그중 한 명이 나에게 편을 들어 달라고 한다. | Tell him the beach is better! He never listens to me.
+1-44-4 | 참견 막기 | 말이 많은 친척이 월급과 연애를 캐묻는다. 웃으며 선을 긋는다. | So, how much do you make these days? And are you seeing anyone?
+1-09-1 | 오늘 날씨 묻기 | 여행 간 도시의 친구에게 전화해 날씨를 묻고 입을 옷을 정한다. | Hey! Are you packing? You'll need the right clothes for this weather.
+1-09-2 | 나가기 전 확인 부탁 | 같이 사는 친구가 급하게 출근하려 한다. 잊기 쉬운 것을 알려 준다. | I'm late! Okay, I'm leaving. Did I forget anything?
+1-14-1 | 입을 옷 고민 | 결혼식에 가는데 무엇을 입을지 모르겠다. 옷 잘 입는 친구에게 전화했다. | Hey! The wedding is tonight, right? What are you going to wear?
+1-14-2 | 옷가게에서 다른 것 찾기 | 옷가게에서 입어 본 옷이 크기도 색도 맞지 않는다. 상대는 점원이다. | How does it fit? Do you need a different size?
+1-14-3 | 친구의 도전 부추기기 | 친구가 튀는 모자를 사고 싶은데 망설인다. | I love this red hat, but maybe it's too much. I don't think I can wear it.
+1-17-1 | 영화 약속 잡기 | 친구가 영화를 보자고 전화했다. 무엇을 언제 볼지 정한다. | Hey, do you want to see a movie with me this week?
+1-17-2 | 금요일 저녁 비었는지 묻기 | 친구에게 금요일에 같이 저녁을 먹자고 한다. 친구는 일정이 많다. | Hi! What's up? I was just looking at my calendar.
+1-17-3 | 다른 요일 제안 | 약속한 날에 친구가 못 나온다고 한다. 다른 날을 찾는다. | I'm so sorry, I can't make it on Monday night. Can we change the day?
+1-21-1 | 파티에 같이 가자고 하기 | 혼자 가기 어색한 파티에 친구를 데려가고 싶다. | Hey, what are you doing this Saturday?
+1-21-2 | 파티에서 할 것 정하기 | 파티에서는 모두 무언가를 가져오거나 보여 줘야 한다. 여는 사람이 전화했다. | Everyone has to bring something or do something. What can you do?
+1-21-3 | 파티 음식 장보기 | 파티 음식을 사러 친구와 가게에 왔다. 무엇을 얼마나 살지 정한다. | Okay, ten people are coming. What should we buy first?
+2-10-1 | 점심 약속 거절 | 친구가 오늘 점심을 먹자고 전화했다. 나는 마감이 내일이라 갈 수 없다. | Hey! I'm near your office. Do you want to meet for lunch today?
+2-10-2 | 새로운 것 권하기 | 친구가 주말이 늘 똑같다고 한다. 내가 좋아하는 것을 권한다. | My weekends are so boring. I just stay home and watch TV.
+2-10-3 | 만날 곳과 시간 정하기 | 친구와 전시를 보기로 했다. 전화를 끊기 전에 시간과 장소를 확인한다. | I got the tickets! So when and where should we meet?
+2-27-1 | 식사에 초대하기 | 새 이웃을 이번 주 저녁 식사에 부른다. 이웃은 조금 망설인다. | Oh, hi! I'm still unpacking. I don't know anyone here yet.
+2-27-2 | 이사 전 짐 정리 | 작은 집으로 이사한다. 친구가 짐 줄이는 것을 도와준다. | Wow, you have a lot of stuff! What are we getting rid of first?
+2-27-3 | 자리에서 먼저 일어나기 | 이야기를 좋아하는 이웃집에 잠깐 들렀는데 이제 가야 한다. | And that's only the first story! Would you like some more tea?
+2-27-4 | 놀러 오라고 하기 | 친구와 오랜만에 통화한다. 우리 집에서 편하게 놀자고 한다. | I miss you! We haven't seen each other in so long.
+1-24-1 | 놀라운 하루 이야기 | 친구가 어제 왜 전화를 안 받았는지 묻는다. 어제 아주 놀라운 일이 있었다. | I called you three times yesterday! Where were you?
+1-24-2 | 우리 동네 즐길 거리 | 친구가 내가 사는 곳에 놀러 오고 싶어 한다. 무엇을 할 수 있는지 알려 준다. | I'm thinking of visiting you next month. Is there much to do there?
+1-28-1 | 좋은 소식 맞히기 | 좋은 일이 생겨 친구에게 전화했다. 바로 말하지 않고 맞혀 보게 한다. | Hello? You sound so happy! What happened?
+1-28-2 | 긴장할 때 버릇 | 면접 대기실에서 혼잣말을 하다 옆 사람이 들었다. | Excuse me, are you talking to me?
+1-28-3 | 잘 안된 일 털어놓기 | 친구가 오늘 발표가 어땠는지 묻는다. 잘되지 않았다. | Hey, I've been waiting to hear! How did your presentation go?
+1-38-1 | 여행에서 돌아온 친구 맞이 | 여행에서 막 돌아온 친구를 공항에서 만났다. | Hey! Thank you so much for picking me up. I'm exhausted!
+1-38-2 | 새 도시에서 친구 사귀기 | 새 도시로 이사한 지 얼마 안 된 사람이 친구 사귀는 법을 묻는다. | I moved here last month and I still don't know anyone. Is it hard to make friends here?
+1-38-3 | 내가 사는 곳 추천 | 먼 도시에 사는 친구가 지금 사는 곳에 지쳤다. 이리로 이사 오라고 한다. | I'm so tired of this city. The rent just went up again!
+2-09-1 | 주말 안부 | 월요일 아침 회사에서 동료를 만났다. | Good morning! How was your weekend?
+2-09-2 | 친구가 놓친 행사 이야기 | 친구가 못 온 축제에서 본 것을 신나게 들려준다. | I can't believe I missed the festival. How was it?
+2-09-3 | 장난 해명 | 농담으로 한 말을 친구가 진짜로 믿었다. 장난이었다고 말한다. | Wait, are you really quitting your job to join the circus?
+2-09-4 | 떠나는 친구 배웅 | 친한 친구가 내일 다른 나라로 떠난다. | Well, my flight is tomorrow morning. I can't believe this is our last night.
+1-12-1 | 향수병 털어놓기 | 집을 떠나 산 지 몇 달째다. 친구가 내 표정을 보고 묻는다. | You look a little sad today. Do you want to talk about it?
+1-12-2 | 가족사진 설명 | 친구가 내 휴대폰의 가족사진을 보며 누구인지 묻는다. | Oh, is this your family? Who's this woman in the middle?
+1-12-3 | 들어 준 친구에게 고마움 전하기 | 힘든 이야기를 한참 들어 준 친구와 인사를 나눈다. | I'm glad you told me all that. Do you feel any better?
+1-29-1 | 같이 일 시작하기 | 카페에서 동료와 일하기로 했는데 수다가 길어진다. | And then my neighbor got another cat! Anyway, how are you these days?
+1-29-2 | 어린 시절 이야기 | 친구가 어렸을 때 어떤 아이였는지 묻는다. | I was so shy when I was little. What were you like as a kid?
+1-29-3 | 어릴 적 꿈 이야기 | 친구와 어릴 때 되고 싶었던 것을 이야기한다. | When I was a kid, I wanted to be an astronaut. What was your dream?
+1-29-4 | 가까운 곳으로 안내 | 친구가 이 근처에서 갈 만한 곳을 묻는다. 걸어갈 수 있는 곳을 권한다. | We still have two hours before dinner. Where should we go?
+1-52-1 | 한 해 돌아보기 | 연말에 친구와 올해 있었던 일을 이야기한다. | I can't believe the year is almost over. What was your year like?
+1-52-2 | 오랜만에 만난 선배와 인사 | 몇 년 만에 옛 직장 선배를 우연히 만났다. | Oh my goodness, is that you? It's been years!
+1-52-3 | 소식 듣고 짐작하기 | 친구가 큰 소식이 있다면서 바로 말해 주지 않는다. | I have big news! But you'll have to guess.
+1-52-4 | 큰 변화를 결심한 까닭 | 친구가 내가 왜 직장을 옮겼는지 묻는다. | I heard you left your job! What made you decide to do that?
+2-30-1 | 하고 싶던 일 부추기기 | 친구가 오래 미룬 꿈을 이야기하며 망설인다. | I've always wanted to learn to surf. But I'm probably too old now.
+2-30-2 | 믿기지 않는 말에 되묻기 | 친구가 갑자기 믿기 어려운 계획을 말한다. | Guess what? I sold my car and bought a horse.
+2-30-3 | 무슨 일인지 묻기 | 집에 오니 같이 사는 친구가 거실을 난장판으로 만들어 놓았다. | Oh! You're home early. I can explain!
+1-13-1 | 심심한 오후 보내기 | 할 일이 없는 토요일에 친구에게 전화했다. 둘 다 심심하다. | Hey! I'm so bored. What are you doing?
+1-13-2 | 처음 해 보는 일 설명 | 친구가 전화했는데 나는 지금 평소에 안 하던 것을 하고 있다. | Hi! What's that noise? What are you doing right now?
+1-34-1 | 걱정되는 일 말하기 | 친구와 처음으로 파티를 연다. 잘못될 수 있는 것을 미리 생각한다. | The party is tomorrow! I have a bad feeling. What might go wrong?
+1-34-2 | 도와주고 인사하기 | 무거운 짐을 든 이웃을 도와줬다. 이웃이 고마워한다. | Thank you so much! I could never carry this by myself.
+1-34-3 | 청혼 준비 돕기 | 친구가 오늘 여자 친구에게 청혼하려고 한다. 떨려서 내게 전화했다. | I'm going to ask her tonight. What if she says no?
+1-34-4 | 마음이 통한 순간 | 친구가 내가 먹고 싶던 것을 먼저 말한다. | You know what I want right now? A big bowl of noodles.
+1-51-1 | 까닭 되묻기 | 친구가 갑자기 내 이번 주말 일정을 자세히 묻는다. 왜 묻는지 궁금하다. | So, will you be home on Saturday? All day? Alone?
+1-51-2 | 좋은 습관 권하기 | 친구가 늘 잠을 못 잔다고 한다. 내 좋은 습관을 알려 준다. | I can never fall asleep at night. How do you do it?
+1-51-3 | 목표 이야기 | 친구가 올해 목표가 무엇인지, 잘되고 있는지 묻는다. | So what goal are you working on this year?
+2-15-1 | 천천히 가자고 하기 | 걸음이 아주 빠른 친구와 산을 오른다. 숨이 차다. | Come on, we're almost halfway! You're not tired already, are you?
+2-15-2 | 포기하려는 친구 응원 | 운동을 시작한 친구가 너무 힘들어 그만두려 한다. | Everything hurts. I think I'm going to quit the gym.
+2-15-3 | 진작 말하지 그랬냐고 하기 | 친구가 매주 나와 먹은 음식을 사실 싫어했다고 털어놓는다. | I have to tell you something. I don't actually like spicy food.
+1-37-1 | 가방 주인 찾기 | 카페에 가방이 놓여 있다. 옆 사람에게 묻는다. | Hm? Oh, hi. Did you need something?
+1-37-2 | 길 잃은 마음 나누기 | 처음 온 도시에서 헤매다가 친절한 사람을 만났다. | You look a little lost. Is this your first time here?
+1-37-3 | 도시와 시골 토론 | 친구는 도시가 무조건 좋다고 한다. 나는 생각이 다르다. | The city is better than the country in every way. Don't you think so?
+1-37-4 | 상대 말 인정하기 | 친구와 재택근무가 좋은지 이야기한다. 친구의 말에도 맞는 점이 있다. | I think working from home is lonely. You never see anyone.
+2-04-1 | 다른 관점 말하기 | 친구가 본 영화가 형편없다고 한다. 나는 다르게 봤다. | That movie was terrible! Nothing happened for two hours.
+2-04-2 | 듣고 나서 반대하기 | 동료가 회의를 매일 하자고 한다. 말은 이해하지만 반대한다. | I think we should have a team meeting every single morning.
+2-04-3 | 양보하며 의견 나누기 | 친구와 반려동물을 키울지 이야기한다. 친구의 까닭도 그럴듯하다. | We can't get a dog. Who's going to walk it in the rain?
+2-04-4 | 상대가 옳다고 인정하기 | 길을 두고 다퉜는데 알고 보니 친구 말이 맞았다. | See? I told you we should have turned left!
+1-11-1 | 우체국 길 묻기 | 편지를 부치러 나왔는데 길을 모른다. 상대는 지나가던 동네 사람이다. | Hi there. Can I help you find something?
+1-11-2 | 잠깐 기다려 달라고 하기 | 친구와 걷다가 현금을 뽑아야 한다. 친구는 먼저 가려고 한다. | The ice cream shop is right over there. Let's go!
+1-30-1 | 시장에서 안내받기 | 수산 시장에서 일하는 친구를 만났다. 저녁거리를 찾는다. | Hey, I work here now! You came to the right place. What do you need?
+1-30-2 | 계산하기 | 시장에서 고른 것을 계산한다. 상대는 점원이다. | Okay, that's two pounds of shrimp. Anything else? Cash or credit?
+1-30-3 | 의외의 모습에 놀라기 | 조용한 친구가 숨겨 둔 재주를 말한다. | Did I ever tell you that I can fly a plane?
+1-39-1 | 지겨운 것 하소연 | 친구에게 요즘 지겨운 것을 말한다. 친구가 바꿀 방법을 같이 찾는다. | You look annoyed. What's the matter?
+1-39-2 | 무슨 문제 있는지 묻기 | 친구가 물건을 사 왔는데 표정이 좋지 않다. | Hi. Ugh. I just got back from the store.
+2-21-1 | 비밀 지키기 | 친구가 깜짝 생일 파티 계획을 나에게만 알려 준다. | Can you keep a secret? You can't tell anyone, okay?
+2-21-2 | 가게 둘러보기 | 작은 소품 가게에 들어왔다. 점원이 다가온다. | Welcome! Are you looking for anything special today?
+2-21-3 | 안 쓰는 물건 되살리기 | 친구가 낡은 의자를 버리려고 한다. 새로 쓸 방법을 말해 준다. | I'm throwing this old chair away. It's just trash.
+1-06-1 | 건물 안 길 안내 | 우리 건물에 처음 온 사람이 헬스장을 찾는다. | Excuse me, do you know where the gym is?
+1-06-2 | 같이 하자고 하기 | 나는 지금 산책하러 나간다. 이웃이 할 일이 없어 보인다. | Oh, hey! Where are you going?
+1-10-1 | 집까지 길 알려 주기 | 친구가 우리 집에 오는 길이다. 지하철역에서 전화했다. | Hi! I'm at the station now. How do I get to your place?
+1-47-1 | 도울 일 묻기 | 이웃이 차 보닛을 열고 쩔쩔매고 있다. | Oh, hi. This car! I've been out here for an hour.
+1-47-2 | 고장 난 차 설명 | 차가 시동이 걸리지 않아 정비소에 전화했다. | City Auto Repair, this is Emma. What's going on with your car?
+1-47-3 | 문제 원인 알려 주기 | 친구가 차가 고장 났다며 전화했다. 알고 보니 기름이 없다. | My car just stopped! I don't know what's wrong with it.
+2-20-1 | 좋은 장소 추천 | 친구가 이번 주말에 갈 만한 곳을 묻는다. 요즘 가장 인기 있는 곳을 말해 준다. | I want to do something fun this weekend. Where's the place to be?
+2-20-2 | 차 시승 | 자동차 매장에서 마음에 드는 차를 타 보고 싶다. 상대는 직원이다. | Hi, welcome in! That one's a beauty, isn't it?
+2-20-3 | 무서운 놀이기구 앞에서 | 친구와 롤러코스터 맨 앞자리에 앉았다. 곧 출발한다. | Are you ready? I'm a little scared!
+1-03-1 | 잘못 건 전화 | 친구에게 전화했는데 모르는 사람이 받았다. | Hello? Who is this?
+1-03-2 | 목소리 확인하기 | 오랜만에 친구가 새 번호로 전화했다. | Hello! Guess who! I got a new phone number.
+1-43-1 | 어려운 부탁하기 | 지갑을 잃어버려 시내에 갇혔다. 친구에게 전화해 부탁한다. | Hello? Hey, is everything okay?
+1-43-2 | 거절당하고 인사하기 | 친구에게 차를 태워 달라고 했는데 안 된다고 한다. | I'm so sorry, my car is in the shop. I can't pick you up today.
+2-25-1 | 배터리가 없는 전화 | 배터리가 1퍼센트 남았다. 친구에게 꼭 필요한 말만 전한다. | Hey! I have so much to tell you. Do you have an hour?
+2-25-2 | 단호하게 거절하기 | 친구가 번지점프를 하자고 조른다. 절대 하고 싶지 않다. | I signed us up for bungee jumping! You'll do it, right?
+1-04-1 | 펜 빌리기 | 은행에서 서류를 쓰는데 펜이 없다. 옆 사람에게 빌린다. | Hi. This line is so slow today, isn't it?
+1-04-2 | 물건을 왜 가졌는지 묻기 | 친구가 가방에서 엉뚱한 물건을 계속 꺼낸다. | Hold on, my keys are in here somewhere. Oh, here's my toaster.
+2-16-1 | 찾기 힘든 물건 묻기 | 친구가 예쁜 가게를 찾으려는데 지도에 안 나온다. 내가 아는 곳이다. | I've been walking around for twenty minutes. I can't find the store!
+2-16-2 | 서류 작성 | 병원 접수처에서 서류를 써야 한다. 모르는 칸을 묻는다. 상대는 직원이다. | Hi, is this your first visit? Then please fill out this form.
+2-16-3 | 분실물 신고 | 쇼핑몰에 물건을 두고 왔다. 분실물 센터에 전화한다. | Lost and Found, how can I help you?
+2-19-1 | 조용히 해 달라고 하기 | 영화관에서 옆자리 친구가 계속 말한다. | Oh, I know this actor! He was in that other movie. What was it called?
+2-19-2 | 다 썼는지 묻기 | 회사 복사기를 동료가 오래 쓰고 있다. 나도 급하다. | Oh, hi! Just a few more pages. Well, maybe fifty.
+2-19-3 | 같이 가 달라고 하기 | 혼자 병원에 가기 무섭다. 친구에게 같이 가 달라고 한다. | Hey, you look worried. What's up?
+1-27-1 | 아파서 못 간다고 전화 | 아침에 몸이 아파 상사에게 전화했다. | Good morning! Are you on your way to work?
+1-27-2 | 진료실에서 증상 말하기 | 의사를 만났다. 어디가 어떻게 아픈지 설명한다. | Hello, I'm Dr. Emma. How can I help you today?
+1-27-3 | 다시 전화해 달라고 하기 | 병원에 전화했는데 의사가 지금 바쁘다. 상대는 접수처 직원이다. | Dr. Jones's office. I'm sorry, the doctor is with a patient right now.
+1-42-1 | 다친 까닭 설명 | 팔에 붕대를 감고 출근했다. 동료가 놀라서 묻는다. | Oh no! What happened to your arm?
+1-42-2 | 넘어진 일 설명 | 길에서 넘어져 다쳤다. 약국 직원이 어떻게 된 일인지 묻는다. | Oh dear, your knee is bleeding. What happened?
+1-42-3 | 응급 전화 | 동료가 쓰러졌다. 응급 전화를 걸어 상황과 위치를 알린다. | Emergency services. What's your emergency?
+2-24-1 | 하나만 고르기 | 친구가 둘 중 하나를 고르는 질문을 계속한다. | Okay, would you rather fly or be invisible? You have to choose!
+2-24-2 | 병원에 가라고 권하기 | 친구가 일주일째 기침을 하면서 괜찮다고 한다. | I'm fine, really. It's just a little cough. It's only been a week.
+2-24-3 | 친구 생각 맞히기 | 친구가 생각한 것을 질문해서 맞힌다. | I'm thinking of something. Can you read my mind?
+2-24-4 | 혼자 가겠다고 하기 | 친구가 어디든 따라오려고 한다. 오늘은 혼자 가고 싶다. | You're going shopping? I'll come with you!
+2-29-1 | 내가 너라면 | 친구가 직장을 옮길지 고민한다. 내 생각을 말해 준다. | I got a job offer, but it's in another city. What should I do?
+2-29-2 | 안전 수칙 알려 주기 | 새로 온 동료에게 불이 났을 때 할 일을 알려 준다. | So, if there's a fire, I should just take the elevator down, right?
+2-29-3 | 불났을 때 대처 묻기 | 소방관이 안전 교육을 한다. 궁금한 것을 묻고 배운 것을 확인한다. | Thanks for coming to fire safety day. Any questions so far?
+2-29-4 | 타는 냄새 알아채기 | 집에서 이상한 냄새가 난다. 같이 사는 친구와 확인한다. | Hey, I put something in the oven an hour ago, I think.
+1-50-1 | 오래 해 온 일 말하기 | 모임에서 만난 사람이 내가 오래 해 온 것을 묻는다. | So how long have you been studying English?
+1-50-2 | 늦은 수업에 들어가기 | 수업에 조금 늦었다. 옆자리 학생에게 놓친 것을 묻는다. | Shh, come in, sit here. The teacher just started.
+1-50-3 | 스터디 시작 이끌기 | 스터디 모임을 내가 이끈다. 친구가 계속 딴소리를 한다. | Did you bring snacks? I can't study without snacks.
+1-50-4 | 발표 주제 바로잡기 | 친구가 발표 주제를 잘못 알아듣고 준비했다. 알려 준다. | I'm done! My whole speech is about violins in the city. Good topic, right?
+2-12-1 | 말 나온 김에 화제 돌리기 | 친구와 음식 이야기를 하다가 저녁 약속을 꺼내고 싶다. | I had the best pasta last night. The sauce was amazing!
+2-12-2 | 맞게 찾아왔는지 확인 | 처음 가는 수업에 왔는데 맞는 곳인지 모르겠다. 문을 연 사람이 선생님이다. | Hello! Can I help you?
+2-12-3 | 전혀 아니라고 안심시키기 | 친구가 나에게 폐를 끼친 것 같다고 걱정한다. | I'm sorry I called so late. Did I wake you up?
+2-12-4 | 잠깐 시간 달라고 하기 | 친구가 빨리 나가자고 재촉한다. 아직 준비가 안 됐다. | The taxi is here! Are you ready or not?
+2-13-1 | 함께 힘내서 시작하기 | 친구와 처음으로 달리기 대회에 나왔다. 둘 다 떨린다. | There are so many people here. Can we really do this?
+2-13-2 | 작은 행동 권하기 | 친구가 혼자 해 봐야 환경에 도움이 안 된다고 한다. | Why should I recycle? One person can't change anything.
+2-22-1 | 자세히 말해 달라고 하기 | 친구가 이상한 물건을 만들었다. 무엇인지 물어본다. | Ta-da! I made this all by myself. What do you think?
+2-22-2 | 재미있게 할 방법 찾기 | 지루한 집안일을 해야 하는 친구가 도와 달라고 한다. | I have to clean the whole house today. It's so boring. Help me!
+2-22-3 | 먼저 시작하지 말라고 하기 | 친구와 드라마를 같이 보기로 했는데 내가 늦는다. | Hey, I made popcorn. Where are you? The show is about to start!
+2-22-4 | 쓰는 법 알려 주기 | 부모님 친구가 새 기계를 켜지 못해 전화했다. 알고 보니 전원을 안 꽂았다. | I bought this new lamp, but it won't turn on. Is it broken?
+1-07-1 | 첫 출근 인사 | 새 직장 첫날이다. 상사가 나를 맞는다. | Good morning! You must be our new team member. Welcome!
+1-07-2 | 다시 만난 사람과 인사 | 전에 한 번 만난 사람을 회사에서 봤는데 나를 기억하지 못한다. | Hi. I'm sorry, have we met?
+1-07-3 | 안 풀리는 하루 이야기 | 하루 종일 일이 꼬였다. 동료가 괜찮은지 묻는다. | Hey, are you all right? You look like you need a coffee.
+1-08-1 | 어제 일 사과 | 어제 동료의 일을 방해했다. 오늘 사과한다. | Oh, it's you. I'm a little busy right now.
+1-46-1 | 아침 인사와 깜빡한 생일 | 출근하는 친구를 배웅하다가 오늘이 친구 생일인 것을 깨닫는다. | Okay, I'm off to work! Don't forget about tonight.
+1-46-2 | 동료에게 물건 빌리기 | 바쁜 동료에게 가위를 빌려야 한다. 동료는 물건을 아낀다. | I'm in the middle of something. What do you need?
+1-46-3 | 선물 설명 | 친구에게 직접 만든 이상한 선물을 줬다. 친구가 이것저것 묻는다. | Oh! It's very interesting. What is this part for?
+2-26-1 | 닮은 사람 이야기 | 어제 친구와 똑같이 생긴 사람을 봤다. | Hey! Why are you looking at me like that?
+2-26-2 | 형제자매와 비교 | 친구가 내 형제자매를 처음 만났다. 닮았는지 이야기한다. | I just met your brother! Do people say you look alike?
+2-26-3 | 자리 옮기자고 하기 | 공원에서 놀고 있는데 옆 사람이 시끄럽다고 화를 낸다. 친구와 상의한다. | That man is really angry with us. What should we do?
+2-26-4 | 내가 뭐랬어 | 내 말을 안 듣고 우산을 두고 간 친구가 흠뻑 젖어 왔다. | Don't say it. Don't say anything. I'm soaking wet.
+2-28-1 | 할 일 꼼꼼히 부탁 | 여행 동안 친구가 우리 집을 봐 준다. 꼭 할 일을 알려 준다. | Don't worry about a thing! So what do I need to do while you're away?
+2-28-2 | 네 잘못이 아니라고 위로 | 친구가 팀 경기에서 진 것이 자기 탓이라고 한다. | We lost because of me. I missed the last shot.
+1-22-1 | 휴가 계획 묻기 | 동료와 점심을 먹으며 여름휴가 이야기를 한다. | Summer is almost here! Do you have any plans?
+1-22-2 | 맞장구치기 | 처음 만난 사람과 휴가 취향을 이야기한다. 비슷한 점이 많다. | I love the beach. I could stay there all day.
+1-22-3 | 지금은 안 된다고 하기 | 일하는 중에 친구가 전화해 놀러 가자고 한다. | Hey! It's a beautiful day. Let's go to the beach right now!
+1-41-1 | 회의 들어가기 전 | 곧 내 차례 면담이다. 먼저 끝낸 동료가 분위기를 알려 준다. | Phew, my meeting is over. Isn't yours next?
+1-41-2 | 진지하게 생각해 보라고 하기 | 친구가 재능이 있는데 취미로만 한다. 진지하게 해 보라고 한다. | Oh, this painting? It's nothing. I just do it for fun.
+1-41-3 | 계획 설명 | 프로젝트가 늦어졌다. 내가 세운 계획을 동료에게 설명한다. | We're two weeks behind. Please tell me you have a plan.
+2-01-1 | 소문 가라앉히기 | 동료가 확실하지 않은 소문을 퍼뜨리려 한다. | Did you hear? I think they're closing our office!
+2-01-2 | 새 소식 전하기 | 회사에서 들은 소식을 동료에게 전한다. | You look excited. What's going on?
+2-01-3 | 수고한 동료 칭찬 | 동료가 큰 행사를 혼자 준비해 잘 끝냈다. | Well, it's finally over. I hope everything was okay.
+1-19-1 | 안 좋은 소식에 위로 | 친구가 아끼던 것을 잃었다고 말한다. | I have some bad news. Someone stole my bike last night.
+1-19-2 | 새 일 제안받기 | 상사가 새 일을 맡기려고 한다. 무엇을 언제 시작하는지 묻는다. | I have a new assignment for you. I think you'll be great at it.
+1-19-3 | 아이디어 쏟아 내기 | 회사 행사를 어떻게 할지 동료와 정한다. 나는 생각이 많다. | We need ideas for the office party. Do you have any?
+2-03-1 | 순서 양보 | 친구와 동시에 말을 꺼냈다. | Oh, sorry! We both started talking. What were you going to say?
+2-03-2 | 자주 그런지 묻기 | 친구의 컴퓨터가 갑자기 꺼졌다. 도와주려고 이것저것 묻는다. | Not again! My computer just shut down by itself.
+2-17-1 | 어떤지 물어보기 | 간호사로 일하는 사람을 만났다. 그 일이 어떤지 묻는다. | I just finished a twelve-hour shift. I'm a nurse.
+2-17-2 | 손님 대접 | 집에 손님이 왔다. 편하게 먹고 마시라고 한다. | Thank you for having me! Something smells wonderful.
+2-18-1 | 차례 알려 주기 | 병원 접수처에서 번호를 부른다. 내가 언제 들어가는지 묻는다. | Number twelve, please! Oh, hi. Are you waiting?
+2-18-2 | 정신없는 나날 이야기 | 너무 바빠서 요일도 모르겠다. 친구가 걱정한다. | You look so tired! When did you last sleep?
+2-18-3 | 직접 만들었다고 말하기 | 내가 가져온 쿠키를 동료가 맛있게 먹는다. | Wow, these cookies are so good! Where did you buy them?
+1-18-1 | 다시 해 보겠다고 하기 | 발표 연습에서 실수했다. 상사가 도와준다. | Hmm, you read that a little too fast. What do you think?
+1-18-2 | 사실만 말하기 | 작은 접촉 사고를 봤다. 경찰이 본 것만 말해 달라고 한다. | Thanks for waiting. You saw the accident? Just tell me the facts.
+1-18-3 | 알아들었다고 답하기 | 새 동료에게서 일하는 법을 배운다. 설명을 듣고 확인한다. | Okay, first you log in, then you open this file. Are you with me?
+1-18-4 | 화난 일 말하기 | 누가 내 점심을 먹었다. 동료에게 얼마나 화나는지 말한다. | Uh-oh. I know that face. What happened?
+2-08-1 | 어떻게 됐는지 이야기 | 어제 중요한 발표를 했다. 친구가 어땠는지 묻는다. | So tell me everything! How did it go yesterday?
+2-08-2 | 지역 명물 소개 | 여행자가 우리 지역은 무엇으로 유명한지 묻는다. | This is my first time here. What is this place known for?
+2-08-3 | 의견 묻기 | 친구에게 새로 만든 것을 보여 주고 생각을 묻는다. | Oh, is this your new project? Can I see it?
+2-11-1 | 미리 준비한 일 자랑 | 태풍이 지나간 뒤 친구가 괜찮은지 전화했다. 나는 준비를 잘해 뒀다. | Are you okay? That storm was terrible last night!
+2-11-2 | 혼자 했는지 묻기 | 친구가 가구를 새로 조립했다. 혼자 했는지 묻는다. | Look at my new bookshelf! It took me all weekend.
+2-11-3 | 괜찮을 거라고 안심시키기 | 친구가 내일 첫 비행기를 탄다. 무서워한다. | I've never been on a plane before. What if something goes wrong?
+2-11-4 | 기다려지는 일 이야기 | 다음 달에 친구와 여행을 간다. 기대하는 것을 이야기한다. | Only three more weeks until our trip! What are you most excited about?
+2-11-5 | 떨어진 물건 부탁 | 요리하다가 재료가 떨어졌다. 집에 오는 친구에게 전화한다. | Hey, I'm at the store right now. Do we need anything?
+1-32-1 | 프로그램 소개 | 친구에게 요즘 재미있게 보는 프로그램을 알려 준다. | I need something new to watch. What are you watching these days?
+1-32-2 | 잠깐만 기다려 달라고 하기 | 영상 회의를 시작하려는데 화면이 안 나온다. 상대가 기다린다. | Hello? I can hear you, but I can't see you.
+1-32-3 | 규칙 설명 | 내가 좋아하는 놀이나 운동을 처음 해 보는 친구에게 가르친다. | I've never played this before. How do you play it?
+1-32-4 | 잊지 말라고 하기 | 오늘 밤 친구가 꼭 봐야 할 것이 있다. 친구는 잘 잊는다. | Tonight at eight, right? Or was it nine? I always forget.
+1-33-1 | 한 번 더 해 보기 | 친구가 자전거를 배우다 넘어졌다. 한 번 더 해 보자고 한다. | Ouch! That's the fifth time I fell. I give up.
+1-33-2 | 잘했다고 칭찬 | 친구가 처음으로 대회에 나가 끝까지 해냈다. | I finished! I was almost last, but I finished!
+1-33-3 | 엉뚱한 친구에게 웃어 주기 | 친구가 엉뚱한 아이디어를 진지하게 말한다. | What if we teach dogs to drive? Think about it!
+2-23-1 | 출연 인사 | 나는 라디오 방송에 손님으로 나왔다. 진행자가 맞이한다. | Hello and welcome to the show! We're so happy to have you here.
+2-23-2 | 해도 되는 일인지 묻기 | 친구가 수상한 계획을 말한다. 괜찮은 일인지 묻는다. | I'm going to build a swimming pool on the roof. I didn't ask anyone.
+2-23-3 | 먼저 하라고 양보 | 커피 가게 줄에서 뒷사람이 아주 급해 보인다. | Oh no, my train leaves in five minutes!
+2-23-4 | 늘 해 보고 싶던 일 | 친구가 요리 교실에 같이 가자고 한다. 늘 해 보고 싶던 일이다. | There's a cooking class this weekend. Are you interested?
+1-31-1 | 놀러 가는 친구 배웅 | 친구가 경기를 보러 간다. 어떻게 가는지 묻고 인사한다. | I finally got tickets to the game! I'm leaving now.
+1-31-2 | 아직이라고 답하기 | 여행 전날 친구가 준비됐는지 하나씩 묻는다. 아직 못 한 것이 많다. | Our flight is tomorrow! Did you pack your bag yet?
+1-31-3 | 배우고 싶은 것 말하기 | 친구가 자전거를 아주 잘 탄다. 가르쳐 달라고 한다. | I ride my bike to work every day. Do you ride?
+1-45-1 | 떠날 준비 확인 | 친구와 자동차 여행을 떠난다. 출발 전에 짐을 확인한다. | The car is packed! Are you ready to go?
+1-45-2 | 말도 안 된다고 하기 | 친구가 밤새 쉬지 않고 운전하자고 한다. | Let's drive all night! We don't need to sleep.
+1-45-3 | 보고 싶은 곳 이야기 | 친구와 여행지로 가는 길이다. 무엇이 가장 보고 싶은지 말한다. | We'll be there in an hour! What do you want to see first?
+1-45-4 | 반대로 가고 있을 때 | 친구가 운전하는데 표지판을 보니 반대 방향이다. | Relax, I know exactly where we're going.
+1-45-5 | 도착한 기쁨 나누기 | 긴 여행 끝에 친구와 목적지에 도착했다. | I can see the ocean! Are we really here?
+2-05-1 | 무서운 것 말하기 | 여행사에서 상품을 고른다. 직원이 높은 곳에 가는 여행을 권한다. | Welcome! I have the perfect trip for you: mountain climbing!
+2-05-2 | 더 자세히 묻기 | 여행사 직원이 신기한 상품을 소개한다. 궁금한 것을 묻는다. | We have a brand-new trip this year. It's a hotel under the sea!
+2-05-3 | 받을 만하다고 말하기 | 친구가 상을 받거나 휴가를 가면서 미안해한다. | I booked a week at a nice hotel. Is that too much? I feel a little guilty.
+1-49-1 | 돌아올 시간 정하기 | 동료가 잠깐 나간다. 언제까지 돌아와야 하는지 말한다. | I'm going out for a bit. When do you need me back?
+1-49-2 | 할 수 있다고 응원 | 친구가 곧 무대에 오른다. 너무 떨린다고 전화했다. | I go on stage in five minutes. I can't do this!
+1-49-3 | 잘 안 들리는 통화 | 전화가 자꾸 끊긴다. 다시 말해 달라고 하고 만날 시간을 확인한다. | Hey, I'm on the train, so let's meet at the... hello? Can you hear me?
+1-49-4 | 묻지 말라고 넘기기 | 머리에 나뭇잎이 잔뜩 붙은 채 돌아왔다. 친구가 묻는다. | Wow. Why do you have leaves in your hair?
+2-06-1 | 탈 것 찾기 | 친구와 여행 버스를 기다린다. 어떤 투어인지 이야기한다. | I've never been on a city tour before. Where's our bus?
+2-06-2 | 재미있는 사실 말하기 | 친구가 재미있는 사실을 좋아한다. 내가 아는 것을 들려준다. | Did you know that octopuses have three hearts? Your turn!
+2-06-3 | 팁과 물건 건네기 | 여행 가이드가 아주 친절했다. 고마운 마음을 건넨다. | And that's the end of the tour! Did you enjoy it?
+2-07-1 | 실수한 사람 위로 | 가게 직원이 내 주문을 잘못 가져와 당황했다. | Oh no, I brought you the wrong order. I'm so sorry!
+2-07-2 | 눈앞의 장면 설명 | 전망대에서 친구에게 전화해 보이는 것을 말해 준다. | You're at the top? I'm so jealous! What can you see?
+2-07-3 | 급하게 끊기 | 친구와 통화하는데 버스가 왔다. | So then my boss said, wait, it gets better. Are you still there?
+1-16-1 | 어느 나라에서 왔는지 묻기 | 관광지에서 만난 여행자와 이야기한다. | Hi! Could you take a picture of me, please?
+1-16-2 | 할 줄 아는 언어 이야기 | 여러 나라 사람이 모인 모임에서 만난 사람과 이야기한다. | I grew up in three different countries. How about you?
+1-16-3 | 여행자에게 인사 건네기 | 우리 동네에 온 여행자가 오늘 일정을 이야기한다. | We're going to the old market this afternoon. Is it nice?
+1-23-1 | 시간과 장소 확인 | 친구와 점심 약속이 있다. 몇 시에 어디서 만나는지 헷갈린다. | Hey, are you on your way? I'm getting hungry.
+1-23-2 | 음식 주문 | 식당에서 주문한다. 먹고 싶은 것 하나는 다 떨어졌다. 상대는 직원이다. | Hi, are you ready to order? I'm sorry, we're out of the chicken today.
+1-23-3 | 거스름돈과 다음 주문 | 푸드트럭에서 계산하고 하나 더 사고 싶다. 상대는 주인이다. | Here you go, and here's your change. Anything else?
+1-48-1 | 낯익은 사람에게 말 걸기 | 어디서 본 것 같은 사람을 만났다. | Hi. I'm sorry, you look really familiar.
+1-48-2 | 다른 곳 추천받기 | 관광 안내소에서 갈 곳을 묻는다. 직원이 권한 곳은 이미 가 봤다. | Welcome! Have you been to the art museum? Everyone loves it.
+1-48-3 | 사는 곳 부러워하기 | 바닷가 마을에 사는 사람을 만났다. | Yes, I walk on the beach every morning. It's right outside my door.
+1-20-1 | 새 모습에 대한 솔직한 말 | 친구가 머리를 이상하게 잘랐다. 어떤지 묻는다. | So, I got a haircut! You don't like it, do you?
+1-20-2 | 일자리 찾는 친구 돕기 | 친구가 직장을 잃고 무엇을 할지 모르겠다고 한다. | I lost my job last week. I don't even know where to start.
+1-20-3 | 할 수 있는 일 묻고 답하기 | 직업 상담을 받는다. 상담사가 잘하는 것을 묻는다. | Let's find the right job for you. What can you do well?
+1-20-4 | 꿈을 좇는 친구 이야기 | 둘이 아는 친구가 작가가 되겠다고 한다. 다른 친구와 이야기한다. | Did you hear? Pete wants to be a writer now. Do you think he can do it?
+1-40-1 | 오디션 가기 전 | 곧 중요한 면접을 보러 간다. 친구가 응원해 준다. | Today's the big day! How are you feeling?
+1-40-2 | 맡은 대사 연습 | 연극 오디션을 본다. 감독이 시키는 대로 해 본다. | Okay, you're lost in the woods and you hear something. Now, say your line.
+1-40-3 | 고쳐 달라고 말하기 | 친구와 깜짝 파티에서 할 말을 연습한다. 친구가 자꾸 때를 놓친다. | Surprise! Wait, was that too late?
+1-40-4 | 잘하고 있는지 묻기 | 새 일을 시작한 지 일주일이다. 상사에게 평가를 묻는다. | You've been here a week now. Do you have any questions for me?
+2-02-1 | 내 장점 말하기 | 면접이다. 면접관이 사람들과 일하는 것에 대해 묻는다. | Thanks for coming in. Tell me, do you enjoy working with other people?
+2-02-2 | 면접 앞둔 친구 조언 | 친구가 내일 첫 면접을 본다. 무슨 말을 할지 걱정한다. | My interview is tomorrow. What if they don't like me?
+2-02-3 | 합격 소식 전하기 | 바라던 회사에 붙었다. 친구에게 전화로 알린다. | Hey! Did you hear back from the company yet?

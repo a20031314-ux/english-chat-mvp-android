@@ -114,6 +114,7 @@ if (CAPTURE) {
         localStorage.setItem("appUiLocale", "ko");
         localStorage.setItem("appTargetLanguage", "en");
         if (!keepSheet) localStorage.setItem("whatsNewSeenVersion", "99.0");
+        localStorage.setItem("learnGoals.v1", '{"exams":[{"id":"opic","now":"IM1","goal":"IH"},{"id":"toeic","now":"600","goal":"700"}]}');
       } catch {}
     }, Boolean(target.keepSheet));
     const page = await context.newPage();
@@ -219,7 +220,7 @@ const nodes = [
   // 앱 틀
   {
     id: "shell", tier: "shell",
-    title: "상단바 · 앱 틀", sub: "언어 · 포인트 · ? 사용법 · 💬 공지·제보", area: "shell",
+    title: "상단바 · 앱 틀", sub: "언어 · 포인트 · ? 사용법 · 공지 · 제보", area: "shell",
     summary: "어느 탭에서나 위에 있는 줄이에요. 학습 언어·화면 언어를 바꾸고, 포인트/플랜을 누르면 결제 화면, ?는 지금 탭의 사용법 칸, 💬는 공지·제보 게시판이에요. 업데이트 뒤 첫 실행에 ‘새로워진 점’이 그림과 함께 한 번 떠요.",
     points: ["앱 열기 → AI 동의(iOS만) → 새로워진 점 → 초대 환영(초대로 왔을 때)", "학습 언어·화면 언어 각 14개", "업데이트 배너: 2.67부터 폰이 Play에 직접 물어 봄"],
     path: "모든 화면 맨 위",

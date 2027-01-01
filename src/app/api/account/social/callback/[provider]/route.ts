@@ -35,9 +35,9 @@ async function handle(request: NextRequest, context: Context, values: { get(name
  */
 function comeBack(url: string) {
   if (/^https?:/.test(url)) return NextResponse.redirect(url, 303);
-  const page = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>languagebank</title>
+  const page = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>영어공부</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000}</style>
-<a href="${url.replace(/&/g, "&amp;")}" style="padding:14px 28px;border-radius:12px;background:#e8e8e4;color:#111;font:600 16px system-ui;text-decoration:none">languagebank →</a>
+<a href="${url.replace(/&/g, "&amp;")}" style="padding:14px 28px;border-radius:12px;background:#e8e8e4;color:#111;font:600 16px system-ui;text-decoration:none">영어공부 →</a>
 <script>location.replace(${JSON.stringify(url)})</script>`;
   return new NextResponse(page, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }

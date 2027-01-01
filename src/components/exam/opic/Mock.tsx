@@ -12,15 +12,17 @@ import { playTts, stopTts } from "@/lib/ttsPlayer";
 
 /** 40분 모의고사에만 있는 화면 — 회차 고르기 · 배경 설문 · 시작 안내 · 7번 뒤 난이도 다시 고르기 · 안내 음성. */
 
-/** 내 설문으로 뽑는 시험이 첫 줄, 그 아래 정해진 회차. 아래 버튼은 아직 안 푼 첫 회차. */
-export function SetsScreen({ ui, done, onSet, onSurvey }: { ui: UICopy; done: readonly number[]; onSet: (set: number) => void; onSurvey: () => void }) {
+/** 내 설문으로 뽑는 시험이 첫 줄, 그 아래 정해진 회차. 아래 버튼은 아직 안 푼 첫 회차. 무료는 앞의 FREE_SETS회까지(사용자 2027-01-01), 나머지는 자물쇠 → 요금제 창. */
+const FREE_SETS = 3;
+export function SetsScreen({ ui, done, dayOf, paid, onPlans, onSet, onSurvey }: { ui: UICopy; done: readonly number[]; /** 그 회차를 마지막으로 푼 날. */ dayOf: (set: number) => string; paid: boolean; onPlans: () => void; onSet: (set: number) => void; onSurvey: () => void }) {
   const sets = MOCK_SETS.map((_, at) => at + 1);
-  const next = sets.find((set) => !done.includes(set));
+  const locked = (set: number) => !paid && set > FREE_SETS;
+  const next = sets.find((set) => !done.includes(set) && !locked(set));
   return (
     <>
-      <GoRow data-opic-own label={ui.opicOwnSurvey} onClick={onSurvey} />
+      <GoRow data-opic-own label={ui.opicOwnSurvey} locked={!paid} onClick={paid ? onSurvey : onPlans} />
       <div className="mt-8">
-        {sets.map((set) => <GoRow key={set} data-opic-set={set} label={ui.opicSet.replace("{n}", String(set))} learned={done.includes(set) ? ui.learnedMark : undefined} onClick={() => onSet(set)} />)}
+        {sets.map((set) => <GoRow key={set} data-opic-set={set} label={ui.opicSet.replace("{n}", String(set))} learned={done.includes(set) ? ui.learnedMark : undefined} day={dayOf(set)} locked={locked(set)} onClick={() => (locked(set) ? onPlans() : onSet(set))} />)}
       </div>
       {next ? (
         <BottomBar>

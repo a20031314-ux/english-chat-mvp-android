@@ -2,14 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ACT_BUTTON, GoRow, IconButton, LineIcon, ViewTabs } from "@/components/Controls";
+import { NoteTag } from "@/components/exam/NoteTag";
 import { ChoiceQuestion, NoteList, SetView, WordsQuestion } from "@/components/exam/SetQuestion";
 import { ExamLayer } from "@/components/exam/TypeMap";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
 import { QuestionView, type Answer } from "@/components/studyMap/QuizPlayer";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
+import { grammarCard, grammarOfPoint } from "@/lib/curriculum/grammarBook/en";
 import { byDay } from "@/lib/exam/days";
-import { dropSolved, ITEM_GROUPS, isChoice, isOrder, isWords, itemsOf, lastSolved, lineOf, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
+import { dropSolved, ITEM_GROUPS, isChoice, isOrder, isWords, itemsOf, lastSolved, noteSolved, pickItem, placeInSet, questionOf, readSolved, setOf, solvedLine, unitOf, type ExamItem, type ItemExam } from "@/lib/exam/items";
 import { goalUnit, noteProgress } from "@/lib/exam/mastery";
 import { typeName, type ExamNext, type ExamScreen } from "@/lib/exam/kit";
 import { stopTts } from "@/lib/ttsPlayer";
@@ -22,13 +24,20 @@ type Done = { id: string; right: boolean };
 
 export function itemNext(exam: ItemExam): ExamNext | null {
   const item = pickItem(itemsOf(exam), readSolved(exam));
-  return item ? { itemId: item.id, typeId: item.type, text: lineOf(exam, item) ?? "" } : null;
+  return item ? { itemId: item.id, typeId: item.type } : null;
 }
 
 /** onDelete — 기록에서 연 문제를 답하기 전에만 지울 수 있다(답하면 새 기록). */
-export function ItemPractice({ exam, ui, locale, itemId, typeId, goal, onClose, onDelete }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string; /** 목표 범위에서 지금 물을 것만 — 다 물으면 끝. */ goal?: { name: string }; onDelete?: () => void }) {
+export function ItemPractice({ exam, ui, locale, itemId, typeId, only, goal, onClose, onDelete }: ExamScreen & { exam: ItemExam; itemId?: string; typeId?: string; /** 이 문제들만 차례로 — 다 풀면 끝. */ only?: readonly string[]; /** 목표 범위에서 지금 물을 것만 — 다 물으면 끝. */ goal?: { name: string }; onDelete?: () => void }) {
   const items = itemsOf(exam);
+  const [done, setDone] = useState<Done[]>([]);
   const pick = (): ExamItem[] => {
+    if (only) {
+      const left = only.filter((id) => !done.some((one) => one.id === id)).flatMap((id) => items.find((one) => one.id === id) ?? []);
+      // 같은 지문의 문제는 지문을 두고 이어서.
+      const set = left[0] ? setOf(exam, left[0]) : null;
+      return set ? left.filter((one) => setOf(exam, one) === set) : left.slice(0, 1);
+    }
     if (goal) return goalUnit(exam);
     const item = pickItem(items, readSolved(exam), typeId);
     return item ? unitOf(exam, item) : [];
@@ -40,7 +49,6 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, goal, onClose, 
   });
   /** 지금 문제에 답했는가 — 지문에 근거와 이름표가 붙는 때. */
   const [solved, setSolved] = useState(false);
-  const [done, setDone] = useState<Done[]>([]);
   const [ended, setEnded] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -59,7 +67,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, goal, onClose, 
   const next = () => {
     setSolved(false);
     if (unit.at + 1 < unit.items.length) setUnit({ ...unit, at: unit.at + 1 });
-    else if (done.length >= ROUND) setEnded(true);
+    else if (!only && done.length >= ROUND) setEnded(true);
     else fresh();
   };
   const item = unit.items[unit.at];
@@ -74,7 +82,7 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, goal, onClose, 
           exam={exam}
           done={done}
           onContinue={
-            goal && !pick().length
+            only ? close : goal && !pick().length
               ? undefined
               : () => {
                   setEnded(false);
@@ -108,6 +116,13 @@ export function ItemPractice({ exam, ui, locale, itemId, typeId, goal, onClose, 
   );
 }
 
+/** 틀린 문제가 묻는 문법 한 장 — 그 문제의 해설 이름표가 이미 같은 장을 열면 없음. */
+function missedGrammar(item: ExamItem) {
+  const key = item.point && grammarOfPoint(item.point);
+  const card = key && !item.notes?.some((note) => note.key === key) ? grammarCard("en", key) : null;
+  return card ? { key: card.key, ko: card.name.ko ?? card.name.en, en: card.name.en } : null;
+}
+
 function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: ItemExam; item: ExamItem; last: boolean; ui: UICopy; locale: string; onResult: (right: boolean) => void; onNext: () => void }) {
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
@@ -117,6 +132,7 @@ function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: It
     onResult(value.correct);
   };
   const set = setOf(exam, item);
+  const grammar = answer && !answer.correct ? missedGrammar(item) : null;
   if (isOrder(item))
     return (
       <>
@@ -148,7 +164,10 @@ function Question({ exam, item, last, ui, locale, onResult, onNext }: { exam: It
       )}
       {answer ? (
         <div className="flex flex-col gap-3">
-          <span role="status" className={`text-note font-semibold ${answer.correct ? "text-good" : "text-bad"}`}>{answer.correct ? `✓ ${ui.quizRight}` : ui.quizWrong}</span>
+          <p className="text-note">
+            <span role="status" className={`font-semibold ${answer.correct ? "text-good" : "text-bad"}`}>{answer.correct ? `✓ ${ui.quizRight}` : ui.quizWrong}</span>
+            {grammar ? <NoteTag note={grammar} locale={locale} /> : null}
+          </p>
           <button type="button" data-exam-go onClick={onNext} className={ACT_BUTTON}>
             {ui.scriptNext}
           </button>
@@ -199,20 +218,26 @@ function Solved({ exam, id }: { exam: ItemExam; id: string }) {
   );
 }
 
-/** 기록 — 푼 문제를 새것부터, [전체 | 틀린 문제]. 누르면 그 문제를 다시 푼다. */
-export function ItemPast({ exam, ui, locale, onClose }: ExamScreen & { exam: ItemExam }) {
-  const [wrongOnly, setWrongOnly] = useState(false);
+/** 기록 — 푼 문제를 새것부터, [전체 | 틀린 문제]. 누르면 그 문제를 다시 푼다. start = 틀린 문제부터, 또는 그날 푼 것이 보이게. */
+export function ItemPast({ exam, ui, locale, start, onClose }: ExamScreen & { exam: ItemExam; start?: "wrong" | number }) {
+  const [wrongOnly, setWrongOnly] = useState(start === "wrong");
   const [open, setOpen] = useState<string | null>(null);
   const solved = lastSolved(readSolved(exam)).filter((one) => itemsOf(exam).some((item) => item.id === one.id));
   const shown = solved.filter((one) => !wrongOnly || !one.right);
+  const day = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // 새 브라우저에서는 약속을 돌려줘서 그대로 넘기지 않는다.
+    day.current?.scrollIntoView();
+  }, []);
+  const isStart = (at: number) => typeof start === "number" && new Date(at).toDateString() === new Date(start).toDateString();
   if (open) return <ItemPractice exam={exam} ui={ui} locale={locale} itemId={open} onClose={() => setOpen(null)} onDelete={() => { dropSolved(exam, open); setOpen(null); }} />;
   return (
     <ExamLayer title={ui.examPast} close={ui.billingClose} onClose={onClose}>
       <ViewTabs mark="exam-past" label={ui.examPast} value={wrongOnly ? "wrong" : "all"} tabs={[{ id: "all", name: ui.filterAll }, { id: "wrong", name: ui.examWrong }]} onPick={(id) => setWrongOnly(id === "wrong")} />
       {shown.length ? (
-        byDay(shown, locale).map(([day, list]) => (
-          <section key={day}>
-            <h2 className="text-note text-slate-400">{day}</h2>
+        byDay(shown, locale).map(([name, list]) => (
+          <section key={name} ref={isStart(list[0]!.at) ? day : undefined}>
+            <h2 className="text-note text-slate-400">{name}</h2>
             {list.map((one) => <GoRow key={one.id} label={<Solved exam={exam} id={one.id} />} data-exam-solved={one.id} onClick={() => setOpen(one.id)} />)}
           </section>
         ))

@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ACT_BUTTON } from "@/components/Controls";
+import { ACT_BUTTON, LineIcon } from "@/components/Controls";
+import { APP_NAME } from "@/lib/appName";
 import { BodyLayer } from "@/components/FullScreenLayer";
 import { LearningLanguageFlag } from "@/components/LearningLanguageFlag";
 import { useLearningLanguage } from "@/contexts/LearningLanguageContext";
@@ -164,8 +165,8 @@ function StartScreen({ ui, locale, onStart }: { ui: UICopy; locale: Locale; onSt
   return (
     <BodyLayer>
       <div dir={learningLanguageTextDir(locale)} className="fixed inset-0 z-[85] flex flex-col bg-canvas px-4 pb-[max(1rem,env(safe-area-inset-bottom))]" role="dialog" aria-modal="true" aria-labelledby="start-title" data-start-screen>
-        <h1 id="start-title" lang="en" className="grid flex-1 place-items-center text-hero font-bold text-ink">
-          languagebank
+        <h1 id="start-title" lang="ko" className="grid flex-1 place-items-center text-hero font-bold text-ink">
+          {APP_NAME}
         </h1>
         <div className="mx-auto w-full max-w-md">
           <button type="button" data-start onClick={onStart} className={ACT_BUTTON}>
@@ -213,13 +214,13 @@ export function AppLanguageRow({ ui, locale, onLocale }: { ui: UICopy; locale: L
         type="button"
         data-app-language
         onClick={() => setOpen(true)}
-        className="flex min-h-11 w-full items-center gap-3 rounded-xl border border-line px-3 text-start hover:bg-white/5"
+        className="flex min-h-14 w-full items-center gap-3 border-b border-line py-2.5 text-start hover:text-white"
       >
-        <span className="min-w-0 flex-1 truncate text-note text-ink">{ui.uiLanguageLabel}</span>
+        <span className="min-w-0 flex-1 truncate text-chat font-semibold text-ink">{ui.uiLanguageLabel}</span>
         <span className="shrink-0 text-note text-slate-400" dir={learningLanguageTextDir(locale)}>
           {getLearningLanguage(locale).nativeLabel}
         </span>
-        <span aria-hidden className="shrink-0 text-title text-slate-400 rtl:rotate-180">›</span>
+        <LineIcon name="go" className="size-5 text-slate-400" />
       </button>
       {open ? (
         <LanguageSheet title={ui.uiLanguageLabel} locale={locale} close={ui.accountClose} onClose={() => setOpen(false)}>

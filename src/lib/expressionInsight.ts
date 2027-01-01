@@ -1,5 +1,5 @@
 import type { SentenceSpanAnalysis } from "@/lib/salience/sentenceSpanPrompt";
-import { parseDimensionResults } from "@/lib/englishAnalysis";
+import { ALL_ANALYSIS_DIMENSIONS } from "@/lib/salience/languageProfiles";
 import { legacyDimensionProse } from "@/lib/salience/dimensionLabels";
 import type { AnalysisDimension } from "@/lib/salience/types";
 
@@ -40,6 +40,24 @@ export type ExpressionInsightRequest = {
 
 function asLine(value: unknown): string {
   return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+}
+
+function parseDimensionResults(
+  o: Record<string, unknown>,
+): Partial<Record<AnalysisDimension, string>> | undefined {
+  const nested =
+    o.dimensionResults &&
+    typeof o.dimensionResults === "object" &&
+    !Array.isArray(o.dimensionResults)
+      ? (o.dimensionResults as Record<string, unknown>)
+      : o;
+  const out: Partial<Record<AnalysisDimension, string>> = {};
+  for (const dimension of ALL_ANALYSIS_DIMENSIONS) {
+    const text = asLine(nested[dimension]);
+    if (!text || /^skip$/i.test(text)) continue;
+    out[dimension] = text;
+  }
+  return Object.keys(out).length ? out : undefined;
 }
 
 /** Grammar titles should be a noun ("동명사"), not "동명사 사용". */

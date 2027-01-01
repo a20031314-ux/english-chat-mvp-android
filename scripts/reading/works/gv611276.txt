@@ -1,0 +1,82 @@
+kind: news
+title: ‘Lalades,’ the Local Tulips That Signal Spring on Greece's Chios Island
+author: Artemis Touli
+publisher: Global Voices
+year: 2017
+url: https://globalvoices.org/2017/04/25/lalades-the-local-tulips-that-signal-spring-on-greeces-chios-island/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 3
+topic: nature
+words: basic
+grammar: passive
+date: 2017-04-25
+translator: Veroniki Bacharidi-Krikoni
+originalUrl: https://el.globalvoices.org/2017/04/39357
+
+# 
+When you hear the word tulip, you might think of the Netherlands, maybe even the 17th-century tulip mania.
+= 튤립이라는 말을 들으면 네덜란드가 떠오르고, 어쩌면 17세기의 튤립 열풍까지 떠오를지 모른다.
+~ tulip=튤립; mania=열풍
+But did you know that the golden era of the Ottoman Empire is called the “Tulip Period” (Lale Devri)?
+= 그런데 오스만 제국의 황금기를 ‘튤립 시대’(랄레 데브리)라고 한다는 것을 아는가?
+~ era=시대; Empire=제국
+That's just one small testament of how the flowers are found elsewhere in the world.
+= 이는 이 꽃이 세계 다른 곳에도 있음을 보여 주는 작은 증거일 뿐이다.
+~ testament=증거; elsewhere=다른 곳에
+
+On the small Greek island of Chios in the Northern Aegean sea, tulips are called “lalades,” and at the beginning of March they flood the fields and olive groves with blossoms that only last for 7-10 days.
+= 에게해 북쪽의 작은 그리스 섬 키오스에서는 튤립을 ‘랄라데스’라고 한다. 3월 초가 되면 이레에서 열흘밖에 가지 않는 꽃이 들판과 올리브 숲을 뒤덮는다.
+~ flood=뒤덮다; groves=(과일나무) 숲; blossoms=꽃; last=이어지다
+Famous for its equally renowned mastic trees and, more recently, known for accepting a big influx of migrants and refugees from the Middle East via Turkey, Chios has long marked spring by the blooming of tulips.
+= 똑같이 이름난 유향나무로 유명하고, 요즘은 튀르키예를 거쳐 중동에서 온 많은 이주민과 난민을 받아들인 것으로 알려진 키오스는, 오래전부터 튤립이 피는 것으로 봄을 알았다.
+~ equally=똑같이; renowned=이름난; influx=밀려듦; migrants=이주민; refugees=난민; via=~를 거쳐; blooming=꽃이 핌
+The flowers are a traditional cultivation that provides a livelihood to villagers.
+= 이 꽃은 예부터 길러 온 것으로 마을 사람들의 벌이가 된다.
+~ traditional=예부터 해 온; cultivation=재배; livelihood=생계; villagers=마을 사람
+
+Tulips originated in Central Asia and spread through the Mediterranean territories to central and eastern Europe.
+= 튤립은 중앙아시아에서 나와 지중해 지역을 거쳐 중부와 동부 유럽으로 퍼졌다.
+~ originated=처음 생겼다; spread=퍼졌다; territories=지역
+The local Chios term for tulip, lalades, speaks to the flower's history: lale is the Persian name for tulip, which through Turkish eventually entered the Chian dialect.
+= 키오스에서 튤립을 이르는 말 랄라데스는 이 꽃의 역사를 말해 준다. 랄레는 튤립의 페르시아어 이름인데, 튀르키예어를 거쳐 마침내 키오스 사투리에 들어왔다.
+~ term=말, 이름; eventually=마침내; dialect=사투리
+* speaks to=~를 말해 주다:무엇을 보여 주는 증거가 된다는 말이에요.
+
+Fourteen tulip species are cultivated in Greece, four of them especially in the central and southeastern parts of Chios Island (Tulipa praecox, Tulipa agenensis, Tulipa clusiana, Tulipa undulatifolia).
+= 그리스에서는 튤립 14종을 기르고, 그 가운데 네 종은 특히 키오스섬 가운데와 남동쪽에서 기른다(툴리파 프라이콕스, 툴리파 아게넨시스, 툴리파 클루시아나, 툴리파 운둘라티폴리아).
+~ species=(생물의) 종; cultivated=기른, 가꾼; southeastern=남동쪽의
+
+Tulipa praecox is locally called Turkish lale.
+= 툴리파 프라이콕스는 그곳에서 튀르키예 랄레라고 한다.
+~ locally=그 지역에서
+It has a vivid red color and can reach up to 70 centimeters in height, and is usually found around cultivated fields and olive groves.
+= 선명한 빨간색이고 높이가 70센티미터까지 자라며, 보통 가꾼 밭과 올리브 숲 둘레에서 볼 수 있다.
+~ vivid=선명한; height=높이
+
+Tulipa agenensis, locally called Frankish lale, can reach up to 50 centimeters and has red flowers with black dots and yellow stripes inside.
+= 그곳에서 프랑크 랄레라고 하는 툴리파 아게넨시스는 50센티미터까지 자라고, 빨간 꽃 안쪽에 검은 점과 노란 줄무늬가 있다.
+~ stripes=줄무늬
+
+Tulipa undulatifolia is also a rare and endangered species, up to 30 centimeters in height, with orange red blossoms and wavy leaves.
+= 툴리파 운둘라티폴리아도 드물고 사라질 위험이 있는 종이다. 높이는 30센티미터까지이고, 꽃은 주황빛 도는 빨강, 잎은 물결 모양이다.
+~ rare=드문; endangered=사라질 위험이 있는; wavy=물결 모양의
+It can be found in cultivated areas as well, usually near pistacia fields.
+= 이것도 가꾼 땅에서 볼 수 있는데, 보통 피스타치오밭 가까이에 있다.
+
+Finally, Tulipa clusiana, locally known as Constantinople or Babylonian lale, grows up to 60 centimeters and has white blossoms marked with intense exterior scarlet stripes.
+= 끝으로, 그곳에서 콘스탄티노플 랄레 또는 바빌로니아 랄레라고 하는 툴리파 클루시아나는 60센티미터까지 자라고, 하얀 꽃 바깥쪽에 짙은 진홍색 줄무늬가 있다.
+~ intense=짙은; exterior=바깥쪽의; scarlet=진홍색의
+This species is rare and originates from Persia.
+= 이 종은 드물고 페르시아에서 왔다.
+
+Lalades are a precious natural treasure for Chios Island, but the flowers do face some pressures.
+= 랄라데스는 키오스섬의 소중한 자연 보물이지만, 꽃이 겪는 어려움도 있다.
+~ precious=소중한; treasure=보물; pressures=압박, 어려움
+If care is not taken, the traditional massive collection and the digging up of their bulbs every year could wear out the soil.
+= 조심하지 않으면, 예부터 해 온 대로 해마다 꽃을 잔뜩 꺾고 알뿌리를 캐는 일 때문에 땅이 메마를 수 있다.
+~ massive=아주 많은; bulbs=알뿌리; soil=흙
+* wear out=닳게 하다:너무 써서 힘이 다하게 한다는 말이에요.
+Furthermore, the abandonment of traditional cultivation practices and the adoption of modern methods of plowing can destroy bulbs.
+= 게다가 옛 농사법을 버리고 요즘의 밭갈이 방식을 쓰면 알뿌리가 망가질 수 있다.
+~ Furthermore=게다가; abandonment=버림; practices=하는 방식; adoption=받아들임; methods=방법; plowing=밭갈이

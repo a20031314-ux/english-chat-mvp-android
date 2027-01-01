@@ -29,6 +29,8 @@ export type RequestEntitlement = {
   staff?: boolean;
   /** 채팅을 숨기기 전부터 구독 중(lib/aiChat.ts). RevenueCat이 확인한 답에만 있다. */
   keepsChat?: boolean;
+  /** 모의고사 분석을 빼기 전부터 구독 중(lib/exam/opic/access.ts). RevenueCat이 확인한 답에만 있다. */
+  keepsMock?: boolean;
 };
 
 /**
@@ -119,7 +121,7 @@ export async function resolveRequestEntitlement(
 
   if (appUserId && revenueCatConfigured()) {
     const plan = await planInRevenueCat(appUserId);
-    if (plan !== null) return { ...withTier(userId, withPass(plan.tier), true, scriptsApp), staff, keepsChat: plan.keepsChat };
+    if (plan !== null) return { ...withTier(userId, withPass(plan.tier), true, scriptsApp), staff, keepsChat: plan.keepsChat, keepsMock: plan.keepsMock };
     // RevenueCat could not be reached. Keep the id for counting, but fall
     // through to the claim rather than locking a subscriber out mid-outage.
     return { ...withTier(userId, withPass(claimedTier(request)), false, scriptsApp), staff };
@@ -130,7 +132,7 @@ export async function resolveRequestEntitlement(
   // 계정 id로 묻을 수 있으면 앱이 보낸 요금 표시는 믿지 않는다(웹에서 머리를 바꿔 유료인 척 못 하게).
   if (accountId && revenueCatConfigured()) {
     const plan = await planInRevenueCat(accountId);
-    if (plan !== null) return { ...withTier(userId, withPass(plan.tier), true, scriptsApp), staff, keepsChat: plan.keepsChat };
+    if (plan !== null) return { ...withTier(userId, withPass(plan.tier), true, scriptsApp), staff, keepsChat: plan.keepsChat, keepsMock: plan.keepsMock };
     return { ...withTier(userId, withPass(claimedTier(request)), false, scriptsApp), staff };
   }
 

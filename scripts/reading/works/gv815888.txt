@@ -1,0 +1,146 @@
+kind: news
+title: Six dishes that most represent Hong Kong
+author: Oiwan Lam
+publisher: Global Voices
+year: 2024
+url: https://globalvoices.org/2024/07/04/six-dishes-that-most-represent-hong-kong/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: compare passive
+date: 2024-07-04
+
+# 
+A recent study conducted by the Centre for Youth Studies of the Hong Kong Federation of Youth Groups (HKFYG) showcased young people’s picks for the dishes that most represented Hong Kong cuisine.
+= 홍콩청년협회 청년연구센터는 최근 조사에서 젊은이들이 홍콩 음식을 가장 잘 대표한다고 고른 요리를 소개했다.
+~ recent=최근의; conducted=실시된; showcased=선보였다; cuisine=요리; represented=대표한
+The winners are egg tart (16.5 percent), pineapple bun (15.2 percent), egg waffle (13.5 percent), milk tea (11.5 percent), siu mai (8.8 percent), and curry fishball (6 percent).
+= 뽑힌 것은 에그타르트(16.5퍼센트), 파인애플 번(15.2퍼센트), 에그 와플(13.5퍼센트), 밀크티(11.5퍼센트), 시우마이(8.8퍼센트), 카레 어묵(6퍼센트)이다.
+~ percent=퍼센트
+All the picks are everyday snacks, and Cantonese localized versions of European and other Asian dishes.
+= 모두 날마다 먹는 간식이고, 유럽과 아시아 다른 곳의 음식을 광둥식으로 바꾼 것이다.
+~ localized=현지에 맞춘
+
+Hong Kong-style egg tart was listed by the Hong Kong government as the city’s intangible cultural heritage item in 2014.
+= 홍콩식 에그타르트는 2014년 홍콩 정부가 시의 무형 문화유산으로 올렸다.
+~ intangible=무형의, 만질 수 없는; heritage=유산
+Many people believe that the egg tart dim sum was inspired by the English custard tart and brought to Hong Kong by Cantonese chefs in the 1920s.
+= 많은 사람은 딤섬으로 먹는 에그타르트가 영국의 커스터드 타르트에서 아이디어를 얻었고, 1920년대에 광둥 요리사들이 홍콩에 들여왔다고 믿는다.
+~ inspired=영감을 받은; chefs=요리사
+To reduce the cost, local chefs replace butter with lard for the tart crust and egg custard with steamed egg for filling.
+= 값을 낮추려고 홍콩 요리사들은 타르트 껍질에 버터 대신 돼지기름을, 속에는 커스터드 대신 찐 달걀을 쓴다.
+~ reduce=줄이다; lard=돼지기름; crust=(파이의) 껍질; steamed=찐; filling=속
+* replace butter with lard=버터를 돼지기름으로 바꾸다:replace A with B 꼴. 먼저 나온 것이 빠지고 뒤의 것이 들어가요.
+As a result, the crust has a crispy texture, and the sweet egg filling is smoother.
+= 그 덕에 껍질은 바삭하고, 달콤한 달걀 속은 더 부드럽다.
+~ crispy=바삭한; texture=식감; smoother=더 부드러운
+More importantly, these tweaks have transformed the dish from a luxury snack into a common snack for ordinary households since the 1960s.
+= 더 중요한 것은, 이렇게 조금씩 손본 덕에 사치스러운 간식이던 것이 1960년대부터 보통 가정에서 흔히 먹는 간식이 되었다는 점이다.
+~ tweaks=조금 손본 것; transformed=바꾸어 놓은; luxury=사치스러운; households=가정
+
+Pineapple buns were also included in the Hong Kong list of intangible cultural heritage items in 2014.
+= 파인애플 번도 2014년 홍콩의 무형 문화유산 목록에 들어갔다.
+~ included=포함된
+While the item is called a pineapple bun, the name only depicts its appearance, as it does not contain any pineapple.
+= 이름은 파인애플 번이지만 그저 겉모습을 나타낼 뿐, 파인애플은 들어 있지 않다.
+~ depicts=나타내다; appearance=겉모습; contain=들어 있다
+The bun was inspired by the traditional Mexican pastry known as a concha, which is composed of a sweet bread roll and a crunchy topping composed of flour, butter and sugar.
+= 이 빵은 콘차라는 멕시코 전통 빵에서 아이디어를 얻었다. 콘차는 달콤한 빵 위에 밀가루와 버터, 설탕으로 만든 바삭한 것을 얹은 빵이다.
+~ pastry=빵과자; composed=이루어진; crunchy=바삭한; topping=위에 얹은 것; flour=밀가루
+
+The most authentic way to enjoy a pineapple bun in Hong Kong is to put a thick slice of cold butter inside a hot bun and eat it with a cup of milk tea in a local tea shop.
+= 홍콩에서 파인애플 번을 가장 제대로 즐기는 방법은, 뜨거운 빵 속에 두툼한 차가운 버터 한 조각을 넣어 동네 찻집에서 밀크티와 함께 먹는 것이다.
+~ authentic=정통의; slice=얇게 썬 조각
+
+As the pineapple bun is so embedded into the life experience of local Hongkongers, it was used to symbolize the childhood experience of the 1970s generation in a popular animation: McDull, Prince de la Bun (2004).
+= 파인애플 번은 홍콩 사람의 삶 속에 깊이 박혀 있어서, 인기 애니메이션 ‘맥덜, 번 왕자’(2004)에서 1970년대 세대의 어린 시절을 상징하는 데 쓰였다.
+~ embedded=깊이 박힌; symbolize=상징하다; generation=세대; animation=애니메이션
+
+The ingredients of egg waffles somewhat resemble classic waffles.
+= 에그 와플의 재료는 보통 와플과 어느 정도 비슷하다.
+~ ingredients=재료; somewhat=어느 정도; resemble=닮다
+The uniqueness of Hong Kong-style egg waffles is the cooking mould, which creates a bubble pattern on the waffle.
+= 홍콩식 에그 와플의 남다른 점은 와플에 거품 무늬를 만들어 내는 틀이다.
+~ uniqueness=남다름; mould=틀; bubble=거품; pattern=무늬
+
+# 
+Egg waffles became popular in Hong Kong during the post-WWII era.
+= 에그 와플은 제2차 세계 대전이 끝난 뒤 홍콩에서 인기를 얻었다.
+~ era=시대
+There are two contradictory explanations for the bubble-patterned shape.
+= 거품 모양이 된 까닭에는 서로 어긋나는 두 가지 설명이 있다.
+~ contradictory=서로 어긋나는; explanations=설명
+One is that the original version of egg waffles contained no or little egg in the batter, as eggs were expensive in the 1950s.
+= 하나는 1950년대에는 달걀이 비쌌기 때문에, 처음의 에그 와플 반죽에는 달걀이 없거나 거의 없었다는 것이다.
+~ original=처음의; contained=들어 있었다; batter=묽은 반죽
+The mould was used to create an illusion of the missing ingredients.
+= 그 틀은 빠진 재료가 들어 있는 것처럼 보이게 하려고 썼다는 이야기다.
+~ illusion=착각, 환상; missing=빠진
+The other explanation, on the contrary, argues that the ingredients of the egg waffles originally came from broken eggs in the market; the mould was to turn the broken eggs back into their original shape.
+= 다른 설명은 반대로, 에그 와플의 재료가 본래 시장에서 깨진 달걀이었고 그 깨진 달걀을 본래 모양으로 되돌리려고 틀을 썼다고 한다.
+~ argues=주장하다
+* on the contrary=반대로:앞말과 다른 생각을 꺼낼 때 써요.
+
+Now, egg waffles are among the most popular street snacks in Hong Kong.
+= 이제 에그 와플은 홍콩에서 가장 인기 있는 길거리 간식에 든다.
+~ among=~ 가운데
+They come in a variety of flavours, such as green tea and strawberry, and are topped with ice cream.
+= 녹차와 딸기처럼 맛이 여러 가지이고, 위에 아이스크림을 얹는다.
+~ variety=여러 가지; flavours=맛
+* are topped with=위에 ~를 얹다:음식 위에 올린 것을 말할 때 써요.
+
+Hong Kong-style milk tea or silk-stocking milk tea is an altered version of English breakfast tea.
+= 홍콩식 밀크티, 또는 실크 스타킹 밀크티는 잉글리시 브렉퍼스트 차를 바꾼 것이다.
+~ altered=바꾼; version=판, 형태
+It uses a mix of black tea from Sri Lankan Ceylon and Chinese Pu'er, with a special filter technique using a sackcloth bag (which resembles a silk stocking) to keep the tea thick and smooth.
+= 스리랑카의 실론 홍차와 중국의 푸얼차를 섞어 쓰고, 실크 스타킹을 닮은 천 주머니로 거르는 특별한 방법으로 차를 진하고 부드럽게 한다.
+~ technique=기법; resembles=닮다; stocking=스타킹
+The filtered tea is then mixed with either condensed milk or filled milk (milk saturated with oil) to add a creamy taste to the tea.
+= 그런 다음 거른 차에 연유나 필드 밀크(기름을 넣은 우유)를 섞어 크림 같은 맛을 더한다.
+~ filtered=거른; creamy=크림 같은; saturated=흠뻑 머금은
+* condensed milk=연유:우유를 졸여 설탕을 넣은 거예요.
+
+The milk tea-making technique was registered as an intangible cultural heritage practice under the domain of “traditional craftsmanship” in 2017.
+= 밀크티를 만드는 기술은 2017년 ‘전통 공예’ 분야의 무형 문화유산으로 올랐다.
+~ registered=등록된; domain=분야; craftsmanship=솜씨, 공예
+
+Shumai is originally a Mongolian cuisine from Hohhot, currently the capital city of China’s inner Mongolia, that spread across the mainland during the Yuan Dynasty.
+= 샤오마이는 본래 지금 중국 내몽골의 성도인 후허하오터에서 온 몽골 음식으로, 원나라 때 중국 본토로 퍼졌다.
+~ currently=지금; mainland=본토; Dynasty=왕조
+The Mongolian Shumai features a thin pastry pouch stuffed with lamb, while the southern Chinese version of Siu Mai is filled with pork.
+= 몽골 샤오마이는 얇은 피에 양고기를 채우고, 중국 남부의 시우마이는 돼지고기를 채운다.
+~ features=특징으로 하다; pouch=주머니; stuffed=속을 채운; lamb=양고기
+The Cantonese variants add shrimp, mushrooms, and other ingredients to the wonton wrappers.
+= 광둥식은 완탕 피에 새우와 버섯 같은 재료를 더한다.
+~ variants=변형; shrimp=새우; mushrooms=버섯; wrappers=피, 싸는 것
+The most popular variant in Hong Kong is fish paste Siu Mai, one of the most popular street snacks because of its low price.
+= 홍콩에서 가장 인기 있는 것은 생선살 시우마이로, 값이 싸서 길거리 간식 가운데서도 손꼽힌다.
+~ paste=으깬 것, 반죽
+
+Curry fish ball is another popular grassroots street food.
+= 카레 어묵도 인기 있는 서민의 길거리 음식이다.
+~ grassroots=서민의, 풀뿌리의
+It was originally a Chaozhou cuisine but emerged in post-war Hong Kong as a popular snack.
+= 본래 차오저우 음식이었지만, 전쟁이 끝난 홍콩에서 인기 간식으로 떠올랐다.
+~ emerged=떠올랐다
+The first generation of fish balls in the 1950s were made from leftover fish from the market.
+= 1950년대의 첫 어묵은 시장에서 팔고 남은 생선으로 만들었다.
+~ leftover=남은
+To make the fish taste better, the hawkers removed the fish meat and turned it into a fish paste, then added extra flavour and deep-fried the fish balls in oil.
+= 생선 맛을 좋게 하려고, 노점 상인들은 살을 발라 으깬 다음 맛을 더하고 어묵을 기름에 튀겼다.
+~ hawkers=노점 상인; removed=떼어 냈다; deep-fried=기름에 튀긴
+
+Later, the fish balls were produced en masse at factories, and street food vendors developed their own secret sauce to attract customers.
+= 나중에는 공장에서 어묵을 많이 만들어 냈고, 길거리 음식 상인들은 손님을 끌려고 저마다 비밀 소스를 만들었다.
+~ vendors=상인; attract=끌다
+* en masse=한꺼번에 많이:프랑스어에서 온 말이에요.
+The most popular sauce is a localized version of Indian curry, sometimes mixed with Indonesian satay sauce (a sauce made from peanuts, chilis, soy sauce, and garlic), coconut milk, or chocolate.
+= 가장 인기 있는 소스는 인도 카레를 홍콩식으로 바꾼 것으로, 인도네시아의 사테 소스(땅콩과 고추, 간장, 마늘로 만든 소스)나 코코넛 밀크, 초콜릿을 섞기도 한다.
+~ peanuts=땅콩; garlic=마늘
+* soy sauce=간장:soy는 콩이에요.
+
+As fish balls are one of the cheapest snacks in Hong Kong, they have become a common symbol of the city.
+= 어묵은 홍콩에서 가장 싼 간식의 하나라서, 이 도시를 나타내는 흔한 상징이 되었다.
+~ symbol=상징

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { OpsInbox } from "./OpsInbox";
 
 export const metadata: Metadata = {
-  title: "신고함 | languagebank 운영",
+  title: "신고함 | 영어공부 운영",
   robots: { index: false, follow: false },
 };
 

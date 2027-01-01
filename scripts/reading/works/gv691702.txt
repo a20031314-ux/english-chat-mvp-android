@@ -1,0 +1,60 @@
+kind: news
+title: Encounters with devils, angels and saints on the streets of the Czech Republic
+author: Filip Noubel
+publisher: Global Voices
+year: 2019
+url: https://globalvoices.org/2019/12/05/encounters-with-devils-angels-and-saints-on-the-streets-of-the-czech-republic/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 2
+topic: culture
+words: basic
+grammar: perfect passive
+date: 2019-12-05
+
+# 
+On the evening of December 5, the streets and squares of the Czech Republic fill with unusual characters: devils, angels and saints wearing tall hats.
+= 12월 5일 저녁이면 체코의 거리와 광장은 별난 인물로 가득 찬다. 악마와 천사, 그리고 높은 모자를 쓴 성인이다.
+~ squares=광장; unusual=별난; characters=인물; devils=악마; angels=천사; saints=성인
+December 5 is eve of Saint Nicholas Day, and marks a special celebration for Czech children in the festive month of December.
+= 12월 5일은 성 니콜라스의 날 전날로, 축제의 달 12월에 체코 아이들을 위한 특별한 날이다.
+~ eve=전날; celebration=축하 행사; festive=축제의
+
+Saint Nicholas was a 3rd-century Christian bishop born in the Greek city of Myra, now located in Turkey.
+= 성 니콜라스는 지금의 튀르키예에 있던 그리스 도시 미라에서 태어난 3세기의 기독교 주교였다.
+~ Christian=기독교의; bishop=주교; located=자리한
+The Christian hagiography has added many legends to his biography over the centuries.
+= 기독교의 성인 이야기는 수백 년에 걸쳐 그의 생애에 많은 전설을 더했다.
+~ hagiography=성인의 생애를 쓴 글; legends=전설; biography=전기
+According to a rather gory one, a butcher kills three little children and pickles them in a barrel to sell as ham when Nicholas is passing through their city.
+= 꽤 끔찍한 한 이야기에서는, 니콜라스가 어느 도시를 지날 때 푸줏간 주인이 어린아이 셋을 죽여 햄으로 팔려고 통에 절인다.
+~ gory=끔찍한, 피투성이의; butcher=푸줏간 주인; pickles=절이다; barrel=통
+* passing through=~를 지나가는:머물지 않고 거쳐 간다는 말이에요.
+Sensing the treachery afoot, he resurrects the children.
+= 나쁜 일이 벌어지고 있음을 눈치챈 그는 아이들을 되살려 낸다.
+~ Sensing=눈치채고; treachery=배신, 나쁜 꾀; afoot=벌어지고 있는; resurrects=되살리다
+This is perhaps among the main reasons that in the Czech Republic and other Central European countries, as well as in Belgium and the Netherlands, Saint Nicholas’ festival is closely linked to children.
+= 체코와 중부 유럽의 다른 나라, 그리고 벨기에와 네덜란드에서 성 니콜라스 축제가 아이들과 깊이 이어진 데에는 아마 이 이야기가 큰 까닭일 것이다.
+~ closely=밀접하게; linked=이어진
+
+In the Czech tradition, Saint Nicholas walks the streets and sometimes knocks at doors, accompanied by an angel and a devil, and asks parents if their children have or have not behaved well that year.
+= 체코 전통에서 성 니콜라스는 천사와 악마를 데리고 거리를 걷다가 때로는 문을 두드리고, 부모에게 아이들이 한 해 동안 착하게 지냈는지 묻는다.
+~ accompanied=함께한; behaved=행동한
+If the report is positive, the angel pats the children and offers them treats.
+= 그렇다는 답이 나오면 천사는 아이들을 쓰다듬고 간식을 준다.
+~ positive=긍정적인, 좋은; pats=쓰다듬다; treats=간식
+Children who have misbehaved get a symbolic scolding from the devil.
+= 말썽을 피운 아이는 악마에게 꾸중을 듣는 시늉을 겪는다.
+~ misbehaved=말썽을 피운; symbolic=상징적인; scolding=꾸중
+
+The festival is considered a family affair, and many young people dress up as one of the three characters and roam the streets to entertain and/or scare children in a light-hearted way.
+= 이 축제는 가족의 행사로 여겨지고, 많은 젊은이가 세 인물 가운데 하나로 꾸미고 거리를 돌아다니며 가벼운 마음으로 아이들을 즐겁게 하거나 놀라게 한다.
+~ affair=일, 행사; roam=돌아다니다; entertain=즐겁게 하다; light-hearted=가벼운 마음의
+* dress up as=~로 꾸며 입다:축제 때 다른 인물처럼 입는다는 말이에요.
+The feast has been so popular that it was widely observed in Czechoslovakia even during the Communist era, when public religious celebrations were banned, as it was considered to have partly pagan roots.
+= 이 축제는 인기가 아주 높아서, 종교 행사를 드러내 놓고 하지 못하게 한 공산주의 시대의 체코슬로바키아에서도 널리 지켰다. 기독교가 아닌 옛 믿음에도 뿌리가 있다고 여겼기 때문이다.
+~ observed=(명절을) 지킨; Communist=공산주의의; banned=금지된; partly=어느 정도; pagan=기독교 이전 옛 믿음의
+Today, it is celebrated by local municipalities, but “unofficial”, spontaneous trios still walk around and keep the tradition alive.
+= 오늘날에는 지방 자치체가 행사를 열지만, ‘비공식’으로 저절로 모인 세 사람이 지금도 거리를 다니며 전통을 이어 간다.
+~ municipalities=지방 자치체; spontaneous=저절로 하는; trios=세 사람 모임
+* keep the tradition alive=전통을 이어 가다:사라지지 않게 지킨다는 말이에요.

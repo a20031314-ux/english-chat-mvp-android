@@ -1,6 +1,8 @@
 "use client";
 
+import { FixedLine } from "@/components/conversation/FixedLine";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { OneModel } from "@/components/exam/opic/Study";
 import { EnterCard, GoRow, INLINE_BUTTON, IconButton, LineIcon, MarkKey, StateMark, type Mark } from "@/components/Controls";
 import { SentenceBody } from "@/components/exam/SentenceScreen";
 import { Asked, Plain } from "@/components/exam/opic/ExamParts";
@@ -13,10 +15,12 @@ import type { UICopy } from "@/lib/copy";
 import { examText, type ExamScreen } from "@/lib/exam/kit";
 import { gradeRange, isAnswered, type Fix, type Heard, type Reached } from "@/lib/exam/opic/analysis";
 import { drillKindOf, questionTopic } from "@/lib/exam/opic/drill";
+import { gradeFor, loadStudy, modelFor, scriptsNow } from "@/lib/exam/opic/models";
+import { RELEVEL_AFTER, relevelled } from "@/lib/exam/opic/mock";
 import type { Kind } from "@/lib/exam/opic/question";
 import { playRecording, type Recording } from "@/lib/exam/opic/recorder";
 import { loadScripts, saveScripts, withScript } from "@/lib/exam/opic/scripts";
-import { changesIn, speechLines } from "@/lib/exam/opic/speech";
+import { speechLines } from "@/lib/exam/opic/speech";
 import type { Answer, Attempt, Stuck } from "@/lib/exam/opic/store";
 import { STEPS, fill, filled, pieces, scriptLines, type MyScript, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
@@ -25,7 +29,8 @@ import { fixTag } from "@/lib/exam/opic/tags";
 type Locale = ExamScreen["locale"];
 
 /**
- * 결과 — 등급(모의고사만) → 발화 분석 → 추천 스크립트 → 문장. 총평과 설명 문장은 없고, 고친 곳에는 사전의 이름만 단다(tags.ts).
+ * 결과 — (분석한 것만) 등급 → 발화 분석 → 추천 스크립트 → 문장. 분석하지 않은 답은 질문 · 내 녹음. 어느 쪽이든 그 질문의 모범답안으로 이어진다(models.ts).
+ * 총평과 설명 문장은 없고, 고친 곳에는 사전의 이름만 단다(tags.ts).
  * 재는 표시(등급·답한 정도)는 모의고사에만. 발음은 다루지 않는다. 뜻·빠뜨린 것은 분석할 때의 앱 언어 그대로다.
  */
 
@@ -151,23 +156,6 @@ function Tag({ id, locale }: { id: string; locale: Locale }) {
   );
 }
 
-/** 고친 말 하나 — 틀린 말은 줄을 긋고 바로 옆에 맞는 말. 앞뒤가 같은 낱말은 그대로 둔다. */
-function Fixed({ said, right, better }: { said: string; right: string; better?: boolean }) {
-  return (
-    <>
-      {changesIn(said, right).map((part, index) =>
-        part.type === "same" ? (
-          <span key={index}>{part.text}</span>
-        ) : part.type === "remove" ? (
-          <del key={index} className={better ? "text-slate-400 decoration-slate-400" : "text-bad decoration-bad"}>{part.text}</del>
-        ) : (
-          <ins key={index} className={`font-bold no-underline ${better ? "text-info" : "text-good"}`}>{part.text}</ins>
-        ),
-      )}
-    </>
-  );
-}
-
 /** 발화 분석 — 내가 말한 글을 문장마다, 고친 곳은 그 자리에서. */
 function Speech({ text, fixes, locale }: { text: string; fixes: readonly Fix[]; locale: Locale }) {
   return (
@@ -175,7 +163,7 @@ function Speech({ text, fixes, locale }: { text: string; fixes: readonly Fix[]; 
       {speechLines(text, fixes).map((line, index) => (
         <div key={index} data-opic-said>
           <p lang="en" dir="ltr" className="text-title leading-relaxed text-ink">
-            {line.parts.map((part, at) => (part.fix ? <Fixed key={at} said={part.text} right={part.fix.right} better={part.fix.better} /> : <span key={at}>{part.text}</span>))}
+            {line.parts.map((part, at) => (part.fix ? <FixedLine key={at} said={part.text} right={part.fix.right} better={part.fix.better} /> : <span key={at}>{part.text}</span>))}
           </p>
           {line.parts.some((part) => part.fix?.tag) ? (
             <div className="flex flex-wrap gap-x-4">
@@ -188,8 +176,28 @@ function Speech({ text, fixes, locale }: { text: string; fixes: readonly Fix[]; 
   );
 }
 
-/** 결과 — (모의고사만) 등급 → 문항 이동 → 내가 말한 글과 고친 곳 → 추천 스크립트. 읽는 화면이라 맨 아래 버튼이 없다. */
-export function ResultScreen({ ui, locale, attempt, index, comparing, locked, onMove, onRetry, onStuck, onAgain, onScript, onNext }: { ui: UICopy; locale: Locale; attempt: Attempt; index: number; /** 다시 말한 답을 견주는 중. */ comparing: "busy" | "failed" | "limit" | "paid" | null; /** 다시 말하기는 유료. */ locked: boolean; onMove: (index: number) => void; onRetry: () => void; onStuck: (stuck: Stuck) => void; onAgain: () => void; onScript: () => void; onNext?: () => void }) {
+/** 이 문항의 모범답안 — 고른 난이도의 등급으로 열린다. 질문에 맞는 스크립트가 없으면 칸도 없다. */
+function ModelCard({ ui, attempt, index, onOpen }: { ui: UICopy; attempt: Attempt; index: number; onOpen: (start: OneModel) => void }) {
+  const [data, setData] = useState(scriptsNow);
+  useEffect(() => {
+    if (data) return;
+    let gone = false;
+    void loadStudy().then((loaded) => {
+      if (!gone) setData(loaded);
+    });
+    return () => {
+      gone = true;
+    };
+  }, [data]);
+  const model = data ? modelFor(data.models, attempt.answers[index]!.question.id) : null;
+  if (!model) return null;
+  const level = attempt.mock && index >= RELEVEL_AFTER ? relevelled(attempt.level, attempt.mock.relevel) : attempt.level;
+  const grade = gradeFor(level);
+  return <EnterCard title={ui.opicModels} line={shown(model.answers[grade]!.lines[0]!.en)} data-opic-model={model.id} onClick={() => onOpen({ model: model.id, grade })} />;
+}
+
+/** 결과 — (분석한 모의고사만) 등급 → 문항 이동 → 내가 말한 글과 고친 곳, 분석하지 않았으면 질문과 내 녹음 → 추천 스크립트 · 모범답안. 읽는 화면이라 맨 아래 버튼이 없다. */
+export function ResultScreen({ ui, locale, attempt, index, comparing, locked, onMove, onRetry, onStuck, onAgain, onScript, onModel, onAnalyze, onNext }: { ui: UICopy; locale: Locale; attempt: Attempt; index: number; /** 다시 말한 답을 견주는 중. */ comparing: "busy" | "failed" | "limit" | "paid" | null; /** 다시 말하기는 유료. */ locked: boolean; onMove: (index: number) => void; onRetry: () => void; onStuck: (stuck: Stuck) => void; onAgain: () => void; onScript: () => void; onModel: (start: OneModel) => void; /** 분석하지 않은 한 문제 — 무료면 자물쇠. */ onAnalyze?: () => void; onNext?: () => void }) {
   const answer: Answer = attempt.answers[index]!;
   const { heard, notes, again, stuck: why } = answer;
   const { report } = attempt;
@@ -231,7 +239,8 @@ export function ResultScreen({ ui, locale, attempt, index, comparing, locked, on
 
       {again || comparing ? <Again ui={ui} answer={answer} comparing={comparing} measured={Boolean(attempt.mock)} onRetry={onRetry} /> : null}
 
-      {spoke && heard ? <Speech text={heard.text} fixes={notes?.fixes ?? []} locale={locale} /> : <p className="text-chat text-slate-300">{mark ? statusName(ui, attempt, index) : ui.opicNone}</p>}
+      {notes ? null : <Asked ui={ui} text={answer.question.text} listen={<TTSButton text={answer.question.text} lang={EXAM_SPEECH} voice={EXAM_VOICE} ariaLabel={ui.listen} />} />}
+      {spoke && heard ? <Speech text={heard.text} fixes={notes?.fixes ?? []} locale={locale} /> : !notes ? null : <p className="text-chat text-slate-300">{mark ? statusName(ui, attempt, index) : ui.opicNone}</p>}
       {answer.recording ? <PlayMine ui={ui} recording={answer.recording} /> : null}
       {notes?.missing.length ? <Block title={ui.opicMissing}><Lines lines={notes.missing} /></Block> : null}
 
@@ -252,8 +261,9 @@ export function ResultScreen({ ui, locale, attempt, index, comparing, locked, on
       {asks && why === "words" && notes?.starters.length ? <Block title={ui.opicStarters}><Lines lines={notes.starters} /></Block> : null}
 
       {notes?.script.length ? <EnterCard title={ui.opicPolished} line={shown(notes.script[0]!.en)} data-opic-script onClick={onScript} /> : null}
+      <ModelCard key={index} ui={ui} attempt={attempt} index={index} onOpen={onModel} />
       <div>
-        <GoRow label={ui.opicAgain} locked={locked} data-opic-again onClick={onAgain} />
+        {notes ? <GoRow label={ui.opicAgain} locked={locked} data-opic-again onClick={onAgain} /> : onAnalyze ? <GoRow label={ui.opicAnalyze} locked={locked} data-opic-analyze onClick={onAnalyze} /> : null}
         {onNext ? <GoRow label={ui.quizNext} data-opic-continue onClick={onNext} /> : null}
       </div>
     </div>

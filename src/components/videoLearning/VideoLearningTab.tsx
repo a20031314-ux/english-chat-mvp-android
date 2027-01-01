@@ -869,6 +869,7 @@ export function VideoLearningTab({
                 ui={ui}
                 cue={displayCue}
                 videoId={videoId}
+                locale={locale}
                 context={displayCue ? cueContext(displayCue) : undefined}
                 playing={Boolean(displayCue && playingId === displayCue.id)}
                 sessionSaved={sessionSaved}
@@ -881,8 +882,6 @@ export function VideoLearningTab({
               <EnglishSentenceList
                 ui={ui}
                 cues={englishCues}
-                videoId={videoId}
-                contextFor={cueContext}
                 activeId={selectedId ?? cue?.id ?? null}
                 playingId={playingId}
                 playingIds={playingIds}

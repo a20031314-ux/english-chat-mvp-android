@@ -1,0 +1,87 @@
+kind: news
+title: For the first time, clouded leopards have been found high up in Nepal's Himalayas. But can they survive climate change?
+author: Sanjib Chaudhary
+publisher: Global Voices
+year: 2020
+url: https://globalvoices.org/2020/01/24/for-the-first-time-clouded-leopards-have-been-found-at-almost-12000-feet-in-nepals-himalayas-but-can-they-survive-climate-change/
+license: CC BY 3.0
+licenseUrl: https://creativecommons.org/licenses/by/3.0/
+level: 3
+topic: nature
+words: academic
+grammar: passive perfect
+date: 2020-01-24
+
+# 
+Clouded leopards, one of the most elusive cats, were found for the first time at an altitude of 3498 meters (11476 feet) above sea level in the Langtang National Park in Nepal.
+= 고양잇과 동물 가운데 가장 보기 힘든 축에 드는 구름표범이, 네팔 랑탕 국립공원의 해발 3,498미터(11,476피트) 높이에서 처음 발견되었다.
+~ Clouded=구름무늬의; leopards=표범; elusive=보기 힘든, 잡히지 않는; altitude=높이, 고도
+* for the first time=처음으로:전에는 없던 일이 일어났을 때 써요.
+The study, led by Özgün Emre Can from the University of Oxford, confirmed the existence of this cat species in this high altitude.
+= 옥스퍼드 대학교의 외즈귄 엠레 잔이 이끈 이 연구는, 이 종이 이렇게 높은 곳에 산다는 것을 확인했다.
+~ confirmed=확인했다; existence=있음, 존재; species=(생물의) 종
+
+Named after its cloud-like blotched pattern on the skin, the clouded leopard is found in the Nepali Himalayas in the west to southern China in the north and east, and Peninsular Malaysia in the south.
+= 살갗의 구름 같은 얼룩무늬에서 이름을 얻은 구름표범은, 서쪽으로 네팔 히말라야부터 북쪽과 동쪽으로 중국 남부, 남쪽으로 말레이반도까지 산다.
+~ blotched=얼룩진; pattern=무늬; southern=남쪽의
+* Named after=~에서 이름을 딴:이름이 어디서 왔는지 말할 때 써요.
+It has been listed as a vulnerable species in the IUCN Red List of Threatened Species.
+= 세계자연보전연맹의 멸종 위기 종 적색 목록에 취약종으로 올라 있다.
+~ listed=목록에 오른; vulnerable=취약한; Threatened=위협받는
+
+Estimates say there are around 100 clouded leopards in Nepal and they were believed to be extinct in the country until 1987.
+= 네팔에는 구름표범이 100마리쯤 있다고 보며, 1987년까지는 이 나라에서 사라진 줄로 알았다.
+~ Estimates=추정; extinct=멸종한
+Apart from the Langtang National Park, there have been reported sightings in the Annapurna Conservation Area, Chitwan National Park, Kanchenjunga Conservation Area, Makalu-Barun, Rara and Shivapuri Nagarjun National Parks.
+= 랑탕 국립공원 말고도 안나푸르나 보전 지역, 치트완 국립공원, 칸첸중가 보전 지역, 마칼루바룬·라라·시바푸리 나가르준 국립공원에서 보았다는 기록이 있다.
+~ reported=알려진; sightings=본 일; Conservation=보전
+* Apart from=~ 말고도:그것을 빼고도 더 있다는 말이에요.
+
+Largely nocturnal, clouded leopards are great climbers which has earned them the moniker “tree tigers”.
+= 주로 밤에 움직이는 구름표범은 나무를 아주 잘 타서 ‘나무 호랑이’라는 별명을 얻었다.
+~ Largely=주로; nocturnal=밤에 움직이는; climbers=잘 오르는 동물; earned=얻게 해 주었다; moniker=별명
+They have very long teeth compared to their heads, so some call them the modern-day sabre tooth cats.
+= 머리에 견주어 이빨이 아주 길어서 오늘날의 검치호라고 부르는 사람도 있다.
+~ modern-day=오늘날의
+* compared to=~에 견주어:두 가지를 비교할 때 써요.
+
+The National Park and Wildlife Conservation Act 1973 has given special protection to clouded leopard in Nepal.
+= 1973년 국립공원 및 야생 동물 보호법은 네팔의 구름표범을 특별히 보호한다.
+~ Wildlife=야생 동물; protection=보호
+According to the Act, any person illegally killing or injuring, selling, purchasing or transferring or obtaining a clouded leopard shall be punished with a fine ranging from fifty to one hundred thousand rupees or imprisonment ranging from five years to fifteen years or both.
+= 이 법에 따르면 구름표범을 불법으로 죽이거나 다치게 하거나, 사고팔거나 넘기거나 손에 넣는 사람은 5만~10만 루피의 벌금이나 5~15년의 징역, 또는 둘 다의 벌을 받는다.
+~ illegally=불법으로; injuring=다치게 하는; purchasing=사는; transferring=넘기는; obtaining=손에 넣는; punished=벌 받는; fine=벌금; imprisonment=징역
+But this has not stopped poachers – four clouded leopard pelts were found by Nepal Police in 2018 within a span of two months.
+= 그러나 밀렵꾼은 멈추지 않았다. 2018년 네팔 경찰은 두 달 사이에 구름표범 가죽 네 장을 찾아냈다.
+~ poachers=밀렵꾼; pelts=털가죽
+* within a span of=~ 사이에:짧은 기간 안에 일어난 일을 말해요.
+
+Clouded leopards are poached for their beautiful pelts that are traded illegally while the habitat loss and degradation remain the prime concerns for their conservation.
+= 구름표범은 불법으로 거래되는 아름다운 털가죽 때문에 밀렵당한다. 한편 살 곳이 사라지고 나빠지는 것이 여전히 이들을 지키는 데 가장 큰 걱정거리다.
+~ poached=밀렵당하는; traded=거래되는; habitat=서식지; degradation=나빠짐; prime=으뜸가는; concerns=걱정거리
+In addition, these leopards found at high altitudes face the threat of warming temperatures that are pushing other highland species towards higher elevations.
+= 게다가 높은 곳에서 발견된 이 표범들은 기온이 오르는 위협도 겪는다. 기온이 오르면서 다른 고산 동물도 더 높은 곳으로 밀려나고 있다.
+~ threat=위협; temperatures=기온; highland=고지대의; elevations=높이
+* In addition=게다가:덧붙여 말할 때 써요.
+In the Eastern Himalayan region, the annual mean temperatures are projected to increase on average by 2.9 degrees Celsius by the middle of the century.
+= 동부 히말라야 지역에서는 이번 세기 중반까지 연평균 기온이 평균 2.9도 오를 것으로 내다본다.
+~ annual=한 해의; mean=평균의; projected=예상되는; degrees=도; Celsius=섭씨; century=세기
+According to researchers, even if global warming is limited to 1.5 degrees Celsius by the end of the century, the high mountains are likely to warm even more.
+= 연구자들에 따르면, 이번 세기 말까지 지구 온난화를 1.5도로 막더라도 높은 산은 그보다 더 따뜻해질 가능성이 크다.
+~ researchers=연구자; limited=제한된
+* global warming=지구 온난화:지구의 기온이 점점 오르는 일이에요.
+
+However, the study found that Langtang National Park has abundant prey species like red muntjac, wild boar, Himalayan serow, Himalayan goral, musk deer, Nepal grey langur, Assam macaque, and Malayan porcupine for both clouded and common leopards.
+= 그러나 연구에 따르면 랑탕 국립공원에는 구름표범과 표범이 모두 먹을 수 있는 먹이 동물이 넉넉하다. 붉은문착, 멧돼지, 히말라야산양, 히말라야고랄, 사향노루, 네팔회색랑구르, 아삼원숭이, 말레이호저 등이다.
+~ abundant=넉넉한; prey=먹이 동물; boar=멧돼지; porcupine=호저
+
+Technologies like camera-trapping have been helping scientists study the dynamics and behaviour of this species.
+= 무인 카메라 같은 기술은 과학자들이 이 종의 변화와 행동을 연구하는 데 도움이 되고 있다.
+~ Technologies=기술; camera-trapping=무인 카메라로 찍기; dynamics=변화하는 모습; behaviour=행동
+In addition, captive breeding and artificial insemination techniques are projected to further help save these leopards.
+= 또 사람이 길러 새끼를 낳게 하거나 인공 수정하는 기술도 이 표범을 구하는 데 더 도움이 될 것으로 본다.
+~ captive=사람이 가두어 기르는; breeding=번식; artificial=인공의; techniques=기술
+* artificial insemination=인공 수정:사람이 도와 새끼를 배게 하는 방법이에요.
+The presence of the Nepali army and park administration working together to protect the park and curb illegal wildlife trade gives hope for the conservation of these leopards in the high altitude.
+= 네팔군과 공원 관리소가 함께 공원을 지키고 야생 동물 불법 거래를 막고 있어, 높은 곳에 사는 이 표범들을 지킬 희망이 있다.
+~ presence=있음; administration=관리소, 행정; curb=막다; illegal=불법의

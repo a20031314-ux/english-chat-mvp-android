@@ -1,4 +1,4 @@
-"""영상 회화 그림 — 영상마다 한 장(public/scenes/s/<id>.webp). ffmpeg와 opencv-python-headless<5 필요.
+"""영상 학습 그림 — 영상마다 한 장(public/scenes/s/<id>.webp). ffmpeg와 opencv-python-headless<5 필요.
 
   python3 -I scripts/scenes/stills.py <프레임을 둘 폴더> [em-]
 

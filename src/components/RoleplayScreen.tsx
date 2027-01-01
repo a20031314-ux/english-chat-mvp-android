@@ -2,15 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
-import { RoleplayLine, RoleplayReviewPanel, type TranscriptLine } from "@/components/RoleplayReview";
+import { RoleplayReviewPanel, type TranscriptLine } from "@/components/RoleplayReview";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
-import { CallControls, CallHeader, CallPages, CallModeInfo, CallPauseScreen, CallStage, CallSummary, LearnerComposing, LettersHomework, MeFace, TutorNote, type CallSpeaker } from "@/components/roleplay/CallParts";
-import { CallReplay } from "@/components/roleplay/CallReplay";
+import { CallControls, CallModeInfo, CallPauseScreen, CallStage, type CallSpeaker } from "@/components/roleplay/CallParts";
+import { CallEnd } from "@/components/roleplay/CallEnd";
 import { useCallRecap, useCallTimeLine, useStoredToggle } from "@/components/roleplay/callHooks";
 import { CALL_CAPTIONS_KEY, CALL_MEANING_KEY } from "@/components/speech/CallKit";
 import { readLettersFirst } from "@/lib/curriculum/lettersFirst";
 import { TurnDiagBox } from "@/components/roleplay/TurnDiagBox";
-import { useEnglishAnalysisOptional } from "@/contexts/EnglishAnalysisContext";
 import { usePremium } from "@/contexts/PremiumContext";
 import { maybeShowInterstitial } from "@/lib/ads";
 import type { UICopy } from "@/lib/copy";
@@ -23,7 +22,6 @@ import { turnDiagnosticsEnabled } from "@/lib/platform";
 import { findScenario, sentencesFor } from "@/lib/roleplay/catalog";
 import { BANK_GLOSS_LANGUAGE } from "@/lib/roleplay/justTalk";
 import { playTutorLine, warmLine, warmNextLine } from "@/lib/roleplay/linePlayer";
-import { learnerLineView } from "@/lib/roleplay/lineView";
 import {
   fetchContext,
   fetchDirection,
@@ -192,7 +190,6 @@ export function RoleplayScreen({
     setTutor(next);
     saveTutor(next);
   };
-  const analysis = useEnglishAnalysisOptional();
   const [state, setState] = useState<SessionState | null>(null);
   const [instruction, setInstruction] = useState<Instruction | null>(null);
   const [said, setSaid] = useState<Spoken[]>([]);
@@ -1158,106 +1155,35 @@ export function RoleplayScreen({
   if (callOver && !overAt) setOverAt(Date.now());
   if (!scenario) return null;
 
-  // Lines open in the sentence sheet once the scene is over and the
-  // microphone is shut for good; while it is going they stay as they are.
   const sceneOver = callOver;
-  const analyzeLine = (text: string) =>
-    analysis?.open({
-      selectedText: text,
-      contextSentence: text,
-      sourceType: "conversation",
-      language: scenario.language,
-      intent: "sentence",
-    });
 
   if (sceneOver) {
-    // 끝난 뒤: 전체 대본(튜터 말·번역·내 말·고친 말·찾아본 말)을 한눈에.
     return (
-      <FullScreenLayer>
-        {turnDiagnosticsEnabled() ? <TurnDiagBox /> : null}
-        <CallHeader
+        <CallEnd
           ui={ui}
-          title={headTitle}
-          subtitle={timeLine ?? cast?.role ?? scenario.tutorRole}
-          onClose={closeEnd}
-        />
-        {/* The end screen scrolls as a whole between header and close — summary and homework used up the height and clipped the transcript pages (2026-11-18). */}
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto [&>*]:shrink-0" data-call-end-body>
-        <CallSummary
-          gender={tutorGender}
-          name={cast?.name}
-          ui={ui}
+          locale={nativeLanguage}
           language={scenario.language}
+          scenarioId={scenario.id}
+          title={scenario.openEnded ? undefined : scenario.title}
+          name={cast?.name}
+          gender={tutorGender}
+          voice={voice || undefined}
           seconds={activeBefore.current + (overAt ? talkedSecs(overAt) : 0)}
-          tally={tallyCall(said)}
-        />
-        {tutorNote ? <TutorNote text={tutorNote} /> : null}
-        {scenario.openEnded ? (
-          <CallReplay
-            ui={ui}
-            language={scenario.language}
-            locale={nativeLanguage}
-            scenarioId={scenario.id}
-            callId={savedId.current}
-            said={said}
-            level={state?.difficulty.level ?? 2}
-            isPremium={isPremium}
-            gender={tutorGender}
-            voice={voice || undefined}
-          />
-        ) : null}
-        {wordQuizOpen(scenario.language) ? <div className="px-4"><CallGrowthPairs ui={ui} language={scenario.language} locale={nativeLanguage} since={Math.floor(openedAt.current / 1000)} /></div> : null}
-        {lettersBeginner && scenario.openEnded ? (
-          <LettersHomework
-            ui={ui}
-           
-           
-            onOpen={() => {
-              onClose();
-              openLettersBank(scenario.language);
-            }}
-          />
-        ) : null}
-      <div className="flex h-[70dvh] min-h-80 flex-col">
-      <CallPages ui={ui}>
-        {said.map((line, index) => {
-          const view = learnerLineView(said, index, { showAll: true, over: true });
-          if (view === "hidden") return null;
-          if (view === "waiting") return <LearnerComposing key={index} />;
-          return (
-          <RoleplayLine
-            key={index}
-            line={line}
-            ui={ui}
-            face={line.who === "learner" ? <MeFace /> : undefined}
-            flat
-            onReview={openReview}
-            onTranslate={translateLine}
-            showTranslation
-            ledgerLanguage={scenario.language}
-            voice={voice || undefined}
-            report={{ locale: nativeLanguage, language: scenario.language }}
-            onLooked={() =>
-              setSaid((current) => current.map((one, at) => (at === index ? { ...one, looked: true } : one)))
-            }
-            onAnalyze={analyzeLine}
-            onSayAgain={(target) => sayLine(target, { targetLanguage: scenario.language, nativeLanguage, isPremium })}
-          />
-          );
-        })}
-      </CallPages>
-      </div>
-        {/* 끝 화면 네이티브(무료·안드로이드만, 2026-11-02 사용자 요청 — 통화 하단 광고) — 통화 도중이 아니라 끝난 뒤, 대본 장과 닫기 버튼 사이.
-            새 앱 무료는 통화 시간이 없어 📞를 누르면 첫 차례에 이 화면(포인트 없음)으로 와서, 통화를 해 보려는 무료 사용자가 모두 본다. */}
-        <div className="shrink-0 px-4">
+          note={tutorNote}
+          lines={said}
+          replay={scenario.openEnded ? { callId: savedId.current, level: state?.difficulty.level ?? 2 } : undefined}
+          isPremium={isPremium}
+          onSayAgain={(target) => sayLine(target, { targetLanguage: scenario.language, nativeLanguage, isPremium })}
+          onReview={openReview}
+          onLetters={lettersBeginner && scenario.openEnded ? () => { onClose(); openLettersBank(scenario.language); } : undefined}
+          onClose={closeEnd}
+          panel={reviewing ? <RoleplayReviewPanel turn={reviewing.turn} review={reviewing.review} failed={reviewing.failed} ui={ui} onClose={closeReview} onSayItBack={sayItBack} /> : null}
+        >
+          {turnDiagnosticsEnabled() ? <TurnDiagBox /> : null}
+          {wordQuizOpen(scenario.language) ? <CallGrowthPairs ui={ui} language={scenario.language} locale={nativeLanguage} since={Math.floor(openedAt.current / 1000)} /> : null}
+          {/* 끝 화면 네이티브(무료·안드로이드만, 2026-11-02 사용자 요청) — 통화 도중이 아니라 끝난 뒤 맨 아래. */}
           <NativeAdSlot feedId="results" slotKey="call-end" spaced />
-        </div>
-        </div>
-        {/* 끝 화면 대본의 [할 수 있었던 말]도 통화 중과 같은 창(사용자 2026-11-27 — 끝 화면엔 창이 없어 눌러도 안 뜨던 것). */}
-        {reviewing ? (
-          <RoleplayReviewPanel turn={reviewing.turn} review={reviewing.review} failed={reviewing.failed} ui={ui} onClose={closeReview} onSayItBack={sayItBack} />
-        ) : null}
-      </FullScreenLayer>
+        </CallEnd>
     );
   }
 

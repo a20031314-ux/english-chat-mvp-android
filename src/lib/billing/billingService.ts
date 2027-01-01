@@ -25,7 +25,8 @@ import {
   PLAN_PRODUCT_IDS,
   TZ_OFFSET_HEADER,
   isPlanTier,
-  subscribedBeforeChatHidden,
+  CHAT_HIDDEN_FROM,
+  subscribedBefore,
   tierForProduct,
   type PlanTier,
 } from "./plans";
@@ -196,7 +197,8 @@ export function readCachedTier(): PlanTier {
 /** 채팅을 숨기기 전부터 구독 중인지(lib/aiChat.ts) — 지금 구독이 살아 있을 때만. */
 function keepsChatFromCustomerInfo(customerInfo: CustomerInfo): boolean {
   if (!isPremiumFromCustomerInfo(customerInfo)) return false;
-  return subscribedBeforeChatHidden(
+  return subscribedBefore(
+    CHAT_HIDDEN_FROM,
     Object.values(customerInfo.subscriptionsByProductIdentifier ?? {}).map((one) => ({
       startedAt: one.originalPurchaseDate,
       expiresAt: one.expiresDate,
