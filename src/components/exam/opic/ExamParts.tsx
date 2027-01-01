@@ -87,7 +87,7 @@ export function Choice({ id, on, many = false, onPick, children }: { id: string 
 }
 
 /** 시험 밖 화면(시작·결과) — 앱의 어두운 바탕. */
-export function Plain({ title, back, onBack, inner = false, children }: { title: string; back: string; onBack: () => void; /** 한 겹 안 — ✕ 대신 ‹. */ inner?: boolean; children: ReactNode }) {
+export function Plain({ title, back, onBack, inner = false, actions, children }: { title: string; back: string; onBack: () => void; /** 한 겹 안 — ✕ 대신 ‹. */ inner?: boolean; /** 제목 옆의 아이콘(듣기·저장). */ actions?: ReactNode; children: ReactNode }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-canvas">
       <header className="flex min-h-13 shrink-0 items-center gap-2 border-b border-line px-2 pt-[env(safe-area-inset-top)]">
@@ -95,6 +95,7 @@ export function Plain({ title, back, onBack, inner = false, children }: { title:
           <span aria-hidden className={inner ? "rtl:rotate-180" : ""}>{inner ? "‹" : "✕"}</span>
         </button>
         <h1 className="min-w-0 flex-1 truncate text-title font-semibold text-ink">{title}</h1>
+        {actions ? <div className="flex shrink-0 items-center">{actions}</div> : null}
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col gap-4 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">{children}</div>

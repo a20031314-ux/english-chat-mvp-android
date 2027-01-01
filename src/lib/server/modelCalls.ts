@@ -198,7 +198,6 @@ export const MODEL_CALLS_PER_REQUEST = {
   opicListen: 1,
   opicAnswer: 1,
   opicReport: 1,
-  opicOne: 1,
   opicAgain: 1,
 } as const;
 

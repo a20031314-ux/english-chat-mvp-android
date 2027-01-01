@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { answerPrompt, gradeRange, isAnswered, keepFix, measure, parseAgain, parseAnswer, parseReport, quotedFrom, reportPrompt } from "./analysis.ts";
+import { answerPrompt, gradeRange, isAnswered, keepFix, measure, notesNow, parseAgain, parseAnswer, parseReport, quotedFrom, reportPrompt } from "./analysis.ts";
+import { EN_LADDER } from "../../curriculum/stages/en.ts";
+import { ENGLISH_CONSTRUCTIONS } from "../../learner/constructions.ts";
+import { fixTag } from "./tags.ts";
 
 const heard = { text: "Last week I go to the park with my friend. It was very fun, and we eat lunch there.", unsure: ["lunch"] };
 
@@ -18,26 +21,52 @@ test("인용은 낱말 순서로 본다", () => {
   assert.ok(!quotedFrom("...", heard.text));
 });
 
-test("답 하나 읽기", () => {
+const line = (en: string, step: unknown = 5) => ({ en, step, meaning: "뜻" });
+
+test("답 하나 읽기 — 까닭은 정해진 이름만, 없는 이름과 없는 자리는 뺀다", () => {
   const notes = parseAnswer(
-    `Here: {"fixes":[{"said":"we eat lunch there","right":"we ate lunch there","why":"지난 일이라 ate예요"},{"said":"nope","right":"x","why":""}],"polished":"Last week I went to the park.","ideas":["날씨","친구"],"starters":["Last week, I ..."]}`,
+    `Here: ${JSON.stringify({
+      fixes: [{ said: "we eat lunch there", right: "we ate lunch there", tag: "past-simple" }, { said: "I go to", right: "I went to", tag: "지난 일이라 went예요" }, { said: "nope", right: "x", tag: "order" }],
+      better: [{ said: "It was very fun, and we eat lunch there.", right: "It was fun because we ate lunch there.", tag: "conjunctions" }],
+      missing: ["누구와 갔는지"],
+      script: [line("Last week I went to the park near {where it is}."), line("It was fun.", 99), line("")],
+      ideas: ["날씨", "친구"],
+      starters: ["Last week, I ..."],
+    })}`,
     heard,
   );
-  assert.equal(notes?.fixes.length, 1);
-  assert.equal(notes?.ideas.length, 2);
+  assert.deepEqual(notes?.fixes.map(({ tag, better }) => [tag, better]), [["past-simple", undefined], [undefined, undefined], ["conjunctions", true]]);
+  assert.deepEqual(notes?.script.map(({ step }) => step), [5, undefined]);
+  assert.deepEqual(notes?.missing, ["누구와 갔는지"]);
   assert.equal(parseAnswer("not json", heard), null);
-  assert.equal(parseAnswer(`{"fixes":[]}`, heard), null);
+  assert.equal(parseAnswer(`{"fixes":[],"script":[]}`, heard), null);
+});
+
+test("예전에 저장된 분석은 문장으로 나눠 읽는다", () => {
+  const old = { fixes: [{ said: "a", right: "b", why: "c" }], polished: "I went there. It was fun!", ideas: [], starters: [] };
+  const notes = notesNow(old, ["언제"]);
+  assert.deepEqual(notes.script.map(({ en }) => en), ["I went there.", "It was fun!"]);
+  assert.deepEqual(notes.missing, ["언제"]);
+  assert.deepEqual(notes.fixes, [{ said: "a", right: "b" }]);
+  assert.equal(notesNow(notes), notes);
+});
+
+test("문법 항목은 모두 사전의 문법 한 장으로 이어진다", () => {
+  for (const { id } of ENGLISH_CONSTRUCTIONS) {
+    const [stage, at] = fixTag(id)!.key!.slice(2).split(":").map(Number);
+    assert.equal(EN_LADDER.stages.find((one) => one.order === stage)?.grammar[at!]?.constructionId, id);
+  }
+  assert.equal(fixTag("order")?.key, null);
+  assert.equal(fixTag("nothing"), null);
 });
 
 test("등급 범위는 셋까지, 뒤집히면 바로잡고, 답 없는 문항은 none", () => {
-  const body = { low: "AL", high: "IL", why: "근거", next: ["a", "b", "c"], answers: [{ n: 1, reached: "full", missing: ["남은 것"] }, { n: 2, reached: "full" }] };
+  const body = { low: "AL", high: "IL", answers: [{ n: 1, reached: "full" }, { n: 2, reached: "full" }] };
   const report = parseReport(JSON.stringify(body), [true, false]);
   assert.equal(gradeRange(report!), "IM1 – IM3");
-  assert.equal(report!.next.length, 2);
-  assert.deepEqual(report!.answers[0]!.missing, []);
-  assert.equal(report!.answers[1]!.reached, "none");
+  assert.deepEqual(report!.answers, [{ reached: "full" }, { reached: "none" }]);
   assert.equal(gradeRange(parseReport(JSON.stringify({ ...body, low: "IM2", high: "IH" }), [true], true)!), "IM2");
-  assert.equal(parseReport(`{"low":"B2","high":"C1","why":"x"}`, [true]), null);
+  assert.equal(parseReport(`{"low":"B2","high":"C1"}`, [true]), null);
 });
 
 test("멈춤·길이·확신 없는 낱말 재기", () => {
@@ -49,10 +78,8 @@ test("멈춤·길이·확신 없는 낱말 재기", () => {
   assert.deepEqual(measure([]), { seconds: 0, words: 0, pauses: 0, unsure: [] });
 });
 
-test("설명은 앱 언어로 쓰라고 하고 발음은 보지 않는다", () => {
-  for (const prompt of [answerPrompt("Japanese"), reportPrompt("Japanese", 15)]) {
-    assert.match(prompt, /Write every explanation in Japanese/);
-    assert.match(prompt, /Never judge or mention pronunciation/);
-  }
+test("뜻은 앱 언어로 쓰라고 하고 발음은 보지 않는다", () => {
+  assert.match(answerPrompt("Japanese"), /what the sentence means in Japanese/);
+  for (const prompt of [answerPrompt("Japanese"), reportPrompt(15)]) assert.match(prompt, /Never judge or mention pronunciation/);
   assert.deepEqual(parseAgain(`{"better":["a"],"still":[]}`), { better: ["a"], still: [] });
 });

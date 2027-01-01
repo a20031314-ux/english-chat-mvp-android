@@ -41,10 +41,10 @@
 │          ├ 실전 모의고사(kit.Mock이 있는 시험만 · kit.locks면 무료에는 🔒 → 요금제 창)
 │          └ 기록(kit.Past — ItemPast [전체 | 틀린 문제] → 그 문제 다시 · 휴지통으로 삭제, examSolved.v1.<시험>)
 │          오픽 = opic/OpicExam opicKit(유형 묶음·지금 풀 문제 lib/exam/opic/kit.ts) — 같은 화면이 들어온 곳만 다름
-│              한 문제(카드·유형 하나): opic/QuestionScreen → 저절로 분석 → opic/Result QuestionDetail → 계속 · 유형 구조도 끝 "유형·주제 여러 개 고르기"(kit.Pick): opic/Drill DrillSetup → 말하기 수준 → 3·5·10문항(drill.ts pickDrill)
+│              한 문제(카드·유형 하나): opic/QuestionScreen → 저절로 분석 → opic/Result → 다음 문제 · 유형별 학습 opic/Drill DrillSetup: 유형 하나 한 문항이면 바로, 그 밖은(유료) 말하기 수준 → 1·3·5·10문항(drill.ts pickDrill)
 │              실전 모의고사: 회차 opic/Mock SetsScreen(sets.ts 1~5회, 아래 버튼 = 안 푼 첫 회차) 또는 내 설문으로 풀기 → SurveyScreen(survey.ts) → 말하기 수준·기기 점검 opic/Setup → 연습 문항 → 시작 안내 BeginScreen → 12·15문항(회차는 sets.ts setPlan, 설문은 mock.ts planMock — 비중은 /api/exam/opic/weights, 못 받으면 앱에 든 weights.json) · 7번 뒤 RelevelScreen → replanMock · 40분이면 끝
-│              분석: client.ts → /api/exam/opic/listen 글로 옮기기 · analyze 문항마다 answer → report → opic/Result(등급·답한 정도·[약한 유형 연습]은 모의고사만) · 다시 답변 again. 질문은 bank.ts
-│              무료·유료: /api/exam/opic/access(서버 lib/server/opicAccess.ts — 한 달 몫). 무료는 한 문제만 풀고 끝나면 opic/Doors FreeEnd(내 녹음 · 스크립트 › · 답안 분석 🔒 → 요금제 창 · 맨 아래 [다음 문제]), 모의고사·여러 개 고르기·다시 답변 → 요금제 창. 유료 몫이 모자라면 시작할 때 요금제 창
+│              분석: client.ts → /api/exam/opic/listen 글로 옮기기 · analyze 문항마다 answer → report(등급만) → opic/Result ResultScreen(등급·문항 이동은 모의고사만 → 발화 분석 speech.ts → 추천 스크립트 ScriptAdvice → 문장 exam/SentenceScreen · 휴지통) · 같은 질문 재도전 again. 질문은 bank.ts
+│              무료·유료: /api/exam/opic/access(서버 lib/server/opicAccess.ts — 한 달 몫). 무료는 한 문제만 풀고 끝나면 opic/Doors FreeEnd(내 녹음 · 스크립트 › · 답안 분석 🔒 → 요금제 창 · 맨 아래 [다음 문제]), 모의고사·여러 개 고르기·재도전 → 요금제 창. 유료 몫이 모자라면 시작할 때 요금제 창
 │              스크립트 opic/Study: 유형 일곱 → 시험 질문 → 스크립트 전체(등급 탭, study.json) → 문장 하나(뜻·듣기·분석 시트·DictNotes·따라 말하기 sayLine compareOnly·상황 문장 study.ts framesFor) → 내 스크립트(scripts.ts opicScripts.v1, 같은 두 화면)
 │              기록: 모의고사 · 연습 목록 → 그 결과. IndexedDB opicExam(store.ts)
 │          기록 저장: 이 폰 + 로그인했으면 계정(lib/exam/sync.ts → /api/exam/records, AppHome이 앱을 열 때 켬). 바꿀 때마다 marks.ts에 표시 → 계정에서 받으면 열린 화면이 다시 읽음(onExamRecords). 녹음은 이 폰에만, 로그아웃하면 이 폰에서 지움
@@ -149,7 +149,7 @@
 ### AI 통화 (어디서나 뜨는 층 CallHost — 회화 탭·튜터 화면) `call`
 - 화면: `CallHost` · `CallList` · `RoleplayPast` · `RoleplayReview` · `RoleplayScreen` · `roleplay/CallParts` · `roleplay/CallReplay` · `roleplay/TurnDiagBox` · `roleplay/callHooks`
 - API: `roleplay/cast`(회화 탭) · `roleplay/context`(홈·기록 탭, 시험 탭) · `roleplay/listen`(여러 영역 6곳) · `roleplay/practice`(홈·기록 탭, 시험 탭) · `roleplay/replay` · `roleplay/review`(홈·기록 탭, 시험 탭) · `roleplay/turn`(홈·기록 탭, 시험 탭)
-- 다른 영역이 씀: `CallHost` ← 앱 틀 · `CallList` ← 회화 탭 · `RoleplayReview` ← 홈·기록 탭, 시험 탭 · `roleplay/CallParts` ← 홈·기록 탭
+- 다른 영역이 씀: `CallHost` ← 앱 틀 · `CallList` ← 회화 탭 · `RoleplayReview` ← 홈·기록 탭 · `roleplay/CallParts` ← 홈·기록 탭
 
 ### 말하기·통화 공용 부품 — 한 줄 말해 보기, 통화 화면 조각·말풍선 얼굴 자리 (AI 통화·사람 통화·채팅·My가 같이 씀) `speech`
 - 화면: `TutorSettings` · `speech/Attempt` · `speech/CallKit`
@@ -189,7 +189,7 @@
 - 다른 영역이 씀: `studyMap/DictNotes` ← AI 채팅, 영상 학습 탭, 시험 탭 · `studyMap/Dictionary` ← MY 탭 · `studyMap/Growth` ← AI 통화 · `studyMap/LessonHost` ← 앱 틀 · `studyMap/LineParts` ← AI 통화, 시험 탭 · `studyMap/QuizPlayer` ← 시험 탭 · `studyMap/StudyChips` ← AI 채팅, AI 통화 · `studyMap/StudyMapTab` ← 앱 틀 · `studyMap/bankTone` ← 시험 탭
 
 ### 시험 탭 — 시험 목록과 시험 화면 `exam`
-- 화면: `exam/ExamTab` · `exam/ItemPractice` · `exam/SetQuestion` · `exam/TypeMap` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study`
+- 화면: `exam/ExamTab` · `exam/ItemPractice` · `exam/SentenceScreen` · `exam/SetQuestion` · `exam/TypeMap` · `exam/opic/Doors` · `exam/opic/Drill` · `exam/opic/ExamParts` · `exam/opic/Mock` · `exam/opic/OpicExam` · `exam/opic/QuestionScreen` · `exam/opic/Result` · `exam/opic/Setup` · `exam/opic/Study` · `exam/opic/SwapLine`
 - API: `exam/opic/access` · `exam/opic/analyze` · `exam/opic/listen` · `exam/opic/weights` · `exam/records`(앱 틀, 계정·로그인, 친구 초대·보상)
 - 다른 영역이 씀: `exam/ExamTab` ← 앱 틀, MY 탭 · `exam/opic/ExamParts` ← 회화 탭, MY 탭 · `exam/opic/OpicExam` ← MY 탭 · `exam/opic/Result` ← MY 탭
 

@@ -1,4 +1,4 @@
-import type { AgainNotes, AnswerNotes, Heard, Report } from "./analysis.ts";
+import { notesNow, type AgainNotes, type AnswerNotes, type Heard, type Report } from "./analysis.ts";
 import type { Level, Question } from "./question.ts";
 import type { DrillPick } from "./drill.ts";
 import type { Relevel } from "./mock.ts";
@@ -56,13 +56,21 @@ function open(): Promise<IDBDatabase | null> {
   });
 }
 
+const current = (attempt: Attempt): Attempt => ({
+  ...attempt,
+  answers: attempt.answers.map((answer, at) => (answer.notes ? { ...answer, notes: notesNow(answer.notes, (attempt.report?.answers[at] as { missing?: string[] } | undefined)?.missing) } : answer)),
+});
+
+/** 분석이 끝났나 — 등급은 모의고사에만 있다. */
+export const analyzed = (attempt: Attempt): boolean => attempt.answers.every((answer) => answer.notes) && Boolean(attempt.report || !attempt.mock);
+
 /** 새것부터. 저장소가 막혀 있으면 빈 목록. */
 export async function loadAttempts(): Promise<Attempt[]> {
   const db = await open();
   if (!db) return [];
   return new Promise((resolve) => {
     const request = db.transaction(STORE, "readonly").objectStore(STORE).getAll();
-    request.onsuccess = () => resolve(((request.result as Attempt[]) ?? []).sort((a, b) => b.at - a.at));
+    request.onsuccess = () => resolve(((request.result as Attempt[]) ?? []).map(current).sort((a, b) => b.at - a.at));
     request.onerror = () => resolve([]);
   });
 }
