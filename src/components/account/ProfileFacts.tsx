@@ -74,8 +74,8 @@ export function FactsEditor({
 }) {
   const t = profileCopy(locale);
   const langs = SUPPORTED_LEARNING_LANGUAGES.map((language) => language.code);
-  // 배우는 언어 칩은 고를 수 있는 언어만(다른 언어를 숨긴 동안 영어 + 이미 고른 것, lib/otherLanguages.ts).
-  const [learnable] = useState(() => offeredLanguages([], [], facts.learns));
+  // 배우는 언어 칩은 고를 수 있는 언어만(다른 언어를 숨긴 동안 영어만, lib/otherLanguages.ts).
+  const learnable = offeredLanguages();
   // 나라 이름은 앱 언어로, 그 언어의 가나다(알파벳) 순.
   const countries = useMemo(() => {
     const collator = new Intl.Collator(locale);

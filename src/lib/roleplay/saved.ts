@@ -1,3 +1,4 @@
+import { readCast, readVoiceName, type Cast } from "./cast.ts";
 import type { ConversationMemory } from "./memory.ts";
 import type { TranscriptLine } from "./review.ts";
 import { afterSaying, currentInstruction, type SessionState } from "./session.ts";
@@ -60,6 +61,11 @@ export type SavedConversation = {
    * between (2026-11-02). Older rows have none; callSeconds() falls back.
    */
   activeSecs?: number;
+  /** 내 튜터(기본 튜터는 없음)와 그때의 설정·상황·첫마디 — 이어서 할 때 같은 사람, 같은 상황으로. */
+  tutorId?: string;
+  cast?: Cast;
+  voice?: string;
+  open?: string;
   state: SessionState;
   said: TranscriptLine[];
   memory: ConversationMemory;
@@ -117,6 +123,7 @@ export function normalizeSaved(raw: unknown): SavedConversation | null {
   ) {
     return null;
   }
+  const cast = row.cast === undefined ? null : readCast(row.cast);
   const memory = row.memory as ConversationMemory | undefined;
   return {
     id: row.id,
@@ -127,6 +134,10 @@ export function normalizeSaved(raw: unknown): SavedConversation | null {
     updatedAt: row.updatedAt,
     ...(typeof row.finishedAt === "number" ? { finishedAt: row.finishedAt } : {}),
     ...(typeof row.activeSecs === "number" && row.activeSecs >= 0 ? { activeSecs: row.activeSecs } : {}),
+    ...(typeof row.tutorId === "string" ? { tutorId: row.tutorId } : {}),
+    ...(cast ? { cast } : {}),
+    ...(readVoiceName(row.voice) ? { voice: row.voice as string } : {}),
+    ...(typeof row.open === "string" && row.open ? { open: row.open } : {}),
     state,
     said: row.said as TranscriptLine[],
     memory:

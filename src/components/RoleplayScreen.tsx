@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { RoleplayLine, RoleplayReviewPanel, type TranscriptLine } from "@/components/RoleplayReview";
 import { NativeAdSlot } from "@/components/NativeAdSlot";
-import { CallControls, CallFooter, CallHeader, CallPages, CallModeInfo, callInfoSeen, CallStage, CallSummary, LearnerComposing, LettersHomework, MeFace, TutorNote, type CallSpeaker } from "@/components/roleplay/CallParts";
+import { CallControls, CallHeader, CallPages, CallModeInfo, callInfoSeen, CallPauseScreen, CallStage, CallSummary, LearnerComposing, LettersHomework, MeFace, TutorNote, type CallSpeaker } from "@/components/roleplay/CallParts";
 import { CallReplay } from "@/components/roleplay/CallReplay";
 import { CallRecap } from "@/components/roleplay/CallRecap";
 import { useCallRecap, useCallTimeLine, useStoredToggle } from "@/components/roleplay/callHooks";
@@ -37,6 +37,7 @@ import {
   primeMicrophone,
   type Recorder,
 } from "@/lib/roleplay/listen";
+import { createPauseClock } from "@/lib/roleplay/pauseClock";
 import { turnWaitMs } from "@/lib/turnWait";
 import { correctionOf, offeredOf, triedRedo } from "@/lib/roleplay/director";
 import { fixesFromLines, fixesPrompt, mergeFixes, readFixes, settleFixes } from "@/lib/roleplay/fixMemory";
@@ -68,8 +69,13 @@ import { soundsUnfinished } from "@/lib/roleplay/unfinished";
 import { sayLine } from "@/lib/speech/sayLine";
 import { translateUtterance } from "@/lib/translateUtterance";
 import { tutorIsBilingual } from "@/lib/tutorLanguage";
-import { readTutorGender } from "@/lib/tutorGender";
-import { withTutorGender } from "@/lib/roleplay/justTalk";
+import { useBillingUiOptional } from "@/components/BillingScreen";
+import { defaultTutorGender } from "@/lib/chatPartner";
+import { CAST_HELLO, withCastVoice, withTutorGender } from "@/lib/roleplay/justTalk";
+import type { Cast, Twist } from "@/lib/roleplay/cast";
+import type { TutorScene } from "@/lib/tutors/scenes";
+import { castOf, isBase, levelFor, saveTalk, saveTutor, spokenVoice, voiceGender, type MyTutor } from "@/lib/tutors/myTutors";
+import { setCallSpeed } from "@/lib/tutorSpeed";
 
 /** How long to wait for the rest of a sentence the pause cut off. */
 const REST_OF_SENTENCE_MS = 3500;
@@ -114,8 +120,25 @@ const HELP_AFTER_MS = 3000;
  */
 const TALK_NO_SPEECH_MS = 18000;
 
+/** 이 통화의 상대(CallHost가 통화를 걸 때 정함). */
+export type CallWho = {
+  /** 내 튜터의 지금 설정. 지운 튜터와의 통화를 이어서 하면 null이고 cast만 있다. */
+  tutor: MyTutor | null;
+  /** 기본 튜터가 아닐 때만. */
+  tutorId?: string;
+  scene?: TutorScene;
+  twist?: Twist;
+  /** 이어서 통화 — 지난 통화의 줄거리. */
+  last?: string;
+  open?: string;
+  /** 이어서 하는 통화(기록)의 그때 설정. */
+  cast?: Cast;
+  voice?: string;
+};
+
 export function RoleplayScreen({
   scenarioId,
+  who = null,
   nativeLanguage,
   ui,
   onClose,
@@ -123,6 +146,7 @@ export function RoleplayScreen({
   onSaved,
 }: {
   scenarioId: string;
+  who?: CallWho | null;
   /** What the learner speaks, so the director's notes are written in it. */
   nativeLanguage: LearningLanguageCode;
   ui: UICopy;
@@ -144,8 +168,30 @@ export function RoleplayScreen({
   const { isPremium } = usePremium();
   // 그냥 대화는 고른 튜터(여자·남자)의 목소리로 — 통화 동안은 처음 값 그대로(lib/tutorGender.ts, 2026-11-01).
   const catalogScene = findScenario(scenarioId);
-  const [tutorGender] = useState(() => readTutorGender(catalogScene?.language));
-  const scenario = useMemo(() => (catalogScene ? withTutorGender(catalogScene, tutorGender) : null), [catalogScene, tutorGender]);
+  // 통화 중 일시정지에서 바꾼 말투·분위기·난이도는 이 튜터에 저장되고 다음 차례부터 쓰인다.
+  const [tutor, setTutor] = useState(who?.tutor ?? null);
+  const [tutorGender] = useState(() => (tutor ? voiceGender(tutor) : defaultTutorGender(catalogScene?.language)));
+  const voice = (tutor ? spokenVoice(tutor) : who?.voice) ?? "";
+  const open = who?.open ?? "";
+  const cast = useMemo((): Cast | null => {
+    if (!catalogScene?.openEnded || !who) return null;
+    if (who.cast) return tutor ? { ...who.cast, manner: tutor.manner, mood: tutor.mood } : who.cast;
+    return tutor ? castOf(tutor, { scene: who.scene, twist: who.twist, last: who.last }) : null;
+  }, [catalogScene, who, tutor]);
+  const scenario = useMemo(() => {
+    if (!catalogScene) return null;
+    const base = withTutorGender(catalogScene, tutorGender);
+    return catalogScene.openEnded && voice ? withCastVoice(base, voice, Boolean(open)) : base;
+  }, [catalogScene, tutorGender, voice, open]);
+  const ownSpeed = tutor && !isBase(tutor) ? (tutor.speed ?? null) : null;
+  useEffect(() => {
+    setCallSpeed(ownSpeed);
+    return () => setCallSpeed(null);
+  }, [ownSpeed]);
+  const changeTutor = (next: MyTutor) => {
+    setTutor(next);
+    saveTutor(next);
+  };
   const analysis = useEnglishAnalysisOptional();
   const [state, setState] = useState<SessionState | null>(null);
   const [instruction, setInstruction] = useState<Instruction | null>(null);
@@ -160,7 +206,7 @@ export function RoleplayScreen({
   // 자막 해석 켬/끔(2026-11-06) — 자막 줄을 누르면 바뀌고 다음 줄·다음 통화도 그대로.
   const [showMeaning, toggleMeaning] = useStoredToggle(CALL_MEANING_KEY, lettersBeginner);
   // 통화는 하나(2026-11-19 사용자 "통화탭을 한 구조로 … 수업모드는 제3튜터로 자막으로" · "게임, 가르치기도 그냥 합치고"):
-  // 튜터는 대화만, 고친 말은 코치(짝 튜터) 띠가 화면에 — 따라 말하면 앱이 낱말 대조로 채점(transcriptMarks.ts gradeRedo).
+  // 튜터는 대화만, 고친 말은 코치 띠가 화면에 — 따라 말하면 앱이 낱말 대조로 채점(transcriptMarks.ts gradeRedo).
   /** 코치 띠의 바른 문장 — 다음 차례에 따라 말하면 채점. tries = 따라 말해 본 횟수. */
   const [redo, setRedo] = useState<{ line: string; tries: number }>({ line: "", tries: 0 });
   /** 코치 띠 — 고친 말·더 자연스러운 말(lib/roleplay/transcriptMarks.ts nextCoachCard). */
@@ -247,12 +293,12 @@ export function RoleplayScreen({
   // Set when a turn could not be paid for. The scene ends on it rather than
   // going quiet, which is what a dropped turn looks like and is not this.
   // "daily" when a plan's free talk for today is what ran out (billing/plans.ts).
-  const [outOfPoints, setOutOfPoints] = useState<false | "points" | "daily">(false);
+  const billing = useBillingUiOptional();
   // Bumped per session, so a fold that comes back after the scene changed is
   // dropped rather than applied to the wrong conversation.
   const sessionRef = useRef(0);
 
-  const bank = scenario ? sentencesFor(scenario.language) : {};
+  const bank: ReturnType<typeof sentencesFor> = scenario ? { ...sentencesFor(scenario.language), ...(open ? { [CAST_HELLO]: { text: open } } : {}) } : {};
 
   // Which saved conversation this is, kept so that every write replaces the
   // same row instead of leaving a trail of one row per turn.
@@ -265,6 +311,20 @@ export function RoleplayScreen({
   const activeBefore = useRef(0);
   /** 통화가 끝난(state.finished) 순간 — 저장·시간 셈이 여기서 멈춘다. */
   const finishedAtRef = useRef(0);
+  /**
+   * 일시정지(사용자 2026-12-31): 마이크·튜터 소리·통화 시간이 멈춘다. 멈춘 시간은 통화 시간과 서버 셈에서 뺀다(pauseClock.ts).
+   * 멈출 때마다 pauseCount가 올라, 그 사이에 뒤늦게 열린 마이크는 버린다.
+   */
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  const pauseCount = useRef(0);
+  const [pauseClock] = useState(createPauseClock);
+  /** 이번에 연 뒤로 실제 통화한 초(멈춘 동안 뺌). */
+  const talkedSecs = (now: number) => Math.max(0, Math.round((now - (openedAt.current || now) - pauseClock.total(now)) / 1000));
+  /** 내 말을 받아쓰는 중 — 곧 답이 온다. */
+  const answeringRef = useRef(false);
+  /** 이미 대본에 올린 튜터 줄 — 멈췄다 이어서 그 줄을 다시 말할 때 두 번 적지 않게. */
+  const writtenLine = useRef<Instruction | null>(null);
 
   useEffect(() => {
     if (!scenario) return;
@@ -298,10 +358,10 @@ export function RoleplayScreen({
       `${Date.now()}-${Math.random()}`;
     startedAt.current = carrying?.startedAt ?? Date.now();
     openedAt.current = Date.now();
+    pauseClock.reset();
     finishedAtRef.current = 0;
     activeBefore.current = carrying ? callSeconds(carrying) : 0;
     setReviewing(null);
-    setOutOfPoints(false);
     translating.current = new Set();
     conversationId.current =
       globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
@@ -339,7 +399,11 @@ export function RoleplayScreen({
       startedAt: startedAt.current || now,
       updatedAt: now,
       ...(state.finished ? { finishedAt: now } : {}),
-      activeSecs: activeBefore.current + Math.max(0, Math.round((now - (openedAt.current || now)) / 1000)),
+      activeSecs: activeBefore.current + talkedSecs(now),
+      ...(who?.tutorId ? { tutorId: who.tutorId } : {}),
+      ...(cast ? { cast } : {}),
+      ...(voice ? { voice } : {}),
+      ...(open ? { open } : {}),
       state,
       said,
       memory,
@@ -350,8 +414,8 @@ export function RoleplayScreen({
   /** Play the current line, then hand control back to the state machine. */
   useEffect(() => {
     if (!scenario || !state || instruction?.do !== "say") return;
-    // 끊은 뒤 늦게 온 튜터 차례는 대본·저장에 넣지 않는다.
-    if (hungUpRef.current) return;
+    // 끊은 뒤 늦게 온 튜터 차례는 대본·저장에 넣지 않는다. 일시정지 중이면 이어서 한 뒤에 말한다.
+    if (hungUpRef.current || paused) return;
     /**
      * The gloss that ships with a recorded line, if it is any use to this
      * learner.
@@ -365,7 +429,9 @@ export function RoleplayScreen({
      */
     const gloss =
       nativeLanguage === BANK_GLOSS_LANGUAGE ? instruction.translation : undefined;
-    setSaid((current) => [
+    const again = writtenLine.current === instruction;
+    writtenLine.current = instruction;
+    if (!again) setSaid((current) => [
       ...current,
       {
         who: "tutor",
@@ -408,7 +474,7 @@ export function RoleplayScreen({
       },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [instruction]);
+  }, [instruction, paused]);
 
   /**
    * The script could not take the turn: the director decides the next line.
@@ -421,7 +487,7 @@ export function RoleplayScreen({
     let cancelled = false;
     setDirecting(true);
     // 요즘 퀴즈로 배운 낱말·표현을 튜터에게(대화에 녹이기만 — director.ts recent).
-    const recent = scenario.openEnded && wordQuizOpen(scenario.language) ? recentLearned(readLedger(scenario.language), Date.now() / 1000) : [];
+    const recent = scenario.openEnded && !cast && wordQuizOpen(scenario.language) ? recentLearned(readLedger(scenario.language), Date.now() / 1000) : [];
     // 코치 띠의 바른 문장을 따라 말한 차례인가 → 앱이 채점하고(gradeRedo), 튜터에겐 띠 문장을 실어 맞장구만.
     // 일본어·중국어는 받아쓰기가 가나·한자를 바꿔 써 낱말 대조가 못 알아봄(점검 2026-11-19 준호 ✓ 한 번도 없음) — 감독 판단(saidAgain)을 같이 본다.
     const heardNow = instruction.request.heard;
@@ -435,10 +501,12 @@ export function RoleplayScreen({
         ...instruction.request,
         history: rawLines(instruction.request.history, memory),
         context: memory.text,
-        ...(prior ? { prior } : {}),
+        level: levelFor(instruction.request.level, tutor?.level),
+        ...(cast ? { cast } : {}),
+        ...(prior && !cast ? { prior } : {}),
         ...(recent.length ? { recent } : {}),
         ...(lettersBeginner ? { newToScript: true } : {}),
-        ...(fixesText ? { fixes: fixesText } : {}),
+        ...(fixesText && !cast ? { fixes: fixesText } : {}),
         ...(tutorIsBilingual(scenario.language, nativeLanguage) ? { bilingual: true } : {}),
         ...(scenario.openEnded ? { tutorGender } : {}),
         ...(askRedo ? { redo: redo.line } : {}),
@@ -446,6 +514,7 @@ export function RoleplayScreen({
       nativeLanguage,
       isPremium,
       sessionId: conversationId.current,
+      pausedMs: pauseClock.take(Date.now()),
       signals: state.pending
         ? { hesitationMs: state.pending.hesitationMs, attempts: state.pending.attempts }
         : undefined,
@@ -461,7 +530,7 @@ export function RoleplayScreen({
       // Out of points is not a failed turn: the scene closes and says so,
       // instead of standing there not answering.
       if (isOutOfPoints(answer)) {
-        setOutOfPoints(answer.daily ? "daily" : "points");
+        billing?.askPlan(answer.daily ? ui.roleplayOutOfToday : ui.roleplayOutOfPoints);
         setInstruction({ do: "finish" });
         return;
       }
@@ -582,6 +651,7 @@ export function RoleplayScreen({
       lines: due.lines,
       isPremium,
       today: lifeDay(),
+      ...(cast ? { cast } : {}),
     }).then((folded) => {
       if (session !== sessionRef.current) return;
       folding.current = false;
@@ -809,8 +879,9 @@ export function RoleplayScreen({
 
   const startRecording = async () => {
     if (recording || recorderRef.current || !scenario) return;
+    const pauses = pauseCount.current;
     try {
-      recorderRef.current = await listenForTurn({
+      const recorder = await listenForTurn({
         language: scenario.language,
         isPremium,
         trailingMs: turnWaitMs(),
@@ -822,8 +893,15 @@ export function RoleplayScreen({
         // 🙉·💡를 누를 틈을 준다(기본 12초보다 길게).
         ...(scenario.openEnded ? { noSpeechMs: TALK_NO_SPEECH_MS } : {}),
       });
+      // 마이크가 열리는 사이에 일시정지를 눌렀다 — 이 마이크는 버린다.
+      if (pauses !== pauseCount.current) {
+        recorder.cancel();
+        return;
+      }
+      recorderRef.current = recorder;
       setRecording(true);
     } catch {
+      if (pauses !== pauseCount.current) return;
       // No microphone, or it was refused. The scenario cannot continue without
       // one, and stranding them on a turn they cannot answer is worse than
       // ending it.
@@ -841,6 +919,7 @@ export function RoleplayScreen({
     const speechStartedAt = recorder.speechStartedAt();
     setRecording(false);
     setThinking(true);
+    answeringRef.current = true;
     let heard = await recorder.stop();
     setThinking(false);
     setLearnerTalking(false);
@@ -850,7 +929,7 @@ export function RoleplayScreen({
     // Cut off mid-sentence by the pause that ends a turn: "…coffee and". Give
     // them the rest of it before anyone answers, at most twice, and show what
     // has been heard so far so they can see the turn is still theirs.
-    for (let more = 0; more < 2 && soundsUnfinished(heard, scenario?.language ?? "en"); more += 1) {
+    for (let more = 0; more < 2 && !pausedRef.current && soundsUnfinished(heard, scenario?.language ?? "en"); more += 1) {
       setPending(heard);
       const rest = await listenForRest();
       if (rest === null) {
@@ -858,6 +937,7 @@ export function RoleplayScreen({
         setPending("");
         setLearnerTalking(false);
         setVoiceOn(false);
+        answeringRef.current = false;
         return;
       }
       if (!rest.text) break;
@@ -866,6 +946,7 @@ export function RoleplayScreen({
     }
     setPending("");
     await answer(heard, lastEnd, speechStartedAt);
+    answeringRef.current = false;
   };
 
   /**
@@ -882,6 +963,7 @@ export function RoleplayScreen({
     });
     releaseRestRef.current = () => settle();
     let more: Awaited<ReturnType<typeof listenForTurn>>;
+    const pauses = pauseCount.current;
     try {
       more = await listenForTurn({
         language: scenario.language,
@@ -895,6 +977,10 @@ export function RoleplayScreen({
         onSettled: () => settle(),
       });
     } catch {
+      return { text: "", endedAt: Date.now() };
+    }
+    if (pauses !== pauseCount.current) {
+      more.cancel();
       return { text: "", endedAt: Date.now() };
     }
     recorderRef.current = more;
@@ -931,10 +1017,11 @@ export function RoleplayScreen({
   }, [instruction]);
 
   useEffect(() => {
-    if (instruction?.do !== "listen" || reviewing || hungUp) return;
+    // 받아쓰는 중(answeringRef)에 멈췄다 이어서 하면 그 말의 답을 기다린다 — 마이크를 또 열지 않는다.
+    if (instruction?.do !== "listen" || reviewing || hungUp || paused || answeringRef.current) return;
     void startRecording();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [instruction, reviewing, hungUp]);
+  }, [instruction, reviewing, hungUp, paused]);
 
   // Sent from here, where the closure is this render's, rather than from the
   // callback that was made when the turn began.
@@ -961,7 +1048,43 @@ export function RoleplayScreen({
   const callOver = Boolean(state?.finished || instruction?.do === "finish" || hungUp);
   // 튜터 줄이 하나 늘 때마다(서버가 그 차례를 셈한 뒤) 남은 시간을 서버에 다시 묻는다.
   const tutorTurns = said.reduce((n, line) => n + (line.who === "tutor" ? 1 : 0), 0);
-  const timeLine = useCallTimeLine(ui, isPremium, !callOver, tutorTurns);
+  const timeLine = useCallTimeLine(ui, isPremium, !callOver && !paused, tutorTurns);
+  /** 일시정지: 튜터 소리는 위 말하기 효과가 거두고, 여기서는 마이크를 닫는다. 하던 말은 버리고 이어서 할 때 처음부터 듣는다. */
+  const pauseCall = () => {
+    if (pausedRef.current || callOver || !state) return;
+    pausedRef.current = true;
+    pauseCount.current += 1;
+    pauseClock.pause(Date.now());
+    recorderRef.current?.cancel();
+    recorderRef.current = null;
+    releaseRestRef.current();
+    setRecording(false);
+    setLearnerTalking(false);
+    setVoiceOn(false);
+    setPaused(true);
+  };
+  const resumeCall = () => {
+    if (!pausedRef.current) return;
+    pausedRef.current = false;
+    pauseClock.resume(Date.now());
+    // 내 차례였으면 기다린 시간을 새로 센다(멈춘 동안은 망설임이 아니다). 힌트 창이 열려 있으면 그 창을 닫을 때 한다.
+    if (scenario && state && instruction?.do === "listen" && !reviewing && !answeringRef.current) {
+      const back = resumeListening(scenario, bank, state, Date.now());
+      setState(back.state);
+      setInstruction(back.instruction);
+    }
+    setPaused(false);
+  };
+  // 앱을 나가면(다른 앱·화면 끔·다른 탭) 저절로 일시정지 — 돌아와서 누를 때까지 멈춰 있다.
+  const pauseCallRef = useRef(pauseCall);
+  pauseCallRef.current = pauseCall;
+  useEffect(() => {
+    const away = () => {
+      if (document.hidden) pauseCallRef.current();
+    };
+    document.addEventListener("visibilitychange", away);
+    return () => document.removeEventListener("visibilitychange", away);
+  }, []);
   /** 중단: 내가 한 말이 없으면 남길 것도 없어 그냥 닫고, 있으면 마이크·소리를 멈추고 끝 화면으로(기록은 끝나지 않은 채 — 이어서 하기). */
   const hangUp = () => {
     if (!said.some((line) => line.who === "learner")) {
@@ -1008,12 +1131,13 @@ export function RoleplayScreen({
       saveCallNote(language, {
         id: callId,
         at: startedAt.current || Date.now(),
-        secs: activeBefore.current + Math.max(0, Math.round((Date.now() - openedAt.current) / 1000)),
+        secs: activeBefore.current + talkedSecs(Date.now()),
         title: headTitle,
         fixed: tally.fixed,
         hints: tally.hints,
         redone: tally.redone ?? 0,
         gender: tutorGender,
+        ...(who?.tutorId ? { tutorId: who.tutorId } : {}),
       });
     }
     void fetchContext({
@@ -1022,14 +1146,17 @@ export function RoleplayScreen({
       lines: lines.slice(-40),
       isPremium,
       today: lifeDay(),
+      ...(cast ? { cast } : {}),
       // 그냥 대화가 끝나면 튜터가 앱 언어로 두세 문장 메모를 남긴다(같은 호출에 붙음 — 호출 수 그대로).
       // 처음 줄도 보내 내 줄 문법·튜터 질문 종류를 같이 표시받는다(talkTags.ts — 대화 비교, 2026-11-07 밤).
       ...(openTalk ? { final: { locale: nativeLanguage, tutorGender, opening: said.slice(0, OPENING_LINES).map((line) => ({ who: line.who, text: line.text })) } } : {}),
     }).then((folded) => {
       if (openTalk && callId && folded?.tags) applyTalkTags({ language, callId, said, tags: folded.tags, at: startedAt.current || Date.now() });
-      if (folded?.facts.length) mergeLifeFacts(language, folded.facts, Date.now(), callId);
+      // 맡은 역할로 한 말은 학습자의 삶이 아니다.
+      if (folded?.facts.length && !cast) mergeLifeFacts(language, folded.facts, Date.now(), callId);
       if (folded?.summary) {
         setTutorNote(folded.summary);
+        if (who?.tutorId && tutor) saveTalk(who.tutorId, { callId, at: Date.now(), summary: folded.summary, open: folded.opener ?? "" });
         if (callId) setCallSummary(language, callId, folded.summary);
       }
       if (folded?.topics?.length && callId) setCallExtra(language, callId, { topics: folded.topics });
@@ -1062,16 +1189,17 @@ export function RoleplayScreen({
         <CallHeader
           ui={ui}
           title={headTitle}
-          subtitle={timeLine ?? scenario.tutorRole}
+          subtitle={timeLine ?? cast?.role ?? scenario.tutorRole}
           onClose={closeEnd}
         />
         {/* The end screen scrolls as a whole between header and close — summary and homework used up the height and clipped the transcript pages (2026-11-18). */}
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto [&>*]:shrink-0" data-call-end-body>
         <CallSummary
           gender={tutorGender}
+          name={cast?.name}
           ui={ui}
           language={scenario.language}
-          seconds={activeBefore.current + Math.max(0, Math.round(((overAt || openedAt.current) - openedAt.current) / 1000))}
+          seconds={activeBefore.current + (overAt ? talkedSecs(overAt) : 0)}
           tally={tallyCall(said)}
         />
         {tutorNote ? <TutorNote text={tutorNote} /> : null}
@@ -1087,6 +1215,7 @@ export function RoleplayScreen({
             level={state?.difficulty.level ?? 2}
             isPremium={isPremium}
             gender={tutorGender}
+            voice={voice || undefined}
             justEnded
           />
         ) : null}
@@ -1119,6 +1248,8 @@ export function RoleplayScreen({
             onTranslate={translateLine}
             showTranslation
             ledgerLanguage={scenario.language}
+            voice={voice || undefined}
+            report={{ locale: nativeLanguage, language: scenario.language }}
             onLooked={() =>
               setSaid((current) => current.map((one, at) => (at === index ? { ...one, looked: true } : one)))
             }
@@ -1146,7 +1277,6 @@ export function RoleplayScreen({
           <NativeAdSlot feedId="results" slotKey="call-end" spaced />
         </div>
         </div>
-        <CallFooter ui={ui} instruction={instruction} outOfPoints={outOfPoints} />
         {/* 끝 화면 대본의 [할 수 있었던 말]도 통화 중과 같은 창(사용자 2026-11-27 — 끝 화면엔 창이 없어 눌러도 안 뜨던 것). */}
         {reviewing ? (
           <RoleplayReviewPanel turn={reviewing.turn} review={reviewing.review} failed={reviewing.failed} ui={ui} onClose={closeReview} onSayItBack={sayItBack} />
@@ -1184,6 +1314,7 @@ export function RoleplayScreen({
       <CallStage
         mode={scenario.openEnded ? { icon: "📞", name: headTitle, onInfo: () => setModeInfo(true) } : undefined}
         gender={tutorGender}
+        name={cast?.name}
         language={scenario.language}
         speaker={speaker}
         timeLeft={timeLine}
@@ -1196,8 +1327,9 @@ export function RoleplayScreen({
               }
             : undefined
         }
-        goal={instruction?.do === "listen" && instruction.goal ? instruction.goal : undefined}
+        goal={instruction?.do === "listen" && instruction.goal ? instruction.goal : cast?.goals?.length ? cast.goals.join(" · ") : undefined}
         coach={coachCard}
+        paused={paused}
       />
       <CallControls
         ui={ui}
@@ -1206,10 +1338,12 @@ export function RoleplayScreen({
         onMissed={missLine}
         onToggleCaptions={toggleCaptions}
         onHint={openHelp}
+        onPause={pauseCall}
         help={!scenario.openEnded ? true : lettersBeginner || ((hesitating || helpCue) && !voiceOn && canAnswer)}
         onEnd={hangUp}
         leaving={leaving}
       />
+      {paused ? <CallPauseScreen ui={ui} locale={nativeLanguage} tutor={scenario.openEnded ? tutor : null} onTutor={changeTutor} onResume={resumeCall} onEnd={hangUp} /> : null}
 
       {reviewing ? (
         <RoleplayReviewPanel

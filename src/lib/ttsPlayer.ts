@@ -1,5 +1,6 @@
 import { speechLangPrefix, spokenFormForTts } from "@/lib/speech";
 import { apiUrl } from "@/lib/apiBase";
+import { baseId, baseTutor, findTutor, voiceGender } from "@/lib/tutors/myTutors";
 import { readTutorGender } from "@/lib/tutorGender";
 import { readTutorSpeed } from "@/lib/tutorSpeed";
 
@@ -30,7 +31,12 @@ let activePrefetch = 0;
  * 장면 목소리(`voice`)와 달리 모두와 나누는 캐시에 들어가지 않는다(내가 쓴 문장일 수 있어서, api/tts mayBeShared).
  */
 function tutorOf(lang: string, voice?: string): string | undefined {
-  return voice ? undefined : readTutorGender(speechLangPrefix(lang));
+  if (voice) return undefined;
+  const code = speechLangPrefix(lang);
+  const now = readTutorGender(code);
+  const base = baseTutor(code);
+  // 기본 튜터의 목소리를 바꿨으면 듣기도 그 성별로(예전 튜터와의 채팅을 연 동안은 그 사람).
+  return now === voiceGender(base) ? voiceGender(findTutor(code, baseId(code)) ?? base) : now;
 }
 
 /** 고른 말 빠르기(lib/tutorSpeed.ts) — 1이면 보내지 않아 예전 주소·캐시 그대로. */

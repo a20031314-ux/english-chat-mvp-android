@@ -4,9 +4,9 @@ import { bottomTabs } from "./features.ts";
 
 test("하단 탭: 시험 언어는 시험·회화·영상 회화, 나머지는 홈·회화·기록 — 사람·Room은 커뮤니티가 열렸을 때만, 영상은 남은 사람만", () => {
   const off = { social: false, video: false };
-  assert.deepEqual(bottomTabs({ ...off, exam: true }), ["exam", "talk", "scenes"]);
+  assert.deepEqual(bottomTabs({ ...off, exam: true }), ["exam", "talk", "scenes", "my"]);
   assert.deepEqual(bottomTabs({ ...off, exam: false }), ["map", "talk", "log"]);
-  assert.deepEqual(bottomTabs({ ...off, video: true, exam: true }), ["exam", "talk", "scenes", "video"]);
+  assert.deepEqual(bottomTabs({ ...off, video: true, exam: true }), ["exam", "talk", "scenes", "video", "my"]);
   assert.deepEqual(bottomTabs({ ...off, video: true, exam: false }), ["map", "talk", "video", "log"]);
-  assert.deepEqual(bottomTabs({ ...off, social: true, exam: true }), ["exam", "talk", "scenes", "people", "rooms"]);
+  assert.deepEqual(bottomTabs({ ...off, social: true, exam: true }), ["exam", "talk", "scenes", "people", "rooms", "my"]);
 });

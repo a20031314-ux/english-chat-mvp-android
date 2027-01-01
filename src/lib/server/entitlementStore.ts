@@ -793,6 +793,8 @@ export async function roleplayPointsLeft(
  */
 export const DAILY_CALL_STEP_CAP_MS = 60_000;
 export const DAILY_CALL_FIRST_STEP_MS = 15_000;
+/** 앱이 일시정지했다고 한 시간을 빼도 차례 하나는 이만큼은 센다 — 멈춤 시간은 앱이 말하는 값이라 0까지는 내리지 않는다. */
+export const PAUSED_STEP_FLOOR_MS = 3_000;
 
 function dailyCallKey(userId: string, day: string) {
   return `rp:daily:${userId}:${day}`;
@@ -826,6 +828,8 @@ export async function chargeRoleplayTurn(
   now: number,
   /** Minutes the learner's clock is ahead of UTC, so their day resets at their midnight. */
   offsetMinutes: number | null = null,
+  /** 지난 차례 뒤로 앱에서 일시정지해 둔 시간(lib/roleplay/pauseClock.ts) — 통화 시간에서 뺀다. */
+  pausedMs = 0,
 ): Promise<{ ok: boolean; charged: number; left: number; todayLeftMs: number | null }> {
   const terms = planTerms(plan);
   const source = sourceOf(terms);
@@ -841,7 +845,8 @@ export async function chargeRoleplayTurn(
   else if (stored.v !== 2) await settleLegacySession(userId, key, stored, stored.lastTurnAt ?? stored.startedAt);
 
   const sinceLast = stored ? now - (stored.lastTurnAt ?? stored.startedAt) : DAILY_CALL_FIRST_STEP_MS;
-  let stepMs = Math.min(DAILY_CALL_STEP_CAP_MS, Math.max(0, sinceLast));
+  const talked = stored && pausedMs > 0 ? Math.max(Math.min(sinceLast, PAUSED_STEP_FLOOR_MS), sinceLast - pausedMs) : sinceLast;
+  let stepMs = Math.min(DAILY_CALL_STEP_CAP_MS, Math.max(0, talked));
 
   // 오늘 무료 분이 먼저: 자정에 사라지고, 포인트는 남는다.
   const day = localDay(now, offsetMinutes);

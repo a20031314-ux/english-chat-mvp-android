@@ -33,9 +33,12 @@ const PATHS = {
   types: "M5 5h5.500v5.500H5ZM13.500 5H19v5.500h-5.500ZM5 13.500h5.500V19H5ZM13.500 13.500H19V19h-5.500Z",
   script: "M7 3.500h7l4 4V20.500H7a1.500 1.500 0 0 1-1.500-1.500V5A1.500 1.500 0 0 1 7 3.500ZM14 3.500v4h4M9 12h6M9 15.500h4",
   mock: "M12 6.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM12 10v3.500l2.300 1.500M9.500 3.500h5M12 3.500v3",
+  again: "M17.500 3.500 20.500 6.500l-3 3M20.500 6.500H8a4.500 4.500 0 0 0-4.500 4.500v.5M6.500 20.500l-3-3 3-3M3.500 17.500H16a4.500 4.500 0 0 0 4.500-4.500v-.5",
+  person: "M12 4a3.800 3.800 0 1 0 0 7.600A3.800 3.800 0 0 0 12 4ZM4.500 20c.6-3.700 3.600-5.700 7.500-5.700s6.900 2 7.500 5.700",
   record: "M4.500 12a7.500 7.500 0 1 0 2.300-5.400L4.500 9M4.500 4.500V9H9M12 8v4.300l2.800 1.700",
   mic: "M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3ZM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3",
   work: "M6 8h12a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 18 19H6a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 6 8ZM9 8V5h6v3M4.500 12.500h15",
+  flag: "M6 20.500V4.500M6 5h11.500l-2.500 4 2.500 4H6",
   book: "M12 6.500c-2-1.500-4.500-2-8-2V18c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4.500c-3.500 0-6 .5-8 2ZM12 6.500V20",
 } as const;
 export type LineIconName = keyof typeof PATHS;
@@ -144,6 +147,19 @@ export function CheckRow({ label, on, onClick, ...data }: { label: ReactNode; on
       <span dir="auto" className="min-w-0 flex-1">{label}</span>
       <span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-lg ${on ? "bg-pick text-canvas" : "bg-white/15"}`}>{on ? <LineIcon name="check" className="size-5" /> : null}</span>
     </button>
+  );
+}
+
+/** 하나 고르는 줄 — 고른 줄 끝에만 라임 ✓. extra는 그 줄의 다른 동작(목소리 미리 듣기). */
+export function ChoiceRow({ label, on, onClick, extra, ...data }: { label: ReactNode; on: boolean; onClick: () => void; extra?: ReactNode; [key: `data-${string}`]: string | number | boolean | undefined }) {
+  return (
+    <div className="flex items-center border-b border-line last:border-b-0">
+      <button type="button" role="radio" aria-checked={on} {...data} onClick={onClick} className="flex min-h-13 min-w-0 flex-1 items-center gap-3 text-start text-chat font-semibold text-ink">
+        <span dir="auto" className="min-w-0 flex-1">{label}</span>
+        {on ? <LineIcon name="check" className="size-5 text-pick" /> : null}
+      </button>
+      {extra}
+    </div>
   );
 }
 

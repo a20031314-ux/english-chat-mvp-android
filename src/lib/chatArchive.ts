@@ -48,22 +48,6 @@ export function resumableFor(
   return (activeId ? mine.find((session) => session.id === activeId) : undefined) ?? mine[0] ?? null;
 }
 
-/** 이 언어·튜터와의 마지막 말(대화 탭 줄 아래 한 줄). 저장 순서가 최근 먼저다(saveConversationSession). */
-export function lastLineFor(
-  sessions: readonly ConversationSession[],
-  languageCode: LearningLanguageCode,
-  gender: TutorGender,
-  untagged: TutorGender,
-): string {
-  const session = sessions.find((item) => item.languageCode === languageCode && (item.tutorGender ?? untagged) === gender && item.messages.length > 0);
-  for (const message of session ? [...session.messages].reverse() : []) {
-    if (message.role === "helper") continue;
-    const text = shownText(message).replace(/\s+/g, " ").trim();
-    if (text) return text;
-  }
-  return "";
-}
-
 /** 저장된 줄의 보이는 글 — 튜터 답은 JSON(assistantMessage 등, ChatWindow toSessionMessages)으로 저장된다. */
 function shownText(message: ChatMessage): string {
   if (message.role !== "assistant" || !message.content.trimStart().startsWith("{")) return message.content;

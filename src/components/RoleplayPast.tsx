@@ -4,6 +4,8 @@ import { IconButton } from "@/components/Controls";
 import { useEffect, useMemo, useState } from "react";
 import { translateUtterance } from "@/lib/translateUtterance";
 import { withTranslation } from "@/lib/roleplay/transcriptMarks";
+import { readCallNotes } from "@/lib/roleplay/callNotes";
+import { tutorVoice } from "@/lib/chatPartner";
 import { keepCall, readCalls } from "@/lib/roleplay/callStore";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { CallRecap } from "@/components/roleplay/CallRecap";
@@ -69,6 +71,9 @@ export function RoleplayPast({
   };
   const sayAgain = (target: string) =>
     sayLine(target, { targetLanguage: coerceLanguageCode(saved.language), nativeLanguage, isPremium });
+  // 튜터가 둘이던 때의 통화는 그때 그 사람의 이름과 목소리로.
+  const [gender] = useState(() => readCallNotes(saved.language).find((note) => note.id === saved.id)?.gender);
+  const voice = saved.voice ?? (gender ? tutorVoice(saved.language, gender) : undefined);
   const recap = useMemo(() => buildRecap(saved.language, saved.said), [saved]);
   // 결과창에는 튜터 줄 해석을 붙인다(2026-11-03 사용자) — 그때 안 받아 둔 줄은 열 때 한 번 받아 통화 기록에도 넣어 둔다(다음에 다시 안 받음).
   const [glosses, setGlosses] = useState<Record<string, string>>({});
@@ -115,6 +120,8 @@ export function RoleplayPast({
       {/* Scrolls as a whole like the end screen, so the transcript pages are not squeezed (2026-11-18). */}
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto [&>*]:shrink-0">
       <CallSummary
+        name={saved.cast?.name}
+        gender={gender}
         ui={ui}
         language={saved.language}
         seconds={callSeconds(saved)}
@@ -131,6 +138,8 @@ export function RoleplayPast({
           said={saved.said}
           level={saved.state.difficulty?.level ?? 2}
           isPremium={isPremium}
+          gender={gender}
+          voice={saved.voice}
           openFirst={openReplay}
         />
       ) : null}
@@ -149,6 +158,8 @@ export function RoleplayPast({
             onAnalyze={analyze}
             onSayAgain={sayAgain}
             ledgerLanguage={saved.language}
+            voice={voice}
+            report={{ locale: nativeLanguage, language: saved.language }}
           />
         ))}
         {/* 통화 정리(roleplay/recap.ts) — 끝난 화면과 같은 카드. 다시 볼 것에는 끝날 때 이미 넣었으니 여기선 넣지 않는다. */}

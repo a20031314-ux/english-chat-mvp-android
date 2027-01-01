@@ -42,7 +42,7 @@ import {
   type LearningLanguageCode,
 } from "@/lib/learningLanguages";
 import { chatPartnerForLanguage, type TutorGender } from "@/lib/chatPartner";
-import { readTutorGender, useTutorGender, writeTutorGender } from "@/lib/tutorGender";
+import { pastTutorGender, readTutorGender, useTutorGender, writeTutorGender } from "@/lib/tutorGender";
 import {
   detectConversationMode,
   type ConversationMode,
@@ -226,7 +226,7 @@ function loadConversationSessions(): ConversationSession[] {
     // 튜터별 대화방(2026-11-02) 전의 기록: 그때 고른 튜터의 방으로 한 번 붙여 둔다.
     if (sessions.some((session) => !session.tutorGender)) {
       const tagged = sessions.map((session) =>
-        session.tutorGender ? session : { ...session, tutorGender: readTutorGender(sessionLanguageOf(session)) },
+        session.tutorGender ? session : { ...session, tutorGender: pastTutorGender(sessionLanguageOf(session)) },
       );
       window.localStorage.setItem(CONVERSATION_SESSIONS_KEY, JSON.stringify(tagged));
       return tagged;
@@ -724,9 +724,12 @@ export function ChatWindow({
     return () => window.clearTimeout(timer);
   }, [adState]);
 
-  const openPaywall = useCallback((_reason?: string) => {
-    billing.openBilling();
-  }, [billing]);
+  const usedUpLine = isPremium
+    ? ui.chatDailyUsedUp.replace("{limit}", String(dailyLimit))
+    : dailyLimit === 0
+      ? ui.chatNeedsPlan
+      : ui.paywallLimitBanner.replace("{limit}", String(dailyLimit));
+  const openPaywall = () => billing.askPlan(usedUpLine);
 
   const refreshEntitlement = useCallback(async () => {
     try {
@@ -1386,7 +1389,7 @@ export function ChatWindow({
       !writtenInLearningLanguage(trimmed, sessionLanguageCode, locale);
 
     if (isChatDailyLimitReached) {
-      openPaywall("PAYWALL_OPEN_LIMIT_REACHED");
+      openPaywall();
       return;
     }
 
@@ -1401,7 +1404,7 @@ export function ChatWindow({
     } catch (error) {
       if (isDailyLimitReachedError(error)) {
         await refreshEntitlement();
-        openPaywall("PAYWALL_OPEN_LIMIT_REACHED");
+        openPaywall();
         return;
       }
       setTurns((previous) => [
@@ -1560,11 +1563,7 @@ export function ChatWindow({
           {isChatDailyLimitReached ? (
             <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-3 text-sm text-amber-100">
               <p className="leading-relaxed">
-                {isPremium
-                  ? ui.chatDailyUsedUp.replace("{limit}", String(dailyLimit))
-                  : dailyLimit === 0
-                    ? ui.chatNeedsPlan
-                    : ui.paywallLimitBanner.replace("{limit}", String(dailyLimit))}
+                {usedUpLine}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {!isPremium && adOffer ? (
@@ -1579,13 +1578,6 @@ export function ChatWindow({
                       : ui.adRewardCta.replace("{n}", String(adOffer.chats)).replace("{left}", String(adOffer.left))}
                   </button>
                 ) : null}
-                <button
-                  type="button"
-                  onClick={() => openPaywall("PAYWALL_OPEN_LIMIT_REACHED")}
-                  className="rounded-xl bg-act px-3 py-1.5 text-xs font-medium text-white hover:bg-act-hover"
-                >
-                  {ui.upgradeCta}
-                </button>
               </div>
             </div>
           ) : null}
@@ -1816,7 +1808,7 @@ export function ChatWindow({
                 readOnly={isChatInputBlocked}
                 onFocus={() => {
                   if (isChatInputBlocked) {
-                    openPaywall("PAYWALL_OPEN_LIMIT_REACHED");
+                    openPaywall();
                   }
                 }}
                 className={`w-full resize-none rounded-xl border border-white/15 bg-[#101010] px-3 py-2 text-sm text-slate-100 outline-none ring-0 transition placeholder:text-slate-500 focus:border-white/40 ${
@@ -1874,7 +1866,7 @@ export function ChatWindow({
                 onClick={(event) => {
                   if (isChatInputBlocked) {
                     event.preventDefault();
-                    openPaywall("PAYWALL_OPEN_LIMIT_REACHED");
+                    openPaywall();
                   }
                 }}
                 className="inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-act text-white transition hover:bg-act-hover disabled:cursor-not-allowed disabled:bg-slate-600"

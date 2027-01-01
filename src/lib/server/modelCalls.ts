@@ -140,6 +140,8 @@ export const MODEL_CALLS_PER_REQUEST = {
   // Folding lines the tutor no longer reads verbatim into its notes. Once per
   // ten lines past the thirtieth, so only long conversations make any.
   roleplayContext: 1,
+  // 상황별 통화의 상황 다섯(영어·한국어 앱에 넣어 둔 것이 없는 상대만) — 상대마다 한 번, 그 폰에 남는다.
+  roleplayCast: 1,
   // 🎭 끝난 통화로 대화 시뮬레이션 하나(2026-11-08, 하나로 2026-11-19) — 코치가 고친 통화 끝마다(2026-11-19 통화 하나), 고친 게 없으면 눌렀을 때만.
   callReplay: 1,
   // Looking back at a turn the learner got stuck on. Only ever from a button

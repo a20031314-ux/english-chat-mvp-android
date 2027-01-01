@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DRILL_KINDS } from "./drill.ts";
 import { parseScripts, withScript, SCRIPTS_MAX } from "./scripts.ts";
-import { attached, cueOf, fill, framesFor, PARTS, partOf, pieces, placesOf, STEPS, STUCK_STEPS, wordsIn, type MyScript, type Study } from "./study.ts";
+import { attached, fill, framesFor, PARTS, partOf, pieces, placesOf, STEPS, STUCK_STEPS, wordsIn, type MyScript, type Study } from "./study.ts";
 
 const study = JSON.parse(readFileSync(new URL("./study.json", import.meta.url), "utf8")) as Study;
 const slots = (line: string) => pieces(line).flatMap((piece) => ("slot" in piece ? [piece.options.length] : []));
@@ -45,11 +45,6 @@ test("이어 말하는 답은 시작 → 이어 가기 → 마무리로 한 번�
     const places = placesOf(answer.lines);
     assert.deepEqual(places, places.toSorted((a, b) => a - b), model.id);
   }
-});
-
-test("뼈대에는 첫 세 낱말만, 짧은 문장은 그대로", () => {
-  assert.equal(cueOf("I first got into music."), "I first got …");
-  assert.equal(cueOf("That's it."), "That's it.");
 });
 
 test("모범답안은 유형마다 있고, 줄마다 하는 일과 해석이 있다", () => {

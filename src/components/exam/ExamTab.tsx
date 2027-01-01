@@ -29,7 +29,7 @@ const itemKit = (exam: ItemExam): ExamKit => ({
 });
 
 /** 시험 → 내용. 시험을 열 때 여기 한 줄을 더하고 exams.ts의 ready를 켠다. */
-const KITS: Partial<Record<ExamId, ExamKit>> = {
+export const KITS: Partial<Record<ExamId, ExamKit>> = {
   opic: opicKit,
   toeic: itemKit("toeic"),
   toefl: itemKit("toefl"),
@@ -125,7 +125,7 @@ function ExamHome({ kit, ui, locale }: { kit: ExamKit; ui: UICopy; locale: Local
       {screen?.at === "types" && Pick ? <Pick {...props} /> : null}
       {screen?.at === "types" && !Pick ? <TypeMap {...props} groups={readyGroups(kit.groups)} onPick={(typeId) => setScreen({ at: "practice", typeId })} /> : null}
       {screen?.at === "practice" ? <Practice {...props} itemId={screen.itemId} typeId={screen.typeId} onClose={back} /> : null}
-      {screen?.at === "study" && Study ? <Study {...props} onPractice={(typeId) => setScreen({ at: "practice", typeId })} /> : null}
+      {screen?.at === "study" && Study ? <Study {...props} /> : null}
       {screen?.at === "mock" && Mock ? <Mock {...props} /> : null}
       {screen?.at === "past" ? <Past {...props} /> : null}
     </>

@@ -1,138 +1,142 @@
 {
  "daily": {
+  "first": {
+   "1-01": ["Nice to meet you"],
+   "1-02": ["Where are you from?"],
+   "1-15": ["Come and join us", "You have very curly hair", "No need to hurry"],
+   "1-25": ["I didn't see you", "I don't have time for", "Good luck to you too"],
+   "1-26": ["Time to find", "What's your name?"],
+   "2-14": ["We have so much in common", "Is this seat taken?", "So am I", "She's lost her mind"]
+  },
   "home": {
-   "1-05": "We relax in the living room",
-   "1-35": "What took you so long?",
-   "1-36": "This tastes good",
-   "1-44": "You must eat more vegetables"
+   "1-05": ["We relax in the living room"],
+   "1-35": ["Doing the shopping", "What took you so long?", "What are we going to do?"],
+   "1-36": ["I have a plan", "This tastes good"],
+   "1-44": ["I fight with myself", "You must eat more vegetables", "Stop fighting!", "None of your business"]
   },
   "clothes": {
-   "1-09": "Is it windy today?",
-   "1-14": "I don't know what clothes to wear"
-  },
-  "shops": {
-   "1-11": "Is there a post office near here?",
-   "1-30": "Cash or credit?",
-   "1-39": "Is something wrong?",
-   "2-16": "Fill out a form"
-  },
-  "road": {
-   "1-06": "Go that way",
-   "1-10": "Walk straight ahead",
-   "1-47": "It's not starting",
-   "2-20": "Test drive"
-  },
-  "phone": {
-   "1-03": "Is there a supermarket near here?",
-   "2-25": "My phone is dying"
-  },
-  "favors": {
-   "1-04": "Do you have a pen?",
-   "1-43": "I was wondering if you could",
-   "2-19": "Would you mind not talking?"
-  },
-  "health": {
-   "1-27": "I can't come to work today",
-   "1-42": "What happened to your arm?",
-   "2-24": "You'd better see a doctor",
-   "2-29": "Do you smell smoke?"
-  },
-  "learning": {
-   "1-50": "Let's get started",
-   "2-12": "Stay calm",
-   "2-13": "Let's do this thing",
-   "2-15": "No pain, no gain",
-   "2-22": "Don't start without me"
-  }
- },
- "people": {
-  "first": {
-   "1-01": "Nice to meet you",
-   "1-02": "Where are you from?",
-   "1-25": "I didn't see you",
-   "1-26": "What's your name?",
-   "2-14": "We have so much in common"
+   "1-09": ["Is it windy today?", "Remember to check"],
+   "1-14": ["I don't know what clothes to wear", "That does not match", "Why not?"]
   },
   "plans": {
-   "1-13": "I feel bored",
-   "1-17": "How about on Wednesday night?",
-   "1-21": "Can you come with me?",
-   "2-10": "I wish I could, but I can't",
-   "2-27": "Why don't you join us?"
+   "1-17": ["That sounds fun", "Are you busy on Friday night?", "How about on Wednesday night?"],
+   "1-21": ["Can you come with me?", "Pick a card", "Go shopping for food"],
+   "2-10": ["I wish I could, but I can't", "You should try it", "See you then"],
+   "2-27": ["Why don't you join us?", "Get rid of", "I should really be going", "Hang out"]
   },
   "news": {
-   "1-24": "The most amazing day",
-   "1-28": "It did not go well",
-   "1-38": "How was your trip?",
-   "1-52": "Looking back over the past year",
-   "2-09": "How was your weekend?"
+   "1-24": ["The most amazing day", "There is a lot to do"],
+   "1-28": ["Guess what this is", "Talking to yourself", "It did not go well"],
+   "1-38": ["How was your trip?", "Is it hard to make friends?", "Why don't you move here?"],
+   "2-09": ["How was your weekend?", "You should have seen", "For a joke", "I'll miss you"]
   },
   "feelings": {
-   "1-12": "I'm feeling homesick",
-   "1-29": "When I was a little girl",
-   "2-30": "Life is short"
+   "1-12": ["I'm feeling homesick", "Who are they?", "Thanks for listening"],
+   "1-29": ["Let's get to work", "When I was a little girl", "Come true", "Not far from here"],
+   "1-52": ["Looking back over the past year", "Great to see you again", "Let me guess", "I had to make a change"],
+   "2-30": ["Life is short", "Are you serious?", "What's going on?"]
   },
   "hobby": {
-   "1-15": "Come and join us",
-   "1-33": "Good job",
-   "1-34": "Things might go wrong",
-   "1-51": "A good habit to get into",
-   "2-21": "Can I look around?"
+   "1-13": ["I feel bored", "Today I am sword fighting"],
+   "1-34": ["Things might go wrong", "Happy to help", "I will ask my girlfriend to marry me", "You read my mind"]
+  },
+  "exercise": {
+   "1-51": ["Why do you ask?", "A good habit to get into", "Meet my goal"],
+   "2-15": ["Slow down a bit", "No pain, no gain", "Why didn't you say something?"]
   },
   "opinion": {
-   "1-37": "That's a good point",
-   "2-04": "I see your point"
+   "1-37": ["Is this bag yours?", "I feel a little lost", "I disagree", "That's a good point"],
+   "2-04": ["Point of view", "I hear what you're saying", "I see your point", "You're right"]
+  }
+ },
+ "solve": {
+  "shops": {
+   "1-11": ["Is there a post office near here?", "Wait here"],
+   "1-30": ["Follow me", "Cash or credit?", "You are full of surprises"],
+   "1-39": ["I am tired of", "Is something wrong?"],
+   "2-21": ["I won't tell anyone", "Can I look around?", "Turning Trash to Treasure"]
+  },
+  "road": {
+   "1-06": ["Go that way", "Join me"],
+   "1-10": ["Walk straight ahead"],
+   "1-47": ["How can I help?", "It's not starting", "You are out of gas"],
+   "2-20": ["This is the place to be", "Test drive", "Here we go"]
+  },
+  "phone": {
+   "1-03": ["Is there a supermarket near here?", "Is that you?"],
+   "1-43": ["I was wondering if you could", "Thanks anyway"],
+   "2-25": ["My phone is dying", "Not a chance"]
+  },
+  "favors": {
+   "1-04": ["Do you have a pen?", "Why do you have a map?"],
+   "2-16": ["Hard to find", "Fill out a form", "I left it in the ladies' room"],
+   "2-19": ["Would you mind not talking?", "Are you almost finished with that?", "Would you mind coming with me?"]
+  },
+  "health": {
+   "1-27": ["I can't come to work today", "How can I help you?", "Call me back"],
+   "1-42": ["What happened to your arm?", "I tripped and fell", "Please come right away"],
+   "2-24": ["If I had to choose", "You'd better see a doctor", "I'll read your mind", "I'd rather go by myself"],
+   "2-29": ["If I were you", "Always use the stairs", "Catch on fire", "Do you smell smoke?"]
+  },
+  "learning": {
+   "1-50": ["For a long time", "Am I late?", "Let's get started", "Violins in the city"],
+   "2-12": ["Speaking of bees", "You're in the right place", "Not at all", "Give me a minute"],
+   "2-13": ["Let's do this thing", "Make a big difference"],
+   "2-22": ["Tell me about that", "Help me find fun", "Don't start without me", "Plug it in"]
   }
  },
  "work": {
   "coworker": {
-   "1-07": "Remember me?",
-   "1-08": "Sorry about yesterday",
-   "1-46": "Sorry to bother you",
-   "2-26": "We look alike",
-   "2-28": "It's not your fault"
+   "1-07": ["Please call me", "Remember me?", "This day is not going well"],
+   "1-08": ["Sorry about yesterday"],
+   "1-46": ["Have a nice day at work", "Sorry to bother you", "What is the balloon for?"],
+   "2-26": ["Looks just like you", "We look alike", "Let's play somewhere else", "I told you so"],
+   "2-28": ["Make sure that", "It's not your fault"]
   },
   "meeting": {
-   "1-22": "Are you going on vacation?",
-   "1-41": "Here's the plan",
-   "2-01": "Have you heard the news?"
+   "1-22": ["Are you going on vacation?", "Me, too", "Right now"],
+   "1-41": ["It's time for mine", "Think seriously about", "Here's the plan"],
+   "2-01": ["That's how rumors start", "Have you heard the news?", "What a good job"]
+  },
+  "tasks": {
+   "1-19": ["I am very sorry to hear that", "When do I start?", "Tons of ideas"],
+   "2-03": ["You go first", "Does this happen often?"],
+   "2-17": ["What is it like for", "Help yourself to"],
+   "2-18": ["You're next", "What day is it?", "I made them myself"]
   },
   "report": {
-   "1-18": "Let me try again",
-   "1-19": "When do I start?",
-   "2-03": "Does this happen often?",
-   "2-17": "Speak for yourself",
-   "2-18": "I made them myself"
+   "1-18": ["Let me try again", "Just the facts", "I got it", "That makes me very angry"],
+   "2-08": ["How did it go?", "Known for their tasty barbecue", "What do you think of"],
+   "2-11": ["I was ready", "By yourself", "It'll be fine", "I can't wait", "I ran out"]
   },
   "media": {
-   "1-32": "What is the show about?",
-   "2-08": "How did it go?",
-   "2-11": "I can't wait",
-   "2-23": "It's great to be here"
+   "1-32": ["What is the show about?", "Just give me one minute", "How do you play baseball?", "Don't forget to watch"],
+   "1-33": ["One more time", "Good job", "You're so silly"],
+   "2-23": ["It's great to be here", "Is that even legal?", "You go ahead", "I've always wanted to"]
   }
  },
  "travel": {
   "depart": {
-   "1-31": "Have fun at the game",
-   "1-45": "Going on a road trip",
-   "2-05": "A little pricey"
+   "1-31": ["Have fun at the game", "Not yet", "Learn how to ride"],
+   "1-45": ["I am ready to go", "No way", "I can't wait to see", "In the wrong direction", "We made it to California"],
+   "2-05": ["I'm afraid of high places", "Tell me more", "You deserve it"]
   },
   "sights": {
-   "1-49": "You can do it",
-   "2-06": "There's our ride",
-   "2-07": "We all make mistakes"
+   "1-49": ["Be back by noon", "You can do it", "You're breaking up", "Don't ask"],
+   "2-06": ["There's our ride", "Did you know that", "Here you go"],
+   "2-07": ["We all make mistakes", "Right over our heads", "I've gotta run"]
   },
   "local": {
-   "1-16": "What country are you from?",
-   "1-23": "I'll have the shrimp",
-   "1-48": "Do you have any other suggestions?"
+   "1-16": ["What country are you from?", "What languages do you speak?", "Have fun"],
+   "1-23": ["What time is it now?", "I'll have the shrimp", "What do you want now?"],
+   "1-48": ["Have we met before?", "Do you have any other suggestions?", "You're so lucky to live"]
   }
  },
  "interview": {
   "interview": {
-   "1-20": "You don't like it, do you?",
-   "1-40": "Wish me luck",
-   "2-02": "Just be yourself"
+   "1-20": ["You don't like it, do you?", "Let me help", "Can you teach?", "I wish him luck"],
+   "1-40": ["Wish me luck", "Say your line", "You need to say it earlier", "How am I doing?"],
+   "2-02": ["A people person", "Just be yourself", "I got the job"]
   }
  }
 }

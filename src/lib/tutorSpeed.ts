@@ -12,7 +12,14 @@ export const TUTOR_SPEED_KEY = "tutorSpeed.v1";
 const listeners = new Set<() => void>();
 let chosenNow: TutorSpeed | null = null;
 
+/** 말 빠르기를 따로 정한 튜터와 통화하는 동안만 — 통화가 끝나면 null. */
+let callSpeed: TutorSpeed | null = null;
+export function setCallSpeed(speed: TutorSpeed | null): void {
+  callSpeed = speed;
+}
+
 export function readTutorSpeed(): TutorSpeed {
+  if (callSpeed !== null) return callSpeed;
   if (chosenNow !== null) return chosenNow;
   try {
     return parseTutorSpeed(globalThis.localStorage?.getItem(TUTOR_SPEED_KEY));

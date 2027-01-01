@@ -217,7 +217,6 @@ export function ProfileSheet({
     }
   };
 
-  // 틀은 AI 튜터 프로필과 같은 것(ProfileFrame, 2026-11-02 사용자 "프로필 구조 통일").
   return (
     <>
       <ProfileFrame

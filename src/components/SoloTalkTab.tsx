@@ -3,13 +3,12 @@
 import { useSyncExternalStore } from "react";
 import { MenuCard } from "@/components/Controls";
 import { SentenceFix } from "@/components/SentenceFix";
-import { AiTutorRows } from "@/components/AiTutorRow";
-import { callTutor } from "@/components/AiTutorProfile";
+import { TutorList } from "@/components/tutor/TutorList";
 import { CallRow } from "@/components/CallList";
 import { TutorDemo } from "@/components/TutorDemo";
 import { sendAppIntent } from "@/lib/appIntents";
-import type { TutorGender } from "@/lib/chatPartner";
 import type { Locale, UICopy } from "@/lib/copy";
+import type { LearningLanguageCode } from "@/lib/learningLanguages";
 import { wordQuizOpen } from "@/lib/exams";
 import { sentenceFixOpen } from "@/lib/sentenceFixOpen";
 import { readCalls, readCallsOnServer, subscribeCalls } from "@/lib/roleplay/callStore";
@@ -18,7 +17,7 @@ import { readCalls, readCallsOnServer, subscribeCalls } from "@/lib/roleplay/cal
 const SHOWN_CALLS = 5;
 
 /**
- * 회화 탭(커뮤니티를 숨긴 동안) — AI 튜터 카드(통화 · 숙제, 줄을 누르면 튜터 프로필) · 지난 통화. 문장 고치기는 숨김(lib/sentenceFixOpen.ts).
+ * 회화 탭(커뮤니티를 숨긴 동안) — 튜터 목록(기본 튜터 · 내가 만든 튜터 · + 카드, 누르면 튜터 화면) · 지난 통화. 문장 고치기는 숨김(lib/sentenceFixOpen.ts).
  * 커뮤니티를 다시 열면 이 자리에 1:1·단체방까지 있는 대화 목록(rooms/MessagesTab)이 온다. 광고 없음.
  */
 export function SoloTalkTab({
@@ -26,13 +25,11 @@ export function SoloTalkTab({
   locale,
   targetLanguage,
   canCall,
-  onChat,
 }: {
   ui: UICopy;
   locale: Locale;
-  targetLanguage: string;
+  targetLanguage: LearningLanguageCode;
   canCall: boolean;
-  onChat: ((gender: TutorGender) => void) | null;
 }) {
   const calls = useSyncExternalStore(subscribeCalls, readCalls, readCallsOnServer).filter((call) => call.language === targetLanguage);
   return (
@@ -40,7 +37,7 @@ export function SoloTalkTab({
       <h1 className="sr-only">{ui.homeTabSpeak}</h1>
       <div className="pb-4 pt-2">
         <div className="mx-auto flex max-w-2xl flex-col gap-3">
-          <AiTutorRows ui={ui} targetLanguage={targetLanguage} canCall={canCall} onChat={onChat} onCall={(gender) => callTutor(targetLanguage, gender)} />
+          <TutorList ui={ui} locale={locale} language={targetLanguage} canCall={canCall} />
           {canCall && targetLanguage === "en" && !calls.length ? <TutorDemo ui={ui} /> : null}
           {sentenceFixOpen() ? <SentenceFix ui={ui} locale={locale} targetLanguage={targetLanguage} /> : null}
           {canCall && calls.length ? (
