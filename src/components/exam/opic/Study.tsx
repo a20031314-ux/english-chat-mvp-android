@@ -1,6 +1,6 @@
 "use client";
 
-import { GoRow, INLINE_BUTTON, IconButton, ViewTabs } from "@/components/Controls";
+import { GoRow, INLINE_BUTTON, IconButton, StateMark, ViewTabs } from "@/components/Controls";
 import { Line, SwapLine, SwapPanel, optionsOf } from "@/components/exam/opic/SwapLine";
 import { SentenceBody } from "@/components/exam/SentenceScreen";
 import { useEffect, useState, type ReactNode } from "react";
@@ -16,6 +16,8 @@ import { onExamRecords } from "@/lib/exam/marks";
 import { loadScripts, saveScripts, withScript } from "@/lib/exam/opic/scripts";
 import { ASKS_TITLE, PARTS, STEPS, STUCK_STEPS, attached, fill, framesFor, placesOf, situationOf, wordsIn, type Frame, type Model, type MyScript, type Pair, type ScriptLine, type Situation as SituationInfo, type Study as StudyData, type StudyKind, type Swap } from "@/lib/exam/opic/study";
 import { TOPIC_NAME } from "@/lib/exam/opic/survey";
+import { noteStudied, studiedDay } from "@/lib/studied";
+import { useStudied } from "@/lib/useStudied";
 
 /**
  * 스크립트 공부(무료) — 유형 → 스크립트 전체 → 문장 하나(해석·분석·따라 말하기·그 상황에 쓰는 다른 문장). 거기서 만든 내 스크립트도 같은 화면.
@@ -102,7 +104,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
             <ViewTabs mark="study-tab" label={ui.opicModels} value={String(grade)} onPick={(id) => setGrade(Number(id))} tabs={GRADE_NAMES.map((name, id) => ({ id: String(id), name }))} />
             <section data-study-first className="flex flex-col gap-1">
               <h2 className="text-title font-bold text-ink">{ui.opicStudyFirst}</h2>
-              <ModelRows ui={ui} models={every ? data.first : data.first.slice(0, FIRST_SHOWN)} onModel={openModel} />
+              <ModelRows ui={ui} locale={locale} models={every ? data.first : data.first.slice(0, FIRST_SHOWN)} onModel={openModel} />
               {!every && data.first.length > FIRST_SHOWN ? <button type="button" data-study-first-more onClick={() => setEvery(true)} className={`self-start ${INLINE_BUTTON}`}>{ui.discoverMore}</button> : null}
             </section>
             <section className="flex flex-col gap-2">
@@ -122,7 +124,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
     title = groupName(ui, at);
     back = start ? null : { at: "home" };
     body = data ? (
-      <ModelRows ui={ui} models={data.models.filter((model) => (at.by === "kind" ? model.kind === at.kind : model.topic === at.topic))} onModel={openModel} />
+      <ModelRows ui={ui} locale={locale} models={data.models.filter((model) => (at.by === "kind" ? model.kind === at.kind : model.topic === at.topic))} onModel={openModel} />
     ) : null;
   } else if (at.at === "model" && data) {
     const { model, line } = at;
@@ -166,6 +168,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
           place={line}
           count={answer.lines.length}
           onMove={(to) => setAt({ ...at, line: to })}
+          onSaid={() => noteStudied("script", model.id)}
         >
           <Words ui={ui} ko={ko} words={attached(answer.lines, answer.words)[line]!} />
           <Situation ui={ui} locale={locale} steps={[one.step]} frames={data.frames} line={{ kind: model.kind, topic: model.topic, level: grade }} first={attached(answer.lines, answer.frames)[line]!} skip={en} />
@@ -204,6 +207,7 @@ export function Study({ ui, locale, onClose, start }: ExamScreen & { start?: Dri
           place={index}
           count={lines.length}
           onMove={(to) => setAt({ ...at, line: to })}
+          onSaid={() => noteStudied("script", script.id)}
         >
           <Words ui={ui} ko={ko} words={wordsIn(data.models, one.en)} />
           {one.step === undefined ? null : <Situation ui={ui} locale={locale} steps={[one.step]} frames={data.frames} line={{ kind: script.kind, topic: script.topic, level: 1 }} skip={one.en} onAdd={(next) => change([...lines.slice(0, index + 1), next, ...lines.slice(index + 1)])} />}
@@ -238,18 +242,21 @@ function groupsBy(models: readonly Model[], by: Group["by"]): Group[] {
   return [...new Set(models.filter((model) => model.kind !== "intro").map((model) => model.topic))].map((topic) => ({ by, topic }));
 }
 
-/** 스크립트 고르는 줄 — 유형 · 주제와 시험 질문. */
-function ModelRows({ ui, models, onModel }: { ui: UICopy; models: readonly Model[]; onModel: (model: Model) => void }) {
+/** 스크립트 고르는 줄 — 유형 · 주제와 시험 질문. 끝까지 들었거나 따라 말한 것은 앞에 표시와 그 날짜. */
+function ModelRows({ ui, locale, models, onModel }: { ui: UICopy; locale: ExamScreen["locale"]; models: readonly Model[]; onModel: (model: Model) => void }) {
+  const studied = useStudied();
+  const dayOf = (model: Model) => studiedDay(studied("script", model.id)?.last ?? 0, locale);
   return (
     <div>
       {models.map((model) => (
         <GoRow
           key={model.id}
+          mark={dayOf(model) ? <StateMark mark="full" /> : undefined}
           data-study-model={model.id}
           onClick={() => onModel(model)}
           label={
             <span className="flex flex-col gap-0.5 font-normal">
-              <span className="text-meta text-slate-400">{[baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
+              <span className="text-meta text-slate-400">{[dayOf(model), baseKindName(ui, model.kind), topicName(ui, model.topic)].filter(Boolean).join(" · ")}</span>
               <span lang="en" dir="ltr" className="line-clamp-2 text-body leading-relaxed">{model.question.replace(/^Here is a situation for you to act out\. /, "")}</span>
             </span>
           }
@@ -340,7 +347,7 @@ function ModelScreen({ ui, locale, data, model, grade, swaps, onGrade, onLine, o
       <div className="flex items-center justify-between gap-3 pt-2">
         <h2 className={heading}>{ui.opicModels}</h2>
         <div className="flex">
-          <TTSButton text={mine.map((line) => line.en).join(" ")} lang={EXAM_SPEECH} voice={mine.some((line) => line.own) ? undefined : EXAM_VOICE} ariaLabel={ui.listen} />
+          <TTSButton text={mine.map((line) => line.en).join(" ")} lang={EXAM_SPEECH} voice={mine.some((line) => line.own) ? undefined : EXAM_VOICE} ariaLabel={ui.listen} onHeard={() => noteStudied("script", model.id)} />
           <IconButton data-study-make name="bookmark" label={ui.opicMakeMine} onClick={() => onMake(mine.map(({ en, step, ko: meaning }) => ({ en, step, ...(meaning ? { ko: meaning } : {}) })))} />
         </div>
       </div>
@@ -401,7 +408,7 @@ function ScriptScreen({ ui, script, ko, part, onLine, onDelete }: { ui: UICopy; 
   return (
     <>
       {script.question ? <Asked ui={ui} text={script.question} /> : null}
-      <TTSButton text={lines.map((line) => line.en).join(" ")} lang={EXAM_SPEECH} ariaLabel={ui.listen} className="self-start" />
+      <TTSButton text={lines.map((line) => line.en).join(" ")} lang={EXAM_SPEECH} ariaLabel={ui.listen} className="self-start" onHeard={() => noteStudied("script", script.id)} />
       <ol className={rows}>
         {lines.map((line, index) => (
           <li key={index} className="flex flex-col">

@@ -5,6 +5,7 @@
  * - 읽던 자리와 다 읽은 글은 이 폰에(로그인했으면 계정에도). 점수·개수는 화면에 내지 않는다.
  */
 import { markRecords } from "../exam/marks.ts";
+import { noteStudied } from "../studied.ts";
 import { listWordSpans } from "../textTokens.ts";
 import works from "./works.json" with { type: "json" };
 
@@ -179,6 +180,7 @@ export function keepSpot(id: string, s: number, line: string, mark = false): voi
   if (mark) markRecords([NOW]);
 }
 export function finishPart(id: string): void {
+  noteStudied("read", id);
   const place = readPlace();
   if (place.done.includes(id)) return;
   write({ ...place, done: [...place.done, id] });

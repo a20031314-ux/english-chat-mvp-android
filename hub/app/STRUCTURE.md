@@ -50,6 +50,7 @@
 │              스크립트 opic/Study: 등급 탭 → 먼저 볼 것 | 유형·주제 목록(순서는 situations.json) → 스크립트 전체(등급 탭, study.json) → 문장 하나(뜻·듣기·분석 시트·DictNotes·따라 말하기 sayLine compareOnly·상황 문장 study.ts framesFor) → 내 스크립트(scripts.ts opicScripts.v1, 같은 두 화면)
 │              기록: 모의고사 · 연습 목록 → 그 결과. IndexedDB opicExam(store.ts)
 │          기록 저장: 이 폰 + 로그인했으면 계정(lib/exam/sync.ts → /api/exam/records, AppHome이 앱을 열 때 켬). 바꿀 때마다 marks.ts에 표시 → 계정에서 받으면 열린 화면이 다시 읽음(onExamRecords). 녹음은 이 폰에만, 로그아웃하면 이 폰에서 지움
+│          한 번 학습한 것과 때: lib/studied.ts(studied.v1, 계정 열쇠 d:) — 푼 문제·모의고사·스크립트·영상·글·통화 상황·퀴즈 장부가 남기고, 화면은 useStudied로 읽고 날짜는 studiedDay. 전 기록에서 가져오기는 exam/studiedBefore.ts
 │          ETS 상표 안내는 토익·토플이 열려 있으면 앱 시작 화면(LanguagePick)에 한 번만. 측정 표시 없음(모의고사 결과와 목표 범위 화면만)
 │
 ├ 영상 회화 scenes(영어만) ─ scenes/ScenesTab — 지금 볼 영상(scenePlace.v1 이 폰) · 분야 고르기 → 작은 묶음별 그림 줄(scenes.ts GROUPS·clips.json, 배치·제목은 scripts/scenes/list.json, 본 영상 ✓ = scenePlace.v1 seen)

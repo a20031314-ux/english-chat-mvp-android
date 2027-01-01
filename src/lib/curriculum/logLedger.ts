@@ -6,6 +6,8 @@
  * 학습자 문장은 넣지 않는다 — 열쇠(w|·e|·g|·f|·l|…)·출처·결과·방식·시각만. 이 폰에만, 학습 언어마다, 최근 1년.
  */
 
+import { noteAllStudied, type StudiedKind } from "../studied.ts";
+
 /** judge = 맞나 틀리나에서 판단(2026-11-08 사용자 "이쪽은 활용점수에" — 틀린 곳을 짚으면 활용, ⭕ 맞는 문장은 quiz 고르기). */
 export type LogSource = "quiz" | "exam" | "call" | "people" | "dict" | "script" | "chat" | "judge";
 /** ok 맞음 · miss 틀림 · used 통화·대화에서 씀 · look 찾아봄 · again 맞힌 뒤 학습자가 [다시]를 누름(다음 날 다시 볼 것에, checkState.ts) */
@@ -82,6 +84,16 @@ export function readLedger(language: string): LogEvent[] {
   }
 }
 
+const STUDIED_OF: Record<string, StudiedKind> = { w: "word", e: "expression", g: "grammar", f: "frame" };
+/** 순수: 장부에서 학습한 것 — 퀴즈로 답한 것만(대화에서 쓴 것과 사전에서 연 것은 아니다). */
+export function studiedInLedger(language: string, events: readonly LogEvent[]): { kind: StudiedKind; id: string; language: string; at: number }[] {
+  return events.flatMap((event) => {
+    const kind = STUDIED_OF[event.k.slice(0, event.k.indexOf("|"))];
+    const answered = (event.src === "quiz" || event.src === "exam" || event.src === "judge" || event.src === "script") && (event.r === "ok" || event.r === "miss");
+    return kind && answered ? [{ kind, id: event.k.slice(event.k.indexOf("|") + 1), language, at: event.t * 1000 }] : [];
+  });
+}
+
 const nowSeconds = () => Math.floor(Date.now() / 1000);
 
 /** 사건을 장부에 쓴다(시각을 안 주면 지금). 실패해도 화면은 그대로. */
@@ -92,6 +104,7 @@ export function noteLedger(language: string, events: readonly (Omit<LogEvent, "t
     const stored = parseLedger(globalThis.localStorage?.getItem(storageKey(language)) ?? null);
     const next = addEvents(stored, events.map((event) => ({ ...event, t: event.t ?? now })), now);
     globalThis.localStorage?.setItem(storageKey(language), JSON.stringify(next));
+    noteAllStudied(studiedInLedger(language, events.map((event) => ({ ...event, t: event.t ?? now }))));
     globalThis.dispatchEvent?.(new CustomEvent(LEDGER_EVENT, { detail: { language } }));
   } catch {
     // 이번에만(저장 공간이 차면 다음 사건부터 다시).
