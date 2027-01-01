@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
-import { IconButton, LineIcon } from "@/components/Controls";
+import { EXPRESSION_MARK, IconButton, LineIcon } from "@/components/Controls";
 import { FullScreenLayer } from "@/components/FullScreenLayer";
 import { WordCard } from "@/components/reading/WordCard";
 import type { Locale, UICopy } from "@/lib/copy";
@@ -191,7 +191,7 @@ const Paragraph = memo(function Paragraph({ lines, first, s, at }: { lines: Read
           {index ? " " : null}
           <span data-s={first + index} className={first + index === s ? "bg-white/10" : undefined}>
             {segmentsOf(line).map((segment, n) => (
-              <span key={n} data-note={segment.note ?? undefined} className={segment.note === null ? undefined : "underline decoration-warn decoration-dotted decoration-2 underline-offset-4"}>
+              <span key={n} data-note={segment.note ?? undefined} className={segment.note === null ? undefined : EXPRESSION_MARK}>
                 {segment.tokens.map((token, i) =>
                   token.at === null ? (
                     token.text

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { Locale, UICopy } from "@/lib/copy";
+import { EXPRESSION_MARK } from "@/components/Controls";
 import type { Piece, Span } from "@/lib/scenes/scenes";
 import { translateUtterance } from "@/lib/translateUtterance";
 
@@ -39,9 +40,8 @@ export function SceneVideo({ src, poster, ui, ref, onTime, onMore, onFail }: { s
   }, []);
   useImperativeHandle(ref, () => ({ play, pause: () => video.current?.pause(), time: () => video.current?.currentTime ?? 0 }), [play]);
 
-  // 구간 끝을 놓치지 않게 화면 그릴 때마다 본다(timeupdate는 1초에 네 번뿐).
+  // 구간 끝은 짧은 간격으로 본다. 화면 그릴 때(requestAnimationFrame)만 보면 그리기가 쉬는 동안 소리가 다음 말로 넘어가고, timeupdate는 1초에 네 번뿐이다.
   useEffect(() => {
-    let frame = 0;
     const tick = () => {
       const node = video.current;
       const now = run.current;
@@ -60,15 +60,14 @@ export function SceneVideo({ src, poster, ui, ref, onTime, onMore, onFail }: { s
           }
         }
       }
-      frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
+    const timer = setInterval(tick, 25);
     const away = () => {
       if (document.hidden) video.current?.pause();
     };
     document.addEventListener("visibilitychange", away);
     return () => {
-      cancelAnimationFrame(frame);
+      clearInterval(timer);
       document.removeEventListener("visibilitychange", away);
     };
   }, []);
@@ -135,7 +134,7 @@ export function Meaning({ text, line, ko, locale, className }: { text: string; l
   ) : null;
 }
 
-/** 대사 글 — 아래에 설명이 붙은 표현은 굵은 밑줄. */
+/** 대사 글 — 아래에 설명이 붙은 표현은 글자 뒤에 옅은 강조(사용자 2027-01-01). */
 export function LineText({ pieces }: { pieces: readonly Piece[] }) {
   return (
     <span dir="ltr" lang="en">
@@ -143,7 +142,7 @@ export function LineText({ pieces }: { pieces: readonly Piece[] }) {
         piece.x === null ? (
           <span key={index}>{piece.text}</span>
         ) : (
-          <span key={index} className="font-semibold underline decoration-warn decoration-2 underline-offset-4">
+          <span key={index} className={`${EXPRESSION_MARK} font-semibold`}>
             {piece.text}
           </span>
         ),

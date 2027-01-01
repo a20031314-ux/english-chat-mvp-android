@@ -815,7 +815,9 @@
     "readModal": "助動詞",
     "readParticiple": "分詞",
     "readVerbal": "不定詞・動名詞",
-    "readClause": "名詞節"
+    "readClause": "名詞節",
+    "examGoalScore": "目標スコア",
+    "examGoalPoints": "問題タイプ"
   },
   "zh": {
     "paywallNativeOnly": "请在应用内订阅。用同一账号登录，网页版也能照常使用。",
@@ -1633,7 +1635,9 @@
     "readModal": "情态动词",
     "readParticiple": "分词",
     "readVerbal": "不定式和动名词",
-    "readClause": "名词性从句"
+    "readClause": "名词性从句",
+    "examGoalScore": "目标分数",
+    "examGoalPoints": "题型"
   },
   "vi": {
     "paywallNativeOnly": "Đăng ký trong ứng dụng. Đăng nhập cùng tài khoản là gói của bạn dùng được cả trên web.",
@@ -2454,7 +2458,9 @@
     "readModal": "Động từ khuyết thiếu",
     "readParticiple": "Phân từ",
     "readVerbal": "Động từ nguyên mẫu và danh động từ",
-    "readClause": "Mệnh đề danh từ"
+    "readClause": "Mệnh đề danh từ",
+    "examGoalScore": "Điểm mục tiêu",
+    "examGoalPoints": "Dạng câu hỏi"
   },
   "fr": {
     "paywallNativeOnly": "Abonnez-vous dans l’app. Connectez-vous avec le même compte et votre formule marche aussi ici, sur le web.",
@@ -3277,7 +3283,9 @@
     "readModal": "Verbes modaux",
     "readParticiple": "Participes",
     "readVerbal": "Infinitifs et gérondifs",
-    "readClause": "Propositions nominales"
+    "readClause": "Propositions nominales",
+    "examGoalScore": "Score visé",
+    "examGoalPoints": "Types de questions"
   },
   "it": {
     "billingClose": "Chiudi",
@@ -4234,7 +4242,9 @@
     "readParticiple": "Participi",
     "readVerbal": "Infiniti e gerundi",
     "readClause": "Proposizioni sostantive",
-    "discoverTopicSports": "Sport"
+    "discoverTopicSports": "Sport",
+    "examGoalScore": "Punteggio obiettivo",
+    "examGoalPoints": "Tipi di domanda"
   },
   "pt": {
     "paywallNativeOnly": "Subscreva na app. Inicie sessão com a mesma conta e o seu plano funciona também aqui na web.",
@@ -5056,7 +5066,9 @@
     "readModal": "Verbos modais",
     "readParticiple": "Particípios",
     "readVerbal": "Infinitivos e gerúndios",
-    "readClause": "Orações substantivas"
+    "readClause": "Orações substantivas",
+    "examGoalScore": "Pontuação-alvo",
+    "examGoalPoints": "Tipos de questão"
   },
   "ru": {
     "billingClose": "Закрыть",
@@ -6011,7 +6023,9 @@
     "readParticiple": "Причастия",
     "readVerbal": "Инфинитив и герундий",
     "readClause": "Придаточные изъяснительные",
-    "discoverTopicSports": "Спорт"
+    "discoverTopicSports": "Спорт",
+    "examGoalScore": "Целевой балл",
+    "examGoalPoints": "Типы заданий"
   },
   "id": {
     "paywallNativeOnly": "Berlangganan di aplikasi. Masuk dengan akun yang sama, paketmu juga berlaku di web.",
@@ -6834,7 +6848,9 @@
     "readModal": "Kata kerja modal",
     "readParticiple": "Partisip",
     "readVerbal": "Infinitif dan gerund",
-    "readClause": "Klausa nomina"
+    "readClause": "Klausa nomina",
+    "examGoalScore": "Skor target",
+    "examGoalPoints": "Jenis soal"
   },
   "ar": {
     "paywallNativeOnly": "اشترك من التطبيق. سجّل الدخول بالحساب نفسه وستعمل خطتك هنا على الويب أيضًا.",
@@ -7652,7 +7668,9 @@
     "readModal": "الأفعال الناقصة",
     "readParticiple": "اسم الفاعل والمفعول",
     "readVerbal": "المصدر واسم الفعل",
-    "readClause": "الجمل الاسمية"
+    "readClause": "الجمل الاسمية",
+    "examGoalScore": "الدرجة المستهدفة",
+    "examGoalPoints": "أنواع الأسئلة"
   },
   "th": {
     "paywallNativeOnly": "สมัครสมาชิกในแอป เข้าสู่ระบบด้วยบัญชีเดียวกันแล้วใช้แพ็กเกจบนเว็บได้เลย",
@@ -8470,7 +8488,9 @@
     "readModal": "กริยาช่วย",
     "readParticiple": "พาร์ทิซิเพิล",
     "readVerbal": "Infinitive และ gerund",
-    "readClause": "อนุประโยคนาม"
+    "readClause": "อนุประโยคนาม",
+    "examGoalScore": "คะแนนเป้าหมาย",
+    "examGoalPoints": "ประเภทข้อสอบ"
   },
   "hi": {
     "paywallNativeOnly": "सदस्यता ऐप में लें। उसी खाते से साइन इन करें, तो आपका प्लान यहाँ वेब पर भी चलेगा।",
@@ -9288,6 +9308,8 @@
     "readModal": "सहायक क्रियाएँ (modal)",
     "readParticiple": "कृदंत",
     "readVerbal": "Infinitive और gerund",
-    "readClause": "संज्ञा उपवाक्य"
+    "readClause": "संज्ञा उपवाक्य",
+    "examGoalScore": "लक्ष्य स्कोर",
+    "examGoalPoints": "प्रश्नों के प्रकार"
   }
 }

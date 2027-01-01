@@ -53,10 +53,13 @@ test("줄을 누르면 그 줄만 — 다음 줄 소리는 안 들어감, 이어
     { w: "A", t: "no time", k: "소리 없음" },
     { w: "A", t: "Bye.", k: "잘 가.", s: 9, e: 10 },
   ];
-  const span = (index: number) => spanOf({ lines }, index)?.map((time) => Number(time.toFixed(2)));
-  assert.deepEqual(span(0), [0.92, 2.05]);
+  const span = (index: number) => spanOf({ lines, p: [[0, 20]] }, index)?.map((time) => Number(time.toFixed(2)));
+  assert.deepEqual(span(0), [0.92, 1.98]);
   assert.deepEqual(span(1), [2.02, 3.2]);
-  assert.equal(spanOf({ lines }, 2), null);
+  // 시간이 없는 줄은 앞뒤 줄 사이 — 붙어 있거나 장면이 바뀌면 틀 것이 없다.
+  assert.deepEqual(span(2), [3, 8.9]);
+  assert.deepEqual(spanOf({ lines, p: [[0, 3.2], [8.8, 12]] }, 2), null);
+  assert.equal(spanOf({ lines: [lines[0]!, lines[2]!, lines[1]!], p: [[0, 20]] }, 1), null);
   assert.equal(lineAt(lines, 2.5), 1);
   assert.equal(lineAt(lines, 0), -1);
   assert.deepEqual(restFrom([[0, 4], [8, 11]], 3), [[3, 4], [8, 11]]);
