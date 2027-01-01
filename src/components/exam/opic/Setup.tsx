@@ -10,15 +10,15 @@ import { playTts, stopTts } from "@/lib/ttsPlayer";
 
 /** 본문항 앞 두 화면 — 내 말하기 수준 고르기(예시 듣기) · 기기 점검(소리, 마이크 녹음 다시 듣기). */
 
-export function LevelScreen({ ui, start, onPick, onClose }: { ui: UICopy; start: Level | null; onPick: (level: Level) => void; onClose: () => void }) {
-  const [level, setLevel] = useState<Level | null>(start);
+export function LevelScreen({ ui, start, least = 1, onPick, onClose }: { ui: UICopy; start: Level | null; /** 정해진 회차는 15문항이라 3부터. */ least?: Level; onPick: (level: Level) => void; onClose: () => void }) {
+  const [level, setLevel] = useState<Level | null>(start && start >= least ? start : null);
   useEffect(() => () => stopTts(), []);
   const names: Record<Level, string> = { 1: ui.opicLevel1, 2: ui.opicLevel2, 3: ui.opicLevel3, 4: ui.opicLevel4, 5: ui.opicLevel5, 6: ui.opicLevel6 };
   return (
     <ExamFrame title="Self Assessment" right={<CloseButton label={ui.guideClose} onClick={onClose} />} footer={<NextButton disabled={!level} onClick={() => level && onPick(level)} />}>
       <h2 id="opic-level" className="text-heading font-bold">{ui.opicLevelTitle}</h2>
       <div role="radiogroup" aria-labelledby="opic-level" className="flex flex-col gap-2.5">
-        {LEVELS.map((one) => (
+        {LEVELS.filter((one) => one >= least).map((one) => (
           <div key={one} className="flex gap-2">
             <Choice id={one} on={level === one} onPick={() => setLevel(one)}>
               {one}. {names[one]}

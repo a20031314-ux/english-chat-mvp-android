@@ -66,6 +66,7 @@ export type MockInput = {
   random?: () => number;
 };
 
+const PAST_ORDER: readonly Angle[] = ["P5", "P1", "P2", "P3", "P4"];
 const PATTERNS = ["DRP", "DRC", "DPP", "DCP", "RPC", "RPP"] as const;
 const FINAL = { low: [["D1", "D2", "D3", "D4"], ["Q1"]], high: [["C1", "C2"], ["I1", "I2", "I3"]] } as const satisfies Record<string, readonly [readonly Angle[], readonly Angle[]]>;
 /** 하는 일이 있어야 나오는 주제 — 설문에서 일한다고 했을 때만. */
@@ -97,7 +98,7 @@ function attempt(input: MockInput, rules: Rules, random: () => number, kept?: Mo
   const easy = level <= 2;
   const band = bandOf(level);
   const seen = new Set(rules.pairs ? input.avoid : []);
-  const past = new Set(rules.topics ? input.avoidTopics : []);
+  const avoided = new Set(rules.topics ? input.avoidTopics : []);
   const angleWeight = (topic: string, angle: Angle) => weights.angleByTopic[topic]?.[angle] ?? weights.angle[angle];
   const askable = (topic: Topic) => !(easy && topic.notBasic) && (topic.id !== WORK_TOPIC || survey.includes(WORK_TOPIC));
 
@@ -107,7 +108,7 @@ function attempt(input: MockInput, rules: Rules, random: () => number, kept?: Mo
 
   let play = kept?.play;
   if (!play) {
-    const id = choose(ROLEPLAYS.map((one) => one.id).filter((one) => !past.has(one)), (one) => weights.play[one]);
+    const id = choose(ROLEPLAYS.map((one) => one.id).filter((one) => !avoided.has(one)), (one) => weights.play[one]);
     const { problems, asks } = playOf(id);
     const fresh = problems.map((_, at) => at).filter((at) => !seen.has(`${id}:S${at + 1}`));
     if (!fresh.length) return null;
@@ -116,7 +117,7 @@ function attempt(input: MockInput, rules: Rules, random: () => number, kept?: Mo
     const drop = Math.floor(random() * asks.length);
     play = { id, problem, asks: asks.filter((_, at) => at !== drop).slice(0, 3) };
   }
-  const blocked = new Set([...playOf(play.id).overlaps, ...past]);
+  const blocked = new Set([...playOf(play.id).overlaps, ...avoided]);
 
   const combos: Combo[] = kept ? kept.combos.slice(0, 2) : [];
   const used = new Set(combos.map((combo) => combo.topic));
@@ -131,6 +132,9 @@ function attempt(input: MockInput, rules: Rules, random: () => number, kept?: Mo
     const pattern = choose(patternsOf(topic), (one) => weights.pattern[band][one]);
     const angles: Angle[] = [];
     for (const kind of pattern) angles.push(choose(left(topic, kind).filter((angle) => !angles.includes(angle)), (angle) => angleWeight(topic.id, angle)));
+    // 경험을 둘 물을 때는 처음 → 지난번 → 기억에 남는 일 차례로.
+    const past = angles.filter((angle) => angle[0] === "P").sort((a, b) => PAST_ORDER.indexOf(a) - PAST_ORDER.indexOf(b));
+    angles.forEach((angle, spot) => { if (angle[0] === "P") angles[spot] = past.shift()!; });
     used.add(topic.id);
     combos.push({ topic: topic.id, angles });
   }
@@ -142,7 +146,7 @@ function attempt(input: MockInput, rules: Rules, random: () => number, kept?: Mo
   if (mockLength(level) === 15 && (!kept || kept.final)) {
     const [first, second] = FINAL[band];
     const has = (topic: Topic, angles: readonly Angle[]) => angles.filter((angle) => topic.full[angle] && !seen.has(`${topic.id}:${angle}`));
-    const list = TOPICS.filter((topic) => askable(topic) && !blocked.has(topic.id) && !used.has(topic.id) && has(topic, first).length && has(topic, second).length);
+    const list = TOPICS.filter((topic) => askable(topic) && (topic.kind === "surprise" || survey.includes(topic.id)) && !blocked.has(topic.id) && !used.has(topic.id) && has(topic, first).length && has(topic, second).length);
     if (!list.length) return null;
     const topic = topicOf(choose(list.map((one) => one.id), (id) => weights.finalTopic[band][id]));
     final = { topic: topic.id, angles: [first, second].map((angles) => choose(has(topic, angles), (angle) => weights.finalAngle[band][angle])) };

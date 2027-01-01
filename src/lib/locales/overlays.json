@@ -713,7 +713,6 @@
     "examPickMany": "種類とトピックをまとめて選ぶ",
     "planStatusCall": "{plan} · 今日の通話は残り{left}分",
     "examStudy": "スクリプト学習",
-    "opicFrames": "文の型",
     "opicModels": "模範解答",
     "opicMyScript": "マイスクリプト",
     "opicOutline": "骨組みだけ見る",
@@ -790,7 +789,13 @@
     "sceneGroupHome": "家・料理",
     "sceneGroupSights": "観光",
     "accountContinueWith": "{name}で続ける",
-    "accountErrorWith": "{name}でログインできませんでした。"
+    "accountErrorWith": "{name}でログインできませんでした。",
+    "opicAdded": "スクリプトに入れました",
+    "opicWhole": "全文を見る",
+    "opicNotHeard": "声が聞こえませんでした",
+    "opicSet": "第{n}回",
+    "opicSetStart": "第{n}回を始める",
+    "opicOwnSurvey": "自分のアンケートで受ける"
   },
   "zh": {
     "tutorDemoPlay": "体验 AI 导师",
@@ -1506,7 +1511,6 @@
     "examPickMany": "选多个题型和话题",
     "planStatusCall": "{plan} · 今天通话还剩{left}分钟",
     "examStudy": "脚本学习",
-    "opicFrames": "句型框架",
     "opicModels": "范文答案",
     "opicMyScript": "我的脚本",
     "opicOutline": "只看提纲",
@@ -1583,7 +1587,13 @@
     "sceneGroupHome": "家里和做饭",
     "sceneGroupSights": "观光",
     "accountContinueWith": "使用 {name} 继续",
-    "accountErrorWith": "无法使用 {name} 登录。"
+    "accountErrorWith": "无法使用 {name} 登录。",
+    "opicAdded": "已加入我的脚本",
+    "opicWhole": "查看全文",
+    "opicNotHeard": "没有听到声音",
+    "opicSet": "第{n}回",
+    "opicSetStart": "开始第{n}回",
+    "opicOwnSurvey": "按我的问卷答题"
   },
   "vi": {
     "tutorDemoPlay": "Thử gia sư AI",
@@ -2302,7 +2312,6 @@
     "examPickMany": "Chọn nhiều dạng và chủ đề",
     "planStatusCall": "{plan} · hôm nay còn {left} phút gọi",
     "examStudy": "Học kịch bản",
-    "opicFrames": "Khung câu",
     "opicModels": "Bài trả lời mẫu",
     "opicMyScript": "Kịch bản của tôi",
     "opicOutline": "Chỉ xem dàn ý",
@@ -2379,7 +2388,13 @@
     "sceneGroupHome": "Nhà cửa & nấu ăn",
     "sceneGroupSights": "Tham quan",
     "accountContinueWith": "Tiếp tục với {name}",
-    "accountErrorWith": "Không đăng nhập được bằng {name}."
+    "accountErrorWith": "Không đăng nhập được bằng {name}.",
+    "opicAdded": "Đã thêm vào kịch bản",
+    "opicWhole": "Xem toàn bộ",
+    "opicNotHeard": "Không nghe thấy tiếng nói",
+    "opicSet": "Đề {n}",
+    "opicSetStart": "Bắt đầu đề {n}",
+    "opicOwnSurvey": "Làm theo khảo sát của tôi"
   },
   "fr": {
     "tutorDemoPlay": "Essayer le tuteur IA",
@@ -3100,7 +3115,6 @@
     "examPickMany": "Choisir plusieurs types et sujets",
     "planStatusCall": "{plan} · encore {left} min d'appel aujourd'hui",
     "examStudy": "Préparer mes scripts",
-    "opicFrames": "Modèles de phrases",
     "opicModels": "Réponses modèles",
     "opicMyScript": "Mes scripts",
     "opicOutline": "Plan seulement",
@@ -3177,7 +3191,13 @@
     "sceneGroupHome": "Maison et cuisine",
     "sceneGroupSights": "Visites touristiques",
     "accountContinueWith": "Continuer avec {name}",
-    "accountErrorWith": "Connexion avec {name} impossible."
+    "accountErrorWith": "Connexion avec {name} impossible.",
+    "opicAdded": "Ajouté à mon script",
+    "opicWhole": "Script entier",
+    "opicNotHeard": "Aucune voix entendue",
+    "opicSet": "Test nº {n}",
+    "opicSetStart": "Commencer le test nº {n}",
+    "opicOwnSurvey": "Utiliser mon propre questionnaire"
   },
   "it": {
     "tutorDemoPlay": "Prova il tutor IA",
@@ -4030,7 +4050,6 @@
     "examPickMany": "Scegli più tipi e argomenti",
     "planStatusCall": "{plan} · ancora {left} min di chiamata oggi",
     "examStudy": "Studio dei copioni",
-    "opicFrames": "Schemi di frase",
     "opicModels": "Risposte modello",
     "opicMyScript": "I miei copioni",
     "opicOutline": "Solo la scaletta",
@@ -4107,7 +4126,15 @@
     "sceneGroupHome": "Casa e cucina",
     "sceneGroupSights": "Visite turistiche",
     "accountContinueWith": "Continua con {name}",
-    "accountErrorWith": "Impossibile accedere con {name}."
+    "accountErrorWith": "Impossibile accedere con {name}.",
+    "opicAdded": "Aggiunto al mio copione",
+    "opicWhole": "Copione intero",
+    "opicNotHeard": "Non si è sentita alcuna voce",
+    "opicSet": "Prova {n}",
+    "opicSetStart": "Inizia la prova {n}",
+    "opicOwnSurvey": "Usa il mio questionario",
+    "translation": "Traduzione",
+    "translating": "Traduzione in corso…"
   },
   "pt": {
     "tutorDemoPlay": "Experimentar o tutor de IA",
@@ -4827,7 +4854,6 @@
     "examPickMany": "Escolher vários tipos e temas",
     "planStatusCall": "{plan} · restam {left} min de ligação hoje",
     "examStudy": "Estudo de roteiros",
-    "opicFrames": "Moldes de frases",
     "opicModels": "Respostas-modelo",
     "opicMyScript": "Meus roteiros",
     "opicOutline": "Só o esqueleto",
@@ -4904,7 +4930,13 @@
     "sceneGroupHome": "Casa e cozinha",
     "sceneGroupSights": "Passeios turísticos",
     "accountContinueWith": "Continuar com o {name}",
-    "accountErrorWith": "Não foi possível entrar com o {name}."
+    "accountErrorWith": "Não foi possível entrar com o {name}.",
+    "opicAdded": "Adicionado ao meu roteiro",
+    "opicWhole": "Roteiro completo",
+    "opicNotHeard": "Nenhuma voz foi ouvida",
+    "opicSet": "Simulado {n}",
+    "opicSetStart": "Começar o simulado {n}",
+    "opicOwnSurvey": "Usar meu próprio questionário"
   },
   "ru": {
     "tutorDemoPlay": "Попробовать ИИ-репетитора",
@@ -5755,7 +5787,6 @@
     "examPickMany": "Выбрать несколько типов и тем",
     "planStatusCall": "{plan} · сегодня осталось {left} мин звонков",
     "examStudy": "Работа со скриптами",
-    "opicFrames": "Шаблоны предложений",
     "opicModels": "Образцы ответов",
     "opicMyScript": "Мои скрипты",
     "opicOutline": "Только план",
@@ -5832,7 +5863,15 @@
     "sceneGroupHome": "Дом и готовка",
     "sceneGroupSights": "Достопримечательности",
     "accountContinueWith": "Продолжить с {name}",
-    "accountErrorWith": "Не удалось войти через {name}."
+    "accountErrorWith": "Не удалось войти через {name}.",
+    "opicAdded": "Добавлено в мой скрипт",
+    "opicWhole": "Весь текст",
+    "opicNotHeard": "Речь не распознана",
+    "opicSet": "Тест {n}",
+    "opicSetStart": "Начать тест {n}",
+    "opicOwnSurvey": "Пройти по своей анкете",
+    "translation": "Перевод",
+    "translating": "Переводим…"
   },
   "id": {
     "tutorDemoPlay": "Coba tutor AI",
@@ -6553,7 +6592,6 @@
     "examPickMany": "Pilih beberapa jenis dan topik",
     "planStatusCall": "{plan} · sisa {left} menit panggilan hari ini",
     "examStudy": "Belajar skrip",
-    "opicFrames": "Pola kalimat",
     "opicModels": "Contoh jawaban",
     "opicMyScript": "Skrip saya",
     "opicOutline": "Kerangka saja",
@@ -6630,7 +6668,13 @@
     "sceneGroupHome": "Rumah & memasak",
     "sceneGroupSights": "Wisata",
     "accountContinueWith": "Lanjutkan dengan {name}",
-    "accountErrorWith": "Tidak bisa masuk dengan {name}."
+    "accountErrorWith": "Tidak bisa masuk dengan {name}.",
+    "opicAdded": "Sudah ditambahkan ke skrip",
+    "opicWhole": "Lihat semua",
+    "opicNotHeard": "Suara tidak terdengar",
+    "opicSet": "Tes {n}",
+    "opicSetStart": "Mulai tes {n}",
+    "opicOwnSurvey": "Pakai survei saya sendiri"
   },
   "ar": {
     "tutorDemoPlay": "جرّب المعلّم الذكي",
@@ -7346,7 +7390,6 @@
     "examPickMany": "اختيار عدة أنواع ومواضيع",
     "planStatusCall": "{plan} · بقي {left} دقيقة من المكالمات اليوم",
     "examStudy": "التدرب على النصوص",
-    "opicFrames": "قوالب الجمل",
     "opicModels": "إجابات نموذجية",
     "opicMyScript": "نصوصي",
     "opicOutline": "المخطط فقط",
@@ -7423,7 +7466,13 @@
     "sceneGroupHome": "البيت والطبخ",
     "sceneGroupSights": "زيارة المعالم",
     "accountContinueWith": "المتابعة باستخدام {name}",
-    "accountErrorWith": "تعذّر تسجيل الدخول باستخدام {name}."
+    "accountErrorWith": "تعذّر تسجيل الدخول باستخدام {name}.",
+    "opicAdded": "أُضيف إلى نصّي",
+    "opicWhole": "النص الكامل",
+    "opicNotHeard": "لم يُسمع أي صوت",
+    "opicSet": "الاختبار {n}",
+    "opicSetStart": "ابدأ الاختبار {n}",
+    "opicOwnSurvey": "استخدم استبياني الخاص"
   },
   "th": {
     "tutorDemoPlay": "ลองใช้ติวเตอร์ AI",
@@ -8139,7 +8188,6 @@
     "examPickMany": "เลือกหลายประเภทและหัวข้อ",
     "planStatusCall": "{plan} · วันนี้เหลือโทร {left} นาที",
     "examStudy": "ฝึกสคริปต์",
-    "opicFrames": "โครงประโยค",
     "opicModels": "คำตอบตัวอย่าง",
     "opicMyScript": "สคริปต์ของฉัน",
     "opicOutline": "ดูแค่โครงเรื่อง",
@@ -8216,7 +8264,13 @@
     "sceneGroupHome": "บ้านและทำอาหาร",
     "sceneGroupSights": "เที่ยวชมสถานที่",
     "accountContinueWith": "ดำเนินการต่อด้วย {name}",
-    "accountErrorWith": "เข้าสู่ระบบด้วย {name} ไม่สำเร็จ"
+    "accountErrorWith": "เข้าสู่ระบบด้วย {name} ไม่สำเร็จ",
+    "opicAdded": "ใส่ในสคริปต์แล้ว",
+    "opicWhole": "ดูทั้งหมด",
+    "opicNotHeard": "ไม่ได้ยินเสียงพูด",
+    "opicSet": "ชุดที่ {n}",
+    "opicSetStart": "เริ่มชุดที่ {n}",
+    "opicOwnSurvey": "ใช้แบบสำรวจของฉัน"
   },
   "hi": {
     "tutorDemoPlay": "एआई ट्यूटर आज़माएँ",
@@ -8932,7 +8986,6 @@
     "examPickMany": "कई प्रकार और विषय चुनें",
     "planStatusCall": "{plan} · आज कॉल के {left} मिनट बाकी",
     "examStudy": "स्क्रिप्ट अभ्यास",
-    "opicFrames": "वाक्य साँचे",
     "opicModels": "नमूना उत्तर",
     "opicMyScript": "मेरी स्क्रिप्ट",
     "opicOutline": "सिर्फ़ रूपरेखा",
@@ -9009,6 +9062,12 @@
     "sceneGroupHome": "घर और खाना",
     "sceneGroupSights": "घूमना-फिरना",
     "accountContinueWith": "{name} के साथ जारी रखें",
-    "accountErrorWith": "{name} से साइन इन नहीं हो सका।"
+    "accountErrorWith": "{name} से साइन इन नहीं हो सका।",
+    "opicAdded": "मेरी स्क्रिप्ट में जोड़ा गया",
+    "opicWhole": "पूरी स्क्रिप्ट",
+    "opicNotHeard": "कोई आवाज़ सुनाई नहीं दी",
+    "opicSet": "टेस्ट {n}",
+    "opicSetStart": "टेस्ट {n} शुरू करें",
+    "opicOwnSurvey": "मेरे अपने सर्वे से दें"
   }
 }

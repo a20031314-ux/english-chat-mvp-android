@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { OPIC_MOCK_ANSWERS, PAID_TIERS, termsFor, type PlanTier } from "../billing/plans.ts";
 import { SHARED_ANONYMOUS_ID } from "./identity.ts";
-import { opicAccess, takeOpicAnswer } from "./opicAccess.ts";
+import { opicAccess, takeOpicAnalysis, takeOpicAnswer } from "./opicAccess.ts";
 
 const who = (userId: string, tier: PlanTier = "free") => ({ userId, terms: termsFor(tier) });
 const DAY = 24 * 60 * 60 * 1000;
@@ -31,6 +31,16 @@ test("못 받아쓰면 몫을 돌려준다", async () => {
   assert.equal((await opicAccess(me, NOW)).left, limit - 1);
   await back();
   assert.equal((await opicAccess(me, NOW)).left, limit);
+});
+
+test("받아쓰기를 건너뛰고 분석만 불러도 종류마다 한 달 몫까지", async () => {
+  const me = who("rc:opic-direct", "lite");
+  const limit = termsFor("lite").monthlyOpicAnswers;
+  for (let i = 0; i < limit; i += 1) assert.ok(await takeOpicAnalysis("answer", me, NOW));
+  assert.equal(await takeOpicAnalysis("answer", me, NOW), null);
+  assert.ok(await takeOpicAnalysis("report", me, NOW));
+  assert.equal((await opicAccess(me, NOW)).left, limit);
+  assert.equal(await takeOpicAnalysis("answer", who("rc:opic-direct-free"), NOW), null);
 });
 
 test("파는 요금은 모의고사를 적어도 한 번 풀 수 있고, 비쌀수록 많다", () => {
