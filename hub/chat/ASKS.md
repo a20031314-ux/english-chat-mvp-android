@@ -9,10 +9,14 @@
 
 없음
 
-## 탭이 확인할 것 (404)
+## 탭이 확인할 것 (406)
 
 ### 탭 1 메인
 
+- **a270101-watch-6** 🔧 고칠 것 (2027-01-01 19:26, 변경 감시) src/components/AppHome.tsx:1123 — 숨긴 video 탭을 시험 유무와 상관없이 scenes로 보내, 시험 없는 언어 빌드에선 영어 VOA 화면이 뜨고 하단 탭이 안 켜짐 (examOn일 때만 scenes, 아니면 talk·map으로)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-6 --status 고침`, 아니면 `--status 해당없음 --note 이유`
+- **a270101-watch-7** 🔧 고칠 것 (2027-01-01 19:26, 변경 감시) hub/app/STRUCTURE.md:24 — 공지 한 줄이 '어느 탭이든 맨 위'라고 적혔지만 코드는 홈(map)에서만 NoticeLine을 그림 (문서를 '홈 맨 위'로)
+  - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a270101-watch-7 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-4** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/account/client.ts:287 — 로그아웃 때 동기화가 401(signedOut)이면 clearExamRecords를 건너뛰어 시험 기록·오픽 답의 글·스크립트가 폰에 남음(refreshAccount SIGNED_OUT 243~247줄도 같음, 처리방침과 어긋남) (failed가 아니면 지우고 SIGNED_OUT 갈래에도 clearExamRecords)
   - 할 것: 지금 코드에서 맞나 보고 고침 → `answer a261231-watch-4 --status 고침`, 아니면 `--status 해당없음 --note 이유`
 - **a261231-watch-5** 🔧 고칠 것 (2026-12-31 19:26, 변경 감시) src/lib/exam/records.ts:15 — 계정 하나가 줄 5000개×400KB까지 Upstash에 쌓을 수 있고 계정 전체 상한이 없음(종량제 저장 비용이 샐 길) (examRecordStore.syncRecords에 계정 전체 크기 상한)
