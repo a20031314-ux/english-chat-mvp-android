@@ -88,6 +88,9 @@ const EN_SPELLING: Record<string, string> = {
   amongst: "among", whilst: "while", cheque: "check", café: "cafe", résumé: "resume", entrée: "entree",
 };
 
+/** 사전에 같은 꼴의 다른 낱말(found 설립하다·lighter 라이터)이 있어도 문장에서는 거의 이 낱말의 꼴인 것 → 먼저 찾을 낱말. */
+const EN_FIRST: Record<string, string> = { found: "find", broke: "break", bore: "bear", spoke: "speak", thought: "think", lighter: "light" };
+
 /** 표현 속 your·someone·something 자리에 오는 말. */
 const WHOSE = /^(?:my|your|his|her|our|their|one's|.+'s)$/;
 const WHOM = /^(?:me|you|him|her|us|them|it|someone|somebody|everyone|people|something)$/;
@@ -95,7 +98,7 @@ const WHOM = /^(?:me|you|him|her|us|them|it|someone|somebody|everyone|people|som
 /** 한 꼴 → 원래 꼴 후보(먼저 것이 우선). */
 export function baseCandidates(language: string, token: string, irregular?: ReadonlyMap<string, string>): string[] {
   const low = token.toLocaleLowerCase();
-  const out = [low];
+  const out = language === "en" && EN_FIRST[low] ? [EN_FIRST[low]!, low] : [low];
   const add = (one: string) => {
     if (one && !out.includes(one)) out.push(one);
   };
