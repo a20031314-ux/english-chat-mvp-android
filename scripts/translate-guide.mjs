@@ -76,7 +76,7 @@ function problems(translated) {
 }
 
 function system(name) {
-  return `You translate the in-app how-to guide of languagebank, a language-learning app, into ${name}.
+  return `You translate the in-app how-to guide of 영어공부, a language-learning app, into ${name}.
 
 You get the English guide and the Korean one, with the same structure. Write the ${name} a native product writer would put in an app's help screen: short, friendly, plain. Not word for word.
 

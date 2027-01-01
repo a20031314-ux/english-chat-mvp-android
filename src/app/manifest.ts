@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { APP_NAME } from "@/lib/appName";
 
 /**
  * 웹으로 열었을 때 "홈 화면에 추가"하면 앱처럼 뜨게(주소창 없이). 웹은 무료 + 앱에서 산 구독 이어 쓰기
@@ -8,8 +9,8 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "languagebank",
-    short_name: "languagebank",
+    name: APP_NAME,
+    short_name: APP_NAME,
     description: "Practice English exam questions and talk with an AI tutor.",
     start_url: "/",
     display: "standalone",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { APP_NAME } from "@/lib/appName";
 import { communityOpen } from "@/lib/community";
 import { fillInvite, inviteCopy, INVITE_COPY_LOCALES } from "@/lib/invite/copy";
 import { androidIntentUrl, parseInviteParams, playStoreUrl, type InviteLookup, type PendingInvite } from "@/lib/invite/shared";
@@ -54,7 +55,7 @@ export function InviteLanding() {
   return (
     <main lang={state.locale} dir={state.locale === "ar" ? "rtl" : "ltr"} className="flex min-h-dvh items-center justify-center bg-canvas px-4 py-10 text-ink">
       <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6">
-        <p className="text-caption tracking-wide text-slate-400">languagebank</p>
+        <p className="text-caption tracking-wide text-slate-400">{APP_NAME}</p>
         {info ? (
           <>
             <div className="mt-4 flex items-center gap-3">
