@@ -83,7 +83,7 @@
 
 | 기능 | 하는 일 | 쓰는 탭 | 코드 | 대신한 옛 기능 |
 |---|---|---|---|---|
-| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 1분 안팎의 대화 영상 245개로. 지금 볼 영상 그림 하나 → 분야(일상·문제 해결·정보·비즈니스·여행·면접) 고르기 → 작은 묶음 24개의 그림 줄(제목 = 나오는 말 영어 그대로, 본 영상은 학습함 표시) → 영상과 대사 한 화면(줄마다 한국어 해석, 강조한 표현은 📕 뜻·언제 쓰는 말, 줄을 누르면 그 줄만 재생). 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` | 장면 보기 · 표현 · 역할 맡기 차례 · 다시 볼 표현 · 다른 장면에서 |
+| 영상 회화 `homeTabScenes` | 영어를 배울 때만 — VOA Let's Learn English 82편을 1분 안팎의 대화 영상 245개로, English in a Minute 208편은 관용 표현으로. 지금 볼 영상 그림 하나 → 분야(일상·문제 해결·정보·비즈니스·여행·면접·관용 표현) 고르기 → 작은 묶음 40개의 그림 줄(제목 = 나오는 말 영어 그대로, 본 영상은 학습함 표시) → 영상과 대사 한 화면(줄마다 한국어 해석, 강조한 표현은 📕 뜻·언제 쓰는 말, 줄을 누르면 그 줄만 재생). 점수·개수 없음 | 1 메인 | `components/scenes/ScenesTab.tsx` · `components/scenes/ScenePlayer.tsx` · `components/scenes/SceneParts.tsx` · `lib/scenes/scenes.ts` | 장면 보기 · 표현 · 역할 맡기 차례 · 다시 볼 표현 · 다른 장면에서 |
 
 ### 읽기 탭 — 서적·논문
 

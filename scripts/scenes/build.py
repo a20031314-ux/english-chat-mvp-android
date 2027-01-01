@@ -119,8 +119,10 @@ KO=korean();LIST=json.load(open(ROOT+'/scripts/scenes/list.json'))
 T={i:(p,g,says) for p,gs in LIST.items() for g,es in gs.items() for i,says in es.items()}
 ORDER=[i for gs in LIST.values() for es in gs.values() for i in es]
 V={e['id']:e['vocab'] for e in D};ROWS={e['id']:[r for r in e['rows'] if 'en' in r and r.get('s') is not None] for e in D}
-for old in glob.glob(ROOT+'/public/scenes/*.json'): os.remove(old)
-index=[]
+# em-는 minute.py가 만드는 관용 표현 영상 — 건드리지 않는다.
+INDEX=ROOT+'/src/lib/scenes/clips.json'
+for old in glob.glob(ROOT+'/public/scenes/[0-9]*.json'): os.remove(old)
+index=[];minute=[c for c in json.load(open(INDEX)) if c['id'].startswith('em-')]
 for e in sorted(out,key=lambda e:ORDER.index(e['id'])):
     lines_ko,notes=KO[e['id']];n=m=0
     for s in e['scenes']:
@@ -149,4 +151,4 @@ for e in sorted(out,key=lambda e:ORDER.index(e['id'])):
         id=f"{e['id']}-{c+1}"
         json.dump({'id':id,'video':e['video'].replace('voa-video-ns.akamaized.net','voa-video.voanews.eu'),'p':P,'lines':L,'x':X},open(ROOT+f'/public/scenes/{id}.json','w'),ensure_ascii=False,separators=(',',':'))
         index.append({'id':id,'purpose':p,'group':g,'say':say})
-open(ROOT+'/src/lib/scenes/clips.json','w').write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False) for x in index)+'\n]\n')
+open(INDEX,'w').write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False) for x in index+minute)+'\n]\n')
