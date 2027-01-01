@@ -7,6 +7,7 @@ import { ClipRow, LineText, Meaning, meaningOf, SceneVideo, type SceneVideoHandl
 import { YouTubeVideo } from "@/components/scenes/YouTubeVideo";
 import { sendAppIntent } from "@/lib/appIntents";
 import type { Locale, UICopy } from "@/lib/copy";
+import { voiceCallAvailable } from "@/lib/platform";
 import { callScene, clipOf, finishClip, lineAt, loadClip, nextClip, openClip, piecesOf, readKorean, readPlace, restFrom, spanOf, stillOf, together, writeKorean, type ClipData, type SceneExpression } from "@/lib/scenes/scenes";
 import { studiedDay } from "@/lib/studied";
 import { useStudied } from "@/lib/useStudied";
@@ -229,7 +230,7 @@ function Stage({ data, from, korean, ui, locale, onNext, onCall, onFail }: { dat
                 <p>{ui.sceneChanged}</p>
               </footer>
             ) : null}
-            {data.c ? (
+            {data.c && voiceCallAvailable() ? (
               <section data-scene-call className="flex flex-col gap-3">
                 <h2 dir="auto" className="text-title font-bold text-ink">{locale === "ko" ? data.c.title : clipOf(data.id)!.say}</h2>
                 <button type="button" data-call-door onClick={onCall} className={CALL_BUTTON}>{ui.homeTabCall}</button>

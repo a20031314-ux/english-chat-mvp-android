@@ -1,6 +1,6 @@
 import { setChatKept } from "@/lib/aiChat";
 import { Capacitor } from "@capacitor/core";
-import { otherStoreName } from "@/lib/platform";
+import { otherStoreName, purchasesAvailable } from "@/lib/platform";
 import {
   PRODUCT_CATEGORY,
   Purchases,
@@ -15,6 +15,7 @@ import { AUTH_TOKEN_HEADER } from "@/lib/account/shared";
 import { APP_VERSION_HEADER, appVersion } from "@/lib/appVersion";
 import { POINT_BUNDLES } from "@/lib/billing/cost";
 import {
+  FREE_ONLY_HEADER,
   PREMIUM_CACHE_STORAGE_KEY,
   PREMIUM_CLIENT_HEADER,
   PREMIUM_ENTITLEMENT_ID,
@@ -133,14 +134,15 @@ const STAFF_GRANT_STORAGE_KEY = "ec_staff_grant";
 
 function readStaffGrant(): boolean {
   try {
-    return typeof window !== "undefined" && window.localStorage.getItem(STAFF_GRANT_STORAGE_KEY) === "premium";
+    return typeof window !== "undefined" && purchasesAvailable() && window.localStorage.getItem(STAFF_GRANT_STORAGE_KEY) === "premium";
   } catch {
     return false;
   }
 }
 
 export function readCachedPremium(): boolean {
-  if (typeof window === "undefined") {
+  // 요금제를 팔지 않는 앱(platform.ts)은 누구나 무료.
+  if (typeof window === "undefined" || !purchasesAvailable()) {
     return false;
   }
   if (isDevPremiumOverrideEnabled() || readStaffGrant()) {
@@ -207,9 +209,9 @@ function keepsChatFromCustomerInfo(customerInfo: CustomerInfo): boolean {
 }
 
 function rememberCustomerInfo(customerInfo: CustomerInfo): boolean {
-  const isPremium = isPremiumFromCustomerInfo(customerInfo);
+  const isPremium = purchasesAvailable() && isPremiumFromCustomerInfo(customerInfo);
   writeCachedPremium(isPremium);
-  setChatKept(keepsChatFromCustomerInfo(customerInfo));
+  setChatKept(isPremium && keepsChatFromCustomerInfo(customerInfo));
   try {
     window.localStorage.setItem(PLAN_TIER_STORAGE_KEY, tierFromCustomerInfo(customerInfo));
   } catch {
@@ -316,7 +318,8 @@ export function entitlementHeaders(isPremium?: boolean): Record<string, string> 
   const headers: Record<string, string> = {};
   // The plan's name rather than "1", so a server that cannot reach RevenueCat
   // still gives 3,900 won what 3,900 won buys.
-  if (isPremium) {
+  if (!purchasesAvailable()) headers[FREE_ONLY_HEADER] = "1";
+  else if (isPremium) {
     const tier = readCachedTier();
     headers[PREMIUM_CLIENT_HEADER] = tier === "free" ? "premium" : tier;
   }

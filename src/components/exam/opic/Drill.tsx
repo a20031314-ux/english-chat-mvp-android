@@ -17,11 +17,11 @@ const flipped = <T,>(list: readonly T[], one: T): T[] => (list.includes(one) ? l
 
 type TopicKind = "survey" | "surprise";
 
-export function DrillSetup({ ui, start, level, weights, locked, onOne, onNext }: { ui: UICopy; start: DrillPick; level: Level; weights: Weights; /** 여럿 고르기가 잠겼나(무료). */ locked: boolean; onOne: (kind: DrillKind) => void; onNext: (pick: DrillPick) => void }) {
+export function DrillSetup({ ui, start, level, weights, locked, single, onOne, onNext }: { ui: UICopy; start: DrillPick; level: Level; weights: Weights; /** 여럿 고르기가 잠겼나(무료). */ locked: boolean; /** 유형 하나만 고른다 — 여럿 고르기를 살 수 없는 앱(platform.ts purchasesAvailable). */ single: boolean; onOne: (kind: DrillKind) => void; onNext: (pick: DrillPick) => void }) {
   const has = (part: Partial<DrillPick>) => drillPool({ mode: "only", kinds: [], topics: [], count: 1, ...part }, level, weights).length > 0;
   const kinds = DRILL_KINDS.filter((kind) => has({ kinds: [kind] }));
   const topics = TOPICS.filter((topic) => has({ topics: [topic.id] }));
-  const [kept, setPick] = useState(start);
+  const [kept, setPick] = useState<DrillPick>(single ? { mode: "only", kinds: start.kinds.slice(0, 1), topics: [], count: 1 } : start);
   // 이 난이도의 시험에 없는 유형·주제는 보이지 않고, 골라 뒀어도 세지 않는다.
   const pick: DrillPick = { ...kept, kinds: kept.kinds.filter((kind) => kinds.includes(kind)), topics: kept.topics.filter((id) => topics.some((topic) => topic.id === id)) };
   const [open, setOpen] = useState<TopicKind | null>(null);
@@ -31,10 +31,10 @@ export function DrillSetup({ ui, start, level, weights, locked, onOne, onNext }:
     <>
       <div role="group" aria-label={ui.examTypes}>
         {kinds.map((kind) => (
-          <CheckRow key={kind} data-drill={kind} label={baseKindName(ui, kind)} on={pick.kinds.includes(kind)} onClick={() => setPick({ ...pick, kinds: flipped(pick.kinds, kind) })} />
+          <CheckRow key={kind} data-drill={kind} label={baseKindName(ui, kind)} on={pick.kinds.includes(kind)} onClick={() => setPick({ ...pick, kinds: single ? [kind] : flipped(pick.kinds, kind) })} />
         ))}
       </div>
-      <div>
+      {single ? null : <div>
         {(["survey", "surprise"] as const).map((kind) => (
           <div key={kind} className="border-b border-line last:border-b-0">
             <button type="button" data-drill-open={kind} aria-expanded={open === kind} onClick={() => setOpen(open === kind ? null : kind)} className="flex min-h-14 w-full items-center gap-3 text-start text-chat font-semibold text-ink">
@@ -50,15 +50,15 @@ export function DrillSetup({ ui, start, level, weights, locked, onOne, onNext }:
             ) : null}
           </div>
         ))}
-      </div>
-      {chosen ? <CheckRow data-drill="except" label={ui.opicDrillExcept} on={pick.mode === "except"} onClick={() => setPick({ ...pick, mode: pick.mode === "except" ? "only" : "except" })} /> : null}
+      </div>}
+      {chosen && !single ? <CheckRow data-drill="except" label={ui.opicDrillExcept} on={pick.mode === "except"} onClick={() => setPick({ ...pick, mode: pick.mode === "except" ? "only" : "except" })} /> : null}
       {/* 유형을 고르는 화면 맨 아래 네이티브 하나(유형 구조도와 같은 자리). */}
       <NativeAdSlot feedId="exam-types" slotKey="exam-types-end" spaced />
       <BottomBar>
-        <div className="flex items-center gap-4 pb-3">
+        {single ? null : <div className="flex items-center gap-4 pb-3">
           <span className="min-w-0 flex-1 text-note text-slate-400">{ui.opicDrillCount}</span>
           <ViewTabs mark="drill-count" label={ui.opicDrillCount} value={String(pick.count)} tabs={DRILL_COUNTS.map((count) => ({ id: String(count), name: String(count) }))} onPick={(count) => setPick({ ...pick, count: Number(count) })} />
-        </div>
+        </div>}
         <button type="button" data-drill-next disabled={!chosen || !drillPool(pick, level, weights).length} onClick={() => (one ? onOne(one) : onNext(pick))} className={`gap-2 ${ACT_BUTTON}`}>
           {ui.fcStart}
           {locked && chosen && !one ? <LineIcon name="lock" className="size-5" /> : null}

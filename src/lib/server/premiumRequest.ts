@@ -3,6 +3,7 @@ import { verifyAuthToken, type AuthClaims } from "./authToken.ts";
 import { AUTH_TOKEN_HEADER } from "@/lib/account/shared";
 import type { NextRequest } from "next/server";
 import {
+  FREE_ONLY_HEADER,
   PREMIUM_CLIENT_HEADER,
   REVENUECAT_USER_HEADER,
 } from "@/lib/billing/config";
@@ -109,6 +110,10 @@ export async function resolveRequestEntitlement(
   // 구독은 RevenueCat id로 묻고(로그인하면 앱이 계정 id로 RevenueCat에 로그인함),
   // 기록은 계정에 묶인 id로 센다.
   const userId = requestUserId(request);
+  // 대본 앱(2.76~)의 무료는 대본만(plans.ts termsFor scriptsApp).
+  const scriptsApp = isScriptsApp(requestAppVersion(request.headers));
+  // 요금제를 팔지 않는 앱(iOS)은 누구나 무료 — 산 요금·초대 보상·운영자 모두 적용하지 않는다.
+  if (request.headers.get(FREE_ONLY_HEADER) === "1") return withTier(userId, "free", true, scriptsApp);
 
   // 친구 초대 단계 보상(플러스 7일·프리미엄 30일)은 RevenueCat 밖에서 연 요금 — 산 요금과 높은 쪽.
   const accountId = requestAuth(request)?.accountId ?? null;
@@ -116,8 +121,6 @@ export async function resolveRequestEntitlement(
   // 운영자·점검 계정(STAFF_PREMIUM)은 프리미엄 — 초대 보상처럼 산 요금과 높은 쪽(2026-11-02).
   const staff = await isStaffAccount(accountId).catch(() => false);
   const withPass = (tier: PlanTier) => bestTier([tier, ...(pass ? [pass.tier] : []), ...(staff ? (["premium"] as const) : [])]);
-  // 대본 앱(2.76~)의 무료는 대본만(plans.ts termsFor scriptsApp).
-  const scriptsApp = isScriptsApp(requestAppVersion(request.headers));
 
   if (appUserId && revenueCatConfigured()) {
     const plan = await planInRevenueCat(appUserId);
