@@ -5,6 +5,7 @@ import type { DictEntry } from "./dictionary";
 import { loadWordSentences } from "./wordSentencesLoad";
 import { apiUrl } from "../apiBase";
 import { grownFor } from "./grownWords";
+import { loadPhraseStages } from "./phraseStages";
 
 const GLOSS: Record<string, () => Promise<{ default: Record<string, string> }>> = {
   en: () => import("./dictionary/en-gloss.json"),
@@ -22,11 +23,12 @@ export function loadDictionary(language: string): Promise<DictEntry[]> {
 }
 
 async function build(language: string): Promise<DictEntry[]> {
-  const [bank, sentences, gloss, grown] = await Promise.all([
+  const [bank, sentences, gloss, grown, phraseStage] = await Promise.all([
     loadBank(language),
     loadWordSentences(language),
     GLOSS[language]?.().then((mod) => mod.default).catch(() => null) ?? Promise.resolve(null),
     grownFor(language),
+    loadPhraseStages(language),
   ]);
   const fixed = bank.map((word, index) => {
     const lines = sentences?.[`w|${word.w}`] ?? [];
@@ -38,7 +40,7 @@ async function build(language: string): Promise<DictEntry[]> {
       rank: index,
       pos: word.pos,
       ...(word.reading ? { reading: word.reading } : {}),
-      stage: stageOfRank(language, index),
+      stage: word.pos === "phrase" ? phraseStage(word.w) : stageOfRank(language, index),
       ...(word.topic ? { topic: word.topic } : {}),
       ...(meaning ? { gloss: meaning } : {}),
       ...(line?.text ? { line: line.text, ...(line.ko ? { lineKo: line.ko } : {}), ...(line.en ? { lineEn: line.en } : {}) } : {}),

@@ -59,3 +59,22 @@ test("사전 예문 파일 14개 언어: 빈칸 조각이 문장 안에서 낱�
   }
   assert.deepEqual(bad.slice(0, 20), []);
 });
+
+test("영어 표현은 모두 단계가 적혀 있고, 수업이 가르치는 표현은 그 단계다", async () => {
+  const { loadPhraseStages } = await import("./phraseStages.ts");
+  const { loadBank } = await import("./vocabBank.ts");
+  const { ladderFor } = await import("./stages/index.ts");
+  const { default: written } = await import("./dictionary/en-phrase-stages.json", { with: { type: "json" } });
+  const of = await loadPhraseStages("en");
+  const taught = new Map(ladderFor("en")!.stages.flatMap((stage) => stage.expressions.map((one) => [one.toLowerCase(), stage.order] as const)));
+  const all = Object.values(written).flat();
+  assert.equal(new Set(all).size, all.length, "두 단계에 적힌 표현 없음");
+  const phrases = (await loadBank("en")).filter((one) => one.pos === "phrase").map((one) => one.w);
+  const listed = new Set(all);
+  assert.deepEqual(phrases.filter((one) => !listed.has(one) && !taught.has(one.toLowerCase())), []);
+  for (const [one, stage] of taught) assert.equal(of(one), stage);
+  // 적어 둔 표가 없는 언어(라틴 · 띄어쓰기 없는 말)와 저절로 더해진 표현은 확장.
+  assert.equal(of("새로 더해진 표현"), 6);
+  assert.equal((await loadPhraseStages("es"))("de nada en absoluto"), 6);
+  assert.equal((await loadPhraseStages("ja"))("気になって仕方がない"), 6);
+});
